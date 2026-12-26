@@ -1,6 +1,6 @@
 # Hamilton cycles from a constant number of random generators
 
-**Status.** Found and written by an AI session on 26 December 2026. Both theorems are machine-checked in Lean ([`lean/RandomSL2`](lean/RandomSL2)), with three published theorems as stated assumptions. No human has reviewed this yet. We are not aware of an earlier proof, after a short search only. The full Lovász conjecture remains open.
+**Status.** Found and written by an AI session on 26 December 2026. Both theorems are machine-checked in Lean ([`lean/RandomSL2`](lean/RandomSL2)), with three published theorems as stated assumptions. A second AI session compared those three with the papers and the Lean statements with this text, and found no gap; it did not recompile the Lean files. No human has reviewed this yet. We are not aware of an earlier proof, after a short search only. The full Lovász conjecture remains open.
 
 ## 1. Results
 
@@ -8,11 +8,15 @@ Write G = SL(2, p) for a prime p, and let X(x₁, …, x_k) be its Cayley graph 
 
 **Theorem R1 (no short relations).** For every τ > 0 there are d₀ and p₀ such that the following holds for all primes p ≥ p₀ and all d = 2k ≥ d₀ with d⁴⁰⁰ ≤ p^τ. If no nontrivial reduced word of length at most M in x₁, …, x_k equals 1 in SL(2, p), where M ≥ τ·log p / log d, then X(x₁, …, x_k) has a Hamilton cycle.
 
+For τ above about 6 the condition cannot be met, because there would be more words of length M/2 than elements of the group.
+
 **Theorem R2 (random generators).** There is an absolute constant d₀ such that for every η > 0, all large primes p and all k with d₀ ≤ 2k ≤ p^{1/800}, all but a proportion η of the k-tuples in SL(2, p) give a Cayley graph with a Hamilton cycle.
 
 So a constant number of random generators is enough, however large p is. The constant is not explicit.
 
-**What was known.** For every group of order n, C·log n random generators give a Hamiltonian Cayley graph with high probability ([Draganić, Montgomery, Munhá Correia, Pokrovskiy, Sudakov](https://arxiv.org/abs/2402.06603), Theorem 1.8). With deterministic generators, every connected Cayley graph of degree at least [n^{1−c}](https://arxiv.org/abs/2603.08675) has a Hamilton cycle, and a bound of about (log n)¹³ is [claimed](https://github.com/ShengtongZhang-alt/lovasz-opus) but not refereed. All of these need a degree that grows with n. R1 and R2 allow a fixed degree, but only for SL(2, p) and only for generators without short relations.
+**What was known.** For every group of order n, C·log n random generators give a Hamiltonian Cayley graph with high probability ([Draganić, Montgomery, Munhá Correia, Pokrovskiy, Sudakov](https://arxiv.org/abs/2402.06603), Theorem 1.8). With deterministic generators, every connected Cayley graph of degree at least [n^{1−c}](https://arxiv.org/abs/2603.08675) has, for large n, a Hamilton cycle, and a bound of about (log n)¹³ is [claimed](https://github.com/ShengtongZhang-alt/lovasz-opus) but not refereed. All of these need a degree that grows with n.
+
+For special generators, bounded degree was already known. [Pak and Radoičić](https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf), Theorem 3, give explicit cubic Hamiltonian expanders on PSL(2, p) for p ≡ 1 (mod 4). [WIDER.md](WIDER.md), Theorem W4, covers almost all third generators c in a cubic family with (ab)³ = 1. R1 and R2 have no such special relation among the generators, but they need a large constant degree and are only for SL(2, p).
 
 **How new it is.** The ingredients are standard: Bourgain and Gamburd's expansion method and the 2024 theorem on Hamilton cycles in expanders. The step we did not find written down is that the Bourgain–Gamburd method gives more than a spectral gap. It makes the ratio λ/d as small as we like once d is a large constant, and that is what the Hamilton cycle theorem needs. An expert may consider this a direct consequence.
 
