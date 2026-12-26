@@ -509,7 +509,8 @@ end Count
 lemma blocks_core {w C : G} (hw : w ^ 3 = 1) {K : Subgroup G}
     (h1 : (w * C ^ 5)⁻¹ * (w * C * w * C ^ 3) ∈ K) (h2 : (w * C ^ 5)⁻¹ * (w * C ^ 2 * w * C ^ 2) ∈ K)
     (h3 : (w * C ^ 5)⁻¹ * (w * C ^ 3 * w * C) ∈ K) :
-    w⁻¹ * C ∈ K ∧ w * C⁻¹ ∈ K ∧ w * C ^ 5 ∈ K := by
+    w⁻¹ * C ∈ K ∧ w * C⁻¹ ∈ K ∧ w * C ^ 5 ∈ K ∧
+      Subgroup.closure {w * C⁻¹, w * (w * C⁻¹) * w⁻¹, w * w * (w * C⁻¹) * w⁻¹ * w⁻¹} ≤ K := by
   have hw' : w * w * w = 1 := by rw [← hw, pow_succ, pow_two]
   set t := w * C⁻¹ with ht
   let S : Set G := {t, w * t * w⁻¹, w * w * t * w⁻¹ * w⁻¹}
@@ -569,7 +570,7 @@ lemma blocks_core {w C : G} (hw : w ^ 3 = 1) {K : Subgroup G}
     change (C ^ 4)⁻¹ * _ * ((C ^ 4)⁻¹)⁻¹ ∈ K at h4
     convert h4 using 1
     group
-  refine ⟨hall _ hbc, hall _ j0, hall _ ?_⟩
+  refine ⟨hall _ hbc, hall _ j0, hall _ ?_, hall⟩
   have : w * C ^ 5 = (w * t * w⁻¹)⁻¹ * (w * w * t * w⁻¹ * w⁻¹)⁻¹ * (w * w * w) * t⁻¹ *
       (w * t * w⁻¹)⁻¹ * (w * w * t * w⁻¹ * w⁻¹)⁻¹ * (w * w * w) := by
     rw [ht, show C ^ 5 = C * C * C * C * C by simp [pow_succ]]; group
@@ -588,7 +589,7 @@ lemma blocks_mem (I : Invs a b c) (h3 : (a * b) ^ 3 = 1) {K : Subgroup G}
     (hK : ∀ i, (block a b c 0)⁻¹ * block a b c i ∈ K) :
     b * c ∈ K ∧ a * (b * c) * a ∈ K ∧ ∀ i, block a b c i ∈ K := by
   obtain ⟨e0, e1, e2, e3⟩ := block_eq a b c
-  obtain ⟨k1, k2, k3⟩ := blocks_core (w := a * b) (C := a * c) h3
+  obtain ⟨k1, k2, k3, -⟩ := blocks_core (w := a * b) (C := a * c) h3
     (by rw [← e0, ← e1]; exact hK 1) (by rw [← e0, ← e2]; exact hK 2)
     (by rw [← e0, ← e3]; exact hK 3)
   have ia : a⁻¹ = a := inv_eq_of_mul_eq_one_left I.a2
