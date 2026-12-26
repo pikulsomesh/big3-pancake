@@ -26,6 +26,8 @@ These use Lovász's 1980 min-max formula for forests of triples in a graph, stat
 | Theorem L of `lovasz/LOOP.md` | `theoremL` | [`TheoremL.lean`](TheoremL.lean) |
 | Theorem L⁺ of `lovasz/LOOP.md` | `theoremLplus` | [`TheoremL.lean`](TheoremL.lean) |
 | Corollary in section 2 of `lovasz/LOOP.md` | `corollaryL` | [`CorollaryL.lean`](CorollaryL.lean) |
+| Proposition in section 4 of `lovasz/LOOP.md` | `loop_sides` | [`LoopSides.lean`](LoopSides.lean) |
+| Corollary in section 4 of `lovasz/LOOP.md` | `loop_sides_hamiltonian` | [`LoopSides.lean`](LoopSides.lean) |
 | Proposition in section 3 of `lovasz/EVEN.md` | `even_criterion` | [`TheoremH.lean`](TheoremH.lean) |
 | Theorem H of `lovasz/EVEN.md` | `theoremH` | [`TheoremH.lean`](TheoremH.lean) |
 | Corollary of Theorem H, parts 1 and 2 | `corollaryH`, `corollaryH_words` | [`ShortWords.lean`](ShortWords.lean) |
@@ -35,7 +37,9 @@ These use Lovász's 1980 min-max formula for forests of triples in a graph, stat
 
 Theorem H and Lemma 7 are both cases of `contraction_eighth`, which allows any even set of 4 to d/8 points. This is slightly stronger than the written Theorem H (d/12) and Lemma 7 (2λ² ≤ d), and gives `short_walk_cycle`: a walk with r ≤ d/8 different points is enough. The Lean proof of Lemma 7 goes through the counting argument of `EVEN.md`, so the separate written proof in `UNIFORM.md` was not checked line by line. Lemma 1″ of `EVEN.md` and Lemma 1′ of `UNIFORM.md` are `cut_ninth` and `cut_edges` in [`Cuts.lean`](Cuts.lean), with nothing assumed.
 
-Not covered: the Proposition of section 4 of `LOOP.md`, Theorem I of `EVEN.md` and Theorem G of `UNIFORM.md`.
+The Proposition of section 4 of `LOOP.md` does not use Lovász's formula or the assumption d ≥ 6; only its Corollary does. Where the text uses the Euler characteristic of a surface, [`LoopParity.lean`](LoopParity.lean) compares the signs of the three permutations "turn around a point, a triple, an ⟨a, c⟩-coset". Condition (F) is `LoopF`.
+
+Not covered: Theorem I of `EVEN.md` and Theorem G of `UNIFORM.md`.
 
 In these statements a triple is counted once for each of the six elements of its hexagon. So m = |bc| triples are `3 * Nat.card D` elements, with D = ⟨b, c⟩ and |D| = 2m.
 
@@ -81,6 +85,7 @@ The statements, and the definitions they use. The rest is mathlib's own.
 | `nbrs` | `Triples.lean` | the points next to the point D; their number is d |
 | `outGraph`, `Z1`, `Z2` | `TheoremL.lean` | points outside Z joined by common triples; conditions (Z1) and (Z2) |
 | `joinS`, `classes`, `IsForest`, `GraphicParity` | `Blocks.lean` | the statement of Lovász's formula |
+| `LoopF` | `LoopSides.lean` | condition (F) of section 4 of `LOOP.md` |
 | `CondT`, `CondK`, `CondM` | `TheoremH.lean` | conditions (T), (K) and (M) of `EVEN.md` |
 | `walk`, `ShortWalk`, `walkPoints` | `Gadget.lean` | the closed walk a x₁ a x₂ ⋯ a x_r and its points |
 | `overlap` | `ShortWords.lean` | μ = \|D ∩ aDa\| |

@@ -1,5 +1,6 @@
 // EXPLICIT_LENGTH.md: which groups have no extra relation with at most 14 letters a?
 // G = image mod p of the triangle group (3, l, m) in its 3-dimensional reflection representation.
+// The root of 2, 3 or 5 mod p that is used is printed as (2cos(pi/l), 2cos(pi/m)); other roots give other groups.
 // Counts the points gD whose distance from D is at most r. If the count for r = 7 is that of the tiling, there is no such relation.
 #include <cstdio>
 #include <cstdlib>
@@ -44,5 +45,5 @@ int main(int c,char**v){int l=atoi(v[1]),m=atoi(v[2]),R=atoi(v[3]);u from=strtou
   vector<size_t> T;p=(1ull<<61)+1;while(T.empty()){if(prime(p))T=balls(l,m,R,0);p+=2;}
   printf("l=%d m=%d tiling:",l,m);for(auto x:T)printf(" %zu",x);puts("");fflush(stdout);
   int got=0;for(p=from|1;got<want;p+=2){if(!prime(p)||p<7)continue;auto t=balls(l,m,R,&T);
-    if(t==T){printf("  p=%llu: no extra relation with at most %d letters a\n",p,2*R);fflush(stdout);got++;}}
+    if(t==T){u x,y;two_cos(l,x);two_cos(m,y);printf("  p=%llu, 2cos = (%llu, %llu): no extra relation with at most %d letters a\n",p,x,y,2*R);fflush(stdout);got++;}}
 }
