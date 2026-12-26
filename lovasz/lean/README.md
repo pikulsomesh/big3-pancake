@@ -155,3 +155,16 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 | `RandomMain.lean` | Theorem R2 |
 
 Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts all seven files. Compiled by calling `lean` directly, not with `lake`.
+
+## Cut conditions and clique blocks
+
+`Obstructions/` goes with [`../OBSTRUCTIONS.md`](../OBSTRUCTIONS.md).
+
+| theorem | statement | assumed |
+|---|---|---|
+| `SymmetryCuts.mader`, `fractional_hamilton`, `one_tough` | Theorem 1: cuts, the equal-weight fractional Hamilton cycle, toughness | nothing |
+| `SymmetryCuts.comb_cubic`, `comb_general` | Theorems 2 and 3: comb inequalities | nothing |
+| `CliqueBlocks.hamiltonian_of_even` | Theorem 5(a): cliques of even size | nothing |
+| `CliqueBlocks.hamiltonian_of_blocks` | Theorem 5(b): any valency d ≥ 4 | the two-trees theorem of Nash-Williams and Tutte, as the hypothesis `TwoTrees` |
+
+**What to read to trust it.** The statements and the definitions `e`, `cut`, `VertexTransitive`, `Linked`, `TwoTrees` and `Blocks`. The comb inequalities are stated for equal weights. That Hamilton cycles satisfy them is a known fact and is not proved here. Compiled with `lean` directly and accepted by `leanchecker`.
