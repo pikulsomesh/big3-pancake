@@ -1,5 +1,7 @@
 // Independent check of a Theorem E instance (written by the reviewing thread).
 // g++ -O3 -march=native -o check_walk check_walk.cpp && ./check_walk 263 80 1     # p, time limit (s), seed; also 307 90 2
+// Optional entries x y z of c = [[x, y], [z, -x]] with x^2 + yz = 1 mod p, for the groups of UNIFORM.md,
+// then optionally the largest half length of the word (default m/4, so r <= m/2)
 // Theorem E instance: PGL(2,p), explicit word, forest after contraction, cycle walked through all of G
 #include <bits/stdc++.h>
 using namespace std;typedef array<int,4>A;int p;vector<int>iv;
@@ -8,13 +10,13 @@ A nz(A x){int k=x[0]?0:1;int f=iv[x[k]];for(int&t:x)t=t*f%p;return x;}
 int ix(const A&x0){A x=nz(x0);return x[0]?((x[1]*p+x[2])*p+x[3]):p*p*p+x[2]*p+x[3];}
 A un(int i){int q=p*p*p;if(i<q)return{1,i/p/p,i/p%p,i%p};i-=q;return{0,1,i/p,i%p};}
 int main(int c_,char**v_){p=atoi(v_[1]);double lim=atof(v_[2]);mt19937 R(atoi(v_[3]));iv.assign(p,0);iv[1]=1;for(int i=2;i<p;i++)iv[i]=(long)(p-p/i)*iv[p%i]%p;
- int h=(p+1)/2;A g[3]={{h,(int)(3ll*h*h%p),1,p-h},{1,0,0,p-1},{5,p-12,2,p-5}};int sz=p*p*p+p*p;auto t0=clock();auto el=[&]{return double(clock()-t0)/1e6;};
+ int h=(p+1)/2;auto rd=[&](int i,int d){int x=c_>i?atoi(v_[i]):d;return (x%p+p)%p;};A g[3]={{h,(int)(3ll*h*h%p),1,p-h},{1,0,0,p-1},{rd(4,5),rd(5,-12),rd(6,2),(p-rd(4,5))%p}};int sz=p*p*p+p*p;auto t0=clock();auto el=[&]{return double(clock()-t0)/1e6;};
  vector<char>val(sz);long n=0;for(int i=0;i<sz;i++){A x=un(i);val[i]=(x[0]*x[3]-x[1]*x[2])%p!=0;n+=val[i];}
  vector<int>N[3];for(int k=0;k<3;k++){N[k].assign(sz,-1);for(int i=0;i<sz;i++)if(val[i])N[k][i]=ix(mu(un(i),g[k]));}
  vector<int>pt(sz,-1);int v=0;for(int i=0;i<sz;i++)if(val[i]&&pt[i]<0){int x=i;do{pt[x]=v;x=N[1][x];pt[x]=v;x=N[2][x];}while(x!=i);v++;}int m=n/v/2;
  printf("p=%d |G|=%ld m=%d v=%d %.0fs\n",p,n,m,v,el());int I=ix({1,0,0,1});
  // word by meet in the middle: r even <= m/2, distinct points
- vector<int>wd;int r=0;for(int hl=6;hl<=m/4&&wd.empty();hl++){unordered_map<int,unsigned long>seen;int lim2=300000;for(int t=0;t<lim2&&wd.empty();t++){unsigned long w=0;int x=I;for(int i=0;i<hl;i++){int b=R()&1;w|=(unsigned long)b<<i;x=N[1+b][N[0][x]];}
+ int hmax=c_>7?atoi(v_[7]):m/4;vector<int>wd;int r=0;for(int hl=6;hl<=hmax&&wd.empty();hl++){unordered_map<int,unsigned long>seen;int lim2=300000;for(int t=0;t<lim2&&wd.empty();t++){unsigned long w=0;int x=I;for(int i=0;i<hl;i++){int b=R()&1;w|=(unsigned long)b<<i;x=N[1+b][N[0][x]];}
     // x = product; want second half u with x*u=1: store by x; for u use inverse matrix
     A q=un(x);A in={q[3],(p-q[1])%p,(p-q[2])%p,q[0]};auto it=seen.find(ix(in));seen.emplace(x,w);
     if(it!=seen.end()){vector<int>s;for(int i=0;i<hl;i++)s.push_back(1+(it->second>>i&1));for(int i=0;i<hl;i++)s.push_back(1+(w>>i&1));set<int>Z;int y=I;for(int c:s){y=N[c][N[0][y]];Z.insert(pt[y]);}if(y==I&&Z.size()==s.size())wd=s;}}}

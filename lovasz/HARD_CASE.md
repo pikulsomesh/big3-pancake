@@ -1,6 +1,6 @@
 # The hard odd case: cycles that do not bound
 
-**Status.** Written proofs with computer checks (section 6), by an AI session. A second AI session re-derived sections 2 to 4 and found no gap, taking the Contraction Lemma and the cited theorems as given. It did not review sections 5 and 7. No human has reviewed it yet. Notation is from [PROOF.md](PROOF.md) and [CYCLES.md](CYCLES.md). The full Lovász conjecture remains open.
+**Status.** Theorem D is fully checked in Lean, with no published theorem assumed: see [lean/](lean/README.md) for the check and [SHORT_PROOF.md](SHORT_PROOF.md) for the shorter argument it uses. The rest of this file is not formalized. Written proofs with computer checks (section 6), by an AI session. A second AI session re-derived sections 2 to 4 and found no gap, taking the Contraction Lemma and the cited theorems as given. It did not review sections 5 and 7. No human has reviewed it yet. Notation is from [PROOF.md](PROOF.md) and [CYCLES.md](CYCLES.md). The full Lovász conjecture remains open.
 
 ## 1. Results
 
@@ -82,6 +82,8 @@ In all cases (3′) fails. ∎ (Here Z in (Z), (Z₂), (ZY) means the singles of
 This proves Theorem D.
 
 ## 5. The exceptional case of Glover and Marušič
+
+**Update.** [ZIGZAG.md](ZIGZAG.md) gives a proof for the whole of this case, by a different contraction argument (checked by a second AI session, no human review). The text below is the earlier state.
 
 Let G = ⟨a, x⟩ with a² = xˢ = (ax)³ = 1, s ≡ 2 (mod 4) and |G| divisible by 4. As far as we found, only a Hamilton path is known here. **We have no general proof.** Two versions of the gadget do work on examples.
 
