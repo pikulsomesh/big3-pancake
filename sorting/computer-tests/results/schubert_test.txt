@@ -1,0 +1,9 @@
+n=4 left=1 right=1: reachable 20, nonzero 20, sets equal: True; equal with left/right exchanged: True
+n=3 left=1 right=1: reachable 6, nonzero 6, sets equal: True; equal with left/right exchanged: True
+n=4 left=1 right=0: reachable 8, nonzero 8, sets equal: True; equal with left/right exchanged: False
+n=4 left=0 right=1: reachable 8, nonzero 8, sets equal: True; equal with left/right exchanged: False
+n=4 left=2 right=0: reachable 18, nonzero 18, sets equal: True; equal with left/right exchanged: False
+n=4 left=2 right=1: reachable 24, nonzero 24, sets equal: True; equal with left/right exchanged: True
+n=5 left=1 right=1: reachable 68, nonzero 68, sets equal: True; equal with left/right exchanged: True
+n=5 left=2 right=1: reachable 108, nonzero 108, sets equal: True; equal with left/right exchanged: False
+n=5 left=1 right=2: reachable 108, nonzero 108, sets equal: True; equal with left/right exchanged: False

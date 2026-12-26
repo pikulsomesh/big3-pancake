@@ -1,0 +1,129 @@
+model identity verified
+n=4 burnt=0
+0:1 1:3 2:6 3:11 4:3
+total 24 of 24; one farthest: 4 2 3 1
+n=5 burnt=0
+0:1 1:3 2:6 3:12 4:21 5:21 6:24 7:21 8:11
+total 120 of 120; one farthest: 5 2 4 3 1
+n=6 burnt=0
+0:1 1:3 2:6 3:12 4:22 5:39 6:66 7:108 8:172 9:163 10:102 11:24 12:2
+total 720 of 720; one farthest: 1 4 2 5 3 6
+n=7 burnt=0
+0:1 1:3 2:6 3:12 4:22 5:40 6:73 7:129 8:222 9:381 10:625 11:884 12:1092 13:1011 14:475 15:64
+total 5040 of 5040; one farthest: 7 4 6 3 5 1 2
+n=8 burnt=0
+0:1 1:3 2:6 3:12 4:22 5:40 6:74 7:135 8:242 9:429 10:745 11:1278 12:2096 13:3185 14:4652 15:6379 16:7329 17:6653 18:4593 19:2026 20:395 21:25
+total 40320 of 40320; one farthest: 8 6 4 1 5 7 3 2
+n=9 burnt=0
+0:1 1:3 2:6 3:12 4:22 5:40 6:74 7:136 8:249 9:450 10:797 11:1415 12:2441 13:4084 14:6707 15:10374 16:15487 17:22541 18:31417 19:41601 20:51495 21:56772 22:52108 23:37609 24:19612 25:6336 26:1031 27:60
+total 362880 of 362880; one farthest: 9 8 5 4 1 7 6 3 2
+n=3 burnt=1
+0:1 1:3 2:6 3:12 4:18 5:6 6:2
+total 48 of 48; one farthest: -1 -2 -3
+n=4 burnt=1
+0:1 1:3 2:6 3:12 4:21 5:36 6:59 7:77 8:85 9:66 10:17 11:1
+total 384 of 384; one farthest: -3 -2 -1 -4
+n=5 burnt=1
+0:1 1:3 2:6 3:12 4:22 5:40 6:71 7:124 8:210 9:318 10:467 11:671 12:801 13:673 14:308 15:96 16:14 17:3
+total 3840 of 3840; one farthest: 5 -4 3 -2 1
+n=6 burnt=1
+0:1 1:3 2:6 3:12 4:22 5:40 6:73 7:132 8:233 9:403 10:681 11:1051 12:1550 13:2251 14:3206 15:4410 16:5803 17:7054 18:7089 19:5753 20:3743 21:1941 22:548 23:75
+total 46080 of 46080; one farthest: 6 5 2 -4 -1 3
+n=7 burnt=1
+0:1 1:3 2:6 3:12 4:22 5:40 6:74 7:136 8:246 9:441 10:770 11:1291 12:2115 13:3287 14:4959 15:7345 16:10682 17:15132 18:20871 19:28034 20:36855 21:46981 22:58208 23:70693 24:79894 25:77822 26:65710 27:49900 28:34939 29:19827 30:7405 31:1370 32:49
+total 645120 of 645120; one farthest: 7 -6 4 -2 -5 3 -1
+n=4 burnt=0 oneway-d: 0:24
+1 2 4 5 3  d=6 oneway=7
+1 2 5 3 4  d=6 oneway=7
+1 3 5 2 4  d=7 oneway=8
+1 4 2 5 3  d=7 oneway=8
+2 3 5 1 4  d=4 oneway=5
+n=5 burnt=0 oneway-d: 0:110 1:8 2:2
+1 2 3 5 6 4  d=6 oneway=8
+1 2 3 6 4 5  d=6 oneway=8
+1 2 3 6 5 4  d=6 oneway=8
+1 2 4 3 5 6  d=8 oneway=10
+1 2 4 5 6 3  d=8 oneway=10
+n=6 burnt=0 oneway-d: 0:469 1:78 2:115 3:42 4:16
+1 2 3 4 6 7 5  d=6 oneway=8
+1 2 3 4 7 5 6  d=6 oneway=8
+1 2 3 4 7 6 5  d=6 oneway=10
+1 2 3 5 4 6 7  d=8 oneway=12
+1 2 3 5 6 4 7  d=10 oneway=12
+n=7 burnt=0 oneway-d: 0:2262 1:434 2:1506 3:299 4:346 5:83 6:110
+1 2 3 4 5 7 8 6  d=6 oneway=8
+1 2 3 4 5 8 6 7  d=6 oneway=8
+1 2 3 4 5 8 7 6  d=6 oneway=12
+1 2 3 4 6 5 7 8  d=8 oneway=12
+1 2 3 4 6 7 5 8  d=10 oneway=12
+n=8 burnt=0 oneway-d: 0:12066 1:1900 2:12869 3:2488 4:6724 5:1111 6:2607 7:250 8:305
+-2 3 1  d=4 oneway=5
+3 -1 2  d=4 oneway=5
+n=3 burnt=1 oneway-d: 0:46 1:2
+-1 2 3 4  d=9 oneway=11
+1 -2 3 4  d=9 oneway=11
+1 2 -3 4  d=9 oneway=11
+1 2 3 -4  d=10 oneway=12
+-1 -2 3 -4  d=8 oneway=9
+n=4 burnt=1 oneway-d: 0:260 1:45 2:79
+-1 2 3 4 5  d=14 oneway=16
+1 -2 3 4 5  d=14 oneway=16
+1 2 -3 4 5  d=14 oneway=16
+-1 -2 -3 4 5  d=9 oneway=11
+1 2 3 -4 5  d=14 oneway=16
+n=5 burnt=1 oneway-d: 0:1808 1:248 2:1403 3:125 4:219 5:13 6:24
+-1 2 3 4 5 6  d=18 oneway=20
+1 -2 3 4 5 6  d=18 oneway=20
+-1 -2 3 4 5 6  d=19 oneway=20
+1 2 -3 4 5 6  d=18 oneway=20
+1 2 3 -4 5 6  d=18 oneway=20
+n=6 burnt=1 oneway-d: 0:10820 1:1401 2:15581 3:2645 4:10811 5:1274 6:3111 7:149 8:288
+n=7 through
+  length only                                classes 22, with >1 member 20, of those ambiguous 19, largest spread 16
+  length+fixed points+cut profile            classes 960, with >1 member 770, of those ambiguous 739, largest spread 16
+  ordered (L,R) capped at 2 + length         classes 4968, with >1 member 72, of those ambiguous 30, largest spread 2
+  multiset of (L,R)                          classes 1812, with >1 member 1668, of those ambiguous 156, largest spread 8
+  length+descent set of p and of inverse     classes 4670, with >1 member 334, of those ambiguous 202, largest spread 8
+  length+cut profile+descents of both        classes 4958, with >1 member 80, of those ambiguous 39, largest spread 8
+n=7 back
+  length only                                classes 22, with >1 member 20, of those ambiguous 20, largest spread 16
+  length+fixed points+cut profile            classes 960, with >1 member 770, of those ambiguous 366, largest spread 8
+  ordered (L,R) capped at 2 + length         classes 4968, with >1 member 72, of those ambiguous 6, largest spread 2
+  multiset of (L,R)                          classes 1812, with >1 member 1668, of those ambiguous 1250, largest spread 14
+  length+descent set of p and of inverse     classes 4670, with >1 member 334, of those ambiguous 162, largest spread 8
+  length+cut profile+descents of both        classes 4958, with >1 member 80, of those ambiguous 16, largest spread 2
+n=7 direct sum 2+5, cost minus sum of block costs: 1:240
+n=7 direct sum 3+4, cost minus sum of block costs: 1:144
+n=7 direct sum 4+3, cost minus sum of block costs: 1:144
+n=7 direct sum 5+2, cost minus sum of block costs: 1:240
+4 (0, 1) patterns 1 reduced: all orders same: True 8 | allowing wasted swaps: [8]
+4 (0, 2) patterns 1 reduced: all orders same: True 18 | allowing wasted swaps: [18]
+4 (0, 3) patterns 1 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (1, 0) patterns 1 reduced: all orders same: True 8 | allowing wasted swaps: [8]
+4 (1, 1) patterns 2 reduced: all orders same: True 20 | allowing wasted swaps: [20]
+4 (1, 2) patterns 3 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (1, 3) patterns 4 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (2, 0) patterns 1 reduced: all orders same: True 18 | allowing wasted swaps: [18]
+4 (2, 1) patterns 3 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (2, 2) patterns 6 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (2, 3) patterns 10 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (3, 0) patterns 1 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (3, 1) patterns 4 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+4 (3, 2) patterns 10 reduced: all orders same: True 24 | allowing wasted swaps: [24]
+exchange property violations 0 over 24 permutations
+n=5 k=1 minimum swaps: targets 16, reachability mismatches 0, formula mismatches 0
+n=5 k=2 minimum swaps: targets 54, reachability mismatches 0, formula mismatches 13
+n=5 k=3 minimum swaps: targets 96, reachability mismatches 0, formula mismatches 26
+n=5 k=4 minimum swaps: targets 120, reachability mismatches 0, formula mismatches 15
+n=4 sweeps 1 left 0 right, reduced: orders 1, targets 8, max carries depends on order for 0, spread 0 []
+n=4 sweeps 1 left 0 right, any: orders 1, targets 8, max carries depends on order for 0, spread 0 []
+n=4 sweeps 1 left 1 right, reduced: orders 2, targets 20, max carries depends on order for 4, spread 1 [(2, 1, 3, 0), (1, 3, 2, 0)]
+n=4 sweeps 1 left 1 right, any: orders 2, targets 20, max carries depends on order for 10, spread 1 [(1, 2, 0, 3), (0, 2, 3, 1)]
+n=4 sweeps 1 left 2 right, reduced: orders 3, targets 24, max carries depends on order for 2, spread 1 [(3, 2, 0, 1), (3, 2, 1, 0)]
+n=4 sweeps 1 left 2 right, any: orders 3, targets 24, max carries depends on order for 9, spread 1 [(2, 0, 1, 3), (2, 1, 3, 0)]
+n=4 sweeps 2 left 0 right, reduced: orders 1, targets 18, max carries depends on order for 0, spread 0 []
+n=4 sweeps 2 left 0 right, any: orders 1, targets 18, max carries depends on order for 0, spread 0 []
+n=4 sweeps 2 left 1 right, reduced: orders 3, targets 24, max carries depends on order for 2, spread 1 [(2, 3, 1, 0), (3, 2, 1, 0)]
+n=4 sweeps 2 left 1 right, any: orders 3, targets 24, max carries depends on order for 9, spread 1 [(1, 2, 0, 3), (0, 2, 3, 1)]
+n=4 left=1 right=1: reachable 20, nonzero 20, sets equal: True; equal with left/right exchanged: True
+n=5 left=2 right=1: reachable 108, nonzero 108, sets equal: True; equal with left/right exchanged: False
