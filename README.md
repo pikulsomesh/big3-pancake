@@ -126,4 +126,4 @@ Sawada and Williams also conjecture that the minimum number of Big-3 flips neede
 
 [`flips_2/PROOF.md`](flips_2/PROOF.md) proves that the network with these three flips also has a Hamilton cycle for every n ≥ 4. The proof is an induction with a finite computer check, and the cycles were walked in full for n = 4 to 12. No human has reviewed it yet.
 
-[`flips_k/PROOF.md`](flips_k/PROOF.md) extends this to the flips n, n − 1 and k: for every k and every n ≥ 1000 k² log₂ k, a Hamilton cycle exists whenever the three flips reach all stacks. One finite step is checked by computer. No human has reviewed it yet.
+[`flips_k/SHORT_PROOF.md`](flips_k/SHORT_PROOF.md) extends this to the flips n, n − 1 and k: for every k ≥ 2 and every n ≥ 110 k log₂ k, a Hamilton cycle exists whenever the three flips reach all stacks. ([`flips_k/PROOF.md`](flips_k/PROOF.md) is an earlier, longer proof for n ≥ 1000 k² log₂ k.) Both theorems, for the flips n, n − 1, 2 and for the flips n, n − 1, k, are fully checked in Lean with nothing assumed: [`flips_2/lean`](flips_2/lean/README.md) and [`flips_k/lean`](flips_k/lean/README.md). No human has reviewed them yet.
