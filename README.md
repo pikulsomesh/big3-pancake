@@ -14,11 +14,13 @@ A **Hamilton cycle** is a closed walk that visits every vertex exactly once. A *
 
 Source: J. Sawada and A. Williams, "Successor rules for flipping pancakes and burnt pancakes", *Theoretical Computer Science* 609 (2016) 60–75. The same paper also conjectures that sorting with Big-3 flips (plain and burnt) is solvable in polynomial time.
 
-Prior computational status: a 2026 paper in *Discrete Mathematics & Theoretical Computer Science* ("Generating the symmetric group by three prefix reversals", Permutation Patterns 2025) reports Hamilton cycles for n = 4 to 8.
+Prior computational status: a 2026 paper in *Discrete Mathematics & Theoretical Computer Science* ("Generating the symmetric group by three prefix reversals", Permutation Patterns 2025) reports Hamilton cycles for n = 4 to 8. Later in 2026 other authors announced results for n = 9, n = 10 and all n (see section 5 of the [review](explicit_rule/review/REVIEW.md)).
 
 ## Main result: an explicit rule for every n ≥ 5
 
-[`explicit_rule/PROOF.md`](explicit_rule/PROOF.md) gives a simple successor rule and a written proof that it produces a Hamilton cycle for **every n ≥ 5**. With the known n = 4 cycle, this would settle the conjecture. The rule was walked in full for n = 5 to 13, and each step of the proof was checked by brute force for n = 5 to 9. **The proof has not yet been independently reviewed.**
+[`explicit_rule/PROOF.md`](explicit_rule/PROOF.md) gives a simple successor rule and a written proof that it produces a Hamilton cycle for **every n ≥ 5**. With the known n = 4 cycle, this covers every case of the conjecture. The rule was walked in full for n = 5 to 13, and each step of the proof was checked by brute force for n = 5 to 9. A second AI session re-derived every step and found no gap ([review](explicit_rule/review/REVIEW.md)). **It has not yet been reviewed by a human mathematician or formalized.**
+
+**Earlier claim by others.** A [pull request of 6 October 2026](https://github.com/the-omega-institute/trureturing/pull/13759) in another project claims a different, recursive construction for every n ≥ 4. We have not checked that proof, and we do not claim to be first. See section 5 of the review.
 
 ```
 cd explicit_rule
@@ -26,7 +28,7 @@ gcc -O3 -march=native -o big3_rule big3_rule.c && ./big3_rule 10
 python3 check_proof.py
 ```
 
-`verify_rule.cpp` is a separate check of the rule, written from its statement in `PROOF.md` without reading the code in `explicit_rule/`. It records every stack visited, and confirms the rule for n = 5 to 12:
+`verify_rule.cpp` is a separate check of the rule, written from its statement in `PROOF.md` without reading the code in `explicit_rule/`. It records every stack visited, and confirms the rule for n = 5 to 13:
 
 ```
 g++ -O2 -march=native -o verify_rule verify_rule.cpp && ./verify_rule 12
@@ -43,9 +45,9 @@ The sections below describe the earlier search work.
 | 6 | 720 | found | `cycles/big3_n6.txt` |
 | 7 | 5,040 | found | `cycles/big3_n7.txt` |
 | 8 | 40,320 | found | `cycles/big3_n8.txt` |
-| **9** | **362,880** | **found (new, as far as we know)** | `cycles/big3_n9.txt` |
-| **10** | **3,628,800** | **found (new, as far as we know)** | `cycles/big3_n10.txt.xz` |
-| **11** | **39,916,800** | **found (new, as far as we know)** | `cycles/big3_n11.txt.xz` |
+| **9** | **362,880** | **found (announced earlier by others)** | `cycles/big3_n9.txt` |
+| **10** | **3,628,800** | **found (announced earlier by others)** | `cycles/big3_n10.txt.xz` |
+| **11** | **39,916,800** | **found** | `cycles/big3_n11.txt.xz` |
 | **12** | **479,001,600** | **found, as a word repeated 35 times (NOTES.md, section 8)** | `cycles/big3_n12_sym35.txt.xz` |
 
 Each cycle file for n ≤ 11 is one line of digits. Digit 0, 1, 2 means flip the top n, n−1, n−2 pancakes. Starting from the sorted stack (0, 1, …, n−1) and applying the digits in order visits every ordering exactly once and returns to the sorted stack.
@@ -86,7 +88,7 @@ INITM=2 ./hamsearch 10 gamma_10.txt 1 600 out.txt   # gamma_n.txt holds the word
 
 ## Next steps
 
-- Independent review of `explicit_rule/PROOF.md`, then a formal version (for example in Lean).
+- Review of `explicit_rule/PROOF.md` by a human mathematician, a comparison with the earlier claim, then a formal version (for example in Lean).
 - The conjecture on sorting with Big-3 flips in polynomial time is untouched.
 
 ## Full report and all experiments

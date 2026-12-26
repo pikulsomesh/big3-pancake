@@ -8,6 +8,8 @@
 
 ## 1. Summary
 
+> **Correction, 26 December 2026 (later the same day).** This report predates two things. First, `explicit_rule/PROOF.md` now gives an explicit rule and a written proof for every n ≥ 5. Second, other authors had already announced results beyond n = 8 during 2026, including a claim for every n ≥ 4, so the statements below that n = 9 to 11 were not previously known should not be relied on. See section 5 of `explicit_rule/review/REVIEW.md`.
+
 - **Problem.** The Big-3 conjecture of Sawada and Williams (2016) asks whether the *Big-3 pancake network* has a Hamilton cycle for every n ≥ 4. Before this work, Hamilton cycles were known only for n = 4 to 8 (arXiv 2511.16959, published in DMTCS 2026).
 - **New computational results.** We found and independently verified Hamilton cycles for **n = 9, 10 and 11**. The largest has 39,916,800 vertices. As far as we can tell, these cases were not previously known.
 - **A structural method.** Every cycle from n = 5 to 11 can be built from one family of "gluing" moves on circular arrangements (bracelets). Because these moves never overlap, a Hamilton cycle is described by a *set* of gluings, which is exactly the successor-rule format used by Sawada and Williams.

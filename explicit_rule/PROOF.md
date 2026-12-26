@@ -1,6 +1,6 @@
 # An explicit Hamilton cycle in the Big-3 pancake network for every n ≥ 5
 
-**Status.** A complete written proof, with every intermediate claim also checked by computer for n = 5 to 9 (`check_proof.py`), and the resulting cycle walked in full for the values of n listed in section 7. It has not yet been read by an independent mathematician.
+**Status.** A complete written proof, with every intermediate claim also checked by computer for n = 5 to 9 (`check_proof.py`), and the resulting cycle walked in full for the values of n listed in section 7. A second AI session re-derived it and found no gap ([review](review/REVIEW.md)). It has not yet been read by a human mathematician.
 
 Together with the known cycle for n = 4 (`../cycles/big3_n4.txt`), this gives the Big-3 Hamiltonicity conjecture of Sawada and Williams (2016).
 
@@ -135,7 +135,7 @@ In both cases all 2m states are used and there are exactly two cycles. So T has 
 
 The parent map f is modelled on the successor rules of Sawada and Williams for the sigma-tau problem, where an element jumps to sit next to n. The new points here are fixing the direction of a circle by the order of n, 1, 2, never moving 1 or 2, and joining the last two cycles with one gluing.
 
-A. Luo's 2026 REU report at Indiana University, "On generating Sₙ with three prefix reversals", section 5, gives partial results on the same graph and also merges cycles by local switches. Our searches (26 December 2026) found no earlier proof for all n. That is not a guarantee that none exists.
+A. Luo's 2026 REU report at Indiana University, "On generating Sₙ with three prefix reversals", section 5, gives partial results on the same graph and also merges cycles by local switches. A pull request of 6 October 2026 ([the-omega-institute/trureturing 13759](https://github.com/the-omega-institute/trureturing/pull/13759)) claims a recursive construction for every n ≥ 4. We have not checked it. See section 5 of [the review](review/REVIEW.md).
 
 ## 7. Computer checks
 
