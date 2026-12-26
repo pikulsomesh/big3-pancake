@@ -48,7 +48,7 @@ lemma Sys.toC {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : 
 
 section Triple
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} (h3 : ∀ t, (τ t).card = 3)
-  {e : ℕ} (N : Normal τ e)
+  {e o : ℕ} (N : Normal τ e o)
 
 instance : Fintype N.P := N.fin
 

@@ -24,23 +24,26 @@ lemma ctri_card (H : Pts a b c D) (t : {g : G // Pts.Kept a b D Z g}) :
     one_lt_card.2 ⟨p, mem_filter.2 ⟨hp, hp'⟩, q, mem_filter.2 ⟨hq, hq'⟩, hne⟩
   exact absurd t.2 (by unfold Pts.Kept; omega)
 
-/-- A forest that joins everything to the four points, or a normal form for all triples. -/
-theorem forest_or_four (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
-    (hv : Even (Nat.card (G ⧸ D))) (hZ4 : Z.card = 4) {s : G ⧸ D} (hs : s ∈ Z)
-    (hedge : ∃ x ∈ Z, ∃ y ∈ Z, x ≠ y ∧ ∃ t, x ∈ tri a b D t ∧ y ∈ tri a b D t) :
-    (∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + 4 = Nat.card (G ⧸ D)) ∨
-    ∃ N : Normal (tri a b D) 0, Four (tri a b D) s (3 * Nat.card D) (nbrs a D).ncard Z N := by
+/-- A forest that joins everything to the points of `Z`, or a normal form for all triples in which
+`Z` lies in one part. The points of `Z` are not merged, so they count with weight one. -/
+theorem forest_or_part (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D))) (hZe : Even Z.card)
+    {s : G ⧸ D} (hs : s ∈ Z) :
+    (∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
+      2 * S.card + Z.card = Nat.card (G ⧸ D)) ∨
+    ∃ N : Normal (tri a b D) 4 Z.card, ∀ z ∈ Z, N.π z = N.π s := by
   have hZ0 : Z.Nonempty := ⟨s, hs⟩
-  have hV : Fintype.card (Option {p // p ∉ Z}) + 3 = Nat.card (G ⧸ D) := by
-    rw [Fintype.card_option, Fintype.card_subtype_compl, Fintype.card_coe, hZ4,
+  have hV : Fintype.card (Option {p // p ∉ Z}) + Z.card = Nat.card (G ⧸ D) + 1 := by
+    rw [Fintype.card_option, Fintype.card_subtype_compl, Fintype.card_coe,
       Nat.card_eq_fintype_card]
     have := card_le_univ Z
     omega
   have hodd : Odd (Fintype.card (Option {p // p ∉ Z})) := by
-    rw [← hV] at hv
+    obtain ⟨x, hx⟩ := hv
+    obtain ⟨y, hy⟩ := hZe
     by_contra h
     rw [Nat.not_odd_iff_even] at h
-    exact absurd hv (by rw [Nat.not_even_iff_odd]; exact h.add_odd (by decide))
+    obtain ⟨z, hz⟩ := h
+    omega
   rcases forest_or_normal Graphic.graphicParity (Pts.ctri a b D Z) (ctri_card H) hodd with
     ⟨S, hS, hcard⟩ | ⟨⟨N⟩⟩
   · left
@@ -101,7 +104,7 @@ theorem forest_or_four (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
       rw [card_pair (ne_of_mem_erase hY).symm]; rfl
     change ∑ B ∈ N.𝓑 ∪ _, wt B.card ≤ _
     omega
-  let M : Normal (tri a b D) 0 :=
+  let M : Normal (tri a b D) 4 Z.card :=
     { P := N.P
       fin := N.fin
       π := π
@@ -115,9 +118,19 @@ theorem forest_or_four (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
       inter := k3
       count := by
         have := N.count
-        rw [← Nat.card_eq_fintype_card (α := G ⧸ D), ← hV]
+        rw [← Nat.card_eq_fintype_card (α := G ⧸ D)]
         omega }
-  refine ⟨M, ?_⟩
+  exact ⟨M, fun z hz => (hπ z hz).trans (hπ s hs).symm⟩
+
+/-- A forest that joins everything to the four points, or a normal form for all triples. -/
+theorem forest_or_four (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
+    (hv : Even (Nat.card (G ⧸ D))) (hZ4 : Z.card = 4) {s : G ⧸ D} (hs : s ∈ Z)
+    (hedge : ∃ x ∈ Z, ∃ y ∈ Z, x ≠ y ∧ ∃ t, x ∈ tri a b D t ∧ y ∈ tri a b D t) :
+    (∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + 4 = Nat.card (G ⧸ D)) ∨
+    ∃ N : Normal (tri a b D) 4 4, Four (tri a b D) s (3 * Nat.card D) (nbrs a D).ncard Z N := by
+  have key := forest_or_part H hv (by rw [hZ4]; decide) hs
+  rw [hZ4] at key
+  refine key.imp id fun ⟨M, hM⟩ => ⟨M, ?_⟩
   have hm : 0 < Nat.card D := Nat.card_pos
   exact
     { card3 := H.tri_card
@@ -136,7 +149,7 @@ theorem forest_or_four (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
         convert h6
       mem := hs
       card4 := hZ4
-      same := fun z hz => (hπ z hz).trans (hπ s hs).symm
+      same := hM
       deg' := fun x => by convert H.deg_eq x
       codeg' := fun x y h => by
         have := H.codeg_le x y h
