@@ -168,7 +168,7 @@ lemma good (T : Two X f τ) (hX : X.Connected) : Good τ where
     obtain ⟨g, hg⟩ := exists_sym φ φ.injective a1 fun a b => (a2 a b).1
     exact ⟨g, by rw [hg]; exact a3⟩
   rot := T.rot
-  hex := Or.inr fun h i => (congrArg Prod.fst (T.hA (h, i)) :)
+  hex := Or.inr (Or.inl fun h i => (congrArg Prod.fst (T.hA (h, i)) :))
 
 omit [DecidableEq H] [Fintype H] [Fintype V] [DecidableEq V] in
 lemma f_mate (T : Two X f τ) (c : H → Bool) (x : H × Fin 6) : f (mate c x) ≠ f x := by

@@ -178,7 +178,7 @@ theorem Good.one_block (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h))
     have c2 := rr_count G.inv rd
     have c3 := finrank_AT_le (Rat2 (Bool × H × Bool)) G.inv G.ne rd
     have c4 := main_count hB G hP hn hne (fun b => red b = true)
-    have c5 := hB.card G hP hn
+    have c5 := hB.card G.toRot hP hn
     have c6 : (@Finset.filter _ rd (fun _ => Classical.propDecidable _) univ).card
         = (univ.filter rd).card := by congr
     rw [c6] at c3
@@ -275,7 +275,7 @@ theorem Good.exists_nc (G : Good τ) (hne : Nonempty H) (h2 : 2 ≤ finrank (Rat
       rintro g m hm rfl
       have h4 : (⟨g.act P, g.act_mem hP⟩ : GSol τ) ∈ N (g.σ m) := hk ▸ Submodule.mem_top
       exact h4 (g.act_nc.2 hm)
-    rcases G.hex with htr | hdb
+    rcases G.hex with htr | hdb | hact
     · obtain ⟨g, hg⟩ := htr h k
       exact key g h hh hg
     · -- some neighbour of `h` also has a solution that is not constant
@@ -307,6 +307,9 @@ theorem Good.exists_nc (G : Good τ) (hne : Nonempty H) (h2 : 2 ≤ finrank (Rat
         have h7 := g.app_comm (h, i)
         rw [hg, G.inv] at h7
         exact (congrArg Prod.fst h7).symm
+    · refine hact k (fun Q hQ => ?_) P hP h hh
+      have h8 : (⟨Q, hQ⟩ : GSol τ) ∈ N k := hk ▸ Submodule.mem_top
+      exact h8
   haveI : Nonempty (H × Bool) := ⟨(h₀, true)⟩
   by_contra hcon
   push Not at hcon
