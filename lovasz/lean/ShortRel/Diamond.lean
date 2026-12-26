@@ -2,7 +2,8 @@ import TheoremD.Main
 import HardCase.Switch
 
 /-! The forest of triples behind Theorem D (`TheoremD/Main.lean`, `core`), stated on its own. The proof
-is the one of `TheoremD.core` up to the point where the triples are switched. -/
+is the one of `TheoremD.core` up to the point where the triples are switched. The contracted set `Z`
+is one point or any set as in `TheoremD.Tight`. -/
 
 namespace ShortRel
 
@@ -14,8 +15,7 @@ universe u
 variable {G : Type u} [Group G] {a b r : G} {D : Subgroup G}
 
 theorem diamond_forest [Fintype G] (H : Setting a b r D) (Z : Finset (G ⧸ D))
-    (hZ : Z.card = 1 ∨ Z.card = 4 ∧ (inner a b D Z).Nonempty ∧
-      ∀ x ∈ Z, ∃ h : G, (h : G ⧸ D) = x ∧ ((h * a : G) : G ⧸ D) ∈ Z)
+    (hZ : Z.card = 1 ∨ Tight a b D Z)
     (hodd : Odd (Fintype.card (G ⧸ D) + 1 + Z.card)) :
     ∃ S : Finset G, HardCase.JoinsAll a b (Z : Set (G ⧸ D)) S ∧
       2 * S.card + Z.card = Nat.card (G ⧸ D) := by
@@ -38,7 +38,7 @@ theorem diamond_forest [Fintype G] (H : Setting a b r D) (Z : Finset (G ⧸ D))
   have hβ : ∀ h (f : W), β h f = f.1 (h * b * a : G) - f.1 (h : G) := fun _ _ => rfl
   obtain ⟨t, f₀, E, hf₀, hkE, hEf, hdim⟩ := exists_generic α β ev hev
   obtain ⟨S, hS1, hS2, hS3⟩ := exists_basis α β t
-  have hZne : Z.Nonempty := by rw [← Finset.card_pos]; omega
+  have hZne : Z.Nonempty := hZ.elim (fun h => Finset.card_pos.1 (by omega)) fun h => h.ne
   have hW := finrank_constOn Z hZne
   -- the kernel has dimension at most two
   have hk2 : finrank ℚ (LinearMap.ker (form α β t)) ≤ 2 := by
@@ -50,7 +50,7 @@ theorem diamond_forest [Fintype G] (H : Setting a b r D) (Z : Finset (G ⧸ D))
       have h2 := Submodule.finrank_le E
       omega
     have h3 : finrank ℚ (E.map W.subtype) = finrank ℚ E := Submodule.finrank_map_subtype_eq _ _
-    have h4 := H.rank_bound f₀.1 (E.map W.subtype) (by
+    have h4 := H.rank_bound_gen f₀.1 (E.map W.subtype) (by
         rintro _ ⟨g, hg, rfl⟩ h
         exact hEf g hg h) Z (by
         rintro _ ⟨g, hg, rfl⟩

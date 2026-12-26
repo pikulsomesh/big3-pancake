@@ -1,4 +1,4 @@
-import ShortRel.Main
+import ShortRel.Odd
 
 /-! The two families of `lovasz/SHORT_RELATIONS.md`: `aba` inverts `c(ab)c`, or commutes with it. -/
 
@@ -359,7 +359,7 @@ theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     · exact ⟨_, h.symm, (hZm _).2 ⟨i, Or.inr (Or.inr (Or.inr rfl))⟩⟩
     · exact ⟨_, h.symm, (hZm _).2 ⟨i, Or.inr (Or.inr (Or.inl (by
         rw [mul_assoc _ (φ a) (φ a), P'.I.a2, mul_one])))⟩⟩
-  obtain ⟨T, hT, hTc⟩ := diamond_forest S Z (Or.inr ⟨hZc, ⟨1, hin⟩, hnb⟩) (by
+  obtain ⟨T, hT, hTc⟩ := diamond_forest S Z (Or.inr (.of_four hZc ⟨1, hin⟩ hnb)) (by
     rw [hZc, ← Nat.card_eq_fintype_card, add_assoc]; exact hev.add_odd (by decide))
   rw [hZ] at hT
   have e := map_D (b := b) (c := c) φ
@@ -370,7 +370,8 @@ theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
 /-- `aba` commutes with `c(ab)c`, for a parity and an even number of points. -/
 theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2)
-    (hd : 64 ≤ degree a b c 4) :
+    (hd : 64 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
+      ∃ k : ℕ, Odd k ∧ (b * c) ^ k ∈ Subgroup.zpowers ((a * b * a * c) ^ 4)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have P := L.toPar
   have hq : Commute (turn a b c ^ 4) (a * b) := by
@@ -457,17 +458,34 @@ theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     rw [e]
     exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ hbD h1) hbD) hcD
   have ht' : t ^ (2 * 2) = 1 := ht
-  refine hamilton_large L (by decide) hq F P' (by omega) hev ?_ ?_
-  · intro i hi
+  have hA : ∀ i : ℕ, t ^ i ∈ D' → 4 ∣ i := by
+    intro i hi
     by_contra h
     obtain ⟨k, m, hk⟩ := exponent (Or.inl rfl) (i := i) h
     exact tA (by rw [← pow_exponent ht' hk]; exact Subgroup.pow_mem _ hi k)
-  · intro i hi
+  have hB : ∀ i : ℕ, φ a * t ^ i * φ a ∈ D' → 4 ∣ i := by
+    intro i hi
     by_contra h
     obtain ⟨k, m, hk⟩ := exponent (Or.inl rfl) (i := i) h
     have h1 := Subgroup.pow_mem _ hi k
     rw [conj_pow P'.I.a2, pow_exponent ht' hk] at h1
     exact tB h1
+  rcases hd with hd | ⟨hd, k, hk, hbc⟩
+  · exact hamilton_large L (by decide) hq F P' (by omega) hev hA hB
+  -- `c(aba)c = aba t²` commutes with `b`
+  have e : φ c * (φ a * φ b * φ a) * φ c = φ a * φ b * φ a * t ^ 2 := by
+    rw [htd, pow_two, turn]
+    calc φ c * (φ a * φ b * φ a) * φ c
+        = (φ a * φ b * φ a) * (φ a * φ b * φ a) * (φ c * (φ a * φ b * φ a) * φ c) := by
+          rw [P'.s2, one_mul]
+      _ = _ := by simp only [mul_assoc]
+  refine hamilton_odd L hq F P' hd hev' ?_ hk hbc hA hB
+  rw [e]
+  calc φ a * φ b * φ a * t ^ 2 * φ b = φ a * φ b * (φ a * φ a) * t ^ 2 := by
+        rw [mul_assoc _ (t ^ 2), k1]; simp only [mul_assoc]
+    _ = φ a * φ b * t ^ 2 := by rw [P'.I.a2, mul_one]
+    _ = φ b * (φ a * φ b * φ a * t ^ 2) := by
+        rw [P'.braid]; simp only [← mul_assoc, P'.I.b2, one_mul]
 
 /-! ### The statements -/
 
@@ -514,12 +532,14 @@ theorem hamilton_of_inverting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b =
   rw [h4, mul_assoc, h2, ← mul_assoc, h1, mul_assoc]
 
 /-- **Family 2.** `a, b, c` are distinct involutions that generate a finite group, `(ab)³ = 1`, and
-`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 64, the Cayley graph has a Hamilton cycle. -/
+`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 64, or degree at
+least 13 and there an odd power of `bc` is trivial, the Cayley graph has a Hamilton cycle. -/
 theorem hamilton_of_commuting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (hrel : Commute (a * b * a) (c * (a * b) * c))
-    (hd : 64 ≤ degree a b c 4) :
+    (hd : 64 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
+      ∃ k : ℕ, Odd k ∧ (b * c) ^ k ∈ Subgroup.zpowers ((a * b * a * c) ^ 4)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_ hd
   have P := L.toPar

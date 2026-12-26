@@ -21,15 +21,27 @@ lemma finrank_le_of_separating {V : Type*} [Fintype V] (E : Submodule ℚ (V →
 variable {G : Type u} [Group G] {a b r : G} {D : Subgroup G} [Fintype G]
 
 open Classical in
+/-- What `rank_bound_gen` needs about a contracted set `Z` with more than one point. Every point of
+`Z` has a neighbour in `Z`, and no set `K ⊇ Z` has too many disjoint sets `C` around it whose
+neighbours lie in `C ∪ K`. -/
+structure Tight (a b : G) (D : Subgroup G) (Z : Finset (G ⧸ D)) : Prop where
+  ne : Z.Nonempty
+  nb : ∀ x ∈ Z, ∃ h : G, (h : G ⧸ D) = x ∧ ((h * a : G) : G ⧸ D) ∈ Z
+  gap : ∀ (K : Finset (G ⧸ D)) (P : Finset (Finset (G ⧸ D))), Z ⊆ K → (∀ C ∈ P, C.Nonempty) →
+    (∀ C ∈ P, ∀ x ∈ C, x ∉ K) → (∀ C ∈ P, ∀ C' ∈ P, ∀ x, x ∈ C → x ∈ C' → C = C') →
+    (∀ C ∈ P, ∀ h : G, (h : G ⧸ D) ∈ C → ((h * a : G) : G ⧸ D) ∈ C ∨ ((h * a : G) : G ⧸ D) ∈ K) →
+    2 * Nat.card D * P.card + (inner a b D K).card ≤ Nat.card D * K.card →
+    P.card + Z.card ≤ K.card + 1
+
+open Classical in
 /-- The data left by the linear algebra: `E` consists of functions on points that are, on every
-triple, affine in `f₀`; `Z` is one point, or four points with a triple among them. -/
-theorem Setting.rank_bound (H : Setting a b r D) (f₀ : G ⧸ D → ℚ) (E : Submodule ℚ (G ⧸ D → ℚ))
+triple, affine in `f₀`; `Z` is one point, or a set as in `Tight`. -/
+theorem Setting.rank_bound_gen (H : Setting a b r D) (f₀ : G ⧸ D → ℚ) (E : Submodule ℚ (G ⧸ D → ℚ))
     (hE : ∀ g ∈ E, ∀ h : G,
       (f₀ (h * a : G) - f₀ (h : G)) * (g (h * b * a : G) - g (h : G))
         = (f₀ (h * b * a : G) - f₀ (h : G)) * (g (h * a : G) - g (h : G)))
     (Z : Finset (G ⧸ D)) (hZE : ∀ g ∈ E, ∀ x ∈ Z, ∀ y ∈ Z, g x = g y) (hf₀ : f₀ ∈ E)
-    (hZ : Z.card = 1 ∨ Z.card = 4 ∧ (inner a b D Z).Nonempty ∧
-      ∀ x ∈ Z, ∃ h : G, (h : G ⧸ D) = x ∧ ((h * a : G) : G ⧸ D) ∈ Z)
+    (hZ : Z.card = 1 ∨ Tight a b D Z)
     (hnc : ¬ ∀ x y, f₀ x = f₀ y) :
     finrank ℚ E ≤ 2 ∨
       finrank ℚ E + (Finset.univ.image f₀).card + Z.card ≤ Fintype.card (G ⧸ D) + 3 := by
@@ -444,20 +456,31 @@ theorem Setting.rank_bound (H : Setting a b r D) (f₀ : G ⧸ D → ℚ) (E : S
     rcases hy with rfl | rfl
     · exact (hK _ _).2 ⟨h2, rfl⟩
     · exact (hK _ _).2 ⟨h3, h4⟩
-  -- where `Z` sits when it has four points
-  have hZK : Z.card = 4 → ∃ k ∈ 𝒦, 4 ≤ (K k).card ∧ (inner a b D (K k)).Nonempty := by
-    intro h4
-    rcases hZ with h1 | ⟨-, ⟨g, hg⟩, hZn⟩
-    · omega
-    have hZR : ∀ x ∈ Z, x ∈ K (rep (g : G ⧸ D)) := fun x hx => by
-      obtain ⟨h, rfl, hh⟩ := hZn x hx
+  -- where `Z` sits when it has more than one point
+  have hZK : Tight a b D Z → ∃ k ∈ 𝒦, 2 ≤ (K k).card ∧ (𝒞K k).card + Z.card ≤ (K k).card + 1 := by
+    intro hT
+    obtain ⟨z, hz⟩ := hT.ne
+    have hZR : ∀ x ∈ Z, x ∈ K (rep z) := fun x hx => by
+      obtain ⟨h, rfl, hh⟩ := hT.nb x hx
       exact (hK _ _).2 ⟨(hR _).2 ⟨h, rfl, hZE f₀ hf₀ _ hh _ hx⟩,
-        hrep_eq _ _ fun g' hg' => hZE g' hg' _ hx _ (mem_inner.1 hg).1⟩
-    refine ⟨rep (g : G ⧸ D), Finset.mem_image_of_mem _
-      ((hK _ _).1 (hZR _ (mem_inner.1 hg).1)).1, h4 ▸ Finset.card_le_card hZR, g, ?_⟩
-    rw [mem_inner] at hg ⊢
-    exact ⟨hZR _ hg.1, hZR _ hg.2.1, hZR _ hg.2.2⟩
-  have hZc : Z.card = 1 ∨ Z.card = 4 := hZ.imp id And.left
+        hrep_eq _ _ fun g' hg' => hZE g' hg' _ hx _ hz⟩
+    refine ⟨rep z, Finset.mem_image_of_mem _ ((hK _ _).1 (hZR _ hz)).1, ?_, ?_⟩
+    · obtain ⟨h, rfl, hh⟩ := hT.nb z hz
+      rw [← Finset.card_pair (H.ne1 h)]
+      apply Finset.card_le_card
+      intro y hy
+      rw [Finset.mem_insert, Finset.mem_singleton] at hy
+      rcases hy with rfl | rfl
+      exacts [hZR _ hz, hZR _ hh]
+    · refine hT.gap (K (rep z)) (𝒞K (rep z)) hZR ?_ ?_ ?_ ?_ (hc1 _)
+      · intro C hC
+        obtain ⟨x, -, -, hxC⟩ := (h𝒞 C).1 ((h𝒞K _ _).1 hC).1
+        exact ⟨x, by rw [← hxC, hcomp]⟩
+      · exact fun C hC x hx hxK => hCR C ((h𝒞K _ _).1 hC).1 x hx ((hK _ _).1 hxK).1
+      · exact fun C hC C' hC' => hCdisj C ((h𝒞K _ _).1 hC).1 C' ((h𝒞K _ _).1 hC').1
+      · intro C hC h hh
+        have := hclosed C ((h𝒞K _ _).1 hC).1 h hh
+        rwa [((h𝒞K _ _).1 hC).2] at this
   by_cases hU : ∃ k ∈ 𝒦, 2 ≤ (K k).card ∧ U k = Finset.univ
   · -- one class only
     obtain ⟨k, hk, hk2, hUk⟩ := hU
@@ -483,12 +506,11 @@ theorem Setting.rank_bound (H : Setting a b r D) (f₀ : G ⧸ D → ℚ) (E : S
     rw [Finset.sum_singleton] at hsumR hsumC
     rw [Finset.card_singleton] at hdim
     have h3 := hd1 k
-    rcases hZc with hz | hz
+    rcases hZ with hz | hz
     · omega
     · obtain ⟨k', hk', h4, h5⟩ := hZK hz
       rw [h𝒦, Finset.mem_singleton] at hk'
       subst hk'
-      have := hd3 _ h5
       omega
   · push Not at hU
     have hterm : ∀ k ∈ 𝒦, 1 + (𝒞K k).card + (if 2 ≤ (K k).card then 1 else 0) ≤ (K k).card := by
@@ -504,15 +526,40 @@ theorem Setting.rank_bound (H : Setting a b r D) (f₀ : G ⧸ D → ℚ) (E : S
         = 𝒦.card + 𝒞.card + (𝒦.filter fun k => 2 ≤ (K k).card).card := by
       rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← hsumC, Finset.card_filter]
       simp
-    rcases hZc with hz | hz
+    rcases hZ with hz | hz
     · have := Finset.sum_le_sum hterm
       rw [hsplit, ← hsumR] at this
       omega
     · obtain ⟨k, hk, h4, h5⟩ := hZK hz
-      have := Finset.sum_lt_sum hterm ⟨k, hk, by
-        have := hd2 k (by omega) (hU k hk (by omega))
-        rw [ite_eq_left (by omega)]; omega⟩
-      rw [hsplit, ← hsumR] at this
+      have h6 := Finset.sum_le_sum fun k' (hk' : k' ∈ 𝒦.erase k) => hterm k' (Finset.mem_of_mem_erase hk')
+      rw [← Finset.add_sum_erase _ _ hk, ite_eq_left h4] at hsplit
+      rw [← Finset.add_sum_erase _ _ hk] at hsumR
       omega
+
+open Classical in
+/-- Four points with a triple among them. -/
+lemma Tight.of_four {Z : Finset (G ⧸ D)} (h4 : Z.card = 4) (hin : (inner a b D Z).Nonempty)
+    (hn : ∀ x ∈ Z, ∃ h : G, (h : G ⧸ D) = x ∧ ((h * a : G) : G ⧸ D) ∈ Z) : Tight a b D Z := by
+  obtain ⟨g, hg⟩ := hin
+  refine ⟨Finset.card_pos.1 (by omega), hn, fun K P hK _ _ _ _ hc => ?_⟩
+  have h1 : 0 < (inner a b D K).card := Finset.card_pos.2 ⟨g, by
+    rw [mem_inner] at hg ⊢; exact ⟨hK hg.1, hK hg.2.1, hK hg.2.2⟩⟩
+  have h2 := Finset.card_le_card hK
+  have h3 : 2 * P.card < K.card := Nat.lt_of_mul_lt_mul_left (a := Nat.card D) (by nlinarith)
+  omega
+
+open Classical in
+/-- The case of one point, or four points with a triple among them. -/
+theorem Setting.rank_bound (H : Setting a b r D) (f₀ : G ⧸ D → ℚ) (E : Submodule ℚ (G ⧸ D → ℚ))
+    (hE : ∀ g ∈ E, ∀ h : G,
+      (f₀ (h * a : G) - f₀ (h : G)) * (g (h * b * a : G) - g (h : G))
+        = (f₀ (h * b * a : G) - f₀ (h : G)) * (g (h * a : G) - g (h : G)))
+    (Z : Finset (G ⧸ D)) (hZE : ∀ g ∈ E, ∀ x ∈ Z, ∀ y ∈ Z, g x = g y) (hf₀ : f₀ ∈ E)
+    (hZ : Z.card = 1 ∨ Z.card = 4 ∧ (inner a b D Z).Nonempty ∧
+      ∀ x ∈ Z, ∃ h : G, (h : G ⧸ D) = x ∧ ((h * a : G) : G ⧸ D) ∈ Z)
+    (hnc : ¬ ∀ x y, f₀ x = f₀ y) :
+    finrank ℚ E ≤ 2 ∨
+      finrank ℚ E + (Finset.univ.image f₀).card + Z.card ≤ Fintype.card (G ⧸ D) + 3 := by
+  exact H.rank_bound_gen f₀ E hE Z hZE hf₀ (hZ.imp id fun h => Tight.of_four h.1 h.2.1 h.2.2) hnc
 
 end TheoremD
