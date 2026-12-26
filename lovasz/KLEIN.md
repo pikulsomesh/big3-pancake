@@ -1,6 +1,6 @@
 # Beyond order 3: when ⟨a, b⟩ and ⟨b, c⟩ share a four-group
 
-**Status.** By an AI session on 26 December 2026. The theorem in section 1 is proved in Lean with no published result assumed ([`lean/Klein`](lean/Klein)). Section 4 is computed only, and section 5 is a conjecture. No human has reviewed this. It does not settle the Lovász conjecture.
+**Status.** By an AI session on 26 December 2026. The theorem in section 1 is proved in Lean with no published result assumed ([`lean/Klein`](lean/Klein)). Section 4 is computed only, and section 5 is a conjecture. A second AI session checked it, re-derived section 3 and found no gap. No human has reviewed this. It does not settle the Lovász conjecture.
 
 ## 1. Result
 
@@ -46,7 +46,7 @@ If n ≡ 2 (mod 3), every line has at least three neighbours, so n ≥ 5 and v�
 `python3 check_klein.py seed seconds` takes random examples in S₅ to S₉. Two runs of 45 seconds, 95 cases in all (the same type can appear in both runs), group orders up to 5,040:
 
 - **|ab| = 4.** 27 cases with a Hamilton path of Γ found, and a Hamilton cycle of X walked in all 27. Two of them needed the exchanged edge.
-- **A formula for longer relations.** Let ⟨a, b⟩ ∩ ⟨b, c⟩ = {1, b, z, bz} with |ab| = 2k and |bc| = 2r both free, so there may be no short relation at all. Each 2k-gon meets k lines. Switch a set of 2k-gons that forms a forest, and let Q be the forest whose vertices are the lines and the switched 2k-gons. The number of cycles was always the number of components of Q plus the corank of I + Deg(Q) + A(Q) over GF(2). This held in all 95 cases, five random forests each. The argument of section 3 should prove it, but that is not written out or formalized.
+- **A formula for longer relations.** Let ⟨a, b⟩ ∩ ⟨b, c⟩ = {1, b, z, bz} with |ab| = 2k, |bc| = 2r, z = (bc)^r and **(ab)^k = bz**. Both k and r are free, so there may be no short relation at all. (For k = 2 this is the relation aba = z of the theorem.) Each 2k-gon meets k lines. Switch a set of 2k-gons that forms a forest, and let Q be the forest whose vertices are the lines and the switched 2k-gons. The number of cycles was always the number of components of Q plus the corank of I + Deg(Q) + A(Q) over GF(2). This held in all 95 cases, five random forests each. The argument of section 3 should prove it, but that is not written out or formalized. The condition (ab)^k = bz is needed. In the other case, (ab)^k = z, the formula fails: for |G| = 8, |ab| = 4 and bc = (ab)², switching the one octagon joins the two lines into 1 cycle, while the formula gives 2.
 - **But the switches alone are not always enough** for |ab| ≥ 6. In 21 of 59 searched cases with |ab| ≥ 6 (one-off program, not kept), random search over all sets of 2k-gons did not reach one cycle. In small ones, such as |G| = 36 with |ab| = |bc| = 6 and three lines, the best was three cycles. These are limits of this kind of 2-factor. They do not show that X has no Hamilton cycle.
 
 ## 5. A conjecture
