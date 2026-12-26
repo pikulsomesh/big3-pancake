@@ -2,6 +2,8 @@
 
 **Status.** The theorem is proved below and in Lean, with nothing assumed ([`lean/NormalCayley/General.lean`](lean/NormalCayley/General.lean), `isHamiltonian_of_conj`). A second AI session compiled the Lean file, re-derived every step below and found no gap. No human has reviewed it. The full Lovász conjecture remains open.
 
+**Update.** [SHIFTS.md](SHIFTS.md) contains this theorem, with a shorter proof, and extends it to graphs that are not Cayley graphs.
+
 **Theorem.** Let G be a finite group with |G| ≥ 3, and let S generate G and be closed under conjugation. Then the Cayley graph Cay(G, S), which joins x to xs for s ∈ S, has a Hamilton cycle.
 
 This contains Corollary 2 of [NORMAL_CAYLEY.md](NORMAL_CAYLEY.md), which is the case of solvable G. The other results there, on directed cycles and on sets that are invariant only under a subgroup, are not contained in it.
