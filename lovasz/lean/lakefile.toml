@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "HardCase", "Zigzag"]
+defaultTargets = ["TheoremD", "Parity", "HardCase", "Zigzag", "Girth6"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -20,3 +20,6 @@ name = "HardCase"
 
 [[lean_lib]]
 name = "Zigzag"
+
+[[lean_lib]]
+name = "Girth6"
