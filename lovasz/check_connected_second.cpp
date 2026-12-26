@@ -1,4 +1,4 @@
-// Second test of CONNECTED.md, section 6: reroutes of random separating rings. Arguments: max order, seconds, seed, flag for the flow test, rings per group, min order.
+// Second test of CONNECTED.md, section 6: reroutes of random separating rings. Arguments: max group order, seconds, seed, most hexagons for the flow test, rings per group, fewest hexagons.
 #include <bits/stdc++.h>
 using namespace std;typedef vector<unsigned char>P;mt19937 R;int rnd(int n){return R()%n;}
 P mul(const P&x,const P&y){P z(x.size());for(size_t i=0;i<x.size();i++)z[i]=x[y[i]];return z;}
