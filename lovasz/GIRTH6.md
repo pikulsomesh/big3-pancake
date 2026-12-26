@@ -1,6 +1,6 @@
 # Cubic vertex-transitive graphs of girth 6
 
-**Status.** A written proof with computer checks (section 7), by an AI session on 26 December 2026. A second AI session re-derived it, including the later parts that give Hamilton cycles, and found no gap, taking the cited theorems as given. Section 6 has since been replaced by a shorter argument, found by a third AI session while proving the theorems in Lean ([`lean/Girth6`](lean/Girth6/README.md)). The Lean proof of Theorem 2 assumes no published result. The Lean proof of Theorem 1 assumes only the classification of Potočnik and Vidali, as an explicit hypothesis; it treats type (b) by the method of sections 3 to 6 and does not need Payan and Sakarovitch. No human has reviewed any of it, including the Lean statements. The written proof of Theorem 1 uses two published results, listed in section 8. The full Lovász conjecture remains open. For other girths see [GIRTH_OTHER.md](GIRTH_OTHER.md).
+**Status.** A written proof with computer checks (section 8), by an AI session on 26 December 2026. A second AI session re-derived it, including the later parts that give Hamilton cycles, and found no gap, taking the cited theorems as given. Section 6 has since been replaced by a shorter argument, found by a third AI session while proving the theorems in Lean ([`lean/Girth6`](lean/Girth6/README.md)). The Lean proof of Theorem 2 assumes no published result. The Lean proof of Theorem 1 assumes only the classification of Potočnik and Vidali, as an explicit hypothesis. Section 7 follows that proof. Its Hamilton *cycles* on surfaces that are not orientable are newer: they are not in the Lean proof and **have not been checked independently yet**. No human has reviewed any of it, including the Lean statements. The written proof of Theorem 1 uses one published result, listed in section 9. The full Lovász conjecture remains open. For other girths see [GIRTH_OTHER.md](GIRTH_OTHER.md).
 
 ## 1. Result
 
@@ -11,7 +11,7 @@
 | type | description | Hamilton path |
 |---|---|---|
 | (a) | skeleton of a {6,3} map on the torus | section 2, elementary |
-| (b) | truncation of an arc-transitive map of type {3, ℓ}, ℓ ≥ 7 | section 2, the method of Glover and Marušič |
+| (b) | truncation of an arc-transitive map of type {3, ℓ}, ℓ ≥ 7 | **Theorem 3**, section 7 |
 | (c) | truncation of a 6-regular graph with respect to an arc-transitive dihedral scheme | **Theorem 2**, sections 3 to 6 |
 | (d) | the Desargues graph | known Hamilton cycle |
 
@@ -26,27 +26,11 @@ The assumption that X has girth 6 is not used in the proof. Theorem 2 does not n
 
 **Remark (parity).** If X is bipartite, the number of cycles in section 3 has the same parity for all choices: follow each cycle two edges at a time, as a permutation of one colour class; changing one hexagon multiplies it by a 3-cycle, which is even. So the outcome in part 2 can be read off from any single choice: an odd number of cycles means that some choice gives a Hamilton cycle, and an even number means that no choice does.
 
-## 2. Types (a), (b), (d)
+**Theorem 3.** Let X be the truncation of an arc-transitive triangulation of a closed surface with n triangles, of type (b). Then X has a Hamilton path. If the surface is not orientable, or n ≡ 2 (mod 4), X has a Hamilton cycle.
+
+## 2. Types (a) and (d)
 
 **(a)** X is the hexagonal tiling of the plane divided by a lattice of translations. Take one of its three zigzag directions. The zigzag lines become disjoint cycles C₀, …, C_{r−1} that cover all vertices. Along each cycle the vertices alternate between *left* ones, whose third edge goes to the previous cycle, and *right* ones, whose third edge goes to the next cycle (indices mod r). Start at a left vertex of C₀, go once around and stop at a right neighbour of the start. Its third edge leads to a left vertex of C₁. Repeat up to C_{r−1}. This is a Hamilton path.
-
-**(b)** Let M be the triangulation and Y its dual cubic graph (vertices are the triangles). The vertices of X are the arcs of M. Each lies on one *vertex cycle* of length ℓ ≥ 7 and on two hexagons, namely the triangles on both sides of its edge.
-
-*Y is simple.* Y is edge-transitive, so all edges have the same multiplicity. This rules out loops and double edges. A triple edge gives a map with 2 triangles, hence 6 arcs, against ℓ ≥ 7.
-
-*Y is cyclically 4-edge-connected*, by the following lemma.
-
-**Lemma 0.** In a connected simple cubic edge-transitive graph Y, no set of at most 3 edges separates two parts that both have at least 2 vertices, and no set of at most 2 edges separates Y at all.
-
-*Proof.* Let δ(A) be the number of edges leaving A. If the edge-connectivity k is at most 2, let A be a smallest nonempty set with δ(A) = k. If k = 3, suppose there is A with δ(A) = 3 and |A|, |Aᶜ| ≥ 2, and take a smallest one. In both cases 2|A| ≤ |V(Y)|. Let B ≠ A be an image of A under an automorphism with C = A ∩ B nonempty. We have δ(C) + δ(A∪B) ≤ 2k and δ(A∖B) + δ(B∖A) ≤ 2k, and every term is at least k (note that A ∪ B is not everything, as |(A∪B)ᶜ| ≥ |C|). So C and A∖B are smaller sets with δ = k. For k ≤ 2 this contradicts the choice of A. For k = 3 it does if |C| ≥ 2 or |A∖B| ≥ 2. Otherwise |A| = 2, but then δ(A) ≥ 4. So images of A are equal or disjoint, and an edge leaving A lies inside no image of A. By edge-transitivity no edge lies inside A, so δ(A) = 3|A|. This is at least 3 for k ≤ 2 and at least 6 for k = 3, a contradiction. ∎
-
-*Forests.* By Payan and Sakarovitch there is a set S of vertices of Y with one of these properties (for Y = K₄ take two adjacent vertices, the second case):
-
-- S induces a tree and its complement is independent;
-- S induces a tree and its complement spans exactly one edge;
-- S induces a forest with two components and its complement is independent.
-
-Take the sum mod 2 of the hexagons in S. Two hexagons of S share an edge exactly when they are adjacent in the forest, so the sum is one cycle for each component. A vertex of X is missed exactly when both hexagons at it are outside S. So in the first case we get a Hamilton cycle, and in the third two disjoint cycles covering X, hence a Hamilton path. In the second case one cycle misses just two vertices u, u′, which are adjacent. The other neighbours of u are on the cycle. Start at u′, go to u, then to the cycle and around it. ∎
 
 **(d)** The Desargues graph is the generalised Petersen graph G(10, 3), whose Hamilton cycle is well known.
 
@@ -150,7 +134,7 @@ Let C be a cycle of X, f ∈ Λ the set of its links, and O and E the numbers of
 
 > b = n/p ≤ n/4.
 
-**Step 2: at least 6 links leave every proper nonempty set of hexagons.** Let k be the smallest number of links leaving such a set, and A a smallest set with k links leaving. As the complement has the same number, 2|A| ≤ n. As in Lemma 0, if an image B ≠ A of A under G met A, then A ∩ B would be a smaller such set. So the images of A are equal or disjoint, and a link leaving A lies inside no image of A. By transitivity on links, no link lies inside A. So k = 6|A| ≥ 6.
+**Step 2: at least 6 links leave every proper nonempty set of hexagons.** Let k be the smallest number of links leaving such a set, and A a smallest set with k links leaving. As the complement has the same number, 2|A| ≤ n. Write δ for the number of links leaving a set. Suppose an image B ≠ A of A under G meets A. Then δ(A∩B) + δ(A∪B) ≤ 2k. Both sets are nonempty and proper, as |(A∪B)ᶜ| ≥ |A∩B|, so both terms are k, and A ∩ B is a smaller such set, a contradiction. So the images of A are equal or disjoint, and a link leaving A lies inside no image of A. By transitivity on links, no link lies inside A. So k = 6|A| ≥ 6.
 
 **Step 3: a cut inequality.** Suppose b ≥ 2. If some link joined two hexagons of the same block, all links would, by transitivity, and there would be one block, as Δ is connected. So every link joins different blocks. Colour each block red or blue, and let T be the set of red hexagons. Put V_T = ⊕_{h∈T} V_h and M_T = M ∩ V_T, so dim M_T = 2|T|. By Lemma 5,
 
@@ -170,7 +154,31 @@ Let c be the number of links between red and blue, and m the number of one-colou
 
 a contradiction. So there is only one block, and Theorem 2 is proved. ∎
 
-## 7. Computer checks
+## 7. Type (b): two hexagons at each vertex
+
+Let X be as in Theorem 3. A vertex u of X is an arc of the triangulation. It lies on two hexagons, the triangles on both sides of its edge, and on one *vertex cycle* of length ℓ ≥ 7. One edge at u, to the reverse arc u′, lies on both hexagons; call it a **double edge**. Each of the other two edges at u lies on the vertex cycle and on one hexagon. Around a hexagon, double edges and vertex-cycle edges alternate. Let G be a group of automorphisms of the triangulation that is transitive on arcs.
+
+**Splitting.** Replace each vertex u by two copies (u, h), (u, h̄), one for each hexagon at u, and join them by a link. Give each hexagon h its own six edges, between the copies (·, h). This is a connected cubic graph X̂ with n disjoint hexagons, whose other edges are the links, as in section 3. No link joins two vertices of the same hexagon. In each hexagon let a consist of the double edges and b of the vertex-cycle edges.
+
+G acts on X̂. It is transitive on links, but it may have two orbits on the ends of links; each orbit then contains one end of every link. We check what sections 3 to 6 need.
+
+- *Property (1).* If G is transitive on the ends of links, (1) holds as before. Otherwise either G is transitive on hexagons, each hexagon has three ends in each orbit, and its stabiliser is transitive on these three; or there are two orbits of hexagons, and the stabiliser of a hexagon is transitive on its six ends. In all cases the stabiliser acts on h as a group of order divisible by 3 in the dihedral group of order 12, so it contains the rotations of order 3.
+- *Every hexagon is active* (section 5). This is clear if G is transitive on hexagons. If there are two orbits, every link joins one to the other. Suppose all f ∈ N are constant on the hexagons of one orbit. Let k be in the other one. The links at the two ends of a double edge of k go to the same hexagon, so f takes the same value on both. So f restricted to k lies in L(∞) as well as in L(t_k), and L(∞) ∩ L(t_k) = 0. So f is constant on k too, hence constant, and κ = 1.
+- *Blocks* may have different sizes, but step 1 of section 6 holds for each of them, so b ≤ n/4. Steps 2 to 4 use only that G is transitive on links. Lemmas 1 to 6 do not use G, except for the equal size of blocks, where Lemma 4 becomes dim Z_D = 2|D|.
+
+So some choice σ in X̂ has c(σ) ≤ 2, and c(σ) = 1 if X̂ is not bipartite.
+
+**Back to X.** Contract the links. Consider a double edge uu′ with hexagons h, h̄. If exactly one of them has the choice a, or if both have b, then each of u and u′ has two different chosen edges at it. If both have a, the copies of u and u′ form a 4-cycle of the 2-factor, which contracts to the single edge uu′. So the cycles of σ become disjoint cycles of X and single edges, which together cover X.
+
+- One cycle: this is a Hamilton cycle, as X is not a single edge.
+- Two cycles, neither a single edge: an edge joins them, which gives a Hamilton path.
+- One cycle and one edge uu′: the other neighbours of u are on the cycle. Start at u′, go to u, then to the cycle and around it. Again a Hamilton path. (Two single edges would give only 4 vertices.)
+
+**When X̂ is bipartite.** A proper 2-colouring of X̂ alternates around each hexagon and changes along links. Orient each hexagon so that its double edges go from colour 1 to colour 2. The two hexagons at a double edge uu′ then use it in opposite directions, because u has different colours in them. So the triangles are coherently oriented. Conversely a coherent orientation gives a 2-colouring. So **X̂ is bipartite if and only if the surface is orientable**. On a surface that is not orientable we get c(σ) = 1, a Hamilton cycle.
+
+If the surface is orientable, the parity of c(σ) does not depend on σ, by the Remark in section 1. The choice b everywhere gives the vertex cycles, so c(σ) ≡ v, the number of vertices of the triangulation. As v − 3n/2 + n = 2 − 2g, we have v ≡ n/2 (mod 2). So for n ≡ 2 (mod 4) the number of cycles is odd, and the least one is 1. This proves Theorem 3, and with it Theorem 1. ∎
+
+## 8. Computer checks
 
 They check the steps and do not replace a reader.
 
@@ -178,6 +186,7 @@ They check the steps and do not replace a reader.
 |---|---|---|
 | Theorem 2 itself: random Cay(⟨x, c⟩; x, c) with x⁶ = c² = 1 and graphs on cosets of ⟨r⟩ in ⟨x, r, c⟩ with ⟨x, r⟩ dihedral of order 12 and rc = cr; no cycle shorter than 6 | `check_girth6_graphs.py` | 14,721 graphs up to 864 vertices (repeats possible). All 4,304 that are not bipartite: one cycle reached. All 10,417 bipartite ones: one or two. An earlier run of 12,361 graphs up to 2,304 vertices: at most two |
 | Sections 4 and 5 without any symmetry: min c(σ) = κ, linking is symmetric, dim Z_D = 2\|D\|, z_D depends only on t_D, Lemma 5, Lemma 6, and the cut inequality for every colouring of the blocks | `check_girth6_lemmas.py` | more than a million random systems of 2 to 6 hexagons; tens of thousands with every hexagon active. Lemma 6: 798 systems with one block, all bipartite. With several blocks, systems that are not bipartite do occur, so symmetry is needed |
+| Theorem 3: truncations of random regular triangulations of type {3, ℓ}, ℓ ≥ 7, from permutation groups; search in X̂ | `check_girth6_triangulations.py` | 13,040 graphs up to 1,440 vertices (repeats possible). All 6,998 on surfaces that are not orientable: one cycle. All 6,042 on orientable surfaces: two cycles. All had n ≡ 0 (mod 4) |
 
 For the first version (paths), the second session wrote its own code, without reading ours: over 200 graphs of girth 6 with up to 1,500 vertices, including graphs where two links join the same pair of hexagons, and 1.4 million random hexagon systems, 128,000 of them active with κ ≥ 3. No failure. For the present version it tested 172 different graphs of type (c) up to 720 vertices, 23 of them of that kind: all 72 that are not bipartite reached one cycle, and in the 100 bipartite ones the parity never varied and decided the outcome.
 
@@ -185,16 +194,17 @@ Our lemma check works over GF(2¹⁶) with random values in place of variables. 
 
     python3 check_girth6_graphs.py 1 60     # seed, seconds
     python3 check_girth6_lemmas.py 1 60
+    python3 check_girth6_triangulations.py 1 60
 
-## 8. What is used, and prior work
+## 9. What is used, and prior work
 
-**Used without proof:** the classification of Potočnik and Vidali (read through a page-reading tool, including its Theorem 1); Payan and Sakarovitch 1975, as quoted in [Glover and Marušič](https://arxiv.org/pdf/math/0508647), Proposition 3.2 (we did not see the original). Both are needed for Theorem 1 only. Section 6 needs no published result.
+**Used without proof:** the classification of Potočnik and Vidali (read through a page-reading tool, including its Theorem 1). Nothing else is needed, and Theorems 2 and 3 need no published result.
 
-**Known before.** Type (a): Hamilton cycles in torus maps of this kind have been studied for a long time, and these graphs are Cayley graphs of generalised dihedral groups. Type (b): Glover and Marušič proved it for Cayley graphs of (2, s, 3)-groups. The argument in section 2 is theirs; it needs only the triangulation, so it also covers graphs that are not Cayley graphs. Cubic Cayley graphs of girth at most 6: Aboomahigir and Nedela ([2019](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034)). According to the second session, which read it through a page-reading tool, it lists a² = b⁶ = 1 as undecided, with no path result.
+**Known before.** Type (a): Hamilton cycles in torus maps of this kind have been studied for a long time, and these graphs are Cayley graphs of generalised dihedral groups. Type (b): Glover and Marušič proved it for Cayley graphs of (2, s, 3)-groups. Their method, with a theorem of Payan and Sakarovitch on forests in cubic graphs, also gives the Hamilton paths of Theorem 3 and the cycles for n ≡ 2 (mod 4); an earlier version of this page did it that way. For the Cayley graphs with n ≡ 0 (mod 4), [ZIGZAG.md](ZIGZAG.md) goes further. Cubic Cayley graphs of girth at most 6: Aboomahigir and Nedela ([2019](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034)). According to the second session, which read it through a page-reading tool, it lists a² = b⁶ = 1 as undecided, with no path result.
 
 **Not found** in a short search: a proof for type (c), or Theorem 1 as a whole. The structure in section 5 is close to the theory of linear matroid and delta-matroid parity (Lovász; Geelen, Iwata, Murota). An expert may recognise it. Do not call the result new before someone has checked.
 
-## 9. Still open
+## 10. Still open
 
-- A Hamilton cycle for bipartite X of type (c) when the number of cycles is even. No choice of the kind used here can give one. In type (b), a Hamilton cycle when the number of triangles is divisible by 4.
+- A Hamilton cycle for bipartite X of type (c) when the number of cycles is even. No choice of the kind used here can give one. In type (b), a Hamilton cycle when the surface is orientable and n ≡ 0 (mod 4); part of this is known, see section 9.
 - Other girths, and longer even cycles in place of hexagons: see [GIRTH_OTHER.md](GIRTH_OTHER.md).
