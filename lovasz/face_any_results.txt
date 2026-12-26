@@ -1,0 +1,44 @@
+face not used: 80
+F0_40 v=120 d=80 mu=2: random 8789 runs 0 fail (Q1 off 5792, Q2 off 7296); nbhd 8789 runs 0 fail (Q1 off 6820, Q2 off 7142); greedy 8789 runs 0 fail (Q1 off 2883, Q2 off 7007); near-greedy 8789 runs 0 fail (Q1 off 2918, Q2 off 7088); clique+ 8789 runs 0 fail (Q1 off 6211, Q2 off 7039);
+face not used: 84
+F0_42 v=126 d=84 mu=2: random 7614 runs 0 fail (Q1 off 4878, Q2 off 6340); nbhd 7614 runs 0 fail (Q1 off 5862, Q2 off 6202); greedy 7614 runs 0 fail (Q1 off 1797, Q2 off 6179); near-greedy 7613 runs 0 fail (Q1 off 1917, Q2 off 6159); clique+ 7613 runs 0 fail (Q1 off 5417, Q2 off 6212);
+face not used: 12
+F0_6 v=18 d=12 mu=2: random 696791 runs 0 fail (Q1 off 480256, Q2 off 601247); nbhd 696791 runs 0 fail (Q1 off 544344, Q2 off 598965); greedy 696790 runs 0 fail (Q1 off 184969, Q2 off 619216); near-greedy 696790 runs 0 fail (Q1 off 217871, Q2 off 619588); clique+ 696790 runs 0 fail (Q1 off 451054, Q2 off 619214);
+face not used: 20
+F0_10 v=30 d=20 mu=2: random 265558 runs 0 fail (Q1 off 187072, Q2 off 224219); nbhd 265558 runs 0 fail (Q1 off 207907, Q2 off 219194); greedy 265558 runs 0 fail (Q1 off 152625, Q2 off 212734); near-greedy 265558 runs 0 fail (Q1 off 152859, Q2 off 214437); clique+ 265558 runs 0 fail (Q1 off 194645, Q2 off 212669);
+face not used: 80
+F2_20 v=120 d=80 mu=2: random 11340 runs 0 fail (Q1 off 7420, Q2 off 9372); nbhd 11340 runs 0 fail (Q1 off 8818, Q2 off 9231); greedy 11340 runs 0 fail (Q1 off 3743, Q2 off 9041); near-greedy 11340 runs 0 fail (Q1 off 3781, Q2 off 9109); clique+ 11339 runs 0 fail (Q1 off 8034, Q2 off 9093);
+face not used: 96
+F2_24 v=144 d=96 mu=2: random 6780 runs 0 fail (Q1 off 4261, Q2 off 5617); nbhd 6780 runs 0 fail (Q1 off 5195, Q2 off 5437); greedy 6779 runs 0 fail (Q1 off 1228, Q2 off 5421); near-greedy 6779 runs 0 fail (Q1 off 1439, Q2 off 5433); clique+ 6779 runs 0 fail (Q1 off 4768, Q2 off 5405);
+F1_3 v=486 d=12 mu=2: face 1 runs 0 fail (Q1 off 0, Q2 off 1); random 178 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 178 runs 0 fail (Q1 off 62, Q2 off 84); greedy 177 runs 0 fail (Q1 off 0, Q2 off 161); near-greedy 177 runs 0 fail (Q1 off 36, Q2 off 161); clique+ 177 runs 0 fail (Q1 off 38, Q2 off 146);
+F1_4 v=1536 d=16 mu=2: face 1 runs 0 fail (Q1 off 0, Q2 off 1); random 6 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 6 runs 0 fail (Q1 off 4, Q2 off 1); greedy 5 runs 0 fail (Q1 off 0, Q2 off 5); near-greedy 5 runs 0 fail (Q1 off 0, Q2 off 5); clique+ 5 runs 0 fail (Q1 off 0, Q2 off 4);
+face not used: 12
+F2_3 v=18 d=12 mu=2: random 1285981 runs 0 fail (Q1 off 886091, Q2 off 1109354); nbhd 1285981 runs 0 fail (Q1 off 1004589, Q2 off 1105067); greedy 1285981 runs 0 fail (Q1 off 341693, Q2 off 1142749); near-greedy 1285981 runs 0 fail (Q1 off 401826, Q2 off 1142862); clique+ 1285981 runs 0 fail (Q1 off 832856, Q2 off 1143215);
+face not used: 8
+F4_4 v=64 d=12 mu=2: random 74428 runs 0 fail (Q1 off 2112, Q2 off 12192); nbhd 74428 runs 0 fail (Q1 off 28734, Q2 off 33280); greedy 74428 runs 0 fail (Q1 off 0, Q2 off 66244); near-greedy 74427 runs 0 fail (Q1 off 0, Q2 off 66078); clique+ 74427 runs 0 fail (Q1 off 6066, Q2 off 59228);
+face not used: 24
+F2_6 v=36 d=24 mu=2: random 333120 runs 0 fail (Q1 off 235883, Q2 off 289591); nbhd 333119 runs 0 fail (Q1 off 260535, Q2 off 284975); greedy 333119 runs 0 fail (Q1 off 132511, Q2 off 277758); near-greedy 333119 runs 0 fail (Q1 off 142862, Q2 off 279660); clique+ 333119 runs 0 fail (Q1 off 235013, Q2 off 277731);
+v odd
+v odd
+v odd
+face not used: 36
+F4_18 v=1296 d=54 mu=2: random 13 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 13 runs 0 fail (Q1 off 9, Q2 off 3); greedy 13 runs 0 fail (Q1 off 0, Q2 off 10); near-greedy 12 runs 0 fail (Q1 off 0, Q2 off 10); clique+ 12 runs 0 fail (Q1 off 0, Q2 off 11);
+v odd
+v odd
+v odd
+face not used: 24
+P23_6 v=276 d=22 mu=2: random 1601 runs 0 fail (Q1 off 0, Q2 off 3); nbhd 1600 runs 0 fail (Q1 off 612, Q2 off 710); greedy 1600 runs 0 fail (Q1 off 0, Q2 off 1268); near-greedy 1600 runs 0 fail (Q1 off 0, Q2 off 1288); clique+ 1600 runs 0 fail (Q1 off 0, Q2 off 882);
+face not used: 16
+F4_8 v=256 d=24 mu=2: random 1978 runs 0 fail (Q1 off 0, Q2 off 31); nbhd 1977 runs 0 fail (Q1 off 736, Q2 off 889); greedy 1977 runs 0 fail (Q1 off 0, Q2 off 1613); near-greedy 1977 runs 0 fail (Q1 off 0, Q2 off 1628); clique+ 1977 runs 0 fail (Q1 off 0, Q2 off 1398);
+face not used: 38
+P37_5 v=666 d=38 mu=2: random 110 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 110 runs 0 fail (Q1 off 46, Q2 off 45); greedy 110 runs 0 fail (Q1 off 0, Q2 off 89); near-greedy 109 runs 0 fail (Q1 off 0, Q2 off 84); clique+ 109 runs 0 fail (Q1 off 0, Q2 off 28);
+face not used: 22
+P43_33 v=946 d=42 mu=2: random 20 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 20 runs 0 fail (Q1 off 6, Q2 off 10); greedy 19 runs 0 fail (Q1 off 0, Q2 off 13); near-greedy 19 runs 0 fail (Q1 off 0, Q2 off 14); clique+ 19 runs 0 fail (Q1 off 0, Q2 off 0);
+face not used: 44
+P43_32 v=946 d=42 mu=2: random 20 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 20 runs 0 fail (Q1 off 4, Q2 off 8); greedy 20 runs 0 fail (Q1 off 0, Q2 off 14); near-greedy 20 runs 0 fail (Q1 off 0, Q2 off 12); clique+ 19 runs 0 fail (Q1 off 0, Q2 off 3);
+face not used: 44
+P43_31 v=946 d=42 mu=2: random 21 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 20 runs 0 fail (Q1 off 6, Q2 off 7); greedy 20 runs 0 fail (Q1 off 0, Q2 off 18); near-greedy 20 runs 0 fail (Q1 off 0, Q2 off 19); clique+ 20 runs 0 fail (Q1 off 0, Q2 off 4);
+face not used: 48
+P47_14 v=1128 d=46 mu=2: random 12 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 12 runs 0 fail (Q1 off 6, Q2 off 3); greedy 12 runs 0 fail (Q1 off 0, Q2 off 5); near-greedy 12 runs 0 fail (Q1 off 0, Q2 off 7); clique+ 11 runs 0 fail (Q1 off 0, Q2 off 0);
+face not used: 48
+F4_24 v=2304 d=72 mu=2: random 3 runs 0 fail (Q1 off 0, Q2 off 0); nbhd 3 runs 0 fail (Q1 off 1, Q2 off 2); greedy 3 runs 0 fail (Q1 off 0, Q2 off 3); near-greedy 3 runs 0 fail (Q1 off 0, Q2 off 3); clique+ 3 runs 0 fail (Q1 off 0, Q2 off 3);

@@ -16,3 +16,8 @@ The folder `/tmp/sh` is written into `graphs.g`.
 
     echo 'Read("fixing.g"); run(12,12,20000,"g_12.txt"); QUIT;' > r.g; gap -q r.g
     g++ -O2 -o ham ham.cpp && ./ham < g_12.txt   # every edge at vertex 0 on a Hamilton cycle?
+
+**Section 5, the stuck situation.** For each degree, and then for each of the four cases left:
+
+    echo 'run(15,3000,250); QUIT;' > b.g; gap -q stuck.g b.g          # degree, group order, class size
+    echo 'one(15,28,15,2); QUIT;' > e.g; gap -q two_orbits.g e.g      # degree, group number, class size, order
