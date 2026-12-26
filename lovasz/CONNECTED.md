@@ -140,7 +140,7 @@ If every gap has an arm, the argument of Proposition 9 shows that all arms are s
 
 1. A cycle of two arms in one gap while another gap has no arm (Proposition 9). Such a cycle is cut off from all untouched hexagons.
 2. The case that every gap has an arm. Then the untouched hexagons connect all cycles, but the directions are consistent, and one needs an odd number of cycles.
-3. Groups that violate (S). They satisfy one of finitely many relations, on top of (ab)³ = 1, but the groups with a given one need not be finite in number.
+3. Groups that violate (S). They satisfy one of finitely many relations, on top of (ab)³ = 1, but the groups with a given one need not be finite in number. [SHORT_RELATIONS.md](SHORT_RELATIONS.md) goes through them: three infinite families remain, two of them settled except for small point degrees.
 4. A ring through all hexagons.
 5. R here is not known to be a shortest ring.
 

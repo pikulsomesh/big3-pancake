@@ -1,0 +1,23 @@
+# Lean proofs: a power of abac that commutes with ab
+
+Theorems 1 to 3 of [`../../SHORT_RELATIONS.md`](../../SHORT_RELATIONS.md). Nothing published is assumed.
+
+| result | Lean | file |
+|---|---|---|
+| Theorem 1 (lifting the loop) | `ShortRel.hamilton_of_quotient` | `Loop.lean` |
+| Theorem 2 (aba inverts c(ab)c) | `ShortRel.hamilton_of_inverting` | `Final.lean` |
+| Theorem 3 (aba commutes with c(ab)c) | `ShortRel.hamilton_of_commuting` | `Final.lean` |
+
+Definitions to read besides mathlib's own:
+
+| definition | file | meaning |
+|---|---|---|
+| `big a b c q` | `Main.lean` | the subgroup ⟨b, c, (abac)^q⟩; its cosets are the points of the quotient by (abac)^q |
+| `degree a b c q` | `Main.lean` | the number of cosets x·a·⟨b, c, (abac)^q⟩ with x ∈ ⟨b, c⟩ |
+| `Loop`, `turn`, `loopPoints`, `JoinsAll` | `HardCase` | see [its page](../HardCase/README.md); used only in Theorem 1 |
+
+Other files: `Lift.lean` lifts a forest of triples from a quotient whose kernel is inverted by a and b. `Diamond.lean` states the forest behind Theorem D on its own; its proof is copied from `TheoremD.core`.
+
+Not in Lean: the table of relations in section 2, the remark that the families reach every degree, and all of section 5, which is open.
+
+Checks: Lean 4.35.0, mathlib commit `56a005855`. No `sorry`; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` accepts the five files. They were compiled by calling `lean` directly, not through `lake`.

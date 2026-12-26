@@ -344,3 +344,7 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : âˆ€ t âˆ
 | `Peeling/Examples.lean` | three starting sets, checked by the kernel | Theorem 4 |
 
 `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`).
+
+## A power of abac that commutes with ab (`ShortRel`)
+
+`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, or commutes with it, outside small point degrees. See [`ShortRel/README.md`](ShortRel/README.md).
