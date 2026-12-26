@@ -1,6 +1,6 @@
 # A case of the Lovász conjecture: three involutions, two with product of order 3
 
-**Status.** A written proof with computer checks of its steps (section 8). Written by an AI session. A second AI session re-derived sections 2 to 7 by hand and found no gap, taking the cited theorems as given. No human has reviewed it yet. The full Lovász conjecture remains open, and this does not settle it.
+**Status.** A written proof with computer checks of its steps (section 8). Written by an AI session. A second AI session re-derived sections 2 to 7 by hand and found no gap, taking the cited theorems as given. No human has reviewed it yet. The theorem also has a Lean proof, by a shorter argument: [SYMMETRY.md](SYMMETRY.md), [lean/PathTheorem](lean/PathTheorem). The full Lovász conjecture remains open, and this does not settle it.
 
 ## 1. Result
 
@@ -56,7 +56,7 @@ d = 1 cannot occur. From here on **d ≥ 6**, so **μ ≤ m/3**.
 
 ## 5. The min-max formula and the accounting identity
 
-**Theorem (Lovász 1980, graphic case; see Szigeti, *On the graphic matroid parity problem*, J. Combin. Theory Ser. B, 2003, and Schrijver, *Combinatorial Optimization*, Cor. 43.2c).** This is the version for graphic matroids, where vertex partitions suffice. The version for general linear matroids minimises over subspaces instead.
+**Theorem (Lovász 1980, graphic case; see Szigeti, *On the graphic matroid parity problem*, J. Combin. Theory Ser. B, 2003, and Schrijver, *Combinatorial Optimization*, Cor. 43.2c).** This is the version for graphic matroids, where vertex partitions suffice. The version for general linear matroids minimises over subspaces instead. Both are proved in Lean, with nothing assumed: [GRAPH_PARITY.md](GRAPH_PARITY.md).
 
     ν = min  v − |P| + Σᵢ ⌊ rᵢ / 2 ⌋
 

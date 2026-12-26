@@ -1,6 +1,6 @@
-# Lean proofs: Theorem D, and Lovász's matroid parity formula
+# Lean proofs: Theorem D, Lovász's matroid parity formula, and the Glover–Marušič open case
 
-Two independent parts: `TheoremD` (next) and [`Parity`](#lovászs-min-max-formula) (at the end).
+The parts described here: `TheoremD` (next), [`Parity`](#lovászs-min-max-formula), [`Graphic`](#the-formula-for-graphs), which uses `Parity`, and [`Zigzag`](#the-open-case-of-glover-and-marušič), which also uses `Parity`. `HardCase` has [its own page](HardCase/README.md).
 
 This is a complete, machine-checked proof of Theorem D in [`../HARD_CASE.md`](../HARD_CASE.md). It uses only Lean's library mathlib. **No published theorem is assumed**: the parts of the written proof that rest on Lovász's 1980 min-max theorem and on other cited results are replaced by a direct argument, written out in [`../SHORT_PROOF.md`](../SHORT_PROOF.md).
 
@@ -25,7 +25,7 @@ Lean checks the proof, so a reader only has to check the statement above. Every 
 
 ## What is not covered
 
-Of the results on Cayley graphs, only Theorem D. The general path theorem in `PROOF.md`, Theorems A and B in `CYCLES.md`, Theorem C and Theorem E are not formalized. This does not settle the Lovász conjecture.
+Of the results on Cayley graphs, only Theorem D. The path theorem of `PROOF.md` and the non-bipartite case are proved in [`PathTheorem`](PathTheorem/README.md). Theorem A in `CYCLES.md`, Theorem C and Theorem E are not formalized. This does not settle the Lovász conjecture.
 
 ## Files
 
@@ -74,7 +74,7 @@ over subspaces K of U and partitions of the pairs, where r_c is the rank of bloc
 **Which proofs it covers.**
 
 - [`../NONBIPARTITE.md`](../NONBIPARTITE.md), section 2, uses this formula for vectors over GF(2). Lean's version needs an infinite field, so read it over an infinite extension of GF(2), as that section allows. Ranks do not change.
-- [`../PROOF.md`](../PROOF.md), section 5, uses the version for graphs, where K comes from a partition of the points. **That version is not proved here.** The formula above gives some subspace K. We did not find a proof that K can be taken from a partition of the points. So it stays a cited theorem, and so does everything that rests on it, the path theorem and Theorem N included.
+- [`../PROOF.md`](../PROOF.md), section 5, uses the version for graphs, where K comes from a partition of the points. That version is proved [below](#the-formula-for-graphs).
 
 **Idea of the proof.** Take a generic sum A = Σ tᵢ (aᵢ ∧ bᵢ). Its rank is twice the size of the largest matching. If some vector lies in the image of every such A of largest rank, divide by it and use induction. Otherwise put two pairs in one block when changing the weight of one affects how the other acts on the kernel of A. The parts of the blocks inside the image of A are then independent, and A induces a nondegenerate alternating form on each. So their dimensions are even, and adding them up gives the formula. We have not checked whether this argument is in the literature.
 
@@ -86,3 +86,154 @@ over subspaces K of U and partitions of the pairs, where r_c is the rank of bloc
 | `Parity/Main.lean` | the count, the induction, the theorem, Lemma N2 |
 
 The checks listed above were run for these files too.
+
+## The formula for graphs
+
+`Graphic/` proves the version of Lovász's formula for graphs, where the subspace is replaced by a partition of the points. Nothing published is assumed. The written proof is [`../GRAPH_PARITY.md`](../GRAPH_PARITY.md).
+
+```lean
+theorem Graphic.graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T → Finset V)
+    (h3 : ∀ t, (τ t).card = 3) :
+    (∀ S : Finset T, IsForest τ S → ∀ (P : Setoid V) (q : T → T), S.card + classes P ≤
+      Nat.card V + ∑ i, (classes P - classes (P ⊔ joinS τ {t | q t = i})) / 2) ∧
+    ∃ S : Finset T, IsForest τ S ∧ ∃ (P : Setoid V) (q : T → T), S.card + classes P =
+      Nat.card V + ∑ i, (classes P - classes (P ⊔ joinS τ {t | q t = i})) / 2
+```
+
+In words: for finitely many triples of points, the largest forest of triples has size min |V| − |P| + Σᵢ ⌊rᵢ / 2⌋, over partitions P of the points and colourings of the triples, where rᵢ is the drop in the number of parts when the triples of colour i are added to P.
+
+`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) use.
+
+**What to read to trust it.** The statement, and three definitions in `HardCase/Blocks.lean`: `joinS`, `classes` and `IsForest`.
+
+| file | content | section of `GRAPH_PARITY.md` |
+|---|---|---|
+| `Graphic/Zero.lean` | vectors with sum zero on the parts of a partition; the cycle lemma | 3 |
+| `Graphic/Family.lean` | the space of internal relations of a family of subspaces, and its dimension | 3 |
+| `Graphic/Core.lean` | the counting bound | 3 |
+| `Graphic/Reduce.lean` | the best choice of K, and merging the colours | 2, 3 |
+| `Graphic/Contract.lean` | contraction, and the dimension of a partition | 2 |
+| `Graphic/Main.lean` | the statements above | 1 |
+
+The checks listed above were run for these files too.
+
+## The open case of Glover and Marušič
+
+`Zigzag/` proves the theorem of [`../ZIGZAG.md`](../ZIGZAG.md). Nothing published is assumed: the one theorem the written proof cites is the matroid parity formula above.
+
+```lean
+theorem glover_marusic_open_case {G : Type*} [Group G] [Fintype G] [DecidableEq G] (a x : G)
+    (ha : orderOf a = 2) (hax : orderOf (a * x) = 3) (hx : orderOf x % 4 = 2)
+    (hgen : Subgroup.closure {a, x} = ⊤) (hG : 4 ∣ Fintype.card G) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, x} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+In words: let G be a finite group generated by a and x, where a has order 2, ax has order 3, the order of x is 2 modulo 4, and 4 divides the order of G. Then the Cayley graph of G for a, x and x⁻¹ has a Hamilton cycle.
+
+**What to read to trust it.** Only this statement. Every notion in it is mathlib's own.
+
+**What it does not cover.** The other cases (|G| ≡ 2 modulo 4, 4 divides the order of x, or that order is odd) are published results by other authors. They are not proved here.
+
+| file | content | section of `ZIGZAG.md` |
+|---|---|---|
+| `Zigzag/Algebra.lean` | the dihedral group D and the hexagons on the zigzag | 2 |
+| `Zigzag/Cuts.lean` | edge cuts have at least 3, or at least 4, edges; no bridge off the zigzag | 2, 5 |
+| `Zigzag/Space.lean` | the dimension of the space of flows | 4 |
+| `Zigzag/Glue.lean` | from a good set of hexagons to a Hamilton cycle | 3 |
+| `Zigzag/Exist.lean`, `Zigzag/Classes.lean` | the good set exists, or some component has odd dimension | 4, 5 |
+| `Zigzag/Final.lean` | the second alternative is impossible | 6, 7 |
+| `Zigzag/Main.lean` | the statement above | 1 |
+
+The proof follows `ZIGZAG.md`, written in terms of subsets of G instead of graphs and surfaces. The checks listed above were run for these files too.
+
+## Connection sets closed under conjugation
+
+The main result, for every finite group, with the written proof in [`../CONJUGATION.md`](../CONJUGATION.md):
+
+```lean
+theorem NormalCayley.isHamiltonian_of_conj {G : Type u} [Group G] [Fintype G] [DecidableEq G]
+    (h3 : 3 ≤ Fintype.card G) (S : Set G) (hgen : Subgroup.closure S = ⊤)
+    (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) : (SimpleGraph.mulCayley S).IsHamiltonian
+```
+
+`NormalCayley/` also proves the results of [`../NORMAL_CAYLEY.md`](../NORMAL_CAYLEY.md), sections 1 to 4. Nothing published is assumed.
+
+```lean
+theorem NormalCayley.isHamiltonian_of_solvable {G : Type u} [Group G] [Fintype G] [DecidableEq G]
+    [hG : Group.IsSolvable G] (h3 : 3 ≤ Fintype.card G) (S : Set G) (hgen : Subgroup.closure S = ⊤)
+    (hS : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) : (SimpleGraph.mulCayley S).IsHamiltonian
+```
+
+In words: a connected Cayley graph of a finite solvable group with at least three elements has a Hamilton cycle, if its connection set is closed under conjugation. Every notion in this statement is mathlib's own.
+
+`reduction` (Theorem 1), `isHamiltonian_of_invariant` and `isHamiltonian_of_isCyclic_quotient` (Corollary 3) and `le_center_of_minimal` (Corollary 4) are in the same file. Theorem 1 and Corollary 4 use one definition of ours, `Cyc` in `NormalCayley/Layers.lean`: a permutation of the vertices along arcs, with a single orbit.
+
+| file | content |
+|---|---|
+| `NormalCayley/Layers.lean` | Lemma A, layered digraphs with a p-group acting |
+| `NormalCayley/Abelian.lean` | abelian groups |
+| `NormalCayley/Main.lean` | Lemma B, the reduction, the theorems |
+| `NormalCayley/General.lean` | all finite groups |
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
+## Girth 6 (`Girth6`)
+
+`Girth6` proves the two theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). The second assumes nothing. The first assumes the published classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
+
+## Random generators of SL(2, p)
+
+`RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).
+
+**Three published theorems are assumed**, as explicit hypotheses defined at the top of `RandomSL2/Main.lean`: `PublishedExpanderHamilton`, `PublishedFlattening` and `PublishedSubgroups`. To trust the result, compare these three definitions with the papers, and read the two theorem statements with the definitions of `gen`, `Girth`, `Metab`, `conv`, `mass`, `l2` and `Cay`. The girth estimate `RandGen.girth_count` and Frobenius' bound `RandGen.frobenius` assume nothing.
+
+| file | content |
+|---|---|
+| `FreeWalk.lean` | commuting elements of free groups, number of words with a given product |
+| `Rep.lean` | nontrivial representations of SL(2, p) have dimension at least (p − 1)/2 |
+| `Walk.lean` | the random walk, subgroups, bound for eigenspaces |
+| `Graph.lean` | the Cayley graph and its eigenvalues |
+| `Main.lean` | the published hypotheses and Theorem R1 |
+| `Random.lean` | random generators have no short relations |
+| `RandomMain.lean` | Theorem R2 |
+
+Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts all seven files. Compiled by calling `lean` directly, not with `lake`.
+
+## Cut conditions and clique blocks
+
+`Obstructions/` goes with [`../OBSTRUCTIONS.md`](../OBSTRUCTIONS.md).
+
+| theorem | statement | assumed |
+|---|---|---|
+| `SymmetryCuts.mader`, `fractional_hamilton`, `one_tough` | Theorem 1: cuts, the equal-weight fractional Hamilton cycle, toughness | nothing |
+| `SymmetryCuts.comb_cubic`, `comb_general` | Theorems 2 and 3: comb inequalities | nothing |
+| `CliqueBlocks.hamiltonian_of_even` | Theorem 5(a): cliques of even size | nothing |
+| `CliqueBlocks.hamiltonian_of_blocks` | Theorem 5(b): any valency d ≥ 4 | the two-trees theorem of Nash-Williams and Tutte, as the hypothesis `TwoTrees` |
+| `SymmetryCuts.blocks_of_small_cut` | Lemma before Corollary 4: a nontrivial cut with d edges gives d-cliques | nothing |
+| `SymmetryCuts.hamiltonian_or_combs` | Corollary 4 | the theorem of van den Heuvel and Jackson, as the hypothesis `SmallCutTheorem` |
+
+**What to read to trust it.** The statements and the definitions `e`, `cut`, `VertexTransitive`, `Linked`, `TwoTrees`, `Blocks` and `SmallCutTheorem`. The comb inequalities are stated for equal weights. That Hamilton cycles satisfy them is a known fact and is not proved here. Compiled with `lean` directly and accepted by `leanchecker`.
+
+## When ⟨a, b⟩ and ⟨b, c⟩ share a four-group
+
+`Klein/` proves the theorem of [`../KLEIN.md`](../KLEIN.md). Nothing published is assumed.
+
+```lean
+theorem Klein.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hr : orderOf (b * c) = 2 * r) (hz : a * b * a = (b * c) ^ r)
+    (haD : a ∉ Subgroup.closure ({b, c} : Set G))
+    (p q : G ⧸ Subgroup.closure ({b, c} : Set G)) (w : (lineGraph a b c).Walk p q)
+    (hw : w.IsHamiltonian)
+    (h : Nat.card (G ⧸ Subgroup.closure ({b, c} : Set G)) % 3 ≠ 2 ∨
+      ∀ p, 3 ≤ ((lineGraph a b c).neighborSet p).ncard) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+In words: let a, b, c be involutions with bc of order 2r, aba = (bc)^r and a not in ⟨b, c⟩. If the graph of the cosets of ⟨b, c⟩ has a Hamilton path, and the number of cosets is not 2 mod 3 or every coset has at least three neighbours, then the Cayley graph has a Hamilton cycle.
+
+**What to read to trust it.** This statement and one definition of ours, `lineGraph` in `Klein/Main.lean`: two cosets are joined when an a-edge joins them.
+
+**Not proved.** `Klein/Conjecture.lean` states a conjecture about spanning trees as a `def`. It is not used anywhere.
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
