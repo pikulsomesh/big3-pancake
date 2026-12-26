@@ -109,3 +109,7 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 ## Sorting with the fewest Big-3 flips
 
 Sawada and Williams also conjecture that the minimum number of Big-3 flips needed to sort a stack can be computed in polynomial time. That is **still open**. [`sorting/THEOREM.md`](sorting/THEOREM.md) proves an approximate version for plain pancakes: a polynomial-time method that is within O(n log² n) flips of the minimum.
+
+## Related: the flips n, n − 1 and 2
+
+[`flips_2/PROOF.md`](flips_2/PROOF.md) proves that the network with these three flips also has a Hamilton cycle for every n ≥ 4. The proof is an induction with a finite computer check, and the cycles were walked in full for n = 4 to 12. No human has reviewed it yet.
