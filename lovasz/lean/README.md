@@ -1,6 +1,6 @@
 # Lean proofs: Theorem D, Lovász's matroid parity formula, and the Glover–Marušič open case
 
-The parts described here: `TheoremD` (next), [`Parity`](#lovászs-min-max-formula), and [`Zigzag`](#the-open-case-of-glover-and-marušič), which uses `Parity`. `HardCase` has [its own page](HardCase/README.md).
+The parts described here: `TheoremD` (next), [`Parity`](#lovászs-min-max-formula), [`Graphic`](#the-formula-for-graphs), which uses `Parity`, and [`Zigzag`](#the-open-case-of-glover-and-marušič), which also uses `Parity`. `HardCase` has [its own page](HardCase/README.md).
 
 This is a complete, machine-checked proof of Theorem D in [`../HARD_CASE.md`](../HARD_CASE.md). It uses only Lean's library mathlib. **No published theorem is assumed**: the parts of the written proof that rest on Lovász's 1980 min-max theorem and on other cited results are replaced by a direct argument, written out in [`../SHORT_PROOF.md`](../SHORT_PROOF.md).
 
@@ -25,7 +25,7 @@ Lean checks the proof, so a reader only has to check the statement above. Every 
 
 ## What is not covered
 
-Of the results on Cayley graphs, only Theorem D. The general path theorem in `PROOF.md`, Theorems A and B in `CYCLES.md`, Theorem C and Theorem E are not formalized. This does not settle the Lovász conjecture.
+Of the results on Cayley graphs, only Theorem D. The path theorem of `PROOF.md` and the non-bipartite case are proved in [`PathTheorem`](PathTheorem/README.md). Theorem A in `CYCLES.md`, Theorem C and Theorem E are not formalized. This does not settle the Lovász conjecture.
 
 ## Files
 
@@ -74,7 +74,7 @@ over subspaces K of U and partitions of the pairs, where r_c is the rank of bloc
 **Which proofs it covers.**
 
 - [`../NONBIPARTITE.md`](../NONBIPARTITE.md), section 2, uses this formula for vectors over GF(2). Lean's version needs an infinite field, so read it over an infinite extension of GF(2), as that section allows. Ranks do not change.
-- [`../PROOF.md`](../PROOF.md), section 5, uses the version for graphs, where K comes from a partition of the points. **That version is not proved here.** The formula above gives some subspace K. We did not find a proof that K can be taken from a partition of the points. So it stays a cited theorem, and so does everything that rests on it, the path theorem and Theorem N included.
+- [`../PROOF.md`](../PROOF.md), section 5, uses the version for graphs, where K comes from a partition of the points. That version is proved [below](#the-formula-for-graphs).
 
 **Idea of the proof.** Take a generic sum A = Σ tᵢ (aᵢ ∧ bᵢ). Its rank is twice the size of the largest matching. If some vector lies in the image of every such A of largest rank, divide by it and use induction. Otherwise put two pairs in one block when changing the weight of one affects how the other acts on the kernel of A. The parts of the blocks inside the image of A are then independent, and A induces a nondegenerate alternating form on each. So their dimensions are even, and adding them up gives the formula. We have not checked whether this argument is in the literature.
 
@@ -84,6 +84,36 @@ over subspaces K of U and partitions of the pairs, where r_c is the rank of bloc
 | `Parity/Blocks.lean` | the blocks and their orthogonality |
 | `Parity/Rank.lean` | even dimension, matchings from the rank, the definition of `value` |
 | `Parity/Main.lean` | the count, the induction, the theorem, Lemma N2 |
+
+The checks listed above were run for these files too.
+
+## The formula for graphs
+
+`Graphic/` proves the version of Lovász's formula for graphs, where the subspace is replaced by a partition of the points. Nothing published is assumed. The written proof is [`../GRAPH_PARITY.md`](../GRAPH_PARITY.md).
+
+```lean
+theorem Graphic.graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T → Finset V)
+    (h3 : ∀ t, (τ t).card = 3) :
+    (∀ S : Finset T, IsForest τ S → ∀ (P : Setoid V) (q : T → T), S.card + classes P ≤
+      Nat.card V + ∑ i, (classes P - classes (P ⊔ joinS τ {t | q t = i})) / 2) ∧
+    ∃ S : Finset T, IsForest τ S ∧ ∃ (P : Setoid V) (q : T → T), S.card + classes P =
+      Nat.card V + ∑ i, (classes P - classes (P ⊔ joinS τ {t | q t = i})) / 2
+```
+
+In words: for finitely many triples of points, the largest forest of triples has size min |V| − |P| + Σᵢ ⌊rᵢ / 2⌋, over partitions P of the points and colourings of the triples, where rᵢ is the drop in the number of parts when the triples of colour i are added to P.
+
+`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) take as the hypothesis `hP`. Putting it in removes that hypothesis.
+
+**What to read to trust it.** The statement, and three definitions in `HardCase/Blocks.lean`: `joinS`, `classes` and `IsForest`.
+
+| file | content | section of `GRAPH_PARITY.md` |
+|---|---|---|
+| `Graphic/Zero.lean` | vectors with sum zero on the parts of a partition; the cycle lemma | 3 |
+| `Graphic/Family.lean` | the space of internal relations of a family of subspaces, and its dimension | 3 |
+| `Graphic/Core.lean` | the counting bound | 3 |
+| `Graphic/Reduce.lean` | the best choice of K, and merging the colours | 2, 3 |
+| `Graphic/Contract.lean` | contraction, and the dimension of a partition | 2 |
+| `Graphic/Main.lean` | the statements above | 1 |
 
 The checks listed above were run for these files too.
 
