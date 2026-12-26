@@ -197,6 +197,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. It also proves Theorem R of [`../NO_SHORT_RELATIONS.md`](../NO_SHORT_RELATIONS.md) with its Corollary for sequences of quotients: the same for all l, m ≥ 4 that are not both even (`NoShort.theoremR`, `NoShort.theoremR_words`, `NoShort.corollaryR`). The proofs differ from the written ones and use no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
 
+## Shortest rings (`ShortRings`)
+
+`ShortRings` proves Lemmas 1 to 3 of [`../SHORT_RINGS.md`](../SHORT_RINGS.md) with nothing assumed. The conjecture there is stated as `ShortRings.ShortestRingConjecture`. It is **not proved**. What is proved is that it would give a Hamilton cycle (`ShortRings.hamiltonian_of_conjecture`). See [`ShortRings/README.md`](ShortRings/README.md).
+
 ## Random generators of SL(2, p)
 
 `RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).
