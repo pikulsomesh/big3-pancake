@@ -1,6 +1,6 @@
 # Groups with (ab)³ = 1 and a very short extra relation
 
-**Status.** Written by an AI session, 26 December 2026. Theorems 1 to 3 are checked in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived the table, the twins argument, Lemma E and Theorems 1 to 3 and found no gap; it did not rerun the computer tests. The case of odd order in Theorem 3 and the remark on degree 24 are newer than that check. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
+**Status.** Written by an AI session, 26 December 2026. Theorems 1 to 3 are checked in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived the table, the twins argument, Lemma E and Theorems 1 to 3 and found no gap; it did not rerun the computer tests. It later checked the case of odd order in Theorem 3 in the same way. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
 
 ## 1. The question
 
@@ -77,11 +77,7 @@ If q does not divide i, some power of Tⁱ is T². So the loop has 8 different p
 
 *The families are not empty at large degree.* For family 2 take U = (⟨u⟩ ∗ ⟨v⟩) ⋊ ⟨t, c⟩ with T⁴ = 1. There (bc)⁴ is a commutator of u^{±1} and v^{±1}, so bc has infinite order. U is virtually free, so its finitely generated subgroups can be separated by finite quotients, and these reach every degree. This remark is not in Lean.
 
-**Degree 24 and up (by hand, not in Lean).** Theorem 1 of [FACE_SMALL.md](FACE_SMALL.md) gives the forest for the 8 loop points if d ≥ 16 and p < d − 1, where p counts, in units, the triples with exactly two points among them. There are at most 28 pairs, each on one unit, and the four triples of the loop lie completely inside, each at least half a unit. So p ≤ 28 − 6 = 22, and d ≥ 24 is enough.
-
-**What is left.** Family 2 with degree at most 23, except odd order with degree at least 13. The forest existed in all cases we tested there (quotient degree from 6 to 12, G of order up to 12,000; `check_short_loops.cpp`). So we expect no exceptions, but there is no proof.
-
-*Why even order is harder.* Then the triples at a point split into two rounds, and a, b, r may generate a much smaller group (S₄ if bc has order 6). Functions that are affine on triples can have a different slope on each round, and the counting of SHORT_PROOF.md breaks.
+**All other degrees (by hand and computer, not in Lean).** [SIX_POINTS.md](SIX_POINTS.md) uses a loop through six points instead of eight. It settles family 2 completely: every such G has a Hamilton cycle. That page has not been checked by a second session.
 
 ## 5. Family 3, open
 
@@ -90,10 +86,10 @@ Let u commute with v. Then K = ⟨u, c⟩ has order 18 (or the group is degenera
 Leave out one c-edge at each half-hexagon. This gives six choices per piece, all choices are independent, and the edges inside each hexagon are then forced. The result is always a 2-factor. **Question:** can it always be made one cycle?
 
 - `check_short_relations.cpp` starts from random choices and changes one piece at a time, never increasing the number of cycles. In three runs (which repeat groups) it found and walked a Hamilton cycle in 420 cases, |G| ≤ 12,000. The only failure, in each run, is the group of order 36 with (abac)² = 1, which has only two pieces and is covered by Theorem D.
-- Γ need not come from a group. For random digraphs with arbitrary gluing, 3 to 5 pieces, every failure had a cut of only 2 arcs. With all cuts ≥ 4 there was none. In a group with at least two pieces all cuts have at least 6 arcs: G is transitive on the pieces and on the hexagons, so Γ without directions is connected, vertex-transitive and edge-transitive of degree 6, and by a theorem of Mader (1971, quoted from memory) the smallest cut of a connected vertex-transitive graph equals its degree. (Parallel arcs, if any, all have the same multiplicity, so the count is the same.)
+- Γ need not come from a group. For random digraphs with arbitrary gluing, 3 to 5 pieces, every failure had a cut of only 2 arcs. In a group with at least two pieces all cuts have at least 6 arcs: G is transitive on the pieces and on the hexagons, so Γ without directions is connected, vertex-transitive and edge-transitive of degree 6, and by a theorem of Mader (1971, quoted from memory) the smallest cut of a connected vertex-transitive graph equals its degree. (Parallel arcs, if any, all have the same multiplicity, so the count is the same.)
 - *One piece is not enough.* With everything outside a piece fixed, about 6% of the possible outside connections allow no choice with one cycle. A proof has to use several pieces together.
 
-This suggests a statement about digraphs without any group: *if Γ is connected with all cuts ≥ 4 and at least 3 vertices, some choice gives one cycle.* It is unproved.
+**A question about digraphs, without any group:** *let Γ be connected with at least 3 vertices and all cuts at least 6. Does some choice give one cycle?* We do not know. An earlier version of this page asked it for cuts ≥ 4. That is false: another session found a digraph with 4 pieces and smallest cut 4 where all 1,296 choices leave at least two cycles, and confirmed it with a second program. With cuts ≥ 6, a search that tries to make good choices rare found no fewer than 24 of 216, 96 of 1,296 and 541 of 7,776 for 3, 4 and 5 pieces.
 
 ## 6. The two loop configurations of CONNECTED.md, section 7
 

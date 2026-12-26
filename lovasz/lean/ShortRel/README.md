@@ -19,6 +19,6 @@ Definitions to read besides mathlib's own:
 
 Other files: `Odd.lean` has the forest for the 8 loop points when bc has odd order; it uses `Tutte.ArcTr.connectivity`. `Lift.lean` lifts a forest of triples from a quotient whose kernel is inverted by a and b. `Diamond.lean` states the forest behind Theorem D on its own, for any contracted set as in `TheoremD.Tight`; its proof is copied from `TheoremD.core`.
 
-Not in Lean: the table of relations in section 2, the remark on degree 24, the remark that the families reach every degree, and all of section 5, which is open.
+Not in Lean: the table of relations in section 2, the rest of family 2 ([SIX_POINTS.md](../../SIX_POINTS.md)), the remark that the families reach every degree, and all of section 5, which is open.
 
 Checks: Lean 4.35.0, mathlib commit `56a005855`. No `sorry`; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` accepts the six files. They were compiled by calling `lean` directly, not through `lake`.
