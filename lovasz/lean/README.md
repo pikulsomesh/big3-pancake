@@ -334,7 +334,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `FaceAny/` proves Theorem 2 of [`../FACE_SMALL.md`](../FACE_SMALL.md) (`FaceAny.forest`) and its Hamilton cycle: if (ab)³ = 1, |ac| is even, |ac| ≤ |bc|, |bc| ≥ 20 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle (`FaceAny.hamilton_cycle_of_free`). With a large overlap the same holds if |ac| is even, a point has at least 40 and at least 2|ac| neighbours and ⟨a, c⟩ visits |ac| different points. This contains Theorem 1 and Corollaries 2 and 3 of [`../FACE_ANY.md`](../FACE_ANY.md) and Theorem M⁺ of [`../FACE_DENSE.md`](../FACE_DENSE.md). Nothing published is assumed. The statements and the proof, which uses a different count, are on [its own page](FaceAny/README.md).
 
-`FaceSmall/` proves the rest: Theorem 1 of `FACE_SMALL.md` for at least 8 neighbours and few blocked triples (`FaceSmall.forest`), its Hamilton cycle (`FaceSmall.hamilton_cycle_of_face`), and Corollary 4 of `FACE_ANY.md` for a face that visits its points several times (`FaceSmall.hamilton_cycle_of_repeated`). Nothing published is assumed. See [its own page](FaceSmall/README.md).
+`FaceSmall/` proves the rest: Theorem 1 of `FACE_SMALL.md` for at least 8 neighbours and few blocked triples (`FaceSmall.forest`), its Hamilton cycle (`FaceSmall.hamilton_cycle_of_few_blocked`, and `FaceSmall.hamilton_cycle_of_face` with conditions read off the face), and Corollary 4 of `FACE_ANY.md` for a face that visits its points several times (`FaceSmall.hamilton_cycle_of_repeated`). Nothing published is assumed. See [its own page](FaceSmall/README.md).
 
 ## A ring that leaves the other hexagons connected
 
