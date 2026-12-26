@@ -1,6 +1,6 @@
-# Lean proof of Theorem 6 and section 7 of CONNECTED.md
+# Lean proofs for CONNECTED.md
 
-This folder proves the last two sections of [`../../CONNECTED.md`](../../CONNECTED.md) that state theorems: a ring that leaves the other hexagons connected, and what its chords look like. No published theorem is assumed: the two results on connectivity that the notes quote from papers are proved here for the case needed. No human has reviewed the written argument, and we have not checked whether it is new. **This does not prove a new Hamilton cycle.** It is one half of a plan for the groups with (ab)³ = 1, and the other half is open.
+This folder proves the results of [`../../CONNECTED.md`](../../CONNECTED.md): Lemmas 1 and 2 on shortest rings, a ring that leaves the other hexagons connected (Theorem 6), and what its chords look like (section 7). No published theorem is assumed: the two results on connectivity that the notes quote from papers are proved here for the case needed. No human has reviewed the written argument, and we have not checked whether it is new. **This does not prove a new Hamilton cycle.** It is one half of a plan for the groups with (ab)³ = 1, and the other half is open.
 
 ## What is proved
 
@@ -10,11 +10,22 @@ The setting is `Hex a b c χ` (top of `Group.lean`): involutions a, b, c with a 
 * **Section 7**, `Tutte.Hex.section7`: such a ring passes through all hexagons, or the set K of hexagons outside it has the properties of Lemma 7, Proposition 9 and Proposition 10, and the last remark of the section holds (if every gap has an arm, all arms are single chords, the ring made of them has no letter aba, and the ring has at least three letters aba).
 * **The toggled graph**, `Tutte.links`: the link rule `Lk`, with which Propositions 9 and 10 are stated, is right. If F is any 2-factor of the Cayley graph whose c-edges at a hexagon of the ring are exactly the two that the ring does not use, then F joins the four other vertices of that hexagon in pairs as `Lk` says. This is the table in section 7.
 
-Lemma 8 and Propositions 9 and 10 are proved for any digraph with these properties: `Best.lemma8`, `Best.prop9`, `Best.prop9_two` (two letters aba), `Best.prop10`. **Proposition 3** is `Tutte.prop3`, for any ring with a letter aba and no chord whose complement is connected. Proposition 9 says in Lean that the cycle contains two arms at one letter aba, where the notes say that it consists of them. "The cycles can be directed consistently" is the definition `Best.Dir`: a sign for each hexagon of K, equal along arcs inside K, that fits the paths of the toggled graph which leave K and come back.
+Lemma 8 and Propositions 9 and 10 are proved for any digraph with these properties: `Best.lemma8`, `Best.prop9`, `Best.prop9_two` (two letters aba), `Best.prop10`. **Proposition 3** is `Tutte.prop3`, for any ring with a letter aba and no chord whose complement is connected, if Q has three different arcs out and in at each hexagon. Proposition 9 says in Lean that the cycle contains two arms at one letter aba, where the notes say that it consists of them. "The cycles can be directed consistently" is the definition `Best.Dir`: a sign for each hexagon of K, equal along arcs inside K, that fits the paths of the toggled graph which leave K and come back.
 
 **What to read to trust it.** The statements and these definitions: `Hex`, `Arc`, `Aba`, `S` (`Group.lean`), `Rg`, `HasT`, `Con` (`Ring.lean`), `Tp`, `Prev`, `Arm`, `Lk`, `Best.Dir` (`Chords.lean`).
 
-**What is not covered.** Lemmas 1 and 2, Propositions 4 and 5 (no longer needed, see below), statements (B) and (B′), which are not proved anywhere, and all computer tests. That a loop in a cyclic graph cannot be directed, that is, how `Best.Dir` is used in statement (A), is not formalized, as (A) is open.
+**What is not covered.** Propositions 4 and 5 (no longer needed, see below), statements (B) and (B′), which are not proved anywhere, and all computer tests. That a loop in a cyclic graph cannot be directed, that is, how `Best.Dir` is used in statement (A), is not formalized, as (A) is open.
+
+## Shortest rings (Lemmas 1 and 2)
+
+Here double arcs are allowed, so (S) is not assumed. A ring with n steps is given by its entries (`Ent`): the even vertices at which it enters its hexagons, which are all different, with one of the steps a, b, aba at each. `Mixed` means that not all letters are a and not all are b, and `Shortest` is a mixed ring with the fewest steps. `Tog` describes the 2-factor F after toggling the ring, and `Unt` says that F still has all edges of the point w.
+
+* `Tutte.Hex.lemma1`: if a point that is not touched lies on at least two hexagons of a shortest mixed ring with n steps, then n ≤ |bc|.
+* `Tutte.Hex.lemma2`: if there are more than three points, some hexagon at an untouched point is not on the ring.
+
+The proofs follow the notes. In Lemma 2 the count of the steps is not needed: two hexagons in a row around w must be in a row on the ring (`Hex.next`), so c commutes with ab.
+
+What to read to trust them: `Step`, `Ent`, `Mixed`, `Shortest`, `On`, `Tog`, `Unt` at the top of `Short.lean`.
 
 ## How the proof of Theorem 6 differs from the written one
 
@@ -42,5 +53,6 @@ The two connectivity results are for an arc-transitive connected digraph with th
 | `Ring.lean` | rings, rerouting, Theorem 6 for digraphs (`exists_ring`) |
 | `Chords.lean` | Lemma 7, Lemma 8, Propositions 3, 9 and 10, the case of an arm in every gap |
 | `Group.lean` | the digraph of a group, `theorem6`, `section7`, `links` |
+| `Short.lean` | Lemmas 1 and 2 |
 
 Each file compiles with Lean 4.35.0 and the mathlib commit in `lakefile.toml`. There is no `sorry`, only the three standard axioms are used, and `leanchecker` accepts every module. The files were compiled with `lean` directly; `lake build` was not run.
