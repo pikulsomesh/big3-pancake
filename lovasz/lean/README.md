@@ -175,5 +175,7 @@ Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Cl
 | `SymmetryCuts.comb_cubic`, `comb_general` | Theorems 2 and 3: comb inequalities | nothing |
 | `CliqueBlocks.hamiltonian_of_even` | Theorem 5(a): cliques of even size | nothing |
 | `CliqueBlocks.hamiltonian_of_blocks` | Theorem 5(b): any valency d ≥ 4 | the two-trees theorem of Nash-Williams and Tutte, as the hypothesis `TwoTrees` |
+| `SymmetryCuts.blocks_of_small_cut` | Lemma before Corollary 4: a nontrivial cut with d edges gives d-cliques | nothing |
+| `SymmetryCuts.hamiltonian_or_combs` | Corollary 4 | the theorem of van den Heuvel and Jackson, as the hypothesis `SmallCutTheorem` |
 
-**What to read to trust it.** The statements and the definitions `e`, `cut`, `VertexTransitive`, `Linked`, `TwoTrees` and `Blocks`. The comb inequalities are stated for equal weights. That Hamilton cycles satisfy them is a known fact and is not proved here. Compiled with `lean` directly and accepted by `leanchecker`.
+**What to read to trust it.** The statements and the definitions `e`, `cut`, `VertexTransitive`, `Linked`, `TwoTrees`, `Blocks` and `SmallCutTheorem`. The comb inequalities are stated for equal weights. That Hamilton cycles satisfy them is a known fact and is not proved here. Compiled with `lean` directly and accepted by `leanchecker`.

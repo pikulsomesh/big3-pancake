@@ -1,6 +1,6 @@
 # Looking for a counterexample to the Lovász conjecture
 
-**Status, 26 December 2026.** No counterexample found. This note says which reasons for having no Hamilton cycle are impossible in a vertex-transitive graph, why the way the known exceptions arise cannot be repeated with more than three neighbours per vertex, and what was searched. Sections 2 and 3 are proved, with Lean proofs in [`lean/Obstructions`](lean/Obstructions). Section 4 is computed. Section 5 is a heuristic. No human has reviewed any of it.
+**Status, 26 December 2026.** No counterexample found. This note says which reasons for having no Hamilton cycle are impossible in a vertex-transitive graph, why the way the known exceptions arise cannot be repeated with more than three neighbours per vertex, and what was searched. Sections 2 and 3 are proved, with Lean proofs in [`lean/Obstructions`](lean/Obstructions). Section 4 is computed. Section 5 is a heuristic. A second AI session re-derived sections 2 to 4 and found no gap; it did not rerun the searches or compile the Lean files. No human has reviewed any of it.
 
 All graphs are finite, simple and connected. d is the valency, n the number of vertices, and δ(S) the set of edges leaving the vertex set S.
 
@@ -33,11 +33,15 @@ The next family of conditions is that of **comb inequalities** (Chvátal; Gröts
 
 *Proof.* With t and c as before, it is enough that t + c ≥ 5d/3 for each tooth, since (2/d)(5d/3)k = 10k/3 ≥ 3k + 1. Write τ for the lower bound on nontrivial cuts, so t ≥ τ. Let a and b be the numbers of edges leaving T ∩ H and T \ H. Then t + 2c = a + b, so 2(t + c) = a + b + t. If both parts have at least two vertices, 2(t + c) ≥ 3τ. If one does, 2(t + c) ≥ d + 2τ. If neither does, c ≤ 1 and t + c ≥ 2d − 1. So it is enough that τ ≥ 7d/6 (which gives 3τ ≥ 10d/3 and d + 2τ ≥ 10d/3) and 2d − 1 ≥ 5d/3. The first holds because τ ≥ (8d − 12)/5 for d ≥ 6 and τ ≥ d + 1 for d = 4, 5. ∎
 
-**Corollary 4 (uses published theorems).** Every vertex-transitive graph of valency at least 3 either has a Hamilton cycle or satisfies every cut and every comb inequality with equal weights on all edges.
+**Lemma.** Let G be vertex-transitive of valency d ≥ 3 with a cut of exactly d edges and at least two vertices on each side. Then the vertices divide into cliques of d vertices, and each vertex has exactly one neighbour outside its clique. (Known, Tindell; the proof here is a second session's.)
 
-*Proof.* Theorem 2 covers d = 3. For d ≥ 4, van den Heuvel and Jackson ([J. Combin. Theory Ser. B 77, 1999](https://www.sciencedirect.com/science/article/pii/S0095895699919172)) proved that G has a Hamilton cycle if some cut with at least two vertices on each side has fewer than (8d − 12)/5 edges. For d ≥ 5 this includes cuts with d edges, so Theorem 3 applies to the remaining graphs. For d = 4 the only extra case is a nontrivial cut with 4 edges. Then G contains K₄ (Tindell). If two different K₄ share a vertex v, they share three vertices, because v has only 4 neighbours. These three have no further neighbours. A vertex x in only one of the two would, by symmetry, also lie in two K₄, and the second must contain two of the three shared vertices and hence the other unshared vertex y. Then x and y are adjacent and G = K₅. Otherwise the K₄ are disjoint, each vertex has one neighbour outside its own, and Theorem 5(a) gives a Hamilton cycle. ∎
+*Proof.* Take a smallest such set A with |A| ≥ 2 and d edges leaving, so |A| ≤ n/2. Suppose gA ≠ A meets A. By Theorem 1 and the usual uncrossing, A ∩ gA, A \ gA and gA \ A each have exactly d edges leaving. They are smaller than A, so they are single vertices, |A| = 2, and 2d − 2 ≤ d edges leave A, which is false for d ≥ 3. So the images of A divide the vertices, and as in Theorem 1 each vertex of A has the same number t of neighbours outside A. From t|A| = d, |A| ≥ 2 and d ≤ t + |A| − 1 we get t = 1 and |A| = d. ∎
 
-We read only the abstract of van den Heuvel and Jackson and quote Tindell from memory of the literature, so check both statements before relying on Corollary 4. Theorems 1, 2, 3 and 5 do not depend on them.
+**Corollary 4 (uses one published theorem).** Every vertex-transitive graph of valency at least 3 has a Hamilton cycle or satisfies every cut and every comb inequality with equal weights on all edges.
+
+*Proof.* Theorem 2 covers d = 3. For d ≥ 4, van den Heuvel and Jackson ([J. Combin. Theory Ser. B 77, 1999](https://www.sciencedirect.com/science/article/pii/S0095895699919172)) proved that G has a Hamilton cycle if fewer than (8d − 12)/5 edges separate it into two components with at least two vertices each. (In a cut that small both sides are connected, because a side in two pieces has at least 2d edges leaving.) If there is a cut with exactly d edges and at least two vertices on each side, then for d ≥ 5 it is of this kind, and for d = 4 the Lemma and Theorem 5(a) give a Hamilton cycle. Otherwise Theorem 3 applies. ∎
+
+We read only the abstract of van den Heuvel and Jackson. The other results in this note do not depend on it.
 
 The Petersen and Coxeter graphs satisfy Theorem 2 and still have no Hamilton cycle. So **their failure is invisible to cuts and combs**, and the same is true of any further counterexample. Any proof of the conjecture through these inequalities must fail, and any new counterexample needs a finer reason.
 
@@ -119,5 +123,5 @@ Hamilton cycles come in orbits of the automorphism group. The Petersen graph has
 
 - `lean/Obstructions/SymmetryCuts.lean`: Theorem 1 (`mader`, `fractional_hamilton`, `one_tough`), Theorem 2 (`comb_of_three_edge_connected`, `comb_cubic`), Theorem 3 (`comb_general`). Nothing assumed.
 - `lean/Obstructions/CliqueBlocks.lean`: Theorem 5(a) (`hamiltonian_of_even`), nothing assumed. Theorem 5(b) (`hamiltonian_of_blocks`) takes the two-trees theorem of Nash-Williams and Tutte as an explicit hypothesis, `TwoTrees`. It is not proved in Lean here.
-- Corollary 4 rests on two published theorems and is not in Lean.
+- `lean/Obstructions/HamiltonOrCombs.lean`: the Lemma (`blocks_of_small_cut`), nothing assumed, and Corollary 4 (`hamiltonian_or_combs`), which takes the theorem of van den Heuvel and Jackson as an explicit hypothesis, `SmallCutTheorem`.
 - `search/`: `all_small.cpp` with `dump.g` (section 4, small orders), `check_exceptions.py` (second search), `cubic_solve.cpp` with `gen.g` and `prim.g` (large graphs), `check_cycle.py`, `count.cpp` with `small.py` (section 5). [`search/README.md`](search/README.md) has the commands.
