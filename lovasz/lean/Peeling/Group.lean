@@ -228,6 +228,21 @@ lemma free_colour {H : Subgroup G} {s : G} {χ : G →* ℤˣ} (hs : χ s = -1)
 
 variable [Fintype G]
 
+omit [Fintype G] in
+/-- If `H` is transitive on the cosets other than `H` itself, that is, if `G` is 2-transitive on the
+cosets, one `s ∉ H` meets the only double coset outside `H`. -/
+theorem double_of_two_transitive {S : Set G} {H : Subgroup G}
+    (h2 : ∀ a b : G ⧸ H, a ≠ ((1 : G) : G ⧸ H) → b ≠ ((1 : G) : G ⧸ H) → ∃ h ∈ H, h • a = b)
+    (hS : ∃ s ∈ S, s ∉ H) :
+    ∀ g ∈ (⊤ : Subgroup G), g ∉ H → ∃ h ∈ H, ∃ s ∈ S, ∃ k ∈ H, g = h * s * k := by
+  obtain ⟨s, hs, hsH⟩ := hS
+  have ne : ∀ x : G, x ∉ H → (x : G ⧸ H) ≠ ((1 : G) : G ⧸ H) := fun x hx e =>
+    hx (by simpa using H.inv_mem (QuotientGroup.eq.1 e))
+  intro g _ hg
+  obtain ⟨h, hh, e⟩ := h2 s g (ne s hsH) (ne g hg)
+  have e' : ((h * s : G) : G ⧸ H) = g := e
+  exact ⟨h, hh, s, hs, (h * s)⁻¹ * g, QuotientGroup.eq.1 e', by group⟩
+
 /-- **Step for Hamilton-connected graphs.** -/
 theorem Connected.step {S : Set G} {H K : Subgroup G} (hHK : H ≤ K) (hinv : ∀ s ∈ S, s⁻¹ ∈ S)
     (hover : ∀ s ∈ S, s ∈ K → s ∉ H → 3 ≤ Nat.card (overlap H s))
