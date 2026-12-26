@@ -1,6 +1,6 @@
 # Two generators of even order
 
-**Status.** By an AI session on 26 December 2026. Both theorems are fully proved in Lean, with nothing published assumed ([`lean/TwoGen`](lean/TwoGen)). A second AI session checked sections 1 to 5 and their Lean files and found no gap. Theorem 2 in section 6 was added later and has been checked by Lean only. No human has reviewed it. The case of orders 4 and 4 is not new: it follows directly from [Kotzig 1968, Theorem 1](https://dml.cz/bitstream/handle/10338.dmlcz/136066/MathSlov_18-1968-1_8.pdf). A short literature search did not find the cases 4, 6 and 6, 6; that is not enough to call them new. The full Lovász conjecture remains open.
+**Status.** By an AI session on 26 December 2026. Both theorems are fully proved in Lean, with nothing published assumed ([`lean/TwoGen`](lean/TwoGen)). A second AI session checked the proofs and the Lean files and found no gap. No human has reviewed it. The case of orders 4 and 4 is not new: it follows directly from [Kotzig 1968, Theorem 1](https://dml.cz/bitstream/handle/10338.dmlcz/136066/MathSlov_18-1968-1_8.pdf). A short literature search did not find the cases 4, 6 and 6, 6; that is not enough to call them new. One search found no statement of Theorem 2, and its case k = 4 rests on a known step, so it should not be called new either. The full Lovász conjecture remains open.
 
 ## 1. Statement
 
@@ -84,13 +84,13 @@ there are 12 cosets of ⟨a⟩ and 4 of ⟨b⟩, and each of the 2⁴ choices le
 
 *Proof for k odd.* Every choice of matchings works. Let f be constant on the cosets of ⟨a⟩ and equal along the chosen edges. Then f(gz) = f(g). In a coset g⟨b⟩ the matching has, say, the edges from gbⁱ to gbⁱ⁺¹ with i even. If i is odd, i + k is even, so f(gbⁱ) = f(gbⁱz) = f(gbⁱ⁺ᵏ) = f(gbⁱ⁺ᵏ⁺¹) = f(gbⁱ⁺¹). So f is constant on the cosets of ⟨b⟩ too, hence constant. ∎
 
-*Proof for k = 4.* Now k is even, so each matching is invariant under z, and everything can be read in Ḡ = G/⟨z⟩. There the image of a is an involution and the image of b has order 4. The functions that are constant along the edges of a satisfy the assumption of Lemma 1, so matchings can be chosen in the 4-cycles of b so that only constant functions are left. Lift the matchings to G. ∎
+*Proof for k = 4.* Now k is even, so each matching is invariant under z, and everything can be read in Ḡ = G/⟨z⟩. There the image of a is an involution and the image of b has order 4. The functions that are constant along the edges of a satisfy the assumption of Lemma 1, so matchings can be chosen in the 4-cycles of b so that only constant functions are left. Lift the matchings to G. ∎ The step in Ḡ is the known cubic case of an involution and an element of order 4 (Aboomahigir and Nedela 2019, see section 1).
 
-*Why k = 6 can fail.* For even k the question is whether, in the cubic graph Cay(Ḡ; a, b), all a-edges and one matching from each b-cycle can form a single cycle. If that graph is bipartite and k ≡ 2 mod 4, exchanging the matching of one b-cycle does not change the parity of the number of cycles. If that number is even, no choice works. (This remark is a hand argument and is not in Lean.)
+*Why k = 6 can fail.* For even k the question is whether, in the cubic graph Cay(Ḡ; a, b), all a-edges and one matching from each b-cycle can form a single cycle. If that graph is bipartite and k ≡ 2 mod 4, exchanging the matching of one b-cycle does not change the parity of the number of cycles. If that number is even, no choice works. (This remark is a hand argument and is not in Lean.) Parity is not the only obstruction. In the cyclic group of order 16 with a = b⁴, so k = 8, both choices leave two parts. The second AI session also found 4 cases of order 240 with k = 10 where the cubic graph is not bipartite and every choice fails.
 
 **Conjecture (not proved).** Let a have order 4 and b even order at least 4, and suppose that a² is not a power of b. Then some choice of matchings in the cosets of ⟨b⟩ connects the cosets of ⟨a⟩, so X has a Hamilton cycle.
 
-No counterexample turned up in the runs of section 8, which are small random samples. In Lean it is only a statement, `FourEvenConjecture`.
+No counterexample turned up in the runs of section 8, which are small random samples, or in about 700 further cases that the second AI session tried with its own code (|b| from 8 to 20 in the systematic part). In Lean it is only a statement, `FourEvenConjecture`.
 
 ## 7. What is still open
 
