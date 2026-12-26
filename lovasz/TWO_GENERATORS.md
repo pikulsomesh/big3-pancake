@@ -1,6 +1,6 @@
-# Two generators of order 4 or 6
+# Two generators of even order
 
-**Status.** By an AI session on 26 December 2026. The theorem is fully proved in Lean, with nothing published assumed ([`lean/TwoGen`](lean/TwoGen)). A second AI session checked the proof and the Lean files and found no gap. No human has reviewed it. The case of orders 4 and 4 is not new: it follows directly from [Kotzig 1968, Theorem 1](https://dml.cz/bitstream/handle/10338.dmlcz/136066/MathSlov_18-1968-1_8.pdf). A short literature search did not find the cases 4, 6 and 6, 6; that is not enough to call them new. The full Lovász conjecture remains open.
+**Status.** By an AI session on 26 December 2026. Both theorems are fully proved in Lean, with nothing published assumed ([`lean/TwoGen`](lean/TwoGen)). A second AI session checked sections 1 to 5 and their Lean files and found no gap. Theorem 2 in section 6 was added later and has been checked by Lean only. No human has reviewed it. The case of orders 4 and 4 is not new: it follows directly from [Kotzig 1968, Theorem 1](https://dml.cz/bitstream/handle/10338.dmlcz/136066/MathSlov_18-1968-1_8.pdf). A short literature search did not find the cases 4, 6 and 6, 6; that is not enough to call them new. The full Lovász conjecture remains open.
 
 ## 1. Statement
 
@@ -70,15 +70,34 @@ So some choice gives at most two cycles in X̂, and one cycle if X̂ is not bipa
 
 If X is bipartite, the number of cycles has the same parity for all choices, so often no choice of this kind gives a Hamilton cycle. Then the theorem gives only the path.
 
-## 6. Longer orders: the method can fail
+## 6. Order 4 and a longer even order
 
-Let a have order 4 and b even order n. As in section 4, X has a Hamilton cycle of this kind if and only if some choice of matchings in the cosets of ⟨b⟩ connects the cosets of ⟨a⟩. For n = 6 this always works. **It is not true for every even n.** For
+Let a have order 4 and b even order n ≥ 4. As in section 4, X has a Hamilton cycle of this kind if and only if some choice of matchings in the cosets of ⟨b⟩ connects the cosets of ⟨a⟩. For n = 4 and n = 6 this always works. **It is not true for every even n.** For
 
     a = (0 2 7 4)(1 3)(5 6),   b = (0 2 7 4)(1 5 6),   |G| = 48,   |a| = 4,   |b| = 12,
 
-there are 12 cosets of ⟨a⟩ and 4 of ⟨b⟩, and each of the 2⁴ choices leaves at least two parts. This X does have a Hamilton cycle, found by a direct search, but not one of this kind. So for n ≥ 8 an extra condition or an extra idea is needed. We make no conjecture.
+there are 12 cosets of ⟨a⟩ and 4 of ⟨b⟩, and each of the 2⁴ choices leaves at least two parts. This X does have a Hamilton cycle, found by a direct search, but not one of this kind.
 
-## 7. Checks
+**What goes wrong.** Here a² = b⁶. Suppose in general that n = 2k and a² = bᵏ = z. Then z commutes with a and b.
+
+**Theorem 2.** Let a have order 4, b order 2k, a² = bᵏ, a ≠ b and ab ≠ 1. If k is odd, or if k = 4, then X has a Hamilton cycle.
+
+*Proof for k odd.* Every choice of matchings works. Let f be constant on the cosets of ⟨a⟩ and equal along the chosen edges. Then f(gz) = f(g). In a coset g⟨b⟩ the matching has, say, the edges from gbⁱ to gbⁱ⁺¹ with i even. If i is odd, i + k is even, so f(gbⁱ) = f(gbⁱz) = f(gbⁱ⁺ᵏ) = f(gbⁱ⁺ᵏ⁺¹) = f(gbⁱ⁺¹). So f is constant on the cosets of ⟨b⟩ too, hence constant. ∎
+
+*Proof for k = 4.* Now k is even, so each matching is invariant under z, and everything can be read in Ḡ = G/⟨z⟩. There the image of a is an involution and the image of b has order 4. The functions that are constant along the edges of a satisfy the assumption of Lemma 1, so matchings can be chosen in the 4-cycles of b so that only constant functions are left. Lift the matchings to G. ∎
+
+*Why k = 6 can fail.* For even k the question is whether, in the cubic graph Cay(Ḡ; a, b), all a-edges and one matching from each b-cycle can form a single cycle. If that graph is bipartite and k ≡ 2 mod 4, exchanging the matching of one b-cycle does not change the parity of the number of cycles. If that number is even, no choice works. (This remark is a hand argument and is not in Lean.)
+
+**Conjecture (not proved).** Let a have order 4 and b even order at least 4, and suppose that a² is not a power of b. Then some choice of matchings in the cosets of ⟨b⟩ connects the cosets of ⟨a⟩, so X has a Hamilton cycle.
+
+No counterexample turned up in the runs of section 8, which are small random samples. In Lean it is only a statement, `FourEvenConjecture`.
+
+## 7. What is still open
+
+- **Orders 6 and 6, X bipartite, even number of cycles.** The parity rules out every choice of this kind. A Hamilton cycle would have to use other edges in some hexagons. We have no proof.
+- **One involution x and one element y with (xy)⁴ = 1.** We have no proof. The natural method is to choose a set S of faces, where the faces are the cycles of y and the 8-cycles of xy, and to take the edges with exactly one of their two faces in S. This is a 2-factor if no vertex has its three faces all in S or all outside. A computer search over random groups of order at most 120 found an S that gives a single cycle in 49 of 52 groups. In the other three (|G| = 20, 48, 72 with |y| = 4, 6, 9) **no** S does; all were tried. So a proof along these lines has to exclude some groups or use other 2-factors. For |y| = 4 a Hamilton cycle is known to exist by other means (section 1).
+
+## 8. Checks
 
 `check_two_generators.cpp` takes random permutation groups. Groups that agree in order and in the orders of a few words are counted once.
 
@@ -91,4 +110,21 @@ there are 12 cosets of ⟨a⟩ and 4 of ⟨b⟩, and each of the 2⁴ choices le
 | `connect 4 8 300 25 11` (all choices) | connected in all 17 groups |
 | `connect 4 12 300 25 11` (all choices) | connected in 41 groups, not in 4 (orders 48, 48, 96, 96) |
 
-**Lean.** `hamilton_four_four`, `hamilton_four_six`, `hamilton_six_six` and `path_six_six`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. The Proposition is `half_choice`, Lemma 1 is `four_choice`.
+These runs were made for the theorem of section 1. The next ones split the groups by whether a² is a power of b (seed 5; the number of groups depends a little on the speed of the machine).
+
+| command | a² not a power of b | a² a power of b |
+|---|---|---|
+| `connect 4 8 300 25 5` | connected in all 12 groups | connected in all 5 |
+| `connect 4 10 300 25 5` | connected in all 13 | connected in the only one |
+| `connect 4 12 300 25 5` | connected in all 37 | connected in 4, not in 4 |
+| `walk 4 12 1500 30 5` | one cycle in all 155 | one cycle in 3, two in 4 |
+
+`check_face_sets.cpp` is the search of section 7 for (xy)ᵏ = 1, run as `check_face_sets k 120 40 1`:
+
+| k | one cycle | none (all sets tried) | search not finished |
+|---|---|---|---|
+| 3 | 11 | 2 | 3 |
+| 4 | 49 | 3 | 0 |
+| 5 | 5 | 2 | 3 |
+
+**Lean.** `hamilton_four_four`, `hamilton_four_six`, `hamilton_six_six` and `path_six_six` for section 1, `hamilton_four_shared` (k odd) and `hamilton_four_eight_shared` (k = 4) for Theorem 2. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. The Proposition is `half_choice`, Lemma 1 is `four_choice`.

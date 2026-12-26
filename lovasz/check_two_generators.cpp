@@ -9,6 +9,8 @@
 //       all choices in the cosets of <b> (at most 18 of them): the least number of components of the
 //       graph on the cosets of <a> that the chosen b-edges give
 //
+// The results are split by whether a^2 is a power of b, and by whether the graph is bipartite.
+//
 // Groups that agree in order and in the orders of a few words are counted once.
 #include <algorithm>
 #include <array>
@@ -211,7 +213,7 @@ int main(int argc, char** argv) {
   rng.seed(atoi(argv[6]));
   clock_t start = clock();
   set<vector<int>> seen;
-  map<array<int, 2>, int> tally;
+  map<array<int, 3>, int> tally;
   while ((clock() - start) / (double)CLOCKS_PER_SEC < seconds) {
     int d = 4 + rng() % 11;
     Perm a = randomPerm(d, m), b = randomPerm(d, n);
@@ -225,7 +227,13 @@ int main(int argc, char** argv) {
     if (!seen.insert(key).second) continue;
     int best = connect ? connectAll(g) : walk(g);
     if (best < 0) continue;
-    tally[{bip, best}]++;
+    int common = 0;  // is a^2 a power of b?
+    {
+      Perm a2 = mul(a, a), p = b;
+      for (int i = 1; i < n; i++, p = mul(p, b))
+        if (p == a2) common = 1;
+    }
+    tally[{common, bip, best}]++;
     if (connect && best > 1) {
       printf("not connected: |G| = %d, least %d components, a =", g.size, best);
       for (int x : a) printf(" %d", x);
@@ -235,6 +243,7 @@ int main(int argc, char** argv) {
     }
   }
   for (auto& [k, v] : tally)
-    printf("%s (%d,%d) %s: %s %d in %d groups\n", argv[1], m, n, k[0] ? "bipartite" : "not bipartite",
-           connect ? "least number of components" : "cycles reached", k[1], v);
+    printf("%s (%d,%d) a^2 %s <b>, %s: %s %d in %d groups\n", argv[1], m, n, k[0] ? "in" : "not in",
+           k[1] ? "bipartite" : "not bipartite",
+           connect ? "least number of components" : "cycles reached", k[2], v);
 }

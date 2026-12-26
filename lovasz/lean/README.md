@@ -363,10 +363,14 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t �
 | `TwoGen.hamilton_four_six` | 4, 6 | Hamilton cycle |
 | `TwoGen.hamilton_six_six` | 6, 6, graph not bipartite | Hamilton cycle |
 | `TwoGen.path_six_six` | 6, 6 | Hamilton path |
+| `TwoGen.hamilton_four_shared` | 4, 2k with k odd and a² = bᵏ | Hamilton cycle |
+| `TwoGen.hamilton_four_eight_shared` | 4, 8 with a² = b⁴ | Hamilton cycle |
+
+`TwoGen.FourEvenConjecture` is a statement only. **It is not proved**, and nothing uses it.
 
 Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 
-**What to read to trust it.** Only the four statements. They use mathlib's own notions.
+**What to read to trust it.** Only the statements of the six theorems. They use mathlib's own notions.
 
 | file | content | section of `TWO_GENERATORS.md` |
 |---|---|---|
@@ -376,5 +380,7 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 | `TwoGen/Half.lean` | the Proposition (`half_choice`) | 4 |
 | `TwoGen/Even.lean` | orders 4, 4 and 4, 6 | 3, 4 |
 | `TwoGen/Six.lean` | orders 6, 6 | 5 |
+| `TwoGen/Shared.lean` | orders 4, 2k with k odd and a² = bᵏ; the conjecture | 6 |
+| `TwoGen/Eight.lean` | orders 4, 8 with a² = b⁴ | 6 |
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
