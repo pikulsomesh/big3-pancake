@@ -105,4 +105,6 @@ The two failures are p = 311 (m = 31) and p = 743 (m = 53). Both have small m, w
 
 ## 6. What is still open
 
+[UNIFORM.md](UNIFORM.md) removes the condition D ∩ aDa = 1 and covers small |bc| when |ac| is large. The list below is what was open before it.
+
 The hard case for all other groups: those where D ∩ aDa ≠ 1, where |bc| is small compared with log|G|, or where no uniform expansion is known. The case (ab)ᵏ = 1 with k ≥ 4 is untouched.
