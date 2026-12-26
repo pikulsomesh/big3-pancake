@@ -133,7 +133,7 @@ At p = 47, 83 and 103 the program found no word of length at most m/2.
 
 ## 7. What is still open
 
-- **Both |bc| and |ac| small** compared with log|G|, for example fixed. Then any word has to be longer than the degree d, and Lemma 7 says nothing. A contraction lemma for long walks would need to use that the walk is spread out in Γ.
+- **Both |bc| and |ac| small** compared with log|G|, for example fixed. ([SMALL_ORDERS.md](SMALL_ORDERS.md) now settles this for large primes when one order is at least 7 and the other at least 16.) Then any word has to be longer than the degree d, and Lemma 7 says nothing. A contraction lemma for long walks would need to use that the walk is spread out in Γ.
 
   The obstacle seems to be in the proof and not in the graphs. In 7 hard-case groups with both orders between 7 and 11 (a variant of `check_walk.cpp` that allows r > m/2), the program found a word in 5, and in all 5 the forest existed and the whole Hamilton cycle was walked, although r was larger than |bc|:
 
