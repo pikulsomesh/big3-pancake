@@ -79,13 +79,42 @@ lemma conj_pow (h : a * a = 1) (x : G) (k : ℕ) : (a * x * a) ^ k = a * x ^ k *
   have := _root_.conj_pow (a := a) (b := x) (i := k)
   rwa [‹a⁻¹ = a›] at this
 
-/-- **The doubled loop.** `(abac)^p`, `p = 2` or `4`, commutes with `ab`, the number `v` of points
-is even, but the quotient by `(abac)^p` has an odd number of points. If the quotient by
-`(abac)^{2p}` has degree at least `32p` there is a Hamilton cycle. -/
-theorem hamilton_doubled [Fintype G] [DecidableEq G] (L : Loop a b c χ) {p : ℕ}
-    (hp : p = 2 ∨ p = 4) (hq : Commute (turn a b c ^ p) (a * b))
-    (hodd : Odd (Nat.card (G ⧸ big a b c p))) (hd : 32 * p ≤ degree a b c (2 * p)) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+/-- The square of a group element acts on the cosets of `D` as an even permutation. If it is an
+involution without fixed cosets, the number of cosets is a multiple of 4. -/
+lemma four_dvd [Finite G] {D : Subgroup G} {y z : G} (hy : z = y ^ 2) (hz : z * z = 1)
+    (hc : ∀ g, z * g = g * z) (hD : z ∉ D) : 4 ∣ Nat.card (G ⧸ D) := by
+  classical
+  have : Fintype (G ⧸ D) := Fintype.ofFinite _
+  let f := MulAction.toPermHom G (G ⧸ D)
+  have h2 : f z ^ 2 = 1 := by rw [← map_pow, pow_two, hz, map_one]
+  have h0 : Fintype.card (Function.fixedPoints (f z)) = 0 := by
+    rw [Fintype.card_eq_zero_iff]
+    refine ⟨fun ⟨p, hp⟩ => ?_⟩
+    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
+    have h1 := QuotientGroup.eq.1 (show ((g : G) : G ⧸ D) = (z * g : G) from hp.symm)
+    rw [hc, inv_mul_cancel_left] at h1
+    exact hD h1
+  have h3 := Equiv.Perm.sign_of_pow_two_eq_one h2
+  have h4 : Equiv.Perm.sign (f z) = 1 := by
+    rw [hy, map_pow, map_pow, Int.units_sq]
+  rw [h0, h4, Nat.sub_zero] at h3
+  have h5 : Even (Fintype.card (G ⧸ D) / 2) := by
+    by_contra h
+    rw [(Nat.not_even_iff_odd.1 h).neg_one_pow] at h3
+    exact absurd h3 (by decide)
+  have h6 := even_points hz hc hD
+  rw [Nat.card_eq_fintype_card] at h6 ⊢
+  obtain ⟨i, hi⟩ := h5
+  obtain ⟨j, hj⟩ := h6
+  omega
+
+/-- **The number of points stays even.** If `(abac)^p` commutes with `ab`, `p` is even, and the
+number of points is even, then so is the number of points of the quotient by `(abac)^p`. -/
+theorem even_quot [Finite G] (L : Loop a b c χ) {p : ℕ}
+    (hp : Even p) (hq : Commute (turn a b c ^ p) (a * b)) :
+    Even (Nat.card (G ⧸ big a b c p)) := by
+  by_contra hodd
+  rw [Nat.not_even_iff_odd] at hodd
   have P := L.toPar
   have hq' : Commute (turn a b c ^ (2 * p)) (a * b) := by
     rw [mul_comm, pow_mul]; exact hq.pow_left 2
@@ -131,37 +160,73 @@ theorem hamilton_doubled [Fintype G] [DecidableEq G] (L : Loop a b c χ) {p : �
     · intro g h
       have := hs c P.I.c2 (P.c_inv (core_le p hcore))
       rw [map_mul, ← mul_assoc, this, mul_assoc, h, mul_assoc]
-  have hv : Even (Nat.card (H ⧸ (Subgroup.closure {b, c}).map φ)) := even_points hzz hzc hzD
-  obtain ⟨χ', P'⟩ := par_quot P F (by rcases hp with rfl | rfl <;> decide) hv
-  have ht := turn_pow F
-  have hzt : φ z = turn (φ a) (φ b) (φ c) ^ p := by rw [hz, map_pow, map_turn]
-  rw [map_D] at hzD
-  refine hamilton_large L (by rcases hp with rfl | rfl <;> decide) hq' F P' (by omega) hv ?_ ?_
-  · intro i hi
-    by_contra h
-    obtain ⟨k, m, hk⟩ := exponent hp h
-    apply hzD
-    rw [hzt, ← pow_exponent ht hk]
-    exact Subgroup.pow_mem _ hi k
-  · intro i hi
-    by_contra h
-    obtain ⟨k, m, hk⟩ := exponent hp h
-    apply hzD
-    have h1 := Subgroup.pow_mem _ hi k
-    rw [conj_pow P'.I.a2, pow_exponent ht hk, ← hzt, ← hzc, mul_assoc, P'.I.a2, mul_one] at h1
-    exact h1
+  have h4 : 4 ∣ Nat.card (H ⧸ (Subgroup.closure {b, c}).map φ) := by
+    obtain ⟨k, hk⟩ := hp
+    refine four_dvd (y := φ (turn a b c ^ k)) ?_ hzz hzc hzD
+    rw [← map_pow, ← pow_mul, hz, hk, mul_two]
+  rw [card_quot F] at h4
+  -- the points of the two quotients are 2 to 1
+  have hJK : big a b c (2 * p) ≤ big a b c p := by
+    rw [big, Subgroup.closure_le]
+    rintro x (rfl | rfl | rfl)
+    · exact Subgroup.subset_closure (by simp)
+    · exact Subgroup.subset_closure (by simp)
+    · rw [mul_comm, pow_mul]
+      exact Subgroup.pow_mem _ (Subgroup.subset_closure (by simp)) 2
+  have hzK : z ∈ big a b c p := Subgroup.subset_closure (by simp [hz, turn])
+  have hmem : ∀ g, g ∈ big a b c (2 * p) ↔ φ g ∈ (Subgroup.closure {b, c}).map φ :=
+    fun g => (mem_big F).symm
+  have h5 : (big a b c (2 * p)).relIndex (big a b c p) = 2 := by
+    rw [Subgroup.relIndex, Subgroup.index_eq_two_iff']
+    refine ⟨⟨z, hzK⟩, fun ⟨g, hg⟩ => ?_⟩
+    simp only [Subgroup.mem_subgroupOf, hmem, map_mul, Subgroup.coe_mul]
+    have h6 : φ g ∈ (Subgroup.closure {b, c}).map φ ∨ φ z * φ g ∈ (Subgroup.closure {b, c}).map φ := by
+      have key : ∀ x ∈ ({b, c, z} : Set G), φ x ∈ (Subgroup.closure {b, c}).map φ ∨
+          φ z * φ x ∈ (Subgroup.closure {b, c}).map φ := by
+        rintro x (rfl | rfl | rfl)
+        · exact Or.inl (Subgroup.mem_map_of_mem _ (Subgroup.subset_closure (by simp)))
+        · exact Or.inl (Subgroup.mem_map_of_mem _ (Subgroup.subset_closure (by simp)))
+        · exact Or.inr (by rw [hzz]; exact Subgroup.one_mem _)
+      refine Subgroup.closure_induction (p := fun x _ => φ x ∈ (Subgroup.closure {b, c}).map φ ∨
+        φ z * φ x ∈ (Subgroup.closure {b, c}).map φ) key ?_ ?_ ?_ hg
+      · exact Or.inl (by rw [map_one]; exact Subgroup.one_mem _)
+      · intro x y _ _ hx hy
+        rw [map_mul]
+        rcases hx with hx | hx <;> rcases hy with hy | hy
+        · exact Or.inl (Subgroup.mul_mem _ hx hy)
+        · right; rw [← mul_assoc, hzc, mul_assoc]; exact Subgroup.mul_mem _ hx hy
+        · right; rw [← mul_assoc]; exact Subgroup.mul_mem _ hx hy
+        · left
+          have := Subgroup.mul_mem _ hx hy
+          rwa [hzc, mul_assoc, ← mul_assoc (φ z), hzz, one_mul] at this
+      · intro x _ hx
+        rw [map_inv]
+        rcases hx with hx | hx
+        · exact Or.inl (Subgroup.inv_mem _ hx)
+        · right
+          have := Subgroup.inv_mem _ hx
+          rwa [mul_inv_rev, hzi, ← hzc] at this
+    have h7 : ¬ (φ g ∈ (Subgroup.closure {b, c}).map φ ∧
+        φ z * φ g ∈ (Subgroup.closure {b, c}).map φ) := fun h =>
+      hzD ((Subgroup.mul_mem_cancel_right _ h.1).1 h.2)
+    unfold Xor
+    tauto
+  have h6 := Subgroup.relIndex_mul_index hJK
+  rw [h5] at h6
+  have e1 : (big a b c (2 * p)).index = Nat.card (G ⧸ big a b c (2 * p)) := rfl
+  have e2 : (big a b c p).index = Nat.card (G ⧸ big a b c p) := rfl
+  rw [e1, e2] at h6
+  obtain ⟨i, hi⟩ := h4
+  obtain ⟨j, hj⟩ := hodd
+  omega
 
 /-- `aba` inverts `c(ab)c`, for a parity and an even number of points. -/
 theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
-    (hq : Commute (turn a b c ^ 2) (a * b))
-    (hd : 64 ≤ degree a b c 2 ∨ Even (Nat.card (G ⧸ big a b c 2))) :
+    (hq : Commute (turn a b c ^ 2) (a * b)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   classical
   have P := L.toPar
-  rcases Nat.even_or_odd (Nat.card (G ⧸ big a b c 2)) with hev | hodd
-  swap
-  · exact hamilton_doubled L (Or.inl rfl) hq hodd
-      (((hd.resolve_right (Nat.not_even_iff_odd.2 hodd))).trans (degree_mono (by decide)))
+  have hev := even_quot L (by decide) hq
   obtain ⟨H, _, φ, F⟩ := exists_Q P hq
   have : Finite H := Finite.of_surjective φ F.surj
   have : Fintype H := Fintype.ofFinite H
@@ -305,7 +370,7 @@ theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
 /-- `aba` commutes with `c(ab)c`, for a parity and an even number of points. -/
 theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2)
-    (hd : 128 ≤ degree a b c 4 ∨ 64 ≤ degree a b c 4 ∧ Even (Nat.card (G ⧸ big a b c 4))) :
+    (hd : 64 ≤ degree a b c 4) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have P := L.toPar
   have hq : Commute (turn a b c ^ 4) (a * b) := by
@@ -319,12 +384,7 @@ theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
         _ = _ := by rw [h1, mul_one]
     change turn a b c ^ 4 * (a * b) = a * b * turn a b c ^ 4
     rw [e, mul_assoc, hs, ← mul_assoc, h3, mul_assoc]
-  rcases Nat.even_or_odd (Nat.card (G ⧸ big a b c 4)) with hev | hodd
-  swap
-  · refine hamilton_doubled L (Or.inr rfl) hq hodd (le_trans ?_ (degree_mono (q := 4) (by decide)))
-    rcases hd with hd | hd
-    · exact hd
-    · exact absurd hd.2 (Nat.not_even_iff_odd.2 hodd)
+  have hev := even_quot L (by decide) hq
   obtain ⟨H, _, φ, F⟩ := exists_Q P hq
   have : Finite H := Finite.of_surjective φ F.surj
   rw [← card_quot F] at hev
@@ -433,15 +493,13 @@ lemma reduce (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf
     · exact (PathTheorem.Base.hamiltonian ⟨I, PathTheorem.braid_of_pow I h3, rfl, haD, hgen⟩).2 hv
 
 /-- **Family 1.** `a, b, c` are distinct involutions that generate a finite group, `(ab)³ = 1`, and
-`aba` inverts `c(ab)c`. If the quotient by `(abac)²` has an even number of points, or if its degree
-is at least 64, the Cayley graph has a Hamilton cycle. -/
+`aba` inverts `c(ab)c`. Then the Cayley graph has a Hamilton cycle. -/
 theorem hamilton_of_inverting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
-    (hrel : (a * b * a) * (c * (a * b) * c) * (a * b * a) = (c * (a * b) * c)⁻¹)
-    (hd : 64 ≤ degree a b c 2 ∨ Even (Nat.card (G ⧸ big a b c 2))) :
+    (hrel : (a * b * a) * (c * (a * b) * c) * (a * b * a) = (c * (a * b) * c)⁻¹) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => inverting_aux L ?_ hd
+  refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => inverting_aux L ?_
   have P := L.toPar
   have h1 : (a * b * a) * (a * b)⁻¹ = a * b * (a * b * a) := by
     simp only [mul_inv_rev, P.ia, P.ib, mul_assoc]
@@ -456,13 +514,12 @@ theorem hamilton_of_inverting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b =
   rw [h4, mul_assoc, h2, ← mul_assoc, h1, mul_assoc]
 
 /-- **Family 2.** `a, b, c` are distinct involutions that generate a finite group, `(ab)³ = 1`, and
-`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 128, or if its degree
-is at least 64 and its number of points is even, the Cayley graph has a Hamilton cycle. -/
+`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 64, the Cayley graph has a Hamilton cycle. -/
 theorem hamilton_of_commuting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (hrel : Commute (a * b * a) (c * (a * b) * c))
-    (hd : 128 ≤ degree a b c 4 ∨ 64 ≤ degree a b c 4 ∧ Even (Nat.card (G ⧸ big a b c 4))) :
+    (hd : 64 ≤ degree a b c 4) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_ hd
   have P := L.toPar
