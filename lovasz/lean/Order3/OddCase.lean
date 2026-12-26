@@ -16,15 +16,18 @@ variable {T : Trio G} {K : Finset G} (C : Comp T.zig K)
 variable {d : G} {ε : ℤ} {r : ℕ} (hd : T.zig.ψ d ∈ K)
 include C hd
 
-lemma no_pure (hodd : Odd (orderOf (T.a * T.c))) (B : T.Base d ε) (R : Trio.Ret T d r) {e : ℕ}
-    (he : e % 2 = 1) (hek : e ∣ orderOf T.t)
-    (hS : ∀ i : ℤ, ∀ g ∈ K, T.t ^ i * g ∈ K ↔ (e : ℤ) ∣ i)
+lemma no_pure (hodd : Odd (orderOf (T.a * T.c))) (B : T.Base d ε) (R : Trio.Ret T d r)
     (hpure : ∀ i : ℤ, T.t ^ i * T.zig.ψ (d * T.b) ∉ K) : False := by
   classical
   have hr2 : r % 2 = 0 := by
     by_contra h
     obtain ⟨i, hi⟩ := turn_odd C hd B R (by omega)
     exact hpure i hi
+  obtain ⟨e, he0, hek, hS⟩ := exists_gen C
+  have he : e % 2 = 1 := by
+    obtain ⟨n, hn, h1⟩ := odd_stab C hd hodd B R hr2
+    have h2 : e ∣ n := by exact_mod_cast (hS _ _ hd).1 h1
+    exact Nat.odd_iff.1 (Odd.of_dvd_nat (Nat.odd_iff.2 hn) h2)
   obtain ⟨m, h, hm, hh, hmh, hr4⟩ := R.even hodd B hr2
   obtain ⟨hturn, hwK⟩ := turn_even C hd B R hm
   obtain ⟨w, hw⟩ : ∃ w, w = ε - m := ⟨_, rfl⟩
@@ -33,7 +36,6 @@ lemma no_pure (hodd : Odd (orderOf (T.a * T.c))) (B : T.Base d ε) (R : Trio.Ret
   have h4 := R.four B
   obtain ⟨γ, hγ⟩ := hek
   have hk0 : 0 < orderOf T.t := orderOf_pos _
-  have he0 : 0 < e := by omega
   have hγ0 : 0 < γ := Nat.pos_of_ne_zero (by rintro rfl; omega)
   have jτ : Function.Injective T.zig.τ := fun _ _ => T.zig.t_inj
   have jα : Function.Injective T.zig.α := fun _ _ => T.zig.a_inj

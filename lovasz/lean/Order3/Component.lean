@@ -211,46 +211,6 @@ lemma Ret.even (hodd : Odd (orderOf (T.a * T.c))) (R : Ret T d r) (B : T.Base d 
     rw [h6] at hodd; exact Nat.odd_mul.1 (Nat.odd_iff.2 hodd) |>.imp Nat.odd_iff.1 Nat.odd_iff.1
   exact ⟨m, h, hm, h7.2, by simpa using h5.symm, by omega⟩
 
-/-- If the face through `1` returns after an odd number of steps then `t` has odd order. -/
-lemma Ret.odd (hodd : Odd (orderOf (T.a * T.c))) (R : Ret T 1 r) (hr : r % 2 = 1) : ∃ h : ℕ, h % 2 = 1 ∧ T.t ^ h = 1 := by
-  have B : T.Base 1 1 := Or.inl ⟨rfl, rfl⟩
-  obtain ⟨m, hm⟩ := B.other R.mem (by
-    rw [T.x_ψi, (Nat.odd_iff.2 hr).neg_one_pow]; simp)
-  obtain ⟨j, rfl⟩ : ∃ j, r = 2 * j + 1 := ⟨r / 2, by omega⟩
-  rw [one_mul, Function.iterate_succ_apply', T.ψ2_e (map_one _), one_mul,
-    T.ψ_e (by rw [map_pow, map_mul, T.xa, T.xc]; simp)] at hm
-  have h1 : T.t ^ (2 * m + 1) = (T.a * T.c) ^ (2 * j + 1) := by
-    have e2 : T.t ^ m * T.b * T.a * (T.t ^ m * T.b)⁻¹ * T.c = T.t ^ (2 * m + 1) := by
-      have := T.bab_t (-m)
-      rw [neg_neg] at this
-      calc _ = T.t ^ m * ((T.b * T.a * T.b) * T.t ^ (-m)) * T.c := by
-            rw [mul_inv_rev, T.bi, zpow_neg]; group
-        _ = T.t ^ m * T.t ^ m * (T.b * T.a * T.b) * T.c := by rw [this]; group
-        _ = T.t ^ m * T.t ^ m * T.t := by rw [T.tc]; word T
-        _ = _ := by rw [← zpow_add, ← zpow_add_one]; congr 1; ring
-    have e3 : T.a * ((T.a * T.c) ^ j)⁻¹ = (T.a * T.c) ^ j * T.a := by
-      have : T.a * (T.a * T.c)⁻¹ * T.a⁻¹ = T.a * T.c := by word T
-      have h := congrArg (· ^ j) this
-      simp only [conj_pow, inv_pow] at h
-      have h' := congrArg (· * T.a) h
-      simpa using h'
-    rw [← e2, ← hm]
-    calc _ = (T.a * T.c) ^ j * T.a * T.a * (T.a⁻¹ * ((T.a * T.c) ^ j)⁻¹) * T.c := by
-          rw [mul_inv_rev]
-      _ = (T.a * T.c) ^ j * (T.a * ((T.a * T.c) ^ j)⁻¹) * T.c := by
-          rw [T.ai, mul_assoc _ T.a T.a, T.a2, mul_one]
-      _ = (T.a * T.c) ^ j * (T.a * T.c) ^ j * (T.a * T.c) := by rw [e3]; simp only [mul_assoc]
-      _ = _ := by rw [← pow_add, ← pow_succ, two_mul]
-  have h2 : T.t ^ ((2 * m + 1) * orderOf (T.a * T.c)) = 1 := by
-    rw [zpow_mul, h1, zpow_natCast, ← pow_mul, mul_comm, pow_mul, pow_orderOf_eq_one, one_pow]
-  refine ⟨((2 * m + 1) * orderOf (T.a * T.c)).natAbs, ?_, ?_⟩
-  · have := hodd
-    rw [← Nat.odd_iff, Int.natAbs_odd]
-    exact (odd_two_mul_add_one m).mul (by exact_mod_cast this)
-  · rcases Int.natAbs_eq ((2 * m + 1) * orderOf (T.a * T.c)) with h | h
-    · rw [h] at h2; exact_mod_cast h2
-    · rw [h, zpow_neg, inv_eq_one] at h2; exact_mod_cast h2
-
 end Trio
 
 namespace Comp'
@@ -303,9 +263,8 @@ lemma stab {i : ℤ} {g : G} (hg : g ∈ K) (hdg : T.t ^ i * g ∈ K) (h : G) :
   rw [T.mem_trt, T.ttL]; simp
 
 /-- The translations that preserve `K` are the powers of one of them. -/
-lemma exists_gen {n : ℕ} (hn : n % 2 = 1) {g : G} (hg : g ∈ K)
-    (h : T.t ^ (n : ℤ) * g ∈ K) : ∃ e : ℕ, e % 2 = 1 ∧ e ∣ orderOf T.t ∧
-      ∀ i : ℤ, ∀ g ∈ K, T.t ^ i * g ∈ K ↔ (e : ℤ) ∣ i := by
+lemma exists_gen : ∃ e : ℕ, 0 < e ∧ e ∣ orderOf T.t ∧
+    ∀ i : ℤ, ∀ g ∈ K, T.t ^ i * g ∈ K ↔ (e : ℤ) ∣ i := by
   let S : AddSubgroup ℤ :=
     { carrier := {i | ∀ g, T.t ^ i * g ∈ K ↔ g ∈ K}
       zero_mem' := by simp
@@ -321,13 +280,12 @@ lemma exists_gen {n : ℕ} (hn : n % 2 = 1) {g : G} (hg : g ∈ K)
   have mem : ∀ i, i ∈ S ↔ ((e.natAbs : ℕ) : ℤ) ∣ i := by
     intro i
     rw [← he, Int.natCast_natAbs, abs_dvd, Int.mem_zmultiples_iff]
-  refine ⟨e.natAbs, ?_, ?_, fun i g hg => (mS i g hg).trans (mem i)⟩
-  · have h1 := (mem n).1 ((mS n g hg).1 h)
-    have h2 : e.natAbs ∣ n := by exact_mod_cast h1
-    exact Nat.odd_iff.1 (Odd.of_dvd_nat (Nat.odd_iff.2 hn) h2)
-  · have h1 := (mem (orderOf T.t)).1 ((mS _ g hg).1 (by
-      rw [zpow_natCast, pow_orderOf_eq_one, one_mul]; exact hg))
-    exact_mod_cast h1
+  obtain ⟨g, hg⟩ := C.ne
+  have h1 := (mem (orderOf T.t)).1 ((mS _ g hg).1 (by
+    rw [zpow_natCast, pow_orderOf_eq_one, one_mul]; exact hg))
+  have h2 : e.natAbs ∣ orderOf T.t := by exact_mod_cast h1
+  exact ⟨e.natAbs, Nat.pos_of_dvd_of_pos h2 (orderOf_pos _), h2,
+    fun i g hg => (mS i g hg).trans (mem i)⟩
 
 variable {d : G} {ε : ℤ} {r : ℕ} (hd : T.zig.ψ d ∈ K)
 include hd
@@ -363,32 +321,27 @@ lemma turn_odd (B : T.Base d ε) (R : Trio.Ret T d r) (hr : r % 2 = 1) :
   rw [← T.zig.TC_iff C.tc, Trio.zτ, T.tau_t, ← Trio.zτ, h2, T.ttL, add_neg_cancel_right]
   rwa [R.last B, hm, T.φ_t, T.φ_t, T.φ_t] at h1
 
-/-- An odd power of `t` preserves `K`. -/
-lemma odd_stab (hodd : Odd (orderOf (T.a * T.c))) (B : T.Base d ε) (R : Trio.Ret T d r) (hr : r % 2 = 1 → d = 1) :
-    ∃ e : ℕ, e % 2 = 1 ∧ e ∣ orderOf T.t ∧ ∀ i : ℤ, ∀ g ∈ K, T.t ^ i * g ∈ K ↔ (e : ℤ) ∣ i := by
-  by_cases h : r % 2 = 1
-  · obtain rfl := hr h
-    obtain ⟨n, hn, h1⟩ := R.odd hodd h
-    exact exists_gen C hn hd (by rw [zpow_natCast, h1, one_mul]; exact hd)
-  · obtain ⟨m, n, hm, hn, h1, -⟩ := R.even hodd B (by omega)
-    have h2 := (turn_even C hd B R hm).2
-    have h3 : ∀ q : ℕ, ∀ g ∈ K, T.t ^ ((ε - m) * q) * g ∈ K := by
-      intro q
-      induction q with
-      | zero => intro g hg; simpa using hg
-      | succ q ih =>
-        intro g hg
-        have := h2 _ (ih g hg)
-        rw [T.ttL] at this
-        convert this using 3; push_cast; ring
-    have h4 := h3 n _ hd
-    rw [sub_mul, zpow_sub, h1, inv_one, mul_one] at h4
-    refine exists_gen C hn hd ?_
-    rcases B with ⟨-, rfl⟩ | ⟨-, rfl⟩
-    · simpa using h4
-    · have h5 := (stab C hd h4 (T.t ^ (n : ℤ) * T.zig.ψ d)).1 (by
-        rw [T.ttL]; simpa using hd)
-      exact h5
+/-- If `|ac|` is odd and the first return takes an even number of steps, an odd power of `t`
+preserves `K`. -/
+lemma odd_stab (hodd : Odd (orderOf (T.a * T.c))) (B : T.Base d ε) (R : Trio.Ret T d r)
+    (hr : r % 2 = 0) : ∃ n : ℕ, n % 2 = 1 ∧ T.t ^ (n : ℤ) * T.zig.ψ d ∈ K := by
+  obtain ⟨m, n, hm, hn, h1, -⟩ := R.even hodd B hr
+  have h2 := (turn_even C hd B R hm).2
+  have h3 : ∀ q : ℕ, ∀ g ∈ K, T.t ^ ((ε - m) * q) * g ∈ K := by
+    intro q
+    induction q with
+    | zero => intro g hg; simpa using hg
+    | succ q ih =>
+      intro g hg
+      have := h2 _ (ih g hg)
+      rw [T.ttL] at this
+      convert this using 3; push_cast; ring
+  have h4 := h3 n _ hd
+  rw [sub_mul, zpow_sub, h1, inv_one, mul_one] at h4
+  refine ⟨n, hn, ?_⟩
+  rcases B with ⟨-, rfl⟩ | ⟨-, rfl⟩
+  · simpa using h4
+  · exact (stab C hd h4 (T.t ^ (n : ℤ) * T.zig.ψ d)).1 (by rw [T.ttL]; simpa using hd)
 
 end Comp'
 end Order3
