@@ -1,6 +1,6 @@
 # The even cases: weaker conditions
 
-**Status.** Written proofs with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 5 by hand and found no gap, taking PROOF.md (min-max formula, normalisation) and the two gadgets as given. No human has reviewed it yet. Notation is from [PROOF.md](PROOF.md) and [CYCLES.md](CYCLES.md). The full Lovász conjecture remains open, and so do some even cases (section 6).
+**Status.** Written proofs with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 5 by hand and found no gap, taking PROOF.md (min-max formula, normalisation) and the two gadgets as given. No human has reviewed it yet. Notation is from [PROOF.md](PROOF.md) and [CYCLES.md](CYCLES.md). The full Lovász conjecture remains open, and so do some even cases (section 6). Theorem I is also proved in Lean, by a shorter argument with an explicit bound on the length of the relations: [lean/NoShort](lean/NoShort/README.md).
 
 ## 1. Results
 

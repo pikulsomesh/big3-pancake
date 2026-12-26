@@ -43,10 +43,14 @@ lemma range_pt {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D) :
       rw [QuotientGroup.mk_mul_of_mem _ hc] at this
       rwa [h]
 
-/-- If the `2k` points of the loop are different, toggling the loop leaves one cycle. -/
-lemma one_cycle_of_distinct
-    (h2k : (loopPoints a b c (Subgroup.closure {b, c})).ncard = 2 * orderOf (turn a b c)) :
-    (loopCycles a b c (Subgroup.closure {b, c})).ncard = 1 := by
+omit L in
+/-- If the `2k` points of the loop are different, a power of `t` that fixes `D` or `aD` is `1`. -/
+lemma dvd_of_distinct
+    (h2k : (loopPoints a b c (Subgroup.closure {b, c})).ncard = 2 * orderOf (turn a b c))
+    (s : Bool) (n : ℤ)
+    (h : ((turn a b c ^ n * if s then a else 1 : G) : G ⧸ Subgroup.closure {b, c}) =
+      ((if s then a else 1 : G) : G ⧸ Subgroup.closure {b, c})) :
+    (orderOf (turn a b c) : ℤ) ∣ n := by
   classical
   set D := Subgroup.closure {b, c} with hD
   have hb : b ∈ D := Subgroup.subset_closure (by simp)
@@ -56,18 +60,24 @@ lemma one_cycle_of_distinct
     rw [← Set.injOn_univ, ← Finset.coe_univ, ← Finset.card_image_iff, ← Set.ncard_coe_finset,
       Finset.coe_image, Finset.coe_univ, Set.image_univ, range_pt hb hc, h2k]
     simp [mul_comm]
-  -- a power of `t` that fixes `D` or `aD` is `1`
-  have h1 : ∀ (s : Bool) (n : ℤ), ((turn a b c ^ n * if s then a else 1 : G) : G ⧸ D) =
-      ((if s then a else 1 : G) : G ⧸ D) → (orderOf (turn a b c) : ℤ) ∣ n := by
-    intro s n h
-    obtain ⟨i, hi⟩ := (mem_powers_iff_mem_zpowers (x := turn a b c)).2
-      (Subgroup.zpow_mem_zpowers _ n)
-    simp only at hi
-    rw [← hi, ← pow_mod_orderOf] at h
-    have := hinj (a₁ := (⟨i % orderOf (turn a b c), Nat.mod_lt _ hk⟩, s)) (a₂ := (⟨0, hk⟩, s))
-      (by simpa [pt] using h)
-    have h3 : i % orderOf (turn a b c) = 0 := congrArg (fun x => (x.1 : ℕ)) this
-    rw [orderOf_dvd_iff_zpow_eq_one, ← hi, ← pow_mod_orderOf, h3, pow_zero]
+  obtain ⟨i, hi⟩ := (mem_powers_iff_mem_zpowers (x := turn a b c)).2
+    (Subgroup.zpow_mem_zpowers _ n)
+  simp only at hi
+  rw [← hi, ← pow_mod_orderOf] at h
+  have := hinj (a₁ := (⟨i % orderOf (turn a b c), Nat.mod_lt _ hk⟩, s)) (a₂ := (⟨0, hk⟩, s))
+    (by simpa [pt] using h)
+  have h3 : i % orderOf (turn a b c) = 0 := congrArg (fun x => (x.1 : ℕ)) this
+  rw [orderOf_dvd_iff_zpow_eq_one, ← hi, ← pow_mod_orderOf, h3, pow_zero]
+
+/-- If the `2k` points of the loop are different, toggling the loop leaves one cycle. -/
+lemma one_cycle_of_distinct
+    (h2k : (loopPoints a b c (Subgroup.closure {b, c})).ncard = 2 * orderOf (turn a b c)) :
+    (loopCycles a b c (Subgroup.closure {b, c})).ncard = 1 := by
+  classical
+  set D := Subgroup.closure {b, c} with hD
+  have hb : b ∈ D := Subgroup.subset_closure (by simp)
+  have hc : c ∈ D := Subgroup.subset_closure (by simp)
+  have h1 := dvd_of_distinct h2k
   obtain ⟨j, j', u, u', X, hu, hu'⟩ := L.exists_exps
   have h2 : (orderOf (turn a b c) : ℤ) ∣ u := h1 false u (by
     simp only [Bool.false_eq_true, ite_false, mul_one]
