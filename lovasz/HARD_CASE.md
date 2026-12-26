@@ -112,5 +112,5 @@ Every "walked" entry means that the cycle was followed step by step through all 
 
 ## 7. Where to go next
 
-- **Short words.** Theorem C needs a word of length r ≤ m/2. In PGL(2, q) there are about 2ʳ words, |G| is about q³ and m can be about q, so one expects suitable words with r near 3·log₂ q once q is large. Proving this is a question about how fast a random walk on G mixes. We have not proved it.
+- **Short words.** Theorem C needs a word of length r ≤ m/2. In PGL(2, q) there are about 2ʳ words, |G| is about q³ and m can be about q, so one expects suitable words with r near 3·log₂ q once q is large. [RANDOM_WALKS.md](RANDOM_WALKS.md) proves it for one explicit choice of a, b, c and a positive share of all primes, using a published expansion theorem. In general it is open.
 - **A contraction lemma for longer walks with μ = 2.** This would settle many cases of section 5.
