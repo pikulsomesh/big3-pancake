@@ -1,6 +1,6 @@
 # Conjugation-closed connection sets: Hamilton cycles for every finite group
 
-**Status.** The theorem is proved below and in Lean, with nothing assumed ([`lean/NormalCayley/General.lean`](lean/NormalCayley/General.lean), `isHamiltonian_of_conj`). No human has reviewed it. The full Lovász conjecture remains open.
+**Status.** The theorem is proved below and in Lean, with nothing assumed ([`lean/NormalCayley/General.lean`](lean/NormalCayley/General.lean), `isHamiltonian_of_conj`). A second AI session compiled the Lean file, re-derived every step below and found no gap. No human has reviewed it. The full Lovász conjecture remains open.
 
 **Theorem.** Let G be a finite group with |G| ≥ 3, and let S generate G and be closed under conjugation. Then the Cayley graph Cay(G, S), which joins x to xs for s ∈ S, has a Hamilton cycle.
 
@@ -14,11 +14,11 @@ We may assume S = S⁻¹. For a subgroup H, a *tour* of H is a Hamilton cycle of
 
 **1. The square.** Let r, t ∈ S and x ∈ G. Then x, xr, xtr, xt is a closed walk of length 4 in Cay(G, S): the steps are r, r⁻¹tr, r⁻¹, t⁻¹.
 
-So let x and xr be neighbours on a cycle Z, with r ∈ S ∩ H, and suppose that Z misses the coset xtH. Move a tour of H to xtH by left multiplication so that it uses the edge from xt to xtr. Remove this edge and the edge from x to xr, and add the other two sides of the square. The result is one cycle that covers Z and xtH.
+Fix one tour T of H. Every coset of H will carry a left translate of T. Let {x, xr} be an edge of such a translate that is still on a cycle Z, and suppose that Z misses the coset xtH. As T has an edge with label r or r⁻¹, some left translate of T covers xtH and uses the edge from xt to xtr. Remove this edge and the edge from x to xr, and add the other two sides of the square. The result is one cycle that covers Z and xtH.
 
 **2. Any edge will do.** Fix s ∈ S. The *neighbours* of a coset vH are the cosets vusH for u ∈ H. There are at most n. If wH is a neighbour of vH and x is any point of vH, then xt ∈ wH for some t ∈ S, a conjugate of s by an element of H. So wH can be joined to vH along any edge of the tour of vH that has not been removed yet. A coset has n such edges, and each joining uses up one edge on either side.
 
-**3. Neighbours are adjacent to each other.** If u, uh ∈ H with h ∈ S, then vuhs = vus · s⁻¹hs. So vusH and vuhsH are equal or can be joined as in step 1. In other words, as u runs through a tour of H, consecutive neighbours of vH can be joined to each other.
+**3. Neighbours are adjacent to each other.** If u, uh ∈ H with h ∈ S, then vuhs = vus · s⁻¹hs. So vusH and vuhsH are equal, or can be joined as in step 2, with s⁻¹hs in place of s. In other words, as u runs through a tour of H, consecutive neighbours of vH can be joined to each other.
 
 **4. Extending a tour.** *Let H have a tour, n ≥ 3 and s ∈ S. Then ⟨H, s⟩ has a tour.*
 
@@ -42,8 +42,8 @@ Only in steps 1 to 3, always in the form t ∈ S ⟹ r⁻¹tr ∈ S. For a gener
 
 ## Prior work
 
-A search on 26 December 2026 did not find this theorem. That is weak evidence, since the proof is short. Montellano-Ballesteros and Santiago Arguello, [Hamiltonian normal Cayley graphs](https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=2214) (2019), prove it when S contains special elements. Their second paper, [Hamiltonian cycles in normal Cayley graphs](https://link.springer.com/article/10.1007/s00373-019-02090-7) (2019), could not be opened. **It must be read before anyone calls this theorem new.**
+A search on 26 December 2026 did not find this theorem. That is weak evidence, since the proof is short. Montellano-Ballesteros and Santiago Arguello, [Hamiltonian normal Cayley graphs](https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=2214) (2019), prove it when S contains special elements. Their second paper, [Hamiltonian cycles in normal Cayley graphs](https://link.springer.com/article/10.1007/s00373-019-02090-7) (2019), could not be opened. Witte, *On Hamiltonian circuits in Cayley diagrams* (1982), is also unread. **Both must be read before anyone calls this theorem new.**
 
 ## Check
 
-[`check_normal_cayley.py`](check_normal_cayley.py) found Hamilton cycles in all 120 small cases it tested, 38 of them in the nonsolvable groups A₅, S₅ and PSL(2,7). It searches for cycles directly and does not follow this proof.
+[`check_normal_cayley.py`](check_normal_cayley.py) found Hamilton cycles in all 120 small cases it tested, 38 of them in the nonsolvable groups A₅, S₅ and PSL(2,7). It searches for cycles directly and does not follow this proof. The second session ran the construction itself on 476 pairs (G, S) up to order 2,520, counting removed edges. No new coset used more than 2, and every final tour was correct.
