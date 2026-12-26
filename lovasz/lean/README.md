@@ -118,7 +118,15 @@ The proof follows `ZIGZAG.md`, written in terms of subsets of G instead of graph
 
 ## Connection sets closed under conjugation
 
-`NormalCayley/` proves the results of [`../NORMAL_CAYLEY.md`](../NORMAL_CAYLEY.md), sections 1 to 4. Nothing published is assumed.
+The main result, for every finite group, with the written proof in [`../CONJUGATION.md`](../CONJUGATION.md):
+
+```lean
+theorem NormalCayley.isHamiltonian_of_conj {G : Type u} [Group G] [Fintype G] [DecidableEq G]
+    (h3 : 3 ≤ Fintype.card G) (S : Set G) (hgen : Subgroup.closure S = ⊤)
+    (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) : (SimpleGraph.mulCayley S).IsHamiltonian
+```
+
+`NormalCayley/` also proves the results of [`../NORMAL_CAYLEY.md`](../NORMAL_CAYLEY.md), sections 1 to 4. Nothing published is assumed.
 
 ```lean
 theorem NormalCayley.isHamiltonian_of_solvable {G : Type u} [Group G] [Fintype G] [DecidableEq G]
@@ -135,6 +143,7 @@ In words: a connected Cayley graph of a finite solvable group with at least thre
 | `NormalCayley/Layers.lean` | Lemma A, layered digraphs with a p-group acting |
 | `NormalCayley/Abelian.lean` | abelian groups |
 | `NormalCayley/Main.lean` | Lemma B, the reduction, the theorems |
+| `NormalCayley/General.lean` | all finite groups |
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
