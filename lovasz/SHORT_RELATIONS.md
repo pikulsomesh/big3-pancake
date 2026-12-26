@@ -56,7 +56,7 @@ The *degree* below is the number of points next to a given point in the quotient
 
 **Theorem 2 (family 1).** *Let t invert v, that is, (abac)² commutes with ab. Then X has a Hamilton cycle.*
 
-**Theorem 3 (family 2).** *Let t commute with v. Then (abac)⁴ commutes with ab. X has a Hamilton cycle if G/⟨(abac)⁴⟩ has degree at least 64, or if bc has odd order there and the degree is at least 13.*
+**Theorem 3 (family 2).** *Let t commute with v. Then (abac)⁴ commutes with ab. X has a Hamilton cycle if G/⟨(abac)⁴⟩ has degree at least 30, or if bc has odd order there and the degree is at least 13.*
 
 **Lemma E.** *Let q be even and let T^q commute with ab. If G has an even number of points, so has G/⟨T^q⟩.*
 
@@ -71,7 +71,7 @@ The *degree* below is the number of points next to a given point in the quotient
 - T² ∉ ⟨b, c⟩: otherwise a = T²bT⁻² is there too.
 - aT²a ∉ ⟨b, c⟩: we have aT²a = abT², which conjugates c to abcba. So otherwise abcba ∈ ⟨b, c⟩, and T² = b·(abcba)·b·c as well.
 
-If q does not divide i, some power of Tⁱ is T². So the loop has 8 different points. For degree ≥ 64 = 8·8 the forest exists by Theorem H of [EVEN.md](EVEN.md), in the sharper form of its Lean version.
+If q does not divide i, some power of Tⁱ is T². So the loop has 8 different points. For degree ≥ 30 the forest exists by Theorem 1 of [FACE_SMALL.md](FACE_SMALL.md): 8 points have at most 28 pairs, so at most 28 < d − 1 units of triples have exactly two points among them.
 
 *Family 2, odd order.* In G/Z, s = ctc commutes with a and b, because it commutes with u and with t. Conjugating "s commutes with b" by c and then by b shows that r = bcbcb commutes with a. If bc has odd order, c lies in ⟨b, r⟩. So a, b, r are as in [SHORT_PROOF.md](SHORT_PROOF.md), with the same points and triples. That proof carries over to the set Z₀ of the 8 loop points, if the following replaces its last count: for a set K ⊇ Z₀ of points and h disjoint nonempty sets C outside K, each with all its neighbours in C ∪ K, we need h ≤ |K| − 7. For h ≤ 1 this is clear. For h ≥ 2 the set K separates two points, so |K| ≥ d ≥ 13, because the connectivity of the neighbour graph is d (it is transitive on arcs). SHORT_PROOF.md gives 2h < |K|, and this is enough. ∎
 
