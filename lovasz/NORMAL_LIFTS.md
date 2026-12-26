@@ -105,8 +105,6 @@ Here |w| may be as large as we like, so the loop of G can be long.
 - *r even.* So 1 and z are on one cycle. It contains all vertices of the r points. There are v − r + 1 cycles. By Theorem H of EVEN.md there are (v − r)/2 triples that join everything after the r points are contracted. Switch them.
 - *r odd.* There are two cycles C₁ and C₂ = zC₁ through the r points, one for each arc at each point. So there are v − r + 2 cycles, an odd number. Let M be all but one of the r points, and let the last point be the set N′. By the two-point contraction of TWO_POINTS.md, section 3, there are (v + 1 − r)/2 triples, each with at most one of the r points, that join everything after M and N′ are contracted separately. The triple of g is also the triple of zg, and at a point of the walk the hexagons of g and zg lie on different ones of C₁ and C₂. So for each triple we can choose its hexagon such that it meets C₁ if the triple has a point in M, and C₂ if it has the point of N′. Now the hexagons form a tree on the cycles. Switch them. ∎
 
-For r even one letter is enough, and for r odd both letters are used only when w = 1.
-
 **Examples (not in Lean).**
 
 - |N| = 2: `check_short_loop_lifts.py` finds matrix groups modulo p with N = {1, −1} that satisfy all hypotheses of Theorem 4, with r = 6, for each of the primes p = 149, 151, 157, 163, 167, 173.
@@ -115,7 +113,7 @@ For r even one letter is enough, and for r odd both letters are used only when w
 
 **What is left for even |N|.**
 
-1. *Few neighbours.* As r ≥ 4, the bounds need d ≥ 64 for |N| = 2 and in Theorem 5, and more in Theorem 4 if |w| ≥ 2. For smaller d we have no proof. This is the same gap as for (ab)³ = 1 itself.
+1. *Few neighbours.* As r ≥ 4, the bounds need d ≥ 64 for |N| = 2 and in Theorem 5. Theorem 4 needs d ≥ 48 if w = 1 and more otherwise. For smaller d we have no proof. This is the same gap as for (ab)³ = 1 itself.
 2. *No suitable loop.* Nothing here applies if all loops of G/N are long compared with d, or have r < 4, or use only one letter with r·|w| odd.
 3. *N ∩ D ≠ 1 and |N| > 2.* Then a loop of G can pass through a point several times. Theorem 6 settles this only for |N| = 2.
 4. *r and |w| both odd, |w| large.*
