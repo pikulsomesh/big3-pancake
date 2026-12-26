@@ -102,7 +102,7 @@ theorem Graphic.graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T →
 
 In words: for finitely many triples of points, the largest forest of triples has size min |V| − |P| + Σᵢ ⌊rᵢ / 2⌋, over partitions P of the points and colourings of the triples, where rᵢ is the drop in the number of parts when the triples of colour i are added to P.
 
-`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) take as the hypothesis `hP`. Putting it in removes that hypothesis.
+`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) use.
 
 **What to read to trust it.** The statement, and three definitions in `HardCase/Blocks.lean`: `joinS`, `classes` and `IsForest`.
 
@@ -179,7 +179,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## Girth 6 (`Girth6`)
 
-`Girth6` proves the two theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). The second assumes nothing. The first assumes the published classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
+`Girth6` proves the theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). It also proves a Hamilton cycle in truncated triangulations if the surface is not orientable or the number of triangles is 2 modulo 4 (`Girth6/Orient.lean`). Only the first assumes a published result, the classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
 
 ## Random generators of SL(2, p)
 

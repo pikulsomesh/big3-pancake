@@ -156,6 +156,19 @@ theorem core_factor (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good 
     exact ⟨fun h => hcon.1 (SimpleGraph.ConnectedComponent.exact h),
       fun h => hcon.2.1 (SimpleGraph.ConnectedComponent.exact h)⟩
 
+/-- If the graph is not bipartite, some choice gives a connected 2-factor. -/
+theorem core_factor_one (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
+    (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) (hb : ¬ X.IsBipartite) :
+    ∃ c : H → Bool, ∀ u v, (fac G.inv G.ne c).Reachable u v := by
+  classical
+  have hκ := (core_dim X hX G hadj).resolve_right fun h => hb h.2
+  obtain ⟨c, hc⟩ := exists_choice G.inv G.ne (gu : H → Rat2 (H × Bool)) gv gu_add_gv_ne
+  let A := fac G.inv G.ne c
+  have hcard : Nat.card A.ConnectedComponent ≤ 1 :=
+    (card_comp_le G.inv G.ne c).trans ((hc.trans (finrank_Nf_le _ _)).trans hκ)
+  haveI := Finite.card_le_one_iff_subsingleton.1 hcard
+  exact ⟨c, fun u v => SimpleGraph.ConnectedComponent.exact (Subsingleton.elim _ _)⟩
+
 theorem core (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
     (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) (hτ : ∀ x, ¬ nb x (τ x)) : Concl X := by
   classical
