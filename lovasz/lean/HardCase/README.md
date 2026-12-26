@@ -31,6 +31,8 @@ These use Lovász's 1980 min-max formula for forests of triples in a graph, stat
 | Proposition in section 3 of `lovasz/EVEN.md` | `even_criterion` | [`TheoremH.lean`](TheoremH.lean) |
 | Theorem H of `lovasz/EVEN.md` | `theoremH` | [`TheoremH.lean`](TheoremH.lean) |
 | Corollary of Theorem H, parts 1 and 2 | `corollaryH`, `corollaryH_words` | [`ShortWords.lean`](ShortWords.lean) |
+| Theorem 1 of `lovasz/TWO_POINTS.md` (loops of either parity) | `two_points` | [`TwoPoints.lean`](TwoPoints.lean) |
+| Theorem 2 of `lovasz/TWO_POINTS.md` | `mixed_walk_cycle` | [`EitherParity.lean`](EitherParity.lean) |
 | Lemma 7 of `lovasz/UNIFORM.md` | `lemma7` | [`TheoremH.lean`](TheoremH.lean) |
 | Theorem F of `lovasz/UNIFORM.md` | `theoremF` | [`ShortWords.lean`](ShortWords.lean) |
 | Corollary 2 of `lovasz/ONE_CYCLE.md` | `corollaryJ2` | [`ShortWords.lean`](ShortWords.lean) |
