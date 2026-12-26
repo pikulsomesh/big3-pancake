@@ -281,6 +281,23 @@ In words: a connected graph in which every vertex has at least three neighbours 
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
+## When aba lies in ⟨b, c⟩ and |ab| is a power of 2
+
+`TwoPower/` proves the theorem of [`../TWO_POWER.md`](../TWO_POWER.md). Nothing published is assumed.
+
+```lean
+theorem TwoPower.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hbc : b ≠ c)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hD : a * b * a ∈ Subgroup.closure ({b, c} : Set G))
+    (m : ℕ) (hm : orderOf (a * b) = 2 ^ m) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** a conjecture, `TwoPower.OctagonConjecture`; it is not proved and nothing uses it.
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
 ## Nearly spanning cycles
 
 `NearSpanning/` proves Theorems N, G and O of [`../NEAR_SPANNING.md`](../NEAR_SPANNING.md): `NearSpanning.long_cycle`, `NearSpanning.cubic_girth` and `NearSpanning.cayley_order`. **Two results of a 2026 preprint are assumed**, as the explicit hypotheses `PublishedMerging` and `PublishedDichotomy` at the top of `NearSpanning/Merge.lean`. `Merge.lean` has the repeated merging. `Main.lean` has the matching (from Tutte's theorem in mathlib and `Obstructions/SymmetryCuts.lean`) and the two applications.
