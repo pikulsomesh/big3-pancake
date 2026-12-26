@@ -60,7 +60,7 @@ for s in [b*c*b, c*b*c*b*c] do for e in [0, 1] do
   Print("   aza = ", s, " z^", e, ": ", data(action([(b*c)^12, a*(b*c)^6*a*(s*(b*c)^(6*e))^-1])), "\n");
 od; od;
 
-# Section 6. g: the generators of G/C on the points, with a sign attached. All G with this quotient by a cyclic group
+# Section 6. g: the generators of G/R on the points, with a sign attached. All G with this quotient by a cyclic group R
 # of rotations that ab and ac centralise are quotients of U.
 extensions := function(name, l, v)
   local g, P, H, w, u, U, A, h;
@@ -69,7 +69,7 @@ extensions := function(name, l, v)
   w := List(RelatorsOfFpGroup(H), r -> MappedWord(r, FreeGeneratorsOfFpGroup(H), [a, b, c]));
   u := action(Concatenation(List(w, r -> Comm(r, a*b)), List(w, r -> Comm(r, a*c))));
   U := Group(u);  A := NormalClosure(U, Group(Concatenation([()], List(w, r -> MappedWord(r, [a, b, c], u)))));
-  Print(" ", name, ": order of G/C ", Size(P), ", order of U ", Size(U), "\n");
+  Print(" ", name, ": order of G/R ", Size(P), ", order of U ", Size(U), "\n");
   for h in quotients(u, A) do
     if data(h)[6] = v and data(h)[3] >= 3 then Print("   ", data(h), "\n");  save(h); fi;
   od;

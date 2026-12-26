@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = 1 and |ac| = 4 or |bc| = 4
 
-**Status.** Written proof with computer checks (section 7), by an AI session. No human has reviewed it. It takes Lovász's matroid parity theorem and Theorem N ([NONBIPARTITE.md](NONBIPARTITE.md)) as given, follows the argument of [PROOF.md](PROOF.md), sections 3 to 7, and uses coset enumerations done by GAP (sections 5 and 6).
+**Status.** Written proof with computer checks (section 7), by an AI session. A second AI session re-derived every step, with its own code for the computer parts, and found no gap. No human has reviewed it. It takes Lovász's matroid parity theorem and Theorem N ([NONBIPARTITE.md](NONBIPARTITE.md)) as given, follows the argument of [PROOF.md](PROOF.md), sections 3 to 7, and uses coset enumerations done by GAP (sections 5 and 6).
 
 ## 1. Result
 
@@ -12,12 +12,12 @@ There is no condition on the other order, or on ⟨b, c⟩ ∩ a⟨b, c⟩a. We 
 
 ## 2. The loop
 
-Let L be the closed walk (ac)⁴ from 1, an 8-cycle of X. *Switching* L removes its four c-edges from the b, c-cycles and adds its four a-edges. Let Z be the set of points that L visits: D, aD, acaD, caD.
+Let L be the closed walk (ac)⁴ from 1, an 8-cycle of X. *Switching* L removes its four c-edges from the b, c-cycles and adds its four a-edges. Let S be the set of points that L visits (in PROOF.md, section 7, Z is something else: the singles of a big block): D, aD, acaD, caD.
 
 **Lemma 1.** *One of these holds.*
 
 1. *aca ∉ D, the four points are distinct, and switching L turns their four cycles into one.*
-2. *aca = c(bc)^{m/2}, m is even, Z = {D, aD}, and switching L turns their two cycles into one.*
+2. *aca = c(bc)^{m/2}, m is even, S = {D, aD}, and switching L turns their two cycles into one.*
 3. *v = 3.*
 
 *Proof.* As a ∉ D, two consecutive points are different. Opposite points agree exactly when aca ∈ D. If aca ∉ D, each of the four cycles loses one edge, and the four a-edges join the four paths in a ring. This is (1).
@@ -28,21 +28,21 @@ Let x = cz, so xc = z = cx. On the cycle D the edges {1, c} and {x, xc} = {zc, z
 
 Let x = z. Then b commutes with aca. Conjugating by a, the element aba = bab commutes with c, so a commutes with c′ = bcb. Conjugation by a fixes c′ and exchanges c and x. Conjugation by b exchanges c and c′ and fixes x. So c, c′, x generate a normal subgroup E, and G = E⟨a, b⟩. As x and c commute, conjugating shows that all three commute, so (bc)² = c′c has order at most 2, m = 4 and x = z = (bc)² = c′c. So |E| = 4, |G| ≤ 24 and v ≤ 3. The three points of a hexagon are different, so v = 3. ∎
 
-As v is even, (3) does not occur. Call a triple **blocked** if at least two of its points are in Z. If a hexagon shares a vertex g with L, it contains the edge {g, ga}, which is also on L, so its triple is blocked. So a triple that is not blocked can be switched independently of L.
+As v is even, (3) does not occur. Call a triple **blocked** if at least two of its points are in S. If a hexagon shares a vertex g with L, it contains the edge {g, ga}, which is also on L, so its triple is blocked. So a triple that is not blocked can be switched independently of L.
 
-> **(1)** Merge the points of Z to one point. If a forest of triples that are not blocked has (v − |Z|)/2 triples, then switching L and these hexagons gives a Hamilton cycle.
+> **(1)** Merge the points of S to one point. If a forest of triples that are not blocked has (v − |S|)/2 triples, then switching L and these hexagons gives a Hamilton cycle.
 
-Indeed there are v − |Z| + 1 cycles after switching L, and each triple removes two.
+Indeed there are v − |S| + 1 cycles after switching L, and each triple removes two.
 
 ## 3. Comparing with the minimum of the path theorem
 
-Suppose d ≥ 6 and the forest in (1) does not exist. Apply the min-max formula of PROOF.md, section 5, to the merged points and the triples that are not blocked. The left side is at most (v − |Z|)/2 − 1. So there are a partition of the merged points and connected blocks Qᵢ of these triples with
+Suppose d ≥ 6 and the forest in (1) does not exist. Apply the min-max formula of PROOF.md, section 5, to the merged points and the triples that are not blocked. The left side is at most (v − |S|)/2 − 1. So there are a partition of the merged points and connected blocks Qᵢ of these triples with
 
-    v − |Z| + 1 − |P| + Σ ⌊rᵢ/2⌋ ≤ (v − |Z|)/2 − 1.
+    v − |S| + 1 − |P| + Σ ⌊rᵢ/2⌋ ≤ (v − |S|)/2 − 1.
 
-Read P as a partition of all v points, in which **Z lies in one part Y₀**. Add every blocked triple as a block of its own. It touches at most two parts, so it has rank at most 1 and contributes 0. So for *all* triples,
+Read P as a partition of all v points, in which **S lies in one part Y₀**. Add every blocked triple as a block of its own. It touches at most two parts, so it has rank at most 1 and contributes 0. So for *all* triples,
 
-> **(2)** v − |P| + Σ ⌊rᵢ/2⌋ ≤ v/2 + |Z|/2 − 2.
+> **(2)** v − |P| + Σ ⌊rᵢ/2⌋ ≤ v/2 + |S|/2 − 2.
 
 Drop triples inside a part, split into connected blocks, and unite blocks that share two parts, as in PROOF.md. This does not change P and does not increase the sum. So (2) of PROOF.md holds as well. Now use its section 5 with m = 1 as the unit, big blocks Qᵢ, cᵢ = 2⌊(nᵢ − 1)/2⌋, and
 
@@ -50,9 +50,9 @@ Drop triples inside a part, split into connected blocks, and unite blocks that s
 
 The computation that led to (3) there, now started from (2), gives
 
-> **(3)** Σ cᵢ + Σ f ≤ |Z| − 4.
+> **(3)** Σ cᵢ + Σ f ≤ |S| − 4.
 
-The right side is 0 if |Z| = 4, and −2 if |Z| = 2.
+The right side is 0 if |S| = 4, and −2 if |S| = 2.
 
 **What PROOF.md, section 7, gives.** There every big block Q has a credit and a need (2 for n even, 1 for n odd), and
 
@@ -60,29 +60,29 @@ The right side is 0 if |Z| = 4, and −2 if |Z| = 2.
 
 where the last sum is over parts with k ≥ 2 and its terms are ≥ 0. If there are at least two big blocks, every credit(Q) ≥ need(Q). This uses only d ≥ 6, Lemma 1 there and property (2) there, not the value of the left side. So then Σ cᵢ + Σ f ≥ 0.
 
-**The case |Z| = 2.** By (3), the sum is at most −2, so there is at most one big block. With none, the sum is Σ f(Y) ≥ 0 over parts with t = 0. With one, with z singles and j other parts, a part outside Q has t = 0 and f ≥ 0, so the sum is at least (z + j − 2) − z − j/3 = 2j/3 − 2. So j = 0, every point of Q is a single with t = 1, and C = 0. But Y₀ lies outside Q. If |U| ≥ 3, the cut (W) gives C ≥ 2, a contradiction. So U = Y₀ is a pair with t = 0, and f(Y₀) > 0 by Lemma 2 of PROOF.md, so the sum is more than −2. Contradiction. So **if |Z| = 2 and d ≥ 6, the forest exists.**
+**The case |S| = 2.** By (3), the sum is at most −2, so there is at most one big block. With none, the sum is Σ f(Y) ≥ 0 over parts with t = 0. With one, with z singles and j other parts, a part outside Q has t = 0 and f ≥ 0, so the sum is at least (z + j − 2) − z − j/3 = 2j/3 − 2. So j = 0, every point of Q is a single with t = 1, and C = 0. But Y₀ lies outside Q. If |U| ≥ 3, the cut (W) gives C ≥ 2, a contradiction. So U = Y₀ is a pair with t = 0, and f(Y₀) > 0 by Lemma 2 of PROOF.md, so the sum is more than −2. Contradiction. So **if |S| = 2 and d ≥ 6, the forest exists.**
 
 ## 4. Four different points, d ≥ 7
 
-Let |Z| = 4. Then k = |Y₀| ≥ 4, and (3) says that the sum in (4) is ≤ 0. Write l, q, e, t for Y₀, so k = 2q + 3e + l + t. Then
+Let |S| = 4. Then k = |Y₀| ≥ 4, and (3) says that the sum in (4) is ≤ 0. Write l, q, e, t for Y₀, so k = 2q + 3e + l + t. Then
 
 > **(5)** f(Y₀) − t/2 = k/2 − 2 + (3/2)(l + e) ≥ 0,
 
 and the shares of Y₀ add up to at most t/2.
 
-**Step 1.** *If there is one big block Q, or none, all credits are still at least the need.* The proof in PROOF.md, section 7, uses a second big block only to get |U| ≥ 3 for the cut (W), or to exclude |U| ≤ 2. If Y₀ is not a part of Q, then |U| ≥ 4 and nothing changes. Let Y₀ be a part of Q. With j ≥ 3, credit ≥ 3 − 2/3 > 2. With j = 2 and n odd, credit ≥ 2 − 1/3 > 1. With j = 2 and n even, the case "Y₂ of size ≥ 4" there does not use (W) if Y₁ is a pair, and otherwise both shares are ≥ 0. With j = 1 the share t_Q/2 is ≥ 0, which is enough for n odd, and for n even (Z) gives C ≥ 2 − t_Q, so t_Q/2 + C ≥ 1.
+**Step 1.** *If there is one big block Q, or none, all credits are still at least the need.* The proof in PROOF.md, section 7, uses a second big block only to get |U| ≥ 3 for the cut (W), or to exclude |U| ≤ 2. If Y₀ is not a part of Q, then |U| ≥ 4 and nothing changes. Let Y₀ be a part of Q. The cuts (Z), (Z₂) and (ZY) still apply, as the complement of the set contains Y₀. With j ≥ 3, credit ≥ 3 − 2/3 > 2. With j = 2 and n odd, credit ≥ 2 − 1/3 > 1. With j = 2 and n even, the case "Y₂ of size ≥ 4" there does not use (W) if Y₁ is a pair, and otherwise both shares are ≥ 0. With j = 1 the share t_Q/2 is ≥ 0, which is enough for n odd, and for n even (Z) gives C ≥ 2 − t_Q, so t_Q/2 + C ≥ 1.
 
 So the sum in (4) is ≥ 0, and by (3) it is 0. So every credit equals its need and every part has f(Y) equal to the sum of its shares.
 
-**Step 2.** By (5), k = 4, so Y₀ = Z, and l = e = 0. So 2q + t = 4. Each of the six pairs in Z is in at most μ triples, so q ≤ 6μ = 12/d (in units of m).
+**Step 2.** By (5), k = 4, so Y₀ = S, and l = e = 0. So 2q + t = 4. Each of the six pairs in S is in at most μ triples, so q ≤ 6μ = 12/d (in units of m).
 
-**Step 3.** *t = 0.* Suppose t > 0. Take a big block Q with t_Q = t_Q(Z) > 0. If j ≥ 3, or n is odd, credit(Q) is more than the need: for j ≥ 2 see step 1, and for j = 1 the share t_Q/2 is positive. Let j = 2 and n even. If C > 1, or the other part is not a pair with negative share, this holds again, as t_Q/2 > 0. Otherwise PROOF.md gives C + t_Q/2 ≥ 1/2, and the share of the pair is at least −1/3. So j = 1 and n is even, and C + t_Q/2 = 1 with C ≥ 2 − t_Q. So **C = 0 and t_Q = 2**. As D and aD are adjacent and e = 0, we have q > 0. Let W be the union of the parts of Q, U its complement, and look at |U|.
+**Step 3.** *t = 0.* Suppose t > 0. Take a big block Q with t_Q = t_Q(S) > 0. If j ≥ 3, or n is odd, credit(Q) is more than the need: for j ≥ 2 see step 1, and for j = 1 the share t_Q/2 is positive. Let j = 2 and n even. If C > 1, or the other part is not a pair with negative share, this holds again, as t_Q/2 > 0. Otherwise PROOF.md gives C + t_Q/2 ≥ 1/2, and the share of the pair is at least −1/3. So j = 1 and n is even, and C + t_Q/2 = 1 with C ≥ 2 − t_Q. So **C = 0 and t_Q = 2**. As D and aD are adjacent and e = 0, we have q > 0. Let W be the union of the parts of Q, U its complement, and look at |U|.
 
-- |U| ≥ 3. By (W), F(Z) = F(Z) + C ≥ 2. By (4) of PROOF.md, F(Z) + t_Q ≤ 4 − q − 3e < 4. Contradiction.
-- |U| = 1 or 2. As C = 0, no triple at a point u ∈ U contains a single of Q. So all neighbours of u are in Z ∪ U, and d ≤ 5. Contradiction.
-- |U| = 0. A triple with exactly two points in Z has its third point at a single of Q, and counts in C. So q = 0. Contradiction.
+- |U| ≥ 3. By (W), F(S) = F(S) + C ≥ 2. By (4) of PROOF.md, F(S) + t_Q ≤ 4 − q − 3e < 4. Contradiction.
+- |U| = 1 or 2. As C = 0, no triple at a point u ∈ U contains a single of Q. So all neighbours of u are in S ∪ U, and d ≤ 5. Contradiction.
+- |U| = 0. A triple with exactly two points in S has its third point at a single of Q, and counts in C. So q = 0. Contradiction.
 
-**Step 4.** So t = 0 and q = 2 ≤ 12/d, so d ≤ 6. Hence **if |Z| = 4 and d ≥ 7, the forest exists.** ∎
+**Step 4.** So t = 0 and q = 2 ≤ 12/d, so d ≤ 6. Hence **if |S| = 4 and d ≥ 7, the forest exists.** ∎
 
 For d = 6 what remains is q = 2 = 6μ, and l = e = t = 0. That means:
 
@@ -106,11 +106,11 @@ By PROOF.md, section 4, with v even, Γ is K₄, K₆, the octahedron, the icosa
 
 **The line graph.** Here Λ = 2K₂ has two components. The neighbours of the point D are gaD, g ∈ D, and the triples at D are {D, gaD, gbaD}. If aca ∈ D, then c ∈ K, so from the neighbour aD the pairs {gaD, gbaD} lead to gaD for all g ∈ ⟨b, c⟩ = D, and Λ is connected. So aca ∉ D, and D, aD, acaD, caD are four edges of Y, each sharing an end with the next, and the last with the first. Three of them can't share an end, as the fourth would then close a triangle. So they form a 4-cycle, and Y is arc-transitive of girth 4: K₃,₃ or the cube (a known fact). K₃,₃ has 9 edges, so v would be odd. So Γ is the line graph of the cube.
 
-**The forest.** `check_order4.py` goes through all a, b, c acting on these five graphs. The forest of (1) exists for K₄, K₆, the icosahedron, and the octahedron with |Z| = 2. In the bipartite case with |Z| = 4 it does not exist for the octahedron or for the line graph of the cube.
+**The forest.** `check_order4.py` goes through all a, b, c acting on these five graphs. The forest of (1) exists for K₄, K₆, the icosahedron, and the octahedron with |S| = 2. In the bipartite case with |S| = 4 it does not exist for the octahedron or for the line graph of the cube.
 
-**The two exceptions are finitely many groups.** Let N be the kernel of the action of G on the points. It is in D and in K. Let C = N ∩ ⟨bc⟩. *C is normal in G.* If not, N is a four-group {1, z, s, sz} with z = (bc)^{m/2}, and a moves z. As N is normal in D, conjugating s by bc gives s(bc)^{±2} ∈ {s, sz}. So (bc)⁴ = 1, m = 4, and d = 8/μ ≤ 2, against d = 4.
+**The two exceptions are finitely many groups.** Let N be the kernel of the action of G on the points. It is in D and in K. Let R = N ∩ ⟨bc⟩. *R is normal in G.* If not, N is a four-group {1, z, s, sz} with z = (bc)^{m/2}, and a moves z. As N is normal in D, conjugating s by bc gives s(bc)^{±2} ∈ {s, sz}. So (bc)⁴ = 1, m = 4, and d = 8/μ ≤ 2, against d = 4.
 
-b and c invert C. Let a act on the cyclic group C as the power u. As (ab)³ = a² = 1, we have (−u)³ = 1 and u² = 1 modulo |C|, so u = −1. So ab and ac centralise C. As X is bipartite, C is the kernel of the map from G to the permutations of the points together with the parity. In both exceptions the image has order 48. Let r₁, r₂, … be relators for this image on the generators a, b, c. They hold in G up to elements of C, so [rᵢ, ab] = [rᵢ, ac] = 1 in G. So G is a quotient of
+b and c invert R. Let a act on the cyclic group R as the power u. As (ab)³ = a² = 1, we have (−u)³ = 1 and u² = 1 modulo |R|, so u = −1. So ab and ac centralise R. As X is bipartite, R is the kernel of the map from G to the permutations of the points together with the parity. In both exceptions the image has order 48. Let r₁, r₂, … be relators for this image on the generators a, b, c. They hold in G up to elements of R, so [rᵢ, ab] = [rᵢ, ac] = 1 in G. So G is a quotient of
 
     U = ⟨a, b, c | a², b², c², (ab)³, (ac)⁴, [rᵢ, ab], [rᵢ, ac]⟩
 
@@ -140,4 +140,4 @@ The first two are part of the proof. The third is only a test.
 
 With Theorem U ([ORDER3.md](ORDER3.md)) and [ORDER3_EVEN.md](ORDER3_EVEN.md), the family (ab)³ = 1 is settled when |ac| or |bc| is at most 4. Open: X bipartite with |G|/2|ac| and |G|/2|bc| both even and |ac|, |bc| ≥ 5, outside the cases already proved.
 
-Sections 3 and 4 use the loop only through the size of Z, the blocked triples, and one part that contains Z. For a longer loop the blocked triples still cost nothing, but the right side of (3) becomes |Z| − 4, and a part with k points gives only k/2 − 2 by (5). So the same argument needs a new idea for |Z| ≥ 5.
+Sections 3 and 4 use the loop only through the size of S, the blocked triples, and one part that contains S. For a longer loop the blocked triples still cost nothing, but the right side of (3) becomes |S| − 4, and a part with k points gives only k/2 − 2 by (5). So the same argument needs a new idea for |S| ≥ 5.
