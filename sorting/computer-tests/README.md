@@ -4,7 +4,7 @@ Question (Sawada and Williams 2016): can the **minimum** number of flips that so
 
 The bounds that are proved are in [../THEOREM.md](../THEOREM.md) (plain) and [../BURNT_BOUNDS.md](../BURNT_BOUNDS.md) (burnt). This folder tests what is left, the exact minimum.
 
-**This does not settle either conjecture.** We found no polynomial formula that survives testing, and no hardness proof. Each statement below is marked *proved* (short argument here, not independently reviewed), *computed* (exact, for the sizes listed) or *lead* (an idea, not checked).
+**This does not settle either conjecture.** We found no polynomial formula that survives testing, and no hardness proof. Each statement below is marked *proved* (short argument here, checked by a second Claude, not by a person), *computed* (exact, for the sizes listed) or *lead* (an idea, not checked).
 
 ## 1. Exact distances (computed)
 
@@ -27,7 +27,7 @@ Put the stack on a circle with a head at a gap. Flips number 1, 3, 5, … move t
 
 *Why.* Reading the circle from the head, away from the next move, gives the stack; checking A, B, C one at a time gives the head rule. Each crossing moves the pancake to the other end of the reading order, which gives the cell formula. A flip turns every pancake except those the head crosses. `head_model.py` also checks all of this on 20,000 random flip sequences.
 
-**So burnt sorting is plain sorting with the parity of every m_x prescribed.** A method that solves the problem for given parities solves both.
+**So burnt sorting is plain sorting with the parity of every m_x prescribed, relative to the parity of T.** So there are two cases to solve, T even and T odd. A method that solves the problem for given parities solves both versions.
 
 ## 3. What does not work (computed)
 
@@ -38,7 +38,7 @@ Put the stack on a circle with a head at a gap. Flips number 1, 3, 5, … move t
 
 A left sweep multiplies by adjacent swaps in decreasing order, each used at most once. A right sweep uses increasing order.
 
-- **The order of the sweeps does not matter for what can be reached (proved, for sorts without wasted swaps).** With u_i the generators of the nilCoxeter algebra, A(x) = (1 + x·u_{n−1})⋯(1 + x·u_1) describes a left sweep, and these commute with each other (Fomin and Stanley). A right sweep is (1 + x·u_1)⋯(1 + x·u_{n−1}) = A(−x)^{−1}, because u_i² = 0. So all of them commute. Checked for every order of up to 5 sweeps at n ≤ 5, 4 at n = 6 and 3 at n = 7.
+- **The order of the sweeps does not matter for what can be reached (proved, for sorts without wasted swaps).** With u_i the generators of the nilCoxeter algebra, A(x) = (1 + x·u_{n−1})⋯(1 + x·u_1) describes a left sweep, and these commute with each other (Fomin and Stanley). A right sweep is (1 + x·u_1)⋯(1 + x·u_{n−1}) = A(−x)^{−1}, because u_i² = 0. So all of them commute. All coefficients in these products are nonnegative when written with positive variables, so a target is reachable exactly when its coefficient is not zero. The same argument shows that the possible numbers of swaps per sweep do not depend on the order either. Checked for every order of up to 5 sweeps at n ≤ 5, 4 at n = 6 and 3 at n = 7.
 - **Wasted swaps never reach more** in a given number of sweeps (computed, n ≤ 5, up to 5 sweeps).
 - **Left sweeps only:** k sweeps are enough exactly when no pancake needs more than k moves to the right (computed, n ≤ 6 with k ≤ 4 and n = 7 with k ≤ 2; this is a standard kind of statement).
 - **A test by Schubert polynomials.** A target w is reachable with p left and q right sweeps, without wasted swaps, exactly when the double Schubert polynomial of 1^m × w (m ≥ max(p, q)), with y replaced by −y and all variables except x₁…x_p, y₁…y_q set to 0, is not zero. The thread on the plain conjecture suggested this. It follows from the product formula for double Schubert polynomials together with the order result above. *Computed:* the two sets agree for all targets in the nine cases listed in `results/schubert_test.txt` (n = 3, 4, 5, up to three sweeps).
@@ -47,9 +47,9 @@ A left sweep multiplies by adjacent swaps in decreasing order, each used at most
 
 ## 5. What is left: the number of carries
 
-Within a sweep, moving one pancake past several others is one *carry*. The time of a full sweep on a line is 2·(number of pancakes) − 2·(number of carries), up to a constant at the ends. So for a fixed number of sweeps the task is to **maximise carries**. This is the part that resists:
+Within a sweep, moving one pancake past one or more others is one *carry*. The time of a full sweep on a line is 2·(number of pancakes) − 2·(number of carries), up to a constant at the ends. So for a fixed number of sweeps the task is to **maximise carries**. This is the part that resists:
 
-- With left sweeps only and no wasted swaps, each pancake gets at most min(L, k − R) carries in k sweeps, where L and R are the left and right moves it needs (proved: in one sweep it is carried at most once, and not if it is also passed). The sum of these bounds is not always reached. It fails at n = 4, k = 2 for exactly four targets: 1 4 3 2, 3 2 1 4, 3 4 1 2 and 4 3 1 2. For 3 4 1 2 the bound is 4 and the truth is 2.
+- With left sweeps only and no wasted swaps, each pancake gets at most min(L, k − R) carries in k sweeps, where L and R are the left and right moves it needs (proved: in one sweep it is carried at most once, and not if it is also passed). The sum of these bounds is not always reached. It already fails at n = 3, k = 2 for 3 2 1 (bound 3, truth 2). At n = 4, k = 2 it fails for exactly four targets: 1 4 3 2, 3 2 1 4, 3 4 1 2 and 4 3 1 2. For 3 4 1 2 the bound is 4 and the truth is 2.
 - With both kinds of sweep the best number of carries depends on their order (n = 4: 4 of 20 targets for one sweep each way).
 
 One can state it as a colouring problem: give each pair that must cross a sweep number, so that a pancake is passed at most once per sweep and never both passed and carried in one sweep, with order conditions on triples, using as many (pancake, carrying sweep) pairs as possible. Colouring problems of this type are often hard in general. That is a hint and nothing more.
