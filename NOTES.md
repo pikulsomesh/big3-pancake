@@ -72,3 +72,38 @@ T uses only "rotate" or "swap the first two, then rotate twice". This is close t
 - (earlier idea) Find an explicit rule for S (for example by fixing a canonical position of n and testing on n = 5 … 11), then prove the doubled switches merge.
 - Use the cyclic relabelling symmetry (values v ↦ v+1 mod n) and the factor group lemma: a Hamilton cycle in the quotient graph whose net relabelling generates the cyclic group lifts to a Hamilton cycle. This shrinks the search by a factor of n.
 - Formalize the reduction in Lean once a rule is found.
+
+## 8. Symmetric cycles and n = 12
+
+**Method.** Let g be a relabelling of the values, of order h. Relabelling commutes with flips and moves every stack, so the stacks fall into n!/h orbits. If a flip word w is a Hamilton cycle on the orbits, and its net effect on a stack is a relabelling that generates ⟨g⟩, then w repeated h times is a Hamilton cycle of the whole network (the factor group lemma). `symsearch.c` runs the gluing search of section 3 on the orbits.
+
+**A parity obstruction.** For even n ≥ 6, no gluing set S that is invariant under the shift v ↦ v+1 (mod n) gives a Hamilton cycle.
+
+*Proof.* Let H be such a cycle. The shift g maps H to itself and fixes no stack. Its order n is at least 3, so it acts on H as a rotation. Hence H is a word w of length (n−1)! repeated n times, and the net effect of w is a generator of ⟨g⟩, which for even n is an odd permutation. Every second flip of w is A, so w has (n−1)!/2 flips A and (n−1)!/2 flips B or C. For even n, B and C have the same sign, so the sign of w is a product of two (n−1)!/2-th powers of ±1. Since (n−1)!/2 is even, w is an even permutation, a contradiction. ∎
+
+So the shift by 1 cannot be used at n = 12. The search uses a relabelling with cycles of lengths 5 and 7 instead. It is an even permutation of order 35, and leaves 12!/35 = 13,685,760 orbits.
+
+**Results.** Each word below was expanded and checked on all n! stacks.
+
+| n | cycle lengths of g | order h | orbits |
+|---|---|---|---|
+| 6 | 5, 1 | 5 | 144 |
+| 7 | 7 | 7 | 720 |
+| 8 | 3, 5 | 15 | 2,688 |
+| 9 | 9 | 9 | 40,320 |
+| 9 | 3, 5, 1 | 15 | 24,192 |
+| 10 | 7, 3 | 21 | 172,800 |
+| 11 | 11 | 11 | 3,628,800 |
+| 11 | 7, 3, 1 | 21 | 1,900,800 |
+| **12** | **5, 7** | **35** | **13,685,760** |
+
+So shift-invariant sets S exist for n = 7, 9 and 11. For n = 5 there is none: `scripts/shift_invariant.py` tries all of them.
+
+The n = 12 word is `cycles/big3_n12_sym35.txt.xz` (first line "12 35", second line w). It took 124 seconds to find:
+
+```
+gcc -O3 -march=native -o symsearch symsearch.c
+./symsearch 5,7 2 40 w12.txt
+g++ -O2 -fopenmp -o verify_lift verify_lift.cpp
+xz -dc cycles/big3_n12_sym35.txt.xz | ./verify_lift
+```

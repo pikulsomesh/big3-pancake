@@ -28,6 +28,12 @@ gcc -O3 -march=native -o big3_rule big3_rule.c && ./big3_rule 10
 python3 check_proof.py
 ```
 
+`verify_rule.cpp` is a separate check of the rule, written from its statement in `PROOF.md` without reading the code in `explicit_rule/`. It records every stack visited, and confirms the rule for n = 5 to 13:
+
+```
+g++ -O2 -march=native -o verify_rule verify_rule.cpp && ./verify_rule 12
+```
+
 The sections below describe the earlier search work.
 
 ## Results so far
@@ -42,8 +48,9 @@ The sections below describe the earlier search work.
 | **9** | **362,880** | **found (announced earlier by others)** | `cycles/big3_n9.txt` |
 | **10** | **3,628,800** | **found (announced earlier by others)** | `cycles/big3_n10.txt.xz` |
 | **11** | **39,916,800** | **found** | `cycles/big3_n11.txt.xz` |
+| **12** | **479,001,600** | **found, as a word repeated 35 times (NOTES.md, section 8)** | `cycles/big3_n12_sym35.txt.xz` |
 
-Each cycle file is one line of digits. Digit 0, 1, 2 means flip the top n, n−1, n−2 pancakes. Starting from the sorted stack (0, 1, …, n−1) and applying the digits in order visits every ordering exactly once and returns to the sorted stack.
+Each cycle file for n ≤ 11 is one line of digits. Digit 0, 1, 2 means flip the top n, n−1, n−2 pancakes. Starting from the sorted stack (0, 1, …, n−1) and applying the digits in order visits every ordering exactly once and returns to the sorted stack.
 
 Check any file with an independent verifier (Python, or C for large n):
 
