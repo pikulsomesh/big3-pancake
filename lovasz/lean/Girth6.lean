@@ -1,1 +1,1 @@
-import Girth6.Graph
+import Girth6.Main

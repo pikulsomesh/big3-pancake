@@ -1,8 +1,32 @@
-# Lean proof: cubic graphs with one hexagon at each vertex
+# Lean proof: cubic vertex-transitive graphs of girth 6
 
-This folder proves Theorem 2 of [`../../GIRTH6.md`](../../GIRTH6.md) in Lean, with nothing published assumed. It does not yet contain Theorem 1 of that page (Hamilton paths for all cubic vertex-transitive graphs of girth 6).
+This folder proves both theorems of [`../../GIRTH6.md`](../../GIRTH6.md) in Lean. Theorem 2 assumes nothing. Theorem 1 assumes one published result, the classification of these graphs by Potočnik and Vidali, as a visible hypothesis.
 
-## What is proved
+## Theorem 1: Hamilton paths
+
+```lean
+theorem Girth6.hamilton_path_of_girth_six (hPV : PotocnikVidali.{u}) {V : Type u} [Fintype V]
+    [DecidableEq V] (X : SimpleGraph V) (hconn : X.Connected)
+    (hcubic : ∀ v, (X.neighborSet v).ncard = 3) (htrans : ∀ u v, ∃ φ : X ≃g X, φ u = v)
+    (hgirth : X.girth = 6) : ∃ a b, ∃ p : X.Walk a b, p.IsHamiltonian
+```
+
+`PotocnikVidali` in `Main.lean` states [Theorem 1 of Potočnik and Vidali](https://arxiv.org/abs/2005.01635) for finite graphs: X is a hexagonal grid on a torus (`honeycomb Λ`), or has signature (1,1,2), or has signature (0,1,1), or is the Desargues graph. The signature counts the 6-cycles through the three edges at a vertex. We keep only the signatures of their types (b) and (c), so we assume a little less than they prove. We read the theorem through a page-reading tool.
+
+Each of the four types is then proved without further assumptions:
+
+| type | theorem | needs |
+|---|---|---|
+| (a) grid on a torus | `honeycomb_path` in `Torus.lean` | nothing |
+| (b) signature (1,1,2) | `hamilton_path_of_signature_one_one_two` in `Signature.lean` | nothing |
+| (c) signature (0,1,1) | `hamilton_path_of_oneHexagon` in `Graph.lean` | nothing |
+| (d) Desargues graph | `desargues_path` in `Torus.lean` | nothing |
+
+**Type (b) no longer needs Payan and Sakarovitch.** `GIRTH6.md` cites their theorem on forests in cubic graphs. Here type (b) follows from the argument for type (c). Every vertex lies on two hexagons. Split it into two copies, one for each hexagon, and join the copies by a link (`TwoHex.lean`). The result for links gives at most two cycles through all copies. Shrinking the links again gives a Hamilton cycle, or two cycles that cover X, or one cycle that misses only the two ends of an edge. Each of these gives a Hamilton path.
+
+**What to read to trust it.** The theorem, and the definitions `PotocnikVidali`, `HasSignature`, `eps`, `hexagons`, `honeycomb`, `biGraph` and `desargues`. `check_statement.py` tests `PotocnikVidali` on random Cayley graphs with up to 400 vertices: more than 11,000 graphs of girth 6 (repeats included), all of one of the four types.
+
+## Theorem 2: one hexagon at each vertex
 
 X is a finite connected graph in which every vertex has 3 neighbours, any vertex can be moved to any other by an automorphism, and every vertex lies on exactly one 6-cycle. Then:
 
@@ -23,11 +47,13 @@ The assumption that X has girth 6 turned out not to be needed.
 
 **What to read to trust it.** The statements, and one definition, `OneHexagon` in `Graph.lean`: from every vertex there is a cycle of length 6, and all such cycles use the same edges. Everything else in the statements is mathlib's own.
 
-## The proof differs from the written one
+## The proof
 
-Sections 3 to 5 of `GIRTH6.md` are followed in outline. Sections 6 and 7 (the table of random colourings, the cases p = 2, and the doubled case) are replaced by a shorter argument that treats all cases at once. No gap was found in the written argument, but its sections 6 and 7 are not what Lean checked.
+Sections 3 to 6 of `GIRTH6.md` are followed in outline. No gap was found in the written argument.
 
 Notation: n hexagons, b blocks, "links" are the edges outside the hexagons.
+
+The steps of section 6, with the files:
 
 1. **A block has at least 4 hexagons** (`Sym.lean`, `Small.lean`). Suppose the block of h has at most 3. Some automorphism g rotates h by a third of a turn, and maps the block to itself. Then g⁴ still rotates h by a third of a turn, but it fixes every hexagon of the block and preserves the two matchings on each. So g⁴ fixes all the weights that the direction w_h depends on, and hence w_h. But a rotation by a third of a turn has no fixed direction, because GF(2)(t₁, t₂, …) contains no primitive cube root of unity.
 2. **At least 6 links leave every proper set of hexagons** (`Cut.lean`). This is the usual argument with a smallest set.
@@ -46,7 +72,10 @@ The proof that one block forces X to be bipartite follows Lemma 6 (`Quad.lean`).
 | `Quad.lean` | the quadratic form and the two-colouring |
 | `Special.lean` | Lemma 2: from weights to a choice of matchings |
 | `Factor.lean`, `Core.lean` | from few cycles to a Hamilton cycle or path |
-| `GraphA.lean`, `Graph.lean` | from the graph to hexagons and links, and the theorems |
+| `GraphA.lean`, `Graph.lean` | from the graph to hexagons and links, and Theorem 2 |
+| `TwoHex.lean`, `Signature.lean` | two hexagons at each vertex; signatures |
+| `Torus.lean` | grids on a torus, the Desargues graph |
+| `Main.lean` | the classification as a hypothesis, and Theorem 1 |
 
 ## Checks
 

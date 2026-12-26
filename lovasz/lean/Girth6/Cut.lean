@@ -43,12 +43,16 @@ lemma dl_map (g : Sym τ) (S : Finset H) : dl τ (S.map g.σ.toEmbedding) = dl �
     rw [g.app_comm, key, key] at hy
     exact ⟨x, hy, rfl⟩
 
-/-- The hypotheses on a system of hexagons. -/
+/-- The hypotheses on a system of hexagons. Symmetries move every link to every other link. Every
+hexagon has a symmetry that rotates it by a third of a turn. Either all hexagons are equivalent, or
+the two ends of each edge of the first matching have links to the same hexagon. -/
 structure Good (τ : H × Fin 6 → H × Fin 6) : Prop where
   inv : ∀ x, τ (τ x) = x
   ne : ∀ x, τ x ≠ x
   conn : ∀ S : Finset H, S.Nonempty → (∀ x, x.1 ∈ S → (τ x).1 ∈ S) → S = univ
-  trans : ∀ x y, ∃ g : Sym τ, g.app x = y
+  trans : ∀ x y, ∃ g : Sym τ, g.app x = y ∨ g.app x = τ y
+  rot : ∀ h, ∃ g : Sym τ, g.σ h = h ∧ g.fl h = false ∧ ∀ x, g.π h x ≠ x
+  hex : (∀ h k, ∃ g : Sym τ, g.σ h = k) ∨ ∀ h i, (τ (h, ma i)).1 = (τ (h, i)).1
 
 lemma Good.dl_pos (G : Good τ) {S : Finset H} (h0 : S.Nonempty) (h1 : S ≠ univ) : 0 < dl τ S := by
   by_contra h
@@ -90,8 +94,13 @@ theorem Good.six_le (G : Good τ) {S : Finset H} (h0 : S.Nonempty) (h1 : S ≠ u
     set R := A.map g.σ.toEmbedding with hR
     have hRc : R.card = A.card := Finset.card_map _
     have key : ∀ x, x.1 ∈ A → (g.app x).1 ∈ R := fun x h => by simpa [hR, Sym.app] using h
-    have h2 : w.1 ∈ R := hg ▸ key x hx
-    have h3 : (τ w).1 ∈ R := by rw [← hg, g.app_comm]; exact key _ hx'
+    have a1 : (g.app x).1 ∈ R := key x hx
+    have a2 : (τ (g.app x)).1 ∈ R := by rw [g.app_comm]; exact key _ hx'
+    have h23 : w.1 ∈ R ∧ (τ w).1 ∈ R := by
+      rcases hg with hg | hg
+      · rw [hg] at a1 a2; exact ⟨a1, a2⟩
+      · rw [hg] at a1 a2; rw [G.inv] at a2; exact ⟨a2, a1⟩
+    obtain ⟨h2, h3⟩ := h23
     have hne : (A ∩ R).Nonempty := ⟨w.1, by simp [hw.1, h2]⟩
     have h4 := Finset.card_union_add_card_inter A R
     have h5 := Finset.card_pos.2 hne

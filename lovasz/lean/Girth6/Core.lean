@@ -14,9 +14,6 @@ variable {H : Type*} [DecidableEq H] [Fintype H] {τ : H × Fin 6 → H × Fin 6
 /-- Neighbours on the same hexagon. -/
 def nb (x y : H × Fin 6) : Prop := x.1 = y.1 ∧ (y.2 = x.2 + 1 ∨ x.2 = y.2 + 1)
 
-def ma : Fin 6 → Fin 6 := ![1, 0, 3, 2, 5, 4]
-def mb : Fin 6 → Fin 6 := ![5, 2, 1, 4, 3, 0]
-
 /-- The partner of a vertex in the chosen matching. -/
 def mate (c : H → Bool) (x : H × Fin 6) : H × Fin 6 := (x.1, if c x.1 then ma x.2 else mb x.2)
 
@@ -103,35 +100,68 @@ structure Concl {V : Type*} [DecidableEq V] (X : SimpleGraph V) : Prop where
       ∀ x, x ∈ p.support ↔ x ∉ q.support
   path : ∃ a b, ∃ p : X.Walk a b, p.IsHamiltonian
 
-theorem core (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
-    (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) (hτ : ∀ x, ¬ nb x (τ x)) : Concl X := by
+/-- The generic dimension is at most 1, or at most 2 and the graph is bipartite. -/
+theorem core_dim (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
+    (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) :
+    finrank (Rat2 (H × Bool)) (GSol τ) ≤ 1 ∨
+      finrank (Rat2 (H × Bool)) (GSol τ) ≤ 2 ∧ X.IsBipartite := by
   classical
   obtain ⟨v₀⟩ := hX.nonempty
   have hne : Nonempty H := ⟨v₀.1⟩
   let κ := finrank (Rat2 (H × Bool)) (GSol τ)
-  -- the dimension of the generic system
-  have hκ : κ ≤ 1 ∨ κ ≤ 2 ∧ X.IsBipartite := by
-    by_cases h2 : 2 ≤ κ
-    · right
-      obtain ⟨P, hP, hn⟩ := G.exists_nc hne h2
-      refine ⟨G.finrank_le_two hP hn v₀.1, ?_⟩
-      obtain ⟨x, hx⟩ := G.colouring hP hn hne
-      refine ⟨SimpleGraph.Coloring.mk (fun y => (x y.1 + par y.2 : ZMod 2)) ?_⟩
-      intro y z hyz he
-      have two := two0 (F := ZMod 2)
-      rcases (hadj y z).1 hyz with rfl | ⟨h1, h2⟩
-      · have h3 := hx y
-        have : (1 : ZMod 2) = 0 := by linear_combination -h3 + he + (x (τ y).1) * two
-          - (x (τ y).1) * two + (x (τ y).1 + par (τ y).2 - par (τ y).2) * two - par y.2 * two
-        exact one_ne_zero this
-      · rw [h1] at he
-        have he' : (x z.1 + par y.2 : ZMod 2) = x z.1 + par z.2 := he
-        have h3 : par y.2 = par z.2 := by linear_combination he'
-        have key : ∀ i : Fin 6, par i ≠ par (i + 1) := by decide
-        rcases h2 with h2 | h2
-        · rw [h2] at h3; exact key _ h3
-        · rw [h2] at h3; exact key _ h3.symm
-    · left; omega
+  by_cases h2 : 2 ≤ κ
+  · right
+    obtain ⟨P, hP, hn⟩ := G.exists_nc hne h2
+    refine ⟨G.finrank_le_two hP hn v₀.1, ?_⟩
+    obtain ⟨x, hx⟩ := G.colouring hP hn hne
+    refine ⟨SimpleGraph.Coloring.mk (fun y => (x y.1 + par y.2 : ZMod 2)) ?_⟩
+    intro y z hyz he
+    have two := two0 (F := ZMod 2)
+    rcases (hadj y z).1 hyz with rfl | ⟨h1, h2⟩
+    · have h3 := hx y
+      have : (1 : ZMod 2) = 0 := by linear_combination -h3 + he + (x (τ y).1) * two
+        - (x (τ y).1) * two + (x (τ y).1 + par (τ y).2 - par (τ y).2) * two - par y.2 * two
+      exact one_ne_zero this
+    · rw [h1] at he
+      have he' : (x z.1 + par y.2 : ZMod 2) = x z.1 + par z.2 := he
+      have h3 : par y.2 = par z.2 := by linear_combination he'
+      have key : ∀ i : Fin 6, par i ≠ par (i + 1) := by decide
+      rcases h2 with h2 | h2
+      · rw [h2] at h3; exact key _ h3
+      · rw [h2] at h3; exact key _ h3.symm
+  · left; omega
+
+/-- Some choice of matchings gives a 2-factor with at most two components. -/
+theorem core_factor (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
+    (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) : ∃ c : H → Bool, ∀ u v w,
+      (fac G.inv G.ne c).Reachable u v ∨ (fac G.inv G.ne c).Reachable u w ∨
+        (fac G.inv G.ne c).Reachable v w := by
+  classical
+  have hκ := core_dim X hX G hadj
+  obtain ⟨c, hc⟩ := exists_choice G.inv G.ne (gu : H → Rat2 (H × Bool)) gv gu_add_gv_ne
+  let A := fac G.inv G.ne c
+  have hcard : Nat.card A.ConnectedComponent ≤ finrank (Rat2 (H × Bool)) (GSol τ) :=
+    (card_comp_le G.inv G.ne c).trans (hc.trans (finrank_Nf_le _ _))
+  haveI : Fintype A.ConnectedComponent := Fintype.ofFinite _
+  rw [Nat.card_eq_fintype_card] at hcard
+  refine ⟨c, fun u v w => ?_⟩
+  by_contra hcon
+  push Not at hcon
+  have h3 := Finset.card_le_univ ({A.connectedComponentMk u, A.connectedComponentMk v,
+    A.connectedComponentMk w} : Finset A.ConnectedComponent)
+  rw [Finset.card_insert_of_notMem, Finset.card_pair] at h3
+  · omega
+  · exact fun h => hcon.2.2 (SimpleGraph.ConnectedComponent.exact h)
+  · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨fun h => hcon.1 (SimpleGraph.ConnectedComponent.exact h),
+      fun h => hcon.2.1 (SimpleGraph.ConnectedComponent.exact h)⟩
+
+theorem core (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
+    (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) (hτ : ∀ x, ¬ nb x (τ x)) : Concl X := by
+  classical
+  obtain ⟨v₀⟩ := hX.nonempty
+  let κ := finrank (Rat2 (H × Bool)) (GSol τ)
+  have hκ : κ ≤ 1 ∨ κ ≤ 2 ∧ X.IsBipartite := core_dim X hX G hadj
   obtain ⟨c, hc⟩ := exists_choice G.inv G.ne (gu : H → Rat2 (H × Bool)) gv gu_add_gv_ne
   let A := fac G.inv G.ne c
   have hcard : Nat.card A.ConnectedComponent ≤ κ :=
@@ -178,8 +208,8 @@ theorem core (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
       · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
         exact ⟨hcne, fun h => hcon.1 (SimpleGraph.ConnectedComponent.exact h)⟩
     refine ⟨fun h => absurd hb.2 h, Or.inr ?_, ham_path hle hcyc hnn hw hcov hX⟩
-    obtain ⟨p, hp, hps⟩ := comp_cycle hle hcyc hnn v₀
-    obtain ⟨q, hq, hqs⟩ := comp_cycle hle hcyc hnn w
+    obtain ⟨p, hp, hps⟩ := comp_cycle hle hcyc (hnn v₀)
+    obtain ⟨q, hq, hqs⟩ := comp_cycle hle hcyc (hnn w)
     refine ⟨v₀, w, p, q, hp, hq, fun x => ?_⟩
     rw [hps, hqs]
     exact ⟨fun h h' => hw (h.trans h'.symm), fun h => (hcov x).resolve_right h⟩

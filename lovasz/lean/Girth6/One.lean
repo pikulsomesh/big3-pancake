@@ -187,10 +187,14 @@ theorem Good.one_block (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h))
   obtain ⟨x, hx⟩ := hex
   have hall : ∀ y : H × Fin 6, bl y.1 = bl (τ y).1 := by
     intro y
-    obtain ⟨g, rfl⟩ := G.trans x y
-    rw [g.app_comm, hB.iff]
-    rw [hB.iff] at hx
-    exact Relation.ReflTransGen.lift g.σ (fun a b hab => g.lk_act G.inv G.ne hP hn hab) _ _ hx
+    obtain ⟨g, hg⟩ := G.trans x y
+    have h1 : bl (g.app x).1 = bl (τ (g.app x)).1 := by
+      rw [g.app_comm, hB.iff]
+      rw [hB.iff] at hx
+      exact Relation.ReflTransGen.lift g.σ (fun a b hab => g.lk_act G.inv G.ne hP hn hab) _ _ hx
+    rcases hg with hg | hg
+    · rwa [hg] at h1
+    · rw [hg, G.inv] at h1; exact h1.symm
   have := G.conn (univ.filter fun k => bl k = bl h) ⟨h, by simp⟩ fun y hy => by
     simp only [mem_filter, mem_univ, true_and] at *
     rw [← hall]; exact hy
@@ -267,10 +271,42 @@ theorem Good.exists_nc (G : Good τ) (hne : Nonempty H) (h2 : 2 ≤ finrank (Rat
         exact ⟨by linear_combination c * hQ.1, by linear_combination c * hQ.2⟩ }
   have hN : ∀ k, N k ≠ ⊤ := by
     intro k hk
-    obtain ⟨g, hg⟩ := G.trans (h, 0) (k, 0)
-    have hg' : g.σ h = k := congrArg Prod.fst hg
-    have h4 : (⟨g.act P, g.act_mem hP⟩ : GSol τ) ∈ N k := hk ▸ Submodule.mem_top
-    exact h4 (hg' ▸ g.act_nc.2 hh)
+    have key : ∀ (g : Sym τ) (m : H), NC (P m) → g.σ m ≠ k := by
+      rintro g m hm rfl
+      have h4 : (⟨g.act P, g.act_mem hP⟩ : GSol τ) ∈ N (g.σ m) := hk ▸ Submodule.mem_top
+      exact h4 (g.act_nc.2 hm)
+    rcases G.hex with htr | hdb
+    · obtain ⟨g, hg⟩ := htr h k
+      exact key g h hh hg
+    · -- some neighbour of `h` also has a solution that is not constant
+      have h5 : ∃ i, NC (P (τ (h, i)).1) := by
+        by_contra hcon
+        push Not at hcon
+        have h6 : ∀ i, val gu gv P (h, ma i) = val gu gv P (h, i) := by
+          intro i
+          have e : ∀ x : H × Fin 6, ¬ NC (P x.1) → val gu gv P x = (gu x.1 + gv x.1) * P x.1 0 :=
+            fun x hx => val_of_const hx x.2
+          rw [← hP (h, ma i), ← hP (h, i), e _ (hcon _), e _ (hcon _), hdb]
+        have e0 := h6 0
+        have e2 := h6 2
+        simp only [val, ma, sa, sb, Fin.isValue, Matrix.cons_val] at e0 e2
+        have hv : (gv h : F) ≠ 0 := by
+          intro h0
+          have := ne_zero_of_eval (A := H × Bool) (MvPolynomial.X (h, true)) (fun _ => 1) (by simp)
+          exact this h0
+        have q1 : P h 2 = P h 1 := mul_left_cancel₀ hv (add_left_cancel e0)
+        have q2 : P h 0 = P h 2 := mul_left_cancel₀ hv (add_left_cancel e2)
+        rcases hh with hh | hh
+        · exact hh (by rw [q2, add_self])
+        · exact hh (by rw [q1, add_self])
+      obtain ⟨i, hi⟩ := h5
+      obtain ⟨g, hg⟩ := G.trans (h, i) (k, 0)
+      rcases hg with hg | hg
+      · exact key g h hh (congrArg Prod.fst hg)
+      · refine key g _ hi ?_
+        have h7 := g.app_comm (h, i)
+        rw [hg, G.inv] at h7
+        exact (congrArg Prod.fst h7).symm
   haveI : Nonempty (H × Bool) := ⟨(h₀, true)⟩
   by_contra hcon
   push Not at hcon
