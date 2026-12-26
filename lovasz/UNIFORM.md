@@ -1,6 +1,6 @@
 # The hard case without the overlap condition
 
-**Status.** Written proofs with computer checks (section 6), by an AI session. Not yet checked by anyone else. It uses [PROOF.md](PROOF.md), [HARD_CASE.md](HARD_CASE.md) and [RANDOM_WALKS.md](RANDOM_WALKS.md), and their notation. Credits are in [PRIOR_WORK.md](PRIOR_WORK.md). The full Lovász conjecture remains open.
+**Status.** Written proofs with computer checks (section 6), by an AI session. A second AI session re-derived sections 2 to 4 and found no gap. No human has reviewed it yet. It uses [PROOF.md](PROOF.md), [HARD_CASE.md](HARD_CASE.md) and [RANDOM_WALKS.md](RANDOM_WALKS.md), and their notation. Credits are in [PRIOR_WORK.md](PRIOR_WORK.md). The full Lovász conjecture remains open.
 
 ## 1. Results
 
@@ -21,7 +21,7 @@ For a prime 𝔭 of K of degree one, norm p, let X_𝔭 be the Cayley graph of t
 **What this adds.**
 
 1. *Overlap.* For the matrices of RANDOM_WALKS.md, Theorem G covers all primes up to O((log x)⁴) exceptions, not only a 1/16 share.
-2. *One small order.* Exchanging a and b gives the same statement for |bc| = n fixed, for any n ≥ 7, and |ac| growing. If n is odd, a positive share of these groups is in the hard case: take p ≡ 3 (mod 4) with t² − 4 a square mod 𝔭, where t is the trace of the product of infinite order, as in RANDOM_WALKS.md, section 2.
+2. *One small order.* Exchanging a and b gives the same statement for |bc| = n fixed, for any n ≥ 7, and |ac| growing. If n is odd, a positive share of these groups is in the hard case: take p ≡ 3 (mod 4) with t² − 4 a square mod 𝔭, where t is the trace of the product of infinite order, as in RANDOM_WALKS.md, section 2. Both can hold together: t² − 4 > 0, so K(√(t² − 4)) has a real embedding and does not contain i, and Chebotarev's theorem applies. For p ≡ 1 (mod 4) the group G_𝔭 is PSL(2, p) and not PGL(2, p), which changes nothing in the proof.
 
 So a small |bc| is an obstacle only when |ac| is small too. **That remaining case is open** (section 7).
 
@@ -67,7 +67,7 @@ If only one big block contains Y₀, then T ≥ 2 − θ − 1 > 0. Suppose ther
 - C_Q < 1 gives E < d. By Lemma 1′ more than 2d − 6 edges join S to Y₀.
 - B is not empty, since another big block contains Y₀ and at least two parts outside Q. We claim E ≥ d − k. If |S| ≥ d − k and |B| ≥ d − k, then, as removing Y₀ leaves connectivity ≥ d − k, König's theorem gives d − k disjoint edges between S and B. If S (or B) has s < d − k points, each has at least d − (s − 1) − k neighbours in the other set, so E ≥ s(d − k − s + 1) ≥ d − k. So need(Q) ≤ k/d.
 
-(β) Here |S| ≥ 2. C_Q < 2/d means fewer than μ triples, so at most one edge joins S to points outside Q. If |S| = 2, at least 2(d − 1) − 4 − 1 edges join S to Y₀, but there are at most 2k, and k ≤ d − 4: impossible. If |S| ≥ 3, at least 3d − 6 − 2d − 1 = d − 7 edges join S to Y₀, by Lemma 1′ and because Y₁ has only 2d edge ends.
+(β) Here |S| ≥ 2. C_Q < 2/d means fewer than μ triples, so no edge joins S to points outside Q, since one edge already lies in μ of them. If |S| = 2, at least 2(d − 1) − 4 edges join S to Y₀, but there are at most 2k, and k ≤ d − 4: impossible. If |S| ≥ 3, at least 3d − 6 − 2d = d − 6 > d − 7 edges join S to Y₀, by Lemma 1′ and because Y₁ has only 2d edge ends.
 
 The sets S_Q of different blocks at Y₀ are disjoint, and Y₀ has at most kd edge ends. In (α) the need per edge is at most (k/d)/(2d − 6), in (β) at most (2/d)/(d − 7). As k ≥ 4, both are at most k/(d(2d − 14)). So the total need is at most
 
@@ -91,7 +91,7 @@ We follow RANDOM_WALKS.md and list only what changes. Let Γ₀ = ⟨a, b, c⟩ 
 
 If there is no b, the word is (ac)^k with 1 ≤ k ≤ 5, a rotation ≠ 1, which is not in ⟨a, c⟩ ∩ D = ⟨c⟩. Otherwise, as kᵢ + 1 ≤ 6 < n, no tᵢ is 1 or c, inner tᵢ are not in ⟨a⟩, and b ∉ ⟨a⟩. So this is a reduced form, once t₀ = a, if k₀ = 0, is joined to b. An element of D has the reduced form with syllables b and c alternating. Two reduced forms of one element differ only by moving elements of ⟨a⟩ between neighbouring syllables. An equality b = εbε′ with ε, ε′ ∈ ⟨a⟩ forces ε = ε′ = 1, and ab ∉ b⟨a⟩. So if k₀ ≥ 1 the first syllable t₀ would have to be c, and if k₀ = 0 the first syllable ab would have to be in b⟨a⟩. Both are false. ∎
 
-**The rest of section 3 there.** y = U₁⁻¹U₂ is conjugate to bc, which is hyperbolic. If ⟨y, CyC⁻¹⟩ were elementary, then C = ac would preserve the axis of y and ⟨C, y⟩, which contains B = abac, would be elementary. But ⟨B, C⟩ = ⟨ab, ac⟩ is the rotation subgroup of Γ₀, which is not. So the set S generates a Zariski dense subgroup of SL₂ over K. The same holds for its conjugates over the other embeddings of K. So the Zariski closure of ⟨S⟩ over ℚ, inside the restriction of scalars of SL₂, maps onto each factor SL₂, and its identity component is semisimple, hence perfect. The theorem of Salehi Golsefidy and Varjú applies modulo rational primes, and passes to the quotient modulo 𝔭. This gives (7) and (8) with δ independent of 𝔭. ⟨S⟩ maps onto PSL(2, p) for large p by strong approximation. Lemma 5 holds with norms in place of numerators.
+**The rest of section 3 there.** y = U₁⁻¹U₂ is conjugate to bc, which is hyperbolic. If ⟨y, CyC⁻¹⟩ were elementary, then C = ac would preserve the axis of y and ⟨C, y⟩, which contains B = abac, would be elementary. But ⟨B, C⟩ = ⟨ab, ac⟩ is the rotation subgroup of Γ₀, which is not. So the set S generates a Zariski dense subgroup of SL₂ over K. The same holds for its conjugates over the other embeddings of K. So the Zariski closure of ⟨S⟩ over ℚ, inside the restriction of scalars of SL₂, maps onto each factor SL₂, and its identity component is semisimple, hence perfect. The theorem of Salehi Golsefidy and Varjú applies modulo rational primes, and passes to the quotient modulo 𝔭. This gives (7) and (8) with δ independent of 𝔭. ⟨S⟩ maps onto PSL(2, p) for large p by strong approximation (or by Dickson's list of subgroups). Lemma 5 holds with norms in place of numerators.
 
 **The overlap is at most 4.** An element of D ∩ aDa preserves the two fixed points of bc as a pair, and also their images under a as a pair. These pairs are disjoint in characteristic 0, because Γ₀ is discrete and a ∉ N(T), so they are disjoint for all but finitely many 𝔭. An element that fixes all four points is 1, so at most 2·2 elements preserve both pairs. So μ ≤ 4 and d ≥ m/2.
 
@@ -107,6 +107,8 @@ If there is no b, the word is (ac)^k with 1 ≤ k ≤ 5, a rotation ≠ 1, which
 Theorem F asks for shorter words but has no condition on the overlap. The constant 2 in d ≥ 2r² is not optimised.
 
 ## 6. Computer checks
+
+The second session also ran its own code, for overlap μ = 2: Lemma 7 held in 492 tests with d ≥ 2λ² and in 61,988 tests outside that range, and it walked 97 Hamilton cycles for Theorem F with r = 4. It did not test μ = 4, or Theorem F with r ≥ 6.
 
 - `check_overlap.py`: the numeric steps of Lemma 7 for λ = 4 to 60, and the overlap count quoted in section 1.
 - Lemma 7 by rank certificate in groups with μ = 2: 20 random sets with λ = 4 in PSL(2, 37) and PSL(2, 41), none failing. Sets of size 6 to 16, for which d ≥ 2λ² does not hold, were tried 80 times and did not fail either. So the lemma is probably far from sharp.
