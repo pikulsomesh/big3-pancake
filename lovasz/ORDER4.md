@@ -138,6 +138,6 @@ The first two are part of the proof. The third is only a test.
 
 ## 8. What this leaves
 
-With Theorem U (ORDER3.md, in pull request 40 when this was written) and [ORDER3_EVEN.md](ORDER3_EVEN.md), the family (ab)³ = 1 is settled when |ac| or |bc| is at most 4. Open: X bipartite with |G|/2|ac| and |G|/2|bc| both even and |ac|, |bc| ≥ 5, outside the cases already proved.
+With Theorem U ([ORDER3.md](ORDER3.md)) and [ORDER3_EVEN.md](ORDER3_EVEN.md), the family (ab)³ = 1 is settled when |ac| or |bc| is at most 4. Open: X bipartite with |G|/2|ac| and |G|/2|bc| both even and |ac|, |bc| ≥ 5, outside the cases already proved.
 
 Sections 3 and 4 use the loop only through the size of Z, the blocked triples, and one part that contains Z. For a longer loop the blocked triples still cost nothing, but the right side of (3) becomes |Z| − 4, and a part with k points gives only k/2 − 2 by (5). So the same argument needs a new idea for |Z| ≥ 5.
