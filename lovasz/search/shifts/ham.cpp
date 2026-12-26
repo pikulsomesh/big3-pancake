@@ -11,7 +11,7 @@ bool heur(int a,int b){ // path from a.. with fixed edge a-b: rotate, keep edge 
      p.push_back(bv);in[bv]=1;}
    else{ int y=A[e][R()%A[e].size()];int k=find(p.begin(),p.end(),y)-p.begin(); if(k<1)continue; reverse(p.begin()+k+1,p.end());}
   }} return false;}
-u adj[64]; long long nodes; int B; 
+u adj[64]; long long nodes; int B;
 bool dfs(int v,u vis,int c){ if(c==n)return adj[v]>>0&1; if(++nodes>200000000)throw 1;
  u rem=~vis&((n==64?0:(1ull<<n))-1); u ok=rem|1|(1ull<<v); for(u r=rem;r;r&=r-1){int x=__builtin_ctzll(r); if(__builtin_popcountll(adj[x]&ok)<2)return false;}
  for(u r=adj[v]&rem;r;r&=r-1){int x=__builtin_ctzll(r); if(dfs(x,vis|1ull<<x,c+1))return true;} return false;}

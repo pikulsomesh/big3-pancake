@@ -2,7 +2,7 @@ import HardCase.Criterion
 
 /-! A loop through four points: the counting argument of `lovasz/ORDER4.md`, sections 3 and 4, for
 an abstract system of triples. The four points form the set `Z`, which lies in one part. The points
-are not contracted, so the normal form has the constant `e = 0`. -/
+are not contracted, so the normal form counts them once each (`e = 4`, `o = 4`). -/
 
 namespace Order4
 
@@ -14,11 +14,11 @@ open Finset HardCase
 open Classical
 
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {m d : ℕ}
-  {Z : Finset V} {e : ℕ}
+  {Z : Finset V} {e o : ℕ}
 
 /-- `N` is a normal form for the merged points, all points have full degree, and two points of `Z`
 have a common triple. -/
-structure Four (τ : T → Finset V) (s : V) (m d : ℕ) (Z : Finset V) (N : Normal τ e) : Prop
+structure Four (τ : T → Finset V) (s : V) (m d : ℕ) (Z : Finset V) (N : Normal τ e o) : Prop
     extends SysC τ s m d Z where
   mem : s ∈ Z
   card4 : Z.card = 4
@@ -27,7 +27,7 @@ structure Four (τ : T → Finset V) (s : V) (m d : ℕ) (Z : Finset V) (N : Nor
   codeg' : ∀ x y, x ≠ y → d * (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ 2 * m
   edge : ∃ x ∈ Z, ∃ y ∈ Z, x ≠ y ∧ ∃ t, x ∈ τ t ∧ y ∈ τ t
 
-variable {N : Normal τ e} (H : Four τ s m d Z N)
+variable {N : Normal τ e o} (H : Four τ s m d Z N)
 include H
 
 lemma Four.sub : Z ⊆ univ.filter fun x => N.π x = N.π s := fun z hz => by simp [H.same z hz]
@@ -390,7 +390,7 @@ theorem Four.main (hcount : Fintype.card V + ∑ B ∈ N.𝓑, wt B.card ≤ 2 *
 
 omit H in
 /-- So `d = 6` and any two of the four points have a common triple. -/
-theorem Four.six_pairs {N : Normal τ 0} (F : Four τ s m d Z N) :
+theorem Four.six_pairs {N : Normal τ 4 4} (F : Four τ s m d Z N) :
     d = 6 ∧ ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y → ∃ t, x ∈ τ t ∧ y ∈ τ t := by
   obtain ⟨k4, hq⟩ := F.main (by have := N.count; omega)
   have hZ : Z = univ.filter fun x => N.π x = N.π s :=
