@@ -6,11 +6,11 @@ This folder proves the last two sections of [`../../CONNECTED.md`](../../CONNECT
 
 The setting is `Hex a b c χ` (top of `Group.lean`): involutions a, b, c with a ≠ b that generate a group G, (ab)³ = 1, and a homomorphism χ to {1, −1} that is −1 on a, b and c (so the Cayley graph is bipartite). A hexagon is a coset of ⟨a, b⟩. `Arc` is the digraph Q of hexagons, with an arc for each c-edge from its odd end to its even end. A ring is a directed cycle of Q (`Rg`). `Aba x y z` says that a ring from x through y to z has the letter aba at y. The assumption `S` is (S) of the notes: no double arc, no directed 2-cycle, no twins, no triangle, no square.
 
-* **Theorem 6**, `Tutte.Hex.theorem6`: for finite G with (S), some ring with a letter aba leaves the hexagons outside it connected. (If it passes through all of them, nothing is left to connect.)
+* **Theorem 6**, `Tutte.Hex.theorem6`: for finite G with (S), some ring with a letter aba leaves the hexagons outside it connected. (`Best.all` says this for every such ring that has a connected set outside it of the largest possible size.) (If it passes through all of them, nothing is left to connect.)
 * **Section 7**, `Tutte.Hex.section7`: such a ring passes through all hexagons, or the set K of hexagons outside it has the properties of Lemma 7, Proposition 9 and Proposition 10, and the last remark of the section holds (if every gap has an arm, all arms are single chords, the ring made of them has no letter aba, and the ring has at least three letters aba).
 * **The toggled graph**, `Tutte.links`: the link rule `Lk`, with which Propositions 9 and 10 are stated, is right. If F is any 2-factor of the Cayley graph whose c-edges at a hexagon of the ring are exactly the two that the ring does not use, then F joins the four other vertices of that hexagon in pairs as `Lk` says. This is the table in section 7.
 
-Propositions 9 and 10 and Proposition 3 are proved for any digraph with these properties: `Best.prop9`, `Best.prop10`, `Best.prop3`. "The cycles can be directed consistently" is the definition `Best.Dir`: a sign for each hexagon of K, equal along arcs inside K, that fits the paths of the toggled graph which leave K and come back.
+Lemma 8 and Propositions 9 and 10 are proved for any digraph with these properties: `Best.lemma8`, `Best.prop9`, `Best.prop9_two` (two letters aba), `Best.prop10`. **Proposition 3** is `Tutte.prop3`, for any ring with a letter aba and no chord whose complement is connected. Proposition 9 says in Lean that the cycle contains two arms at one letter aba, where the notes say that it consists of them. "The cycles can be directed consistently" is the definition `Best.Dir`: a sign for each hexagon of K, equal along arcs inside K, that fits the paths of the toggled graph which leave K and come back.
 
 **What to read to trust it.** The statements and these definitions: `Hex`, `Arc`, `Aba`, `S` (`Group.lean`), `Rg`, `HasT`, `Con` (`Ring.lean`), `Tp`, `Prev`, `Arm`, `Lk`, `Best.Dir` (`Chords.lean`).
 
@@ -40,7 +40,7 @@ The two connectivity results are for an arc-transitive connected digraph with th
 | `Connectivity.lean` | arc-transitive digraphs, (κ) |
 | `Vosperian.lean` | (κ′) for degree 3 |
 | `Ring.lean` | rings, rerouting, Theorem 6 for digraphs (`exists_ring`) |
-| `Chords.lean` | Lemma 7, Propositions 3, 9 and 10, the case of an arm in every gap |
+| `Chords.lean` | Lemma 7, Lemma 8, Propositions 3, 9 and 10, the case of an arm in every gap |
 | `Group.lean` | the digraph of a group, `theorem6`, `section7`, `links` |
 
 Each file compiles with Lean 4.35.0 and the mathlib commit in `lakefile.toml`. There is no `sorry`, only the three standard axioms are used, and `leanchecker` accepts every module. The files were compiled with `lean` directly; `lake build` was not run.

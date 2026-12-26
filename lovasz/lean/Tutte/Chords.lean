@@ -83,6 +83,36 @@ lemma Arm.desc {r : ℤ → V} {t' i q : ℤ} (h : Arm E T r t' i q) : Desc E r 
   | last i h hi hne => exact ⟨.step i t' t' h (by omega) (.refl _), .refl _, hi, h, hne⟩
   | step i q q' h hi hne ht _ ih => exact ⟨.step i q t' h (by omega) ih.1, ih.1, hi, h, hne⟩
 
+omit [Fintype V] in
+/-- two positions of the same point differ by a period -/
+lemma Rg.shift {n : ℕ} {r : ℤ → V} (R : Rg E n r) {i j : ℤ} (h : r i = r j) : ∃ s, j = i + s ∧ ∀ k, r (k + s) = r k := by
+  have hn : (0 : ℤ) < n := by exact_mod_cast R.pos
+  have h1 : ∀ k : ℕ, ∀ i, r (i + k * n) = r i := by
+    intro k; induction k with
+    | zero => intro i; simp
+    | succ k ih => intro i; rw [show i + ((k + 1 : ℕ) : ℤ) * n = i + k * n + n by push_cast; ring, R.per, ih]
+  have h2 : ∀ k : ℤ, ∀ i, r (i + k * n) = r i := by
+    intro k i
+    rcases le_total 0 k with h | h
+    · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le h; exact h1 m i
+    · obtain ⟨m, hm⟩ := Int.eq_ofNat_of_zero_le (neg_nonneg.2 h)
+      rw [← h1 m (i + k * n)]; congr 1
+      rw [show k = -(m : ℤ) by omega]; ring
+  have a1 := Int.emod_nonneg (j - i) hn.ne'
+  have a2 := Int.emod_lt_of_pos (j - i) hn
+  have a3 := Int.emod_add_mul_ediv (j - i) n
+  have := R.inj j (i + (j - i) / n * n) (by rw [h2, h]) (by linarith) (by linarith)
+  exact ⟨_, this, h2 _⟩
+
+omit [Fintype V] in
+lemma Arm.shift {r : ℤ → V} {t' i q s : ℤ} (h : Arm E T r t' i q) (hs : ∀ k, r (k + s) = r k) :
+    Arm E T r (t' + s) (i + s) (q + s) := by
+  have hs1 : ∀ k, r (k + s + 1) = r (k + 1) := fun k => by rw [show k + s + 1 = k + 1 + s by ring, hs]
+  induction h with
+  | last i h hi hne => exact .last _ (by rwa [hs, hs]) (by omega) (by rwa [hs, hs1])
+  | step i q q' h hi hne ht _ ih =>
+    exact .step _ _ _ (by rwa [hs, hs]) (by omega) (by rwa [hs, hs1]) (by rwa [hs, hs, hs]) ih
+
 lemma Con.const {K : Finset V} (h : Con E K) (ε : V → Bool) (hε : ∀ x ∈ K, ∀ y ∈ K, E x y → ε x = ε y) :
     ∀ x ∈ K, ∀ y ∈ K, ε x = ε y := by
   induction h with
@@ -592,27 +622,54 @@ theorem prop10 {t : ℤ} (ht : Tp T r t) (hno : ∀ t' q, Prev T r t' t → ¬ A
       | tail _ h ih => exact (Relation.ReflTransGen.single h.symm).trans ih
     exact ((s (b1.lk (E := E))).tail (.outs t x y ht a4 a5 a1 a2 a3)).trans (c1.lk (E := E))
 
-/-- **Proposition 3** of section 5. Without chords every closed set of arcs meets `K`, and the cycles
-cannot be directed consistently. -/
-theorem prop3 (hch : ∀ i j, E (r i) (r j) → r j = r (i + 1)) (ε : V → Bool) :
-    (∀ u v, E u v → (∀ i, r i = u → v ≠ r (i + 1)) → u ∈ K ∨ v ∈ K) ∧ ¬ Dir E T r K ε := by
+/-- **Lemma 8.** A ring with a letter `aba` outside `K` passes through all points outside `K`. -/
+theorem lemma8 {n' : ℕ} {w : ℤ → V} (hw : Rg E n' w) (ht : HasT T w) (hK : ∀ i, w i ∉ K) (v : V) (hv : v ∉ K) :
+    ∃ i, w i = v :=
+  ((⟨hw, ht, B.con, hK, B.max⟩ : Best E T n' w K).all H h2 tw tw' L v).resolve_left hv
+
+/-- In Proposition 9, `R` has at least two letters `aba`. -/
+theorem prop9_two (C : V × V → Prop) (hne : ∃ e, C e) (hcl : ∀ e f, C e → Lk E T r e f → C f)
+    (hC : ∀ u v, C (u, v) → E u v ∧ u ∉ K ∧ v ∉ K ∧ ∀ i, r i = u → v ≠ r (i + 1)) :
+    ∃ t t₁, Tp T r t ∧ Tp T r t₁ ∧ r t ≠ r t₁ := by
+  obtain ⟨⟨t, t', q, q', h1, h3, -, -, -, ha, -⟩, t₁, h4, h5⟩ := B.prop9 H h2 tw tw' L C hne hcl hC
+  refine ⟨t, t₁, h1, h4, fun h => ?_⟩
+  obtain ⟨s, rfl, hs⟩ := B.R.shift h
+  have hs' : ∀ j, Tp T r (j + s) ↔ Tp T r j := fun j => by
+    unfold Tp
+    rw [show j + s - 1 = j - 1 + s by ring, show j + s + 1 = j + 1 + s by ring, hs, hs, hs]
+  refine h5 (t' + s) (q + s) ⟨(hs' _).2 h3.1, by have := h3.2.1; omega, fun i i1 i2 hi => ?_⟩ (ha.shift hs)
+  exact h3.2.2 (i - s) (by omega) (by omega) ((hs' _).1 (by rwa [sub_add_cancel]))
+
+end Best
+
+/-- **Proposition 3** of section 5. Let a ring with a letter `aba` have no chord, and let the set `K` of
+points outside it be connected. Then every arc that is not on the ring has an end in `K`, so every cycle of
+the toggled graph meets `K`, and the cycles cannot be directed consistently. -/
+theorem prop3 (H : ArcTr G E 3) {n : ℕ} {r : ℤ → V} {K : Finset V} (R : Rg E n r) (hT : HasT T r) (hcon : Con E K)
+    (hK : ∀ v, v ∈ K ↔ ∀ i, r i ≠ v) (hch : ∀ i j, E (r i) (r j) → r j = r (i + 1)) :
+    (∀ u v, E u v → (∀ i, r i = u → v ≠ r (i + 1)) → u ∈ K ∨ v ∈ K) ∧ ∀ ε, ¬ Best.Dir E T r K ε := by
   constructor
   · intro u v he hv
     by_contra hc
+    rw [hK, hK] at hc
     push Not at hc
-    obtain ⟨i, rfl⟩ := (B.all H h2 tw tw' L u).resolve_left hc.1
-    obtain ⟨j, rfl⟩ := (B.all H h2 tw tw' L v).resolve_left hc.2
+    obtain ⟨⟨i, rfl⟩, j, rfl⟩ := hc
     exact hv i rfl (hch i j he)
-  · obtain ⟨t, ht⟩ := B.hT
-    refine B.prop10 H h2 tw tw' L (t := t) ht (fun t' q hp ha => ?_) ε
-    obtain ⟨-, -, -, h3, h4⟩ := ha.desc
-    exact h4 (hch _ _ h3)
-
-end Best
+  · obtain ⟨t, ht⟩ := hT
+    obtain ⟨x, y, a, b, c, d, e, -⟩ := H.outs (R.arc t)
+    have key : ∀ x, E (r t) x → x ≠ r (t + 1) → x ∈ K := fun x hx hne => (hK x).2 fun i hi => by
+      subst hi; exact hne (hch t i hx)
+    have hx := key x d a; have hy := key y e b
+    have hr : r t ∉ K := fun h => (hK _).1 h t rfl
+    intro ε hD
+    exact hD.ins (r t) x (r t) y hr hr hx hy (fun h => c (Prod.mk.inj h).2)
+      (.single (.outs t x y ht d e c a b)) (hcon.const ε hD.arc x hx y hy)
 
 end Tutte
 
 #print axioms Tutte.Best.prop9
 #print axioms Tutte.Best.prop10
-#print axioms Tutte.Best.prop3
+#print axioms Tutte.prop3
+#print axioms Tutte.Best.prop9_two
+#print axioms Tutte.Best.lemma8
 #print axioms Tutte.Best.all_arms

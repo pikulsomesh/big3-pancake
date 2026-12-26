@@ -398,14 +398,17 @@ theorem theorem6 (hS : S a b c χ) : ∃ n r, Rg (Arc a b c χ) n r ∧ HasT (Ab
 
 /-- **Section 7.** Under (S) some ring `r` with a letter `aba` passes through all hexagons, or the set
 `K` of hexagons outside it is nonempty and connected and
-* (Lemma 7) at a letter `a` or `b`, the arc out and the arc in with the letter `aba` go to and come from `K`;
+* (Lemma 7) there are no good chords (replacing a part of the ring by a chord loses every letter `aba`), and at a letter `a` or `b`, the arc out and the arc in with the letter `aba` go to and come from `K`;
 * (Proposition 9) if a nonempty closed set `C` of arcs of the toggled graph does not meet `K`, it contains
-  two arms at one letter `aba`, and the gap of another letter `aba` has no arm;
+  two arms at one letter `aba`, the gap of another letter `aba` has no arm, and `r` has two letters `aba`;
 * (Proposition 10) if the cycles of the toggled graph can be directed consistently, every gap has an arm;
 * if every gap has an arm, all arms are single chords, the ring made of them has no letter `aba`, and
   `r` has at least three letters `aba`. -/
 theorem section7 (hS : S a b c χ) : ∃ n r, Rg (Arc a b c χ) n r ∧ HasT (Aba a b c χ) r ∧
     ((∀ v, ∃ i, r i = v) ∨ ∃ K : Finset (G ⧸ T0 a b), K.Nonempty ∧ Con (Arc a b c χ) K ∧ (∀ v, v ∈ K ↔ ∀ i, r i ≠ v) ∧
+      (∀ i q : ℤ, i + 1 < q → q < i + n → Arc a b c χ (r i) (r q) →
+        (∀ j, q < j → j < i + n → ¬ Tp (Aba a b c χ) r j) ∧ ¬ Aba a b c χ (r (i - 1)) (r i) (r q) ∧
+          ¬ Aba a b c χ (r i) (r q) (r (q + 1))) ∧
       (∀ i v, ¬ Tp (Aba a b c χ) r i →
         (Aba a b c χ (r (i - 1)) (r i) v → v ∈ K) ∧ (Aba a b c χ v (r i) (r (i + 1)) → v ∈ K)) ∧
       (∀ C : (G ⧸ T0 a b) × (G ⧸ T0 a b) → Prop, (∃ e, C e) →
@@ -414,6 +417,10 @@ theorem section7 (hS : S a b c χ) : ∃ n r, Rg (Arc a b c χ) n r ∧ HasT (Ab
         (∃ t t' q q', Tp (Aba a b c χ) r t ∧ Prev (Aba a b c χ) r t' t ∧ r q ≠ r q' ∧ C (r t, r q) ∧ C (r t, r q') ∧
           Arm (Arc a b c χ) (Aba a b c χ) r t' t q ∧ Arm (Arc a b c χ) (Aba a b c χ) r t' t q') ∧
         ∃ t, Tp (Aba a b c χ) r t ∧ ∀ t' q, Prev (Aba a b c χ) r t' t → ¬ Arm (Arc a b c χ) (Aba a b c χ) r t' t q) ∧
+      (∀ C : (G ⧸ T0 a b) × (G ⧸ T0 a b) → Prop, (∃ e, C e) →
+        (∀ e f, C e → Lk (Arc a b c χ) (Aba a b c χ) r e f → C f) →
+        (∀ u v, C (u, v) → Arc a b c χ u v ∧ u ∉ K ∧ v ∉ K ∧ ∀ i, r i = u → v ≠ r (i + 1)) →
+        ∃ t t₁, Tp (Aba a b c χ) r t ∧ Tp (Aba a b c χ) r t₁ ∧ r t ≠ r t₁) ∧
       ((∃ ε, Best.Dir (Arc a b c χ) (Aba a b c χ) r K ε) → ∀ t, Tp (Aba a b c χ) r t →
         ∃ t' q, Prev (Aba a b c χ) r t' t ∧ Arm (Arc a b c χ) (Aba a b c χ) r t' t q) ∧
       ((∀ t, Tp (Aba a b c χ) r t → ∃ t' q, Prev (Aba a b c χ) r t' t ∧ Arm (Arc a b c χ) (Aba a b c χ) r t' t q) →
@@ -424,7 +431,7 @@ theorem section7 (hS : S a b c χ) : ∃ n r, Rg (Arc a b c χ) n r ∧ HasT (Ab
     exists_ring (H.arcTr hS) hS.two hS.tw hS.tw' (H.letters hS) (H.ring hS)
   · exact ⟨n, r, h1, h2, Or.inl h⟩
   · have A := H.arcTr hS; have L := H.letters hS
-    refine ⟨n, r, h1, h2, Or.inr ⟨K, B.Kne, B.con, hK, fun i v hi => ⟨fun h => ?_, fun h => ?_⟩, fun C c1 c2 c3 => ?_, ?_,
+    refine ⟨n, r, h1, h2, Or.inr ⟨K, B.Kne, B.con, hK, fun i q h1 h3 he => B.no_good A hS.two hS.tw hS.tw' L h1 h3 he, fun i v hi => ⟨fun h => ?_, fun h => ?_⟩, fun C c1 c2 c3 => ?_, B.prop9_two A hS.two hS.tw hS.tw' L, ?_,
       fun hall => B.all_arms A hS.two hS.tw hS.tw' L hall⟩⟩
     · exact B.out_K A hS.two hS.tw hS.tw' L hi h
     · exact B.in_K A hS.two hS.tw hS.tw' L hi h
