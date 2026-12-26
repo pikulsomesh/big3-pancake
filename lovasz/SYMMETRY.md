@@ -92,4 +92,4 @@ Now dim W = v + 1, which is odd, so Theorem 2 gives a set S with dim W − 2|S| 
 
 ## 6. What this does not give
 
-The argument needs a group that permutes the points transitively. It does not apply after some points are contracted to one, so it does not prove Theorem A of [CYCLES.md](CYCLES.md) or the bipartite cases with both |G|/(2|bc|) and |G|/(2|ac|) even.
+The argument needs a group that permutes the points transitively. It does not apply after some points are contracted to one, so it does not prove Theorem A of [CYCLES.md](CYCLES.md) (see [CONTRACTION.md](CONTRACTION.md) for that) or the bipartite cases with both |G|/(2|bc|) and |G|/(2|ac|) even.
