@@ -1,6 +1,6 @@
 # The even cases: weaker conditions
 
-**Status.** Written proofs with computer checks (section 7), by an AI session. Not yet checked by a second session, and no human has reviewed it. Notation is from [PROOF.md](PROOF.md) and [CYCLES.md](CYCLES.md). The full Lovász conjecture remains open, and so do some even cases (section 6).
+**Status.** Written proofs with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 5 by hand and found no gap, taking PROOF.md (min-max formula, normalisation) and the two gadgets as given. No human has reviewed it yet. Notation is from [PROOF.md](PROOF.md) and [CYCLES.md](CYCLES.md). The full Lovász conjecture remains open, and so do some even cases (section 6).
 
 ## 1. Results
 
@@ -21,7 +21,7 @@ When D ∩ aDa = 1, part 1 is weaker than Theorem A, which allows l ≤ m/2. Par
 
 Exchanging a and b gives the same with m and l exchanged. Δ is infinite and residually finite, so for each pair (m, l) there are infinitely many such N, and they can be chosen inside any given subgroup of finite index. In particular X can be made bipartite, and v and |G|/2l even. When l > m/2 and m > l/2, none of the earlier theorems covers all of these groups. For example m = 21, l = 22.
 
-"N ∩ S = ∅" means that G has no short relations beyond those of Δ. It excludes infinitely many groups, not finitely many, and S is not computed here.
+"N ∩ S = ∅" means that G has no short relations beyond those of Δ. Put differently, there is a number R = R(m, l) such that X has a Hamilton cycle whenever every word of length ≤ R that is trivial in G is already trivial in Δ. S and R are not computed here, and we do not know how many groups the condition excludes.
 
 ## 2. Cuts
 
@@ -178,6 +178,7 @@ By the Proposition with λ = l and the gadget of Theorem A, X has a Hamilton cyc
 - **Groups with short extra relations** when l is not small compared with d, and all groups with |bc| and |ac| both below 21 or with only the smaller one even. The constants 1/12, 21 and 48 are not optimised.
 - **The gadget itself can fail.** In a random search over permutation groups (degree 7 to 12, order up to 9,000), we changed one ⟨a, c⟩-cycle and then tested by rank whether a forest of the remaining hexagons finishes the cycle.
   - |ac| even and |bc| odd: it worked in 75 of 76 cases (855 cases in all, listed by order, m, l and two more element orders). The exception is |G| = 48 with |bc| = 3, |ac| = 6. This suggests the conjecture that the gadget works whenever |ac| is even, |bc| is odd, and |G| > 48.
+  - The condition on short relations in Theorem I cannot simply be dropped for this gadget. The second session found failures with m ≥ 21, l even and D ∩ E₀ = ⟨c⟩: PGL(2, 43) with m = l = 22 and PGL(2, 47) with m = l = 24. In all of them |D ∩ aDa| = 2 and one point outside Z has all its triples blocked, so (T) fails.
   - |ac| and |bc| both even: it fails in many cases, sometimes because a point has all its triples blocked. Exchanging a and b helps for many of these, but not for all: for |G| = 2,160 and orders 10 and 30, neither choice worked in the cases found. There a different gadget is needed. This says nothing about whether these graphs have Hamilton cycles.
 - **Prior work.** The caveats of [PRIOR_WORK.md](PRIOR_WORK.md) apply. A web search on 26 December 2026 did not turn up Theorems H or I. Do not call them new before an expert has looked.
 - **(ab)³ = (bc)³ = 1 with |ac| even**, the case announced by Nedela and Škoviera, has |bc| = 3 and is *not* covered by Theorems H and I. The tests above agree with their statement.
@@ -191,6 +192,8 @@ By the Proposition with λ = l and the gadget of Theorem A, X has a Hamilton cyc
 | Contraction of an ⟨a, c⟩-coset, l even, any size, rank certificate | `check_even.cpp`, mode 1 | 49 tests, q = 31, 37, 41, 43: one failure, with \|bc\| = \|ac\| = 16 and q = 31, outside the hypotheses |
 | The gadget in small permutation groups, any m and l | `check_even_small.cpp` | see section 6 |
 | Whole Hamilton cycles walked with l > m/2, from the gadget of Theorem A | variant of `check_cycles.cpp` | 31 cycles, q = 13 to 23; in 5 more cases the heuristic search gave up |
+
+The second session ran its own rank tests: Theorem H, 63 sets with d ≥ 48, q = 53, 61, 73, 97, no failure; contraction of an ⟨a, c⟩-coset with m = 21 to 24, q = 43 and 47, 145 runs worked and 17 failed, all of the kind described in section 6 (runs may repeat a group). It also confirmed Fact 1 in the tiling for (m, l) = (21, 4), (21, 22), (24, 6). Fact 2 was checked by hand only.
 
 No group satisfying "N ∩ S = ∅" was tested, because such groups are far too large. Theorem I rests on its proof alone.
 
