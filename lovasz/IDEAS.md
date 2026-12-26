@@ -26,4 +26,6 @@
 - **Parity counting** (Thomason, Alon–Tarsi, group rings). Searched only briefly. No existence theorem for Cayley graphs found; Thomason's argument needs a first Hamilton cycle.
 - **Quotient lifting for cubic graphs.** Between consecutive orbits there is usually one matching only, so the lemma behind idea 2 needs a cyclic normal subgroup and a generating voltage. That is the old Factor Group Lemma.
 
-Not searched properly: random Cayley graphs of bounded degree, homology obstructions on surfaces, partition-connected hypergraphs.
+Random Cayley graphs of bounded degree: see [RANDOM_SL2.md](RANDOM_SL2.md) for SL(2, p) and a large constant degree.
+
+Not searched properly: homology obstructions on surfaces, partition-connected hypergraphs.

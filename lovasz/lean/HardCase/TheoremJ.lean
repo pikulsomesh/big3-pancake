@@ -273,40 +273,18 @@ theorem theoremJ {G : Type u} [Group G] [Finite G] (a b c : G)
     · exact ⟨_, L.I.adj L.valid (s := b) (by simp) g (h ▸ L.I.ab.symm)⟩
     · exact ⟨_, L.I.adj L.valid (s := a) (by simp) g h⟩
 
-/-- **Corollary 1.** Let the Cayley graph be bipartite, `v` even and `|ac|` odd. If contracting the
-points of the loop leaves a forest of `(v - |Z|)/2` triples that joins everything, there is a
+/-- If toggling the loop leaves one cycle through its points, a forest that joins everything gives a
 Hamilton cycle. -/
-theorem corollaryJ1 {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
-    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
-    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
-    (hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite)
-    (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c}))) (hl : Odd (orderOf (a * c)))
+theorem Loop.hamiltonian [Fintype G] [DecidableEq G] {χ : G →* ℤˣ} (L : Loop a b c χ)
+    (hone : (loopCycles a b c (Subgroup.closure {b, c})).ncard = 1)
     (S : Finset G) (hS : JoinsAll a b (loopPoints a b c (Subgroup.closure {b, c})) S)
     (hcard : 2 * S.card + (loopPoints a b c (Subgroup.closure {b, c})).ncard =
       Nat.card (G ⧸ Subgroup.closure {b, c})) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   classical
-  obtain ⟨χ, L⟩ := exists_loop ha hb hc hab hac hbc hgen h3 hbip hv
   set D : Subgroup G := Subgroup.closure {b, c} with hD
   have hbD : b ∈ D := Subgroup.subset_closure (by simp)
   have hcD : c ∈ D := Subgroup.subset_closure (by simp)
-  -- the exponents exist
-  have hk := orderOf_pos (b * c)
-  have hk' := orderOf_pos (c * b)
-  obtain ⟨j, hj⟩ : ∃ j, IsLeast {n : ℕ | 1 ≤ n ∧ (b * c) ^ n ∈
-      Subgroup.zpowers (turn a b c)} j :=
-    BddBelow.exists_isLeast_of_nonempty (OrderBot.bddBelow _)
-      ⟨orderOf (b * c), hk, by rw [pow_orderOf_eq_one]; exact Subgroup.one_mem _⟩
-  obtain ⟨j', hj'⟩ : ∃ j, IsLeast {n : ℕ | 1 ≤ n ∧ a * (c * b) ^ n * a ∈
-      Subgroup.zpowers (turn a b c)} j :=
-    BddBelow.exists_isLeast_of_nonempty (OrderBot.bddBelow _)
-      ⟨orderOf (c * b), hk', by rw [pow_orderOf_eq_one, mul_one, L.I.a2]; exact Subgroup.one_mem _⟩
-  have X : Loop.Exps a b c j j' := ⟨hj, hj'⟩
-  obtain ⟨u, hu⟩ := Subgroup.mem_zpowers_iff.1 hj.1.2
-  obtain ⟨u', hu'⟩ := Subgroup.mem_zpowers_iff.1 hj'.1.2
-  have hone : (loopCycles a b c D).ncard = 1 := by
-    rw [L.ncard_eq_gcd X hu hu', L.gcd_eq_one X hl hu hu']
   obtain ⟨C, hC⟩ := Set.ncard_eq_one.1 hone
   let Z : Finset (G ⧸ D) := (Set.toFinite (loopPoints a b c D)).toFinset
   have hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c D := fun p => by simp [Z]
@@ -351,6 +329,42 @@ theorem corollaryJ1 {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : 
   · exact ⟨_, (hZ _).2 ⟨0, Or.inl rfl⟩⟩
   · rw [hZc]; exact hS
   · rw [← Set.ncard_coe_finset Z, hZc]; exact hcard
+
+/-- The exponents of Theorem J exist. -/
+lemma Loop.exists_exps [Finite G] {χ : G →* ℤˣ} (L : Loop a b c χ) :
+    ∃ j j', ∃ u u' : ℤ, Loop.Exps a b c j j' ∧ turn a b c ^ u = (b * c) ^ j ∧
+      turn a b c ^ u' = a * (c * b) ^ j' * a := by
+  have hk := orderOf_pos (b * c)
+  have hk' := orderOf_pos (c * b)
+  obtain ⟨j, hj⟩ : ∃ j, IsLeast {n : ℕ | 1 ≤ n ∧ (b * c) ^ n ∈
+      Subgroup.zpowers (turn a b c)} j :=
+    BddBelow.exists_isLeast_of_nonempty (OrderBot.bddBelow _)
+      ⟨orderOf (b * c), hk, by rw [pow_orderOf_eq_one]; exact Subgroup.one_mem _⟩
+  obtain ⟨j', hj'⟩ : ∃ j, IsLeast {n : ℕ | 1 ≤ n ∧ a * (c * b) ^ n * a ∈
+      Subgroup.zpowers (turn a b c)} j :=
+    BddBelow.exists_isLeast_of_nonempty (OrderBot.bddBelow _)
+      ⟨orderOf (c * b), hk', by rw [pow_orderOf_eq_one, mul_one, L.I.a2]; exact Subgroup.one_mem _⟩
+  have X : Loop.Exps a b c j j' := ⟨hj, hj'⟩
+  obtain ⟨u, hu⟩ := Subgroup.mem_zpowers_iff.1 hj.1.2
+  obtain ⟨u', hu'⟩ := Subgroup.mem_zpowers_iff.1 hj'.1.2
+  exact ⟨j, j', u, u', X, hu, hu'⟩
+
+/-- **Corollary 1.** Let the Cayley graph be bipartite, `v` even and `|ac|` odd. If contracting the
+points of the loop leaves a forest of `(v - |Z|)/2` triples that joins everything, there is a
+Hamilton cycle. -/
+theorem corollaryJ1 {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite)
+    (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c}))) (hl : Odd (orderOf (a * c)))
+    (S : Finset G) (hS : JoinsAll a b (loopPoints a b c (Subgroup.closure {b, c})) S)
+    (hcard : 2 * S.card + (loopPoints a b c (Subgroup.closure {b, c})).ncard =
+      Nat.card (G ⧸ Subgroup.closure {b, c})) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  obtain ⟨χ, L⟩ := exists_loop ha hb hc hab hac hbc hgen h3 hbip hv
+  obtain ⟨j, j', u, u', X, hu, hu'⟩ := L.exists_exps
+  exact L.hamiltonian (by rw [L.ncard_eq_gcd X hu hu', L.gcd_eq_one X hl hu hu']) S hS hcard
 
 end HardCase
 
