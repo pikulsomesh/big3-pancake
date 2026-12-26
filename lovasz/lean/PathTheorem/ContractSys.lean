@@ -284,11 +284,11 @@ lemma csys (hm : 18 ≤ m) (hv : Even (Nat.card (G ⧸ D))) (hZ : Even Z.card) (
 /-- **The Contraction Lemma** of `CYCLES.md`. `D ∩ aDa = 1`, `m = |bc| ≥ 18`, the number `v` of
 points is even, and `Z` is any even set of at least 2 and at most `m/2` points. Then `(v - |Z|)/2`
 triples join everything after `Z` is contracted. -/
-theorem contraction (hP : GraphicParity.{u}) (hm : 18 ≤ m) (hv : Even (Nat.card (G ⧸ D)))
+theorem contraction (hm : 18 ≤ m) (hv : Even (Nat.card (G ⧸ D)))
     (hZ : Even Z.card) (hZ2 : 2 ≤ Z.card) (hZm : 2 * Z.card ≤ m) :
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
       2 * S.card + Z.card = Nat.card (G ⧸ D) := by
-  obtain ⟨S, hS, hcard⟩ := (H.csys hm hv hZ hZ2 hZm).exists_forest hP
+  obtain ⟨S, hS, hcard⟩ := (H.csys hm hv hZ hZ2 hZm).exists_forest
   have hZ0 : Z.Nonempty := card_pos.1 (by omega)
   refine ⟨S.image Subtype.val, Pts.joinsAll hZ0 ?_, ?_⟩
   · rw [IsForest, Nat.card_eq_fintype_card] at hS

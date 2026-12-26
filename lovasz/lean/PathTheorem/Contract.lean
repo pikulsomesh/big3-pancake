@@ -1,4 +1,5 @@
 import PathTheorem.ContractBlocks
+import Graphic.Main
 
 /-! The Contraction Lemma of `lovasz/CYCLES.md` for an abstract system of triples. -/
 
@@ -240,8 +241,8 @@ lemma no_normal : False := by
 
 
 /-- **The Contraction Lemma** for an abstract system: there is a spanning forest of triples. -/
-theorem CSys.exists_forest (hP : GraphicParity.{u}) :
+theorem CSys.exists_forest :
     ∃ S : Finset T, IsForest τ S ∧ 2 * S.card + 1 = Fintype.card V :=
-  (forest_or_normal hP τ H.card3 H.odd).resolve_right fun ⟨N⟩ => no_normal H N
+  (forest_or_normal Graphic.graphicParity τ H.card3 H.odd).resolve_right fun ⟨N⟩ => no_normal H N
 
 end PathTheorem

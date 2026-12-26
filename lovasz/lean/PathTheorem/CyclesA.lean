@@ -1,6 +1,5 @@
 import PathTheorem.ContractSys
 import PathTheorem.Main
-import Graphic.Main
 
 /-! Theorem A of `lovasz/CYCLES.md`. -/
 
@@ -217,7 +216,7 @@ theorem hamilton_cycle_of_even [Fintype G] [DecidableEq G] (a b c : G)
   have hcard := card_visited I hcD hfree hZ
   have hpos := orderOf_pos (a * c)
   have hl2 : 2 ≤ orderOf (a * c) := by obtain ⟨k, hk⟩ := hl; omega
-  obtain ⟨S, hS, hSc⟩ := H.contraction Graphic.graphicParity (Z := Z) hm hv (hcard ▸ hl)
+  obtain ⟨S, hS, hSc⟩ := H.contraction (Z := Z) hm hv (hcard ▸ hl)
     (hcard ▸ hl2) (hcard ▸ hlm)
   exact HX.hamiltonian I rfl (Finset.card_pos.1 (by omega)) (gadget_good I rfl hfree
     fun p => by rw [Finset.mem_coe]; exact hZ p) hS hSc
