@@ -27,7 +27,7 @@ Prior computational status: a 2026 paper in *Discrete Mathematics & Theoretical 
 | 8 | 40,320 | found | `cycles/big3_n8.txt` |
 | **9** | **362,880** | **found (new, as far as we know)** | `cycles/big3_n9.txt` |
 | **10** | **3,628,800** | **found (new, as far as we know)** | `cycles/big3_n10.txt.xz` |
-| 11 | 39,916,800 | search in progress | |
+| **11** | **39,916,800** | **found (new, as far as we know)** | `cycles/big3_n11.txt.xz` |
 
 Each cycle file is one line of digits. Digit 0, 1, 2 means flip the top n, n−1, n−2 pancakes. Starting from the sorted stack (0, 1, …, n−1) and applying the digits in order visits every ordering exactly once and returns to the sorted stack.
 
@@ -36,7 +36,7 @@ Check any file with an independent verifier (Python, or C for large n):
 ```
 python3 verify.py 9 cycles/big3_n9.txt
 python3 verify.py 10 cycles/big3_n10.txt.xz
-gcc -O2 -o verify_fast verify_fast.c && xz -dc cycles/big3_n10.txt.xz | ./verify_fast 10
+gcc -O2 -o verify_fast verify_fast.c && xz -dc cycles/big3_n11.txt.xz | ./verify_fast 11
 ```
 
 Structural checks from `explore`-style breadth-first search: the network is connected; diameter 4, 8, 12, 15, 21 for n = 4, 5, 6, 7, 8; girth (shortest cycle) 6 for n = 4 and 8 for n = 5 to 8.
@@ -57,7 +57,7 @@ python3 genwords.py 9 20 > words_9.txt
 
 ## Structural approach (see NOTES.md)
 
-The n = 10 cycle was built only from one kind of gluing: start from the cycles given by bracelets (circular arrangements up to rotation and reflection) and switch on gluing cycles that alternate the n−1 and n−2 flips. These gluing cycles never share a stack, so a Hamilton cycle of this form is fully described by *which* gluing cycles are switched on. That makes it a successor-rule problem, the format Sawada and Williams use. Run it with:
+The n = 10 and n = 11 cycles were built only from one kind of gluing: start from the cycles given by bracelets (circular arrangements up to rotation and reflection) and switch on gluing cycles that alternate the n−1 and n−2 flips. These gluing cycles never share a stack, so a Hamilton cycle of this form is fully described by *which* gluing cycles are switched on. That makes it a successor-rule problem, the format Sawada and Williams use. Run it with:
 
 ```
 INITM=2 ./hamsearch 10 gamma_10.txt 1 600 out.txt   # gamma_n.txt holds the words (1 2)^(n-1) and (2 1)^(n-1)
@@ -67,7 +67,8 @@ INITM=2 ./hamsearch 10 gamma_10.txt 1 600 out.txt   # gamma_n.txt holds the word
 
 ## Next steps
 
-- Close n = 11.
+- n = 12 has 479 million vertices and needs more memory than this machine has, or a symmetry reduction (see NOTES.md).
+- Prove the restricted-pool conjecture (NOTES.md, section 3).
 - Look for a **successor rule**: a simple local rule that determines the next flip from the current stack, in the style of Sawada and Williams. A rule that works for all small n is the route to a proof for every n.
 
 ## Credit

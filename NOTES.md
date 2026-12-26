@@ -22,9 +22,15 @@ A set S is also a **successor rule** in the Sawada–Williams sense. At a stack 
 
 ## 3. Computational evidence
 
-A randomized greedy search (switch on a gluing cycle whenever it reduces the number of cycles, evaluated exactly with treaps) finds such a set S for **every n from 5 to 10** (n = 11 in progress). Each resulting Hamilton cycle was checked independently (`verify.py`).
+A randomized greedy search (switch on a gluing cycle whenever it reduces the number of cycles, evaluated exactly with treaps) finds such a set S for **every n from 5 to 11**. Each resulting Hamilton cycle was checked independently (`verify.py`).
 
 It still works when **every** gluing cycle Γ(n, K) (largest value at the bottom) is forced into S first: n = 5, 6, 7, 8, 9 all succeed.
+
+**Restricted pool.** The search also succeeds when it may only use gluing cycles Γ(x, K) such that either x = n, or n and n−1 are adjacent in the circle K (`PRED=1` in `hamsearch.c`). This works for every n from 5 to 10. It suggests a two-level structure: the gluing cycles that move n, plus gluing cycles in which n−1 and n travel together as a two-sided domino. That is effectively a problem with n−1 units, which is the shape an induction needs.
+
+> **Conjecture (restricted pool).** For every n ≥ 5 there is a Hamilton cycle of this form using only gluing cycles Γ(x, K) with x = n, or with n and n−1 adjacent in K.
+
+Two natural fully recursive versions were tested and fail. Requiring the values larger than x to form a contiguous block in increasing order around the circle fails from n = 7. Requiring that block to rise to n and then fall works for n = 5–7 but not for n = 8 or 9 (12 random seeds each). Requiring only a contiguous block, in any order, works up to n = 8 and fails at n = 9 (5 seeds).
 
 ## 4. A reduction from n to n−1, and its obstruction
 

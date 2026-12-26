@@ -60,6 +60,21 @@ static void build_all(){
     ncomp++; }
   free(vis); }
 
+
+static int predmode=0;
+static int allowed(int v){ if(!predmode) return 1; int p[16]; unrank(v,p); int x=p[n-1]; int m=n-1; // values 0..n-1, top circle p[0..n-2]
+  int pos[16]; for(int i=0;i<m;i++) pos[p[i]]=i;
+  if(predmode==1){ if(x==n-1) return 1; int a=pos[n-1]; int l=p[(a+m-1)%m], r=p[(a+1)%m]; return (l==n-2||r==n-2); }
+  if(predmode==2){ // values > x form a contiguous block in the circle
+    int cnt=0; for(int i=0;i<m;i++){ int u=p[i]>x, w=p[(i+1)%m]>x; if(u!=w) cnt++; } return cnt<=2; }
+  if(predmode==3){ // values > x form a contiguous block in sorted (monotone) order
+    int k=n-1-x; if(k<=1) return 1; int s=pos[x+1]; int dir= (p[(s+1)%m]==x+2)?1:((p[(s+m-1)%m]==x+2)?-1:0); if(!dir) return 0;
+    for(int j=0;j<k;j++) if(p[((s+dir*j)%m+m)%m]!=x+1+j) return 0; return 1; }
+  if(predmode==5){ // values > x form a contiguous block that is unimodal (peak at n-1 in 0-indexing)
+    int k=n-1-x; if(k<=1) return 1; int cnt=0,start=-1; for(int i=0;i<m;i++){ int u=p[i]>x, w=p[(i+1)%m]>x; if(u!=w){ cnt++; if(w) start=(i+1)%m; } } if(cnt>2) return 0;
+    int seq[16]; for(int j=0;j<k;j++) seq[j]=p[(start+j)%m];
+    int j=0; while(j+1<k && seq[j+1]>seq[j]) j++; while(j+1<k && seq[j+1]<seq[j]) j++; return j==k-1; }
+  return 1; }
 // ---------- move evaluation ----------
 #define MAXK 32
 static int cv[2*MAXK+2], cg[2*MAXK+2];
@@ -147,7 +162,7 @@ static int tryword(int v,int w){
 int main(int argc,char**argv){
   n=atoi(argv[1]); const char *wf=argv[2]; unsigned seed=argc>3?atoi(argv[3]):1; double tlimit=argc>4?atof(argv[4]):1e9;
   const char *outf=argc>5?argv[5]:NULL;
-  rs^=seed*2654435761ULL; if(getenv("INITM")) initm=atoi(getenv("INITM")); for(int i=0;i<10;i++) rnd();
+  rs^=seed*2654435761ULL; if(getenv("INITM")) initm=atoi(getenv("INITM")); if(getenv("PRED")) predmode=atoi(getenv("PRED")); for(int i=0;i<10;i++) rnd();
   fact[0]=1; for(int i=1;i<13;i++) fact[i]=fact[i-1]*i; N=fact[n];
   nb=malloc(sizeof(int)*3*N); mflip=malloc(N);
   int p[16],q[16]; int fl[3]={n,n-1,n-2};
@@ -163,7 +178,7 @@ int main(int argc,char**argv){
   while(ncomp>1){
     long before=ncomp; pass++;
     if(!getenv("ORDER")) for(int i=N-1;i>0;i--){ int j=rnd()%(i+1); int t=ord[i];ord[i]=ord[j];ord[j]=t; } else if(atoi(getenv("ORDER"))==1 && pass==1) for(int i=0;i<N/2;i++){int t=ord[i];ord[i]=ord[N-1-i];ord[N-1-i]=t;}
-    for(int ii=0;ii<N && ncomp>1;ii++){ int v=ord[ii]; for(int w=0;w<nw;w++) if(tryword(v,w)) break; }
+    for(int ii=0;ii<N && ncomp>1;ii++){ int v=ord[ii]; if(!allowed(v)) continue; for(int w=0;w<nw;w++) if(tryword(v,w)) break; }
     double el=(double)(clock()-t0)/CLOCKS_PER_SEC;
     fprintf(stderr,"pass %d cycles %ld (%.1fs)\n",pass,ncomp,el);
     if(ncomp==before || el>tlimit) break;
