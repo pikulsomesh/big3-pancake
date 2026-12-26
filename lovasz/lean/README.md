@@ -390,10 +390,11 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/Tour.lean` | tours as permutations, inserting one tour into another |
 | `Shifts/Grow.lean` | the claim of section 3: property (∗) is `State`, the growing step is `State.grow` |
 | `Shifts/Main.lean` | the theorem, coset graphs, simple groups |
+| `Shifts/Lift.lean` | symmetries that may fix vertices: `hasTour_of_fixing` (reduction to one class), `isHamiltonian_of_nilpotent` |
 
 `Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
 
-`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End` and `Mathlib.GroupTheory.Nilpotent`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
 
 ## Two generators of order 4 or 6
 
