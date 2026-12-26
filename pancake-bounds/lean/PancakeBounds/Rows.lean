@@ -303,8 +303,9 @@ theorem valid_top (i o : ι → α) (S G : List α) (B : List (Cut ι × List α
     refine ⟨?_, h.2⟩
     rw [List.getLast?_append, h.1]; rfl
 
-/-- **A run is done by one flip per cut and makes all its contacts.** Pancakes that touch inside a
-piece still touch at the end. -/
+/-- **A run is done by at most one flip per cut and makes all its contacts**, on a stack whose cuts
+lie as in `L` (`Valid`). The contacts include the first one, made by the pancake `x` that is on top
+before. Pancakes that touch inside a piece still touch at the end. -/
 theorem run_real (i o : ι → α) {vs : List ι} {L : List (Cut ι)} (h : Run vs L) :
     ∀ (T : List α) (D : List (Cut ι × List α)) (x : α), D.map Prod.fst = L → Valid i o T D →
       T.head? = some x →

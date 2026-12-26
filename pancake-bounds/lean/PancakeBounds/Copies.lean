@@ -5,8 +5,9 @@ import PancakeBounds.CopiesData
 
 Take a sequence of rows, each with at most three cuts and each able to run alone. Then the pieces of
 `M` copies of the whole sequence can be placed in the stack so that all copies run one after another,
-with exactly one flip per cut, for every `M` (`copies`, `copies_real`). In this placement every piece
-of the sequence has its own zone, holding that piece from all copies in order.
+with at most one flip per cut, for every `M` (`copies`, `copies_real`). In this placement every piece
+of the sequence has its own zone, holding that piece from all copies in order. Here a piece is a block
+of cuts that lie next to each other; in `Rows.lean` a piece is an uncut run of pancakes.
 
 The statement and the idea of the proof (follow the zones as blocks, and add rows one at a time) are
 from the project's own written notes on the 4/3 upper bound; the paper of Qin, Sun and Wang
@@ -456,7 +457,7 @@ theorem copies (ws : List Row) (h : ∀ w ∈ ws, Good w) :
   · exact key _ g
   · exact key _ g
 
-/-- **Copies lemma for real stacks.** Whenever the cuts of a stack lie as in that placement, one flip
+/-- **Copies lemma for real stacks.** Whenever the cuts of a stack lie as in that placement, at most one flip
 per cut runs all copies and makes all contacts. Other pancakes may lie anywhere between the cuts. -/
 theorem copies_real {α : Type*} (ws : List Row) (h : ∀ w ∈ ws, Good w) :
     ∃ Zs, Placed (pcs 0 ws) Zs ∧ ∀ (S : List ℕ) (i o : Name → α) (T : List α)
