@@ -215,6 +215,16 @@ Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Cl
 `Klein/` proves the theorem of [`../KLEIN.md`](../KLEIN.md). Nothing published is assumed.
 
 ```lean
+theorem Klein.hamilton_all {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hr : orderOf (b * c) = 2 * r) (hz : a * b * a = (b * c) ^ r) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+In words: if involutions a, b, c generate a finite group, bc has order 2r and aba = (bc)^r, then the Cayley graph has a Hamilton cycle. Every notion in this statement is mathlib's own. It uses the tree theorem in the next section. The first version, with a Hamilton path as an assumption, is still there:
+
+```lean
 theorem Klein.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hr : orderOf (b * c) = 2 * r) (hz : a * b * a = (b * c) ^ r)
@@ -228,8 +238,29 @@ theorem Klein.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
 
 In words: let a, b, c be involutions with bc of order 2r, aba = (bc)^r and a not in ⟨b, c⟩. If the graph of the cosets of ⟨b, c⟩ has a Hamilton path, and the number of cosets is not 2 mod 3 or every coset has at least three neighbours, then the Cayley graph has a Hamilton cycle.
 
-**What to read to trust it.** This statement and one definition of ours, `lineGraph` in `Klein/Main.lean`: two cosets are joined when an a-edge joins them.
+**What to read to trust it.** For this first version, the statement and one definition of ours, `lineGraph` in `Klein/Main.lean`: two cosets are joined when an a-edge joins them.
 
-**Not proved.** `Klein/Conjecture.lean` states a conjecture about spanning trees as a `def`. It is not used anywhere.
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
+## Odd spanning trees
+
+`OddTree/` proves the theorem of [`../ODD_TREES.md`](../ODD_TREES.md). Nothing published is assumed.
+
+```lean
+theorem OddTree.odd_spanning_tree {V : Type*} [Fintype V] {Γ : SimpleGraph V}
+    (hΓ : Γ.Connected) (hd : ∀ v, 3 ≤ (Γ.neighborSet v).ncard) :
+    ∃ T : SimpleGraph V, T ≤ Γ ∧ T.IsTree ∧ (1 + T.adjMatrix (ZMod 2)).det ≠ 0
+```
+
+In words: a connected graph in which every vertex has at least three neighbours has a spanning tree T with det(1 + A(T)) odd. Every notion in the statement is mathlib's own.
+
+| file | content |
+|---|---|
+| `Operator.lean` | the operator 1 + A over GF(2), symmetry, one edge added or removed |
+| `Trees.lean` | columns of the inverse on a cycle, trees on a vertex set, edge exchange |
+| `Legs.lean` | three paths from one vertex to a common end |
+| `PathLemma.lean` | trivial branches, lengths divisible by 3 |
+| `TwoExchanges.lean` | the last case |
+| `Main.lean` | the theorem |
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
