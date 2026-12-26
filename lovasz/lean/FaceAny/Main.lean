@@ -89,9 +89,34 @@ theorem hamilton_cycle_of_free' {G : Type u} [Group G] [Fintype G] [DecidableEq 
     rw [← inv_pow, mul_inv_rev, inv_eq_of_mul_eq_one_left I.a2, inv_eq_of_mul_eq_one_left I.b2]
   rw [this, h3, inv_one]
 
+/-- **Short words** (`lovasz/FACE_ANY.md`, section 0: the improved part 2 of the Corollary of Theorem H
+of `EVEN.md`). `a x₁ a x₂ ⋯ a x_r = 1` with every `xᵢ ∈ {b, c}`, `r ≥ 4` even and at most `d/2`,
+`d ≥ 40`, and the `r` points on the walk are different. There is no condition on `D ∩ aDa`. -/
+theorem hamilton_cycle_of_short_word {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (r : ℕ) (x : ℕ → G) (W : ShortWalk a b c (Subgroup.closure {b, c}) r x)
+    (hr : Even r) (hr4 : 4 ≤ r) (hd : 40 ≤ (nbrs a (Subgroup.closure {b, c})).ncard)
+    (hrd : 2 * r ≤ (nbrs a (Subgroup.closure {b, c})).ncard) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  have I := invs_of_order ha hb hc hab hac hbc
+  have braid := braid_of_pow I h3
+  by_cases hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c}))
+  swap
+  · exact HardCase.cycle_of_odd I ha hb hc hgen h3 hv
+  have H : Pts a b c (Subgroup.closure {b, c}) :=
+    ⟨⟨I.a2, I.b2, braid, Subgroup.subset_closure (by simp)⟩, I.c2, rfl, hgen,
+      notMem_of_degree (by omega)⟩
+  have hcard : (walkPoints a (Subgroup.closure {b, c}) r x).card = r := W.card_points
+  obtain ⟨S, hS, hS'⟩ := forest H (Z := walkPoints a _ r x) hd hv (by rwa [hcard])
+    (by omega) (by rwa [hcard])
+  exact W.hamiltonian (by omega) I braid hS hS'
+
 end FaceAny
 
 #print axioms FaceAny.forest
 #print axioms FaceAny.hamilton_cycle_of_face
 #print axioms FaceAny.hamilton_cycle_of_free
 #print axioms FaceAny.hamilton_cycle_of_free'
+#print axioms FaceAny.hamilton_cycle_of_short_word
