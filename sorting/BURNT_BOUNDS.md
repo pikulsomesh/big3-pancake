@@ -9,7 +9,7 @@ Write A, B, C for the three flips, d for the least number of flips that sorts a 
 > **Theorem.** (a) S\* can be computed in polynomial time.
 > (b) 2S\* − 1 ≤ d ≤ 2S\* + O(n log² n), and a sort within the upper bound can be found in polynomial time.
 
-Everything below also holds for plain stacks with P = n in place of P = 2n.
+Everything below also holds for plain stacks with P = n in place of P = 2n. The plain case was worked out independently in another thread of this project (`THEOREM.md`, pull request 15), with a different treatment of lifts.
 
 ## 1. The walker
 
@@ -49,7 +49,7 @@ Take a lift with ℓ(e) = S\*. We only ever swap neighbours that are in the wron
 
 **Moving.** After a rightward swap at gap c the walker is at gap c + 1 and steps left next. It is ready for a leftward swap at gap c + δ after 2|δ| flips. The mirrored statement holds too. So going from one swap to the next at distance δ costs at most 2|δ| extra. Two cases are cheaper. The next swap at gap c + 2 in the same direction needs one A in between, so it has no extra. The next swap at gap c ± 1 in the opposite direction needs two flips in between, so its extra is 1.
 
-**Exchanging blocks.** Let blocks of q and r neighbouring pancakes be such that each pancake of the first must pass each of the second. The qr swaps can be indexed by (u, v), 0 ≤ u < q, 0 ≤ v < r, with swap (u, v) at gap g − u + v, needing (u − 1, v) and (u, v − 1) first. The swaps with u + v = t form layer t. Their gaps are 2 apart, and the end gaps of consecutive layers differ by 1. Do the layers in order, sweeping right and left in turn. The extra is then at most q + r − 2, one for each change of layer.
+**Exchanging blocks.** Let blocks of q and r neighbouring pancakes be such that each pancake of the first must pass each of the second. The qr swaps can be indexed by (u, v), 0 ≤ u < q, 0 ≤ v < r, with swap (u, v) at gap g − u + v, needing (u − 1, v) and (u, v − 1) first. The swaps with u + v = t form layer t. Their gaps are 2 apart, and the end gaps of consecutive layers differ by 1. Do the layers in order, sweeping right and left in turn. The first layer is a single swap, so it can be done in whichever direction the walker arrives. The extra is then at most q + r − 2, one for each change of layer.
 
 **Merging.** Let two neighbouring sorted runs X, Y have total length L ≤ n. Let the ⌊L/2⌋ smallest targets be X₁ ∪ Y₁, where X = X₁X₂ and Y = Y₁Y₂. Every pancake of X₂ must pass every pancake of Y₁. Exchange these blocks, then merge X₁, Y₁ and X₂, Y₂ in the same way. Each merge of length L has a block exchange (extra at most L) and at most two moves between its parts (extra at most 2L each). Over all ⌈log₂ L⌉ levels the extra is O(L log L).
 
@@ -76,7 +76,7 @@ The method is built for the proof, not for short output. For random burnt stacks
 
 The exact minimum. Two facts, both from exhaustive search, show why S\* alone does not give it.
 
-- d is not a function of S\*. For n = 8, stacks with S\* = 9 have d − 2S\* anywhere from −1 to 16. For n = 4 to 8 the largest d − 2S\* is exactly 2n, reached when S\* = 0.
+- d is not a function of S\*. For n = 8, stacks with S\* = 9 have d − 2S\* anywhere from −1 to 16. For n = 4 to 8 the largest d − 2S\* is exactly 2n, and stacks with S\* = 0 attain it.
 - A shortest sort may need more than S\* swaps. For n = 7 the stack −1 3 2 7 6 5 4 has S\* = 8 and d = 26, and every shortest sort uses more than 8 C flips. The most seen for n = 7 is 5 more than S\*. The reason is that crossing two pancakes costs 2 flips with a swap and 4 without.
 
 We have neither an exact polynomial algorithm nor a hardness proof. We do not know whether the error O(n log² n) can be brought down to O(n), although the data for n ≤ 8 would allow d ≤ 2S\* + 2n.
