@@ -54,7 +54,7 @@ def headRun (n : ℕ) (w : List Letter) : Head := w.foldl (Head.step n) Head.sta
 /-- Where the flip of the top `k` sends place `i`. -/
 def fl1 (k i : ℕ) : ℕ := if i < k then k - 1 - i else i
 
-theorem gflip_get {α : Type*} {ν : α → α} {k : ℕ} {q : List α} (hk : k ≤ q.length) {i : ℕ} (hi : i < q.length) :
+theorem gflip_get {α : Type*} {ν : α → α} {k : ℕ} {q : List α} (hk : k ≤ q.length) {i : ℕ} (_hi : i < q.length) :
     (gflip ν k q)[fl1 k i]? = if i < k then q[i]?.map ν else q[i]? := by
   unfold fl1
   by_cases h : i < k
@@ -69,6 +69,69 @@ theorem gflip_get {α : Type*} {ν : α → α} {k : ℕ} {q : List α} (hk : k 
 
 theorem gflip_length {α : Type*} {ν : α → α} {k : ℕ} {q : List α} : (gflip ν k q).length = q.length := by
   simp [gflip]; omega
+
+/-- The cell of a pancake after one flip. -/
+theorem pos_step {n i : ℕ} (hn : 3 ≤ n) (hi : i < n) (h m : ℤ) (l : Letter) (t t' : ℕ) (ht : t' % 2 = 0 ↔ ¬ t % 2 = 0) :
+    (if l = C then
+        if i + 1 = n then (if t % 2 = 0 then h + i + n * m else h - i - 1 + n * (m + 1)) + (if t % 2 = 0 then -1 else 1)
+        else if i + 1 + 1 = n then
+          (if t % 2 = 0 then h + i + n * m else h - i - 1 + n * (m + 1)) - (if t % 2 = 0 then -1 else 1)
+        else if t % 2 = 0 then h + i + n * m else h - i - 1 + n * (m + 1)
+      else if t % 2 = 0 then h + i + n * m else h - i - 1 + n * (m + 1)) =
+    if t' % 2 = 0 then
+      h + (if t % 2 = 0 then -1 else 1) * l.cells + (fl1 (l.len n) i : ℕ) +
+        n * (m - (if t % 2 = 0 then -1 else 1) * ((if 1 ≤ l.cells ∧ i + 1 = n then 1 else 0) +
+          if 2 ≤ l.cells ∧ i + 1 + 1 = n then 1 else 0))
+    else
+      h + (if t % 2 = 0 then -1 else 1) * l.cells - (fl1 (l.len n) i : ℕ) - 1 +
+        n * (m - (if t % 2 = 0 then -1 else 1) * ((if 1 ≤ l.cells ∧ i + 1 = n then 1 else 0) +
+          if 2 ≤ l.cells ∧ i + 1 + 1 = n then 1 else 0) + 1) := by
+  obtain ⟨f, hf, hf'⟩ : ∃ f : ℕ, fl1 (l.len n) i = f ∧ ((i < l.len n ∧ f + i + 1 = l.len n) ∨ (l.len n ≤ i ∧ f = i)) :=
+    ⟨_, rfl, by unfold fl1; split_ifs <;> omega⟩
+  rw [hf]
+  have hc : (i + 1 = n ∧ ¬ i + 1 + 1 = n) ∨ (¬ i + 1 = n ∧ i + 1 + 1 = n) ∨
+      (¬ i + 1 = n ∧ ¬ i + 1 + 1 = n ∧ i < n - 2) := by omega
+  by_cases q : t % 2 = 0 <;> rcases hc with ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2, c3⟩ <;> cases l <;>
+    simp only [Letter.len] at hf' <;>
+    norm_num [ht, q, c1, c2, Letter.cells] <;>
+    first
+    | (have : (f : ℤ) + i + 1 = n := by omega
+       linarith)
+    | (have : (f : ℤ) + i + 2 = n := by omega
+       linarith)
+    | (have : (f : ℤ) + i + 3 = n := by omega
+       linarith)
+    | (have : (f : ℤ) = i := by omega
+       have : (i : ℤ) + 1 = n := by omega
+       linarith)
+    | (have : (f : ℤ) = i := by omega
+       have : (i : ℤ) + 2 = n := by omega
+       linarith)
+
+/-- The side of a pancake after one flip. -/
+theorem side_step {α : Type*} {ν : α → α} (hν : ∀ x, ν (ν x) = x) {n i : ℕ} (hn : 3 ≤ n) (hi : i < n) (m : ℤ)
+    (l : Letter) (t : ℕ) (o : Option α) :
+    (if i < l.len n then (if (m + t) % 2 = 0 then o else o.map ν).map ν else if (m + t) % 2 = 0 then o else o.map ν) =
+    if (m - (if t % 2 = 0 then -1 else 1) * ((if 1 ≤ l.cells ∧ i + 1 = n then 1 else 0) +
+        if 2 ≤ l.cells ∧ i + 1 + 1 = n then 1 else 0) + ((t + 1 : ℕ) : ℤ)) % 2 = 0 then o else o.map ν := by
+  have hνν : (o.map ν).map ν = o := by cases o <;> simp [hν]
+  have key : ∀ (e : ℤ) (P : Prop) [Decidable P], (P ↔ e % 2 = 0) →
+      (if P then (if (m + t) % 2 = 0 then o else o.map ν).map ν else if (m + t) % 2 = 0 then o else o.map ν) =
+        if (m + t + 1 + e) % 2 = 0 then o else o.map ν := by
+    intro e P _ hP
+    by_cases q : P <;> by_cases q' : (m + t) % 2 = 0 <;> simp only [q, q', ite_true, ite_false]
+    · rw [ite_eq_right (by have := hP.1 q; omega)]
+    · rw [ite_eq_left (by have := hP.1 q; omega)]; exact hνν
+    · rw [ite_eq_left (by have := hP.not.1 q; omega)]
+    · rw [ite_eq_right (by have := hP.not.1 q; omega)]
+  have hc : (i + 1 = n ∧ ¬ i + 1 + 1 = n) ∨ (¬ i + 1 = n ∧ i + 1 + 1 = n) ∨
+      (¬ i + 1 = n ∧ ¬ i + 1 + 1 = n ∧ i < n - 2) := by omega
+  refine (key (-(if t % 2 = 0 then -1 else 1) * ((if 1 ≤ l.cells ∧ i + 1 = n then 1 else 0) +
+        if 2 ≤ l.cells ∧ i + 1 + 1 = n then 1 else 0)) _ ?_).trans ?_
+  · rcases hc with ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2, c3⟩ <;> cases l <;> by_cases q : t % 2 = 0 <;>
+      simp only [Letter.len, Letter.cells, c1, c2, q, and_true, and_false, ite_true, ite_false] <;> norm_num <;> omega
+  · congr 2
+    push_cast; ring_nf
 
 /-- **One model for both versions.** After the flips `w`, with `T = w.length`: the head is at minus the sum of
 the net crossings; the pancake that ends at place `i` from the top (`i = 0` is the top) is at cell
@@ -156,8 +219,7 @@ theorem head_model {α : Type*} {ν : α → α} (hν : ∀ x, ν (ν x) = x) {n
           if 1 ≤ l.cells then 1 else 0 := by
         by_cases q1 : 1 ≤ l.cells
         · simp only [q1, true_and, ite_true]
-          rw [← cnt (n - 1) (by omega)]
-          refine sum_congr rfl fun j hj => ?_
+          refine (sum_congr rfl fun j hj => ?_).trans (cnt (n - 1) (by omega))
           rw [mem_range] at hj
           simp only [hit0 j hj, show idx j + 1 = n ↔ idx j = n - 1 by omega]
         · simp [q1]
@@ -165,27 +227,22 @@ theorem head_model {α : Type*} {ν : α → α} (hν : ∀ x, ν (ν x) = x) {n
           if 2 ≤ l.cells then 1 else 0 := by
         by_cases q1 : 2 ≤ l.cells
         · simp only [q1, true_and, ite_true]
-          rw [← cnt (n - 2) (by omega)]
-          refine sum_congr rfl fun j hj => ?_
+          refine (sum_congr rfl fun j hj => ?_).trans (cnt (n - 2) (by omega))
           rw [mem_range] at hj
           simp only [hit1 j hj, show idx j + 1 + 1 = n ↔ idx j = n - 2 by omega]
         · simp [q1]
-      simp only [Head.step, sum_sub_distrib, ← mul_sum, sum_add_distrib, c0, c1, hh]
+      simp only [Head.step, sum_sub_distrib, ← mul_sum, sum_add_distrib]
+      rw [c0, c1, show ∑ j ∈ range n, m j = -h by linarith]
       cases l <;> simp [Letter.cells] <;> ring
     · intro j hj
       obtain ⟨b1, b2⟩ := hi j hj
       have a := hlt j hj
       rw [gflip_get hk (by omega), b2, List.length_append, List.length_singleton]
-      simp only [Head.step, hit0 j hj, hit1 j hj, b1, Head.dir]
-      have hνν : ∀ o : Option α, (o.map ν).map ν = o := by intro o; cases o <;> simp [hν]
-      have par : (w.length + 1) % 2 = 0 ↔ ¬ w.length % 2 = 0 := by omega
-      simp only [par, Nat.cast_add, Nat.cast_one]
       constructor
-      · cases l <;> simp only [Letter.cells, Letter.len, fl1] <;> split_ifs <;> (try omega) <;>
-          (push_cast [Nat.cast_sub (show 1 ≤ n by omega), Nat.cast_sub (show 2 ≤ n by omega)]) <;>
-          simp_all <;> (try ring_nf) <;> (try omega)
-        all_goals sorry
-      · cases l <;> simp only [Letter.cells, Letter.len] <;> split_ifs <;> first | omega | rfl | simp [hνν]
+      · simp only [Head.step, hit0 j hj, hit1 j hj, b1, Head.dir]
+        exact pos_step hn a h (m j) l _ _ (by omega)
+      · simp only [Head.step, hit0 j hj, hit1 j hj, Head.dir]
+        exact side_step hν hn a (m j) l _ _
 
 /-- **A burnt pancake has changed sides exactly when `m + T` is odd.** -/
 theorem burnt_side {n : ℕ} (hn : 3 ≤ n) {p : List ℤ} (hp : p.length = n) (w : List Letter) :
