@@ -49,13 +49,10 @@ lemma inter_two (I : Invs a b c) (hc : c ∈ D) (hfree : ∀ x ∈ D, a * x * a 
     have h3 := key _ h2 (D.mul_mem hxD hc)
     rw [← ic]; exact eq_inv_of_mul_eq_one_left h3
 
-/-- The gadget joins the cycles of the points of `⟨a, c⟩` into one and changes nothing else. -/
-lemma gadget_good [Finite G] (I : Invs a b c) (hD : D = Subgroup.closure {b, c})
-    (hfree : ∀ x ∈ D, a * x * a ∈ D → x = 1) {Z : Set (G ⧸ D)}
-    (hZ : ∀ p, p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G), ((e : G) : G ⧸ D) = p) :
-    HardCase.Good a b c Z ∅ (gadget a c) := by
-  have hb : b ∈ D := hD ▸ Subgroup.subset_closure (by simp)
-  have hc : c ∈ D := hD ▸ Subgroup.subset_closure (by simp)
+/-- What the gadget keeps: it is a 2-factor with all `b`-edges, and the `c`-edges outside `⟨a, c⟩`. -/
+lemma gadget_edges (I : Invs a b c) : Valid a b c (gadget a c) ∧
+    (∀ g, (fac a b c (gadget a c)).Reachable g (g * b)) ∧
+    ∀ g ∉ Subgroup.closure ({a, c} : Set G), (fac a b c (gadget a c)).Reachable g (g * c) := by
   set E := Subgroup.closure ({a, c} : Set G) with hE
   have haE : a ∈ E := Subgroup.subset_closure (by simp)
   have hcE : c ∈ E := Subgroup.subset_closure (by simp)
@@ -67,52 +64,26 @@ lemma gadget_good [Finite G] (I : Invs a b c) (hD : D = Subgroup.closure {b, c})
     · rw [hin g hg]; exact ⟨by simp, hin _ (E.mul_mem hg hcE)⟩
     · rw [hout g hg]
       exact ⟨by simp, hout _ fun h => hg ((Subgroup.mul_mem_cancel_right _ haE).1 h)⟩
-  have hrb : ∀ g, (fac a b c (gadget a c)).Reachable g (g * b) := fun g =>
-    (I.adj hv (s := b) (by simp) g (by
-      by_cases hg : g ∈ E
-      · rw [hin g hg]; exact I.bc
-      · rw [hout g hg]; exact I.ab.symm)).reachable
-  have hcout : ∀ g ∉ E, (fac a b c (gadget a c)).Reachable g (g * c) := fun g hg =>
-    (I.adj hv (s := c) (by simp) g (by rw [hout g hg]; exact I.ac.symm)).reachable
-  have hrc : ∀ g, (fac a b c (gadget a c)).Reachable g (g * c) := by
-    intro g
-    by_cases hg : g ∈ E
-    swap
-    · exact hcout g hg
-    -- go around the cycle of `gD` the other way
-    have hpos := orderOf_pos (b * c)
-    have step : ∀ i : ℕ, i + 1 ≤ orderOf (b * c) →
-        (fac a b c (gadget a c)).Reachable g (g * (b * c) ^ i) := by
-      intro i
-      induction i with
-      | zero => intro _; rw [pow_zero, mul_one]
-      | succ i ih =>
-        intro hi
-        have h1 := (ih (by omega)).trans (hrb _)
-        have h2 : g * (b * c) ^ i * b ∉ E := by
-          intro h
-          rw [mul_assoc, Subgroup.mul_mem_cancel_left _ hg] at h
-          have hbc : (b * c) ^ i * b ∈ D := D.mul_mem (D.pow_mem (D.mul_mem hb hc) i) hb
-          rcases (inter_two I hc hfree).2 _ h hbc with h | h
-          · -- `(bc)^i = b` is impossible
-            have h3 : (b * c) ^ i = b := by
-              rw [eq_inv_of_mul_eq_one_left h, inv_eq_of_mul_eq_one_left I.b2]
-            have h4 := Subgroup.pow_mem (Subgroup.zpowers (b * c)) (Subgroup.mem_zpowers _) i
-            rw [h3] at h4
-            exact (dihedral I).1 h4
-          · have h3 : (b * c) ^ (i + 1) = 1 := by
-              rw [pow_succ, ← mul_assoc, h, I.c2]
-            have := Nat.le_of_dvd (Nat.succ_pos _) (orderOf_dvd_of_pow_eq_one h3)
-            omega
-        have h3 := h1.trans (hcout _ h2)
-        rwa [mul_assoc, mul_assoc, ← pow_succ] at h3
-    have h1 := (step (orderOf (b * c) - 1) (by omega)).trans (hrb _)
-    have h2 : (b * c) ^ (orderOf (b * c) - 1) * b = c := by
-      have h3 : (b * c) ^ (orderOf (b * c) - 1) * (b * c) = 1 := by
-        rw [← pow_succ, Nat.sub_add_cancel hpos, pow_orderOf_eq_one]
-      rw [← mul_assoc] at h3
-      rw [eq_inv_of_mul_eq_one_left h3, inv_eq_of_mul_eq_one_left I.c2]
-    rwa [mul_assoc, h2] at h1
+  refine ⟨hv, fun g => (I.adj hv (s := b) (by simp) g ?_).reachable, fun g hg =>
+    (I.adj hv (s := c) (by simp) g (by rw [hout g hg]; exact I.ac.symm)).reachable⟩
+  by_cases hg : g ∈ E
+  · rw [hin g hg]; exact I.bc
+  · rw [hout g hg]; exact I.ab.symm
+
+/-- The gadget is good if each `c`-edge that it removes is bypassed. -/
+lemma gadget_good_of (I : Invs a b c) (hD : D = Subgroup.closure {b, c}) {Z : Set (G ⧸ D)}
+    (hZ : ∀ p, p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G), ((e : G) : G ⧸ D) = p)
+    (hrcE : ∀ g ∈ Subgroup.closure ({a, c} : Set G),
+      (fac a b c (gadget a c)).Reachable g (g * c)) :
+    HardCase.Good a b c Z ∅ (gadget a c) := by
+  obtain ⟨hv, hrb, hcout⟩ := gadget_edges I
+  set E := Subgroup.closure ({a, c} : Set G) with hE
+  have haE : a ∈ E := Subgroup.subset_closure (by simp)
+  have hcE : c ∈ E := Subgroup.subset_closure (by simp)
+  have hin : ∀ g ∈ E, gadget a c g = c := fun g hg => ite_eq_left hg
+  have hout : ∀ g ∉ E, gadget a c g = a := fun g hg => ite_eq_right hg
+  have hrc : ∀ g, (fac a b c (gadget a c)).Reachable g (g * c) := fun g =>
+    if hg : g ∈ E then hrcE g hg else hcout g hg
   -- everything in `gD` is reachable
   have closed : ∀ (S : Set G), (∀ y ∈ S, y⁻¹ = y) → ∀ P : Set G,
       (∀ y ∈ S, ∀ g ∈ P, g * y ∈ P ∧ (fac a b c (gadget a c)).Reachable g (g * y)) →
@@ -159,6 +130,51 @@ lemma gadget_good [Finite G] (I : Invs a b c) (hD : D = Subgroup.closure {b, c})
     · exact Or.inr fun R hR => hR.1 _ ((hZ _).2 ⟨g, hg, rfl⟩) _
         ((hZ _).2 ⟨g * a, E.mul_mem hg haE, rfl⟩)
     · exact Or.inl (hout g hg)
+
+/-- The gadget joins the cycles of the points of `⟨a, c⟩` into one and changes nothing else. -/
+lemma gadget_good [Finite G] (I : Invs a b c) (hD : D = Subgroup.closure {b, c})
+    (hfree : ∀ x ∈ D, a * x * a ∈ D → x = 1) {Z : Set (G ⧸ D)}
+    (hZ : ∀ p, p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G), ((e : G) : G ⧸ D) = p) :
+    HardCase.Good a b c Z ∅ (gadget a c) := by
+  have hb : b ∈ D := hD ▸ Subgroup.subset_closure (by simp)
+  have hc : c ∈ D := hD ▸ Subgroup.subset_closure (by simp)
+  obtain ⟨-, hrb, hcout⟩ := gadget_edges I
+  refine gadget_good_of I hD hZ fun g hg => ?_
+  set E := Subgroup.closure ({a, c} : Set G) with hE
+  -- go around the cycle of `gD` the other way
+  have hpos := orderOf_pos (b * c)
+  have step : ∀ i : ℕ, i + 1 ≤ orderOf (b * c) →
+      (fac a b c (gadget a c)).Reachable g (g * (b * c) ^ i) := by
+    intro i
+    induction i with
+    | zero => intro _; rw [pow_zero, mul_one]
+    | succ i ih =>
+      intro hi
+      have h1 := (ih (by omega)).trans (hrb _)
+      have h2 : g * (b * c) ^ i * b ∉ E := by
+        intro h
+        rw [mul_assoc, Subgroup.mul_mem_cancel_left _ hg] at h
+        have hbc : (b * c) ^ i * b ∈ D := D.mul_mem (D.pow_mem (D.mul_mem hb hc) i) hb
+        rcases (inter_two I hc hfree).2 _ h hbc with h | h
+        · -- `(bc)^i = b` is impossible
+          have h3 : (b * c) ^ i = b := by
+            rw [eq_inv_of_mul_eq_one_left h, inv_eq_of_mul_eq_one_left I.b2]
+          have h4 := Subgroup.pow_mem (Subgroup.zpowers (b * c)) (Subgroup.mem_zpowers _) i
+          rw [h3] at h4
+          exact (dihedral I).1 h4
+        · have h3 : (b * c) ^ (i + 1) = 1 := by
+            rw [pow_succ, ← mul_assoc, h, I.c2]
+          have := Nat.le_of_dvd (Nat.succ_pos _) (orderOf_dvd_of_pow_eq_one h3)
+          omega
+      have h3 := h1.trans (hcout _ h2)
+      rwa [mul_assoc, mul_assoc, ← pow_succ] at h3
+  have h1 := (step (orderOf (b * c) - 1) (by omega)).trans (hrb _)
+  have h2 : (b * c) ^ (orderOf (b * c) - 1) * b = c := by
+    have h3 : (b * c) ^ (orderOf (b * c) - 1) * (b * c) = 1 := by
+      rw [← pow_succ, Nat.sub_add_cancel hpos, pow_orderOf_eq_one]
+    rw [← mul_assoc] at h3
+    rw [eq_inv_of_mul_eq_one_left h3, inv_eq_of_mul_eq_one_left I.c2]
+  rwa [mul_assoc, h2] at h1
 
 /-- `⟨a, c⟩` visits `|ac|` points. -/
 lemma card_visited [Fintype G] (I : Invs a b c) (hc : c ∈ D)

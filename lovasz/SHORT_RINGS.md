@@ -1,6 +1,6 @@
 # Use a shortest ring, not one fixed loop
 
-**Status.** A lead with strong computer evidence, by an AI session. Section 2 is proved. The statement in section 3 is a **conjecture**. A second AI session re-derived the three lemmas and found no gap, and it tested the conjecture with its own code. No human has reviewed this. Notation is from [PROOF.md](PROOF.md) and [LOOP.md](LOOP.md): G = ⟨a, b, c⟩ with (ab)³ = 1, X = Cay(G; a, b, c), D = ⟨b, c⟩, points are the cosets gD, d is the degree of the point graph. X is bipartite and |G|/2|bc|, |G|/2|ac| are even. This is the only case with (ab)³ = 1 that is still open.
+**Status.** A lead with strong computer evidence, by an AI session. Section 2 is proved. The statement in section 3 is a **conjecture**. A second AI session re-derived the three lemmas and found no gap, and it tested the conjecture with its own code. Lemmas 1 to 3 are checked in Lean, in [`lean/ShortRings`](lean/ShortRings/README.md), and the conjecture is stated there, marked unproved. No human has reviewed this. Notation is from [PROOF.md](PROOF.md) and [LOOP.md](LOOP.md): G = ⟨a, b, c⟩ with (ab)³ = 1, X = Cay(G; a, b, c), D = ⟨b, c⟩, points are the cosets gD, d is the degree of the point graph. X is bipartite and |G|/2|bc|, |G|/2|ac| are even. This is the only case with (ab)³ = 1 that is still open.
 
 ## 1. The idea
 
@@ -30,7 +30,7 @@ So nothing is lost by looking only at such loops, and several disjoint loops at 
 
 ## 3. The conjecture and the tests
 
-> **Conjecture.** Among the rings with an even number of sᵢ in {a, b} that leave an odd number of cycles, starting from the b-edges or from the a-edges, take those with the fewest steps. For at least one of them, the untouched hexagons contain a forest of triples that joins all cycles into one. So X has a Hamilton cycle. (That such a ring exists is part of the conjecture. For (abac)ᵏ the count is odd if its points are distinct, by Lemma 2, or if |ac| or |bc| is odd, for one of the two starts, by Theorem J of the project's note ONE_CYCLE.md. If both are even and points repeat, we know no proof.)
+> **Conjecture.** Among the rings with an even number of sᵢ in {a, b} that leave an odd number of cycles, starting from the b-edges or from the a-edges, take those with the fewest steps. For at least one of them, the untouched hexagons contain a forest of triples that joins all cycles into one. So X has a Hamilton cycle. (We assume |bc|, |ac| ≥ 3, as the tests do. That such a ring exists is part of the conjecture. For (abac)ᵏ the count is odd if its points are distinct, by Lemma 2, or if |ac| or |bc| is odd, for one of the two starts, by Theorem J of the project's note ONE_CYCLE.md. If both are even and points repeat, we know no proof.)
 
 `check_short_rings.cpp` tests up to 12 shortest rings in each group. Forests are certified by the rank of a random skew matrix. Different means a different (|G|, |bc|, |ac|, k), k = |abac|.
 
@@ -59,6 +59,7 @@ The second session wrote its own program and ran 578 cases, some repeated betwee
 ## 4. What a proof needs
 
 1. **Large d.** Theorem H of [EVEN.md](EVEN.md) gives the forest for *any* even set of at most d/12 points. So it is enough to find one ring with distinct points and λ even, λ ≤ d/12. There is no condition on how the points lie. This suggests a theorem of the form "X has a Hamilton cycle if d is large compared with the diameter of Λ". That would replace expansion in [WIDER.md](WIDER.md) by a diameter bound. For PSL(2, p) such bounds are known for *all* generators (Helfgott; from memory, not looked up), so it could remove the exceptional generators of Theorem W4 when |bc| is large.
+   *Update.* The parity of λ no longer matters if both letters b and c occur: Theorem 2 of [TWO_POINTS.md](TWO_POINTS.md), proved in Lean. The obstacle described next is removed.
    *Obstacle.* We know only one loop of the right parity for certain, and it can be long. Short loops generate all loops, but parity does not simply add up when loops cross, so every short loop could have the wrong parity. Another session worked out two patterns that still give one cycle and an even λ, starting from loops of odd length with distinct points except as stated:
    - two loops, disjoint in X, with exactly two common points, using the same letter (b or c) at one of them and different letters at the other;
    - one loop that visits just one point twice, once by a b-edge and once by a c-edge.

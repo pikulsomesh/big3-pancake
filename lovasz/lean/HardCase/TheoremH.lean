@@ -173,7 +173,10 @@ lemma sysE (H : Pts a b c D) (hd : 32 ≤ (nbrs a D).ncard) (hv : Even (Nat.card
     have h2 := hM
     unfold CondM at h2
     rw [← h1] at h2
-    refine h2.trans (card_le_card fun t ht => ?_)
+    refine le_trans ?_ (Nat.mul_le_mul_left 2 (card_le_card (s := univ.filter fun
+      t : {g : G // Kept a b D Z g} => ((tri a b D t.1).filter fun p => p ∈ Z).card = 1)
+      fun t ht => ?_))
+    · omega
     obtain ⟨p, hp⟩ := card_pos.1 (by rw [(mem_filter.1 ht).2]; exact Nat.one_pos)
     exact mf.2 ⟨mem_univ _, none_ctri.2 ⟨p, mem_filter.1 hp⟩⟩
 
@@ -266,6 +269,49 @@ lemma Pts.lemmaS (H : Pts a b c D) (hd : 32 ≤ (nbrs a D).ncard)
   have : (23 * m : ℚ) ≤ 10 * y := by linarith
   exact_mod_cast this
 
+/-- (K) for a set `Z` of at most `d/8` points. -/
+lemma Pts.cut_eighth (H : Pts a b c D) (hd : 32 ≤ (nbrs a D).ncard)
+    (hZd : 8 * Z.card ≤ (nbrs a D).ncard)
+    (hT2 : ∀ p, p ∉ Z → 4 * (univ.filter fun g => p ∈ tri a b D g ∧
+      ∃ q ∈ tri a b D g, q ∈ Z).card ≤ 3 * Nat.card D) :
+    ∀ B : Finset (G ⧸ D), Disjoint B Z → 4 ≤ B.card →
+      4 ≤ (univ.filter fun p => p ∉ B ∧ p ∉ Z).card →
+      23 * (3 * Nat.card D) ≤ 10 * (univ.filter fun g => (∀ p ∈ tri a b D g, p ∉ Z) ∧
+        (∃ p ∈ tri a b D g, p ∈ B) ∧ ∃ p ∈ tri a b D g, p ∉ B).card := by
+  have hm : 0 < 3 * Nat.card D := by have : 0 < Nat.card D := Nat.card_pos; omega
+  intro B hB h3 h3'
+  by_cases h1 : 2 * B.card ≤ (nbrs a D).ncard
+  · exact H.lemmaS (by omega) hT2 hB h3 h1
+  set B' := univ.filter fun p => p ∉ B ∧ p ∉ Z with hB'
+  by_cases h2 : 2 * B'.card ≤ (nbrs a D).ncard
+  · have := H.lemmaS (by omega) hT2 (B := B')
+      (disjoint_left.2 fun p hp => (mem_filter.1 hp).2.2) h3' h2
+    refine this.trans (Nat.mul_le_mul_left _ (card_le_card fun g hg => ?_))
+    obtain ⟨-, k1, ⟨p, hp, hpB⟩, q, hq, hqB⟩ := mem_filter.1 hg
+    refine mem_filter.2 ⟨mem_univ _, k1, ⟨q, hq, ?_⟩, p, hp, (mem_filter.1 hpB).2.1⟩
+    by_contra h
+    exact hqB (mem_filter.2 ⟨mem_univ _, h, k1 q hq⟩)
+  · push Not at h1 h2
+    have h4 := H.cut_ninth (by omega) B (by omega) (by
+      have : B'.card ≤ Bᶜ.card := card_le_card fun p hp => mem_compl.2 (mem_filter.1 hp).2.1
+      omega)
+    have h5 : Pts.cr a b D B ≤ (univ.filter fun g => (∀ p ∈ tri a b D g, p ∉ Z) ∧
+        (∃ p ∈ tri a b D g, p ∈ B) ∧ ∃ p ∈ tri a b D g, p ∉ B).card +
+        ∑ p ∈ Z, (univ.filter fun g => p ∈ tri a b D g).card := by
+      refine le_trans (card_le_card (t := _ ∪ Z.biUnion fun p => univ.filter fun g =>
+        p ∈ tri a b D g) fun g hg => ?_) ((card_union_le _ _).trans
+          (Nat.add_le_add_left card_biUnion_le _))
+      obtain ⟨-, h5⟩ := mem_filter.1 hg
+      by_cases h4 : ∃ q ∈ tri a b D g, q ∈ Z
+      · obtain ⟨q, hq, hqZ⟩ := h4
+        exact mem_union_right _ (mem_biUnion.2 ⟨q, hqZ, mem_filter.2 ⟨mem_univ _, hq⟩⟩)
+      · push Not at h4
+        exact mem_union_left _ (mem_filter.2 ⟨mem_univ _, h4, h5⟩)
+    rw [sum_congr rfl fun p _ => H.deg_eq p, sum_const, smul_eq_mul] at h5
+    have h6 := Nat.mul_le_mul_right (3 * Nat.card D) hZd
+    have h7 := Nat.mul_le_mul_right (3 * Nat.card D) (show 32 ≤ (nbrs a D).ncard by omega)
+    nlinarith
+
 /-- **The contraction lemma for short gadgets.** `v` is even and `Z` is any even set of at least
 four and at most `d/8` points. After `Z` is contracted there are `(v - |Z|)/2` triples that join
 everything. This contains Theorem H of `EVEN.md` and Lemma 7 of `UNIFORM.md`. -/
@@ -324,38 +370,7 @@ theorem contraction_eighth (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D)))
     obtain ⟨S, hS, hcard⟩ := (H.sysE (by omega) hv hZ hZ0 hT1 hT2 hs.1 hs.2).exists_forest
     exact Pts.forest_back hZ0 hS hcard
   refine ⟨?_, ?_⟩
-  · intro B hB h3 h3'
-    by_cases h1 : 2 * B.card ≤ (nbrs a D).ncard
-    · exact H.lemmaS (by omega) hT2 hB h3 h1
-    set B' := univ.filter fun p => p ∉ B ∧ p ∉ Z with hB'
-    by_cases h2 : 2 * B'.card ≤ (nbrs a D).ncard
-    · have := H.lemmaS (by omega) hT2 (B := B')
-        (disjoint_left.2 fun p hp => (mem_filter.1 hp).2.2) h3' h2
-      refine this.trans (Nat.mul_le_mul_left _ (card_le_card fun g hg => ?_))
-      obtain ⟨-, k1, ⟨p, hp, hpB⟩, q, hq, hqB⟩ := mem_filter.1 hg
-      refine mem_filter.2 ⟨mem_univ _, k1, ⟨q, hq, ?_⟩, p, hp, (mem_filter.1 hpB).2.1⟩
-      by_contra h
-      exact hqB (mem_filter.2 ⟨mem_univ _, h, k1 q hq⟩)
-    · push Not at h1 h2
-      have h4 := H.cut_ninth (by omega) B (by omega) (by
-        have : B'.card ≤ Bᶜ.card := card_le_card fun p hp => mem_compl.2 (mem_filter.1 hp).2.1
-        omega)
-      have h5 : Pts.cr a b D B ≤ (univ.filter fun g => (∀ p ∈ tri a b D g, p ∉ Z) ∧
-          (∃ p ∈ tri a b D g, p ∈ B) ∧ ∃ p ∈ tri a b D g, p ∉ B).card +
-          ∑ p ∈ Z, (univ.filter fun g => p ∈ tri a b D g).card := by
-        refine le_trans (card_le_card (t := _ ∪ Z.biUnion fun p => univ.filter fun g =>
-          p ∈ tri a b D g) fun g hg => ?_) ((card_union_le _ _).trans
-            (Nat.add_le_add_left card_biUnion_le _))
-        obtain ⟨-, h5⟩ := mem_filter.1 hg
-        by_cases h4 : ∃ q ∈ tri a b D g, q ∈ Z
-        · obtain ⟨q, hq, hqZ⟩ := h4
-          exact mem_union_right _ (mem_biUnion.2 ⟨q, hqZ, mem_filter.2 ⟨mem_univ _, hq⟩⟩)
-        · push Not at h4
-          exact mem_union_left _ (mem_filter.2 ⟨mem_univ _, h4, h5⟩)
-      rw [sum_congr rfl fun p _ => H.deg_eq p, sum_const, smul_eq_mul] at h5
-      have h6 := Nat.mul_le_mul_right (3 * Nat.card D) hZd
-      have h7 := Nat.mul_le_mul_right (3 * Nat.card D) (show 32 ≤ (nbrs a D).ncard by omega)
-      nlinarith
+  · exact H.cut_eighth (by omega) hZd hT2
   · have h1 : ∑ p ∈ Z, (univ.filter fun g => p ∈ tri a b D g).card ≤
         (univ.filter fun g => ((tri a b D g).filter fun p => p ∈ Z).card = 1).card +
         ∑ p ∈ Z, (univ.filter fun g =>
