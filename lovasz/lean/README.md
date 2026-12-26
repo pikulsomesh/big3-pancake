@@ -203,7 +203,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## A power of abac that commutes with ab (`ShortRel`)
 
-`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, and when aba commutes with c(ab)c and a certain point degree is at least 64. See [`ShortRel/README.md`](ShortRel/README.md).
+`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, and when aba commutes with c(ab)c and a certain point degree is at least 64 (or at least 13, if bc has odd order in a certain quotient). For this, `rank_bound` in `TheoremD/Dimension.lean` was generalised to `rank_bound_gen`; the statement of `rank_bound` did not change. See [`ShortRel/README.md`](ShortRel/README.md).
 
 ## Shortest rings (`ShortRings`)
 
