@@ -76,6 +76,20 @@ If some U is everything, K is the only class. The first inequality gives the sam
 
 Sections 3 and 5 give dim ker A ≤ v + 3 − |Z| − dim W = 2. ∎
 
+## Does it work without (abac)² = 1?
+
+Not as it stands. For a general group with (ab)³ = 1, sections 3 and 4 are unchanged, section 2 survives with one exception, and section 5 breaks. So this route does not yet prove the path theorem of [PROOF.md](PROOF.md) or Theorem N of [NONBIPARTITE.md](NONBIPARTITE.md) without Lovász's 1980 theorem. This section is written only. It is not checked in Lean and not independently reviewed.
+
+**The counting lemma extends.** Let (ab)³ = 1 and a ∉ D. If 2 ≤ |Y| < v, then i(Y) ≤ n(|Y| − 2), *unless* each point lies on exactly two different triples and has four neighbours (the line graph case of PROOF.md, section 4). There it fails: a single triple Y has i(Y) = 3n/2 > n.
+
+*Proof.* As in section 2. The case 2|Y| ≥ v + 2 only used translates by elements that fix a point, so it is unchanged. In the other case translates of the smallest minimizer Y that share two points are equal, and some triple lies in Y. The flags at a point are split among the translates of Y that contain their triples. D permutes the flags at the point D transitively, so if ρ translates occur, each gets n/ρ flags. If ρ = 1, all flags at each such point of Y stay in Y, and Y is everything. So ρ ≥ 2 and ψ(Y) ≥ n|Y|(1 − 1/ρ). As |Y| ≥ 3, this is below 2n only for |Y| = 3 and ρ = 2, which is the exception. ∎
+
+**The dimension bound breaks.** Section 5 uses that consecutive triples around a free point share a second point, so one slope λ serves for the whole star. In general they may share only the free point, and each triple can have its own slope. Then the conclusions of section 3 no longer give dim ker A ≤ 2.
+
+*Example.* There is a group of order 54 with |bc| = |ac| = 3 whose 9 points and 9 triples form the Pappus configuration. Pappus's theorem draws it in the rational plane with all nine triples on straight lines. Let E be the three-dimensional space of affine functions on this drawing and f₀ ∈ E one with nine different values. Every g ∈ E is affine in f₀ on every triple, but dim E + 9 = 12, while section 5 would need at most v + 3 − 1 = 11. `check_short_route.py` finds the group and the drawing. (The theorem itself is fine here: v = 9 is odd, so PROOF.md gives a Hamilton cycle.)
+
+**What is missing.** One has to show that a generic form does not have such a kernel, that is, that the forms on different lines have independent images up to the parity loss. That is the hard direction of Lovász's formula. Section 3 gives only the partition into classes and lines.
+
 ## Where the hypothesis is used
 
-(abac)² = 1 enters through one fact: the flags g and gr share two points. Sections 2 and 5 use it, and so does the 8-cycle in section 1. Sections 3 and 4 are plain linear algebra and hold for any system of triples. We have not tried to extend the argument.
+(abac)² = 1 enters through one fact: the flags g and gr share two points. Sections 2 and 5 use it, and so does the 8-cycle in section 1. Sections 3 and 4 are plain linear algebra and hold for any system of triples.
