@@ -1,6 +1,6 @@
 # Which loop to switch: what "shortest" gives and what it does not
 
-**Status.** By an AI session. Sections 2 and 3 are proved here, with a computer check, and have not been reviewed. Section 5 is an outline of an argument with open gaps. The bipartite case of (ab)³ = 1 is **not proved**. This follows [LOOP.md](LOOP.md) and [SHORT_RINGS.md](SHORT_RINGS.md), and uses the notation of [PROOF.md](PROOF.md).
+**Status.** By an AI session. Sections 2 and 3 are proved here, with a computer check. A second AI session re-derived them and found no gap. No human has reviewed them. Section 5 is an outline of an argument with open gaps. The bipartite case of (ab)³ = 1 is **not proved**. This follows [LOOP.md](LOOP.md) and [SHORT_RINGS.md](SHORT_RINGS.md), and uses the notation of [PROOF.md](PROOF.md).
 
 ## 1. Setting
 
@@ -18,7 +18,7 @@ Glue discs to the cosets of ⟨a, b⟩, ⟨b, c⟩, ⟨a, c⟩ in X. This gives 
 
 Let M, M′ come from homologous sets. Then M + M′ is the boundary of a set S of faces. It consists of disjoint cycles that alternate between M and M′, say r of them with 2λ₁, …, 2λ_r edges, and sgn(M)·sgn(M′) = ∏(−1)^{λᵢ − 1}. We show that r ≡ Σλᵢ mod 2.
 
-At each vertex on the boundary exactly two of the three edges are boundary edges. So S is an orientable surface whose boundary consists of these r cycles, and χ(S) ≡ r. Let S have V₀ vertices and E₀ edges in its interior and F faces.
+At each vertex on the boundary exactly two of the three edges are boundary edges. The third edge has S on both sides or on neither, so S does not pinch there. So S is an orientable surface whose boundary consists of these r cycles, and χ(S) ≡ r. Let S have V₀ vertices in its interior, F faces, and E₀ edges that are not boundary edges (they may end on the boundary).
 
 - The M-edge at a boundary vertex is a boundary edge. So M matches the interior vertices among themselves, and V₀ is even.
 - Each face has 2j edges with j odd. Adding up, 2F ≡ 2E₀ + 2Σλᵢ mod 4, so F ≡ E₀ + Σλᵢ mod 2.
@@ -31,9 +31,9 @@ If l is even this fails: the loop (ac)ˡ bounds one face and has an even number 
 
 *Proof.* λ(L) + n(L) ≡ λ(W) + 1 is odd. So some member of L has an even number of steps, and at least λ(W) of them. ∎
 
-So W can be pushed across any set of faces, and cut into several loops on the way, without getting shorter. In particular a loop that bounds a set of faces always has odd length, so W does not separate the surface.
+So if W is pushed across a set of faces and the result is again a set of disjoint loops for the same starting matching, it has not become shorter, even if W was cut into several loops. In particular a loop that bounds a set of faces always has odd length, so W does not separate the surface.
 
-## 3. (Z1) almost forces the loop (abac)ᵏ
+## 3. What (Z1) means for a loop
 
 Theorem L of LOOP.md needs distinct points and (Z1): no triple has exactly two points on the loop.
 
@@ -44,7 +44,7 @@ Theorem L of LOOP.md needs distinct points and (Z1): no triple has exactly two p
 
 *Proof.* A hexagon has three a-edges and three b-edges, and the b-edges lie in its three points. If W used all three a-edges of a hexagon in one stretch, it would leave through the point through which it entered, by another edge of that point, and visit it twice. The two ends of an a-edge lie in different points, since a ∉ D. So a stretch with one a-edge has two of the three points of its hexagon on W, and (Z1) requires the third. ∎
 
-If all stretches have two a-edges, W is (abac)ᵏ up to its starting place. So a shortest loop usually violates (Z1), and Theorem L does not apply to it. For small d a new criterion is needed that allows blocked triples, as Theorem H of [EVEN.md](EVEN.md) does for large d.
+If all stretches have two a-edges, W is (abac)ᵏ up to its starting place. By Lemma R, any other loop with distinct points can satisfy (Z1) only if every stretch with one a-edge has its whole hexagon on W. In the tests of section 4, a shortest loop with distinct points and (Z1) was found in only 53 of 210 cases. So in most cases Theorem L does not apply to a shortest loop. For small d a new criterion is needed that allows blocked triples, as Theorem H of [EVEN.md](EVEN.md) does for large d.
 
 ## 4. Tests
 
@@ -60,6 +60,10 @@ If all stretches have two a-edges, W is (abac)ᵏ up to its starting place. So a
 
 Theorem Q was tested on groups with both orders odd and |G| ≤ 800, with random simple loops: about 1.3 million repeated visits to a homology class, and never a different parity.
 
+The second session ran its own code for Theorem Q: about 13 million repeated classes with both orders odd, order up to 2,184, and no mismatch. With an even order, mismatches are common. It did not check the table above.
+
+**A lead.** In all 10 of its runs with enough data (orders 120 and 336), λ + n fitted a quadratic form on the homology exactly. If this is proved, with the intersection form as its bilinear part, it also controls the parity of loops that cross. It should follow from the theory of Kasteleyn orientations and spin structures (Cimasoni and Reshetikhin; from memory, not looked up).
+
 **What being shortest does not give, with the smallest example found.**
 
 - *Distinct points.* |G| = 120, |bc| = |ac| = 15, k = 10: every shortest loop tried has λ = 10 and repeats a point, for both starting matchings. All of them still have the forest.
@@ -71,13 +75,13 @@ Theorem Q was tested on groups with both orders odd and |G| ≤ 800, with random
 
 ## 5. Bad sets B: outline and gaps
 
-Let both orders be odd, W a shortest even loop, and B a set of points outside W with fewer than m crossing triples ((Z2) of LOOP.md fails for B). Let S be the faces on the side of B. Then S is bounded by stretches of W and by curves through the crossing triples. By the Corollary, W cannot be made shorter by replacing its stretches along B with those curves. So the stretches cannot be much longer than the curves. A curve with fewer than m crossings can be followed by a loop with a number of steps bounded in terms of m and l. This suggests:
+Let both orders be odd, W a shortest even loop, and B a set of points outside W with fewer than m crossing triples ((Z2) of LOOP.md fails for B). Let S be the faces on the side of B. Then S is bounded by stretches of W and by curves through the crossing triples. If the curves can be realised as loops, the Corollary says that replacing the stretches of W along B by those curves does not make W shorter. If moreover a curve with fewer than m crossings can be followed in a number of steps bounded in terms of m and l, this would give:
 
 > A bad set B touches a shortest even loop only along stretches whose total length is bounded in terms of |bc| and |ac|.
 
 This would exclude bad sets that run along a long part of the loop, the kind that (abac)ᵏ could not exclude by counting. It is not a proof. The gaps are:
 
-1. The curve has to be replaced by an actual loop, with no repeated vertex and disjoint from the rest of W. We have not shown that this is possible.
+1. The curve has to be replaced by an actual loop, with no repeated vertex and disjoint from the rest of W. We have not shown that this is possible, nor that the number of steps it needs is bounded in terms of m and l.
 2. Bad sets with short contact are not excluded. The cut bound of PROOF.md allows them, because triples that meet W can supply the missing crossings.
 3. (Z1) usually fails (section 3), so (Z2) is not enough and a criterion with blocked triples is needed.
 4. If |ac| or |bc| is even, Theorem Q is not available, and neither is the Corollary.
