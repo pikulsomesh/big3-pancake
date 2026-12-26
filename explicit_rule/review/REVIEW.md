@@ -2,7 +2,7 @@
 
 **Verdict.** No gap found. Every step was re-derived by hand, and the result agrees with programs written without looking at `big3_rule.c` or `check_proof.py`.
 
-**What kind of review this is.** It was done by Claude, in a separate session from the one that wrote the proof. The two sessions are the same AI model and the reviewer had been told the rule and a short proof idea beforehand, so this does not replace a human referee or a formal proof.
+**What kind of review this is.** It was done by Claude, in a separate session from the one that wrote the proof. The two sessions are the same AI model and the reviewer had been told the rule and a short proof idea beforehand, so this does not replace a human referee. Since this review was written, the theorem has also been proved in Lean ([`../lean`](../lean/README.md)).
 
 ## 1. What was checked by hand
 
@@ -74,7 +74,7 @@ So the Big-3 conjecture is **proved for every n ≥ 4 by that project**, and thi
 | Which rings are used | chosen by induction on the number of labels handled, tracking many conditions on paths and cut edges | one short test on the bottom value and the first value after n |
 | What it gives | that a cycle exists, from a recursive construction | an explicit rule for the next flip, which lists all n! stacks while storing only the current stack and whose turn it is |
 | Length | about 26,000 lines of Lean, including supporting files | about two pages |
-| Checked by | Lean, rebuilt here | two AI sessions and computer walks for n = 5 to 13; no human referee, no formal proof |
+| Checked by | Lean, rebuilt here | Lean, by a separate proof of our own (`../lean`, about 1,700 lines); no human referee |
 
 No explicit next-flip rule was found in the parts of that repository that were read. That is what may be new here, and a specialist should confirm it.
 
@@ -82,7 +82,7 @@ No explicit next-flip rule was found in the parts of that repository that were r
 
 ## 6. A side point: the diameter for n = 8
 
-A fresh breadth-first search gives diameter 21 for flips (8, 7, 6) and 20 for (8, 6, 5), confirming the 21 in the report. The value 16 quoted there for the published paper came from an automated summary, and would contradict the same summary's statement that the smallest diameter for n = 8 is 20.
+A fresh breadth-first search gives diameter 21 for flips (8, 7, 6) and 20 for (8, 6, 5), confirming the 21 in the report. Table 2 of Sawada and Williams (2016) also gives 21. The published table in arXiv 2511.16959 appears to list 16 for (8, 7, 6), which would contradict its own smallest value of 20 for n = 8. We read that table only through text-extraction tools, so check the PDF before calling it a misprint.
 
 ## 7. Repeating the Lean rebuild
 
