@@ -6,6 +6,8 @@ The bounds that are proved are in [../THEOREM.md](../THEOREM.md) (plain) and [..
 
 **This does not settle either conjecture.** We found no polynomial formula that survives testing, and no hardness proof. Each statement below is marked *proved* (short argument here, checked by a second Claude, not by a person), *computed* (exact, for the sizes listed) or *lead* (an idea, not checked).
 
+The statements marked *proved* in sections 2, 4 and 5 are also machine-checked in Lean, see [../lean/](../lean/README.md).
+
 ## 1. Exact distances (computed)
 
 Breadth-first search over all stacks. Largest distance:
