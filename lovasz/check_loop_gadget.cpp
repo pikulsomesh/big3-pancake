@@ -5,7 +5,9 @@ int d; P mul(const P&x,const P&y){P r{};for(int i=0;i<d;i++)r[i]=y[x[i]];return 
 u key(const P&p){u k=0;for(int i=0;i<d;i++)k=k*16+p[i];return k;}
 u pw(u b,u e){u r=1;for(;e;e>>=1,b=b*b%M)if(e&1)r=r*b%M;return r;}
 int rnk(vector<vector<u>>&A){int n=A.size(),r=0;for(int c=0;c<n&&r<n;c++){int p=r;while(p<n&&!A[p][c])p++;if(p==n)continue;swap(A[p],A[r]);u iv=pw(A[r][c],M-2);for(int i=r+1;i<n;i++)if(A[i][c]){u f=M-A[i][c]*iv%M;for(int j=c;j<n;j++)A[i][j]=(A[i][j]+f*A[r][j])%M;}r++;}return r;}
-const int NW=2;
+#ifndef NW
+#define NW 2 // 12 also tries the words bcc, bbc, bccc, bbcc, bbbc
+#endif
 int main(int ac,char**av){d=atoi(av[1]);int cap=atoi(av[2]);double tl=atof(av[3]);mt19937_64 R(atoi(av[4]));int vmax=700;auto t0=clock();
  P id{};for(int i=0;i<d;i++)id[i]=i;set<array<int,7>> seen;map<string,int> out;
  while((clock()-t0)/1e6<tl){
