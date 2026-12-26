@@ -117,8 +117,7 @@ theorem hamilton_of_short_loop [Fintype G] [DecidableEq G]
     · rw [rep, Nat.mod_eq_of_lt hj, hjc]
   · exact corollaryH_words a b c ha hb hc hab hac hbc hgen h3 _ _ W' he h4 hd'
 
-/-- **Corollary.** The same with `12 r |N| ≤ d` and a word that uses both letters. For `|N| = 2` this
-is `r ≤ d/24`. -/
+/-- **Corollary.** The same with `12 r |N| ≤ d` and a word that uses both letters. -/
 theorem hamilton_of_small_kernel [Fintype G] [DecidableEq G]
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -399,7 +398,33 @@ theorem hamilton_of_normal_loop [Fintype G] [DecidableEq G] [Finite H]
     rw [card_points hφ, h1] at hvG
     exact (Nat.even_mul.1 hvG).resolve_right ho
 
+/-- **Corollary.** `|N| = 2`: a loop of the quotient with both letters and `4 ≤ r ≤ d/16`. -/
+theorem hamilton_of_order_two [Fintype G] [DecidableEq G] [Finite H]
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (φ : G →* H) (hφ : Function.Surjective φ) (hN : Nat.card φ.ker = 2)
+    (hND : ∀ n ∈ φ.ker, n ∈ Subgroup.closure {b, c} → n = 1)
+    (r : ℕ) (x : ℕ → G) (hx : ∀ i, x i = b ∨ x i = c)
+    (W : ShortWalk (φ a) (φ b) (φ c) ((Subgroup.closure {b, c}).map φ) r (φ ∘ x))
+    (hxb : ∃ i < r, x i = b) (hxc : ∃ i < r, x i = c)
+    (hr4 : 4 ≤ r) (hd : 16 * r ≤ (nbrs (φ a) ((Subgroup.closure {b, c}).map φ)).ncard) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  have hwk : walk a x r ∈ φ.ker := by rw [MonoidHom.mem_ker, map_walk, W.closed]
+  have h1 := Subgroup.orderOf_dvd_natCard φ.ker hwk
+  rw [hN] at h1
+  rcases (Nat.dvd_prime Nat.prime_two).1 h1 with h | h
+  · refine hamilton_of_short_loop ha hb hc hab hac hbc hgen h3 φ hND r x hx W
+      (Or.inl ⟨hxb, hxc⟩) hr4 ?_
+    rw [h, mul_one]
+    exact le_trans (by omega : 12 * r ≤ 16 * r) hd
+  · refine hamilton_of_normal_loop ha hb hc hab hac hbc hgen h3 φ hφ hND r x hx W ?_
+      (Or.inr (by rw [h]; exact even_two)) hr4 hd
+    refine (Subgroup.eq_of_le_of_card_ge (Subgroup.zpowers_le.2 hwk) ?_).symm
+    rw [hN, Nat.card_zpowers, h]
+
 end NormalLift
 
 #print axioms NormalLift.hamilton_of_small_kernel
 #print axioms NormalLift.hamilton_of_normal_loop
+#print axioms NormalLift.hamilton_of_order_two

@@ -444,7 +444,7 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
       ∀ R : Setoid P, (∀ t ∈ S, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q
 ```
 
-`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem for odd order. `hamilton_of_short_loop` and `hamilton_of_normal_loop` in `Loops.lean` are Theorems 4 and 5, for any order.
+`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem for odd order. `hamilton_of_short_loop` and `hamilton_of_normal_loop` in `Loops.lean` are Theorems 4 and 5, for any order; `hamilton_of_order_two` is the corollary for order 2.
 
 **What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one. For Theorems 4 and 5: `ShortWalk`, `walk` and `nbrs` in [`HardCase`](HardCase/README.md). The normal subgroup N is the kernel of `φ`, and `down` and `rep` occur only in proofs.
 
