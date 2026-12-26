@@ -108,7 +108,7 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/TWO_GENERATORS.md`](lovasz/TWO_GENERATORS.md) treats groups with two generators that are not involutions. If their orders are 4 and 4, or 4 and 6, the Cayley graph has a Hamilton cycle. If both are 6, it has a Hamilton path, and a cycle if it is not bipartite. It is fully checked in Lean, but not yet by a second session or a human. The method can fail for longer orders.
 
-[`lovasz/ORDER4.md`](lovasz/ORDER4.md) proves a Hamilton cycle whenever (ab)³ = 1 and |ac| or |bc| is 4. It was checked by a second AI session but by no human, and has no Lean proof yet.
+[`lovasz/ORDER4.md`](lovasz/ORDER4.md) proves a Hamilton cycle whenever (ab)³ = 1 and |ac| or |bc| is 4. It was checked by a second AI session but by no human. It is proved in Lean with nothing assumed ([`lovasz/lean/Order4`](lovasz/lean/Order4/README.md)).
 
 [`lovasz/FACE.md`](lovasz/FACE.md) proves a Hamilton cycle when |ac| and |bc| are both even and every extra relation is long enough, with an explicit bound (more letters a than the smaller of the two orders). It has no Lean proof yet.
 
