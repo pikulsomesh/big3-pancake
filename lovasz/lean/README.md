@@ -179,7 +179,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## Girth 6 (`Girth6`)
 
-`Girth6` proves the two theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). The second assumes nothing. The first assumes the published classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
+`Girth6` proves the theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). It also proves a Hamilton cycle in truncated triangulations if the surface is not orientable or the number of triangles is 2 modulo 4 (`Girth6/Orient.lean`). Only the first assumes a published result, the classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
 
 ## Random generators of SL(2, p)
 

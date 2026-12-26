@@ -1,6 +1,6 @@
 # From Hamilton paths to Hamilton cycles
 
-**Status.** A written proof with computer checks (section 6). It builds on [PROOF.md](PROOF.md) and uses its notation. A second AI session re-derived sections 2 to 4 line by line and found no gap, taking the cited theorems as given. No human has reviewed it yet. A statement stronger than Theorem B is proved in Lean ([SYMMETRY.md](SYMMETRY.md), corollary in section 5). Theorem A is not. The full Lovász conjecture remains open.
+**Status.** A written proof with computer checks (section 6). It builds on [PROOF.md](PROOF.md) and uses its notation. A second AI session re-derived sections 2 to 4 line by line and found no gap, taking the cited theorems as given. No human has reviewed it yet. Both theorems also have Lean proofs, by shorter arguments and with nothing assumed: Theorem A in [CONTRACTION.md](CONTRACTION.md), a statement stronger than Theorem B in [SYMMETRY.md](SYMMETRY.md) (corollary in section 5). The full Lovász conjecture remains open.
 
 ## 1. Results
 

@@ -220,10 +220,11 @@ lemma HasSignature.exists_Z (h : HasSignature X 1 1 2) : ∃ Z : V → V,
         · exact absurd rfl hab
     exact hE' ▸ hz₁
 
-/-- Connected vertex-transitive graphs with signature (1,1,2) have a Hamilton path. -/
-theorem hamilton_path_of_signature_one_one_two [Fintype V] [DecidableEq V] (X : SimpleGraph V)
-    (hconn : X.Connected) (htrans : ∀ u v, ∃ φ : X ≃g X, φ u = v) (h : HasSignature X 1 1 2) :
-    ∃ a b, ∃ p : X.Walk a b, p.IsHamiltonian := by
+/-- Vertex-transitive graphs with signature (1,1,2) have two hexagons at each vertex. -/
+theorem HasSignature.exists_two [Fintype V] (X : SimpleGraph V) [Fintype (hexagons X)]
+    (htrans : ∀ u v, ∃ φ : X ≃g X, φ u = v) (h : HasSignature X 1 1 2) :
+    ∃ (P : hexagons X → Fin 6 → V) (τ : hexagons X × Fin 6 → hexagons X × Fin 6),
+      (∀ E, Par X E.1 (P E)) ∧ Two X (fun x => P x.1 x.2) τ := by
   classical
   obtain ⟨Z, hZ2, hZ1, hZE⟩ := h.exists_Z
   have hZadj : ∀ v, X.Adj v (Z v) := by
@@ -238,7 +239,6 @@ theorem hamilton_path_of_signature_one_one_two [Fintype V] [DecidableEq V] (X : 
     rw [Sym2.eq_swap, hZ2] at h1
     omega
   let H := hexagons X
-  haveI : Fintype H := Fintype.ofFinite _
   have hpar : ∀ E : H, ∃ p, Par X E.1 p ∧ Z (p 0) = p 1 := by
     intro E
     obtain ⟨p, P⟩ := exists_par E.2
@@ -313,8 +313,9 @@ theorem hamilton_path_of_signature_one_one_two [Fintype V] [DecidableEq V] (X : 
     · exact fin E₂ E₁ h12.symm (fun y hy => (hin y hy).symm) h1 (hE _ (Or.inl rfl))
   choose τ hτne hτ using hex2
   have hfτ : ∀ x, f (τ x) = f x := fun x => ((hτ x _).2 (Or.inr rfl)).symm
-  have T : Two X f τ := by
-    refine ⟨hτ, hτne, ?_, ?_, ?_, ?_, fun h => (hP h).inj, ?_⟩
+  refine ⟨P, τ, hP, ?_⟩
+  show Two X f τ
+  · refine ⟨hτ, hτne, ?_, ?_, ?_, ?_, fun h => (hP h).inj, ?_⟩
     · intro v
       obtain ⟨E, hE, h1⟩ := eps_pos.1 (show eps X s(v, Z v) ≠ 0 by rw [hZ2]; exact two_ne_zero)
       obtain ⟨i, hi⟩ := hat ⟨E, hE⟩ _ _ h1
@@ -374,6 +375,14 @@ theorem hamilton_path_of_signature_one_one_two [Fintype V] [DecidableEq V] (X : 
         exact (hinjS.mem_set_image (s := a.1.1) (a := s(f a, f b))).symm
       · show ψ x = y ∨ ψ x = τ y
         exact (hτ y _).1 (by rw [hψf, hφ])
+
+/-- Connected vertex-transitive graphs with signature (1,1,2) have a Hamilton path. -/
+theorem hamilton_path_of_signature_one_one_two [Fintype V] [DecidableEq V] (X : SimpleGraph V)
+    (hconn : X.Connected) (htrans : ∀ u v, ∃ φ : X ≃g X, φ u = v) (h : HasSignature X 1 1 2) :
+    ∃ a b, ∃ p : X.Walk a b, p.IsHamiltonian := by
+  classical
+  haveI : Fintype (hexagons X) := Fintype.ofFinite _
+  obtain ⟨P, τ, -, T⟩ := h.exists_two X htrans
   exact T.path hconn
 
 end Girth6
