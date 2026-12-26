@@ -70,6 +70,10 @@ If two octagons may share circles, the same kind of search does reach 0, for exa
 
 This is a search with small systems (at most 24 circles). It cannot show that the conjecture holds for large ones.
 
+**Large cuts are not enough.** Count the strands that leave a set of octagons. For a single octagon this is at most 8, so "all cuts ≥ 8" is the strongest cut condition possible. `octagons/cuts_only.cpp` still finds systems with 4 to 13 octagons and all cuts ≥ 8 where no set gives one cycle, also when all bc- and ac-circles have at least 6 strands (12 and 13 octagons). Twelve of these were confirmed with a second program. In them, octagons share several circles or meet a circle twice.
+
+**Changing a few octagons is not always enough.** `octagons/local_states.cpp` goes through all sets S of a linear system and asks how many octagons must change to lower the number of cycles. Two are not enough. Three nearly always are, but not always: a second program confirmed a linear system with 14 circles of 4 strands and a set S with 2 cycles where five must change. All states that needed more than three had exactly 2 cycles. So an exchange proof cannot use a bound of three.
+
 **What it would give.** The case (ab)⁴ = 1, X bipartite, whenever the octagons and bc-cycles form a linear system with |bc| ≥ 4 and no octagon separates it. In the list of section 1, bipartite or not, 104 of the 1,878 groups give a linear system with |bc| ≥ 4 or, after exchanging a and b, |ac| ≥ 4. Small groups rarely do; the condition only forbids some short relations.
 
 **A proof is missing.** We have no argument for it. Adding octagons greedily to one cycle gets stuck when each remaining octagon has two strands on the cycle, or three in the wrong order, and we did not find an exchange that always helps.
@@ -84,3 +88,4 @@ This is a search with small systems (at most 24 circles). It cannot show that th
 | `three_switches.cpp` | section 3, improvement by at most three switches |
 | `random_interfaces.cpp`, `regular_interfaces.py` | section 3, octagons between two circles |
 | `adversary.cpp`, `adversary_neck.cpp` | section 4, search for counterexamples |
+| `local_states.cpp`, `cuts_only.cpp` | section 4, few changes, and cuts |
