@@ -1,6 +1,6 @@
 # A case of the Lovász conjecture: three involutions, two with product of order 3
 
-**Status.** A written proof with computer checks of its steps (section 8). Written by an AI session; no human and no independent reviewer has read it yet. The full Lovász conjecture remains open, and this does not settle it.
+**Status.** A written proof with computer checks of its steps (section 8). Written by an AI session. A second AI session re-derived sections 2 to 7 by hand and found no gap, taking the cited theorems as given. No human has reviewed it yet. The full Lovász conjecture remains open, and this does not settle it.
 
 ## 1. Result
 
@@ -8,7 +8,9 @@
 
 **What was known.** Aboomahigir and Nedela ([2019](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034)) show that a cubic Cayley graph of girth at most 6 on three involutions is hamiltonian unless (ab)³ = 1, and leave that family open, with a partial result (Nedela and Škoviera) under the extra relation (bc)³ = 1. We found no later paper that settles it, but the search was not exhaustive. The method follows Glover and Marušič ([2007](https://arxiv.org/abs/math/0508647)), who treat one involution and one element of order s.
 
-**Not proved.** A Hamilton cycle when both quotients above are even. Anything for three involutions whose pairwise products all have order above 3.
+If two of the three involutions commute, a Hamilton cycle is already known (Rapaport-Strasser; Cherkassoff and Sjerve, [Theorem 5.1](https://personal.math.ubc.ca/~sjer/3inv.pdf)).
+
+**Not proved.** A Hamilton cycle when both quotients above are even and |bc|, |ac| ≥ 3. Anything for three involutions whose pairwise products all have order above 3.
 
 ## 2. Reduction to forests of triples
 
@@ -48,13 +50,13 @@ The neighbours of a point x carry the graph Λ in which y ~ y′ if x, y, y′ i
 - **d = 2.** Γ is a triangle, v = 3, ν = 1.
 - **d = 3.** Λ = K₃, Γ = K₄, v = 4, ν = 1.
 - **d = 4.** If Λ = K₄, Γ = K₅ and we need ν = 2. The triples at x cover all four neighbours and form a regular graph on them, so two of them meet only in x. If Λ = C₄, Γ is the octahedron and we need ν = 2; the same argument applies. If Λ = 2K₂, every edge of Γ is in one triangle, and Γ is the line graph of a simple connected cubic graph Y: points are the edges of Y, and triples are the vertices of Y (repeated μ times). Y is arc-transitive, and Y ≠ K₄, so Y has girth ≥ 4. The cyclic connectivity of a vertex-transitive cubic graph equals its girth (Nedela and Škoviera 1995), so Y is cyclically 4-edge-connected. A set of vertices of Y is a forest of triples exactly when it induces a forest in Y. By Payan and Sakarovitch (1975), the largest induced forest of Y on n vertices has ⌊(3n−2)/4⌋ vertices. As v = 3n/2, this is ⌊(v−1)/2⌋.
-- **d = 5.** Λ is K₅ or C₅. For K₅, Γ = K₆ and we need ν = 2: the triples at x form a regular graph on 5 neighbours, which has two disjoint edges. For C₅, Γ is the icosahedron, the triples are all 20 faces, and we need ν = 5; `check_minmax.py` prints five faces that form a forest.
+- **d = 5.** Λ is K₅ or C₅. For K₅, Γ = K₆ and we need ν = 2: the triples at x form a regular graph on 5 neighbours, which has two disjoint edges. For C₅, Γ is the icosahedron. The triples at x form a nonempty graph inside this 5-cycle, invariant under D, which is transitive on the 5 neighbours, so it is the whole 5-cycle. Hence all 20 faces are triples, and we need ν = 5; `check_minmax.py` prints five faces that form a forest.
 
 d = 1 cannot occur. From here on **d ≥ 6**, so **μ ≤ m/3**.
 
 ## 5. The min-max formula and the accounting identity
 
-**Theorem (Lovász 1980, matroid matching for graphic matroids; Schrijver, *Combinatorial Optimization*, Cor. 43.2c).**
+**Theorem (Lovász 1980, graphic case; see Szigeti, *On the graphic matroid parity problem*, J. Combin. Theory Ser. B, 2003, and Schrijver, *Combinatorial Optimization*, Cor. 43.2c).** This is the version for graphic matroids, where vertex partitions suffice. The version for general linear matroids minimises over subspaces instead.
 
     ν = min  v − |P| + Σᵢ ⌊ rᵢ / 2 ⌋
 
@@ -173,5 +175,5 @@ The Hamilton path count is what the forests give. It does not mean those graphs 
 
 ## 9. What is open
 
-- A Hamilton cycle when v is even for both choices. Forests cannot give it: parity leaves two cycles. When X is not bipartite, switching a further hexagon that is not part of a forest may still join the last two.
+- A Hamilton cycle when v is even for both choices and |bc|, |ac| ≥ 3. Forests cannot give it: parity leaves two cycles. When X is not bipartite, switching a further hexagon that is not part of a forest may still join the last two.
 - (ab)ᵏ = 1 with k ≥ 4. The same switching works, but the pieces then join k cycles at once, and there is no min-max formula of this kind for k ≥ 4.
