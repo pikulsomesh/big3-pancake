@@ -8,3 +8,5 @@ import HardCase.EdgeTransitive
 import HardCase.Modulus
 import HardCase.ModulusTwo
 import HardCase.ThreeByThree
+import HardCase.OneLarge
+import HardCase.TheoremE

@@ -38,7 +38,8 @@ def word (b c : G) (l : List (Fin 4)) (n : ℕ) : G :=
 
 /-- A word `a x₀ a x₁ ⋯ a xₙ₋₁` is good if `x` has values in `{b, c}` and no two consecutive `b`. -/
 def GoodWord (b c : G) (x : ℕ → G) (n : ℕ) : Prop :=
-  (∀ i < n, x i = b ∨ x i = c) ∧ ∀ i, i + 1 < n → x i = b → x (i + 1) = c
+  (∀ i < n, x i = b ∨ x i = c) ∧ (∀ i, i + 1 < n → x i = b → x (i + 1) = c) ∧
+    ∀ i, i + 5 < n → ∃ j ≤ 5, x (i + j) = b
 
 omit [Group G] in
 lemma word_letters (l : List (Fin 4)) (n : ℕ) : word b c l n = b ∨ word b c l n = c := by
@@ -67,6 +68,13 @@ lemma word_good (hbc : b ≠ c) (l : List (Fin 4)) (n : ℕ) (h : word b c l n =
         · exact h5 (Fin.ext (by simp; omega))
       · rintro (h | ⟨h5, h6⟩) <;> omega
     · exact absurd h.symm hbc
+
+omit [Group G] in
+lemma word_run (l : List (Fin 4)) (n : ℕ) : ∃ j ≤ 5, word b c l (n + j) = b := by
+  refine ⟨(6 - n % 6) % 6, by omega, ?_⟩
+  unfold word blockLetter
+  rw [show (n + (6 - n % 6) % 6) % 6 = 0 by omega]
+  simp
 
 lemma walk_word {l : List (Fin 4)} {q s : ℕ} (hq : q ≤ l.length) (hs : s ≤ 6)
     (h : 0 < s → q < l.length) : walk a (word b c l) (6 * q + s) =
@@ -338,7 +346,8 @@ lemma far (hbc : b ≠ c) {D : Subgroup G} {R : ℝ} (hno : NoShort b c a D R) {
     (hD : (walk a (word b c l) i)⁻¹ * walk a (word b c l) j ∈ D) :
     R < (j - i : ℕ) ∧ R < (6 * l.length - (j - i) : ℕ) := by
   have good : ∀ m n, GoodWord b c (fun i => word b c l (m + i)) n := fun m n =>
-    ⟨fun _ _ => word_letters l _, fun i _ => word_good hbc l (m + i)⟩
+    ⟨fun _ _ => word_letters l _, fun i _ => word_good hbc l (m + i), fun i _ => by
+      simpa only [add_assoc] using word_run l (m + i)⟩
   constructor
   · by_contra hR
     refine hno _ (j - i) (by omega) (not_lt.1 hR) (good i _) ?_
@@ -388,7 +397,8 @@ lemma exists_word (hbc : b ≠ c) {D : Subgroup G} (hD : Nat.card D ≤ 2 * Nat.
       simp only [walk, mul_one] at h3
       rw [← h3]
       exact hno _ _ (by omega) (by rw [hl]; push_cast; exact hk1R)
-        ⟨fun _ _ => word_letters l _, fun i _ => word_good hbc l i⟩
+        ⟨fun _ _ => word_letters l _, fun i _ => word_good hbc l i,
+      fun i _ => word_run l i⟩
     rw [h2] at h1
     have h3 : δ ^ k₁ ≤ δ ^ (k₁ - 1) := pow_le_pow_of_le_one hδ.le hδ1.le (Nat.sub_le _ _)
     calc (Nat.card D : ℝ) / Nat.card G₀ ≤ (2 * Nat.card (D ⊓ G₀ : Subgroup G) : ℝ) / Nat.card G₀ :=
