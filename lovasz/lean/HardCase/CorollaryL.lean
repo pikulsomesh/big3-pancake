@@ -141,8 +141,8 @@ involutions `a, b, c` with `(ab)³ = 1` and a bipartite Cayley graph, `v = |G/D|
 `D = ⟨b, c⟩`, and a point has `d ≥ 6` neighbours. Suppose the walk `(abac)ᵏ` visits `2k` different
 points, only the ring triples (those of `tⁱ`, `t = abac`) have more than one point on it, and every
 proper nonempty set `B` of the points outside it is crossed by at least `|bc|` triples. Then there is
-a Hamilton cycle. Lovász's formula for graphs is a hypothesis. -/
-theorem corollaryL (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G] [DecidableEq G]
+a Hamilton cycle. -/
+theorem corollaryL {G : Type u} [Group G] [Fintype G] [DecidableEq G]
     (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
@@ -163,7 +163,7 @@ theorem corollaryL (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G] [
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   obtain ⟨χ, L⟩ := exists_loop ha hb hc hab hac hbc hgen h3 hbip hv
   obtain ⟨H, hZe, hZ4, h1⟩ := loop_setup L rfl hd h2k hring hZ
-  obtain ⟨S, hS, hcard⟩ := theoremL hP H hd hv hZe hZ4 h1 h2
+  obtain ⟨S, hS, hcard⟩ := theoremL H hd hv hZe hZ4 h1 h2
   have hZc : (Z : Set (G ⧸ Subgroup.closure {b, c})) = loopPoints a b c _ := by
     ext p; simp [hZ]
   rw [hZc] at hS

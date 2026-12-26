@@ -123,10 +123,10 @@ lemma ker_flat {t : ι → F} (G : Gen α β t) {b : ι} {f g : W} (hf : Gd α �
   block_pr G hf (fun hn => exists_pr hn (iso α β G.1 b hf.1 hg))
     fun _ _ _ _ _ hA _ _ hx => pr_ker hA hf.1 hg hx
 
-/-- The critical case. -/
+/-- The critical case. The colours are the classes of `Rel`, which depends only on `α` and `β`. -/
 lemma critical
     (hJ : ∀ m : Dual F W, (∀ t, Opt α β t → ∀ f, form α β t f = 0 → m f = 0) → m = 0) :
-    ∃ (t : ι → F) (p : ι → ι),
+    ∃ (t : ι → F) (p : ι → ι), (∀ i j, p i = p j ↔ Rel α β i j) ∧
       2 * value α β (⊥ : Submodule F (Dual F W)) p + finrank F (LinearMap.ker (form α β t)) ≤ finrank F W := by
   classical
   obtain ⟨hO, t, G⟩ := gen_copen hJ
@@ -137,7 +137,7 @@ lemma critical
   have hpp : ∀ i j, Rel α β i j → p i = p j := fun i j h => by
     show (Quotient.mk q i).out = (Quotient.mk q j).out
     rw [Quotient.sound (s := q) h]
-  refine ⟨t, p, ?_⟩
+  refine ⟨t, p, fun i j => ⟨fun h => rel_eqv.trans (rel_eqv.symm (hp i)) (h ▸ hp j), hpp i j⟩, ?_⟩
   choose f hf using exists_gd G
   let A := form α β t
   let M : ι → Submodule F (Dual F W) := fun c =>
@@ -282,7 +282,7 @@ theorem exists_value [Infinite F] : ∀ (n : ℕ) (W : Type u) [AddCommGroup W] 
   | _ n ih =>
     intro W _ _ _ α β hn
     by_cases hJ : ∀ m : Dual F W, (∀ t, Opt α β t → ∀ f, form α β t f = 0 → m f = 0) → m = 0
-    · obtain ⟨t, p, h⟩ := critical hJ
+    · obtain ⟨t, p, -, h⟩ := critical hJ
       exact ⟨t, ⊥, p, h⟩
     push Not at hJ
     obtain ⟨k, hk, hk0⟩ := hJ

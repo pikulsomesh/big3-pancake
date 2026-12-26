@@ -3,7 +3,7 @@ import HardCase.Switch
 /-! The graph version of Lovász's 1980 matroid parity formula, as an explicit statement, and its
 normal form (`lovasz/PROOF.md`, section 5): blocks of parts, two of which share at most one part.
 
-The formula is **not proved here**. Theorems that need it take `GraphicParity` as a hypothesis. -/
+The formula is only stated here. It is proved in `Graphic/Main.lean` (`Graphic.graphicParity`). -/
 
 namespace HardCase
 
@@ -34,8 +34,7 @@ triples `{x, y, z}`:
 
 over partitions `P` of the points and partitions of the triples (given as a colouring `q`), where
 `rᵢ` is the rank of the triples of colour `i` after the parts of `P` are contracted. We state that
-some forest and some pair of partitions attain equality. This is a cited theorem and a hypothesis of
-the results that use it. -/
+some forest and some pair of partitions attain equality. The proof is `Graphic.graphicParity`. -/
 def GraphicParity : Prop :=
   ∀ (V T : Type u) [Finite V] [Fintype T] (τ : T → Finset V), (∀ t, (τ t).card = 3) →
     ∃ S : Finset T, IsForest τ S ∧ ∃ (P : Setoid V) (q : T → T),
