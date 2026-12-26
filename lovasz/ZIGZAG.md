@@ -1,6 +1,6 @@
 # One involution and one element of order s: the case left open by Glover and Marušič
 
-**Status.** A written proof with computer checks (section 8), by an AI session. A second AI session re-derived sections 2 to 7 and found no gap. It has not been checked by an independent mathematician. It relies on one published theorem, Lovász's matroid parity theorem (section 4), taken as given. The full Lovász conjecture remains open.
+**Status.** A written proof with computer checks (section 8), by an AI session. A second AI session re-derived sections 2 to 7 and found no gap. The theorem is also proved in Lean ([`lean/Zigzag`](lean/README.md#the-open-case-of-glover-and-marušič)), including the one published theorem used here, Lovász's matroid parity theorem (section 4). It has not been checked by an independent mathematician. The full Lovász conjecture remains open.
 
 ## 1. Result
 
@@ -152,4 +152,4 @@ The second session wrote its own program without reading this one. It walked Ham
 
 - It does not treat s ≡ 0 (mod 4) or s odd, where the published results already give a Hamilton cycle.
 - It does not settle the similar hard case for three involutions ([HARD_CASE.md](HARD_CASE.md)). The method may carry over: there the first candidate is a closed walk with as much symmetry as W has here.
-- Nothing here has been formalised.
+- The Lean proof covers the theorem of section 1. It does not cover the published results for the other cases, or the computer checks of section 8.
