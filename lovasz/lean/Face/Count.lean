@@ -914,16 +914,19 @@ lemma kinds {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∈ Q) (x : N.P →
 noncomputable def pp (N : Normal τ e o) (s : V) (Z : Finset V) : ℕ :=
   (univ.filter fun t => 2 ≤ nZ τ Z t ∧ ∃ x ∈ τ t, N.π x ≠ N.π s).card
 
-/-- The special part hosts few triples. -/
-lemma host : cQ N (N.π s) + ∑ Q ∈ (big N).filter (fun Q => N.π s ∈ Q), tQ N s Z Q + m * w * l ≤
-    m * w * sz N (N.π s) + pp N s Z := by
+omit H in
+/-- The special part hosts few triples. This holds for any set `Z`. -/
+lemma host' {M : ℕ} (h3' : ∀ t, (τ t).card = 3) (hdeg : ∀ x, (univ.filter fun t => x ∈ τ t).card = M)
+    (hl : Z.card = l) :
+    cQ N (N.π s) + ∑ Q ∈ (big N).filter (fun Q => N.π s ∈ Q), tQ N s Z Q + M * l ≤
+      M * sz N (N.π s) + pp N s Z := by
   have hsub : Z ⊆ univ.filter fun x => N.π x = N.π s := fun z hz => by simp [same z hz]
   have h1 : ∑ x ∈ (univ.filter fun x => N.π x = N.π s) \ Z, (univ.filter fun t => x ∈ τ t).card +
-      m * w * l = m * w * sz N (N.π s) := by
-    rw [sum_congr rfl fun x _ => H.deg' x, sum_const, smul_eq_mul, mul_comm _ (m * w), ← mul_add,
-      card_sdiff_of_subset hsub, H.cardZ, sz]
+      M * l = M * sz N (N.π s) := by
+    rw [sum_congr rfl fun x _ => hdeg x, sum_const, smul_eq_mul, mul_comm _ M, ← mul_add,
+      card_sdiff_of_subset hsub, hl, sz]
     have := card_le_card hsub
-    rw [H.cardZ] at this
+    rw [hl] at this
     rw [Nat.sub_add_cancel this]
   suffices cQ N (N.π s) + ∑ Q ∈ (big N).filter (fun Q => N.π s ∈ Q), tQ N s Z Q ≤
       ∑ x ∈ (univ.filter fun x => N.π x = N.π s) \ Z, (univ.filter fun t => x ∈ τ t).card +
@@ -964,7 +967,7 @@ lemma host : cQ N (N.π s) + ∑ Q ∈ (big N).filter (fun Q => N.π s ∈ Q), t
     obtain ⟨h4, x, hx, hx1, hx2⟩ := h3
     have h5 : 0 < ((τ t).filter fun x => N.π x = N.π s ∧ x ∉ Z).card :=
       card_pos.2 ⟨x, mem_filter.2 ⟨hx, hx1, hx2⟩⟩
-    have h6 := ct_one H.card3 N ((mem_im N).2 ⟨x, hx, hx1⟩) h4
+    have h6 := ct_one h3' N ((mem_im N).2 ⟨x, hx, hx1⟩) h4
     rw [ite_eq_right (by omega)]
     omega
   · rw [ite_eq_right h3]
@@ -976,10 +979,14 @@ lemma host : cQ N (N.π s) + ∑ Q ∈ (big N).filter (fun Q => N.π s ∈ Q), t
     · rw [ite_eq_left (show 2 ≤ nZ τ Z t ∧ ∃ x ∈ τ t, N.π x ≠ N.π s from ⟨h5, by
         by_contra hn
         push Not at hn
-        rw [ct, filter_true_of_mem hn, H.card3] at h4
+        rw [ct, filter_true_of_mem hn, h3'] at h4
         omega⟩)]
       omega
     · omega
+
+lemma host : cQ N (N.π s) + ∑ Q ∈ (big N).filter (fun Q => N.π s ∈ Q), tQ N s Z Q + m * w * l ≤
+    m * w * sz N (N.π s) + pp N s Z :=
+  host' N same H.card3 H.deg' H.cardZ
 
 /-- **The account.** -/
 lemma account (hcount : Fintype.card V + 4 + ∑ B ∈ N.𝓑, wt B.card ≤ 2 * Fintype.card N.P + l) :
