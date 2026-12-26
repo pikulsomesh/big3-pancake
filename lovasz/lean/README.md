@@ -205,6 +205,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `ShortRings` proves Lemmas 1 to 3 of [`../SHORT_RINGS.md`](../SHORT_RINGS.md) with nothing assumed. The conjecture there is stated as `ShortRings.ShortestRingConjecture`. It is **not proved**. What is proved is that it would give a Hamilton cycle (`ShortRings.hamiltonian_of_conjecture`). See [`ShortRings/README.md`](ShortRings/README.md).
 
+## Steps towards the forest (`ForestSteps`)
+
+`ForestSteps` proves all results of [`../FOREST_STEPS.md`](../FOREST_STEPS.md) with nothing assumed: Lemma K (the loop does not separate the surface when |ac| and |bc| are odd) and its Corollary, Lemmas M and N, and the Corollary that a loop that is short compared with the degree gives a Hamilton cycle (`ForestSteps.corollary_short`). See [`ForestSteps/README.md`](ForestSteps/README.md).
+
 ## Girth 3, 4 and longer cycles (`GirthOther`)
 
 `GirthOther` proves the results of [`../GIRTH_OTHER.md`](../GIRTH_OTHER.md): every connected cubic vertex-transitive graph of girth 4 has a Hamilton cycle (`GirthOther.hamiltonian_of_girth_four`, nothing assumed), and truncating a cubic graph does not change whether it has a Hamilton cycle or path. The Corollary for girth 4 or 6 assumes the published classification for girth 6. The guess for longer cycles is stated as `GirthOther.LongCycleConjecture` and is **not proved**. See [`GirthOther/README.md`](GirthOther/README.md).
