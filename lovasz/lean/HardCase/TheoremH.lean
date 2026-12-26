@@ -3,9 +3,7 @@ import HardCase.Cuts
 
 /-! The Proposition of section 3 and Theorem H of `lovasz/EVEN.md`, and Lemma 7 of
 `lovasz/UNIFORM.md`, for a group. The last two are cases of one statement, `contraction_eighth`.
-
-They rest on Lovász's formula for graphs, `GraphicParity`, which is a hypothesis here. Triples are
-counted once for each of the six elements of their hexagon, so "one unit", `m = |bc|` triples, is
+Triples are counted once for each of the six elements of their hexagon, so "one unit", `m = |bc|` triples, is
 `3 * Nat.card D`. -/
 
 namespace HardCase
@@ -183,7 +181,7 @@ end Pts
 
 /-- **The Proposition in section 3 of `EVEN.md`.** Let `v` and `|Z|` be even, `d ≥ 42`, and suppose
 (T), (K) and (M). After `Z` is contracted there are `(v - |Z|)/2` triples that join everything. -/
-theorem even_criterion (hP : GraphicParity.{u}) (H : Pts a b c D) (hd : 42 ≤ (nbrs a D).ncard)
+theorem even_criterion (H : Pts a b c D) (hd : 42 ≤ (nbrs a D).ncard)
     (hv : Even (Nat.card (G ⧸ D))) (hZ : Even Z.card) (hZ0 : Z.Nonempty) (hT : CondT a b D Z)
     (hK : CondK a b D Z) (hM : CondM a b D Z) :
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
@@ -196,7 +194,7 @@ theorem even_criterion (hP : GraphicParity.{u}) (H : Pts a b c D) (hd : 42 ≤ (
     obtain ⟨q, hq⟩ := card_pos.1 (by omega : 0 < ((tri a b D g).filter fun p => p ∈ Z).card)
     exact mem_filter.2 ⟨mem_univ _, h1, q, mem_filter.1 hq⟩
   obtain ⟨S, hS, hcard⟩ := (H.sysE (by omega) hv hZ hZ0 hT1 (fun p hp => by
-    have := hT p hp; omega) (fun B h1 h2 h3 => hK B h1 (by omega) (by omega)) hM).exists_forest hP
+    have := hT p hp; omega) (fun B h1 h2 h3 => hK B h1 (by omega) (by omega)) hM).exists_forest
   exact Pts.forest_back hZ0 hS hcard
 
 /-- The triples at a point `p` that meet a set `Z` without `p`. -/
@@ -271,7 +269,7 @@ lemma Pts.lemmaS (H : Pts a b c D) (hd : 32 ≤ (nbrs a D).ncard)
 /-- **The contraction lemma for short gadgets.** `v` is even and `Z` is any even set of at least
 four and at most `d/8` points. After `Z` is contracted there are `(v - |Z|)/2` triples that join
 everything. This contains Theorem H of `EVEN.md` and Lemma 7 of `UNIFORM.md`. -/
-theorem contraction_eighth (hP : GraphicParity.{u}) (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D)))
+theorem contraction_eighth (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D)))
     (hZ : Even Z.card) (hZ4 : 4 ≤ Z.card) (hZd : 8 * Z.card ≤ (nbrs a D).ncard) :
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
       2 * S.card + Z.card = Nat.card (G ⧸ D) := by
@@ -323,7 +321,7 @@ theorem contraction_eighth (hP : GraphicParity.{u}) (H : Pts a b c D) (hv : Even
       4 ≤ (univ.filter fun p => p ∉ B ∧ p ∉ Z).card →
       23 * (3 * Nat.card D) ≤ 10 * (univ.filter fun g => (∀ p ∈ tri a b D g, p ∉ Z) ∧
         (∃ p ∈ tri a b D g, p ∈ B) ∧ ∃ p ∈ tri a b D g, p ∉ B).card) ∧ CondM a b D Z by
-    obtain ⟨S, hS, hcard⟩ := (H.sysE (by omega) hv hZ hZ0 hT1 hT2 hs.1 hs.2).exists_forest hP
+    obtain ⟨S, hS, hcard⟩ := (H.sysE (by omega) hv hZ hZ0 hT1 hT2 hs.1 hs.2).exists_forest
     exact Pts.forest_back hZ0 hS hcard
   refine ⟨?_, ?_⟩
   · intro B hB h3 h3'
@@ -389,19 +387,19 @@ theorem contraction_eighth (hP : GraphicParity.{u}) (H : Pts a b c D) (hv : Even
 /-- **Theorem H** of `EVEN.md`: `v` is even, `d ≥ 48`, and `Z` is any even set of at least four and
 at most `d/12` points. After `Z` is contracted there are `(v - |Z|)/2` triples that join
 everything. -/
-theorem theoremH (hP : GraphicParity.{u}) (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D)))
+theorem theoremH (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D)))
     (hZ : Even Z.card) (hZ4 : 4 ≤ Z.card) (hZd : 12 * Z.card ≤ (nbrs a D).ncard) :
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
       2 * S.card + Z.card = Nat.card (G ⧸ D) :=
-  contraction_eighth hP H hv hZ hZ4 (by omega)
+  contraction_eighth H hv hZ hZ4 (by omega)
 
 /-- **Lemma 7** of `UNIFORM.md`: `v` is even, `Z` is any even set of `λ ≥ 4` points, and
 `d ≥ 2λ²`. After `Z` is contracted there are `(v - λ)/2` triples that join everything. -/
-theorem lemma7 (hP : GraphicParity.{u}) (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D)))
+theorem lemma7 (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D)))
     (hZ : Even Z.card) (hZ4 : 4 ≤ Z.card) (hZd : 2 * Z.card ^ 2 ≤ (nbrs a D).ncard) :
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
       2 * S.card + Z.card = Nat.card (G ⧸ D) :=
-  contraction_eighth hP H hv hZ hZ4 (by nlinarith)
+  contraction_eighth H hv hZ hZ4 (by nlinarith)
 
 end HardCase
 

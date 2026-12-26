@@ -903,8 +903,8 @@ lemma no_normalE (N : Normal τ) : False := by
 
 /-- **The Proposition in section 3 of `EVEN.md`** for an abstract system, with weaker
 conditions. -/
-theorem SysE.exists_forest (hP : GraphicParity.{u}) :
+theorem SysE.exists_forest :
     ∃ S : Finset T, IsForest τ S ∧ 2 * S.card + 1 = Fintype.card V :=
-  (forest_or_normal hP τ H.card3 H.odd).resolve_right fun ⟨N⟩ => no_normalE H N
+  (forest_or_normal Graphic.graphicParity τ H.card3 H.odd).resolve_right fun ⟨N⟩ => no_normalE H N
 
 end HardCase

@@ -2,7 +2,7 @@
 
 Machine-checked versions of the results behind the bipartite case of (ab)³ = 1. Work in progress: only what is listed under "Proved" is covered.
 
-## Proved, with nothing published assumed
+## Theorem J
 
 `theoremJ` and `corollaryJ1` in [`TheoremJ.lean`](TheoremJ.lean) are Theorem J and Corollary 1 of `lovasz/ONE_CYCLE.md`.
 
@@ -17,16 +17,15 @@ Machine-checked versions of the results behind the bipartite case of (ab)³ = 1.
 
 Corollary 2 of that file is in the next section.
 
-## Proved, assuming Lovász's formula for graphs
+## Proved, using Lovász's formula for graphs
 
-Lovász's 1980 min-max formula for forests of triples in a graph is not proved here. It is the proposition `GraphicParity` in [`Blocks.lean`](Blocks.lean), and each theorem below takes it as an open hypothesis `hP`. It is not an axiom, so it shows in the statement of every theorem that needs it.
+These use Lovász's 1980 min-max formula for forests of triples in a graph, stated as `GraphicParity` in [`Blocks.lean`](Blocks.lean). It is proved in [`Graphic/Main.lean`](../Graphic/Main.lean) (`Graphic.graphicParity`), so nothing published is assumed here either.
 
 | result | Lean | file |
 |---|---|---|
 | Theorem L of `lovasz/LOOP.md` | `theoremL` | [`TheoremL.lean`](TheoremL.lean) |
 | Theorem L⁺ of `lovasz/LOOP.md` | `theoremLplus` | [`TheoremL.lean`](TheoremL.lean) |
 | Corollary in section 2 of `lovasz/LOOP.md` | `corollaryL` | [`CorollaryL.lean`](CorollaryL.lean) |
-
 | Proposition in section 3 of `lovasz/EVEN.md` | `even_criterion` | [`TheoremH.lean`](TheoremH.lean) |
 | Theorem H of `lovasz/EVEN.md` | `theoremH` | [`TheoremH.lean`](TheoremH.lean) |
 | Corollary of Theorem H, parts 1 and 2 | `corollaryH`, `corollaryH_words` | [`ShortWords.lean`](ShortWords.lean) |
@@ -56,7 +55,7 @@ The statements, and the definitions they use. The rest is mathlib's own.
 | `tri` | `Triples.lean` | the triple gD, gaD, gbaD |
 | `nbrs` | `Triples.lean` | the points next to the point D; their number is d |
 | `outGraph`, `Z1`, `Z2` | `TheoremL.lean` | points outside Z joined by common triples; conditions (Z1) and (Z2) |
-| `joinS`, `classes`, `IsForest`, `GraphicParity` | `Blocks.lean` | Lovász's formula, the assumption |
+| `joinS`, `classes`, `IsForest`, `GraphicParity` | `Blocks.lean` | the statement of Lovász's formula |
 | `CondT`, `CondK`, `CondM` | `TheoremH.lean` | conditions (T), (K) and (M) of `EVEN.md` |
 | `walk`, `ShortWalk`, `walkPoints` | `Gadget.lean` | the closed walk a x₁ a x₂ ⋯ a x_r and its points |
 | `overlap` | `ShortWords.lean` | μ = \|D ∩ aDa\| |

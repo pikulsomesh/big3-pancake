@@ -3,9 +3,7 @@ import HardCase.Gadget
 import PathTheorem.NonBipartite
 
 /-! Hamilton cycles from short closed walks: the Corollary of Theorem H (`lovasz/EVEN.md`),
-Theorem F (`lovasz/UNIFORM.md`) and Corollary 2 of `lovasz/ONE_CYCLE.md`.
-
-They rest on Lovász's formula for graphs, `GraphicParity`, which is a hypothesis here. The number
+Theorem F (`lovasz/UNIFORM.md`) and Corollary 2 of `lovasz/ONE_CYCLE.md`. The number
 `d` of neighbours of a point is `(nbrs a D).ncard` with `D = ⟨b, c⟩`; `degree_eq` shows
 `dμ = 2|bc|` with `μ = |D ∩ aDa|`. -/
 
@@ -61,7 +59,7 @@ lemma cycle_of_odd [Fintype G] [DecidableEq G] (I : Invs a b c)
 
 /-- **Hamilton cycles from short words.** `a x₁ a x₂ ⋯ a x_r = 1` with every `xᵢ ∈ {b, c}`,
 `r ≥ 4` even and at most `d/8`, and the `r` points on the walk are different. -/
-theorem short_walk_cycle (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
+theorem short_walk_cycle {G : Type u} [Group G] [Fintype G]
     [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -78,13 +76,13 @@ theorem short_walk_cycle (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintyp
     ⟨⟨I.a2, I.b2, braid, Subgroup.subset_closure (by simp)⟩, I.c2, rfl, hgen,
       notMem_of_degree (by omega)⟩
   have hcard := W.card_points
-  obtain ⟨S, hS, hS'⟩ := contraction_eighth hP H hv (Z := walkPoints a _ r x) (by rwa [hcard])
+  obtain ⟨S, hS, hS'⟩ := contraction_eighth H hv (Z := walkPoints a _ r x) (by rwa [hcard])
     (by rwa [hcard]) (by rwa [hcard])
   exact W.hamiltonian (by omega) I braid hS hS'
 
 /-- **Theorem F** of `UNIFORM.md`. `a x₁ a x₂ ⋯ a x_r = 1` with every `xᵢ ∈ {b, c}`, `r ≥ 4` even,
 the `r` points on the walk are different, and `d ≥ 2r²`. There is no condition on `D ∩ aDa`. -/
-theorem theoremF (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
+theorem theoremF {G : Type u} [Group G] [Fintype G]
     [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -92,10 +90,10 @@ theorem theoremF (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
     (r : ℕ) (x : ℕ → G) (W : ShortWalk a b c (Subgroup.closure {b, c}) r x)
     (hr : Even r) (hr4 : 4 ≤ r) (hd : 2 * r ^ 2 ≤ (nbrs a (Subgroup.closure {b, c})).ncard) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
-  short_walk_cycle hP a b c ha hb hc hab hac hbc hgen h3 r x W hr hr4 (by nlinarith)
+  short_walk_cycle a b c ha hb hc hab hac hbc hgen h3 r x W hr hr4 (by nlinarith)
 
 /-- **Corollary of Theorem H, part 2** (`EVEN.md`): the same with `r ≤ d/12`. -/
-theorem corollaryH_words (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
+theorem corollaryH_words {G : Type u} [Group G] [Fintype G]
     [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -103,7 +101,7 @@ theorem corollaryH_words (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintyp
     (r : ℕ) (x : ℕ → G) (W : ShortWalk a b c (Subgroup.closure {b, c}) r x)
     (hr : Even r) (hr4 : 4 ≤ r) (hd : 12 * r ≤ (nbrs a (Subgroup.closure {b, c})).ncard) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
-  short_walk_cycle hP a b c ha hb hc hab hac hbc hgen h3 r x W hr hr4 (by omega)
+  short_walk_cycle a b c ha hb hc hab hac hbc hgen h3 r x W hr hr4 (by omega)
 
 lemma walk_const (y : G) (n : ℕ) : walk a (fun _ => y) n = (a * y) ^ n := by
   induction n with
@@ -158,7 +156,7 @@ lemma shortWalk_ac (I : Invs a b c)
 
 /-- **Corollary of Theorem H, part 1** (`EVEN.md`): `l = |ac|` is even, `4 ≤ l ≤ d/12`, and
 `⟨b, c⟩ ∩ ⟨a, c⟩ = ⟨c⟩`. -/
-theorem corollaryH (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
+theorem corollaryH {G : Type u} [Group G] [Fintype G]
     [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -167,13 +165,13 @@ theorem corollaryH (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
     (hd : 12 * orderOf (a * c) ≤ (nbrs a (Subgroup.closure {b, c})).ncard)
     (hD : Subgroup.closure {b, c} ⊓ Subgroup.closure {a, c} = Subgroup.zpowers c) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
-  corollaryH_words hP a b c ha hb hc hab hac hbc hgen h3 _ _
+  corollaryH_words a b c ha hb hc hab hac hbc hgen h3 _ _
     (shortWalk_ac (PathTheorem.invs_of_order ha hb hc hab hac hbc) hD) hl hl4 hd
 
 /-- **Corollary 2** of `ONE_CYCLE.md`. Let `|ac|` be odd, `k = |abac|`, `m = |bc|`,
 `μ = |D ∩ aDa|` and `h = |⟨bc⟩ ∩ ⟨abac⟩|`. There is a Hamilton cycle if `(k/h)² ≤ m/4μ` or
 `k/h ≤ m/12μ`. -/
-theorem corollaryJ2 (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
+theorem corollaryJ2 {G : Type u} [Group G] [Fintype G]
     [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -236,7 +234,7 @@ theorem corollaryJ2 (hP : GraphicParity.{u}) {G : Type u} [Group G] [Fintype G]
   have H : Pts a b c (Subgroup.closure {b, c}) :=
     ⟨⟨I.a2, I.b2, braid, Subgroup.subset_closure (by simp)⟩, I.c2, rfl, hgen,
       notMem_of_degree (by omega)⟩
-  obtain ⟨S, hS, hS'⟩ := contraction_eighth hP H hv (Z := Z) ⟨q, by omega⟩ (by omega) hd
+  obtain ⟨S, hS, hS'⟩ := contraction_eighth H hv (Z := Z) ⟨q, by omega⟩ (by omega) hd
   rw [hZc] at hS
   rw [← Set.ncard_coe_finset Z, hZc] at hS'
   exact corollaryJ1 a b c ha hb hc hab hac hbc hgen h3 hbip hv hl S hS hS'

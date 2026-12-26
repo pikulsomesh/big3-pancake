@@ -2,9 +2,7 @@ import HardCase.Triples
 import HardCase.Criterion
 import HardCase.TheoremJ
 
-/-! Theorems L and L⁺ of `lovasz/LOOP.md` and the Corollary of section 2.
-
-They rest on Lovász's formula for graphs, `GraphicParity`, which is a hypothesis here. -/
+/-! Theorems L and L⁺ of `lovasz/LOOP.md` and the Corollary of section 2. -/
 
 namespace HardCase
 
@@ -263,7 +261,7 @@ end Pts
 has exactly two points in it, the points outside `Z` form fewer than `d` components, all even, and
 (Z2) holds for every `B` that is not a union of components. Then `(v - |Z|)/2` triples join
 everything after `Z` is contracted. -/
-theorem theoremLplus (hP : GraphicParity.{u}) (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
+theorem theoremLplus (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
     (hv : Even (Nat.card (G ⧸ D))) {Z : Finset (G ⧸ D)} (hZ : Even Z.card) (hZ4 : 4 ≤ Z.card)
     (h1 : Z1 a b D Z)
     (hfew : Nat.card (outGraph a b D Z).ConnectedComponent < (nbrs a D).ncard)
@@ -273,7 +271,7 @@ theorem theoremLplus (hP : GraphicParity.{u}) (H : Pts a b c D) (hd : 6 ≤ (nbr
       Z2 a b D Z B) :
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
       2 * S.card + Z.card = Nat.card (G ⧸ D) := by
-  obtain ⟨S, hS, hcard⟩ := (H.sys hd hv hZ hZ4 h1 hfew heven h2).exists_forest hP
+  obtain ⟨S, hS, hcard⟩ := (H.sys hd hv hZ hZ4 h1 hfew heven h2).exists_forest
   have hZ0 : Z.Nonempty := card_pos.1 (by omega)
   refine ⟨S.image Subtype.val, Pts.joinsAll hZ0 ?_, ?_⟩
   · rw [IsForest, Nat.card_eq_fintype_card] at hS
@@ -286,7 +284,7 @@ theorem theoremLplus (hP : GraphicParity.{u}) (H : Pts a b c D) (hd : 6 ≤ (nbr
     omega
 
 /-- **Theorem L** of `LOOP.md`, for a group. -/
-theorem theoremL (hP : GraphicParity.{u}) (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
+theorem theoremL (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)
     (hv : Even (Nat.card (G ⧸ D))) {Z : Finset (G ⧸ D)} (hZ : Even Z.card) (hZ4 : 4 ≤ Z.card)
     (h1 : Z1 a b D Z)
     (h2 : ∀ B : Finset (G ⧸ D), Disjoint B Z → B.Nonempty → (∃ p, p ∉ B ∧ p ∉ Z) → Z2 a b D Z B) :
@@ -309,7 +307,7 @@ theorem theoremL (hP : GraphicParity.{u}) (H : Pts a b c D) (hd : 6 ≤ (nbrs a 
     intro h
     have h' : p = q := congrArg Subtype.val h
     exact hqB (h' ▸ hpB)
-  refine theoremLplus hP H hd hv hZ hZ4 h1 ?_ ?_ ?_
+  refine theoremLplus H hd hv hZ hZ4 h1 ?_ ?_ ?_
   · have := hcon.subsingleton_connectedComponent
     have : Nat.card (outGraph a b D Z).ConnectedComponent ≤ 1 :=
       Finite.card_le_one_iff_subsingleton.2 this

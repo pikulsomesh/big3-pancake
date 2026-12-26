@@ -102,7 +102,7 @@ theorem Graphic.graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T →
 
 In words: for finitely many triples of points, the largest forest of triples has size min |V| − |P| + Σᵢ ⌊rᵢ / 2⌋, over partitions P of the points and colourings of the triples, where rᵢ is the drop in the number of parts when the triples of colour i are added to P.
 
-`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) take as the hypothesis `hP`. Putting it in removes that hypothesis.
+`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) use.
 
 **What to read to trust it.** The statement, and three definitions in `HardCase/Blocks.lean`: `joinS`, `classes` and `IsForest`.
 
