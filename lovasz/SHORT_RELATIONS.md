@@ -1,6 +1,6 @@
 # Groups with (ab)³ = 1 and a very short extra relation
 
-**Status.** Written by an AI session, 26 December 2026. Theorems 1 to 3 are checked in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived Theorems 1 to 3, the table and the twins argument and found no gap; it did not rerun the computer tests of sections 4 and 5. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
+**Status.** Written by an AI session, 26 December 2026. Theorems 1 to 3 are checked in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived the table, the twins argument, Lemma E and Theorems 1 to 3 and found no gap; it did not rerun the computer tests. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
 
 ## 1. The question
 
@@ -54,26 +54,33 @@ So the length of the loop in G does not matter, only its length q in the quotien
 
 The *degree* below is the number of points next to a given point in the quotient G/Z.
 
-**Theorem 2 (family 1).** *Let t invert v, that is, (abac)² commutes with ab. If G/⟨(abac)²⟩ has an even number of points, or degree at least 64, X has a Hamilton cycle.*
+**Theorem 2 (family 1).** *Let t invert v, that is, (abac)² commutes with ab. Then X has a Hamilton cycle.*
 
-**Theorem 3 (family 2).** *Let t commute with v. Then (abac)⁴ commutes with ab. If G/⟨(abac)⁴⟩ has degree at least 128, or degree at least 64 and an even number of points, X has a Hamilton cycle.*
+**Theorem 3 (family 2).** *Let t commute with v. Then (abac)⁴ commutes with ab. If G/⟨(abac)⁴⟩ has degree at least 64, X has a Hamilton cycle.*
 
-*Proof.* If X is not bipartite, or its number of points is odd, use [NONBIPARTITE.md](NONBIPARTITE.md) and PROOF.md. Put s = ctc, so T² = ts.
+**Lemma E.** *Let q be even and let T^q commute with ab. If G has an even number of points, so has G/⟨T^q⟩.*
 
-*Family 1, q = 2.* Both t and s invert u, so T² commutes with u. In G/Z we have T² = 1, which is the setting of Theorem D. If the number of points is even, the loop has 4 different points, and the proof of Theorem D gives the forest for every degree.
+*Proof.* Put z = T^q and D = ⟨b, c⟩, and work modulo ⟨z²⟩, where z is a central involution or trivial. Suppose G/⟨z⟩ has an odd number w of points. If z ∈ D modulo ⟨z²⟩, some odd power of z lies in D, so every point of G/⟨z⟩ has an odd number of lifts to G, and G has an odd number of points. Otherwise z moves every point of G/⟨z²⟩, and there are 2w points. So z acts on them as a product of w transpositions, an odd permutation. But z is the square of T^{q/2}, so it acts as an even permutation, a contradiction. ∎
+
+*Proof of Theorems 2 and 3.* If X is not bipartite, or its number of points is odd, use [NONBIPARTITE.md](NONBIPARTITE.md) and PROOF.md. Otherwise the number of points of G/Z is even by Lemma E. Put s = ctc, so T² = ts.
+
+*Family 1, q = 2.* Both t and s invert u, so T² commutes with u. In G/Z we have T² = 1, which is the setting of Theorem D. The loop has 4 different points, and the proof of Theorem D gives the forest for every degree.
 
 *Family 2, q = 4.* Here t inverts u and s commutes with it. So T² inverts u, and T⁴ commutes with u. In G/Z, T² commutes with t and c, and it exchanges a and b.
 
 - T² ∉ ⟨b, c⟩: otherwise a = T²bT⁻² is there too.
 - aT²a ∉ ⟨b, c⟩: we have aT²a = abT², which conjugates c to abcba. So otherwise abcba ∈ ⟨b, c⟩, and T² = b·(abcba)·b·c as well.
 
-If q does not divide i, some power of Tⁱ is T². So the loop has 8 different points. For an even number of points and degree ≥ 64 = 8·8 the forest exists by Theorem H of [EVEN.md](EVEN.md), in the sharper form of its Lean version.
-
-*An odd number of points in G/Z.* Take 2q in place of q. As G has an even number of points and G/⟨T^q⟩ an odd number, T^q is not in ⟨b, c⟩ modulo ⟨T^{2q}⟩. It is a central involution there, so the points come in pairs and their number is even. If 2q does not divide i, some power of Tⁱ is T^q. So the loop has 4q different points, 8 or 16, and degree ≥ 32q is enough. ∎
+If q does not divide i, some power of Tⁱ is T². So the loop has 8 different points. For degree ≥ 64 = 8·8 the forest exists by Theorem H of [EVEN.md](EVEN.md), in the sharper form of its Lean version. ∎
 
 *The families are not empty at large degree.* For family 2 take U = (⟨u⟩ ∗ ⟨v⟩) ⋊ ⟨t, c⟩ with T⁴ = 1. There (bc)⁴ is a commutator of u^{±1} and v^{±1}, so bc has infinite order. U is virtually free, so its finitely generated subgroups can be separated by finite quotients, and these reach every degree. This remark is not in Lean.
 
-**What is left.** Family 1 with an odd number of points in the quotient and degree < 64; family 2 with degree < 64, or with an odd number of points and degree < 128. The forest existed in all 97 cases we tested (83 in family 1, 14 in family 2, quotient degree from 3 to 30, |G| ≤ 12,000; `check_short_loops.cpp`, which takes 2q when the quotient by T^q has an odd number of points). So we expect no exceptions, but there is no proof.
+**What is left.** Family 2 with degree < 64. The forest existed in all cases we tested there (quotient degree from 6 to 12, G of order up to 12,000; `check_short_loops.cpp`). So we expect no exceptions, but there is no proof.
+
+*A lead for the small degrees (by hand, not in Lean).* Work in G/⟨T⁴⟩. There s = ctc commutes with a and b, because it commutes with u and with t. Conjugating "s commutes with b" by c and then by b shows that bcbcb commutes with a. So a, b and c′ = cbc satisfy (abac′)² = 1, the relation of Theorem D, and the triples around a point are glued along common pairs of points.
+
+- If bc has odd order, c lies in ⟨b, cbc⟩, so a, b, c′ generate the whole quotient and the points are the same as those of Theorem D. The counting in [SHORT_PROOF.md](SHORT_PROOF.md) should then carry over to the loop with 8 points once the degree is at least 13. The odd degrees below that need separate arguments.
+- If bc has even order, the triples at a point split into two rounds, and a, b, c′ may generate a much smaller group (S₄ if bc has order 6). Then functions that are affine on triples can have a different slope on each round, and the counting breaks. This is the real gap.
 
 ## 5. Family 3, open
 

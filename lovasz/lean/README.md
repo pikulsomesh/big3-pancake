@@ -203,7 +203,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## A power of abac that commutes with ab (`ShortRel`)
 
-`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, or commutes with it, outside small point degrees. See [`ShortRel/README.md`](ShortRel/README.md).
+`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, and when aba commutes with c(ab)c and a certain point degree is at least 64. See [`ShortRel/README.md`](ShortRel/README.md).
 
 ## Shortest rings (`ShortRings`)
 
@@ -322,7 +322,7 @@ theorem TwoPower.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
 
-Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** a conjecture, `TwoPower.OctagonConjecture`; it is not proved and nothing uses it.
+Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** two conjectures, `TwoPower.OctagonConjecture` and `TwoPower.LinearOctagonConjecture`; they are not proved and nothing uses them.
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
@@ -433,6 +433,10 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 | `TwoGen/Sign.lean` | a subgroup of index 2 without b | 6 |
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
+
+## Both orders fixed (`SmallOrders`)
+
+`SmallOrders` proves Theorem S of [`../SMALL_ORDERS.md`](../SMALL_ORDERS.md) by a different and shorter argument, and for smaller orders than the page: three fixed reflections with angles π/3, π/m, π/l, reduced modulo primes of degree one, give a Hamilton cycle for all but finitely many primes. For finite m, l ≥ 4 nothing is assumed (`SmallOrders.theoremS_finite`). For l = ∞ the theorem of Salehi Golsefidy and Varjú is an explicit hypothesis (`SmallOrders.theoremS_infinite`). See [`SmallOrders/README.md`](SmallOrders/README.md).
 
 ## Lifting through a normal subgroup
 
