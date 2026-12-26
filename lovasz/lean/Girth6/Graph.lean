@@ -6,6 +6,8 @@ open Finset SimpleGraph
 
 namespace Girth6
 
+universe u
+
 variable {V : Type*}
 
 /-- Every vertex lies on exactly one 6-cycle: there is a closed walk of length 6 that is a cycle,
@@ -34,9 +36,14 @@ lemma Concl.of_iso {V W : Type*} [DecidableEq V] [DecidableEq W] {X : SimpleGrap
   · obtain ⟨a, b, p, hp⟩ := h.path
     exact ⟨_, _, p.map e.toHom, (Walk.isHamiltonian_map hb).2 hp⟩
 
-theorem oneHexagon [Fintype V] [DecidableEq V] (X : SimpleGraph V) (hconn : X.Connected)
-    (hcubic : ∀ v, (X.neighborSet v).ncard = 3) (htrans : ∀ u v, ∃ φ : X ≃g X, φ u = v)
-    (hhex : OneHexagon X) : Concl X := by
+/-- The edges that lie on 6-cycles. -/
+def sixEdges (X : SimpleGraph V) : Set (Sym2 V) :=
+  {e | ∃ v, ∃ w : X.Walk v v, w.IsCycle ∧ w.length = 6 ∧ e ∈ w.edges}
+
+/-- Label the vertices by pairs (hexagon, position). -/
+theorem OneHexagon.exists_labels {V : Type u} [Finite V] {X : SimpleGraph V} (hhex : OneHexagon X) :
+    ∃ (H : Type u) (_ : Fintype H) (_ : DecidableEq H) (ee : H × Fin 6 ≃ V),
+      ∀ x y, nb x y ↔ s(ee x, ee y) ∈ sixEdges X := by
   classical
   choose w hw hl hu using hhex
   let HE : V → Set (Sym2 V) := fun v => {e | e ∈ (w v).edges}
@@ -119,39 +126,75 @@ theorem oneHexagon [Fintype V] [DecidableEq V] (X : SimpleGraph V) (hconn : X.Co
       · have a' := hinj a; have b' := hinj b
         simp only [Prod.mk.injEq] at a' b'
         exact ⟨a'.1, Or.inr (by rw [← b'.2, ← a'.2])⟩
-  -- automorphisms preserve the hexagon edges
-  have haut : ∀ (φ : X ≃g X) x y, s(x, y) ∈ HE x → s(φ x, φ y) ∈ HE (φ x) := by
-    intro φ x y h
-    rw [← huniq (φ x) ((w x).map φ.toHom) ((hw x).map φ.injective) (by rw [Walk.length_map, hl]),
-      Walk.edges_map]
-    exact List.mem_map.2 ⟨_, h, rfl⟩
+  refine ⟨H, inferInstance, inferInstance, ee, fun x y => (hnb x y).trans ?_⟩
+  constructor
+  · intro h
+    exact ⟨_, w (pos x), hw _, hl _, h⟩
+  · rintro ⟨v, w', h1, h2, h3⟩
+    replace h3 : s(pos x, pos y) ∈ w'.edges := h3
+    have h4 := Walk.fst_mem_support_of_mem_edges _ h3
+    rw [← huniq (pos x) (w'.rotate (pos x) h4) (h1.rotate h4) (by rw [Walk.length_rotate, h2])]
+    exact (Walk.rotate_edges _ _ h4).mem_iff.2 h3
+
+/-- Automorphisms preserve the hexagon edges. -/
+lemma sixEdges_map {X : SimpleGraph V} (φ : X ≃g X) (x y : V) :
+    s(φ x, φ y) ∈ sixEdges X ↔ s(x, y) ∈ sixEdges X := by
+  have key : ∀ (φ : X ≃g X) x y, s(x, y) ∈ sixEdges X → s(φ x, φ y) ∈ sixEdges X := by
+    rintro φ x y ⟨v, w, h1, h2, h3⟩
+    refine ⟨φ v, w.map φ.toHom, h1.map φ.injective, by rw [Walk.length_map, h2], ?_⟩
+    rw [Walk.edges_map]
+    exact List.mem_map.2 ⟨_, h3, rfl⟩
+  refine ⟨fun h => ?_, key φ x y⟩
+  have := key φ.symm _ _ h
+  simpa using this
+
+lemma sixEdges_adj {X : SimpleGraph V} {x y : V} (h : s(x, y) ∈ sixEdges X) : X.Adj x y := by
+  obtain ⟨v, w, -, -, h3⟩ := h
+  exact Walk.edges_subset_edgeSet _ h3
+
+/-- The system of hexagons and links of a graph with one hexagon at each vertex. -/
+theorem OneHexagon.exists_good {V : Type u} [Finite V] {X : SimpleGraph V} (hconn : X.Connected)
+    (hcubic : ∀ v, (X.neighborSet v).ncard = 3) (htrans : ∀ u v, ∃ φ : X ≃g X, φ u = v)
+    (hhex : OneHexagon X) :
+    ∃ (H : Type u) (_ : Fintype H) (_ : DecidableEq H) (ee : H × Fin 6 ≃ V)
+      (τ : H × Fin 6 → H × Fin 6), Good τ ∧
+      (∀ x y, (X.comap ee).Adj x y ↔ y = τ x ∨ nb x y) ∧ (∀ x, ¬ nb x (τ x)) ∧
+      ∀ x y, nb x y ↔ s(ee x, ee y) ∈ sixEdges X := by
+  obtain ⟨H, i1, i2, ee, hnb⟩ := hhex.exists_labels
   let X' : SimpleGraph (H × Fin 6) := X.comap ee
   let iso : X' ≃g X := SimpleGraph.Iso.comap ee X
-  refine Concl.of_iso iso (from_nb X' ?_ ?_ ?_ ?_)
-  · exact iso.connected_iff.2 hconn
-  · intro x y hxy
-    exact Walk.edges_subset_edgeSet _ ((hnb x y).1 hxy)
-  · intro x
-    rw [← hcubic (ee x), ← Set.ncard_image_of_injective _ ee.injective]
-    congr 1
-    ext y
-    constructor
-    · rintro ⟨z, hz, rfl⟩; exact hz
-    · intro hy
-      refine ⟨ee.symm y, ?_, ee.apply_symm_apply y⟩
-      change X.Adj (ee x) (ee (ee.symm y))
-      rw [ee.apply_symm_apply]; exact hy
-  · intro x y
-    obtain ⟨φ, hφ⟩ := htrans (ee x) (ee y)
-    let ψ : X' ≃g X' := (iso.trans φ).trans iso.symm
-    have hψ : ∀ a, ee (ψ a) = φ (ee a) := fun a => ee.apply_symm_apply _
-    refine ⟨ψ, ee.injective ((hψ x).trans hφ), fun a b => ?_⟩
-    rw [hnb, hnb]
-    change s(ee a, ee b) ∈ HE (ee a) ↔ s(ee (ψ a), ee (ψ b)) ∈ HE (ee (ψ a))
-    rw [hψ, hψ]
-    refine ⟨haut φ _ _, fun h => ?_⟩
-    have := haut φ.symm _ _ h
-    simpa using this
+  have key : ∃ τ, Good τ ∧ (∀ x y, X'.Adj x y ↔ y = τ x ∨ nb x y) ∧ ∀ x, ¬ nb x (τ x) := by
+    refine Girth6.exists_good X' ?_ ?_ ?_ ?_
+    · exact iso.connected_iff.2 hconn
+    · intro x y hxy
+      exact (sixEdges_adj ((hnb x y).1 hxy) : X.Adj (ee x) (ee y))
+    · intro x
+      rw [← hcubic (ee x), ← Set.ncard_image_of_injective _ ee.injective]
+      congr 1
+      ext y
+      constructor
+      · rintro ⟨z, hz, rfl⟩; exact hz
+      · intro hy
+        refine ⟨ee.symm y, ?_, ee.apply_symm_apply y⟩
+        change X.Adj (ee x) (ee (ee.symm y))
+        rw [ee.apply_symm_apply]; exact hy
+    · intro x y
+      obtain ⟨φ, hφ⟩ := htrans (ee x) (ee y)
+      let ψ : X' ≃g X' := (iso.trans φ).trans iso.symm
+      have hψ : ∀ a, ee (ψ a) = φ (ee a) := fun a => ee.apply_symm_apply _
+      refine ⟨ψ, ee.injective ((hψ x).trans hφ), fun a b => ?_⟩
+      rw [hnb, hnb]
+      change _ ↔ s(ee (ψ a), ee (ψ b)) ∈ sixEdges X
+      rw [hψ, hψ, sixEdges_map]
+  obtain ⟨τ, G, hadj, hn⟩ := key
+  exact ⟨H, i1, i2, ee, τ, G, hadj, hn, hnb⟩
+
+theorem oneHexagon [Fintype V] [DecidableEq V] (X : SimpleGraph V) (hconn : X.Connected)
+    (hcubic : ∀ v, (X.neighborSet v).ncard = 3) (htrans : ∀ u v, ∃ φ : X ≃g X, φ u = v)
+    (hhex : OneHexagon X) : Concl X := by
+  obtain ⟨H, _, _, ee, τ, G, hadj, hn, -⟩ := OneHexagon.exists_good hconn hcubic htrans hhex
+  let iso : X.comap ee ≃g X := SimpleGraph.Iso.comap ee X
+  exact Concl.of_iso iso (core _ (iso.connected_iff.2 hconn) G hadj hn)
 
 /-- Cubic connected vertex-transitive graph, every vertex on exactly one 6-cycle, not bipartite:
 there is a Hamilton cycle. -/
