@@ -83,6 +83,7 @@ Results of `lovasz/WIDER.md`.
 | Theorem W2, "all but finitely many q" | `W2.hamilton` | [`Modulus.lean`](Modulus.lean) | `BourgainVarju` |
 | Theorem W2, the group and the orders for s = 2 and q prime to 6 | `W2.remark` | [`ModulusTwo.lean`](ModulusTwo.lean) | nothing |
 | Theorem W3 | `W3.hamilton` | [`ThreeByThree.lean`](ThreeByThree.lean) | `BourgainVarju` |
+| Theorem W4 | `W4.almost_all`, `W4.involutions_card` | [`AlmostAll.lean`](AlmostAll.lean) | `W4.BeckerBreuillard`, `W4.Dickson` |
 
 `BourgainVarju` in [`Dense.lean`](Dense.lean) is Theorem 1 of Bourgain and Varjú, [Expansion in SL_d(ℤ/qℤ), q arbitrary](https://arxiv.org/abs/1006.3365), written with the definitions `ZariskiDense`, `red` and `CayExpands`. To trust Theorems W2 and W3, compare this definition with the paper.
 
@@ -96,7 +97,21 @@ What differs from the text:
 - For W3 only \|D ∩ aDa\| ≤ 2 is shown, which is enough. The text shows that it is 1.
 - "Hard case" is stated as: a, b and c have determinant −1, so X is bipartite. That 4 divides \|G\| is not stated in Lean.
 
-Not covered yet: Theorem W4.
+### Theorem W4
+
+`W4.almost_all`: F is a finite field with q elements, of characteristic not 2 or 3, and a, b are distinct involutions of PGL(2, q) with (ab)³ = 1. The involutions c for which ⟨a, b, c⟩ is not PSL(2, q) or PGL(2, q), or the graph has no Hamilton cycle, number at most K·q^(3/2+ε), and at most K·q^(1+ε) if q is prime. K depends only on ε. `W4.involutions_card` shows that there are q² involutions, so almost all of them work.
+
+Two published results are assumed, both stated in [`FineChoice.lean`](FineChoice.lean):
+
+- `BeckerBreuillard` is Theorem 1.2 of Becker and Breuillard, [Uniform expansion in finite groups of Lie type](https://arxiv.org/abs/2608.00755), for PSL₂. **This is a 2026 preprint.** It was compared with the paper only through a page-reading tool.
+- `Dickson` is Dickson's classical list of subgroups of PSL(2, q), in the weak form that the text uses. It was not compared with a printed source.
+
+What differs from the text:
+
+- The text uses Bourgain and Gamburd for prime q. Here Becker and Breuillard's theorem covers prime q too, so the free group of Lemma W6 and the girth are not needed. The price is that the result for prime q also rests on the preprint.
+- Lemma W8 is replaced by a simpler argument ([`NilPoint.lean`](NilPoint.lean)): each condition on c is a polynomial condition, and it fails when c is replaced by a nilpotent matrix v·w with v outside the eigenlines of a, b, ab and aba. So it holds for few c, by the lemma of Schwartz and Zippel ([`FewBad.lean`](FewBad.lean)). Lemma W8 itself was not checked.
+- The step from expansion of a pair in PSL(2, q) to the four blocks in PSL(2, q) or PGL(2, q) is `expands_of_pair` in [`PairGap.lean`](PairGap.lean).
+- That a fixed share of the c gives the hard case is only an experiment in the text, and is not stated here.
 
 ## One large order
 
@@ -156,6 +171,9 @@ The statements, and the definitions they use. The rest is mathlib's own.
 | `SalehiVarju` | `MirrorsDense.lean` | the published theorem |
 | `Ham` | `OneLarge.lean` | the reductions of a, b, c at a prime satisfy `HamCay` |
 | `ThmE.Good`, `ThmE.StrongApproximation` | `TheoremE.lean` | the matrices of Theorem E satisfy `HamCay` mod p; the published theorem |
+| `PairExpands` | `PairGap.lean` | expansion of a pair of generators, as in the paper of Becker and Breuillard |
+| `W4.BeckerBreuillard`, `W4.Dickson`, `W4.inc` | `FineChoice.lean` | the published theorems; the inclusion of PSL(2, F) in PGL(2, F) |
+| `W4.Exceptional` | `AlmostAll.lean` | c is an involution for which the conclusion fails |
 | `Glues`, `JoinsAll` | `Switch.lean` | a set of triples and Z join all points |
 
 `u` and `u′` in the statement are any integers with tᵘ = (bc)ʲ and t^{u′} = a(cb)^{j′}a, where j, j′ ≥ 1 are least such that these elements are powers of t.

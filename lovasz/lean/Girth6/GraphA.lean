@@ -182,8 +182,8 @@ theorem exists_good (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (hnb : ∀
       ((hτ' _ _).1 ⟨φ.map_adj_iff.2 (ha x), fun h => hn x ((hnbφ _ _).2 h)⟩).symm
     obtain ⟨g, hg⟩ := exists_sym φ φ.injective hcomm fun a b h => (hnbφ a b).1 h
     exact ⟨g, (hg x).trans hφ⟩
-  refine ⟨τ, ⟨?_, fun x h => (ha x).ne h.symm, ?_,
-    fun x y => (htr x y).imp fun g hg => Or.inl hg, exists_rot htr, Or.inl fun h k =>
+  refine ⟨τ, ⟨⟨?_, fun x h => (ha x).ne h.symm, exists_rot htr⟩, ?_,
+    fun x y => (htr x y).imp fun g hg => Or.inl hg, Or.inl fun h k =>
       (htr (h, 0) (k, 0)).imp fun g hg => congrArg Prod.fst hg⟩, hadj, hn⟩
   · intro x
     exact ((hτ' _ _).1 ⟨(ha x).symm, fun h => hn x (nb_symm h)⟩).symm
