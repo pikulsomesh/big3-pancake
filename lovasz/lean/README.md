@@ -458,3 +458,18 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
 | `Loops.lean` | short loops of the quotient, N of any order | section 5 |
 
 `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. Compiled by calling `lean` directly, not with `lake`.
+
+## Hexagon by hexagon
+
+`HexWords/` proves [`../HEXAGON_WORDS.md`](../HEXAGON_WORDS.md), apart from its computed section. Nothing published is assumed. See [its page](HexWords/README.md).
+
+```lean
+theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hgen : closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (hcomm : Commute ((a * c) ^ 2) ((b * c) ^ 2))
+    (hN : (closure {(a * c) ^ 2, (b * c) ^ 2}).Normal)
+    (n : ℕ) (hx : ((a * c) ^ 2) ^ n = 1) (hy : ((b * c) ^ 2) ^ n = 1)
+    (hcard : Fintype.card G = 12 * n ^ 2) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```

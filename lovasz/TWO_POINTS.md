@@ -55,14 +55,16 @@ For small d the forest has to be found in another way. The two-point contraction
 
 Everything in this section is computed, not proved.
 
-It is **false** that every group has a loop for which the contraction works, even after exchanging a and b. A search over 863 different (|G|, |bc|, |ac|, |abac|), up to order 12,144, found 103 with a failing group. (Several groups can share these four numbers, and long loops were cut off at length 40 in some groups, so this is not a complete list.) The failures were of two kinds only:
+It is **false** that every group has a loop for which the contraction works, even after exchanging a and b. A search over random groups up to order 12,144 met 863 different (|G|, {|bc|, |ac|}, |abac|), and 103 of them contain a failing group. (Counted with |bc| and |ac| in order, these are 1,151 and 117. Several groups can share these numbers, and long loops were cut off at length 40 in some groups, so this is not a complete list. A second session did not reproduce the totals.) The failures in this search were of two kinds:
 
-- *Both ⟨bc⟩ and ⟨ac⟩ contain a normal subgroup of G other than 1.* 95 cases. The smallest found has order 96, |bc| = |ac| = 12, |abac| = 4 and no closed walk with different points at all except the hexagon (ab)³ = 1.
-- *|G| = 12n² with n even, |bc| = |ac| = 2n, and the point graph is the complete tripartite graph K(n, n, n).* 8 cases, n = 4, 6, …, 14. The smallest has order 192. Apart from the hexagon, the only loop with different points is the ⟨a, c⟩-coset (or the ⟨b, c⟩-coset after exchanging a and b). It visits all points of two classes, so no untouched triple reaches the third class.
+- **(A)** *Both ⟨bc⟩ and ⟨ac⟩ contain a normal subgroup of G other than 1.* 95 cases. The smallest found has order 96, |bc| = |ac| = 12, |abac| = 4 and no closed walk with different points at all except the hexagon (ab)³ = 1.
+- **(B)** *|G| = 12n² with n even, |bc| = |ac| = 2n, and the point graph is the complete tripartite graph K(n, n, n).* 8 cases, n = 4, 6, …, 14. The smallest has order 192. Apart from the hexagon, the only loop with different points is the ⟨a, c⟩-coset (or the ⟨b, c⟩-coset after exchanging a and b). It visits all points of two classes, so no untouched triple reaches the third class. **All eight are settled:** they satisfy the hypotheses of Corollary 2 of [HEXAGON_WORDS.md](HEXAGON_WORDS.md), which gives a Hamilton cycle in another way.
 
-In all other groups tested, some loop of least length worked, where the least length is taken over both choices of ⟨b, c⟩ and ⟨a, c⟩. These failures say nothing against Hamilton cycles: for orders 192, 432 and 768 the search found one by switching untouched hexagons that do not form a forest.
+There are failures of neither kind. The group of order 3600 with |bc| = |ac| = 30 and 60 points in [two_letter/EXISTENCE.md](two_letter/EXISTENCE.md), section 7c, is one. Its only loop is again the coset with 30 points, on both sides.
 
-`check_no_loop.py` lists all such loops in the groups of order 192 and 96 and confirms that none works.
+In the groups of the search where neither ⟨bc⟩ nor ⟨ac⟩ contains a normal subgroup other than 1, outside (B), some loop of least length worked, where the least length is taken over both sides. With such a normal subgroup this can fail: in a group of order 96 with |bc| = |ac| = 6 the loops of least length 6 fail and loops of length 8 work.
+
+`check_no_loop.py` lists all loops in the groups of order 192, 96 and 3600 and confirms that none works.
 
 ## 6. Check
 
