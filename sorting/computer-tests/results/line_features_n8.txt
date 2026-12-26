@@ -1,0 +1,19 @@
+n=8 through
+  length only                                classes 29, with >1 member 27, of those ambiguous 26, largest spread 18
+  length+fixed points+cut profile            classes 3994, with >1 member 3476, of those ambiguous 3348, largest spread 18
+  ordered (L,R) capped at 2 + length         classes 36648, with >1 member 2952, of those ambiguous 1745, largest spread 6
+  multiset of (L,R)                          classes 12601, with >1 member 12162, of those ambiguous 1493, largest spread 10
+  length+descent set of p and of inverse     classes 32954, with >1 member 5358, of those ambiguous 3594, largest spread 12
+  length+cut profile+descents of both        classes 38555, with >1 member 1590, of those ambiguous 744, largest spread 10
+n=8 back
+  length only                                classes 29, with >1 member 27, of those ambiguous 27, largest spread 18
+  length+fixed points+cut profile            classes 3994, with >1 member 3476, of those ambiguous 1939, largest spread 10
+  ordered (L,R) capped at 2 + length         classes 36648, with >1 member 2952, of those ambiguous 1427, largest spread 6
+  multiset of (L,R)                          classes 12601, with >1 member 12162, of those ambiguous 9212, largest spread 16
+  length+descent set of p and of inverse     classes 32954, with >1 member 5358, of those ambiguous 3054, largest spread 12
+  length+cut profile+descents of both        classes 38555, with >1 member 1590, of those ambiguous 454, largest spread 4
+n=8 direct sum 2+6, cost minus sum of block costs: 1:1440
+n=8 direct sum 3+5, cost minus sum of block costs: 1:720
+n=8 direct sum 4+4, cost minus sum of block costs: 1:576
+n=8 direct sum 5+3, cost minus sum of block costs: 1:720
+n=8 direct sum 6+2, cost minus sum of block costs: 1:1440

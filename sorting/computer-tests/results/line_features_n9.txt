@@ -1,0 +1,14 @@
+n=9 through
+  length only                                classes 37, with >1 member 35, of those ambiguous 34, largest spread 20
+  length+fixed points+cut profile            classes 16691, with >1 member 15277, of those ambiguous 14787, largest spread 20
+  ordered (L,R) capped at 2 + length         classes 272684, with >1 member 55492, of those ambiguous 37543, largest spread 10
+  multiset of (L,R)                          classes 101411, with >1 member 100002, of those ambiguous 15035, largest spread 10
+  length+descent set of p and of inverse     classes 233458, with >1 member 69632, of those ambiguous 50897, largest spread 12
+  length+cut profile+descents of both        classes 327580, with >1 member 28029, of those ambiguous 13836, largest spread 12
+n=9 back
+  length only                                classes 37, with >1 member 35, of those ambiguous 35, largest spread 20
+  length+fixed points+cut profile            classes 16691, with >1 member 15277, of those ambiguous 9614, largest spread 12
+  ordered (L,R) capped at 2 + length         classes 272684, with >1 member 55492, of those ambiguous 35402, largest spread 10
+  multiset of (L,R)                          classes 101411, with >1 member 100002, of those ambiguous 77561, largest spread 18
+  length+descent set of p and of inverse     classes 233458, with >1 member 69632, of those ambiguous 45839, largest spread 14
+  length+cut profile+descents of both        classes 327580, with >1 member 28029, of those ambiguous 9432, largest spread 6
