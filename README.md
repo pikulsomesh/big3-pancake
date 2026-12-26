@@ -20,7 +20,7 @@ Prior computational status: a 2026 paper in *Discrete Mathematics & Theoretical 
 
 [`explicit_rule/PROOF.md`](explicit_rule/PROOF.md) gives a simple successor rule and a written proof that it produces a Hamilton cycle for **every n ≥ 5**. With the known n = 4 cycle, this covers every case of the conjecture. The rule was walked in full for n = 5 to 13, and each step of the proof was checked by brute force for n = 5 to 9. A second AI session re-derived every step and found no gap ([review](explicit_rule/review/REVIEW.md)). **It has not yet been reviewed by a human mathematician or formalized.**
 
-**Earlier claim by others.** A [pull request of 6 October 2026](https://github.com/the-omega-institute/trureturing/pull/13759) in another project claims a different, recursive construction for every n ≥ 4. We have not checked that proof, and we do not claim to be first. See section 5 of the review.
+**Earlier claim by others.** A [pull request of 6 October 2026](https://github.com/the-omega-institute/trureturing/pull/13759) in another project claims a different, recursive construction for every n ≥ 4, and that project now has a public Lean proof of the same statement. We have not rebuilt it, but we do not claim the first proof. What may be new here is the explicit rule and the short proof. See section 5 of the review.
 
 ```
 cd explicit_rule

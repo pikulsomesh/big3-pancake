@@ -50,15 +50,34 @@ For even n, no set S that keeps the direction of all circles can work, so some p
 
 The pair (n, (1 2 … m)) moves n across the gap between 1 and 2, which is exactly such a reversal.
 
-## 5. Earlier claims by others
+## 5. Earlier work by others
 
-The first version of the proof said no earlier proof was found. A wider search found one public claim that predates this work, and earlier computations:
+The first version of the proof said no earlier proof was found. That was wrong. Checked on 26 December 2026:
 
-- **All n ≥ 4, 6 October 2026.** [Pull request 13759](https://github.com/the-omega-institute/trureturing/pull/13759) in `the-omega-institute/trureturing` (author AlyciaBHZ) claims a deterministic Hamilton cycle for every n ≥ 4 by a recursive construction. Its description calls it an ordinary mathematical proof and says a full Lean formalization is unfinished. Only the pull request page was read here, not the proof, so this review says nothing about whether it is correct.
-- **n = 9 and 10.** The same project has pull requests whose titles announce witnesses for n = 9 ([13560](https://github.com/the-omega-institute/trureturing/pull/13560)) and n = 10 ([13580](https://github.com/the-omega-institute/trureturing/pull/13580)). Those pages could not be opened during this review.
-- **n ≤ 9.** [A. Luo's 2026 REU report](https://math.indiana.edu/undergraduate/reu-summer-research-program/past-reu/2026/2026projects/austin-luo.pdf) reports computations supporting its Hamilton cycle conjecture for n ≤ 9.
+**The all-n result was already claimed, and now has a public Lean proof.** The project [the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing) announced a construction for every n ≥ 4 on 6 October 2026 ([pull request 13759](https://github.com/the-omega-institute/trureturing/pull/13759)). Its repository, read at commit `8f4fbd5b7` (26 December 2026), also contains a Lean version. The final theorem is `native_all_sizes_hamiltonian_cycle` in `D5/S3/Combinatorics/Graph/PrefixReversal/NativeAllSizes.lean`.
 
-So this repository should not claim the first proof, or the first cycles for n = 9 and 10, until these have been read. The explicit rule itself did not appear in anything found.
+| question | finding |
+|---|---|
+| Is it the same statement? | Yes. For every m ≥ 3 it gives a Hamilton cycle in the Cayley graph on permutations of m + 1 labels, with generators the reversals of the first m + 1, m and m − 1 positions. That is the conjecture for every n = m + 1 ≥ 4. |
+| Are there visible holes? | A text search of the 106 files it depends on found no `sorry`, no added axiom and no `native_decide`. The project marks the theorem as machine-checked. |
+| Did we rebuild it? | **No.** It has not been compiled here, and its long chain of lemmas was not checked by hand. One file it uses still carries a comment calling itself "not yet kernel checked", which may simply be out of date. |
+| When was the Lean version finished? | Not established. It was present on 26 December 2026. |
+
+So this repository does **not** claim the first proof. The same project also announced cycles for n = 9 ([13560](https://github.com/the-omega-institute/trureturing/pull/13560)) and n = 10 ([13580](https://github.com/the-omega-institute/trureturing/pull/13580)); only the titles of those two were seen.
+
+**How the two proofs compare.**
+
+| | the earlier proof | the proof here |
+|---|---|---|
+| Building blocks | circles of alternating n and n − 1 flips, joined along rings of alternating n − 1 and n − 2 flips, plus a second kind of ring that also uses the n flip | the same circles (bracelets) and the same first kind of ring (gluing cycles), nothing else |
+| Which rings are used | chosen by induction on the number of labels handled, tracking many conditions on paths and cut edges | one short test on the bottom value and the first value after n |
+| What it gives | that a cycle exists, from a recursive construction | an explicit rule for the next flip, which lists all n! stacks while storing only the current stack and whose turn it is |
+| Length | about 26,000 lines of Lean, including supporting files | about two pages |
+| Checked by | the project reports a machine check | two AI sessions and computer walks for n = 5 to 13; no human referee, no formal proof |
+
+No explicit next-flip rule was found in the parts of that repository that were read. That is what may be new here, and a specialist should confirm it.
+
+**A. Luo's 2026 REU report** ([pdf](https://math.indiana.edu/undergraduate/reu-summer-research-program/past-reu/2026/2026projects/austin-luo.pdf)) does not overlap with the rule. It was read through a text-extraction tool, not directly. It starts from the cycles alternating flips n and n − 2 and switches 8-cycles (B A B C)², where this proof starts from flips n and n − 1 and switches rings of length 2(n − 1). It gives no rule for choosing switches and no proof for all n. It proves that a quotient graph is Hamiltonian when n is a multiple of 4, and reports computations supporting its conjecture for n ≤ 9.
 
 ## 6. A side point: the diameter for n = 8
 
