@@ -74,7 +74,7 @@ def analyse(n,mate):
             o.append(nz[0] if nz else None)
         return o
     w=ws(B)
-    if kap<3 or None in w:return kap,None
+    if kap<2 or None in w:return kap,None
     lab=list(range(n));dep=set()
     for h in range(n):
         t2=t[:];t2[h]=rt();w2=ws(N(n,ed,t2))
@@ -122,7 +122,14 @@ def analyse(n,mate):
             if c[p]!=c[q]:cut+=1
             else:comp[fd(p)]=fd(q)
         assert cut/2-len({fd(a) for a in range(n)})<=b-kap+1e-9,('cut',cut,b,kap)
-    return kap,tuple(sorted(map(len,bl)))
+    col={0:0};q=[0];bip=True
+    for u in q:
+        h,i=divmod(u,6)
+        for v in (6*h+(i+1)%6,6*h+(i-1)%6,mate[u]):
+            if v not in col:col[v]=1-col[u];q.append(v)
+            elif col[v]==col[u]:bip=False
+    if b==1:assert kap==2 and bip,('one block',kap,mate)      # Lemma 6
+    return kap,tuple(sorted(map(len,bl))),'bipartite' if bip else 'not bipartite'
 def trails(n):
     # start from closed trails; hexagons are triples inside clusters of four trails, clusters overlapping in one trail
     nc=random.choice((1,2,2));v=3*nc+1;pos=[[] for _ in range(v)]

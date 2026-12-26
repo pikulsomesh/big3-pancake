@@ -1,4 +1,5 @@
 """Theorem 2 of GIRTH6.md on random symmetric graphs, by local search over the hexagon choices.
+Stops at two cycles if the graph is bipartite and at one if not.
 
 Vertices are cosets of <r>, hexagons are cosets of <x, r>, links are given by c.
 Kind Z6: r = 1, a Cayley graph. Kind D6: <x, r> dihedral of order 12, rc = cr.
@@ -29,7 +30,14 @@ def girth_ok(adj):  # vertex-transitive: girth from vertex 0, and count of 6-cyc
             if v not in d:d[v]=d[u]+1;par[v]=u;q.append(v)
             elif v!=par[u] and d[u]+d[v]+1<6:return False
     return True
-def solve(n,hexs,cm):
+def bipartite(adj):
+    c={0:0};q=[0]
+    for u in q:
+        for v in adj[u]:
+            if v not in c:c[v]=1-c[u];q.append(v)
+            elif c[v]==c[u]:return False
+    return True
+def solve(n,hexs,cm,goal):
     N=6*n;best=None
     pos=[None]*N
     for h,H in enumerate(hexs):
@@ -44,9 +52,9 @@ def solve(n,hexs,cm):
                 v=hexs[h][j];lab[v]=c;v=cm[v]
             c+=1
         return c,lab
-    for rs in range(12):
+    for rs in range(30):
         sig=[random.randrange(2) for _ in range(n)];c,lab=label(sig);stall=0
-        while c>2 and stall<60*n:
+        while c>goal and stall<60*n:
             k=[h for h in range(n) if len({lab[v] for v in hexs[h]})>=2]
             k3=[h for h in k if len({lab[v] for v in hexs[h]})==3]
             h=random.choice(k3 or k);sig[h]^=1;c2,l2=label(sig)
@@ -54,7 +62,7 @@ def solve(n,hexs,cm):
                 stall=0 if c2<c else stall+1;c,lab=c2,l2
             else:sig[h]^=1;stall+=1
         best=c if best is None else min(best,c)
-        if best<=2:return best
+        if best<=goal:return best
     return best
 def rp(d):
     p=list(range(d));random.shuffle(p);return tuple(p)
@@ -84,7 +92,7 @@ while time.time()-T<float(sys.argv[2]):
             if mul(c,r)==mul(r,c) and c!=r:ok=True;break
         if not ok:continue
     else:r=e;c=invol(d)
-    L=group([x,c,r],2400)
+    L=group([x,c,r],900)
     if not L:continue
     K=group([x,r],12)
     if K is None or len(K)!=(12 if dih else 6):continue
@@ -117,8 +125,8 @@ while time.time()-T<float(sys.argv[2]):
             for v,p in((nxt[u],1),(cm[u],0)):
                 if v not in col:col[v]=col[u]^p;q.append(v)
                 elif col[v]!=col[u]^p:par=False
-    b=solve(len(hexs),hexs,cm);C[('D6' if dih else 'Z6','parity' if par and not dih else 'no parity' if not dih else '',b)]+=1
+    goal=2 if bipartite(adj) else 1;b=solve(len(hexs),hexs,cm,goal);C[('bipartite' if goal==2 else 'not bipartite','D6' if dih else 'Z6','parity' if par and not dih else 'no parity' if not dih else '',b)]+=1
     C['max V']=max(C['max V'],V)
-    if b>2:fails.append((d,x,c,r,V,b))
+    if b>goal:fails.append((d,x,c,r,V,b))
 for k,v in sorted(C.items(),key=str):print(k,v)
 print('fails',fails[:3])

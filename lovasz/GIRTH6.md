@@ -1,6 +1,6 @@
 # Cubic vertex-transitive graphs of girth 6
 
-**Status.** A written proof with computer checks (section 8), by an AI session on 26 December 2026. A second AI session re-derived sections 2 to 7 and found no gap, taking the cited theorems as given. No human has reviewed it. It uses three published results, listed in section 9. The full Lovász conjecture remains open.
+**Status.** A written proof with computer checks (section 8), by an AI session on 26 December 2026. A first version, which proved Hamilton paths only, was re-derived by a second AI session, which found no gap. The parts that give Hamilton *cycles* (Lemma 6, the new section 7, and sections 5 and 6 with κ ≥ 2 in place of κ ≥ 3) are newer and **have not been checked independently yet**. No human has reviewed any of it. It uses three published results, listed in section 9. The full Lovász conjecture remains open. For other girths see [GIRTH_OTHER.md](GIRTH_OTHER.md).
 
 ## 1. Result
 
@@ -17,11 +17,14 @@
 
 In type (c) every vertex lies on exactly one 6-cycle. So the 6-cycles form a 2-factor that every automorphism preserves, and it is enough to prove:
 
-**Theorem 2.** Let X be a finite connected cubic graph of girth 6 in which every vertex lies on exactly one 6-cycle, and let a group G of automorphisms be transitive on the vertices. Then X has a Hamilton cycle, or two disjoint cycles that together cover all vertices. In both cases X has a Hamilton path.
+**Theorem 2.** Let X be a finite connected cubic graph of girth 6 in which every vertex lies on exactly one 6-cycle, and let a group G of automorphisms be transitive on the vertices.
 
-Theorem 2 does not need a symmetric a/b colouring of the hexagons and does not need X to be a Cayley graph. For type (c) it also gives the Hamilton paths of [PROOF.md](PROOF.md) by a different argument, without the matroid parity formula.
+1. If X is not bipartite, X has a Hamilton cycle.
+2. If X is bipartite, X has a Hamilton cycle, or two disjoint cycles that together cover all vertices. In both cases X has a Hamilton path.
 
-**Remark (parity).** If X is bipartite, the number of cycles in section 3 has the same parity for all choices: follow each cycle two edges at a time, as a permutation of one colour class; changing one hexagon multiplies it by a 3-cycle, which is even. So a bipartite X of type (c) has a Hamilton cycle as soon as *some* choice gives an odd number of cycles.
+Theorem 2 does not need a symmetric a/b colouring of the hexagons and does not need X to be a Cayley graph. For type (c) it also gives the Hamilton paths of [PROOF.md](PROOF.md) and the Hamilton cycles of [NONBIPARTITE.md](NONBIPARTITE.md) by a different argument, without the matroid parity formula.
+
+**Remark (parity).** If X is bipartite, the number of cycles in section 3 has the same parity for all choices: follow each cycle two edges at a time, as a permutation of one colour class; changing one hexagon multiplies it by a 3-cycle, which is even. So the outcome in part 2 can be read off from any single choice: an odd number of cycles means that some choice gives a Hamilton cycle, and an even number means that no choice does.
 
 ## 2. Types (a), (b), (d)
 
@@ -51,7 +54,7 @@ Take the sum mod 2 of the hexagons in S. Two hexagons of S share an edge exactly
 
 Let X, G be as in Theorem 2, with n hexagons. The edges not on hexagons form a perfect matching; call them **links**, 3n in all. Contracting each hexagon gives a connected 6-regular graph Δ on the hexagons, whose edges are the links. Number the vertices of a hexagon 1, …, 6 in cyclic order.
 
-**The two choices.** A hexagon has two perfect matchings, a = {12, 34, 56} and b = {23, 45, 61}. Choose one in each hexagon, σ ∈ {a, b}ⁿ. The links together with the chosen edges form a 2-factor of X with, say, c(σ) cycles. **We show min c(σ) ≤ 2.** This proves Theorem 2: two cycles covering a connected graph are joined by an edge, which gives a Hamilton path.
+**The two choices.** A hexagon has two perfect matchings, a = {12, 34, 56} and b = {23, 45, 61}. Choose one in each hexagon, σ ∈ {a, b}ⁿ. The links together with the chosen edges form a 2-factor of X with, say, c(σ) cycles. **We show min c(σ) ≤ 2, and min c(σ) = 1 if X is not bipartite.** This proves Theorem 2: two cycles covering a connected graph are joined by an edge, which gives a Hamilton path.
 
 **Neighbours.** The stabiliser of a hexagon is transitive on its six vertices, so it contains an element acting on the hexagon as a rotation of order 3. If two links join the hexagons h, k, at distance i on h and j on k, there is a cycle of length i + j + 2, which must be at least 7 as each vertex lies on only one 6-cycle. So one of i, j is 3 and the other is 2 or 3. In the same way no link is a chord of a hexagon.
 
@@ -59,7 +62,7 @@ Group the six links at h by the neighbouring hexagon. The groups have equal size
 
 > **(1)** either every hexagon has six different neighbours (Δ is simple), or every hexagon has three different neighbours, each joined by the links at an antipodal pair {i, i+3} (**doubled case**).
 
-The doubled case is done in section 7. Sections 4 to 6 hold in both cases.
+Sections 4 and 5 hold in both cases. Section 6 treats simple Δ, section 7 the doubled case.
 
 ## 4. Linear algebra
 
@@ -93,9 +96,9 @@ Constants lie in N(t), and N(t)/constants = Λ ∩ L(t). If all t_h ∈ {0, ∞}
 
 *Proof.* Change the coordinates to 0 or ∞ one at a time. With the others fixed, dim N(t) = const + dim(R_h ∩ L_h(t_h)). If this intersection is 0, Lemma 1 says that one of the values 0, ∞ also gives 0. If it is a line, one of 0, ∞ gives dimension at most 1, because L(0) ∩ L(∞) = 0 and so R_h cannot equal both. If it has dimension 2 there is nothing to show. ∎
 
-From now on the t_h are independent variables, F = K(t_h : all h), N = N(t), and **κ = dim N**. This generic dimension is the smallest possible, so by Lemma 2 min c(σ) = κ. **Suppose κ ≥ 3.** We look for a contradiction. "Generic t*" below means a second set of values, independent of the first where we say it differs.
+From now on the t_h are independent variables, F = K(t_h : all h), N = N(t), and **κ = dim N**. This generic dimension is the smallest possible, so by Lemma 2 min c(σ) = κ. **From here to section 7 suppose κ ≥ 2.** "Generic t*" below means a second set of values, independent of the first where we say it differs.
 
-## 5. Structure for κ ≥ 2
+## 5. Structure
 
 *Every hexagon is active.* R_h does not depend on t_h. So by Lemma 1 either R_h meets the generic L_h(t_h) in 0, and all f ∈ N are constant on h, or R_h = P(w_h) for a direction w_h. G permutes the hexagons and acts on N(t) by permuting the t_h, possibly with t → 1/t. This is an automorphism of F, so the alternative is the same for all hexagons. If all f ∈ N were constant on every hexagon they would be constant, as Δ is connected, and κ = 1. So the second alternative holds everywhere: on h, each f ∈ N equals a constant plus β_h(f)·s_{t_h}(w_h), where β_h ≠ 0 is linear on N/constants. Moreover w_h does not depend on t_h.
 
@@ -129,11 +132,25 @@ If t* differs only in h, then y*_h is a multiple of w_h, and we get u_h = c_h·y
 
 *Proof.* N/constants = Λ ∩ ⊕_D ⟨z_D⟩ is the space of linear relations among the b vectors z̄_D, the images of z_D in V/Λ. So these span a space U of dimension b − (κ − 1). As β_D ≠ 0, some relation involves z̄_D, so z̄_D lies in the span U_D of the other ones, which does not depend on t_D. Hence all coefficient vectors of z_D have their images in U_D ⊂ U. So the image of M in V/Λ is U. ∎
 
-## 6. The contradiction when Δ is simple or p = 1
+**Lemma 6.** If there is only one block, then κ = 2 and X is bipartite.
+
+*Proof.* With b = 1, Lemma 5 gives 2 − κ ≥ 0, so κ = 2 and M ∩ Λ = M. Both are Lagrangian, so Λ = M = Z_D, where D is the set of all hexagons. So Λ is spanned by the values of z_D.
+
+For one hexagon let Q be the quadratic form on V₀ given on 0/1-vectors f of even size by
+
+    Q(f) = (number of odd positions in f − number of even positions in f)/2 mod 2.
+
+Since (−1)^i(fᵢ + gᵢ − 2fᵢgᵢ) sums to the value for f + g, we have Q(f + g) = Q(f) + Q(g) + ⟨f, g⟩, and Q(**1**) = 0, so Q is well defined on V₀. It extends to every field F ⊇ K. It vanishes on {1,2}, {3,4}, {5,6} and on {2,3}, {4,5}, {6,1}, hence on L(∞) and L(0), which are isotropic. So Q(s_t(w)) = t²Q(a(w)) + Q(b(w)) + t⟨a(w), b(w)⟩ = t[w, w] = 0. Let Q also denote the sum of these forms over all hexagons. It vanishes on every value of z_D, whose components are of the form s_t(w). On the isotropic space Λ it is additive, with Q(cv) = c²Q(v). So **Q = 0 on Λ**.
+
+Let C be a cycle of X, f ∈ Λ the set of its links, and O and E the numbers of link ends of f at odd and at even positions. So O + E = 2|f|. Inside hexagons C consists of paths joining a position i to a position j, of length ≡ i + j (mod 2), so all of them together have length ≡ O. The length of C is ≡ |f| + O ≡ O − |f| = (O − E)/2 ≡ Q(f) = 0 (mod 2). (If C is a hexagon, its length is 6.) So X is bipartite. ∎
+
+**It remains to show that there is only one block.** Then κ ≥ 2 forces κ = 2 and X bipartite, and Lemma 2 gives Theorem 2.
+
+## 6. One block when Δ is simple
 
 **Blocks are not single hexagons.** If p = 1, w_h depends on no variable, so w_h is a point of P¹(GF(2)). The assignment h → w_h is canonical, so it is preserved by G. The stabiliser of h contains a rotation of order 3, against (3). So **p ≥ 2**.
 
-**Blocks are independent in Δ.** If a link joins two hexagons of the same block, then all links do, as G is transitive on the ends of links and permutes the blocks. Then there is one block, b = 1, and Lemma 5 gives κ ≤ 2. So from now on each link joins different blocks.
+**Blocks are independent in Δ.** If a link joins two hexagons of the same block, then all links do, as G is transitive on the ends of links and permutes the blocks. Then there is one block, as Δ is connected. So suppose b ≥ 2; then each link joins different blocks. This paragraph and the previous one also hold in the doubled case.
 
 **Cut inequality.** Colour each block red or blue, and let T be the set of red hexagons. Put V_T = ⊕_{h∈T} V_h and M_T = M ∩ V_T, so dim M_T = 2|T|. By Lemma 5,
 
@@ -143,11 +160,11 @@ If t* differs only in h, then y*_h is a multiple of w_h, and we get u_h = c_h·y
 
     dim(Λ ∩ V_T) ≤ e(T) + #blue components − |T| + #red components − 1.
 
-As 6|T| = 2e(T) + cut, where cut is the number of links between red and blue, 3|T| − e(T) = cut/2. Let e be the number of links with both ends of the same colour, so cut = 3n − e, and let c be the number of one-coloured components. With κ ≥ 3 and b = n/p:
+As 6|T| = 2e(T) + cut, where cut is the number of links between red and blue, 3|T| − e(T) = cut/2. Let e be the number of links with both ends of the same colour, so cut = 3n − e, and let c be the number of one-coloured components. With κ ≥ 2 and b = n/p:
 
-> **(6)** e/2 + c ≥ (3/2 − 1/p)·n + 3 for every colouring of the blocks.
+> **(6)** e/2 + c ≥ (3/2 − 1/p)·n + 2 for every colouring of the blocks.
 
-**Now let Δ be simple.** We find a colouring that violates (6). For a hexagon h let d be the number of neighbours of its own colour. Its component has at least d + 1 hexagons, so
+Now let Δ be simple. We find a colouring that violates (6). For a hexagon h let d be the number of neighbours of its own colour. Its component has at least d + 1 hexagons, so
 
     e/2 + c ≤ Σ_h C(d_h),   C(d) = d/4 + 1/(d + 1).
 
@@ -160,31 +177,32 @@ The values C(0), …, C(6) are 1, 3/4, 5/6, 1, 6/5, 17/12, 23/14, a convex seque
 | 3 | 153/140 = 1.093 | 3 (p = 2 below) | 7/6 |
 | 6 | 463/448 = 1.033 | 3 (p = 2 below) | 7/6 |
 
-So some colouring violates (6), except possibly for p = 2 and ν ∈ {3, 6}. There (6) reads e/2 + c ≥ n + 3.
+So some colouring violates (6), except possibly for p = 2 and ν ∈ {3, 6}. There (6) reads e/2 + c ≥ n + 2.
 
 *p = 2, ν = 3.* The six neighbours of h are three whole blocks. So two blocks are either completely joined (4 links) or not joined, and the graph Δ₁ of blocks is cubic. Take a 2-colouring of Δ₁ with the largest cut. Each block then has at most one neighbouring block of its own colour. So the one-coloured components are single hexagons (d = 0, cost 1) and complete bipartite graphs K₂,₂ (four hexagons with d = 2, cost 1/2 + 1/4 each). Hence e/2 + c ≤ n.
 
-*p = 2, ν = 6.* The graph Δ₁ of blocks (joined if there is a link between them) is connected and vertex-transitive under G. So it has a matching that misses at most one block. Give matched blocks opposite colours, at random and independently for different pairs. If a neighbour of h lies in the block matched to that of h, it has the other colour. If two neighbours of h lie in matched blocks, exactly one has the colour of h. By convexity of C, replacing two independent neighbours by such a pair does not increase the expected value of C(d_h). So it is at most 463/448 in general, and at most Σ_k (5 choose k)·C(k)/32 = 61/64 if h has a neighbour in the block matched to its own. In each matched pair of blocks at least two of the four hexagons are of the second kind. So the average over the pair is at most (463/448 + 61/64)/2 = 445/448 < 1. An unmatched block adds at most 2·463/448 < 3. So the expected value of e/2 + c is less than n + 3, and some colouring violates (6).
+*p = 2, ν = 6.* The graph Δ₁ of blocks (joined if there is a link between them) is connected and vertex-transitive under G. So it has a matching that misses at most one block. Give matched blocks opposite colours, at random and independently for different pairs. If a neighbour of h lies in the block matched to that of h, it has the other colour. If two neighbours of h lie in matched blocks, exactly one has the colour of h. By convexity of C, replacing two independent neighbours by such a pair does not increase the expected value of C(d_h). So it is at most 463/448 in general, and at most Σ_k (5 choose k)·C(k)/32 = 61/64 if h has a neighbour in the block matched to its own. In each matched pair of blocks at least two of the four hexagons are of the second kind. So the average over the pair is at most (463/448 + 61/64)/2 = 445/448 < 1. The two hexagons of an unmatched block exceed 1 by at most 2·15/448 in total. So the expected value of e/2 + c is less than n + 2, and some colouring violates (6).
 
-This proves κ ≤ 2 when Δ is simple.
+So there is only one block when Δ is simple.
 
-## 7. The doubled case
+## 7. One block in the doubled case
 
-Now each hexagon h has three neighbours A, B, C, the links at positions 1, 4 going to A, 2, 5 to B and 3, 6 to C. Let Δ₀ be the simple cubic graph of hexagons. G is transitive on its arcs. Thicken Δ₀ to a surface: a disc for each hexagon and a band for each edge, whose two sides are the two links. The matching a = {12, 34, 56} joins A–B, C–A, B–C, using each link once, so it is the boundary of a disc with bands in the cyclic order A, B, C. The matching b = {23, 45, 61} is the same with the reverse order A, C, B and the *same* bands. So c(σ) is the number of boundary curves (faces) of the thickened graph, where bands have given twists, and σ is a free choice of the cyclic order at each vertex. **We show that for any twists some choice gives at most 2 faces.**
+Now each hexagon has three neighbours, joined to it at the positions {1, 4}, {2, 5} and {3, 6}. Let Δ₀ be the simple cubic graph of hexagons; each edge ε of Δ₀ is a pair of links ε′, ε″. Suppose b ≥ 2. By section 6, adjacent hexagons lie in different blocks.
 
-*Adding edges.* Adding an edge between two faces merges them. Adding an edge inside one face leaves one face or gives two. We need:
+Take a nonconstant f ∈ N and put φ(ε) = f(ε′) + f(ε″). On the hexagon h let f be a constant plus s_t(w) with t = t_h and w = (p, q, r), a multiple of w_h. (If f is constant on h, take w = 0.) The definition of s_t gives, for the three edges at h,
 
-> **(7)** Suppose there is one face, v is a vertex of degree 1, and two edges vu, vw are added (u, w ≠ v). For any positions at u and w there is a position at v such that one face remains.
+> **(7)** φ = (t + 1)(p + q), (t + 1)(p + r), (t + 1)(q + r).
 
-*Proof.* Add vu. If there are now two faces, both pass v, once each: the two corners at v are on different faces. The face at the corner for vw at w is one of them. Put vw at v into the corner of the other one; the two faces merge. If there is still one face, then the band vu was twisted relative to the face. The face now arrives at v along the old edge twice, once on each side of it, and both times continues along vu. So it passes the two corners at v in opposite directions of rotation around v. For an edge added inside one face, whether the face splits depends on its twist relative to the directions at its two ends. So exactly one of the two corners at v leaves one face. ∎
+*φ has no zeros.* Let f be nonconstant on h. If one of the values is 0, then w_h is one of the three points p=q, q=r, r=p, a constant. By symmetry this happens at every hexagon, canonically, against (3), as in section 6. So all three values are nonzero, hence f is nonconstant on all three neighbours. As Δ₀ is connected, f is nonconstant on every hexagon, and φ(ε) ≠ 0 for all ε. The three values at h have sum 0, so **they are different**.
 
-*Choosing the order.* Δ₀ is simple, connected and edge-transitive, so by Lemma 0 it is cyclically 4-edge-connected, and there is S with one of the three properties in section 2. The final cyclic order at a vertex is fixed only when its third edge is added, so all positions are allowed on the way.
+*Ratios.* If ε, ε* are edges at hexagons of the same block D, then φ(ε)/φ(ε*) depends only on t_D, by (7) and Lemma 3.
 
-- *S a tree, complement independent.* The tree has one face. Each v outside S has its three neighbours in S. Add one edge (v is then a leaf, one face), then the other two by (7). At the end there is one face.
-- *S a tree, complement with one edge vv′.* Add the other outside vertices as before. Attach v and v′ to S by one edge each. Add the other edge from v to S and the edge vv′ by (7). Then add the last edge at v′. At most two faces.
-- *S two trees, complement independent.* As Δ₀ is connected, some v outside S has neighbours in both trees. With two edges at v this makes one tree, so one face. Add the other outside vertices as before, and last the third edge at v. At most two faces.
+*Edges between blocks.* Let Δ₁ be the graph of blocks, joined if some edge of Δ₀ runs between them. Let h ∈ D, with edges ε, ε* to blocks D′, D″.
 
-This proves min c(σ) ≤ 2 in the doubled case, and Theorems 1 and 2. ∎
+- If D′ = D″, the ratio φ(ε)/φ(ε*) depends only on t_D and also only on t_{D′}. So it is a nonzero constant of GF(2), which is 1, a contradiction.
+- If D′ ≠ D″ are joined in Δ₁ by a path avoiding D, we get a cycle D = D₁, D₂, …, D_m of different blocks. Choose an edge of Δ₀ between any two consecutive ones, using ε and ε* at D. The product of the m ratios of consecutive edges, one at each block D_i, is 1. The ratio at D_i depends only on t_{D_i}, and the blocks are different. So every ratio is a constant, hence 1. In particular φ(ε) = φ(ε*), a contradiction.
+
+So removing D from Δ₁ separates D′ from D″. This holds for every block D. But a finite connected graph with at least two vertices has a vertex whose removal leaves it connected. This contradiction shows b = 1. ∎
 
 ## 8. Computer checks
 
@@ -192,28 +210,27 @@ They check the steps and do not replace a reader.
 
 | check | program | result |
 |---|---|---|
-| Theorem 2 itself: random Cay(⟨x, c⟩; x, c) with x⁶ = c² = 1 and graphs on cosets of ⟨r⟩ in ⟨x, r, c⟩ with ⟨x, r⟩ dihedral of order 12 and rc = cr; no cycle shorter than 6 | `check_girth6_graphs.py` | 12,361 graphs (repeats possible), up to 2,304 vertices, always at most 2 cycles. 1,442 are Cayley graphs with no parity map, the case left open in [EDGE_TRANSITIVE.md](EDGE_TRANSITIVE.md); 6,282 are of the coset kind |
-| Section 5 without any symmetry: min c(σ) = κ, linking is symmetric, dim Z_D = 2\|D\|, z_D depends only on t_D, Lemma 5, and the cut inequality for every colouring of the blocks | `check_girth6_lemmas.py` | about a million random systems of 2 to 6 hexagons; more than 25,000 with κ ≥ 3 and every hexagon active, with blocks of size 1 to 4; no failure |
-| Section 7: least number of faces over all cyclic orders | `check_girth6_faces.py` | K₄, all 64 twist patterns: 2. K₃,₃, all 512: 1. Heawood graph, 40 random patterns: 1 |
+| Theorem 2 itself: random Cay(⟨x, c⟩; x, c) with x⁶ = c² = 1 and graphs on cosets of ⟨r⟩ in ⟨x, r, c⟩ with ⟨x, r⟩ dihedral of order 12 and rc = cr; no cycle shorter than 6 | `check_girth6_graphs.py` | 14,721 graphs up to 864 vertices (repeats possible). All 4,304 that are not bipartite: one cycle reached. All 10,417 bipartite ones: one or two. An earlier run of 12,361 graphs up to 2,304 vertices: at most two |
+| Sections 4 and 5 without any symmetry: min c(σ) = κ, linking is symmetric, dim Z_D = 2\|D\|, z_D depends only on t_D, Lemma 5, Lemma 6, and the cut inequality for every colouring of the blocks | `check_girth6_lemmas.py` | more than a million random systems of 2 to 6 hexagons; tens of thousands with every hexagon active. Lemma 6: 798 systems with one block, all bipartite. With several blocks, systems that are not bipartite do occur, so symmetry is needed |
 | The numbers in the table of section 6 | `check_girth6_costs.py` | exact fractions |
 
-The second session wrote its own code, without reading ours: over 200 graphs of girth 6 with up to 1,500 vertices, including the doubled case, and 1.4 million random hexagon systems, 128,000 of them active with κ ≥ 3. No failure.
+For the first version (paths), the second session wrote its own code, without reading ours: over 200 graphs of girth 6 with up to 1,500 vertices, including the doubled case, and 1.4 million random hexagon systems, 128,000 of them active with κ ≥ 3. No failure.
 
 Our lemma check works over GF(2¹⁶) with random values in place of variables. A few times per run a value is unlucky; the program then draws again, and a real failure would persist.
 
     python3 check_girth6_graphs.py 1 60     # seed, seconds
     python3 check_girth6_lemmas.py 1 60
-    python3 check_girth6_faces.py; python3 check_girth6_costs.py
+    python3 check_girth6_costs.py
 
 ## 9. What is used, and prior work
 
 **Used without proof:** the classification of Potočnik and Vidali (read through a page-reading tool, including its Theorem 1); Payan and Sakarovitch 1975, as quoted in [Glover and Marušič](https://arxiv.org/pdf/math/0508647), Proposition 3.2 (we did not see the original); a connected vertex-transitive graph has a matching missing at most one vertex (Godsil and Royle, *Algebraic Graph Theory*, section 3.5).
 
-**Known before.** Type (a): Hamilton cycles in torus maps of this kind have been studied for a long time, and these graphs are Cayley graphs of generalised dihedral groups. Type (b): Glover and Marušič proved it for Cayley graphs of (2, s, 3)-groups. The argument in section 2 is theirs; it needs only the triangulation, so it also covers graphs that are not Cayley graphs. Cubic Cayley graphs of girth at most 6: Aboomahigir and Nedela ([2019](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034)). According to the second session, which read it through a page-reading tool, it lists a² = b⁶ = 1 as undecided, with no path result. Section 7 is close to known results on upper embeddable graphs.
+**Known before.** Type (a): Hamilton cycles in torus maps of this kind have been studied for a long time, and these graphs are Cayley graphs of generalised dihedral groups. Type (b): Glover and Marušič proved it for Cayley graphs of (2, s, 3)-groups. The argument in section 2 is theirs; it needs only the triangulation, so it also covers graphs that are not Cayley graphs. Cubic Cayley graphs of girth at most 6: Aboomahigir and Nedela ([2019](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034)). According to the second session, which read it through a page-reading tool, it lists a² = b⁶ = 1 as undecided, with no path result.
 
 **Not found** in a short search: a proof for type (c), or Theorem 1 as a whole. The structure in section 5 is close to the theory of linear matroid and delta-matroid parity (Lovász; Geelen, Iwata, Murota). An expert may recognise it. Do not call the result new before someone has checked.
 
 ## 10. Still open
 
-- A Hamilton *cycle* for all these graphs. For bipartite X of type (c) with an even number of cycles, these choices can never give one.
-- Girth 7 and more. With 2k-gons, k ≥ 4, the space V₀ has no splitting like (2), and we have no replacement.
+- A Hamilton cycle for bipartite X of type (c) when the number of cycles is even. No choice of the kind used here can give one. In type (b), a Hamilton cycle when the number of triangles is divisible by 4.
+- Other girths, and longer even cycles in place of hexagons: see [GIRTH_OTHER.md](GIRTH_OTHER.md).
