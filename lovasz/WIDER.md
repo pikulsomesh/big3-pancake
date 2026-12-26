@@ -22,7 +22,7 @@ There is q₀ such that for every q > q₀ prime to q₀ the group ⟨a, b, c⟩
 
 **Theorem W4 (almost all generators).** Let q be a power of a prime p > 3, and let a, b ∈ PGL(2, q) be involutions with ab of order 3. For all but o(q²) of the q² involutions c in PGL(2, q), the group ⟨a, b, c⟩ is PSL(2, q) or PGL(2, q) and X has a Hamilton cycle. For every ε > 0 the number of exceptions is O(q^{1+ε}) if q is prime and O(q^{3/2+ε}) in general.
 
-**What is not in here.** W2, W3 and W4 say nothing about particular small q: "all but finitely many" is not explicit. Section 7 covers every q from 4 to 1500 for W2 with s = 2 by computer. Theorem N of NONBIPARTITE.md (a separate pull request) gives a cycle in every non-bipartite case, so the new content is the bipartite part.
+**What is not in here.** W2, W3 and W4 say nothing about particular small q: "all but finitely many" is not explicit. Section 7 covers every q from 4 to 1500 for W2 with s = 2 by computer. Theorem N of [NONBIPARTITE.md](NONBIPARTITE.md) gives a cycle in every non-bipartite case, so the new content is the bipartite part.
 
 **Compared with earlier families.** W2 has no exceptional primes, unlike Theorems E and G. It is not contained in Theorem D: that would need (abac)² = 1, but abac = [[−1, −s], [−1, −1−s]] has trace −(s + 2) ≠ 0, so for large q it does not have order 2. Hamilton cycles in Cayley graphs of PSL(2, p) for other generators are known; see [PRIOR_WORK.md](PRIOR_WORK.md). We are not aware of an earlier proof of W2 to W4, after a short search only.
 
