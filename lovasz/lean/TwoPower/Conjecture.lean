@@ -1,7 +1,11 @@
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.GroupTheory.Perm.Cycle.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Set.Card
 
-/-! A conjecture. It is only stated here. It is NOT proved, and nothing in this repository uses it. -/
+/-! Two conjectures. They are only stated here. They are NOT proved, and nothing in this repository
+uses them. -/
 
 namespace TwoPower
 
@@ -18,5 +22,25 @@ def OctagonConjecture : Prop :=
     ∃ S : Set G, (∀ g, g * a ∈ S ↔ g ∈ S) ∧ (∀ g, g * b ∈ S ↔ g ∈ S) ∧
       (SimpleGraph.fromRel fun u v : G =>
         v = u * c ∨ (u ∈ S ∧ v = u * a) ∨ (u ∉ S ∧ v = u * b)).Connected
+
+open Classical in
+/-- **Conjecture (unproved).** It has no group in it. `O` is a finite set of octagons, each with four
+strands `(o, 0), …, (o, 3)` in cyclic order. `ν` sends a strand to the next one on its circle. Suppose
+* every circle has at least four strands, and meets each octagon at most once;
+* two different octagons meet at most one common circle;
+* the circles stay connected when any one octagon is removed.
+
+Then octagons can be switched (`S`) so that all circles become one cycle. -/
+def LinearOctagonConjecture : Prop :=
+  ∀ (O : Type u) [Fintype O] [DecidableEq O] (ν : Equiv.Perm (O × ZMod 4)),
+    3 ≤ Fintype.card O →
+    (∀ x, 4 ≤ Set.ncard {y | ν.SameCycle x y}) →
+    (∀ o i j, ν.SameCycle (o, i) (o, j) → i = j) →
+    (∀ o p i j k l, o ≠ p → ν.SameCycle (o, i) (p, j) → ν.SameCycle (o, k) (p, l) → i = k) →
+    (∀ o x y, x.1 ≠ o → y.1 ≠ o → Relation.ReflTransGen
+      (fun u v : O × ZMod 4 => v.1 ≠ o ∧ (ν.SameCycle u v ∨ u.1 = v.1)) x y) →
+    ∃ S : Set O, ∃ σ : Equiv.Perm (O × ZMod 4),
+      (∀ x, σ x = if _ : (ν x).1 ∈ S then ((ν x).1, (ν x).2 - 1) else ν x) ∧
+      ∀ x y, σ.SameCycle x y
 
 end TwoPower
