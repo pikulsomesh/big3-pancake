@@ -203,7 +203,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## A power of abac that commutes with ab (`ShortRel`)
 
-`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, or commutes with it, outside small point degrees. See [`ShortRel/README.md`](ShortRel/README.md).
+`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, and when aba commutes with c(ab)c and a certain point degree is at least 64. See [`ShortRel/README.md`](ShortRel/README.md).
 
 ## Shortest rings (`ShortRings`)
 
@@ -430,9 +430,9 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
 
-## Lifting through a normal subgroup of odd order
+## Lifting through a normal subgroup
 
-`NormalLift/` proves the three theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
+`NormalLift/` proves the five theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
 
 ```lean
 theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P] [DecidableEq P]
@@ -444,9 +444,9 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
       ∀ R : Setoid P, (∀ t ∈ S, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q
 ```
 
-`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem.
+`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem for odd order. `hamilton_of_short_loop` and `hamilton_of_normal_loop` in `Loops.lean` are Theorems 4 and 5, for any order; `hamilton_of_order_two` is the corollary for order 2.
 
-**What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one.
+**What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one. For Theorems 4 and 5: `ShortWalk`, `walk` and `nbrs` in [`HardCase`](HardCase/README.md). The normal subgroup N is the kernel of `φ`, and `down` and `rep` occur only in proofs.
 
 | file | content | in `NORMAL_LIFTS.md` |
 |---|---|---|
@@ -455,5 +455,6 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
 | `Tree.lean` | the induction and the tree theorem | section 2, Step 2 |
 | `Switch.lean` | switching a tree of hexagons | section 3 |
 | `Main.lean` | the count of lifted cycles and the lifting theorem | sections 1, 3 |
+| `Loops.lean` | short loops of the quotient, N of any order | section 5 |
 
 `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. Compiled by calling `lean` directly, not with `lake`.
