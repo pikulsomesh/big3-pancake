@@ -56,6 +56,14 @@ lemma prescribe {α β : ι → Dual F W} {S : Finset ι}
   obtain ⟨f, hf⟩ := LinearMap.range_eq_top.1 h4 (fun e => x e, fun e => y e)
   exact ⟨f, fun e he => ⟨congrFun (congrArg Prod.fst hf) ⟨e, he⟩, congrFun (congrArg Prod.snd hf) ⟨e, he⟩⟩⟩
 
+lemma prescribe_one {α β : ι → Dual F W} {S : Finset ι}
+    (hS : finrank F (pairSpan F α β S) = 2 * S.card) {e : ι} (he : e ∈ S) (x y : F) :
+    ∃ f, (α e f = x ∧ β e f = y) ∧ ∀ e' ∈ S, e' ≠ e → α e' f = 0 ∧ β e' f = 0 := by
+  classical
+  obtain ⟨f, hf⟩ := prescribe hS (fun i => if i = e then x else 0) (fun i => if i = e then y else 0)
+  refine ⟨f, by simpa using hf e he, fun e' he' hne => ?_⟩
+  simpa [hne] using hf e' he'
+
 end Prescribe
 
 section Points
@@ -149,26 +157,46 @@ lemma good_start (x : G ⧸ D) : HardCase.Good a b c {x} ∅ (fun _ => a) := by
   exact ⟨h.valid, h.rb, h.rc, fun g g' hg hg' => h.rZ g g' (by simpa using hg) (by simpa using hg'),
     by simp, fun _ => Or.inl rfl⟩
 
-/-- Switching an independent set of triples. -/
+/-- Switching a set of triples whose values can be prescribed. Only the hexagons of these triples
+change. -/
 lemma exists_switch [Finite G] {F : Type v} [Field F] [Infinite F] {S : Finset G}
-    (hS : finrank F (pairSpan F (pα F a D) (pβ F a b D) S) = 2 * S.card) :
-    ∃ col, HardCase.Good a b c {((1 : G) : G ⧸ D)} S col := by
+    (hS : ∀ e ∈ S, ∀ x y : F, ∃ f : G ⧸ D → F, (pα F a D e f = x ∧ pβ F a b D e f = y) ∧
+      ∀ e' ∈ S, e' ≠ e → pα F a D e' f = 0 ∧ pβ F a b D e' f = 0) :
+    ∃ col, HardCase.Good a b c {((1 : G) : G ⧸ D)} S col ∧
+      ∀ g, col g = a ∨ col g = b ∧ ∃ e ∈ S, g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨
+        g = e * b * a ∨ g = e * b * a * b := by
   classical
-  have := Fintype.ofFinite G
   obtain ⟨k, hk⟩ := (({0, 1} : Set F).toFinite).exists_notMem
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hk
-  refine B.hex.forest (L := F) B.I B.c_mem (B.good_start _) S fun e he => ?_
-  obtain ⟨f, hf⟩ := prescribe hS (fun e' => if e' = e then 1 else 0) (fun e' => if e' = e then k else 0)
-  have h1 := hf e he
-  simp only [ite_true, pα_apply, pβ_apply] at h1
-  refine ⟨f, ⟨?_, fun e' he' => ?_⟩, fun h => ?_, fun h => ?_, fun h => ?_⟩
-  · rintro x rfl y rfl; rfl
-  · have h2 := hf e' (Finset.mem_of_mem_erase he')
-    simp only [Finset.ne_of_mem_erase he', ite_false, pα_apply, pβ_apply] at h2
-    exact ⟨(sub_eq_zero.1 h2.1).symm, (sub_eq_zero.1 h2.2).symm⟩
-  · rw [← h, sub_self] at h1; exact zero_ne_one h1.1
-  · rw [← h, sub_self] at h1; exact hk.1 h1.2.symm
-  · rw [← h, h1.1] at h1; exact hk.2 h1.2.symm
+  have key : ∀ T : Finset G, T ⊆ S → ∃ col, HardCase.Good a b c {((1 : G) : G ⧸ D)} T col ∧
+      ∀ g, col g = a ∨ col g = b ∧ ∃ e ∈ T, g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨
+        g = e * b * a ∨ g = e * b * a * b := by
+    intro T
+    induction T using Finset.induction_on with
+    | empty => exact fun _ => ⟨_, B.good_start _, fun _ => Or.inl rfl⟩
+    | insert e T he ih =>
+      intro hT
+      obtain ⟨col, hG, hcol⟩ := ih ((Finset.subset_insert _ _).trans hT)
+      obtain ⟨f, h1, h2⟩ := hS e (hT (Finset.mem_insert_self _ _)) 1 k
+      simp only [pα_apply, pβ_apply] at h1 h2
+      have hgl : HardCase.Glues a b {((1 : G) : G ⧸ D)} T (Setoid.ker f) := by
+        refine ⟨?_, fun e' he' => ?_⟩
+        · rintro x rfl y rfl; exact (Setoid.ker f).refl _
+        · have h3 := h2 e' (hT (Finset.mem_insert_of_mem he')) fun h => he (h ▸ he')
+          exact ⟨(sub_eq_zero.1 h3.1).symm, (sub_eq_zero.1 h3.2).symm⟩
+      have n1 : f (e : G) ≠ f (e * a : G) := fun h => by
+        rw [← h, sub_self] at h1; exact zero_ne_one h1.1
+      have n2 : f (e : G) ≠ f (e * b * a : G) := fun h => by
+        rw [← h, sub_self] at h1; exact hk.1 h1.2.symm
+      have n3 : f (e * a : G) ≠ f (e * b * a : G) := fun h => by
+        rw [← h, h1.1] at h1; exact hk.2 h1.2.symm
+      obtain ⟨col', hG', hcol'⟩ := B.hex.insert' B.I B.c_mem hG e f hgl n1 n2 n3
+      refine ⟨col', hG', fun g => ?_⟩
+      rcases hcol' g with h | ⟨h, h'⟩
+      · rw [h]
+        exact (hcol g).imp id fun ⟨h, e', he', h'⟩ => ⟨h, e', Finset.mem_insert_of_mem he', h'⟩
+      · exact Or.inr ⟨h, e, Finset.mem_insert_self _ _, h'⟩
+  exact key S subset_rfl
 
 end Base
 
@@ -273,7 +301,7 @@ theorem Base.hamiltonian [Fintype G] [DecidableEq G] (B : Base a b c D) :
       ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle) := by
   have : Fintype (G ⧸ D) := Fintype.ofFinite _
   obtain ⟨S, hS, hle⟩ := B.exists_forest
-  obtain ⟨col, hG⟩ := B.exists_switch hS
+  obtain ⟨col, hG, -⟩ := B.exists_switch fun e he => prescribe_one hS he
   have hdim := finrank_common_zeros (pα ℚ a D) (pβ ℚ a b D) (S : Set G)
   rw [Module.finrank_fintype_fun_eq_card, ← Nat.card_eq_fintype_card] at hdim
   have hle' : TheoremD.fac a b c col ≤ SimpleGraph.mulCayley ({a, b, c} : Set G) := by
@@ -361,9 +389,11 @@ lemma cycle_of_mem [Fintype G] [DecidableEq G] (I : TheoremD.Invs a b c)
   obtain ⟨g', rfl⟩ := QuotientGroup.mk_surjective y
   rw [QuotientGroup.eq.2 (by rw [htop]; trivial : g⁻¹ * g' ∈ D)]
 
-/-- Two different involutions with product of order `m` generate a group with `2m` elements. -/
-lemma card_dihedral [Finite G] (I : TheoremD.Invs a b c) :
-    Nat.card (Subgroup.closure {b, c}) = 2 * orderOf (b * c) := by
+/-- The rotations in the dihedral group `⟨b, c⟩`: `b` is not one of them, and `x` or `bx` is one. -/
+lemma dihedral (I : TheoremD.Invs a b c) : b ∉ Subgroup.zpowers (b * c) ∧
+    (∀ x ∈ Subgroup.zpowers (b * c), b * x * b ∈ Subgroup.zpowers (b * c)) ∧
+    ∀ x, x ∈ Subgroup.closure {b, c} ↔
+      x ∈ Subgroup.zpowers (b * c) ∨ b * x ∈ Subgroup.zpowers (b * c) := by
   have ib : b⁻¹ = b := inv_eq_of_mul_eq_one_left I.b2
   have ic : c⁻¹ = c := inv_eq_of_mul_eq_one_left I.c2
   let D := Subgroup.closure ({b, c} : Set G)
@@ -427,6 +457,14 @@ lemma card_dihedral [Finite G] (I : TheoremD.Invs a b c) :
       · exact hRD h
       · have := D.mul_mem hbD (hRD h)
         rwa [← mul_assoc, I.b2, one_mul] at this
+  exact ⟨hbR, hconj, hmem⟩
+
+/-- Two different involutions with product of order `m` generate a group with `2m` elements. -/
+lemma card_dihedral [Finite G] (I : TheoremD.Invs a b c) :
+    Nat.card (Subgroup.closure {b, c}) = 2 * orderOf (b * c) := by
+  obtain ⟨hbR, -, hmem⟩ := dihedral I
+  let D := Subgroup.closure ({b, c} : Set G)
+  let R := Subgroup.zpowers (b * c)
   have hset : (D : Set G) = (R : Set G) ∪ (b * ·) '' (R : Set G) := by
     ext x
     rw [Set.mem_union, SetLike.mem_coe, hmem]
@@ -495,4 +533,5 @@ end Statement
 end PathTheorem
 
 #print axioms PathTheorem.hamilton_path
+#print axioms PathTheorem.hamilton_cycle_of_odd
 #print axioms PathTheorem.hamilton_cycle_of_odd'
