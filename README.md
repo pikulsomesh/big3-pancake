@@ -108,6 +108,8 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/ONE_CYCLE.md`](lovasz/ONE_CYCLE.md) proves half of a possible general argument: switching along one symmetric closed walk, which every such group has, leaves a single cycle when |ac| or |bc| is odd (and X is bipartite and the matching quotient is even).
 
+[`lovasz/RANDOM_SL2.md`](lovasz/RANDOM_SL2.md) proves that a constant number of random generators of SL(2, p) gives a Cayley graph with a Hamilton cycle, for almost all choices and all large p. It is checked in Lean, with three published theorems as stated assumptions.
+
 [`lovasz/WIDER.md`](lovasz/WIDER.md) widens the random walk result to integer matrices modulo every large q, a family of 3 × 3 matrices, and almost all generators of PSL(2, q) and PGL(2, q) of this kind.
 
 ## Sorting with the fewest Big-3 flips
