@@ -5,3 +5,5 @@ import NormalLift.Tree
 import NormalLift.Switch
 import NormalLift.Main
 import NormalLift.Loops
+import NormalLift.Half
+import NormalLift.OrderTwo
