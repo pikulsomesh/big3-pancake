@@ -166,7 +166,7 @@ variable (m l) in
 structure Quot (N : ℕ) {G : Type u} [Group G] (f : Tri m l →* G) (χ : G →* ℤˣ) : Prop where
   hm : 5 ≤ m
   hl : 4 ≤ l
-  hN : 2 * l + 8 ≤ N
+  hN : 16 ≤ N
   hS : NoShortRel f a' b' c' N
   hf : Function.Surjective f
   hχ : ∀ g, χ (f g) = sgn m l g
@@ -396,9 +396,8 @@ lemma ring (H : HardCase.Pts (f a') (f b') (f c') (DD f b' c')) (g : G)
     rw [this, zpow_add]; group
   rwa [h7, ← hk] at h6
 
-lemma loopF : HardCase.LoopF (f a') (f b') (f c') (DD f b' c') := by
+lemma loopF (hN : 2 * l + 8 ≤ N) : HardCase.LoopF (f a') (f b') (f c') (DD f b' c') := by
   obtain ⟨d⟩ := Q.data
-  have hN := Q.hN
   have lE : ∀ x ∈ Subgroup.closure ({f a', f c'} : Set G), ∃ x' ∈ ET, f x' = x := fun x hx => by
     rw [← Set.image_pair, ← MonoidHom.map_closure, Subgroup.mem_map] at hx
     exact hx
