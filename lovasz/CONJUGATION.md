@@ -42,7 +42,7 @@ Only in steps 1 to 3, always in the form t ∈ S ⟹ r⁻¹tr ∈ S. For a gener
 
 ## Prior work
 
-A search on 26 December 2026 did not find this theorem. That is weak evidence, since the proof is short. Montellano-Ballesteros and Santiago Arguello, [Hamiltonian normal Cayley graphs](https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=2214) (2019), prove it when S contains special elements. Their second paper, [Hamiltonian cycles in normal Cayley graphs](https://link.springer.com/article/10.1007/s00373-019-02090-7) (2019), could not be opened. Witte, *On Hamiltonian circuits in Cayley diagrams* (1982), is also unread. **Both must be read before anyone calls this theorem new.**
+A search on 26 December 2026 did not find this theorem. That is weak evidence, since the proof is short. Montellano-Ballesteros and Santiago Arguello, [Hamiltonian normal Cayley graphs](https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=2214) (2019), prove it when S contains special elements. Their second paper, [Hamiltonian cycles in normal Cayley graphs](https://link.springer.com/article/10.1007/s00373-019-02090-7) (2019), could not be opened: Springer was down, and we found no copy on arXiv or elsewhere. **It must be read before anyone calls this theorem new.** Witte, [On Hamiltonian circuits in Cayley diagrams](https://www.sciencedirect.com/science/article/pii/0012365X82901741) (1982), was seen through an automated reader of a rough scan, not line by line; the reader found nothing on sets closed under conjugation.
 
 ## Check
 
