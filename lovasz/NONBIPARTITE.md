@@ -37,7 +37,7 @@ So we need to show that the largest number ν′ of independent triples is v/2. 
 
     ν′ = min  dim K + Σᵢ ⌊ rᵢ / 2 ⌋
 
-over subspaces K of V and partitions Q₁, Q₂, … of the pairs, where rᵢ is the rank of Qᵢ in V/K. (If one wants an infinite field, extend GF(2). Ranks do not change, and the argument below for K = 0 works over any extension.)
+over subspaces K of V and partitions Q₁, Q₂, … of the pairs, where rᵢ is the rank of Qᵢ in V/K. (If one wants an infinite field, extend GF(2). Ranks do not change, and the argument below for K = 0 works over any extension.) This formula over infinite fields, and Lemma N2, are proved in Lean in [`lean/Parity`](lean/README.md#lovászs-min-max-formula). The version for graphs in PROOF.md is not.
 
 **Lemma N2.** If (K, Q) attains the minimum, then K lies in the span of every independent set F of ν′ triples.
 

@@ -1,6 +1,6 @@
 # One loop for every bipartite group: a sharp contraction criterion
 
-**Status.** Theorem L is a written proof with computer checks, by an AI session. A second AI session re-derived it and the Corollary and found no gap, taking PROOF.md (min-max formula and the inequalities of its section 7) as given. No human has reviewed it. The statement for *all* bipartite groups is **not proved**; section 4 says what is missing. Notation is from [PROOF.md](PROOF.md).
+**Status.** Theorem L is a written proof with computer checks, by an AI session. A second AI session re-derived it and the Corollary and found no gap, taking PROOF.md (min-max formula and the inequalities of its section 7) as given. No human has reviewed it. Section 4 was added later; another session re-derived it too and found no gap. The statement for *all* bipartite groups is **not proved**; section 5 says what is missing. Notation is from [PROOF.md](PROOF.md).
 
 ## 1. The loop
 
@@ -72,25 +72,58 @@ So all deficits add up to at most τ + 1/3. With (1) and (2),
 
 a contradiction. (If there are no big blocks, all t are 0, so f ≥ 0 for ordinary parts by Lemma 2 of PROOF.md, and (1) gives 0 ≥ 2.) ∎
 
-## 4. What is missing for all bipartite groups
+## 4. A weaker condition, and the two sides of the loop
 
-1. **(Z2) for the loop.** In every case tested where the points of W are distinct and (Z1) holds, (Z2) holds too, with equality only as forced by single points. We have no proof. If it can be proved, Theorem L settles all these groups at once, for |ac|, |bc| odd or even and small or large.
-2. **When (Z1) fails.** Then some triples have exactly two points on W. The forest usually still exists for one of the two loops, but a point can have all its neighbours on W, and then it does not.
-3. **When points of W repeat.** Then toggling W may leave several cycles. The other thread has a formula for their number (`ONE_CYCLE.md`), which the second session checked and found no gap in.
-4. **One real exception.** For |G| = 672, |ac| = |bc| = k = 8 the forest fails for both loops. So the loop alone cannot settle every bipartite group. The graph does have a Hamilton cycle: `check_order672.cpp` finds one by path rotations and walks it through all 672 elements. For that generating triple both loops leave a point with all its triples blocked.
+**Theorem L⁺.** In Theorem L, condition (Z2) can be replaced by: V∖Z, with two points joined when a common triple contains them, has fewer than d components, each with an even number of points, and (Z2) holds for every B that is not a union of components.
 
-## 5. Computer checks
+*Proof.* Follow section 3. Call a block Q containing Y* *exceptional* if B, or B ∪ Y when j = 1, is a union of components. For j = 0 this cannot happen, since |B| is odd. For j = 1 the deficit of an exceptional block is at most q(Y) ≤ 2/d, since two neighbours have 2m/d common triples, and other blocks have deficit at most τ_Q as before. The sets of points outside Y* of different blocks are disjoint, and an exceptional block uses up at least one component. So with r < d components there are at most r exceptional blocks, and 0 ≥ 3 + (−1 + τ) − (τ + 2r/d) = 2 − 2r/d > 0, a contradiction. ∎
+
+The parity condition cannot be dropped. Under (Z1) every triple of a forest adds rank 2 inside one component together with ∗. If a component K has an odd number of points, joining it to ∗ needs rank |K|, which is odd, so no forest joins everything.
+
+**Proposition.** Let W be a loop with k ≥ 3 and 2k distinct points xᵢ = tⁱD, yᵢ = tⁱaD. Let d ≥ 6, m odd, v even and X bipartite. Assume that the ring triples Tᵢ = {xᵢ, yᵢ, xᵢ₊₁} are the only triples with more than one point in Z, and
+
+> **(F)** the ⟨a, c⟩-cosets, as closed walks through points, meet Z as little as possible: k of them exactly in yᵢ₋₁, xᵢ, yᵢ (call them Fᵢ), k exactly in xᵢ, xᵢ₊₁ (call them Gᵢ), and all others in at most one point, each point being visited once.
+
+Then V∖Z has one component, or l is even and it has two, both with an even number of points.
+
+*Proof.* Glue discs to the cosets of ⟨a, b⟩, ⟨b, c⟩, ⟨a, c⟩ in X and shrink the ⟨b, c⟩-discs to points. This gives a closed surface, orientable as X is bipartite, with the points as vertices, and with triangles (the triples) and l-gons as faces, alternating around each point.
+
+*Around the loop.* Around xᵢ the faces come in the order Tᵢ₋₁, Fᵢ, Tᵢ, Gᵢ, then m − 2 triangles separated by m − 3 l-gons, then Gᵢ₋₁. The other two points of each of these m − 2 triangles are outside Z and joined. An l-gon between two of them meets Z only in xᵢ, so the rest of it is a path outside Z. So all outside neighbours of xᵢ are in one component. Gᵢ without xᵢ, xᵢ₊₁ is a path outside Z from a neighbour of xᵢ₊₁ to one of xᵢ. So the outside neighbours of all xᵢ lie in one component K. In the same way the outside neighbours of each single yᵢ lie in one component. As Γ is connected, every component has a neighbour in Z.
+
+*Parity.* Suppose K contains no outside neighbour of any yᵢ. Take all triangles and l-gons that contain a point of K. Every side with an end in K has both its faces among them. The remaining sides are xᵢxᵢ₊₁, with Gᵢ among them and Tᵢ not. So this is a connected surface whose boundary is the cycle x₀x₁⋯x_{k−1}. Close it with one disc. Let n = |K|, and let there be f_t triangles and f l-gons. At xᵢ there are m − 2 triangles and m − 1 l-gons of this surface. So it has n + k vertices, mn + k(m − 1) sides, and
+
+    3f_t = mn + k(m − 2),   l·f = mn + k(m − 1).
+
+The Euler characteristic n + k − mn − k(m − 1) + f_t + f + 1 is even. Modulo 2, f_t ≡ mn + km, and so n ≡ f + 1. As m is odd, l·f ≡ n. If l is odd this gives f ≡ n, a contradiction. So l is even, and then n is even.
+
+*End.* If K contains an outside neighbour of some yᵢ, it contains those of all of them, because the rotation t preserves K and permutes the yᵢ transitively. Then K is everything. Otherwise l is even, so l ≥ 4, and Fᵢ without its three points is a path outside Z that joins the outside neighbours of yᵢ₋₁ and yᵢ. So there is just one other component. It is even because v − 2k and |K| are. ∎
+
+**Corollary.** Under the hypotheses of the Proposition, X has a Hamilton cycle if at least m triples meet both B and (V∖Z)∖B for every B ⊂ V∖Z that is not a union of components.
+
+## 5. What is missing for all bipartite groups
+
+1. **(Z2) for the loop.** It holds in every case tested where the points of W are distinct and (Z1) holds. Another session proved a partial result, which a further session checked and found no gap in: if (Z1) holds and (Z2) fails, a smallest set B with the fewest crossing triples has translates under ⟨aba, c⟩ that are equal or disjoint, and more than 2d/9 − 1 elements of ⟨aba, c⟩ map B to itself. So (Z1) and 2k ≤ 2d/9 − 1 give (Z2). **Where it is stuck:** two kinds of B with fewer than m crossing triples that the cut bound of PROOF.md does not exclude. One touches the loop at several equally spaced places, each time reaching from the middle of the triples at xᵢ to the middle of those at xᵢ₊₁. The other contains the outside neighbours of all xᵢ and of no yᵢ. We know no example of either kind.
+2. **When (Z1) fails.** Then some triples have exactly two points on W and are lost. A component of what remains may be odd, and then the forest does not exist. The smallest example with an odd order that we found is |G| = 120, |bc| = 5, |ac| = 3, k = 5: two points are left outside the loop, and each has all its triples blocked. A proof has to choose between the two loops, and we have no rule for the choice.
+3. **Is parity the only obstruction?** In 389 of 394 loops tested, the missing rank is exactly the number of odd components. In the five others both orders are even. The smallest of these has |G| = 192, |bc| = 6, |ac| = 4, k = 6. So if |ac| or |bc| is odd, it may be enough to show that one of the two loops leaves no odd component and, when toggled, a single cycle. If both orders are odd, both loops leave a single cycle (`ONE_CYCLE.md`). If only one is odd, that is known for one of the two loops only. That these conditions are enough is a guess from the tests.
+4. **When points of W repeat.** Then toggling W may leave several cycles. The other thread has a formula for their number (`ONE_CYCLE.md`), which a second session checked and found no gap in. If |ac| is odd the number is 1.
+5. **One real exception.** For |G| = 672, |ac| = |bc| = k = 8 the forest fails for both loops. So this loop alone cannot settle every bipartite group. The graph does have a Hamilton cycle: `check_order672.cpp` finds one by path rotations and walks it through all 672 elements. For that generating triple both loops leave a point with all its triples blocked. By the rank test a different loop also works there: (ab·ac·ac·ac)² = 1, with 8 steps. So a proof for all groups may need more than one kind of loop.
+
+[SHORT_RINGS.md](SHORT_RINGS.md) follows this up: in every group tested, including the examples above, a *shortest* loop of the right parity works. That is computed, not proved.
+
+## 6. Computer checks
 
 | check | program | result |
 |---|---|---|
 | Toggle W, then test by rank whether a forest of the untouched hexagons finishes the cycle, for either loop. X bipartite, any orders, order up to 6,000 | `check_loop_gadget.cpp` | 390 of 391 different (\|G\|, \|bc\|, \|ac\|, k, result) work, counting those with one quotient odd, which PROOF.md covers. The exception is the one above |
 | Loops with distinct points and (Z1), v ≤ 450, d ≥ 6 | `check_loop.cpp` | 134 different cases, 45 with \|bc\| odd and 89 with \|bc\| even: (Z2) holds in all, by an exact minimum cut (Stoer and Wagner), and the forest of Theorem L exists in all, by rank |
 | The same run, all loops | same | (Z1) and distinct points hold in 134 of 404 cases |
-| Group of order 672 with all three orders 8: Hamilton cycle found and walked | `check_order672.cpp` | walked for two generating triples, one of them the exception of section 4 |
+| Group of order 672 with all three orders 8: Hamilton cycle found and walked | `check_order672.cpp` | walked for two generating triples, one of them the exception of section 5 |
+| Missing rank compared with the number of odd components, all loops | `check_components.cpp` | 394 different cases, equal in 389. The 218 cases with one cycle and (Z1) have no odd component and nothing missing |
+| Six kinds of loop in groups of order 672 with \|ac\| = \|bc\| = 8 | `check_loop_gadget.cpp` built with `-DNW=12` | in each of the 6 cases at least one kind works |
 
 The second session ran its own tests of Theorem L: 12,972 with (Z2), 821 of them loops, with v ≤ 170 and many repeated groups. The forest existed every time, and no loop with (Z1) failed (Z2). It did not check the programs here or the example of order 672.
 
-So the hypotheses of the Corollary were met in about a third of the cases tried.
+So the hypotheses of the first Corollary other than (Z2) were met in about a third of the cases tried.
 
     g++ -O3 -march=native -o check_loop check_loop.cpp && ./check_loop 9 7000 50 9        # degree, max order, seconds, seed
     g++ -O3 -o check_order672 check_order672.cpp && ./check_order672 55                    # seconds
