@@ -175,7 +175,7 @@ The Hamilton path count is what the forests give. It does not mean those graphs 
 
 ## 9. What is open
 
-[CYCLES.md](CYCLES.md) goes further and proves a Hamilton cycle in many cases with v even.
+[CYCLES.md](CYCLES.md) goes further and proves a Hamilton cycle in many cases with v even. [HARD_CASE.md](HARD_CASE.md) treats part of the case that is hardest for that method.
 
 - A Hamilton cycle when v is even for both choices and |bc|, |ac| ≥ 3. Forests cannot give it: parity leaves two cycles. When X is not bipartite, switching a further hexagon that is not part of a forest may still join the last two.
 - (ab)ᵏ = 1 with k ≥ 4. The same switching works, but the pieces then join k cycles at once, and there is no min-max formula of this kind for k ≥ 4.
