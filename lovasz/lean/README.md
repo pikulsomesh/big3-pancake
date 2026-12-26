@@ -201,9 +201,17 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. It also proves Theorem R of [`../NO_SHORT_RELATIONS.md`](../NO_SHORT_RELATIONS.md) with its Corollary for sequences of quotients: the same for all l, m ≥ 4 that are not both even (`NoShort.theoremR`, `NoShort.theoremR_words`, `NoShort.corollaryR`). The proofs differ from the written ones and use no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
 
+## A power of abac that commutes with ab (`ShortRel`)
+
+`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, or commutes with it, outside small point degrees. See [`ShortRel/README.md`](ShortRel/README.md).
+
 ## Shortest rings (`ShortRings`)
 
 `ShortRings` proves Lemmas 1 to 3 of [`../SHORT_RINGS.md`](../SHORT_RINGS.md) with nothing assumed. The conjecture there is stated as `ShortRings.ShortestRingConjecture`. It is **not proved**. What is proved is that it would give a Hamilton cycle (`ShortRings.hamiltonian_of_conjecture`). See [`ShortRings/README.md`](ShortRings/README.md).
+
+## Steps towards the forest (`ForestSteps`)
+
+`ForestSteps` proves all results of [`../FOREST_STEPS.md`](../FOREST_STEPS.md) with nothing assumed: Lemma K (the loop does not separate the surface when |ac| and |bc| are odd) and its Corollary, Lemmas M and N, and the Corollary that a loop that is short compared with the degree gives a Hamilton cycle (`ForestSteps.corollary_short`). See [`ForestSteps/README.md`](ForestSteps/README.md).
 
 ## Girth 3, 4 and longer cycles (`GirthOther`)
 
@@ -398,10 +406,14 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `TwoGen.hamilton_four_six` | 4, 6 | Hamilton cycle |
 | `TwoGen.hamilton_six_six` | 6, 6, graph not bipartite | Hamilton cycle |
 | `TwoGen.path_six_six` | 6, 6 | Hamilton path |
+| `TwoGen.hamilton_four_shared` | 4, 2k with k odd and a² = bᵏ | Hamilton cycle |
+| `TwoGen.hamilton_four_eight_shared` | 4, 8 with a² = b⁴ | Hamilton cycle |
+
+`TwoGen.FourEvenConjecture` is a statement only. **It is not proved**, and nothing uses it.
 
 Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 
-**What to read to trust it.** Only the four statements. They use mathlib's own notions.
+**What to read to trust it.** Only the statements of the six theorems. They use mathlib's own notions.
 
 | file | content | section of `TWO_GENERATORS.md` |
 |---|---|---|
@@ -411,5 +423,35 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 | `TwoGen/Half.lean` | the Proposition (`half_choice`) | 4 |
 | `TwoGen/Even.lean` | orders 4, 4 and 4, 6 | 3, 4 |
 | `TwoGen/Six.lean` | orders 6, 6 | 5 |
+| `TwoGen/Shared.lean` | orders 4, 2k with k odd and a² = bᵏ; the conjecture | 6 |
+| `TwoGen/Eight.lean` | orders 4, 8 with a² = b⁴ | 6 |
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
+
+## Lifting through a normal subgroup of odd order
+
+`NormalLift/` proves the three theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
+
+```lean
+theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P] [DecidableEq P]
+    [MulAction Γ P] [MulAction.IsPretransitive Γ P] (hodd : Odd (Fintype.card P))
+    (T : Finset (Finset P)) (h3 : ∀ t ∈ T, t.card = 3)
+    (hinv : ∀ γ : Γ, ∀ t ∈ T, t.image (γ • ·) ∈ T)
+    (hconn : ∀ R : Setoid P, (∀ t ∈ T, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q) :
+    ∃ S ⊆ T, 2 * S.card + 1 = Fintype.card P ∧
+      ∀ R : Setoid P, (∀ t ∈ S, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q
+```
+
+`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem.
+
+**What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one.
+
+| file | content | in `NORMAL_LIFTS.md` |
+|---|---|---|
+| `Exchange.lean` | the core never identifies two points of a triple that is not dead | section 2, Step 1 |
+| `Relations.lean`, `Count.lean` | the count when no triple is dead | section 2, Step 3 |
+| `Tree.lean` | the induction and the tree theorem | section 2, Step 2 |
+| `Switch.lean` | switching a tree of hexagons | section 3 |
+| `Main.lean` | the count of lifted cycles and the lifting theorem | sections 1, 3 |
+
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. Compiled by calling `lean` directly, not with `lake`.
