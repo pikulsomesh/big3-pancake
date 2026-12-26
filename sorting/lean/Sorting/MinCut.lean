@@ -35,6 +35,14 @@ def Network.cut (G : Network) (n : ℕ) (X : Finset ℤ) : ℤ :=
 def IsMinCutSolver (n : ℕ) (solve : Network → Finset ℤ) : Prop :=
   ∀ G, solve G ⊆ Ico 0 (n : ℤ) ∧ ∀ X ⊆ Ico 0 (n : ℤ), G.cut n (solve G) ≤ G.cut n X
 
+/-- Such a function exists, so the hypothesis `IsMinCutSolver n solve` below can be met. -/
+theorem exists_solver (n : ℕ) : ∃ solve, IsMinCutSolver n solve := by
+  have h : ∀ G : Network, ∃ X ⊆ Ico 0 (n : ℤ), ∀ Y ⊆ Ico 0 (n : ℤ), G.cut n X ≤ G.cut n Y := fun G => by
+    obtain ⟨X, a, b⟩ := exists_min_image (Ico 0 (n : ℤ)).powerset (G.cut n) ⟨∅, by simp⟩
+    exact ⟨X, mem_powerset.1 a, fun Y hY => b Y (mem_powerset.2 hY)⟩
+  choose f h1 h2 using h
+  exact ⟨f, fun G => ⟨h1 G, h2 G⟩⟩
+
 /-- What it costs if `x` goes round once more and `y` does not. -/
 def gain (n : ℕ) (e : ℤ → ℤ) (x y : ℤ) : ℤ := |F n e x y + 2| - |F n e x y|
 
