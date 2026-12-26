@@ -1,6 +1,6 @@
 # Does a shortest mixed ring leave the untouched hexagons connected?
 
-**Status.** Working notes by an AI session, 26 December 2026. Lemmas 1 and 2 (section 2) have short proofs that were not checked. Sections 5 and 6 (Theorem 6) were re-derived by a second AI session, which found one step that needed a repair; it is made here. Section 7 is new and unchecked. No human has reviewed anything here. Statement (B) is **not proved**; it held in every test. This is one half of the free switching plan (toggle one ring, then any set of untouched hexagons). The other half, (A), says that a connected and inconsistent system of hexagons can be switched to one cycle.
+**Status.** Working notes by an AI session, 26 December 2026. Lemmas 1 and 2 (section 2) have short proofs that were not checked. Sections 5 and 6 (Theorem 6) were re-derived by a second AI session, which found one step that needed a repair; it is made here. Section 7 was re-derived by it too, with no gap found and two small additions. No human has reviewed anything here. Statement (B) is **not proved**; it held in every test. This is one half of the free switching plan (toggle one ring, then any set of untouched hexagons). The other half, (A), says that a connected and inconsistent system of hexagons can be switched to one cycle.
 
 Setting: X bipartite, (ab)³ = 1, m = |bc|, l = |ac|. A point is a coset of ⟨b, c⟩, and v is the number of points.
 
@@ -102,15 +102,23 @@ If the third arc goes to R, the argument of Proposition 5 gives a contradiction.
 
 ## 7. Chords
 
-*New, and not checked.* Assume (S), and let R be as in Theorem 6, so U is empty and Q∖R = K. (If R contains all hexagons, there is no K. That case is left out here.) Let T be the set of hexagons at which R has the letter aba. A chord is good or crossing as in section 6.
+Assume (S), and let R be as in Theorem 6, so U is empty and Q∖R = K. (If R contains all hexagons, there is no K. That case is left out here.) Let T be the set of hexagons at which R has the letter aba. A chord is good or crossing as in section 6.
 
 **Lemma 7.** *There are no good chords. At a hexagon of R with letter a or b, the arc out with letter aba and the arc in from which R's exit has letter aba both lead to K.*
 
-*Proof.* A good chord lies in a segment, from h to i. It is not beside an arc of R, as there are no double arcs, so it passes over a hexagon not joined to K. By the proof of Proposition 5 a segment has at most one such hexagon j, and R has aba at j. Then h → j → i and h → i form a triangle. The second statement follows, because these arcs would be good chords. ∎
+*Proof.* A good chord lies in a segment, from h to i. It is not beside an arc of R, as there are no double arcs, so it passes over a hexagon not joined to K. By the proof of Proposition 5 (the part about these hexagons does not need a component A) a segment has at most one such hexagon j, and R has aba at j. Then h → j → i and h → i form a triangle. The second statement follows, because these arcs would be good chords. ∎
 
 So every chord h → h′ is crossing, and T ⊆ [h, h′]. In other words: there is no element of T strictly between h′ and h. Let t⁻ be the element of T before t on R (t⁻ = t if |T| = 1). A chord that starts in (t⁻, t] ends in [t⁻, t), or at t if |T| = 1 and it is a loop. So within the *gap* from t⁻ to t, **chords lead backwards**.
 
-*The toggled graph at R.* At a hexagon with letter a or b one of the two paths joins the two arcs of Lemma 7, so it leads to K at both ends. The other joins one arc in and one arc out; passing it in this direction is the letter aba. At t ∈ T one path joins the two other arcs out, and one joins the two other arcs in. So if we leave t by one of these arcs and follow the toggled graph, we go along chords backwards through the gap, always with letter aba, until we reach K or t⁻. If we reach t⁻, call this an **arm** from t to t⁻.
+*The toggled graph at R.* Let R enter a hexagon at the even vertex e. The arcs out start at ea, eb, eaba, and the arcs in end at e, eab, eba. The four free c-edges are joined in pairs by two paths:
+
+| letter of R | paths |
+|---|---|
+| a | eb–eab, eaba–eba |
+| b | ea–eba, eab–eaba |
+| aba | ea–eb, eab–eba |
+
+At a hexagon with letter a or b one of the two paths joins the two arcs of Lemma 7, so it leads to K at both ends. The other joins one arc in and one arc out; passing it in this direction is the letter aba. At t ∈ T one path joins the two other arcs out, and one joins the two other arcs in. So if we leave t by one of these arcs and follow the toggled graph, we go along chords backwards through the gap, always with letter aba, until we reach K or t⁻. If we reach t⁻, call this an **arm** from t to t⁻.
 
 **Lemma 8.** *Any directed cycle of Q with a letter aba whose hexagons all lie on R uses all hexagons of R.*
 
@@ -124,7 +132,9 @@ So every chord h → h′ is crossing, and T ⊆ [h, h′]. In other words: ther
 
 *Proof.* Let the gap end in t. Leaving t by the two arcs out, we reach K on both sides, along directed paths of chords. So the toggled graph has a path between two even vertices of hexagons of K. K is connected, so this gives an odd cycle in the reduced graph. ∎
 
-If every gap has an arm, the argument of Proposition 9 shows that all arms are single chords t → t⁻ and that the cycle made of them has only letters a and b.
+If every gap has an arm, the argument of Proposition 9 shows that all arms are single chords t → t⁻ and that the cycle made of them has only letters a and b. Then |T| ≥ 3, since |T| = 1 would give a loop and |T| = 2 a directed 2-cycle.
+
+*Test by the second session* (`check_connected_chords.cpp`): under (S), about 29,000 shortest rings with aba (runs overlap), 743 of them with chords, and about 560 rings of any length in small groups that satisfy only (∗), 227 with chords. No good chord and no cycle as in Proposition 9 occurred. The case that every gap has an arm does occur: for |G| = 1008, 2160 and 8640 with {|bc|, |ac|} = {3, 4}, the only shortest ring with aba through a given arc, up to symmetry, has r = 8, |T| = 4 and an arm in every gap, and Q∖R is connected. These groups are settled by ORDER3 and ORDER4.
 
 ## 8. What remains for (B)
 
@@ -134,4 +144,4 @@ If every gap has an arm, the argument of Proposition 9 shows that all arms are s
 4. A ring through all hexagons.
 5. R here is not known to be a shortest ring.
 
-In all 9,002 rings with aba tested in section 4, Q∖R was connected, although chords do occur (in 1,397 of them). The untouched hexagons also connected all cycles each time. So we know no example of case 1.
+In all 9,002 rings with aba tested in section 4, Q∖R was connected, although chords do occur (in 1,397 of them). The untouched hexagons also connected all cycles each time. So we know no example of case 1. Case 2 has examples, all with an order 3 (section 7).
