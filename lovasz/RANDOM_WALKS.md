@@ -18,6 +18,8 @@ The numbers −1, 6, 105, 345 are independent modulo squares, so 𝒫 contains 1
 
 These are not the groups with generators of Theorem D: abac does not have order 2 for large p. The constants are not explicit, so the theorem does not tell us whether a particular prime is covered. Section 5 does that for some primes by computer.
 
+**What was known.** Cubic Hamiltonian expanders on PSL(2, p) are not new: Pak and Radoičić ([Theorem 3](https://www.math.ucla.edu/~pak/papers/hamcayley9.pdf)) give them for p ≡ 1 (mod 4), with two commuting involutions. There the Hamilton cycle comes from the commuting pair, not from expansion. See [PRIOR_WORK.md](PRIOR_WORK.md).
+
 **The idea.** Theorem C needs a word a x₁ a x₂⋯a x_r = 1, xᵢ ∈ {b, c}, with r even, r ≤ m/2, and no point visited twice. A random word of length C·log p is almost uniform on the group, so it equals 1 with the expected probability. The work is to show that most such words do not revisit a point.
 
 ## 2. The groups mod p (p in 𝒫, p large)
