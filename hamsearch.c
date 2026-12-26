@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include <time.h>
 
-static int n, N;
+static int n, N; static int initm=0;
 static int *nb;          // nb[3*v+g]
 static unsigned char *mflip;
 
@@ -147,21 +147,22 @@ static int tryword(int v,int w){
 int main(int argc,char**argv){
   n=atoi(argv[1]); const char *wf=argv[2]; unsigned seed=argc>3?atoi(argv[3]):1; double tlimit=argc>4?atof(argv[4]):1e9;
   const char *outf=argc>5?argv[5]:NULL;
-  rs^=seed*2654435761ULL; for(int i=0;i<10;i++) rnd();
+  rs^=seed*2654435761ULL; if(getenv("INITM")) initm=atoi(getenv("INITM")); for(int i=0;i<10;i++) rnd();
   fact[0]=1; for(int i=1;i<13;i++) fact[i]=fact[i-1]*i; N=fact[n];
   nb=malloc(sizeof(int)*3*N); mflip=malloc(N);
   int p[16],q[16]; int fl[3]={n,n-1,n-2};
-  for(int r=0;r<N;r++){ unrank(r,p); for(int g=0;g<3;g++){ memcpy(q,p,sizeof(int)*n); for(int i=0;i<fl[g]/2;i++){int t=q[i];q[i]=q[fl[g]-1-i];q[fl[g]-1-i]=t;} nb[3*r+g]=rank_perm(q);} mflip[r]=0; }
+  for(int r=0;r<N;r++){ unrank(r,p); for(int g=0;g<3;g++){ memcpy(q,p,sizeof(int)*n); for(int i=0;i<fl[g]/2;i++){int t=q[i];q[i]=q[fl[g]-1-i];q[fl[g]-1-i]=t;} nb[3*r+g]=rank_perm(q);} mflip[r]=initm; }
   FILE *f=fopen(wf,"r"); fscanf(f,"%d",&nw); wl=malloc(sizeof(int)*nw); ws=malloc(sizeof(void*)*nw);
   for(int i=0;i<nw;i++){ fscanf(f,"%d",&wl[i]); ws[i]=malloc(wl[i]); for(int j=0;j<wl[i];j++){int x; fscanf(f,"%d",&x); ws[i][j]=x;} } fclose(f);
   L=malloc(4*N);R=malloc(4*N);P=malloc(4*N);SZ=malloc(4*N);PR=malloc(4*N);RV=malloc(N);
   build_all();
   fprintf(stderr,"n=%d N=%d words=%d initial cycles=%ld\n",n,N,nw,ncomp);
   int *ord=malloc(4*N); for(int i=0;i<N;i++) ord[i]=i;
+  if(getenv("FORCEMAX")){ int pp[16]; for(int v=0;v<N;v++){ unrank(v,pp); if(pp[n-1]==n-1){ for(int w=0;w<nw;w++) if(tryword(v,w)) break; } } fprintf(stderr,"after forcing max-bottom gluings: cycles %ld\n",ncomp); }
   clock_t t0=clock(); int pass=0;
   while(ncomp>1){
     long before=ncomp; pass++;
-    for(int i=N-1;i>0;i--){ int j=rnd()%(i+1); int t=ord[i];ord[i]=ord[j];ord[j]=t; }
+    if(!getenv("ORDER")) for(int i=N-1;i>0;i--){ int j=rnd()%(i+1); int t=ord[i];ord[i]=ord[j];ord[j]=t; } else if(atoi(getenv("ORDER"))==1 && pass==1) for(int i=0;i<N/2;i++){int t=ord[i];ord[i]=ord[N-1-i];ord[N-1-i]=t;}
     for(int ii=0;ii<N && ncomp>1;ii++){ int v=ord[ii]; for(int w=0;w<nw;w++) if(tryword(v,w)) break; }
     double el=(double)(clock()-t0)/CLOCKS_PER_SEC;
     fprintf(stderr,"pass %d cycles %ld (%.1fs)\n",pass,ncomp,el);
