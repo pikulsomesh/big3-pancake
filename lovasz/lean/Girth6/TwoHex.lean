@@ -9,34 +9,6 @@ namespace Girth6
 
 variable {H : Type*} [DecidableEq H] [Fintype H] {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- The partners in the two matchings. -/
-def mA (x : H × Fin 6) : H × Fin 6 := (x.1, ma x.2)
-def mB (x : H × Fin 6) : H × Fin 6 := (x.1, mb x.2)
-
-omit [DecidableEq H] [Fintype H] in
-lemma nb_iff (x y : H × Fin 6) : nb x y ↔ y = mA x ∨ y = mB x := by
-  have key : ∀ i j : Fin 6, (j = i + 1 ∨ i = j + 1) ↔ (j = ma i ∨ j = mb i) := by decide
-  obtain ⟨h, i⟩ := x
-  obtain ⟨k, j⟩ := y
-  simp only [nb, mA, mB, Prod.mk.injEq, key i j, eq_comm (a := h)]
-  tauto
-
-omit [DecidableEq H] [Fintype H] in
-lemma mA_mA (x : H × Fin 6) : mA (mA x) = x := by
-  have h1 : ∀ i, ma (ma i) = i := by decide
-  simp [mA, h1]
-
-omit [DecidableEq H] [Fintype H] in
-lemma mB_mB (x : H × Fin 6) : mB (mB x) = x := by
-  have h1 : ∀ i, mb (mb i) = i := by decide
-  simp [mB, h1]
-
-omit [DecidableEq H] [Fintype H] in
-lemma mA_ne_mB (x : H × Fin 6) : mA x ≠ mB x := by
-  have h1 : ∀ i, ma i ≠ mb i := by decide
-  intro h
-  exact h1 _ (Prod.mk.inj h).2
-
 /-- A rotation by two steps gives a symmetry without fixed slot. -/
 lemma rot_pi (π : Equiv.Perm (Fin 3)) (fl : Bool) (d : Fin 6) (hd : d = 2 ∨ d = 4)
     (h : ∀ i, sa (i + d) = π (if fl then sb i else sa i) ∧
@@ -198,15 +170,19 @@ lemma good (T : Two X f τ) (hX : X.Connected) : Good τ where
   rot := T.rot
   hex := Or.inr fun h i => (congrArg Prod.fst (T.hA (h, i)) :)
 
-theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, p.IsHamiltonian := by
-  classical
-  obtain ⟨c, hc⟩ := core_factor T.up (T.up_conn hX) (T.good hX) fun _ _ => Iff.rfl
-  set A := fac (T.good hX).inv (T.good hX).ne c with hAdef
-  have hfm : ∀ x, f (mate c x) ≠ f x := by
-    intro x h
-    have := T.inj x.1 (a₁ := (mate c x).2) (a₂ := x.2) h
-    exact nb_ne (nb_mate c x) (Prod.ext rfl this.symm)
-  -- the chosen edges
+omit [DecidableEq H] [Fintype H] [Fintype V] [DecidableEq V] in
+lemma f_mate (T : Two X f τ) (c : H → Bool) (x : H × Fin 6) : f (mate c x) ≠ f x := by
+  intro h
+  have := T.inj x.1 (a₁ := (mate c x).2) (a₂ := x.2) h
+  exact nb_ne (nb_mate c x) (Prod.ext rfl this.symm)
+
+omit [DecidableEq H] [Fintype H] [Fintype V] [DecidableEq V] in
+/-- The chosen edges in the original graph. -/
+lemma exists_F (T : Two X f τ) (inv : ∀ x, τ (τ x) = x) (ne : ∀ x, τ x ≠ x) (c : H → Bool) :
+    ∃ F : SimpleGraph V, F ≤ X ∧ (∀ u v, F.Adj u v ↔ ∃ x, f x = u ∧ f (mate c x) = v) ∧
+      (∀ x, F.neighborSet (f x) = {f (mate c x), f (mate c (τ x))}) ∧
+      ∀ x y, (fac inv ne c).Reachable x y → F.Reachable (f x) (f y) := by
+  have hfm := T.f_mate c
   let F : SimpleGraph V :=
     { Adj := fun u v => ∃ x, f x = u ∧ f (mate c x) = v
       symm := ⟨by rintro u v ⟨x, h1, h2⟩; exact ⟨mate c x, h2, by rw [mate_mate]; exact h1⟩⟩
@@ -225,7 +201,7 @@ theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, 
     · rintro (h | h)
       · exact ⟨x, rfl, h.symm⟩
       · exact ⟨τ x, T.f_tau x, h.symm⟩
-  have hreach : ∀ x y, A.Reachable x y → F.Reachable (f x) (f y) := by
+  have hreach : ∀ x y, (fac inv ne c).Reachable x y → F.Reachable (f x) (f y) := by
     rintro x y ⟨p⟩
     induction p with
     | nil => exact Reachable.refl _
@@ -234,6 +210,84 @@ theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, 
       rcases hab with rfl | rfl
       · rw [T.f_tau]
       · exact (show F.Adj (f a) (f (mate c a)) from ⟨a, rfl, rfl⟩).reachable
+  exact ⟨F, hle, fun _ _ => Iff.rfl, hns, hreach⟩
+
+omit [DecidableEq H] [Fintype H] [Fintype V] [DecidableEq V] in
+/-- An edge chosen twice is a component of its own. -/
+lemma pair (T : Two X f τ) {c : H → Bool} {F : SimpleGraph V}
+    (hFadj : ∀ u v, F.Adj u v ↔ ∃ x, f x = u ∧ f (mate c x) = v)
+    (hns : ∀ x, F.neighborSet (f x) = {f (mate c x), f (mate c (τ x))}) (x : H × Fin 6)
+    (hx : f (mate c x) = f (mate c (τ x))) (z : V) (hz : F.Reachable (f x) z) :
+    z = f x ∨ z = f (mate c x) := by
+  obtain ⟨p⟩ := hz
+  have hτm : mate c (τ x) = τ (mate c x) := by
+    refine ((T.fib _ _).1 hx).resolve_left fun h => T.ne x ?_
+    have := congrArg (mate c) h
+    rwa [mate_mate, mate_mate] at this
+  have hn1 : ∀ z, F.Adj (f x) z → z = f (mate c x) := by
+    intro z hz
+    have : z ∈ F.neighborSet (f x) := hz
+    rw [hns, ← hx] at this
+    simpa using this
+  have hn2 : ∀ z, F.Adj (f (mate c x)) z → z = f x := by
+    intro z hz
+    have : z ∈ F.neighborSet (f (mate c x)) := hz
+    rw [hns, ← hτm, mate_mate, mate_mate, T.f_tau] at this
+    simpa using this
+  have key : ∀ a b, F.Walk a b → (a = f x ∨ a = f (mate c x)) → (b = f x ∨ b = f (mate c x)) := by
+    intro a b p
+    induction p with
+    | nil => exact id
+    | cons hab _ ih =>
+      rintro (rfl | rfl)
+      · exact ih (Or.inr (hn1 _ hab))
+      · exact ih (Or.inl (hn2 _ hab))
+  exact key _ _ p (Or.inl rfl)
+
+/-- If the copies are connected by the chosen edges and the links, there is a Hamilton cycle. -/
+theorem cycle_of (T : Two X f τ) (hX : X.Connected) (inv : ∀ x, τ (τ x) = x)
+    (ne : ∀ x, τ x ≠ x) (c : H → Bool) (hall : ∀ x y, (fac inv ne c).Reachable x y) :
+    ∃ v, ∃ p : X.Walk v v, p.IsHamiltonianCycle := by
+  classical
+  obtain ⟨F, hle, hFadj, hns, hreach⟩ := T.exists_F inv ne c
+  have hF : ∀ u v, F.Reachable u v := by
+    intro u v
+    obtain ⟨x, rfl⟩ := T.surj u
+    obtain ⟨y, rfl⟩ := T.surj v
+    exact hreach _ _ (hall x y)
+  have hdg : ∀ x, f (mate c x) ≠ f (mate c (τ x)) := by
+    intro x hx
+    have h2 : ∀ w, w ∈ ({f x, f (mate c x)} : Finset V) := by
+      intro w
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      exact T.pair hFadj hns x hx w (hF _ _)
+    have h1 : Fintype.card (Fin 6) ≤ ({f x, f (mate c x)} : Finset V).card :=
+      Finset.card_le_card_of_injOn (s := Finset.univ) (fun i => f (x.1, i)) (fun i _ => h2 _)
+        (T.inj x.1).injOn
+    have h3 := Finset.card_le_two (a := f x) (b := f (mate c x))
+    rw [Fintype.card_fin] at h1
+    omega
+  have hcyc : F.IsCycles := by
+    intro v _
+    obtain ⟨x, rfl⟩ := T.surj v
+    rw [hns, Set.ncard_pair (hdg x)]
+  obtain ⟨v₀⟩ := hX.nonempty
+  refine ⟨v₀, ham_cycle hle hcyc (fun v => ?_) v₀ (hF v₀)⟩
+  obtain ⟨x, rfl⟩ := T.surj v
+  exact ⟨_, (hFadj _ _).2 ⟨x, rfl, rfl⟩⟩
+
+/-- If the graph on the copies is not bipartite, there is a Hamilton cycle. -/
+theorem cycle (T : Two X f τ) (hX : X.Connected) (hb : ¬ T.up.IsBipartite) :
+    ∃ v, ∃ p : X.Walk v v, p.IsHamiltonianCycle := by
+  obtain ⟨c, hc⟩ := core_factor_one T.up (T.up_conn hX) (T.good hX) (fun _ _ => Iff.rfl) hb
+  exact T.cycle_of hX _ _ c hc
+
+theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, p.IsHamiltonian := by
+  classical
+  obtain ⟨c, hc⟩ := core_factor T.up (T.up_conn hX) (T.good hX) fun _ _ => Iff.rfl
+  set A := fac (T.good hX).inv (T.good hX).ne c with hAdef
+  have hfm := T.f_mate c
+  obtain ⟨F, hle, hFadj, hns, hreach⟩ := T.exists_F (T.good hX).inv (T.good hX).ne c
   have h3 : ∀ u v w, F.Reachable u v ∨ F.Reachable u w ∨ F.Reachable v w := by
     intro u v w
     obtain ⟨x, rfl⟩ := T.surj u
@@ -245,7 +299,7 @@ theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, 
   have hnn : ∀ v, (F.neighborSet v).Nonempty := by
     intro v
     obtain ⟨x, rfl⟩ := T.surj v
-    exact ⟨_, x, rfl, rfl⟩
+    exact ⟨_, (hFadj _ _).2 ⟨x, rfl, rfl⟩⟩
   by_cases hdg : ∀ x, f (mate c x) ≠ f (mate c (τ x))
   · -- the chosen edges form a 2-factor
     have hcyc : F.IsCycles := by
@@ -264,34 +318,7 @@ theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, 
   · -- one chosen edge is doubled, the others form one cycle
     push Not at hdg
     obtain ⟨x, hx⟩ := hdg
-    -- a component with two vertices
-    have hpair : ∀ x, f (mate c x) = f (mate c (τ x)) → ∀ z, F.Reachable (f x) z →
-        z = f x ∨ z = f (mate c x) := by
-      intro x hx z hz
-      obtain ⟨p⟩ := hz
-      have hτm : mate c (τ x) = τ (mate c x) := by
-        refine ((T.fib _ _).1 hx).resolve_left fun h => T.ne x ?_
-        have := congrArg (mate c) h
-        rwa [mate_mate, mate_mate] at this
-      have hn1 : ∀ z, F.Adj (f x) z → z = f (mate c x) := by
-        intro z hz
-        have : z ∈ F.neighborSet (f x) := hz
-        rw [hns, ← hx] at this
-        simpa using this
-      have hn2 : ∀ z, F.Adj (f (mate c x)) z → z = f x := by
-        intro z hz
-        have : z ∈ F.neighborSet (f (mate c x)) := hz
-        rw [hns, ← hτm, mate_mate, mate_mate, T.f_tau] at this
-        simpa using this
-      have key : ∀ a b, F.Walk a b → (a = f x ∨ a = f (mate c x)) → (b = f x ∨ b = f (mate c x)) := by
-        intro a b p
-        induction p with
-        | nil => exact id
-        | cons hab _ ih =>
-          rintro (rfl | rfl)
-          · exact ih (Or.inr (hn1 _ hab))
-          · exact ih (Or.inl (hn2 _ hab))
-      exact key _ _ p (Or.inl rfl)
+    have hpair := T.pair hFadj hns
     set u := f x with hu
     set u' := f (mate c x) with hu'
     have huu : u' ≠ u := hfm x
@@ -338,7 +365,7 @@ theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, 
       have hw' : F.Reachable u w := by
         rcases hw with rfl | rfl
         · exact Reachable.refl _
-        · exact (show F.Adj u u' from ⟨x, rfl, rfl⟩).reachable
+        · exact (show F.Adj u u' from (hFadj _ _).2 ⟨x, rfl, rfl⟩).reachable
       exact hw'.trans hzw.symm.reachable
     let F0 : SimpleGraph V :=
       { Adj := fun a b => F.Adj a b ∧ ¬ (a = u ∨ a = u') ∧ ¬ (b = u ∨ b = u')
@@ -372,7 +399,7 @@ theorem path (T : Two X f τ) (hX : X.Connected) : ∃ a b, ∃ p : X.Walk a b, 
       | cons hab _ ih => intro _; exact ih hab.2.2
     obtain ⟨p, hp, hps⟩ := comp_cycle hle0 hcyc0 (v := y) (by rw [hF0 y hyn]; exact hnn y)
     obtain ⟨p1, p2⟩ := tail_support hp
-    have hu'u : X.Adj u' u := hle (show F.Adj u' u from (show F.Adj u u' from ⟨x, rfl, rfl⟩).symm)
+    have hu'u : X.Adj u' u := hle (show F.Adj u' u from (show F.Adj u u' from (hFadj _ _).2 ⟨x, rfl, rfl⟩).symm)
     refine ⟨_, _, Walk.cons hu'u (Walk.cons hy p.tail.reverse), fun z => ?_⟩
     have hz1 : ∀ z, z ∈ p.tail.support ↔ ¬ (z = u ∨ z = u') := by
       intro z

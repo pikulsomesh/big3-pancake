@@ -102,7 +102,7 @@ theorem Graphic.graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T →
 
 In words: for finitely many triples of points, the largest forest of triples has size min |V| − |P| + Σᵢ ⌊rᵢ / 2⌋, over partitions P of the points and colourings of the triples, where rᵢ is the drop in the number of parts when the triples of colour i are added to P.
 
-`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) take as the hypothesis `hP`. Putting it in removes that hypothesis.
+`Graphic.graphicParity` is the statement `HardCase.GraphicParity`, which the theorems in [`HardCase`](HardCase/README.md) use.
 
 **What to read to trust it.** The statement, and three definitions in `HardCase/Blocks.lean`: `joinS`, `classes` and `IsForest`.
 
@@ -177,6 +177,10 @@ In words: a connected Cayley graph of a finite solvable group with at least thre
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
+## Girth 6 (`Girth6`)
+
+`Girth6` proves the theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). It also proves a Hamilton cycle in truncated triangulations if the surface is not orientable or the number of triangles is 2 modulo 4 (`Girth6/Orient.lean`). Only the first assumes a published result, the classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
+
 ## Random generators of SL(2, p)
 
 `RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).
@@ -215,6 +219,16 @@ Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Cl
 `Klein/` proves the theorem of [`../KLEIN.md`](../KLEIN.md). Nothing published is assumed.
 
 ```lean
+theorem Klein.hamilton_all {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hr : orderOf (b * c) = 2 * r) (hz : a * b * a = (b * c) ^ r) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+In words: if involutions a, b, c generate a finite group, bc has order 2r and aba = (bc)^r, then the Cayley graph has a Hamilton cycle. Every notion in this statement is mathlib's own. It uses the tree theorem in the next section. The first version, with a Hamilton path as an assumption, is still there:
+
+```lean
 theorem Klein.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hr : orderOf (b * c) = 2 * r) (hz : a * b * a = (b * c) ^ r)
@@ -228,8 +242,35 @@ theorem Klein.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
 
 In words: let a, b, c be involutions with bc of order 2r, aba = (bc)^r and a not in ⟨b, c⟩. If the graph of the cosets of ⟨b, c⟩ has a Hamilton path, and the number of cosets is not 2 mod 3 or every coset has at least three neighbours, then the Cayley graph has a Hamilton cycle.
 
-**What to read to trust it.** This statement and one definition of ours, `lineGraph` in `Klein/Main.lean`: two cosets are joined when an a-edge joins them.
-
-**Not proved.** `Klein/Conjecture.lean` states a conjecture about spanning trees as a `def`. It is not used anywhere.
+**What to read to trust it.** For this first version, the statement and one definition of ours, `lineGraph` in `Klein/Main.lean`: two cosets are joined when an a-edge joins them.
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
+## Odd spanning trees
+
+`OddTree/` proves the theorem of [`../ODD_TREES.md`](../ODD_TREES.md). Nothing published is assumed.
+
+```lean
+theorem OddTree.odd_spanning_tree {V : Type*} [Fintype V] {Γ : SimpleGraph V}
+    (hΓ : Γ.Connected) (hd : ∀ v, 3 ≤ (Γ.neighborSet v).ncard) :
+    ∃ T : SimpleGraph V, T ≤ Γ ∧ T.IsTree ∧ (1 + T.adjMatrix (ZMod 2)).det ≠ 0
+```
+
+In words: a connected graph in which every vertex has at least three neighbours has a spanning tree T with det(1 + A(T)) odd. Every notion in the statement is mathlib's own.
+
+| file | content |
+|---|---|
+| `Operator.lean` | the operator 1 + A over GF(2), symmetry, one edge added or removed |
+| `Trees.lean` | columns of the inverse on a cycle, trees on a vertex set, edge exchange |
+| `Legs.lean` | three paths from one vertex to a common end |
+| `PathLemma.lean` | trivial branches, lengths divisible by 3 |
+| `TwoExchanges.lean` | the last case |
+| `Main.lean` | the theorem |
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
+## Nearly spanning cycles
+
+`NearSpanning/` proves Theorems N, G and O of [`../NEAR_SPANNING.md`](../NEAR_SPANNING.md): `NearSpanning.long_cycle`, `NearSpanning.cubic_girth` and `NearSpanning.cayley_order`. **Two results of a 2026 preprint are assumed**, as the explicit hypotheses `PublishedMerging` and `PublishedDichotomy` at the top of `NearSpanning/Merge.lean`. `Merge.lean` has the repeated merging. `Main.lean` has the matching (from Tutte's theorem in mathlib and `Obstructions/SymmetryCuts.lean`) and the two applications.
+
+Lean 4.35.0, same mathlib commit. No `sorry`, only the axioms `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts both files. Compiled by calling `lean` directly, not with `lake`.

@@ -14,6 +14,34 @@ variable {H : Type*} [DecidableEq H] [Fintype H] {τ : H × Fin 6 → H × Fin 6
 /-- Neighbours on the same hexagon. -/
 def nb (x y : H × Fin 6) : Prop := x.1 = y.1 ∧ (y.2 = x.2 + 1 ∨ x.2 = y.2 + 1)
 
+/-- The partners in the two matchings. -/
+def mA (x : H × Fin 6) : H × Fin 6 := (x.1, ma x.2)
+def mB (x : H × Fin 6) : H × Fin 6 := (x.1, mb x.2)
+
+omit [DecidableEq H] [Fintype H] in
+lemma nb_iff (x y : H × Fin 6) : nb x y ↔ y = mA x ∨ y = mB x := by
+  have key : ∀ i j : Fin 6, (j = i + 1 ∨ i = j + 1) ↔ (j = ma i ∨ j = mb i) := by decide
+  obtain ⟨h, i⟩ := x
+  obtain ⟨k, j⟩ := y
+  simp only [nb, mA, mB, Prod.mk.injEq, key i j, eq_comm (a := h)]
+  tauto
+
+omit [DecidableEq H] [Fintype H] in
+lemma mA_mA (x : H × Fin 6) : mA (mA x) = x := by
+  have h1 : ∀ i, ma (ma i) = i := by decide
+  simp [mA, h1]
+
+omit [DecidableEq H] [Fintype H] in
+lemma mB_mB (x : H × Fin 6) : mB (mB x) = x := by
+  have h1 : ∀ i, mb (mb i) = i := by decide
+  simp [mB, h1]
+
+omit [DecidableEq H] [Fintype H] in
+lemma mA_ne_mB (x : H × Fin 6) : mA x ≠ mB x := by
+  have h1 : ∀ i, ma i ≠ mb i := by decide
+  intro h
+  exact h1 _ (Prod.mk.inj h).2
+
 /-- The partner of a vertex in the chosen matching. -/
 def mate (c : H → Bool) (x : H × Fin 6) : H × Fin 6 := (x.1, if c x.1 then ma x.2 else mb x.2)
 
@@ -92,6 +120,21 @@ lemma card_comp_le {F : Type*} [Field F] (inv : ∀ x, τ (τ x) = x) (ne : ∀ 
   have := LinearMap.finrank_le_finrank_of_injective hL
   rwa [finrank_fintype_fun_eq_card, ← Nat.card_eq_fintype_card] at this
 
+/-- A connected choice is a Hamilton cycle. -/
+lemma fac_ham {X : SimpleGraph (H × Fin 6)} (inv : ∀ x, τ (τ x) = x) (ne : ∀ x, τ x ≠ x)
+    (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) (hτ : ∀ x, ¬ nb x (τ x)) (c : H → Bool)
+    (v : H × Fin 6) (h : ∀ w, (fac inv ne c).Reachable v w) :
+    ∃ p : X.Walk v v, p.IsHamiltonianCycle := by
+  refine ham_cycle (A := fac inv ne c) ?_ ?_ (fun x => ⟨τ x, Or.inl rfl⟩) v h
+  · rintro x y (h | rfl)
+    · exact (hadj x y).2 (Or.inl h)
+    · exact (hadj x _).2 (Or.inr (nb_mate c x))
+  · intro x _
+    have : (fac inv ne c).neighborSet x = {τ x, mate c x} := by ext y; exact Iff.rfl
+    rw [this, Set.ncard_pair]
+    intro h
+    exact hτ x (h ▸ nb_mate c x)
+
 /-- What is proved about a graph. -/
 structure Concl {V : Type*} [DecidableEq V] (X : SimpleGraph V) : Prop where
   cycle : ¬ X.IsBipartite → ∃ v, ∃ p : X.Walk v v, p.IsHamiltonianCycle
@@ -155,6 +198,19 @@ theorem core_factor (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good 
   · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
     exact ⟨fun h => hcon.1 (SimpleGraph.ConnectedComponent.exact h),
       fun h => hcon.2.1 (SimpleGraph.ConnectedComponent.exact h)⟩
+
+/-- If the graph is not bipartite, some choice gives a connected 2-factor. -/
+theorem core_factor_one (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
+    (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) (hb : ¬ X.IsBipartite) :
+    ∃ c : H → Bool, ∀ u v, (fac G.inv G.ne c).Reachable u v := by
+  classical
+  have hκ := (core_dim X hX G hadj).resolve_right fun h => hb h.2
+  obtain ⟨c, hc⟩ := exists_choice G.inv G.ne (gu : H → Rat2 (H × Bool)) gv gu_add_gv_ne
+  let A := fac G.inv G.ne c
+  have hcard : Nat.card A.ConnectedComponent ≤ 1 :=
+    (card_comp_le G.inv G.ne c).trans ((hc.trans (finrank_Nf_le _ _)).trans hκ)
+  haveI := Finite.card_le_one_iff_subsingleton.1 hcard
+  exact ⟨c, fun u v => SimpleGraph.ConnectedComponent.exact (Subsingleton.elim _ _)⟩
 
 theorem core (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (G : Good τ)
     (hadj : ∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) (hτ : ∀ x, ¬ nb x (τ x)) : Concl X := by

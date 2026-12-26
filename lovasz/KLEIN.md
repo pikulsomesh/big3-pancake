@@ -1,16 +1,20 @@
 # Beyond order 3: when ⟨a, b⟩ and ⟨b, c⟩ share a four-group
 
-**Status.** By an AI session on 26 December 2026. The theorem in section 1 is proved in Lean with no published result assumed ([`lean/Klein`](lean/Klein)). Section 4 is computed only, and section 5 is a conjecture. A second AI session checked it, re-derived section 3 and found no gap. No human has reviewed this. It does not settle the Lovász conjecture.
+**Status.** By an AI session on 26 December 2026. Both theorems in section 1 are proved in Lean with no published result assumed ([`lean/Klein`](lean/Klein), [`lean/OddTree`](lean/OddTree)). Section 4 is computed only. A second AI session checked the first version of this page, with Theorem 2, re-derived section 3 and found no gap. Another one checked the proofs in ODD_TREES.md, also with no gap. No human has reviewed this. It does not settle the Lovász conjecture.
 
 ## 1. Result
 
 G is a finite group and a, b, c are involutions in G. A **line** is a left coset of D = ⟨b, c⟩, that is, one bc-cycle of the Cayley graph X = Cay(G; a, b, c). Two lines are joined in the **line graph** Γ when an a-edge joins them.
 
-**Theorem.** Let |bc| = 2r, aba = (bc)^r and a ∉ D. Suppose Γ has a Hamilton path, and either the number of lines is not 2 mod 3, or every line has at least three neighbours in Γ. Then X has a Hamilton cycle.
+**Theorem 1.** Let a, b, c generate G, let |bc| = 2r and aba = (bc)^r. Then X has a Hamilton cycle.
+
+There is no further assumption. The proof is in [ODD_TREES.md](ODD_TREES.md), section 4. It uses the method below and the theorem on odd spanning trees proved there.
+
+**Theorem 2** (the first version, which needs a Hamilton path instead of the tree theorem). Let |bc| = 2r, aba = (bc)^r and a ∉ D. Suppose Γ has a Hamilton path, and either the number of lines is not 2 mod 3, or every line has at least three neighbours in Γ. Then X has a Hamilton cycle.
 
 Here |ab| = 4, because aba commutes with b, and |bc| can be any even number. No relation of order 3 is needed.
 
-**What it gives.** Γ is connected and vertex-transitive and has only |G|/4r vertices. So for these groups the question for X is reduced to the path question for a much smaller vertex-transitive graph. It is a reduction: we do not prove that Γ always has a Hamilton path.
+**Why it works.** Γ is connected and vertex-transitive and has only |G|/4r vertices. A Hamilton cycle of X comes from a suitable spanning tree of Γ, and such a tree always exists.
 
 **Prior work.** Not found in a short search. [Aboomahigir and Nedela 2019](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034) treat girth at most 6; we saw only the abstract this time. That is not enough to call the result new.
 
@@ -49,15 +53,11 @@ If n ≡ 2 (mod 3), every line has at least three neighbours, so n ≥ 5 and v�
 - **A formula for longer relations.** Let ⟨a, b⟩ ∩ ⟨b, c⟩ = {1, b, z, bz} with |ab| = 2k, |bc| = 2r, z = (bc)^r and **(ab)^k = bz**. Both k and r are free, so there may be no short relation at all. (For k = 2 this is the relation aba = z of the theorem.) Each 2k-gon meets k lines. Switch a set of 2k-gons that forms a forest, and let Q be the forest whose vertices are the lines and the switched 2k-gons. The number of cycles was always the number of components of Q plus the corank of I + Deg(Q) + A(Q) over GF(2). This held in all 95 cases, five random forests each. The argument of section 3 should prove it, but that is not written out or formalized. The condition (ab)^k = bz is needed. In the other case, (ab)^k = z, the formula fails: for |G| = 8, |ab| = 4 and bc = (ab)², switching the one octagon joins the two lines into 1 cycle, while the formula gives 2.
 - **But the switches alone are not always enough** for |ab| ≥ 6. In 21 of 59 searched cases with |ab| ≥ 6 (one-off program, not kept), random search over all sets of 2k-gons did not reach one cycle. In small ones, such as |G| = 36 with |ab| = |bc| = 6 and three lines, the best was three cycles. These are limits of this kind of 2-factor. They do not show that X has no Hamilton cycle.
 
-## 5. A conjecture
+## 5. The tree theorem
 
-**Conjecture.** Every connected graph with minimum degree at least 3 has a spanning tree T with det(I + A(T)) odd.
+Every connected graph with minimum degree at least 3 has a spanning tree T with det(I + A(T)) odd. This was a conjecture here and is now proved, also in Lean: see [ODD_TREES.md](ODD_TREES.md).
 
-With it, the Hamilton path in the theorem could be dropped whenever every line has at least three neighbours. It is stated in Lean, clearly marked as unproved, in [`lean/Klein/Conjecture.lean`](lean/Klein/Conjecture.lean).
-
-*Evidence.* True for all graphs with at most 7 vertices (one-off program). `python3 check_odd_trees.py` tried about 380,000 random graphs with 4 to 24 vertices and never needed more than 22 random trees. Minimum degree 2 is not enough: the 5-cycle has no such tree. With at most 7 vertices it is the only exception of minimum degree 2.
-
-*What we tried.* Taking a largest good subtree and moving leaves; a depth-first tree with one movable leaf; removing paths with three vertices one at a time. Each handles most cases and leaves a few. For weighted graphs the statement is false in general: K_{2,3} with weight 0 on its three vertices of degree 2 has no good tree. So a proof has to use that all weights are 1, or higher connectivity.
+*Earlier evidence.* True for all graphs with at most 7 vertices (one-off program). `python3 check_odd_trees.py` tried about 380,000 random graphs with 4 to 24 vertices and never needed more than 22 random trees. Minimum degree 2 is not enough: the 5-cycle has no such tree. With at most 7 vertices it is the only exception of minimum degree 2. For weighted graphs the statement is false in general: K_{2,3} with weight 0 on its three vertices of degree 2 has no good tree.
 
 ## 6. Dead ends for (ab)ᵏ = 1, k ≥ 4, without the four-group
 
@@ -71,6 +71,7 @@ With it, the Hamilton path in the theorem could be dropped whenever every line h
 |---|---|
 | `lean/Klein/Core.lean` | the claim in section 3 |
 | `lean/Klein/PathTree.lean` | the trees |
-| `lean/Klein/Main.lean` | the theorem, `Klein.hamilton` |
-| `lean/Klein/Conjecture.lean` | the conjecture of section 5, stated only |
+| `lean/Klein/Main.lean` | Theorem 2, `Klein.hamilton` |
+| `lean/Klein/SpanningTree.lean`, `lean/Klein/General.lean` | Theorem 1, `Klein.hamilton_all` |
+| `lean/OddTree/` | the tree theorem of section 5 |
 | `check_klein.py`, `check_odd_trees.py` | sections 4 and 5 |

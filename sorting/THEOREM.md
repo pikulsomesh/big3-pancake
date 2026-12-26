@@ -12,6 +12,8 @@
 
 M(p) is of order n² for typical stacks (computed, not proved: about 0.16 n² for random stacks with n = 200 to 800). For all stacks with M(p) much larger than n log² n, the method is therefore optimal up to a factor that tends to 1. It does not give the exact minimum. The proof was written by Claude and tested by program. A second Claude session re-derived sections 1 to 4, found no gap, and tested them with its own programs. No mathematician has reviewed it.
 
+**Lean.** The bounds, and an explicit formula for M(p), are machine-checked in [`lean/`](lean/README.md). The running time is not part of the Lean proof.
+
 What is **proved** is in sections 1 to 4. What is only **computed** is in section 5. What **failed** is in section 6.
 
 ## 1. The model

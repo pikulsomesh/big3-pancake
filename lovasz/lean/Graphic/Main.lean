@@ -88,7 +88,7 @@ theorem graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T → Finset 
       (fun K p => by rw [← hval]; exact hlow S K p hS) ⟨K, p, by rw [← hval, hv]⟩
     exact ⟨P, q, by rw [← hsum, hq]⟩
 
-/-- The statement `HardCase.GraphicParity`, which other results take as a hypothesis. -/
+/-- The statement `HardCase.GraphicParity`, which other results use. -/
 theorem graphicParity : GraphicParity.{u} := by
   intro V T _ _ τ h3
   obtain ⟨S, hS, P, q, h⟩ := (graphic_parity τ h3).2

@@ -1,4 +1,5 @@
 import HardCase.Account
+import Graphic.Main
 
 /-! Theorem L⁺ of `lovasz/LOOP.md` for an abstract system of triples: the blocks are paid. -/
 
@@ -762,8 +763,8 @@ lemma no_normal (N : Normal τ) : False := by
 
 /-- **The contraction criterion** (Theorem L⁺ of `LOOP.md`) for an abstract system: there is a
 spanning forest of triples. -/
-theorem Sys.exists_forest (hP : GraphicParity.{u}) :
+theorem Sys.exists_forest :
     ∃ S : Finset T, IsForest τ S ∧ 2 * S.card + 1 = Fintype.card V :=
-  (forest_or_normal hP τ H.card3 H.odd).resolve_right fun ⟨N⟩ => no_normal H N
+  (forest_or_normal Graphic.graphicParity τ H.card3 H.odd).resolve_right fun ⟨N⟩ => no_normal H N
 
 end HardCase
