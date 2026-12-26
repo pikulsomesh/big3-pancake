@@ -1,0 +1,88 @@
+BL 6 5: 25 relations, 24 excluded, survive [  ], open 1
+OPEN BL 6 5 a^-1*b^-1*(a*c)^3*b*a
+BL 8 5: 35 relations, 34 excluded, survive [  ], open 1
+OPEN BL 8 5 a^-1*b^-1*(a*c)^4*b*a
+BL 8 7: 49 relations, 46 excluded, survive [  ], open 3
+OPEN BL 8 7 a^-1*b^-1*(a*c)^2*b*a
+OPEN BL 8 7 a^-1*b^-1*(a*c)^4*b*a
+OPEN BL 8 7 a^-1*b^-1*(a*c)^6*b*a
+BL 10 7: 63 relations, 58 excluded, survive [  ], open 5
+OPEN BL 10 7 a^-1*b^-1*(a*c)^2*b*a
+OPEN BL 10 7 a^-1*b^-1*(a*c)^4*b*a
+OPEN BL 10 7 a^-1*b^-1*(a*c)^5*b*a
+OPEN BL 10 7 a^-1*b^-1*(a*c)^6*b*a
+OPEN BL 10 7 a^-1*b^-1*(a*c)^8*b*a
+J 6 5: 100 relations, 98 excluded, survive 
+[ [ (a*c)^2*(b^-1*c^-1)^2*b^-1*a^-1*(c^-1*b^-1)^2, 24, 240 ] ], open 1
+OPEN J 6 5 (a*c)^2*a^-1*(b^-1*c^-1)^4*b^-1
+J 8 5: 150 relations, 149 excluded, survive [  ], open 1
+OPEN J 8 5 (a*c)^3*a^-1*(b^-1*c^-1)^4*b^-1
+OV 5 6: 41 relations, 41 excluded, survive [  ], open 0
+OV 5 8: 41 relations, 41 excluded, survive [  ], open 0
+J 8 7: 294 relations, 290 excluded, survive 
+[ [ (a*c)^3*(b^-1*c^-1)^5*b^-1*a^-1*c^-1*b^-1, 48, 672 ], 
+  [ (a*c)^3*(b^-1*c^-1)^4*b^-1*a^-1*(c^-1*b^-1)^2, 48, 672 ] ], open 2
+OPEN J 8 7 (a*c)^3*(b^-1*c^-1)^6*b^-1*a^-1
+OPEN J 8 7 (a*c)^3*a^-1*(b^-1*c^-1)^6*b^-1
+OV 7 6: 85 relations, 82 excluded, survive 
+[ [ b*(a*c)^4*a*b*(a^-1*c^-1)^4*a^-1, 182, 2184 ] ], open 2
+OPEN OV 7 6 b*(a*c)^3*a*b*(a^-1*c^-1)^3*a^-1
+OPEN OV 7 6 b*(a*c)^6*a*b*(a^-1*c^-1)^6*a^-1
+OV 7 8: 85 relations, 83 excluded, survive 
+[ [ b*(a*c)^4*a*b*(a^-1*c^-1)^4*a^-1, 1344, 21504 ] ], open 1
+OPEN OV 7 8 b*(a*c)^6*a*b*(a^-1*c^-1)^6*a^-1
+J 6 6: 144 relations, 138 excluded, survive [  ], open 6
+OPEN J 6 6 (a*c)^2*a^-1*(b^-1*c^-1)^2*b^-1
+OPEN J 6 6 a*c*a*(b^-1*c^-1)^2*b^-1*a^-1*(b^-1*c^-1)^2*b^-1
+OPEN J 6 6 (a*c)^2*a^-1*(b^-1*c^-1)^5*b^-1
+OPEN J 6 6 a*c*a*(b^-1*c^-1)^2*b^-1*a^-1*(b^-1*c^-1)^5*b^-1
+OPEN J 6 6 (a*c)^3*(b^-1*c^-1)^5*b^-1*a^-1
+OPEN J 6 6 (a*c)^3*a^-1*(b^-1*c^-1)^5*b^-1
+J 6 7: 196 relations, 192 excluded, survive [  ], open 4
+OPEN J 6 7 (a*c)^2*(b^-1*c^-1)^3*b^-1*a^-1*(c^-1*b^-1)^3
+OPEN J 6 7 (a*c)^2*a^-1*(b^-1*c^-1)^6*b^-1
+OPEN J 6 7 (a*c)^3*(b^-1*c^-1)^6*b^-1*a^-1
+OPEN J 6 7 (a*c)^3*a^-1*(b^-1*c^-1)^6*b^-1
+TRI 8 5: 365 relations, 361 excluded, survive [  ], open 4
+OPEN TRI 8 5 (a*b)^3
+OPEN TRI 8 5 (a*b*c*b)^3
+OPEN TRI 8 5 (a*(b*c)^2*b)^3
+OPEN TRI 8 5 (a*(b*c)^3*b)^3
+J 6 8: 256 relations, 250 excluded, survive [  ], open 6
+OPEN J 6 8 (a*c)^2*a^-1*(b^-1*c^-1)^3*b^-1
+OPEN J 6 8 a*c*a*(b^-1*c^-1)^3*b^-1*a^-1*(b^-1*c^-1)^3*b^-1
+OPEN J 6 8 (a*c)^2*a^-1*(b^-1*c^-1)^7*b^-1
+OPEN J 6 8 a*c*a*(b^-1*c^-1)^3*b^-1*a^-1*(b^-1*c^-1)^7*b^-1
+OPEN J 6 8 (a*c)^3*(b^-1*c^-1)^7*b^-1*a^-1
+OPEN J 6 8 (a*c)^3*a^-1*(b^-1*c^-1)^7*b^-1
+J 10 7: 392 relations, 387 excluded, survive [  ], open 5
+OPEN J 10 7 (a*c)^3*(b^-1*c^-1)^6*b^-1*a^-1
+OPEN J 10 7 (a*c)^3*a^-1*(b^-1*c^-1)^6*b^-1
+OPEN J 10 7 (a*c)^4*a^-1*(b^-1*c^-1)^6*b^-1
+OPEN J 10 7 (a*c)^5*(b^-1*c^-1)^6*b^-1*a^-1
+OPEN J 10 7 (a*c)^5*a^-1*(b^-1*c^-1)^6*b^-1
+TRI 10 7: 1099 relations, 1075 excluded, survive [  ], open 24
+OPEN TRI 10 7 (a*b)^3
+OPEN TRI 10 7 (a*b)^2*c*a*(b*c)^6
+OPEN TRI 10 7 a*b*(a*(b*c)^2)^2*(b*c)^3
+OPEN TRI 10 7 a*b*(a*(b*c)^3)^2*b*c
+OPEN TRI 10 7 a*b*c*(a*(b*c)^5*b)^2*c
+OPEN TRI 10 7 a*b*c*a*(b*c)^6*a*b
+OPEN TRI 10 7 (a*b*c*b)^3
+OPEN TRI 10 7 (a*b*c*b)^2*(c*b)^2*c*a*(b*c)^3
+OPEN TRI 10 7 a*(b*c)^2*(a*(b*c)^3*b)^2*c*b*c
+OPEN TRI 10 7 (a*(b*c)^2)^2*(b*c)^3*a*b
+OPEN TRI 10 7 (a*(b*c)^2*b)^3
+OPEN TRI 10 7 a*(b*c)^3*(a*b*c*b)^2*(c*b)^2*c
+OPEN TRI 10 7 (a*(b*c)^3)^2*b*c*a*b
+OPEN TRI 10 7 (a*(b*c)^3*b)^3
+OPEN TRI 10 7 (a*(b*c)^3*b)^2*c*b*c*a*(b*c)^2
+OPEN TRI 10 7 a*(b*c)^4*(a*b)^2*(c*b)^2*c
+OPEN TRI 10 7 a*b*c*((b*c)^3*a)^2*b*c*b
+OPEN TRI 10 7 (a*(b*c)^4*b)^3
+OPEN TRI 10 7 a*(b*c)^5*(a*b)^2*c*b*c
+OPEN TRI 10 7 a*(b*c)^3*((b*c)^2*a)^2*(b*c)^3*b
+OPEN TRI 10 7 (a*(b*c)^5*b)^3
+OPEN TRI 10 7 (a*(b*c)^5*b)^2*c*a*b*c
+OPEN TRI 10 7 a*(b*c)^6*(a*b)^2*c
+OPEN TRI 10 7 a*(b*c)^6*a*b*c*a*(b*c)^5*b

@@ -1,0 +1,26 @@
+BL	6	5	abacba	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacbacb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacbacbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacbacbcbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacbacbcbcbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacba	12	120	excluded: (ac)^2 = 1
+BL	6	5	abacacbacb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacbacbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacbacbcbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacbacbcbcbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacba	-	-	excluded: (ac)^3 = 1
+BL	6	5	abacacacbacb	3	6	excluded: (ac)^3 = 1
+BL	6	5	abacacacbacbcb	3	6	excluded: (ac)^3 = 1
+BL	6	5	abacacacbacbcbcb	3	6	excluded: (ac)^3 = 1
+BL	6	5	abacacacbacbcbcbcb	3	6	excluded: (ac)^3 = 1
+BL	6	5	abacacacacba	12	120	excluded: (ac)^2 = 1
+BL	6	5	abacacacacbacb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacbacbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacbacbcbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacbacbcbcbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacacba	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacacbacb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacacbacbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacacbacbcbcb	1	2	excluded: (ac)^1 = 1
+BL	6	5	abacacacacacbacbcbcbcb	1	2	excluded: (ac)^1 = 1
+# BL l=6 m=5: 25 relations; excluded, closed: 24; excluded, not closed: 1

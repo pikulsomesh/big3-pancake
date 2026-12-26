@@ -1,0 +1,22 @@
+PAIRS	10	7	abcbabcbabcb , abcbcbabcbcbabcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbabcbabcb , abcbcbcbabcbcbcbabcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbabcbabcb , abcbcbcbcbabcbcbcbcbabcbcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbabcbabcb , abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbabcbabcb , abcbcabcbcbcbabcbcbcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbabcbabcb , abcbabcbcbcbcabcbcbc	-	-	excluded: a(bcbcbcbcb)a = bcbcbcbcb
+PAIRS	10	7	abcbcbabcbcbabcbcb , abcbcbcbabcbcbcbabcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbabcbcbabcbcb , abcbcbcbcbabcbcbcbcbabcbcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbabcbcbabcbcb , abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbabcbcbabcbcb , abcbcabcbcbcbabcbcbcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbabcbcbabcbcb , abcbabcbcbcbcabcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbabcbcbcbabcbcbcb , abcbcbcbcbabcbcbcbcbabcbcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbabcbcbcbabcbcbcb , abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbabcbcbcbabcbcbcb , abcbcabcbcbcbabcbcbcbcbc	-	-	excluded: a(bcbcbcbcbcb)a = bcbcbcbcbcb
+PAIRS	10	7	abcbcbcbabcbcbcbabcbcbcb , abcbabcbcbcbcabcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbcbabcbcbcbcbabcbcbcbcb , abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbcbabcbcbcbcbabcbcbcbcb , abcbcabcbcbcbabcbcbcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbcbabcbcbcbcbabcbcbcbcb , abcbabcbcbcbcabcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb , abcbcabcbcbcbabcbcbcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb , abcbabcbcbcbcabcbcbc	1	2	excluded: (ac)^1 = 1
+PAIRS	10	7	abcbcabcbcbcbabcbcbcbcbc , abcbabcbcbcbcabcbcbc	1	2	excluded: (ac)^1 = 1
+# PAIRS l=10 m=7: 21 relations; excluded, closed: 19; excluded, not closed: 2
