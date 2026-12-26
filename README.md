@@ -71,6 +71,13 @@ INITM=2 ./hamsearch 10 gamma_10.txt 1 600 out.txt   # gamma_n.txt holds the word
 - Prove the restricted-pool conjecture (NOTES.md, section 3).
 - Look for a **successor rule**: a simple local rule that determines the next flip from the current stack, in the style of Sawada and Williams. A rule that works for all small n is the route to a proof for every n.
 
+## Full report and all experiments
+
+- `Big3_Pancake_Report.md` is the complete write-up: methods, results, verification, structural findings, conjectures, the approaches that failed, and a run-by-run log of every experiment (Appendix A).
+- `scripts/` holds the analysis and experiment scripts (see `scripts/README.md`).
+- `logs/` has the n = 10 and n = 11 search logs.
+- `cycles/big3_nN_bracelet.txt` (n = 5–9) are cycles built with the bracelet-gluing method; `cycles/big3_nN.txt` (n = 4–9) come from the general merging method.
+
 ## Credit
 
 Code and computations were developed by Somesh Mohapatra with the help of Claude (Anthropic), an AI assistant.

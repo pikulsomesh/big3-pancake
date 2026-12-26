@@ -42,8 +42,31 @@ A gluing cycle Γ(x, D) with x < n (so D contains n) touches the groups obtained
 
 **Counting constraint.** A switch whose n−1 edges lie in n−1 different current cycles merges them into one, reducing the cycle count by n−2. Since (n−1)!/2 is divisible by n−2 for n ≥ 5, reaching exactly one cycle is impossible using only such clean merges. At least one switch must touch some cycle twice and still merge. So every Hamilton cycle of this form uses at least one such "doubled" switch, and any explicit construction has to handle them.
 
-## 5. Next steps
+## 6. The carrier reformulation
 
-- Find an explicit rule for S (for example by fixing a canonical position of n and testing on n = 5 … 11), then prove the doubled switches merge.
+Follow a walk through the bracelet cycles. Inside a bracelet you move from bead to bead around the circle (the *bead* of value z is the B-edge joining the two readings with z at the bottom). At the bead of value z, if Γ(z, K) is switched off you pass straight through; if it is switched on, z jumps over the next value ahead and you continue in the new bracelet.
+
+Record the walker's state as a sequence s = s₁ s₂ … sₙ: s₁ is the current value and the rest is the circle read in the direction of travel. The walk becomes this map on all n! sequences:
+
+```
+T(s) = s₂ s₃ … sₙ s₁     if (s₁, bracelet of s₂…sₙ) is not in S   (rotate)
+T(s) = s₃ … sₙ s₂ s₁     if it is in S                             (swap s₁ and s₂, then rotate twice)
+```
+
+T is a bijection: its inverse reads the last value and the bracelet of the rest, which is the same pair. Each cycle of the graph gives two cycles of T, one per direction of travel.
+
+> **Reformulation.** Switching on S gives a Hamilton cycle if and only if T has exactly two cycles.
+
+Checked computationally for n = 5 to 8 (`scripts/tmodel.py`): in all 16 tests (found solutions and random sets S) the number of T-cycles is exactly twice the number of graph cycles. A formal write-up of the argument is still to be done.
+
+T uses only "rotate" or "swap the first two, then rotate twice". This is close to the sigma-tau problem (rotate, or swap the first two), which Sawada and Williams solved with an explicit successor rule; their methods are the natural tool here. One extra condition: membership in S must not change when s₂…sₙ is reversed.
+
+> **Conjecture (successor rule).** There is a simple explicit set S, invariant under reversing s₂…sₙ, for which T has exactly two cycles for every n ≥ 5. This would prove the Big-3 conjecture.
+
+## 7. Next steps
+
+- Write up the carrier reformulation as a formal lemma.
+- Find an explicit rule for S using sigma-tau successor-rule ideas, testing candidates on T
+- (earlier idea) Find an explicit rule for S (for example by fixing a canonical position of n and testing on n = 5 … 11), then prove the doubled switches merge.
 - Use the cyclic relabelling symmetry (values v ↦ v+1 mod n) and the factor group lemma: a Hamilton cycle in the quotient graph whose net relabelling generates the cyclic group lifts to a Hamilton cycle. This shrinks the search by a factor of n.
 - Formalize the reduction in Lean once a rule is found.
