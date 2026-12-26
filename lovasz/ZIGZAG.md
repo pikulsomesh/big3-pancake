@@ -130,10 +130,11 @@ So in every case κ is odd or β_K is even. By Lemma 6 the set J exists, and by 
 |---|---|
 | 27 groups with different (\|G\|, s, k), from random permutations and signed permutations, \|G\| from 24 to 5,040, s = 6, 10, 14, 18, 30, 42, \|C\| from 4 to 70 | all 27 Hamilton cycles walked, no check failed |
 
-In every group tried m = 1 and Y − C was connected. So the cases m ≥ 2 of section 7 are proved but were never met in a test, and κ > 1 did not occur.
+In these 27 groups m = 1. The case m = 2 with ρ ∈ ⟨z⟩ of section 7 does occur. `check_zigzag` in mode 2 looks for it among subgroups of the Weyl group W(E₈) and finds a group with |G| = 1440, s = 30, k = 20, m = 2; its Hamilton cycle was walked too. Larger groups of this kind (s = 30, k = 14 and 24) exist but were too big to build. The other two situations of section 7 with m ≥ 2 are the ones the proof excludes, and none was seen. In every group tried Y − C was connected.
 
     g++ -O3 -std=c++17 -o check_zigzag check_zigzag.cpp
     ./check_zigzag 9 3100 40 1 0     # degree, max order, seconds, seed, 0 = permutations / 1 = signed permutations
+    ./check_zigzag 0 3000 15 1 2     # the example with m = 2
 
 ## 9. What this does not do
 

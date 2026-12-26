@@ -1,7 +1,8 @@
 // Checks for ZIGZAG.md. G = <a,x>, a^2 = x^s = (ax)^3 = 1, s = 2 mod 4, |G| = 0 mod 4.
 // For random groups: test the structural lemmas on the zigzag cycle C, then find J exactly
 // (linear algebra mod p, no search), build the 2-factor F and walk it through all of G.
-// usage: check_zigzag degree maxorder seconds seed mode     mode 0: permutations, 1: signed permutations
+// usage: check_zigzag degree maxorder seconds seed mode     mode 0: permutations, 1: signed permutations,
+// 2: subgroups of the Weyl group W(E8) with x^(s/2) = z^(k/2), which reach the case m = 2 (degree is ignored)
 #include <bits/stdc++.h>
 using namespace std;
 typedef vector<int> P; typedef unsigned long long u;
@@ -87,9 +88,28 @@ void run(const Group&g){
   REQ(len==N,"Hamilton cycle")
   printf("|G|=%d s=%d n=%d |C|=%d m=%d components=%d : HAMILTON CYCLE WALKED\n",N,s,n,r,m,comps); fflush(stdout); }
 
+P inv(const P&p){ P r(p.size()); for(size_t i=0;i<p.size();i++) r[p[i]]=i; return r; }
+int order(const P&p){ long l=1; vector<char> z(p.size()); for(size_t i=0;i<p.size();i++) if(!z[i]){ long q=0; int y=i; while(!z[y]) z[y]=1,y=p[y],q++; l=l/__gcd(l,q)*q; } return l; }
+P power(P p,int e){ P r(p.size()); iota(r.begin(),r.end(),0); for(;e;e>>=1,p=mul(p,p)) if(e&1) r=mul(r,p); return r; }
+// random a of order 2 and t of order 3 in W(E8), acting on the 240 roots (coordinates doubled)
+void weyl(int lim,double tl){
+  typedef array<int,8> V8; vector<V8> rt; map<V8,int> ix; vector<P> ref,A,T;
+  for(int i=0;i<8;i++) for(int j=0;j<i;j++) for(int p=-2;p<=2;p+=4) for(int q=-2;q<=2;q+=4){ V8 x{}; x[i]=p; x[j]=q; rt.push_back(x); }
+  for(int m=0;m<256;m++) if(__builtin_popcount(m)%2==0){ V8 x; for(int i=0;i<8;i++) x[i]=m>>i&1?-1:1; rt.push_back(x); }
+  for(int i=0;i<240;i++) ix[rt[i]]=i;
+  for(auto&r:rt){ P p(240); for(int i=0;i<240;i++){ int d=0; for(int j=0;j<8;j++) d+=r[j]*rt[i][j]; d/=4; V8 y=rt[i]; for(int j=0;j<8;j++) y[j]-=d*r[j]; p[i]=ix[y]; } ref.push_back(p); }
+  P w(240); iota(w.begin(),w.end(),0);
+  while(A.size()<400||T.size()<400){ for(int i=0;i<9;i++) w=mul(w,ref[R()%240]); int o=order(w);
+    if(o%2==0&&A.size()<400) A.push_back(power(w,o/2)); if(o%3==0&&T.size()<400) T.push_back(power(w,o/3)); }
+  while(clock()/1e6<tl){ P a=A[R()%A.size()],t=T[R()%T.size()],h=ref[R()%240]; if(R()%2) a=mul(mul(h,a),h);
+    P x=mul(a,t); int s=order(x); if(s%4!=2||s<6) continue;
+    P z=mul(mul(a,x),mul(a,inv(x))); int k=order(z); if(k%2||power(x,s/2)!=power(z,k/2)) continue;
+    Group g; if(build(a,x,lim,g)&&g.N%4==0) run(g); } }
+
 int main(int c,char**v){
   if(c<6){ puts("usage: check_zigzag degree maxorder seconds seed mode"); return 1; }
   int d=atoi(v[1]),lim=atoi(v[2]); double tl=atof(v[3]); R.seed(atoi(v[4])); int mode=atoi(v[5]);
+  if(mode==2){ weyl(lim,tl); return 0; }
   while(clock()/1e6<tl){
     P a(d),t(d),o; iota(a.begin(),a.end(),0); t=a; o=a; shuffle(o.begin(),o.end(),R); int k=R()%(d/2+1);
     for(int i=0;i<k;i++) swap(a[o[2*i]],a[o[2*i+1]]);
@@ -102,5 +122,5 @@ int main(int c,char**v){
       for(int i=0;i<d;i++) for(int z=0;z<2;z++) a2[2*i+z]=2*a[i]+(z^e[i]),t2[2*i+z]=2*t[i]+(z^w[i]);
       a=a2; t=t2; }
     P x=mul(a,t);
-    { vector<char> z(x.size()); long l=1; for(size_t i=0;i<x.size();i++) if(!z[i]){ long q=0; int y=i; while(!z[y]) z[y]=1,y=x[y],q++; l=l/__gcd(l,q)*q; } if(l%4!=2) continue; }
+    if(order(x)%4!=2) continue;
     Group g; if(!build(a,x,lim,g)||g.N%4||g.N<12) continue; run(g); } }
