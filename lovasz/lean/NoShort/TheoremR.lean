@@ -442,7 +442,7 @@ theorem hamilton_R [DecidableEq G] (hm : 5 ≤ m) (hodd : Odd m) (hl : 4 ≤ l)
       rw [map_mul, map_inv] at h6
       exact (QuotientGroup.eq.2 h6).symm
   refine HardCase.loop_sides_hamiltonian _ _ _ oa ob oc hab hac hbc H.gen h3 hbip hv
-    (by rw [hdeg, hD]; omega) Q.three_le (by rw [hom]; exact hodd) Q.two_k hring Q.loopF Z hZ ?_
+    (by rw [hdeg, hD]; omega) Q.three_le (by rw [hom]; exact hodd) Q.two_k hring (Q.loopF (by omega)) Z hZ ?_
   -- (Z2)
   intro S hSZ ⟨x, y, hx, hy, hxy⟩
   have hne : (fl (f (ta m l)) (f (tb m l)) (DD f (tb m l) (tc m l)) Z S).Nonempty := by

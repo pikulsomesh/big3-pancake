@@ -330,6 +330,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `Explicit/` proves Theorem R′ of [`../EXPLICIT_LENGTH.md`](../EXPLICIT_LENGTH.md): a Hamilton cycle if (ab)³ = 1, |bc| ≥ 5 is odd, |ac| ≥ 4, and every extra relation has more than |ac| + 8 letters a. Nothing published is assumed. The statement and the proof are on [its own page](Explicit/README.md). `Explicit/Tits.lean` has the reflection representation and Tits's lemma for every Coxeter group with finite orders.
 
+## Merging any even set of points
+
+`FaceAny/` proves Theorem 2 of [`../FACE_SMALL.md`](../FACE_SMALL.md) (`FaceAny.forest`) and its Hamilton cycle: if (ab)³ = 1, |ac| is even, |ac| ≤ |bc|, |bc| ≥ 20 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle (`FaceAny.hamilton_cycle_of_free`). With a large overlap the same holds if |ac| is even, a point has at least 40 and at least 2|ac| neighbours and ⟨a, c⟩ visits |ac| different points. This contains Theorem 1 and Corollaries 2 and 3 of [`../FACE_ANY.md`](../FACE_ANY.md) and Theorem M⁺ of [`../FACE_DENSE.md`](../FACE_DENSE.md). Nothing published is assumed. The statements and the proof, which uses a different count, are on [its own page](FaceAny/README.md).
+
 ## A ring that leaves the other hexagons connected
 
 `Tutte/` proves Lemmas 1 and 2, Theorem 6 and section 7 of [`../CONNECTED.md`](../CONNECTED.md). Theorem 6 says: for bipartite graphs with (ab)³ = 1, outside finitely many short relations, some ring of hexagons with a letter aba leaves the other hexagons connected, and its chords are described. Nothing published is assumed. This is one half of a plan and gives no new Hamilton cycle by itself. `Tutte/Connectivity.lean` has Hamidoune's theorem that a connected arc-transitive digraph has connectivity equal to its degree. The statements and the proof, which is shorter than the written one, are on [its own page](Tutte/README.md).
@@ -430,6 +434,10 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
 
+## Both orders fixed (`SmallOrders`)
+
+`SmallOrders` proves Theorem S of [`../SMALL_ORDERS.md`](../SMALL_ORDERS.md) by a different and shorter argument, and for smaller orders than the page: three fixed reflections with angles π/3, π/m, π/l, reduced modulo primes of degree one, give a Hamilton cycle for all but finitely many primes. For finite m, l ≥ 4 nothing is assumed (`SmallOrders.theoremS_finite`). For l = ∞ the theorem of Salehi Golsefidy and Varjú is an explicit hypothesis (`SmallOrders.theoremS_infinite`). See [`SmallOrders/README.md`](SmallOrders/README.md).
+
 ## Lifting through a normal subgroup
 
 `NormalLift/` proves the six theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
@@ -460,3 +468,18 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
 | `OrderTwo.lean` | the switching, and Theorem 6 | section 5, Theorem 6 |
 
 `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. Compiled by calling `lean` directly, not with `lake`.
+
+## Hexagon by hexagon
+
+`HexWords/` proves [`../HEXAGON_WORDS.md`](../HEXAGON_WORDS.md), apart from its computed section. Nothing published is assumed. See [its page](HexWords/README.md).
+
+```lean
+theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hgen : closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (hcomm : Commute ((a * c) ^ 2) ((b * c) ^ 2))
+    (hN : (closure {(a * c) ^ 2, (b * c) ^ 2}).Normal)
+    (n : ℕ) (hx : ((a * c) ^ 2) ^ n = 1) (hy : ((b * c) ^ 2) ^ n = 1)
+    (hcard : Fintype.card G = 12 * n ^ 2) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
