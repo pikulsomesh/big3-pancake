@@ -108,6 +108,8 @@ The Euler characteristic n + k − mn − k(m − 1) + f_t + f + 1 is even. Modu
 4. **When points of W repeat.** Then toggling W may leave several cycles. The other thread has a formula for their number (`ONE_CYCLE.md`), which a second session checked and found no gap in. If |ac| is odd the number is 1.
 5. **One real exception.** For |G| = 672, |ac| = |bc| = k = 8 the forest fails for both loops. So this loop alone cannot settle every bipartite group. The graph does have a Hamilton cycle: `check_order672.cpp` finds one by path rotations and walks it through all 672 elements. For that generating triple both loops leave a point with all its triples blocked. By the rank test a different loop also works there: (ab·ac·ac·ac)² = 1, with 8 steps. So a proof for all groups may need more than one kind of loop.
 
+[SHORT_RINGS.md](SHORT_RINGS.md) follows this up: in every group tested, including the examples above, a *shortest* loop of the right parity works. That is computed, not proved.
+
 ## 6. Computer checks
 
 | check | program | result |
