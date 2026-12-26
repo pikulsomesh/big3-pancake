@@ -1,6 +1,6 @@
 # Hamilton cycles with the flips n, n − 1 and any fixed k
 
-**Status.** A written proof with one finite computer check (Lemma 4), by an AI session, 26 December 2026. A second AI session re-derived sections 2 to 7, partly with its own code, and found no gap; it checked step 2 of section 6 by reading only. No human mathematician has reviewed it yet.
+**Status.** A written proof with one finite computer check (Lemma 4), by an AI session, 26 December 2026. A second AI session re-derived sections 2 to 7, partly with its own code, and found no gap; it checked step 2 of section 6 by reading only. The theorem is also fully checked in Lean, with nothing assumed ([`lean`](lean/README.md)), by a shorter argument that needs only n ≥ 110 k log₂ k ([`SHORT_PROOF.md`](SHORT_PROOF.md)). The Lean proof does not follow the text below step by step. No human mathematician has reviewed it yet.
 
 > **Theorem.** Let k ≥ 2, let c be any involution of the first k places (not the identity), and let n ≥ 1000 k² log₂ k. Then every connected component of the graph on the n! stacks with the moves rₙ, rₙ₋₁ and c has a Hamilton cycle.
 >
