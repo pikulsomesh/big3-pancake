@@ -15,6 +15,8 @@ By PROOF.md there is a Hamilton cycle if v is odd, and by [NONBIPARTITE.md](NONB
 1. l is even, 4 ≤ l ≤ d/12, and D ∩ E₀ = ⟨c⟩.
 2. There is a relation a·x₁·a·x₂⋯a·x_r = 1 with xᵢ ∈ {b, c}, r even, 4 ≤ r ≤ d/12, and the r points a x₁⋯a xᵢ D are distinct.
 
+For part 2, r may also be odd if both letters b and c occur: [TWO_POINTS.md](TWO_POINTS.md), Theorem 2.
+
 When D ∩ aDa = 1, part 1 is weaker than Theorem A, which allows l ≤ m/2. Part 2 removes condition (H) from Theorem C at the price of a smaller constant.
 
 **Theorem I (no upper bound on l).** Let m ≥ 21 and let l ≥ 4 be even. Let Δ be the group with generators a, b, c and relations a² = b² = c² = (ab)³ = (bc)ᵐ = (ac)ˡ = 1. There is a finite set S ⊂ Δ∖{1}, depending only on m and l, such that for every normal subgroup N of finite index with N ∩ S = ∅, the Cayley graph of Δ/N has a Hamilton cycle.

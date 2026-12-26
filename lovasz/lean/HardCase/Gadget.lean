@@ -69,9 +69,11 @@ lemma distinct' (i j : ℕ) (hi : i < r) (hj : j < r)
 
 include I
 
-/-- **The gadget**: after the walk is toggled, one cycle passes through all its points, and
-nothing changes at the hexagons with at most one point on the walk. -/
-theorem good [Finite G] (hD : D = Subgroup.closure {b, c}) : ∃ col, Good a b c (walkPoints a D r x : Set (G ⧸ D)) ∅ col := by
+/-- The gadget, with the edges it leaves out: `col g ≠ a` only at the two ends of the edge between
+two steps `a`, and there `col g` is the letter of this edge. -/
+theorem good_col [Finite G] (hD : D = Subgroup.closure {b, c}) :
+    ∃ col, Good a b c (walkPoints a D r x : Set (G ⧸ D)) ∅ col ∧
+      ∀ g, col g ≠ a → ∃ i < r, (g : G ⧸ D) = (walk a x (i + 1) : G) ∧ col g = x i := by
   classical
   -- the two ends of the removed edges
   let P : G → ℕ → Prop := fun g i => i < r ∧ (g = walk a x i * a ∨ g = walk a x (i + 1))
@@ -191,7 +193,14 @@ theorem good [Finite G] (hD : D = Subgroup.closure {b, c}) : ∃ col, Good a b c
       rw [mul_assoc, I.a2, mul_one] at h1
       exact ((ih (by omega)).trans h1.reachable.symm).trans
         (hmk _ _ (W.point_succ hb hc i).symm)
-  refine ⟨col, hv, hrb, hrc, ?_, by simp, fun g => ?_⟩
+  refine ⟨col, ⟨hv, hrb, hrc, ?_, by simp, fun g => ?_⟩, fun g hg => ?_⟩
+  rotate_left 2
+  · have h : ∃ i, P g i := by_contra fun h => hg (hcol' g h)
+    obtain ⟨i, hi⟩ := h
+    refine ⟨i, hi.1, ?_, hcol g i hi⟩
+    rcases hi with ⟨-, rfl | rfl⟩
+    · exact (W.point_succ hb hc i).symm
+    · rfl
   · intro g g' hg hg'
     obtain ⟨i, hi, h1⟩ := mem_walkPoints.1 (Finset.mem_coe.1 hg)
     obtain ⟨i', hi', h1'⟩ := mem_walkPoints.1 (Finset.mem_coe.1 hg')
@@ -201,6 +210,12 @@ theorem good [Finite G] (hD : D = Subgroup.closure {b, c}) : ∃ col, Good a b c
       obtain ⟨i, hi⟩ := h
       exact Or.inr fun R hR => hR.1 _ (hmemP g i hi) _ (hmemP _ j hj)
     · exact Or.inl (hcol' g h)
+
+/-- **The gadget**: after the walk is toggled, one cycle passes through all its points, and
+nothing changes at the hexagons with at most one point on the walk. -/
+theorem good [Finite G] (hD : D = Subgroup.closure {b, c}) :
+    ∃ col, Good a b c (walkPoints a D r x : Set (G ⧸ D)) ∅ col :=
+  (W.good_col I hb hc hD).imp fun _ h => h.1
 
 end ShortWalk
 
