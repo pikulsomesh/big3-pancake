@@ -1,6 +1,6 @@
 # Nearly spanning cycles in cubic graphs without short cycles
 
-**Status.** Found and written by an AI session on 26 December 2026. All three theorems are machine-checked in Lean ([`lean/NearSpanning`](lean/NearSpanning)), with two results from one October 2026 preprint as stated assumptions. No human has reviewed this. The step from the preprint to these theorems is short, so its authors may well know it; we did not find it stated, after a short search. The full Lovász conjecture remains open.
+**Status.** Found and written by an AI session on 26 December 2026. All three theorems are machine-checked in Lean ([`lean/NearSpanning`](lean/NearSpanning)), with two results from one October 2026 preprint as stated assumptions. A second AI session compared the assumptions with the preprint, redid the sum behind the second one, recompiled the Lean files, and found no gap. No human has reviewed this. The step from the preprint to these theorems is short, so its authors may well know it; we did not find it stated, after a short search. The full Lovász conjecture remains open.
 
 ## 1. Results
 
@@ -16,16 +16,16 @@ So along any sequence of such graphs with g → ∞ or m → ∞, a cycle covers
 
 **What was known.** [Linear circumference in vertex-transitive graphs](https://arxiv.org/abs/2610.02053) proves that every connected vertex-transitive graph has a cycle of length at least cn, with an absolute c > 0, and at least (1 − d^{−1/100})n for large degree d. It leaves open whether (1 − o(1))n always holds. Theorems G and O give that for graphs of bounded degree under one extra condition: large girth (cubic case), or a generator or product of large order.
 
-**Limits.** C is not explicit and the exponent 1/80 is tiny, so the theorems say nothing about any particular graph of moderate size. They do not give a Hamilton cycle or path.
+**Limits.** The proof needs C ≥ 13/(1 − 1.5^{−1/80}) ≈ 2571. So the bound says something only when g or m is above about 10²⁷³. These are statements about limits, not about any graph one could write down. They do not give a Hamilton cycle or path.
 
 ## 2. What is assumed
 
 From that preprint, under these names in `Merge.lean`:
 
 1. `PublishedMerging` (Lemma 2.3). Suppose that for every vertex set S the components of X − S, without a largest one, satisfy Σ|component|^{1/8} ≤ K|S|. Then for x ≥ x₀(K), two or more disjoint cycles of length at least x and total length M can be replaced by disjoint cycles of length at least 3x/2 and total length at least (1 − 13x^{−1/80})M.
-2. `PublishedDichotomy` (from the proof of Theorem 1.1). A large connected vertex-transitive graph satisfies that condition with an absolute K, or has a cycle missing at most n^{19/20} vertices.
+2. `PublishedDichotomy` (Theorem 3.2 and Lemma 3.1, combined as in the proof of Theorem 1.1). A large connected vertex-transitive graph satisfies that condition with an absolute K, or has a cycle missing at most n^{19/20} vertices.
 
-The second is a step inside a proof, not a numbered theorem. We read the preprint through a page-reading tool. **Compare both statements with the paper before relying on this note.** It is a preprint, so it may not be refereed.
+For the second: if some ball of radius r, in a range R₀ ≤ r < n^{4/5}, has at most r^{5/4} vertices, Theorem 3.2 gives the long cycle. Otherwise Lemma 3.1, summed over dyadic component sizes, gives the condition with an absolute K. We read the preprint through a page-reading tool. **Compare both statements with the paper before relying on this note.** It is a preprint, so it may not be refereed.
 
 ## 3. Proof
 

@@ -47,7 +47,7 @@ def PublishedMerging : Prop :=
       (∀ C ∈ F, x ≤ C.card) → ∃ F' : Finset (Finset V), Fam X F' ∧ (∀ C ∈ F', 3 * x ≤ 2 * C.card) ∧
         (1 - 13 * (x : ℝ) ^ (-((1 : ℝ) / 80))) * total F ≤ total F'
 
-/-- **Published** (same paper, proof of Theorem 1.1): a large connected vertex-transitive graph
+/-- **Published** (same paper, Theorem 3.2 and Lemma 3.1, combined as in the proof of Theorem 1.1): a large connected vertex-transitive graph
 satisfies condition (1) with an absolute constant, or has a cycle missing at most `n^(19/20)`
 vertices. -/
 def PublishedDichotomy : Prop :=
