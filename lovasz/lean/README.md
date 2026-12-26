@@ -203,7 +203,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## A power of abac that commutes with ab (`ShortRel`)
 
-`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, or commutes with it, outside small point degrees. See [`ShortRel/README.md`](ShortRel/README.md).
+`ShortRel` proves Theorems 1 to 3 of [`../SHORT_RELATIONS.md`](../SHORT_RELATIONS.md) with nothing assumed: Hamilton cycles when aba inverts c(ab)c, and when aba commutes with c(ab)c and a certain point degree is at least 64. See [`ShortRel/README.md`](ShortRel/README.md).
 
 ## Shortest rings (`ShortRings`)
 

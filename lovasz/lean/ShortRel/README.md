@@ -5,6 +5,7 @@ Theorems 1 to 3 of [`../../SHORT_RELATIONS.md`](../../SHORT_RELATIONS.md). Nothi
 | result | Lean | file |
 |---|---|---|
 | Theorem 1 (lifting the loop) | `ShortRel.hamilton_of_quotient` | `Loop.lean` |
+| Lemma E (the number of points stays even) | `ShortRel.even_quot` | `Final.lean` |
 | Theorem 2 (aba inverts c(ab)c) | `ShortRel.hamilton_of_inverting` | `Final.lean` |
 | Theorem 3 (aba commutes with c(ab)c) | `ShortRel.hamilton_of_commuting` | `Final.lean` |
 
