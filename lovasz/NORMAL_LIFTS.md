@@ -24,7 +24,7 @@ For even |P| no spanning tree exists, by the count. Without symmetry the theorem
 
 *Proof.* Give each triple e = {x, y, z} the two functionals α = f(y) − f(x) and β = f(z) − f(x) on W = ℚ^P. The alternating forms Σ tₑ αₑ∧βₑ with generic weights t have rank twice the size of the largest forest ([`lean/Parity`](lean/Parity)). All of them kill the constants. We must show that for some t the kernel is no larger. Let d be the smallest kernel dimension, and k = |P|. Let K be the *core*, the functionals that vanish on the kernel for every t of largest rank. It is invariant under the group. Use induction on k.
 
-*Step 1. If a triple is not dead, K does not identify two of its points.* Call e dead if αₑ, βₑ ∈ K. Let e not be dead. Then the kernel of the form A for a generic t has some f with (αₑ, βₑ)(f) ≠ 0. Changing the weight of e moves the kernel in the direction w with A w = αₑ(f)βₑ − βₑ(f)αₑ. So K vanishes at w. If K contained the difference of two points of e, then A w would be a multiple of this difference. By symmetry K ∩ A(K^⊥) contains for every point p a difference of p and another point. The span J of these has dimension at least k/2. But J ⊆ K and J ⊆ A(K^⊥) give 2 dim J + d ≤ k. So d ≤ 0, although the constants are in the kernel. Contradiction.
+*Step 1. If a triple is not dead, K does not identify two of its points.* Call e dead if αₑ, βₑ ∈ K. Let e not be dead. Then the kernel of the form A for a generic t has some f with (αₑ, βₑ)(f) ≠ 0. Changing the weight of e moves the kernel in the direction w with A w = αₑ(f)βₑ − βₑ(f)αₑ. So K vanishes at w. If K contained the difference of two points of e, then A w would be a multiple of this difference. The same holds for every image of e under the group, with the same t: K is invariant, the images are not dead either, and for generic t none of the triples that are not dead kills the whole kernel of A. So K ∩ A(K^⊥) contains for every point p a difference of p and another point. The span J of these has dimension at least k/2. But J ⊆ K and J ⊆ A(K^⊥) give 2 dim J + d ≤ k. So d ≤ 0, although the constants are in the kernel. Contradiction.
 
 *Step 2. Some triple is dead.* Join points by dead triples. All classes have the same size m > 1, and their number c is odd. If c = 1, all functions in the kernel are constant and we are done. Otherwise c, m < k. By Step 1 each triple that is not dead meets three different classes. These triples connect the c classes, so by induction they contain a spanning tree of the classes. Also by induction, the dead triples inside each class contain a spanning tree of the class. Together these form a spanning tree of P.
 
@@ -34,7 +34,7 @@ For even |P| no spanning tree exists, by the count. Without symmetry the theorem
 
 Call e *tied* if some combination of αₑ and βₑ is in K. Join points by tied triples. There are c classes of equal size, so c is odd. Let K₁ ⊆ K be the span of these combinations.
 
-- By Step 1, a function that satisfies the relation of a tied triple is determined on it by any two of its values. Adding triples one at a time, about half of the values determine all of them, so 2 dim K₁ ≥ k − c.
+- By Step 1, all three coefficients of the relation of a tied triple are non-zero. So a function that satisfies it is determined on it by any two of its values. Adding triples one at a time, about half of the values determine all of them, so 2 dim K₁ ≥ k − c.
 - Untied triples that touch n classes have rank at least 2n/3 modulo K₁. Add them one at a time. A triple whose classes are all new adds rank 2 and at most 3 classes. Otherwise it adds at least as much rank as classes.
 - Choose |Q| ≤ dim K − dim K₁ functionals, each living on one class, that separate K from K₁. Passing from K₁ to K costs a block at most the number q_B of members of Q on its classes. With r_B ≥ 2 this gives n_B ≤ 4⌊r_B/2⌋ + 2q_B, where n_B is the number of classes that untied triples of B touch.
 
@@ -63,7 +63,7 @@ For (ab)³ = 1, a smallest counterexample G has this property: for every normal 
 We cannot conclude that G has no such N, for these reasons.
 
 1. *Existence of a good C.* We need Hamilton cycles of G/N with enough alternating hexagons or a good voltage. Knowing only that G/N has *some* Hamilton cycle is not enough.
-2. *Even order.* If |N| is even, the number of lifted cycles can be even. Each switch of a hexagon lowers it by 2, so one cycle is never reached. The smallest example of a different kind is the double cover of a non-bipartite graph that makes it bipartite: every Hamilton cycle of the base has even length and lifts to two cycles.
+2. *Even order.* If |N| is even, the number of lifted cycles can be even. A switch of a hexagon that meets three cycles lowers it by 2, so such switches never reach one cycle. The smallest example of a different kind is the double cover of a non-bipartite graph that makes it bipartite: every Hamilton cycle of the base has even length and lifts to two cycles.
 3. *The property is not inherited.* A natural stronger statement is that the Hamilton cycles span all even flows. For N of odd prime order p this would give a direct lift, if G is not a trivial cover. But random covers of small graphs can lose it (section 5).
 
 Groups given by one involution a and one element x of larger order are not covered here. For (ax)³ = 1 see [ZIGZAG.md](ZIGZAG.md).
@@ -93,4 +93,5 @@ Groups given by one involution a and one element x of larger order are not cover
 - Flows as sums of Hamilton cycles: [Locke, Morris, Morris and Moulton](https://www.cs.uleth.ca/~morris/Research/HamFlows.pdf) for abelian groups.
 - [Hefetz and Krivelevich](https://arxiv.org/abs/2606.05835) study graphs whose cycle space is spanned by Hamilton cycles, under density conditions that cubic graphs do not meet (abstract read).
 - [Xiao and Zhong](https://arxiv.org/abs/2612.19857) lift Hamilton cycles to direct products Q × ℤₘ, m an odd prime power, for five groups Q, and also join several lifted cycles in some cases. Read by keyword; we saw no hexagon switching and no analogue of Theorem 2.
+- [Goodall and de Mier](https://arxiv.org/abs/1002.3331) study spanning trees of 3-uniform hypergraphs, with the link to Lovász's matroid matching. They show that one exists if the number of points is odd and every pair of points lies in a triple. We read the paper through an automated page reader and saw nothing there about transitive groups.
 - Theorem 2 uses Lovász's min-max formula, and its proof extends the use of symmetry in [SYMMETRY.md](SYMMETRY.md).
