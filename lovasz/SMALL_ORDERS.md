@@ -1,6 +1,6 @@
 # The hard case with both orders small
 
-**Status.** A written proof with computer checks (section 8), by an AI session. A second AI session re-derived it and found no gap in the theorem; its three corrections are applied here. No human has reviewed it yet. It uses [PROOF.md](PROOF.md), [HARD_CASE.md](HARD_CASE.md), [RANDOM_WALKS.md](RANDOM_WALKS.md) and [UNIFORM.md](UNIFORM.md), and their notation. The full Lovász conjecture remains open.
+**Status.** A written proof with computer checks (section 8), by an AI session. A second AI session re-derived it and found no gap in the theorem; its three corrections are applied here. No human has reviewed it yet. It uses [PROOF.md](PROOF.md), [HARD_CASE.md](HARD_CASE.md), [RANDOM_WALKS.md](RANDOM_WALKS.md) and [UNIFORM.md](UNIFORM.md), and their notation. The full Lovász conjecture remains open. **Theorem S is also proved in Lean, by a different and shorter argument** and with weaker bounds on the orders (m, l ≥ 4): [lean/SmallOrders](lean/SmallOrders/README.md). The argument of sections 2 to 7 below has not been checked in Lean.
 
 ## 1. Result
 

@@ -430,6 +430,10 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
 
+## Both orders fixed (`SmallOrders`)
+
+`SmallOrders` proves Theorem S of [`../SMALL_ORDERS.md`](../SMALL_ORDERS.md) by a different and shorter argument, and for smaller orders than the page: three fixed reflections with angles π/3, π/m, π/l, reduced modulo primes of degree one, give a Hamilton cycle for all but finitely many primes. For finite m, l ≥ 4 nothing is assumed (`SmallOrders.theoremS_finite`). For l = ∞ the theorem of Salehi Golsefidy and Varjú is an explicit hypothesis (`SmallOrders.theoremS_infinite`). See [`SmallOrders/README.md`](SmallOrders/README.md).
+
 ## Lifting through a normal subgroup
 
 `NormalLift/` proves the five theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.

@@ -18,7 +18,7 @@ This folder proves Theorem I of [`../../EVEN.md`](../../EVEN.md) and Theorem R o
 
 `val a b c L` is the value of the word `L`, a list of letters 0, 1, 2 that stand for a, b, c. The explicit lengths are not optimised. For Theorem R, [`../../EXPLICIT_LENGTH.md`](../../EXPLICIT_LENGTH.md) has a much smaller bound (l + 8 letters a), which is not proved here.
 
-Not covered: the last sentence of the Corollary of Theorem R, on reductions of a subgroup of PGL(2, K) modulo primes, and the remarks after Theorem I. That Δ is residually finite, so that infinitely many such N exist, is not proved here. The version with a and b exchanged follows by renaming the generators and is not stated separately.
+Not covered here: the last sentence of the Corollary of Theorem R, on reductions of a subgroup of PGL(2, K) modulo primes, and the remarks after Theorem I. For primes of degree one and real K, that sentence is proved in [`SmallOrders`](../SmallOrders/README.md). That Δ is residually finite, so that infinitely many such N exist, is not proved here. The version with a and b exchanged follows by renaming the generators and is not stated separately.
 
 ## Idea of the proof of Theorem I
 
