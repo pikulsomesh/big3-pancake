@@ -1,6 +1,6 @@
 # Switching one face when few triples are blocked
 
-**Status.** Written proof with computer checks (section 6), by an AI session. Nobody has checked it yet, neither a second session nor a human. It takes Lovász's matroid parity theorem as given, and follows [CONTRACTION.md](CONTRACTION.md). It uses the normalisation of [PROOF.md](PROOF.md), section 5, and Lemma 1″ of [EVEN.md](EVEN.md). The full Lovász conjecture remains open.
+**Status.** Written proof with computer checks (section 6), by an AI session. A second AI session re-derived sections 1 to 5 by hand and found no gap, and tested the theorem on 327 further sets with its own code. No human has reviewed it. It takes Lovász's matroid parity theorem as given, and follows [CONTRACTION.md](CONTRACTION.md). It uses the normalisation of [PROOF.md](PROOF.md), section 5, and Lemma 1″ of [EVEN.md](EVEN.md). The full Lovász conjecture remains open.
 
 ## 1. Result
 
@@ -109,7 +109,7 @@ For a set B of points outside S, let F(B) count the unblocked triples that conta
 
 **These sets have at least k₀ points.** The points of B have at least 3nb/4 incidences with unblocked triples. A triple that is not counted in F(B) has two points in B, as at most one is in S. So it has at most as many incidences as ordered pairs in B, and the others have at most 2.
 
-- First kind: 3nb/4 ≤ b(b − 1) + 2F(B) < b(b − 1) + 2n. For 3 ≤ b ≤ 2n/3 + 2/3 this fails. (By concavity it is enough to look at the ends: b = 3 gives n < 24, and b = 2n/3 gives n < 24; the program checks all integers b < k₀.)
+- First kind: 3nb/4 ≤ b(b − 1) + 2F(B) < b(b − 1) + 2n. For 3 ≤ b ≤ 2n/3 this fails. (By concavity it is enough to look at the ends: b = 3 gives n < 24, and b = 2n/3 gives n < 24; the program checks all integers b < k₀.)
 - Second kind: the triples in T have at most one incidence for each pair of a point in B and one in Y, so 3nb/4 < b(b − 1) + 2b + 8/3, which fails for 2 ≤ b < k₀ in the same way.
 
 **There are at most two of them.** At most 2F(B) + ζ(B) edges leave B, where ζ(B) is the sum of ζ over B. If there are r ≥ 2 blocks of the two kinds, each B and its complement have at least k₀ points, so rφ ≤ r(4n + 8/3) + Σ ζ. With (1) and φ > 8n²/9, r = 3 would give (8/3)n² < 2n² + 12n + 8, so n < 19. More than three are excluded by taking three of them.
