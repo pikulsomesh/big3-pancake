@@ -54,6 +54,18 @@ The results of `lovasz/QUOTIENT_LIFTS.md`, in [`QuotientLift.lean`](QuotientLift
 
 Theorem 2 needs the lemma of Maghsoudi, Marušič and Miraftab and, when N is transitive, Witte's theorem on p-groups. Both are covered by `Layered.cyc` in [`NormalCayley/Layers.lean`](../NormalCayley/Layers.lean), which is proved. In Theorem 1 the case distinction by the number m of orbits is not needed: the merging argument works for every m.
 
+## Less symmetry: groups transitive on one colour of edges
+
+The results of `lovasz/EDGE_TRANSITIVE.md`, in [`EdgeTransitive.lean`](EdgeTransitive.lean), with nothing published assumed.
+
+| result | Lean |
+|---|---|
+| Theorem F | `edge_transitive` |
+| Corollary 1 (Haar graphs) | `haar` |
+| Corollary 2 (an involution and an element of order 6) | `order_six` |
+
+The proof of Theorem F differs from the written one. It does not use the case distinction by the degree d or the theorem of Payan and Sakarovitch. Instead [`SymSystem.lean`](SymSystem.lean) repeats the symmetry argument of [`PathTheorem`](../PathTheorem/README.md) for triples that need not come from a group, and [`ColourSwitch.lean`](ColourSwitch.lean) switches the hexagons. So the case distinction in section 2 of the written proof was not itself checked.
+
 ## What to read to trust it
 
 The statements, and the definitions they use. The rest is mathlib's own.
@@ -72,6 +84,9 @@ The statements, and the definitions they use. The rest is mathlib's own.
 | `CondT`, `CondK`, `CondM` | `TheoremH.lean` | conditions (T), (K) and (M) of `EVEN.md` |
 | `walk`, `ShortWalk`, `walkPoints` | `Gadget.lean` | the closed walk a x₁ a x₂ ⋯ a x_r and its points |
 | `overlap` | `ShortWords.lean` | μ = \|D ∩ aDa\| |
+| `Coloured`, `BC` | `ColourSwitch.lean` | a proper colouring whose a–b cycles are hexagons; the b–c cycles |
+| `Coloured.EdgeTrans` | `EdgeTransitive.lean` | a group that keeps colours and is transitive on the b-edges |
+| `haarGraph` | `EdgeTransitive.lean` | the Haar graph |
 | `HasCycle`, `classGraph` | `LiftCore.lean` | X has a Hamilton cycle; the graph on the classes of a map |
 | `quotientGraph` | `QuotientLift.lean` | the quotient graph X_N |
 | `Glues`, `JoinsAll` | `Switch.lean` | a set of triples and Z join all points |
