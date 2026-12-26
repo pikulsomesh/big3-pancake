@@ -1,0 +1,90 @@
+== enumerations (last line of each table, and the survivors)
+# J l=6 m=5: 100 relations; SURVIVES: 1; excluded, closed: 98; excluded, not closed: 1
+   J	6	5	acacbcbcbacbcb	24	240	SURVIVES
+# J l=8 m=5: 150 relations; excluded, closed: 149; excluded, not closed: 1
+# J l=8 m=7: 294 relations; SURVIVES: 2; excluded, closed: 290; excluded, not closed: 2
+   J	8	7	acacacbcbcbcbcbcbacb	48	672	SURVIVES
+   J	8	7	acacacbcbcbcbcbacbcb	48	672	SURVIVES
+# J l=6 m=6: 144 relations; excluded, closed: 138; excluded, not closed: 6
+# J l=6 m=7: 196 relations; SURVIVES: 1; excluded, closed: 192; excluded, not closed: 3
+   J	6	7	acacbcbcbcbacbcbcb	-	-	SURVIVES (not closed)
+# J l=6 m=8: 256 relations; excluded, closed: 250; excluded, not closed: 6
+# BL l=6 m=5: 25 relations; excluded, closed: 24; excluded, not closed: 1
+# BL l=8 m=5: 35 relations; excluded, closed: 34; excluded, not closed: 1
+# BL l=8 m=7: 49 relations; excluded, closed: 46; excluded, not closed: 3
+# BL l=10 m=7: 63 relations; excluded, closed: 58; excluded, not closed: 5
+# TRI l=8 m=5: 365 relations; SURVIVES: 4; excluded, closed: 361
+   TRI	8	5	ababab	-	-	SURVIVES (not closed)
+   TRI	8	5	abcbabcbabcb	-	-	SURVIVES (not closed)
+   TRI	8	5	abcbcbabcbcbabcbcb	-	-	SURVIVES (not closed)
+   TRI	8	5	abcbcbcbabcbcbcbabcbcbcb	-	-	SURVIVES (not closed)
+# PAIRS l=10 m=7: 21 relations; excluded, closed: 19; excluded, not closed: 2
+# OV l=5 m=6: 41 relations; excluded, closed: 41
+# OV l=5 m=8: 41 relations; excluded, closed: 41
+# J l=10 m=7: 392 relations; excluded, closed: 387; excluded, not closed: 5
+# OV l=7 m=6: 85 relations; SURVIVES: 1; excluded, closed: 82; excluded, not closed: 2
+   OV	7	6	bacacacacabacacacaca	182	2184	SURVIVES
+# OV l=7 m=8: 85 relations; SURVIVES: 1; excluded, closed: 83; excluded, not closed: 1
+   OV	7	8	bacacacacabacacacaca	1344	21504	SURVIVES
+# TRI l=10 m=7: 1099 relations; SURVIVES: 12; excluded, closed: 1075; excluded, not closed: 12
+   TRI	10	7	ababab	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbabcbabcb	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbabcbcbcbcabcbcbc	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcabcbcbcbabcbcbcbcbc	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbabcbcbabcbcb	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbcabcbabcbcbcbc	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbcbabcbcbcbabcbcbcb	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbcbabcbcbcbcbcabcbc	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbcbcabcbcbcabcb	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbcbcbabcbcbcbcbabcbcbcbcb	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbcbcbcabcbcabcbcbcb	-	-	SURVIVES (not closed)
+   TRI	10	7	abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb	-	-	SURVIVES (not closed)
+== survivors: quotients and Hamilton cycles
+6 5 acacbcbcbacbcb: |E|=240 points=24 qualifies
+  17 classes of nontrivial elements: class too large: 14; quotient of order 120: |ac| wrong: 1; quotient of order 60: |ac| wrong: 2;
+  Hamilton cycle of length 240 written after 26 steps
+8 7 acacacbcbcbcbcbcbacb: |E|=672 points=48 qualifies
+  15 classes of nontrivial elements: class too large: 14; quotient of order 336: |ac| wrong: 1;
+  Hamilton cycle of length 672 written after 567 steps
+8 7 acacacbcbcbcbcbacbcb: |E|=672 points=48 qualifies
+  15 classes of nontrivial elements: class too large: 14; quotient of order 336: |ac| wrong: 1;
+  Hamilton cycle of length 672 written after 101 steps
+7 6 bacacacacabacacacaca: |E|=2184 points=182 qualifies
+  14 classes of nontrivial elements: class too large: 14;
+  Hamilton cycle of length 2184 written after 15235 steps
+7 8 bacacacacabacacacaca: |E|=21504 points=1344 qualifies
+  26 classes of nontrivial elements: class too large: 23; quotient of order 336: |bc| wrong: 3;
+  Hamilton cycle of length 21504 written after 265889 steps
+== second check in Python, no shared code
+(l,m)=(6,5): phi=28 M=48; two sets: 84 > 72; three or more: least difference 14 > 0: True
+(l,m)=(8,5): phi=34 M=64; two sets: 102 > 96; three or more: least difference 12 > 0: True
+(l,m)=(8,7): phi=50 M=96; two sets: 150 > 128; three or more: least difference 24 > 0: True
+(l,m)=(10,7): phi=54 M=120; two sets: 162 > 160; three or more: least difference 8 > 0: True
+ALL OK
+cycle_21504.txt: l=7 m=8 relator bacacacacabacacacaca: |E|=21504, word of length 21504 visits 21504 elements and closes: True
+cycle_2184.txt: l=7 m=6 relator bacacacacabacacacaca: |E|=2184, word of length 2184 visits 2184 elements and closes: True
+cycle_240.txt: l=6 m=5 relator acacbcbcbacbcb: |E|=240, word of length 240 visits 240 elements and closes: True
+cycle_672a.txt: l=8 m=7 relator acacacbcbcbcbcbcbacb: |E|=672, word of length 672 visits 672 elements and closes: True
+cycle_672b.txt: l=8 m=7 relator acacacbcbcbcbcbacbcb: |E|=672, word of length 672 visits 672 elements and closes: True
+ALL OK
+TRI_10_7.tsv: 1099 relations re-checked, 0 mismatches
+OV_7_6.tsv: 85 relations re-checked, 0 mismatches
+OV_7_8.tsv: 85 relations re-checked, 0 mismatches
+ALL OK
+J_10_7.tsv: 392 relations re-checked, 0 mismatches
+J_6_5.tsv: 100 relations re-checked, 0 mismatches
+J_6_6.tsv: 144 relations re-checked, 0 mismatches
+J_6_7.tsv: 196 relations re-checked, 0 mismatches
+J_6_8.tsv: 256 relations re-checked, 0 mismatches
+J_8_5.tsv: 150 relations re-checked, 0 mismatches
+J_8_7.tsv: 294 relations re-checked, 0 mismatches
+BL_10_7.tsv: 63 relations re-checked, 0 mismatches
+BL_6_5.tsv: 25 relations re-checked, 0 mismatches
+BL_8_5.tsv: 35 relations re-checked, 0 mismatches
+BL_8_7.tsv: 49 relations re-checked, 0 mismatches
+TRI_8_5.tsv: 365 relations re-checked, 0 mismatches
+PAIRS_10_7.tsv: 21 relations re-checked, 0 mismatches
+OV_5_6.tsv: 41 relations re-checked, 0 mismatches
+OV_5_8.tsv: 41 relations re-checked, 0 mismatches
+ALL OK
+DONE

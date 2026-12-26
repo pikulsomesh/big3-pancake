@@ -1,0 +1,23 @@
+F:=FreeGroup("a","b","c");; a:=F.1;; b:=F.2;; c:=F.3;;
+Dg:=function(x,y,m) local k,L; L:=[]; for k in [0..m-1] do Add(L,[(x*y)^k,0]); Add(L,[(x*y)^k*x,1]); od; return L; end;;
+Pres:=function(l,m) return [a^2,b^2,c^2,(a*b)^3,(b*c)^m,(a*c)^l]; end;;
+Tab:=function(R,S,mx) return CosetTableFromGensAndRels([a,b,c],R,S:max:=mx,silent); end;;
+Tr:=function(T,w) local x,i,e; x:=1; for i in LetterRepAssocWord(w) do x:=T[2*AbsInt(i)-1][x]; od; return x; end;;
+# excluded? reason from the full table (all generators are involutions)
+Why:=function(T,l,m) local j,d,D,y,r; r:=[];
+  for j in [1..l-1] do if Tr(T,(a*c)^j)=1 then return "ac"; fi; od;
+  for j in [1..m-1] do if Tr(T,(b*c)^j)=1 then return "bc"; fi; od;
+  D:=Dg(b,c,m); d:=Set(D,y->Tr(T,y[1]));
+  for y in D do if Tr(T,y[1])<>1 and Tr(T,a*y[1]*a) in d then return "overlap"; fi; od;
+  return ""; end;;
+Rels:=function(step,l,m) local L,D,E,i,x,y,z,w; L:=[]; D:=Dg(b,c,m); E:=Dg(a,c,l);
+  if step="J" then for i in [2..Int(l/2)] do for x in D do for y in D do if (x[2]+y[2]) mod 2=1 then Add(L,(a*c)^i*(x[1]*a*y[1])^-1); fi; od; od; od; fi;
+  if step="BL" then for i in [1..l-1] do for y in D do if y[2]=0 then Add(L,(b*a)^-1*(a*c)^i*b*a*y[1]^-1); fi; od; od; fi;
+  if step="TRI" then for x in D do for y in D do for z in D do if (x[2]+y[2]+z[2]) mod 2=1 and not IsOne(x[1]) and not IsOne(y[1]) and not IsOne(z[1]) then Add(L,a*x[1]*a*y[1]*a*z[1]); fi; od; od; od; fi;
+  if step="OV" then for x in E do for y in E do if x[2]=y[2] and not IsOne(x[1]) and not IsOne(y[1]) then Add(L,b*x[1]*b*y[1]^-1); fi; od; od; fi;
+  return L; end;;
+Run:=function(step,l,m) local L,r,R,T,U,n,why,s,open,surv; L:=Rels(step,l,m); n:=0; open:=[]; surv:=[];
+  for r in L do R:=Concatenation(Pres(l,m),[r]); T:=Tab(R,[b,c],60000);
+    if T=fail then Add(open,r); else U:=Tab(R,[],3000000); if U=fail then Add(open,r); else why:=Why(U,l,m); if why="" and Length(T[1])<2*m+1 then why:="points"; fi;
+      if why="" then Add(surv,[r,Length(T[1]),Length(U[1])]); else n:=n+1; fi; fi; fi; od;
+  Print(step," ",l," ",m,": ",Length(L)," relations, ",n," excluded, survive ",surv,", open ",Length(open),"\n"); for r in open do Print("OPEN ",step," ",l," ",m," ",r,"\n"); od; end;;

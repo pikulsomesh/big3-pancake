@@ -26,6 +26,10 @@ A *two-letter loop* is a word a s₁ a s₂ … a s_λ = 1 with all sᵢ ∈ {b,
 
 **Sufficient conditions:** `EXPANSION.md`.
 
+**Small groups.** Overlap 1 gives every point 2m different neighbours, so v ≥ 2m + 1 and |G| ≥ 2m(2m + 1) ≥ 110. So groups like one of order 96, where another session found that a shortest loop fails, do not meet the conditions.
+
+**Settled pairs.** [ORDER6.md](../order6/ORDER6.md) proves a Hamilton cycle for |ac| = 6 and seven more pairs of orders, with overlap 1.
+
 ## 3. What a proof has to exclude
 
 By DEFECT.md (3), for λ even. In the simplest case Y₀ = S and all other parts are single points, a failure means that the triples off S fall into at least two components with an odd number of points. In general points outside S may also be put into Y₀, and each must cost another nearly closed piece.
