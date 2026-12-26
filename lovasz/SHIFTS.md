@@ -1,6 +1,6 @@
 # Beyond Cayley graphs: graphs with a transitive group of shifts
 
-**Status.** The theorem of section 1 and its two corollaries are proved below and in Lean, with nothing assumed ([`lean/Shifts`](lean/Shifts)). No human has reviewed them. Section 4 is computed. Section 5 has a conjecture and unchecked sketches. The full Lovász conjecture remains open.
+**Status.** The theorem of section 1 and its two corollaries are proved below and in Lean, with nothing assumed ([`lean/Shifts`](lean/Shifts)). A second AI session re-derived sections 1 to 3, compared them with Lean, ran its own tests of every step and found no gap. No human has reviewed them. Section 4 is computed. Section 5 has a conjecture and unchecked sketches. The full Lovász conjecture remains open.
 
 A **shift** of a graph is an automorphism that moves *every* vertex to one of its neighbours. The word is standard, see section 6.
 
@@ -12,7 +12,7 @@ X need not be a Cayley graph (section 4). The theorem is really about group acti
 
 **Corollary 1.** Let G be a finite group, S a generating set closed under conjugation, and K a subgroup with at least 3 cosets that contains no element of S. Then the graph on the cosets G/K that joins p to sp for all s ∈ S has a Hamilton cycle.
 
-For K = 1 this is the theorem of [CONJUGATION.md](CONJUGATION.md), and the proof here is shorter.
+For K = 1 this is the theorem of [CONJUGATION.md](CONJUGATION.md), and the proof here is shorter. (There x is joined to xs, here to sx. This is the same graph, as xs = (xsx⁻¹)x.)
 
 **Corollary 2.** Let G be a finite simple group, p a prime divisor of |G|, and K a subgroup with at least 3 cosets and |K| not divisible by p. The graph on G/K that joins q to sq for all s of order p has a Hamilton cycle.
 
@@ -45,12 +45,12 @@ Consider unions U of H′-orbits, with x ∈ U ⊆ Hx, that have a tour with thi
 
 *Growing.* Let U be as large as possible, and suppose z ∈ U but sz ∉ U. Let the good step at z go from w to tw, with t ∈ S ∩ H′, so z is w or tw. We insert into this step the H′-orbits of sw and of s(tw), as far as they are missing.
 
-- *Only one is missing.* If it is P = H′(sw), take a tour of P in which t(sw) follows sw, open it there, and go
+- *Only one orbit is missing* (it may contain both points). If it is P = H′(sw), take a tour of P in which t(sw) follows sw, open it there, and go
 
   w → sw ⇝ t(sw) → tw.
 
   If it is P = H′(stw), use in the same way w → t⁻¹(stw) ⇝ stw → tw. Here t⁻¹(stw) is adjacent to w, because it is the image of w under t⁻¹st.
-- *Both are missing, and different.* Take tours of both orbits, one in which t(sw) follows sw and one in which t(stw) follows stw, and go
+- *Two different orbits are missing.* Take tours of both orbits, one in which t(sw) follows sw and one in which t(stw) follows stw, and go
 
   w → sw ⇝ t(sw) → t(stw) ⇝ stw → tw.
 
@@ -81,13 +81,13 @@ This is stated in Lean as `Shifts.AdjacencyConjecture`, a definition that nothin
 
 *Computed.* No counterexample in 1,814 graphs from transitive groups of degree 3 to 30 and order at most 20,000, valency at most half the degree. The set S was one or two conjugacy classes (with inverses), at least one with fixed points. In each graph every edge at one vertex was on a Hamilton cycle, 17,921 edges in all. Degree 29 was not run, and several degrees (16, 24 to 28, 30) stopped at a time limit.
 
-*Where the proof stops.* In section 3, t may now fix sw. *Sketch, checked by one AI session only, not in Lean:* inserting two missing orbits into one step still works. Let a = sw and b = stw. If some element of S ∩ H′ moves both, argue as before. If t₁ moves only a and t₂ moves only b, then t₁a is adjacent to t₁t₂t₁⁻¹b, so a ⇝ t₁a → t₁t₂t₁⁻¹b ⇝ b works. What fails is inserting a *single* orbit P next to an orbit O, when P has at least two vertices and the elements of S ∩ H′ that move a vertex of P are a proper part of those that move a neighbouring vertex of O. Such pairs do occur, for example in groups of degree 15 and order 720.
+*Where the proof stops.* In section 3, t may now fix sw. *Sketch, checked by one AI session only, not in Lean:* inserting two missing orbits into one step still works. Let a = sw and b = stw. If some element of S ∩ H′ moves both, argue as before. If S ∩ H′ fixes a, then a is adjacent to tb for every t in it, because tb is the image of b, so a → tb ⇝ b works, and the same with a and b exchanged. If t₁ moves only a and t₂ moves only b, then t₁a is adjacent to t₁t₂t₁⁻¹b, so a ⇝ t₁a → t₁t₂t₁⁻¹b ⇝ b works. What fails is inserting a *single* orbit P next to an orbit O, when P has at least two vertices and the elements of S ∩ H′ that move a vertex of P are a proper part of those that move a neighbouring vertex of O. Such pairs do occur, for example in groups of degree 15 and order 720.
 
 ## 6. Prior work
 
 A short search on 26 December 2026.
 
-- Shifts and adjacency automorphisms are studied by Pisanski, Tucker and Zgrablić, [Strongly adjacency-transitive graphs and uniquely shift-transitive graphs](https://www.sciencedirect.com/science/article/pii/S0012365X01000966) (2002), Zgrablić, *On adjacency-transitive graphs*, and Verret, [Shifts in Cayley graphs](https://www.sciencedirect.com/science/article/pii/S0012365X08005980) (2009). We saw the abstract of the first and most of the third through a page reader, and only the title of the second. We found no statement about Hamilton cycles in them.
+- Shifts and adjacency automorphisms are studied by Pisanski, Tucker and Zgrablić, [Strongly adjacency-transitive graphs and uniquely shift-transitive graphs](https://www.sciencedirect.com/science/article/pii/S0012365X01000966) (2002), Zgrablić, *On adjacency-transitive graphs*, and Verret, [Shifts in Cayley graphs](https://www.sciencedirect.com/science/article/pii/S0012365X08005980) (2009). We saw the abstract of the first and most of the third through a page reader, and only the title of the second. There is also a paper on [uniquely shift-transitive graphs of valency 5](https://www.pmf.ni.ac.rs/filomat-content/2018/32-9/32-9-17-6514.pdf) (Filomat, 2018), not read. We found no statement about Hamilton cycles in them.
 - Cayley graphs of sets closed under conjugation: see CONJUGATION.md. One paper named there is still unread, so the case K = 1 must not be called new.
 - Vertex-transitive graphs in general are known to have Hamilton cycles, apart from the known exceptions, for several special orders, for example [products of two primes](https://arxiv.org/abs/1808.08553), [10p](https://arxiv.org/abs/2506.19888), [2pq](https://arxiv.org/abs/2608.02349) and [prime powers](https://arxiv.org/abs/2611.13415). These papers were seen as search results or summaries; check the exact statements before quoting them.
 
@@ -95,6 +95,6 @@ We did not find the Theorem or its corollaries. That is weak evidence, as the pr
 
 ## 7. Files
 
-- [`lean/Shifts`](lean/Shifts): `isHamiltonian_of_shifts` (Theorem), `exists_perm` (with the prescribed edge, for actions), `isHamiltonian_of_cosets` (Corollary 1), `isHamiltonian_of_simple` (Corollary 2).
+- [`lean/Shifts`](lean/Shifts): `isHamiltonian_of_shifts` and `exists_cycle_through_edge` (Theorem, without and with the prescribed edge), `exists_perm` (for group actions), `isHamiltonian_of_cosets` (Corollary 1), `isHamiltonian_of_simple` (Corollary 2).
 - [`check_shifts.py`](check_shifts.py): the example of section 4.
 - [`search/shifts`](search/shifts): the searches of sections 4 and 5.

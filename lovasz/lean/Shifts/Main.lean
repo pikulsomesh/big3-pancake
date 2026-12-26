@@ -12,6 +12,7 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 A *shift* of a graph is an automorphism that moves every vertex to one of its neighbours.
 
 * `exists_perm`, `isHamiltonian_of_action`: the statement for a group action.
+* `exists_cycle_through_edge`: the theorem for graphs, with a prescribed edge.
 * `isHamiltonian_of_shifts`: if the shifts of a finite graph on at least three vertices generate a
   transitive group, the graph has a Hamilton cycle.
 * `isHamiltonian_of_cosets`: the statement for coset graphs `G ⧸ K`.
@@ -22,12 +23,11 @@ open Equiv
 
 namespace Shifts
 
-/-- From a cyclic permutation along edges to mathlib's Hamilton cycles. -/
-lemma isHamiltonian_of_perm {V : Type*} [Fintype V] [DecidableEq V] {X : SimpleGraph V}
-    (h3 : 3 ≤ Fintype.card V) (σ : Perm V) (h1 : ∀ x, X.Adj x (σ x)) (h2 : ∀ x y, σ.SameCycle x y) :
-    X.IsHamiltonian := by
-  rw [SimpleGraph.isHamiltonian_iff_cycleGraph_isContained h3]
-  obtain ⟨o⟩ : Nonempty V := Fintype.card_pos_iff.1 (by omega)
+/-- From a cyclic permutation along edges to mathlib's Hamilton cycles, starting at a given vertex
+and using the edge from it to the next one. -/
+lemma cycle_of_perm {V : Type*} [Fintype V] [DecidableEq V] {X : SimpleGraph V}
+    (h3 : 3 ≤ Fintype.card V) (σ : Perm V) (h1 : ∀ x, X.Adj x (σ x)) (h2 : ∀ x y, σ.SameCycle x y)
+    (o : V) : ∃ p : X.Walk o o, p.IsHamiltonianCycle ∧ s(o, σ o) ∈ p.edges := by
   have hmove : ∀ x, σ x ≠ x := fun x h => (h1 x).ne h.symm
   have hcyc : σ.IsCycle := ⟨o, hmove o, fun y _ => h2 o y⟩
   have hord : orderOf σ = Fintype.card V := by
@@ -44,21 +44,40 @@ lemma isHamiltonian_of_perm {V : Type*} [Fintype V] [DecidableEq V] {X : SimpleG
         zpow_mul_comm, zpow_mul_comm σ j, Perm.mul_apply, Perm.mul_apply, zpow_natCast,
         zpow_natCast, hij]
     exact pow_injOn_Iio_orderOf (by simpa [hord] using hi) (by simpa [hord] using hj) this
-  obtain ⟨m, hm⟩ : ∃ m, Fintype.card V = m + 2 := ⟨Fintype.card V - 2, by omega⟩
-  rw [hm] at hinj hord ⊢
-  have hsucc : ∀ i : Fin (m + 2), (σ ^ ((i + 1 : Fin (m + 2)) : ℕ)) o = σ ((σ ^ (i : ℕ)) o) := by
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card V = m + 3 := ⟨Fintype.card V - 3, by omega⟩
+  rw [hm] at hinj hord
+  have hsucc : ∀ i : Fin (m + 3), (σ ^ ((i + 1 : Fin (m + 3)) : ℕ)) o = σ ((σ ^ (i : ℕ)) o) := by
     intro i
     have := pow_mod_orderOf σ (i + 1)
     rw [hord] at this
     rw [← Perm.mul_apply, ← pow_succ', Fin.val_add, Fin.val_one, this]
-  refine ⟨⟨⟨fun i => (σ ^ (i : ℕ)) o, ?_⟩, fun i j hij => Fin.ext (hinj _ _ i.2 j.2 hij)⟩⟩
-  intro i j hij
-  rw [SimpleGraph.cycleGraph_adj] at hij
-  rcases hij with h | h
-  · obtain rfl : i = j + 1 := by rw [← h]; abel
-    simp only [hsucc]; exact (h1 _).symm
-  · obtain rfl : j = i + 1 := by rw [← h]; abel
-    simp only [hsucc]; exact h1 _
+  let f : SimpleGraph.cycleGraph (m + 3) →g X := ⟨fun i => (σ ^ (i : ℕ)) o, by
+    intro i j hij
+    rw [SimpleGraph.cycleGraph_adj] at hij
+    rcases hij with h | h
+    · obtain rfl : i = j + 1 := by rw [← h]; abel
+      simp only [hsucc]; exact (h1 _).symm
+    · obtain rfl : j = i + 1 := by rw [← h]; abel
+      simp only [hsucc]; exact h1 _⟩
+  have hf : Function.Bijective f := (Fintype.bijective_iff_injective_and_card f).2
+    ⟨fun i j hij => Fin.ext (hinj _ _ i.2 j.2 hij), by rw [Fintype.card_fin, hm]⟩
+  have hp := (SimpleGraph.Walk.IsHamiltonianCycle.cycleGraph_cycle m).map hf
+  refine ⟨(SimpleGraph.cycleGraph.cycle m).map f, hp, ?_⟩
+  -- the last step of the cycle goes from `1` to `0`
+  have hl := SimpleGraph.cycleGraph.length_cycle (n := m)
+  have g1 : (SimpleGraph.cycleGraph.cycle m).getVert (m + 2) = 1 := by
+    rw [SimpleGraph.cycleGraph.getVert_cycle (by omega)]
+    ext; simp [show m + 3 - (m + 2) = 1 by omega]
+  have g0 : (SimpleGraph.cycleGraph.cycle m).getVert (m + 2 + 1) = 0 := by
+    rw [SimpleGraph.cycleGraph.getVert_cycle (by omega)]
+    ext; simp
+  have he : s((1 : Fin (m + 3)), 0) ∈ (SimpleGraph.cycleGraph.cycle m).edges :=
+    SimpleGraph.Walk.mk_mem_edges_iff_exists _ |>.2 ⟨m + 2, by omega, by rw [g1, g0]⟩
+  have hq : s(f 1, f 0) ∈ ((SimpleGraph.cycleGraph.cycle m).map f).edges := by
+    rw [SimpleGraph.Walk.edges_map]
+    exact List.mem_map_of_mem (f := Sym2.map f) he
+  have e : s(o, σ o) = s(f 1, f 0) := by rw [Sym2.eq_swap]; simp [f]
+  rw [e]; exact hq
 
 section action
 variable {G V : Type*} [Group G] [Finite G] [MulAction G V] [Fintype V]
@@ -99,11 +118,26 @@ theorem exists_perm (S : Set G) (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ 
   obtain ⟨s, hs, -, h⟩ := h1.arc y (hall y)
   exact ⟨s, hs, h⟩
 
+/-- **Main theorem, for a graph with a group action**: a Hamilton cycle through a given edge. -/
+theorem cycle_through_edge [DecidableEq V] (h3 : 3 ≤ Fintype.card V) {X : SimpleGraph V}
+    (S : Set G) (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) (hadj : ∀ s ∈ S, ∀ x : V, X.Adj x (s • x))
+    (htrans : ∀ x y : V, ∃ g ∈ Subgroup.closure S, g • x = y) {r : G} (hr : r ∈ S) (x : V) :
+    ∃ p : X.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges := by
+  have hfree : ∀ s ∈ S, ∀ x : V, s • x ≠ x := fun s hs x h => (hadj s hs x).ne h.symm
+  obtain ⟨σ, h0, h1, h2⟩ := exists_perm S hconj hfree htrans hr x
+  rw [← h0]
+  refine cycle_of_perm h3 σ (fun y => ?_) h2 x
+  obtain ⟨s, hs | hs, h⟩ := h1 y
+  · rw [h]; exact hadj s hs y
+  · rw [h]
+    have := hadj _ hs (s • y)
+    rw [inv_smul_smul] at this
+    exact this.symm
+
 /-- **Main theorem, for a graph with a group action.** -/
 theorem isHamiltonian_of_action [DecidableEq V] (h3 : 3 ≤ Fintype.card V) {X : SimpleGraph V}
     (S : Set G) (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) (hadj : ∀ s ∈ S, ∀ x : V, X.Adj x (s • x))
     (htrans : ∀ x y : V, ∃ g ∈ Subgroup.closure S, g • x = y) : X.IsHamiltonian := by
-  have hfree : ∀ s ∈ S, ∀ x : V, s • x ≠ x := fun s hs x h => (hadj s hs x).ne h.symm
   obtain ⟨x, y, hxy⟩ : ∃ x y : V, x ≠ y := by
     have : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
     exact exists_pair_ne V
@@ -113,14 +147,8 @@ theorem isHamiltonian_of_action [DecidableEq V] (h3 : 3 ≤ Fintype.card V) {X :
     obtain ⟨g, hg, h⟩ := htrans x y
     rw [hS, Subgroup.closure_empty, Subgroup.mem_bot] at hg
     exact hxy (by rw [← h, hg, one_smul])
-  obtain ⟨σ, -, h1, h2⟩ := exists_perm S hconj hfree htrans hr x
-  refine isHamiltonian_of_perm h3 σ (fun y => ?_) h2
-  obtain ⟨s, hs | hs, h⟩ := h1 y
-  · rw [h]; exact hadj s hs y
-  · rw [h]
-    have := hadj _ hs (s • y)
-    rw [inv_smul_smul] at this
-    exact this.symm
+  obtain ⟨p, hp, -⟩ := cycle_through_edge h3 S hconj hadj htrans hr x
+  exact fun _ => ⟨x, p, hp⟩
 
 end action
 
@@ -130,18 +158,36 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 /-- The shifts of a graph: automorphisms that move every vertex to a neighbour. -/
 def shifts (X : SimpleGraph V) : Set (X ≃g X) := {φ | ∀ x, X.Adj x (φ x)}
 
-/-- **Theorem.** If the shifts of a finite graph with at least three vertices generate a transitive
-group, then the graph has a Hamilton cycle. -/
-theorem isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.card V)
-    (h : ∀ x y, ∃ φ ∈ Subgroup.closure (shifts X), φ x = y) : X.IsHamiltonian := by
+/-- **Theorem, with a prescribed edge.** If the shifts of a finite graph with at least three
+vertices generate a transitive group, then for every shift `φ` and vertex `x` there is a Hamilton
+cycle that uses the edge from `x` to `φ x`. -/
+theorem exists_cycle_through_edge (X : SimpleGraph V) (h3 : 3 ≤ Fintype.card V)
+    (h : ∀ x y, ∃ φ ∈ Subgroup.closure (shifts X), φ x = y) {φ : X ≃g X} (hφ : φ ∈ shifts X)
+    (x : V) : ∃ p : X.Walk x x, p.IsHamiltonianCycle ∧ s(x, φ x) ∈ p.edges := by
   have : Finite (X ≃g X) := Finite.of_injective (fun φ : X ≃g X => (φ : V → V)) DFunLike.coe_injective
   let _ : MulAction (X ≃g X) V :=
     { smul := fun φ x => φ x, one_smul := fun _ => rfl, mul_smul := fun _ _ _ => rfl }
-  refine isHamiltonian_of_action h3 (shifts X) (fun g s hs x => ?_) (fun s hs x => hs x) h
+  refine cycle_through_edge h3 (shifts X) (fun g s hs x => ?_) (fun s hs x => hs x) h hφ x
   have h1 := g.map_rel_iff.2 (hs (g⁻¹ x))
   have h2 : g (g⁻¹ x) = x := g.apply_symm_apply x
   rw [h2] at h1
   exact h1
+
+/-- **Theorem.** If the shifts of a finite graph with at least three vertices generate a transitive
+group, then the graph has a Hamilton cycle. -/
+theorem isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.card V)
+    (h : ∀ x y, ∃ φ ∈ Subgroup.closure (shifts X), φ x = y) : X.IsHamiltonian := by
+  obtain ⟨φ, hφ⟩ : (shifts X).Nonempty := by
+    by_contra hS
+    rw [Set.not_nonempty_iff_eq_empty] at hS
+    have : Nontrivial V := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
+    obtain ⟨x, y, hxy⟩ := exists_pair_ne V
+    obtain ⟨g, hg, hgx⟩ := h x y
+    rw [hS, Subgroup.closure_empty, Subgroup.mem_bot] at hg
+    exact hxy (by rw [← hgx, hg]; rfl)
+  obtain ⟨x⟩ : Nonempty V := Fintype.card_pos_iff.1 (by omega)
+  obtain ⟨p, hp, -⟩ := exists_cycle_through_edge X h3 h hφ x
+  exact fun _ => ⟨x, p, hp⟩
 
 end graph
 
@@ -208,6 +254,7 @@ theorem isHamiltonian_of_simple {G : Type*} [Group G] [Finite G] [IsSimpleGroup 
 end Shifts
 
 #print axioms Shifts.exists_perm
+#print axioms Shifts.exists_cycle_through_edge
 #print axioms Shifts.isHamiltonian_of_shifts
 #print axioms Shifts.isHamiltonian_of_cosets
 #print axioms Shifts.isHamiltonian_of_simple

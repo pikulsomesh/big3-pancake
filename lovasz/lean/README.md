@@ -365,6 +365,8 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
     (h : ∀ x y, ∃ φ ∈ Subgroup.closure (shifts X), φ x = y) : X.IsHamiltonian
 ```
 
+`Shifts.exists_cycle_through_edge` says in addition that for every shift φ and vertex x some Hamilton cycle uses the edge from x to φ x.
+
 **What to read to trust it.** The statements in `Main.lean` and the definitions `shifts` and `cosetGraph` there.
 
 | file | content |
