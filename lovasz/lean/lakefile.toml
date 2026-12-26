@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Peeling", "Explicit", "LoopSurface", "Tutte"]
+defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "NormalLift"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -46,6 +46,9 @@ name = "RandomSL2"
 name = "Klein"
 
 [[lean_lib]]
+name = "ShortRel"
+
+[[lean_lib]]
 name = "Obstructions"
 
 [[lean_lib]]
@@ -70,7 +73,13 @@ name = "ShortRings"
 name = "Order4"
 
 [[lean_lib]]
+name = "Face"
+
+[[lean_lib]]
 name = "Peeling"
+
+[[lean_lib]]
+name = "Shifts"
 
 [[lean_lib]]
 name = "Explicit"
@@ -80,3 +89,15 @@ name = "LoopSurface"
 
 [[lean_lib]]
 name = "Tutte"
+
+[[lean_lib]]
+name = "GirthOther"
+
+[[lean_lib]]
+name = "TwoGen"
+
+[[lean_lib]]
+name = "ForestSteps"
+
+[[lean_lib]]
+name = "NormalLift"

@@ -1,6 +1,6 @@
 # Steps towards the forest for the symmetric loop
 
-**Status.** Written proofs by an AI session. A second AI session re-derived them and found one gap, in the corollary of section 1; it is closed here by a stronger assumption. No human has reviewed them. They do **not** prove the forest. Notation is from [ONE_CYCLE.md](ONE_CYCLE.md) and [LOOP.md](LOOP.md): W is the loop (abac)ᵏ, Z its set of points, U = V∖Z, E = ⟨aba, c⟩ of order 2k. X is bipartite, v even. Throughout, the 2k points of W are distinct. LOOP.md needs
+**Status.** Written proofs by an AI session. A second AI session re-derived them and found one gap, in the corollary of section 1; it is closed here by a stronger assumption. All lemmas and corollaries are also proved in Lean, with nothing assumed and Lemma K by a different argument, see [lean/ForestSteps](lean/ForestSteps/README.md). No human has reviewed them. They do **not** prove the forest. Notation is from [ONE_CYCLE.md](ONE_CYCLE.md) and [LOOP.md](LOOP.md): W is the loop (abac)ᵏ, Z its set of points, U = V∖Z, E = ⟨aba, c⟩ of order 2k. X is bipartite, v even. Throughout, the 2k points of W are distinct. LOOP.md needs
 
 - **(Z1)** no triple has exactly two points in Z;
 - **(Z2)** for ∅ ≠ B ⊊ U, the number f(B) of triples that meet both B and U∖B is at least m.
