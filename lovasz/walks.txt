@@ -1,0 +1,133 @@
+q=4 |G|=96 |bc|=4 |ac|=4 v=12 not hard case: HAMILTON cycle walked, r=4, 0s
+q=5 |G|=240 |bc|=5 |ac|=5 v=24 hard case: HAMILTON cycle walked, r=12, 0s
+q=6 |G|=36 |bc|=2 |ac|=6 v=9 not hard case: HAMILTON cycle walked, r=0, 0s
+q=7 |G|=672 |bc|=7 |ac|=7 v=48 hard case: HAMILTON cycle walked, r=12, 0s
+q=8 |G|=768 |bc|=8 |ac|=8 v=48 not hard case: HAMILTON cycle walked, r=8, 0s
+q=9 |G|=162 |bc|=3 |ac|=9 v=27 not hard case: HAMILTON cycle walked, r=0, 0s
+q=10 |G|=1440 |bc|=10 |ac|=10 v=72 not hard case: HAMILTON cycle walked, r=10, 0s
+q=11 |G|=2640 |bc|=11 |ac|=11 v=120 hard case: HAMILTON cycle walked, r=10, 0s
+q=12 |G|=288 |bc|=4 |ac|=12 v=36 not hard case: HAMILTON cycle walked, r=12, 0s
+q=13 |G|=4368 |bc|=13 |ac|=13 v=168 hard case: HAMILTON cycle walked, r=18, 0s
+q=14 |G|=4032 |bc|=14 |ac|=14 v=144 not hard case: HAMILTON cycle walked, r=12, 0s
+q=15 |G|=720 |bc|=5 |ac|=15 v=72 hard case: HAMILTON cycle walked, r=12, 0s
+q=16 |G|=6144 |bc|=16 |ac|=16 v=192 not hard case: HAMILTON cycle walked, r=16, 0s
+q=17 |G|=9792 |bc|=17 |ac|=17 v=288 hard case: HAMILTON cycle walked, r=18, 0s
+q=18 |G|=972 |bc|=6 |ac|=18 v=81 not hard case: HAMILTON cycle walked, r=0, 0s
+q=19 |G|=13680 |bc|=19 |ac|=19 v=360 hard case: HAMILTON cycle walked, r=20, 0s
+q=20 |G|=11520 |bc|=20 |ac|=20 v=288 not hard case: HAMILTON cycle walked, r=16, 0s
+q=21 |G|=2016 |bc|=7 |ac|=21 v=144 hard case: HAMILTON cycle walked, r=12, 0s
+q=22 |G|=15840 |bc|=22 |ac|=22 v=360 not hard case: HAMILTON cycle walked, r=22, 0s
+q=23 |G|=24288 |bc|=23 |ac|=23 v=528 hard case: HAMILTON cycle walked, r=28, 0s
+q=24 |G|=2304 |bc|=8 |ac|=24 v=144 not hard case: HAMILTON cycle walked, r=18, 0s
+q=25 |G|=30000 |bc|=25 |ac|=25 v=600 hard case: HAMILTON cycle walked, r=28, 0s
+q=26 |G|=26208 |bc|=26 |ac|=26 v=504 not hard case: HAMILTON cycle walked, r=18, 0s
+q=27 |G|=4374 |bc|=9 |ac|=27 v=243 not hard case: HAMILTON cycle walked, r=0, 0s
+q=28 |G|=32256 |bc|=28 |ac|=28 v=576 not hard case: HAMILTON cycle walked, r=16, 0s
+q=29 |G|=48720 |bc|=29 |ac|=29 v=840 hard case: HAMILTON cycle walked, r=28, 0s
+q=30 |G|=4320 |bc|=10 |ac|=30 v=216 not hard case: HAMILTON cycle walked, r=12, 0s
+q=31 |G|=59520 |bc|=31 |ac|=31 v=960 hard case: HAMILTON cycle walked, r=30, 0s
+q=32 |G|=49152 |bc|=32 |ac|=32 v=768 not hard case: HAMILTON cycle walked, r=18, 0s
+q=33 |G|=7920 |bc|=11 |ac|=33 v=360 hard case: HAMILTON cycle walked, r=18, 0s
+q=34 |G|=58752 |bc|=34 |ac|=34 v=864 not hard case: HAMILTON cycle walked, r=24, 0s
+q=35 |G|=80640 |bc|=35 |ac|=35 v=1152 hard case: HAMILTON cycle walked, r=26, 0s
+q=36 |G|=7776 |bc|=12 |ac|=36 v=324 not hard case: HAMILTON cycle walked, r=18, 0s
+q=37 |G|=101232 |bc|=37 |ac|=37 v=1368 hard case: HAMILTON cycle walked, r=30, 0s
+q=38 |G|=82080 |bc|=38 |ac|=38 v=1080 not hard case: HAMILTON cycle walked, r=20, 0s
+q=39 |G|=13104 |bc|=13 |ac|=39 v=504 hard case: HAMILTON cycle walked, r=18, 0s
+q=40 |G|=92160 |bc|=40 |ac|=40 v=1152 not hard case: HAMILTON cycle walked, r=24, 0s
+q=41 |G|=137760 |bc|=41 |ac|=41 v=1680 hard case: HAMILTON cycle walked, r=14, 0s
+q=42 |G|=12096 |bc|=14 |ac|=42 v=432 not hard case: HAMILTON cycle walked, r=12, 0s
+q=43 |G|=158928 |bc|=43 |ac|=43 v=1848 hard case: HAMILTON cycle walked, r=34, 0s
+q=44 |G|=126720 |bc|=44 |ac|=44 v=1440 not hard case: HAMILTON cycle walked, r=30, 0s
+q=45 |G|=19440 |bc|=15 |ac|=45 v=648 hard case: HAMILTON cycle walked, r=18, 0s
+q=46 |G|=145728 |bc|=46 |ac|=46 v=1584 not hard case: HAMILTON cycle walked, r=28, 0s
+q=47 |G|=207552 |bc|=47 |ac|=47 v=2208 hard case: HAMILTON cycle walked, r=24, 0s
+q=48 |G|=18432 |bc|=16 |ac|=48 v=576 not hard case: HAMILTON cycle walked, r=18, 0s
+q=49 |G|=230496 |bc|=49 |ac|=49 v=2352 hard case: HAMILTON cycle walked, r=32, 0s
+q=50 |G|=180000 |bc|=50 |ac|=50 v=1800 not hard case: HAMILTON cycle walked, r=28, 0s
+q=51 |G|=29376 |bc|=17 |ac|=51 v=864 hard case: HAMILTON cycle walked, r=18, 0s
+q=52 |G|=209664 |bc|=52 |ac|=52 v=2016 not hard case: HAMILTON cycle walked, r=20, 0s
+q=53 |G|=297648 |bc|=53 |ac|=53 v=2808 hard case: HAMILTON cycle walked, r=30, 0s
+q=54 |G|=26244 |bc|=18 |ac|=54 v=729 not hard case: HAMILTON cycle walked, r=0, 0s
+q=55 |G|=316800 |bc|=55 |ac|=55 v=2880 hard case: HAMILTON cycle walked, r=30, 0s
+q=56 |G|=258048 |bc|=56 |ac|=56 v=2304 not hard case: HAMILTON cycle walked, r=16, 0s
+q=57 |G|=41040 |bc|=19 |ac|=57 v=1080 hard case: HAMILTON cycle walked, r=24, 0s
+q=58 |G|=292320 |bc|=58 |ac|=58 v=2520 not hard case: HAMILTON cycle walked, r=28, 0s
+q=59 |G|=410640 |bc|=59 |ac|=59 v=3480 hard case: HAMILTON cycle walked, r=24, 0s
+q=60 |G|=34560 |bc|=20 |ac|=60 v=864 not hard case: HAMILTON cycle walked, r=24, 0s
+q=61 |G|=453840 |bc|=61 |ac|=61 v=3720 hard case: HAMILTON cycle walked, r=28, 0s
+q=62 |G|=357120 |bc|=62 |ac|=62 v=2880 not hard case: HAMILTON cycle walked, r=32, 0s
+q=63 |G|=54432 |bc|=21 |ac|=63 v=1296 hard case: HAMILTON cycle walked, r=24, 0s
+q=64 |G|=393216 |bc|=64 |ac|=64 v=3072 not hard case: HAMILTON cycle walked, r=36, 0s
+q=65 |G|=524160 |bc|=65 |ac|=65 v=4032 hard case: HAMILTON cycle walked, r=24, 0s
+q=66 |G|=47520 |bc|=22 |ac|=66 v=1080 not hard case: HAMILTON cycle walked, r=24, 0s
+q=67 |G|=601392 |bc|=67 |ac|=67 v=4488 hard case: HAMILTON cycle walked, r=34, 0s
+q=68 |G|=470016 |bc|=68 |ac|=68 v=3456 not hard case: HAMILTON cycle walked, r=28, 0s
+q=69 |G|=72864 |bc|=23 |ac|=69 v=1584 hard case: HAMILTON cycle walked, r=30, 0s
+q=70 |G|=483840 |bc|=70 |ac|=70 v=3456 not hard case: HAMILTON cycle walked, r=32, 0s
+q=71 |G|=715680 |bc|=71 |ac|=71 v=5040 hard case: HAMILTON cycle walked, r=28, 0s
+q=72 |G|=62208 |bc|=24 |ac|=72 v=1296 not hard case: HAMILTON cycle walked, r=18, 0s
+q=73 |G|=777888 |bc|=73 |ac|=73 v=5328 hard case: HAMILTON cycle walked, r=30, 0s
+q=74 |G|=607392 |bc|=74 |ac|=74 v=4104 not hard case: HAMILTON cycle walked, r=30, 0s
+q=75 |G|=90000 |bc|=25 |ac|=75 v=1800 hard case: HAMILTON cycle walked, r=24, 0s
+q=76 |G|=656640 |bc|=76 |ac|=76 v=4320 not hard case: HAMILTON cycle walked, r=24, 0s
+q=77 |G|=887040 |bc|=77 |ac|=77 v=5760 hard case: HAMILTON cycle walked, r=30, 0s
+q=78 |G|=78624 |bc|=26 |ac|=78 v=1512 not hard case: HAMILTON cycle walked, r=18, 0s
+q=79 |G|=985920 |bc|=79 |ac|=79 v=6240 hard case: HAMILTON cycle walked, r=40, 0s
+q=81 |G|=118098 |bc|=27 |ac|=81 v=2187 not hard case: HAMILTON cycle walked, r=0, 0s
+q=84 |G|=96768 |bc|=28 |ac|=84 v=1728 not hard case: HAMILTON cycle walked, r=24, 0s
+q=87 |G|=146160 |bc|=29 |ac|=87 v=2520 hard case: HAMILTON cycle walked, r=30, 0s
+q=90 |G|=116640 |bc|=30 |ac|=90 v=1944 not hard case: HAMILTON cycle walked, r=24, 0s
+q=93 |G|=178560 |bc|=31 |ac|=93 v=2880 hard case: HAMILTON cycle walked, r=30, 0s
+q=96 |G|=147456 |bc|=32 |ac|=96 v=2304 not hard case: HAMILTON cycle walked, r=18, 0s
+q=99 |G|=213840 |bc|=33 |ac|=99 v=3240 hard case: HAMILTON cycle walked, r=24, 0s
+q=102 |G|=176256 |bc|=34 |ac|=102 v=2592 not hard case: HAMILTON cycle walked, r=24, 0s
+q=105 |G|=241920 |bc|=35 |ac|=105 v=3456 hard case: HAMILTON cycle walked, r=30, 0s
+q=108 |G|=209952 |bc|=36 |ac|=108 v=2916 not hard case: HAMILTON cycle walked, r=30, 0s
+q=111 |G|=303696 |bc|=37 |ac|=111 v=4104 hard case: HAMILTON cycle walked, r=30, 0s
+q=114 |G|=246240 |bc|=38 |ac|=114 v=3240 not hard case: HAMILTON cycle walked, r=24, 0s
+q=117 |G|=353808 |bc|=39 |ac|=117 v=4536 hard case: HAMILTON cycle walked, r=18, 0s
+q=120 |G|=276480 |bc|=40 |ac|=120 v=3456 not hard case: HAMILTON cycle walked, r=24, 0s
+q=123 |G|=413280 |bc|=41 |ac|=123 v=5040 hard case: HAMILTON cycle walked, r=36, 0s
+q=126 |G|=326592 |bc|=42 |ac|=126 v=3888 not hard case: HAMILTON cycle walked, r=24, 0s
+q=129 |G|=476784 |bc|=43 |ac|=129 v=5544 hard case: HAMILTON cycle walked, r=36, 0s
+q=132 |G|=380160 |bc|=44 |ac|=132 v=4320 not hard case: HAMILTON cycle walked, r=30, 0s
+q=135 |G|=524880 |bc|=45 |ac|=135 v=5832 hard case: HAMILTON cycle walked, r=30, 0s
+q=138 |G|=437184 |bc|=46 |ac|=138 v=4752 not hard case: HAMILTON cycle walked, r=30, 0s
+q=141 |G|=622656 |bc|=47 |ac|=141 v=6624 hard case: HAMILTON cycle walked, r=24, 0s
+q=144 |G|=497664 |bc|=48 |ac|=144 v=5184 not hard case: HAMILTON cycle walked, r=18, 0s
+q=147 |G|=691488 |bc|=49 |ac|=147 v=7056 hard case: HAMILTON cycle walked, r=36, 0s
+q=150 |G|=540000 |bc|=50 |ac|=150 v=5400 not hard case: HAMILTON cycle walked, r=30, 0s
+q=153 |G|=793152 |bc|=51 |ac|=153 v=7776 hard case: HAMILTON cycle walked, r=18, 1s
+q=156 |G|=628992 |bc|=52 |ac|=156 v=6048 not hard case: HAMILTON cycle walked, r=24, 0s
+q=159 |G|=892944 |bc|=53 |ac|=159 v=8424 hard case: HAMILTON cycle walked, r=30, 1s
+q=162 |G|=708588 |bc|=54 |ac|=162 v=6561 not hard case: HAMILTON cycle walked, r=0, 0s
+q=165 |G|=950400 |bc|=55 |ac|=165 v=8640 hard case: HAMILTON cycle walked, r=30, 1s
+q=168 |G|=774144 |bc|=56 |ac|=168 v=6912 not hard case: HAMILTON cycle walked, r=24, 0s
+q=171 |G|=1108080 |bc|=57 |ac|=171 v=9720 hard case: HAMILTON cycle walked, r=36, 1s
+q=174 |G|=876960 |bc|=58 |ac|=174 v=7560 not hard case: HAMILTON cycle walked, r=30, 1s
+q=177 |G|=1231920 |bc|=59 |ac|=177 v=10440 hard case: HAMILTON cycle walked, r=24, 1s
+q=180 |G|=933120 |bc|=60 |ac|=180 v=7776 not hard case: HAMILTON cycle walked, r=48, 1s
+q=183 |G|=1361520 |bc|=61 |ac|=183 v=11160 hard case: HAMILTON cycle walked, r=36, 1s
+q=186 |G|=1071360 |bc|=62 |ac|=186 v=8640 not hard case: HAMILTON cycle walked, r=36, 1s
+q=189 |G|=1469664 |bc|=63 |ac|=189 v=11664 hard case: HAMILTON cycle walked, r=36, 1s
+q=192 |G|=1179648 |bc|=64 |ac|=192 v=9216 not hard case: HAMILTON cycle walked, r=36, 1s
+q=195 |G|=1572480 |bc|=65 |ac|=195 v=12096 hard case: HAMILTON cycle walked, r=24, 1s
+q=198 |G|=1283040 |bc|=66 |ac|=198 v=9720 not hard case: HAMILTON cycle walked, r=24, 1s
+q=201 |G|=1804176 |bc|=67 |ac|=201 v=13464 hard case: HAMILTON cycle walked, r=36, 2s
+q=204 |G|=1410048 |bc|=68 |ac|=204 v=10368 not hard case: HAMILTON cycle walked, r=36, 1s
+q=207 |G|=1967328 |bc|=69 |ac|=207 v=14256 hard case: HAMILTON cycle walked, r=30, 2s
+q=210 |G|=1451520 |bc|=70 |ac|=210 v=10368 not hard case: HAMILTON cycle walked, r=36, 1s
+q=213 |G|=2147040 |bc|=71 |ac|=213 v=15120 hard case: HAMILTON cycle walked, r=30, 2s
+q=216 |G|=1679616 |bc|=72 |ac|=216 v=11664 not hard case: HAMILTON cycle walked, r=36, 1s
+q=219 |G|=2333664 |bc|=73 |ac|=219 v=15984 hard case: HAMILTON cycle walked, r=30, 2s
+q=222 |G|=1822176 |bc|=74 |ac|=222 v=12312 not hard case: HAMILTON cycle walked, r=30, 2s
+q=225 |G|=2430000 |bc|=75 |ac|=225 v=16200 hard case: HAMILTON cycle walked, r=30, 3s
+q=228 |G|=1969920 |bc|=76 |ac|=228 v=12960 not hard case: HAMILTON cycle walked, r=24, 2s
+q=231 |G|=2661120 |bc|=77 |ac|=231 v=17280 hard case: HAMILTON cycle walked, r=30, 3s
+q=234 |G|=2122848 |bc|=78 |ac|=234 v=13608 not hard case: HAMILTON cycle walked, r=18, 2s
+q=237 |G|=2957760 |bc|=79 |ac|=237 v=18720 hard case: HAMILTON cycle walked, r=42, 3s
+q=240 |G|=2211840 |bc|=80 |ac|=240 v=13824 not hard case: HAMILTON cycle walked, r=42, 2s
+q=243 |G|=3188646 |bc|=81 |ac|=243 v=19683 not hard case: HAMILTON cycle walked, r=0, 3s
+3 x 3 family:
+q=7 |G|=11261376 |bc|=7 |ac|=7 v=804384 hard case: HAMILTON cycle walked, r=14, 20s
