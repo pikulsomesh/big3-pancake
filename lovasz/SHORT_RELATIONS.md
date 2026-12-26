@@ -1,6 +1,6 @@
 # Groups with (ab)³ = 1 and a very short extra relation
 
-**Status.** Written by an AI session, 26 December 2026. Theorems 1 to 3 are checked in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). Nobody else has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
+**Status.** Written by an AI session, 26 December 2026. Theorems 1 to 3 are checked in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived Theorems 1 to 3, the table and the twins argument and found no gap; it did not rerun the computer tests of sections 4 and 5. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
 
 ## 1. The question
 
@@ -27,6 +27,8 @@ A step in the digraph Q is a letter a, b or aba, followed by c. Two steps lead t
 
 *Twins.* The successors of the hexagon of 1 are the three cosets in the set ⟨u⟩ac⟨u⟩, which has 9 elements if there is no double arc. If another hexagon has the same successors, this set is a union of right cosets of a group of order 9 that contains ⟨u⟩. That group is ⟨u⟩·a⟨v⟩a, so u commutes with ava, and with v after conjugation by a. Common predecessors give the same relation.
 
+*Triangle, the case left out.* r₂ = 1 would give c = r₁⁻¹·aba, which is a or b, so it cannot occur.
+
 The orders are from coset enumeration (`check_short_relations.py`). The table itself is worked out by hand and is not in Lean.
 
 So all that is left of (S) are three families. Each is infinite.
@@ -42,7 +44,7 @@ So all that is left of (S) are three families. Each is infinite.
 
 *Proof.* As T is inverted by t and by c, and a = t·ab, also a and b invert Z.
 
-*The forest lifts.* Take all lifts of its triples to G. The points of the loop Tᵏ = 1 of G, k = |T|, are exactly the points above the loop of G/Z. From any point of G we can follow lifted triples until we are above the loop, so the lifted triples join everything to the loop. Each point and each triple of G/Z has the same number r = |Z : Z ∩ ⟨b, c⟩| of lifts, so the size is right too.
+*The forest lifts.* Take all lifts of its triples to G, as sets of three points, and one hexagon for each. (If Z ∩ ⟨b, c⟩ ≠ 1, several hexagons lie over the same three points.) The points of the loop Tᵏ = 1 of G, k = |T|, are exactly the points above the loop of G/Z. From any point of G we can follow lifted triples until we are above the loop, so the lifted triples join everything to the loop. Each point and each triple of G/Z has the same number r = |Z : Z ∩ ⟨b, c⟩| of lifts, so the size is right too.
 
 *The loop of G leaves one cycle.* By Theorem J of [ONE_CYCLE.md](ONE_CYCLE.md) the number of cycles is gcd(k, 1 + u′ − u), with the exponents defined there. By (1), an element Tⁱ with aTⁱa ∈ ⟨b, c⟩ lies in Z, so a inverts it. This gives u′ = u modulo k, so there is one cycle, although the loop may visit points several times. Now toggle the loop and switch the lifted triples. ∎
 
@@ -80,7 +82,7 @@ Let u commute with v. Then K = ⟨u, c⟩ has order 18 (or the group is degenera
 Leave out one c-edge at each half-hexagon. This gives six choices per piece, all choices are independent, and the edges inside each hexagon are then forced. The result is always a 2-factor. **Question:** can it always be made one cycle?
 
 - `check_short_relations.cpp` starts from random choices and changes one piece at a time, never increasing the number of cycles. In three runs (which repeat groups) it found and walked a Hamilton cycle in 420 cases, |G| ≤ 12,000. The only failure, in each run, is the group of order 36 with (abac)² = 1, which has only two pieces and is covered by Theorem D.
-- Γ need not come from a group. For random digraphs with arbitrary gluing, 3 to 5 pieces, every failure had a cut of only 2 arcs. With all cuts ≥ 4 there was none. In a group all cuts have at least 6 arcs.
+- Γ need not come from a group. For random digraphs with arbitrary gluing, 3 to 5 pieces, every failure had a cut of only 2 arcs. With all cuts ≥ 4 there was none. In a group with at least two pieces all cuts have at least 6 arcs: G is transitive on the pieces and on the hexagons, so Γ without directions is connected, vertex-transitive and edge-transitive of degree 6, and by a theorem of Mader (1971, quoted from memory) the smallest cut of a connected vertex-transitive graph equals its degree. (Parallel arcs, if any, all have the same multiplicity, so the count is the same.)
 - *One piece is not enough.* With everything outside a piece fixed, about 6% of the possible outside connections allow no choice with one cycle. A proof has to use several pieces together.
 
 This suggests a statement about digraphs without any group: *if Γ is connected with all cuts ≥ 4 and at least 3 vertices, some choice gives one cycle.* It is unproved.
