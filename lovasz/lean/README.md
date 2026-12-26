@@ -302,6 +302,10 @@ Every notion in this statement is mathlib's own. `Core.lean` shows that the swit
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
+## Groups without short extra relations: an explicit length
+
+`Explicit/` proves Theorem R′ of [`../EXPLICIT_LENGTH.md`](../EXPLICIT_LENGTH.md): a Hamilton cycle if (ab)³ = 1, |bc| ≥ 5 is odd, |ac| ≥ 4, and every extra relation has more than |ac| + 8 letters a. Nothing published is assumed. The statement and the proof are on [its own page](Explicit/README.md). `Explicit/Tits.lean` has the reflection representation and Tits's lemma for every Coxeter group with finite orders.
+
 ## Nearly spanning cycles
 
 `NearSpanning/` proves Theorems N, G and O of [`../NEAR_SPANNING.md`](../NEAR_SPANNING.md): `NearSpanning.long_cycle`, `NearSpanning.cubic_girth` and `NearSpanning.cayley_order`. **Two results of a 2026 preprint are assumed**, as the explicit hypotheses `PublishedMerging` and `PublishedDichotomy` at the top of `NearSpanning/Merge.lean`. `Merge.lean` has the repeated merging. `Main.lean` has the matching (from Tutte's theorem in mathlib and `Obstructions/SymmetryCuts.lean`) and the two applications.
