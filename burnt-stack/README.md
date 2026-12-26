@@ -8,6 +8,8 @@
 
 This is about one particular stack, not the largest number of flips over all burnt stacks, and not the original unburnt pancake number.
 
+**Lean.** The whole statement, with the lower bound, is machine-checked in [`lean/`](lean/README.md). No published result is assumed there.
+
 ## Who showed what
 
 - **Pierre (2016, updated 2025):** T(n) = ⌈3n/2⌉ + 1 for every n ≥ 23, odd and even, and T(22) = 35. For even n he joins solutions for n₁ and n₂ pancakes into one for n₁ + n₂ − 2.
@@ -18,7 +20,7 @@ This is about one particular stack, not the largest number of flips over all bur
 
 | Statement | Status |
 |---|---|
-| T(n) ≥ ⌊3(n+1)/2⌋ for all n | Proved by Cibulka (2011), Theorem 1. Used here, not re-derived. |
+| T(n) ≥ ⌊3(n+1)/2⌋ for all n ≥ 2 | Proved by Cibulka (2011), Theorem 1. Cited in PROOF.md, proved again in Lean. |
 | 37 flips suffice for n = 24, and 40 for n = 26 | Published sequences (Jäger and Oijid), checked here by replay. |
 | If a sequence has property (*), there is one for n + 4 with 6 more flips, again with (*) | Proved in [PROOF.md](PROOF.md). No outside review. We have not seen this step elsewhere. |
 | The sequences for n = 24 and n = 26 have property (*) | Checked by `check.py`. |
