@@ -58,6 +58,8 @@ theorem Girth6.hamilton_cycle_of_oneHexagon [Fintype V] [DecidableEq V] (X : Sim
 
 The assumption that X has girth 6 turned out not to be needed.
 
+Not in Lean: the Remark in section 1 of `GIRTH6.md`, that for bipartite X the number of cycles has the same parity for every choice. For truncated triangulations the part that is needed is in `Sign.lean`.
+
 **What to read to trust it.** The statements, and one definition, `OneHexagon` in `Graph.lean`: from every vertex there is a cycle of length 6, and all such cycles use the same edges. Everything else in the statements is mathlib's own.
 
 ## The proof
