@@ -147,9 +147,11 @@ theorem fast_mixing_ambient {ε c₀ : ℝ} (hε : 0 < ε) (hc₀ : 0 < c₀) :
     exact mul_nonneg this (by linarith)
   have key1 : NoShort b' c' a' (Subgroup.closure {b', c'}) (c₀ * Real.log (Nat.card H)) := by
     intro x n h1 h2 hx hm
-    refine hno (fun i => (x i).1) n h1 h2 ⟨fun i hi => ?_, fun i hi e => ?_⟩ ?_
+    refine hno (fun i => (x i).1) n h1 h2 ⟨fun i hi => ?_, fun i hi e => ?_, fun i hi => ?_⟩ ?_
     · exact (hx.1 i hi).imp (congrArg Subtype.val) (congrArg Subtype.val)
-    · exact congrArg Subtype.val (hx.2 i hi (Subtype.ext e))
+    · exact congrArg Subtype.val (hx.2.1 i hi (Subtype.ext e))
+    · obtain ⟨j, hj, e⟩ := hx.2.2 i hi
+      exact ⟨j, hj, congrArg Subtype.val e⟩
     · have := hsub _ hm
       have e := walk_map (a := a') H.subtype x n
       exact e ▸ this
