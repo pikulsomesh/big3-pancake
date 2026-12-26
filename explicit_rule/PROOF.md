@@ -135,7 +135,7 @@ In both cases all 2m states are used and there are exactly two cycles. So T has 
 
 The parent map f is modelled on the successor rules of Sawada and Williams for the sigma-tau problem, where an element jumps to sit next to n. The new points here are fixing the direction of a circle by the order of n, 1, 2, never moving 1 or 2, and joining the last two cycles with one gluing.
 
-A. Luo's 2026 REU report at Indiana University, "On generating Sₙ with three prefix reversals", section 5, gives partial results on the same graph and also merges cycles by local switches. A pull request of 6 October 2026 ([the-omega-institute/trureturing 13759](https://github.com/the-omega-institute/trureturing/pull/13759)) claims a recursive construction for every n ≥ 4. We have not checked it. See section 5 of [the review](review/REVIEW.md).
+A. Luo's 2026 REU report at Indiana University, "On generating Sₙ with three prefix reversals", section 5, gives partial results on the same graph and also merges cycles by local switches. A pull request of 6 October 2026 ([the-omega-institute/trureturing 13759](https://github.com/the-omega-institute/trureturing/pull/13759)) claims a recursive construction for every n ≥ 4, and that project now has a public Lean proof of the same statement, which we have not rebuilt. This is therefore not claimed as the first proof. See section 5 of [the review](review/REVIEW.md).
 
 ## 7. Computer checks
 
