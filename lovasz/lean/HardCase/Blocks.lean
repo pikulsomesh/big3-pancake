@@ -99,8 +99,11 @@ lemma exists_merged {α : Type*} (good : Finset α → Prop) (𝓑 : Finset (Fin
     exact ⟨𝓒, k1, k2, k3, k4.trans hsum⟩
 
 open Classical in
-/-- The normal form: a partition of the points into the fibres of `π`, and blocks of parts. -/
-structure Normal {V T : Type u} [Fintype V] (τ : T → Finset V) where
+/-- The normal form: a partition of the points into the fibres of `π`, and blocks of parts. The
+number `e` measures how far the formula is from a spanning forest; 3 is the first value that
+excludes one. The number `o` stands for points that count once although they are not merged. -/
+structure Normal {V T : Type u} [Fintype V] (τ : T → Finset V) (e : ℕ := 3)
+    (o : ℕ := 0) where
   /-- the parts -/
   P : Type u
   [fin : Fintype P]
@@ -112,7 +115,7 @@ structure Normal {V T : Type u} [Fintype V] (τ : T → Finset V) where
   two_le : ∀ B ∈ 𝓑, 2 ≤ B.card
   cover : ∀ t, 2 ≤ ((τ t).image π).card → ∃ B ∈ 𝓑, (τ t).image π ⊆ B
   inter : ∀ B ∈ 𝓑, ∀ C ∈ 𝓑, B ≠ C → (B ∩ C).card ≤ 1
-  count : Fintype.card V + 3 + ∑ B ∈ 𝓑, wt B.card ≤ 2 * Fintype.card P
+  count : Fintype.card V + e + ∑ B ∈ 𝓑, wt B.card ≤ 2 * Fintype.card P + o
 
 lemma sum_wt_le {ι : Type*} (s : Finset ι) (f : ι → ℕ) :
     ∑ i ∈ s, wt (f i) ≤ 2 * ((∑ i ∈ s, (f i - 1)) / 2) := by

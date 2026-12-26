@@ -29,3 +29,7 @@
 Random Cayley graphs of bounded degree: see [RANDOM_SL2.md](RANDOM_SL2.md) for SL(2, p) and a large constant degree.
 
 Not searched properly: homology obstructions on surfaces, partition-connected hypergraphs.
+
+## The general conjecture, one subgroup at a time
+
+[PEELING.md](PEELING.md): if part of a Cayley graph lies on a subgroup H and is Hamilton-connected and overlaps are large enough, a counterexample gives a smaller one on the cosets of H. *Proved, in Lean.* It leaves generating sets with two elements, sets of three involutions, and some bipartite cases.

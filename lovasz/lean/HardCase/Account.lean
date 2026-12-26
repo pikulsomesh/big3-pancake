@@ -30,9 +30,25 @@ structure Sys {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (s : 
   comp_even : ∀ i, Even (univ.filter fun x => x ≠ s ∧ c x = i).card
   comp_few : ((univ.filter fun x => x ≠ s).image c).card < d
 
+/-- The part of these assumptions that concerns blocks without the special part. The cut condition
+is only needed for sets that avoid a given set `Z`. -/
+structure SysC {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (s : V) (m d : ℕ)
+    (Z : Finset V) : Prop where
+  card3 : ∀ t, (τ t).card = 3
+  mpos : 0 < m
+  six : 6 ≤ d
+  deg : ∀ x, x ≠ s → (univ.filter fun t => x ∈ τ t).card = m
+  codeg : ∀ x y, x ≠ s → y ≠ s → x ≠ y → d * (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ 2 * m
+  cut : ∀ A : Finset V, (∀ z ∈ Z, z ∉ A) → 3 ≤ A.card →
+    2 * m ≤ (univ.filter fun t => (∃ x ∈ τ t, x ∈ A) ∧ ∃ x ∈ τ t, x ∉ A).card
+
+lemma Sys.toC {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {m d : ℕ}
+    {c : V → V} (H : Sys τ s m d c) : SysC τ s m d {s} :=
+  ⟨H.card3, H.mpos, H.six, H.deg, H.codeg, fun A hA => H.cut A (hA s (mem_singleton_self s))⟩
+
 section Triple
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} (h3 : ∀ t, (τ t).card = 3)
-  (N : Normal τ)
+  {e o : ℕ} (N : Normal τ e o)
 
 instance : Fintype N.P := N.fin
 

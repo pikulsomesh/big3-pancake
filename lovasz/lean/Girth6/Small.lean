@@ -55,7 +55,7 @@ lemma mem_blk {P : H → Fin 3 → Rat2 (H × Bool)} {h k : H} :
 
 variable {P : H → Fin 3 → Rat2 (H × Bool)}
 
-theorem Good.four_le (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h)) (h : H) :
+theorem Rot.four_le (G : Rot τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h)) (h : H) :
     4 ≤ (blk P h).card := by
   by_contra hlt
   obtain ⟨g, h1, h2, h3⟩ := G.rot h

@@ -15,13 +15,15 @@ By PROOF.md there is a Hamilton cycle if v is odd, and by [NONBIPARTITE.md](NONB
 1. l is even, 4 ≤ l ≤ d/12, and D ∩ E₀ = ⟨c⟩.
 2. There is a relation a·x₁·a·x₂⋯a·x_r = 1 with xᵢ ∈ {b, c}, r even, 4 ≤ r ≤ d/12, and the r points a x₁⋯a xᵢ D are distinct.
 
+For part 2, r may also be odd if both letters b and c occur: [TWO_POINTS.md](TWO_POINTS.md), Theorem 2.
+
 When D ∩ aDa = 1, part 1 is weaker than Theorem A, which allows l ≤ m/2. Part 2 removes condition (H) from Theorem C at the price of a smaller constant.
 
 **Theorem I (no upper bound on l).** Let m ≥ 21 and let l ≥ 4 be even. Let Δ be the group with generators a, b, c and relations a² = b² = c² = (ab)³ = (bc)ᵐ = (ac)ˡ = 1. There is a finite set S ⊂ Δ∖{1}, depending only on m and l, such that for every normal subgroup N of finite index with N ∩ S = ∅, the Cayley graph of Δ/N has a Hamilton cycle.
 
 Exchanging a and b gives the same with m and l exchanged. Δ is infinite and residually finite, so for each pair (m, l) there are infinitely many such N, and they can be chosen inside any given subgroup of finite index. In particular X can be made bipartite, and v and |G|/2l even. When l > m/2 and m > l/2, none of the earlier theorems covers all of these groups. For example m = 21, l = 22.
 
-"N ∩ S = ∅" means that G has no short relations beyond those of Δ. Put differently, there is a number R = R(m, l) such that X has a Hamilton cycle whenever every word of length ≤ R that is trivial in G is already trivial in Δ. S and R are not computed here, and we do not know how many groups the condition excludes.
+"N ∩ S = ∅" means that G has no short relations beyond those of Δ. Put differently, there is a number R = R(m, l) such that X has a Hamilton cycle whenever every word of length ≤ R that is trivial in G is already trivial in Δ. The proof here does not compute S and R. The Lean proof gives R = 2m(8l + 19) (`NoShort.theoremI_words` in [`lean/NoShort`](lean/NoShort/README.md)). We do not know how many groups the condition excludes.
 
 ## 2. Cuts
 

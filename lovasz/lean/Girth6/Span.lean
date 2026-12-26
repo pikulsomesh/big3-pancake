@@ -132,7 +132,7 @@ lemma BlockMap.reach (hB : BlockMap P B bl) (h₀ : H) :
     ∀ k ∈ {h | bl h = bl h₀}, Relation.ReflTransGen (Lk P) h₀ k :=
   fun k hk => (hB.iff _ _).1 (Eq.symm hk)
 
-lemma BlockMap.card (hB : BlockMap P B bl) (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h)) :
+lemma BlockMap.card (hB : BlockMap P B bl) (G : Rot τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h)) :
     4 * Fintype.card B ≤ Fintype.card H := by
   classical
   have h1 := Finset.card_eq_sum_card_fiberwise (f := bl) (s := univ) (t := univ)
@@ -158,7 +158,7 @@ noncomputable def ZT (P : H → Fin 3 → Rat2 (H × Bool)) (bl : H → B) (red 
 
 open Classical in
 /-- Lower bound for the dimension: two for each red hexagon. -/
-theorem le_finrank_ZT (hB : BlockMap P B bl) (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h))
+theorem le_finrank_ZT (hB : BlockMap P B bl) (G : Rot τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h))
     (red : B → Prop) :
     2 * (univ.filter fun h => red (bl h)).card ≤ finrank (Rat2 (Bool × H × Bool)) (ZT P bl red) := by
   let F := Rat2 (Bool × H × Bool)
@@ -297,8 +297,9 @@ noncomputable def mm (P : H → Fin 3 → Rat2 (H × Bool)) (bl : H → B) :
   map_add' c c' := by funext x; simp [add_mul]
   map_smul' c c' := by funext x; simp [mul_assoc]
 
-theorem ZT_le (hB : BlockMap P B bl) (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h))
-    (red : B → Prop) : ZT P bl red ≤ LinearMap.range (mm P bl) ⊔ La τ := by
+theorem ZT_le (hB : BlockMap P B bl) (G : Rot τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h))
+    (red : B → Prop) (L : Submodule (Rat2 (Bool × H × Bool)) (H × Fin 6 → Rat2 (Bool × H × Bool)))
+    (hL : ∀ s, vec P s ∈ L) : ZT P bl red ≤ LinearMap.range (mm P bl) ⊔ L := by
   classical
   unfold ZT
   rw [Submodule.span_le]
@@ -321,7 +322,7 @@ theorem ZT_le (hB : BlockMap P B bl) (G : Good τ) (hP : P ∈ GSol τ) (hn : �
       rw [if_neg hb, vec_scal h3 h2 i]
       simp [c, hb]
   rw [h1]
-  exact Submodule.add_mem_sup (Submodule.neg_mem _ ⟨c, rfl⟩) (vec_mem_La hP s)
+  exact Submodule.add_mem_sup (Submodule.neg_mem _ ⟨c, rfl⟩) (hL s)
 
 /-- What lies in both is counted by functions on links. -/
 theorem finrank_inf_le (hn : Nonempty H) (red : B → Prop) :
@@ -387,11 +388,11 @@ theorem main_count (hB : BlockMap P B bl) (G : Good τ) (hP : P ∈ GSol τ) (hn
     (hne : Nonempty H) (red : B → Prop) [DecidablePred fun h => red (bl h)] :
     2 * (univ.filter fun h => red (bl h)).card + 1 ≤ Fintype.card B
       + finrank (Rat2 (Bool × H × Bool)) (AT (Rat2 (Bool × H × Bool)) τ fun h => red (bl h)) := by
-  have h1 := le_finrank_ZT hB G hP hn red
+  have h1 := le_finrank_ZT hB G.toRot hP hn red
   have h2 := finrank_inf_le (P := P) (bl := bl) (τ := τ) hne red
   have h3 := Submodule.finrank_sup_add_finrank_inf_eq (ZT P bl red) (La τ)
   have h4 : ZT P bl red ⊔ La τ ≤ LinearMap.range (mm P bl) ⊔ La τ :=
-    sup_le (ZT_le hB G hP hn red) le_sup_right
+    sup_le (ZT_le hB G.toRot hP hn red _ (vec_mem_La hP)) le_sup_right
   have h5 := Submodule.finrank_mono h4
   have h6 := Submodule.finrank_add_le_finrank_add_finrank (LinearMap.range (mm P bl)) (La τ)
   have h7 := LinearMap.finrank_range_le (mm P bl)

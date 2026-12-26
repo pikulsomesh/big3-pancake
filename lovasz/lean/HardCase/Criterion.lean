@@ -13,7 +13,10 @@ open Finset
 open Classical
 
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {m d : ℕ} {c : V → V}
-  (H : Sys τ s m d c) (N : Normal τ)
+  {Z : Finset V} {e o : ℕ}
+
+section Common
+variable (H : SysC τ s m d Z) (N : Normal τ e o)
 
 /-- `f(Y) = m(k-2) + l - q` -/
 noncomputable def fY (m : ℕ) (Y : N.P) : ℚ :=
@@ -305,7 +308,8 @@ lemma two_singles {B : Finset N.P} {A₁ A₂ Y₁ Y₂ : N.P} (hA : A₁ ≠ A�
     omega
 
 /-- **Blocks without the special part are paid** (`PROOF.md`, section 7). -/
-lemma pay₁ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∉ B) (x : N.P → ℚ)
+lemma pay₁ (hZ : ∀ z ∈ Z, N.π z = N.π s) {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∉ B)
+    (x : N.P → ℚ)
     (hx : ∀ Y ∈ B, Y ≠ N.π s → ShFact N m B Y (x Y)) :
     0 ≤ (m : ℚ) * wt B.card + ∑ Y ∈ B, x Y := by
   obtain ⟨hB', hB3⟩ := mem_filter.1 hB
@@ -319,8 +323,8 @@ lemma pay₁ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∉ B) (x : N.P �
   have hm : (0 : ℚ) < m := by exact_mod_cast H.mpos
   have hC0 : (0 : ℚ) ≤ cC N B S := by positivity
   have hcardQ : (S.card : ℚ) + O.card = B.card := by exact_mod_cast hcard
-  have hsF : ∀ R : Finset N.P, R ⊆ B → s ∉ univ.filter fun x => N.π x ∈ R := fun R hR h =>
-    hs (hR (mem_filter.1 h).2)
+  have hsF : ∀ R : Finset N.P, R ⊆ B → ∀ z ∈ Z, z ∉ univ.filter fun x => N.π x ∈ R :=
+    fun R hR z hz h => hs (hZ z hz ▸ hR (mem_filter.1 h).2)
   have hge : -(m : ℚ) / 3 * O.card ≤ ∑ Y ∈ O, x Y := by
     rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
     exact sum_le_sum fun Y hY =>
@@ -512,11 +516,16 @@ lemma pay₁ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∉ B) (x : N.P �
     have h5 : (3 : ℚ) ≤ O.card := by exact_mod_cast hj
     rcases hwt' with ⟨h, -⟩ | ⟨h, -⟩ <;> nlinarith
 
-omit H in
+end Common
+
+variable (H : Sys τ s m d c) (N : Normal τ)
+
 /-- A nonempty union of components inside the parts of `B` other than the special one. -/
 def Exc (s : V) (c : V → V) (B : Finset N.P) : Prop :=
   ∃ A : Finset V, A.Nonempty ∧ (∀ x ∈ A, N.π x ∈ B.erase (N.π s)) ∧
     ∀ x ∈ A, ∀ y, y ≠ s → c x = c y → y ∈ A
+
+include H
 
 /-- A union of components has an even number of points. -/
 lemma even_of_closed {A : Finset V} (hs : s ∉ A) (h : ∀ x ∈ A, ∀ y, y ≠ s → c x = c y → y ∈ A) :
@@ -538,7 +547,7 @@ lemma pay₂ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∈ B) (x : N.P �
     (-(cS N s B : ℚ) - 2 * m / d ≤ (m : ℚ) * wt B.card + ∑ Y ∈ B.erase (N.π s), x Y ∧
       Exc N s c B) := by
   obtain ⟨hB', hB3⟩ := mem_filter.1 hB
-  obtain ⟨S, O, hSO', hdis, hS, hO⟩ := split_parts H N (B.erase (N.π s))
+  obtain ⟨S, O, hSO', hdis, hS, hO⟩ := split_parts H.toC N (B.erase (N.π s))
   have hSO : insert (N.π s) (S ∪ O) = B := by rw [hSO', insert_erase hs]
   have hSE : S ⊆ B.erase (N.π s) := hSO' ▸ subset_union_left
   have hOE : O ⊆ B.erase (N.π s) := hSO' ▸ subset_union_right
@@ -546,7 +555,7 @@ lemma pay₂ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∈ B) (x : N.P �
   have hOB : O ⊆ B := hOE.trans (erase_subset _ _)
   have hneS : ∀ Y ∈ S, Y ≠ N.π s := fun Y hY => ne_of_mem_erase (hSE hY)
   have hneO : ∀ Y ∈ O, Y ≠ N.π s := fun Y hY => ne_of_mem_erase (hOE hY)
-  have hcr := credit H N hSB (fun Y hY => ⟨hneS Y hY, hS Y hY⟩) x hx
+  have hcr := credit H.toC N hSB (fun Y hY => ⟨hneS Y hY, hS Y hY⟩) x hx
   have hcard : S.card + O.card + 1 = B.card := by
     rw [← card_union_of_disjoint hdis, hSO', card_erase_add_one hs]
   have hsum : ∑ Y ∈ B.erase (N.π s), x Y = ∑ Y ∈ S, x Y + ∑ Y ∈ O, x Y := by
@@ -560,7 +569,7 @@ lemma pay₂ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∈ B) (x : N.P �
   have hge : -(m : ℚ) / 3 * O.card ≤ ∑ Y ∈ O, x Y := by
     rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
     exact sum_le_sum fun Y hY =>
-      share_ge H N (hneO Y hY) (hO Y hY) (hx Y (hOB hY) (hneO Y hY))
+      share_ge H.toC N (hneO Y hY) (hO Y hY) (hx Y (hOB hY) (hneO Y hY))
   have hsS : ∀ R : Finset N.P, R ⊆ B.erase (N.π s) → s ∉ univ.filter fun x => N.π x ∈ R :=
     fun R hR h => (ne_of_mem_erase (hR (mem_filter.1 h).2)) rfl
   rw [hsum, hcr]
@@ -622,9 +631,9 @@ lemma pay₂ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∈ B) (x : N.P �
     swap
     · left; have := hf.four hk; linarith
     have hf := hf.two hk
-    have hq := q_two H N hYs hk
+    have hq := q_two H.toC N hYs hk
     have hq' : (d : ℚ) * cQ N Y ≤ 2 * m := by exact_mod_cast hq.1
-    have hq3 : (3 : ℚ) * cQ N Y ≤ m := by exact_mod_cast three_mu H hq.1
+    have hq3 : (3 : ℚ) * cQ N Y ≤ m := by exact_mod_cast three_mu H.toC hq.1
     have hexc : Exc N s c B → -(cS N s B : ℚ) - 2 * m / d ≤
         m * wt B.card + (cC N B S - m * S.card + x Y) := fun _ => by
       have : (cQ N Y : ℚ) ≤ 2 * m / d := by rw [le_div_iff₀ hd]; linarith
@@ -640,7 +649,7 @@ lemma pay₂ {B : Finset N.P} (hB : B ∈ big N) (hs : N.π s ∈ B) (x : N.P �
     have k2 := h2.trans (cutZY' H.card3 N (s := s) hSO)
     rw [sum_singleton] at k1
     have k3 := split_deg H.card3 N Y
-    rw [deg_part H N hYs, hk, hq.2, ← add_sum_erase (big N) (fun B => cT N B Y) hB] at k3
+    rw [deg_part H.toC N hYs, hk, hq.2, ← add_sum_erase (big N) (fun B => cT N B Y) hB] at k3
     have k1' : (m : ℚ) ≤ cC N B S + cS N s B + cT N B Y := by exact_mod_cast k1
     have k2' : (m : ℚ) ≤ cC N B S + cS N s B +
         (cQ N Y + cL N Y + ∑ C ∈ (big N).erase B, (cT N C Y : ℚ)) := by exact_mod_cast k2
@@ -664,7 +673,7 @@ lemma no_normal (N : Normal τ) : False := by
     intro Y
     by_cases hY : Y = N.π s
     · exact ⟨fun _ => 0, fun h => absurd hY h⟩
-    · obtain ⟨x, hx⟩ := exists_share H N hY; exact ⟨x, fun _ => hx⟩
+    · obtain ⟨x, hx⟩ := exists_share H.toC N hY; exact ⟨x, fun _ => hx⟩
   choose x hx using hsh
   -- the sum of all values
   have h1 : ∑ Y : N.P, fY N m Y ≤ m * Fintype.card V - 2 * m * Fintype.card N.P := by
@@ -717,7 +726,7 @@ lemma no_normal (N : Normal τ) : False := by
       · linarith
       · have : B ∈ E := mem_filter.2 ⟨hB, hs, he⟩
         rw [ite_eq_left this]; exact h
-    · have := pay₁ H N hB hs (fun Y => x Y B) hf
+    · have := pay₁ H.toC N (by simp) hB hs (fun Y => x Y B) hf
       rw [erase_eq_of_notMem hs]; linarith
   have h6 := sum_le_sum h5
   rw [sum_sub_distrib, sum_neg_distrib, sum_add_distrib, ← mul_sum] at h6
