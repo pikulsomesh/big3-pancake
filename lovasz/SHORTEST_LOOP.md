@@ -1,6 +1,6 @@
 # Which loop to switch: what "shortest" gives and what it does not
 
-**Status.** By an AI session. Sections 2 and 3 are proved here, with a computer check. A second AI session re-derived them and found no gap. No human has reviewed them. Section 5 is an outline of an argument with open gaps. The bipartite case of (ab)³ = 1 is **not proved**. This follows [LOOP.md](LOOP.md) and [SHORT_RINGS.md](SHORT_RINGS.md), and uses the notation of [PROOF.md](PROOF.md).
+**Status.** By an AI session. Sections 2 and 4 are proved here, with a computer check. A second AI session re-derived them and found no gap, except for Theorem Q′, which was added later. Theorem Q′ and section 3 have not been checked by a second session. No human has reviewed any of this. Section 6 is an outline of an argument with open gaps. The bipartite case of (ab)³ = 1 is **not proved**. This follows [LOOP.md](LOOP.md) and [SHORT_RINGS.md](SHORT_RINGS.md), and uses the notation of [PROOF.md](PROOF.md).
 
 ## 1. Setting
 
@@ -25,7 +25,13 @@ At each vertex on the boundary exactly two of the three edges are boundary edges
 
 The boundary has as many vertices as edges, so χ(S) = V₀ − E₀ + F ≡ Σλᵢ. ∎
 
-If l is even this fails: the loop (ac)ˡ bounds one face and has an even number of steps. If m is even the proof does not work, because the faces of length 2m have j even.
+For even orders the same count gives a rule too.
+
+**Theorem Q′.** Let X be bipartite, m and l arbitrary. If L and L′ are sets of disjoint loops and L + L′ is the boundary of a set S of faces, then λ(L) + n(L) and λ(L′) + n(L′) differ, mod 2, by the number of faces of S of length 2j with j even.
+
+*Proof.* In the proof above only the last step on faces changes. Now Σj ≡ F + F₂, where F₂ is the number of faces of S with j even. So r ≡ Σλᵢ + F₂. ∎
+
+So with an even order, pushing a loop across one face with j even changes its type. Theorem Q itself fails if l is even: the loop (ac)ˡ bounds one face and has an even number of steps. 
 
 **Corollary (shortening).** Let m, l be odd and let W be a loop with λ(W) even that is shortest among all loops with an even number of steps, for the same starting matching. If L is any set of disjoint loops homologous to W, then λ(L) ≥ λ(W).
 
@@ -33,7 +39,33 @@ If l is even this fails: the loop (ac)ˡ bounds one face and has an even number 
 
 So if W is pushed across a set of faces and the result is again a set of disjoint loops for the same starting matching, it has not become shorter, even if W was cut into several loops. In particular a loop that bounds a set of faces always has odd length, so W does not separate the surface.
 
-## 3. What (Z1) means for a loop
+## 3. Both orders odd: the parity is a quadratic form
+
+Let m, l be odd. Orient the surface so that a, b, c are in anticlockwise order around even elements, and so in clockwise order around odd ones. For a simple cycle C of X, not only a loop, let
+
+    q(C) = ½·(length of C) + 1 + number of vertices of C whose a-edge leaves C to the left   (mod 2).
+
+**Theorem T.** This defines a quadratic form q on H = H₁(surface; 𝔽₂): q(x + y) = q(x) + q(y) + x·y, where x·y is the intersection number. For a set L of disjoint loops, q([L]) ≡ λ(L) + n(L). The form is invariant under G.
+
+*Proof.* Orient each edge of X from its even to its odd end. Along a face with 2j edges, j edges are run against this orientation, and j is odd. So this is a Kasteleyn orientation K. Along C the number n^K(C) of edges run against K is half the length. Theorem 2.2 of Cimasoni and Reshetikhin (*Dimers on surface graphs and spin structures II*, [arXiv 0704.0273](https://arxiv.org/abs/0704.0273); Theorem 4.1 of part I, [math-ph/0608070](https://arxiv.org/abs/math-ph/0608070)) says that for a perfect matching D₀ the formula q(α) = Σ_{i<j} Cᵢ·Cⱼ + Σ (1 + n^K(Cᵢ) + ℓ(Cᵢ)) is a well-defined quadratic form, where the simple closed curves Cᵢ represent α and ℓ counts the edges of D₀ that leave to the left. Take for D₀ all a-edges. In a loop every a-edge at a vertex lies on the loop, so ℓ = 0 and the length is 2λ.
+
+Left multiplication by an even element keeps the parity of elements, the colours and the orientation. An odd element exchanges even and odd elements and reverses the orientation. Then "left" becomes "right". This does not matter: C has an even number of vertices, and those whose a-edge lies on C come in pairs, so the number of a-edges leaving C is even. ∎
+
+**Corollary 1 (loops that cross).** Let L₁, L₂ be loops with an odd number of steps, and L a set of disjoint loops homologous to L₁ + L₂. If L₁·L₂ = 1, some member of L has an even number of steps.
+
+*Proof.* q([L]) = 0 + 0 + 1. ∎
+
+**Corollary 2 (existence).** If the subgroup G⁺ of even elements is not cyclic, then q ≠ 0, and there is a loop with an even number of steps, namely (abac)ᵏ. The number of classes with q = 1 is 2^{g−1}(2^g − 1) or 2^{g−1}(2^g + 1), where g is the genus.
+
+*Proof.* Put t = abac = (ab)(ac). The even vertices of (abac)ᵏ are tⁱ and tⁱab, 0 ≤ i < k. If two of them were equal, ab would be a power of t, and so would ac = (ab)⁻¹t, and G⁺ = ⟨ab, ac⟩ would be cyclic. So the vertices are distinct, λ = 2k is even and q = 1. The count is the standard one by the Arf invariant. ∎
+
+So a loop of the right parity always exists in this case, and about half of all classes have the right parity. What the form does not give is a *short* loop, or one with the forest. Corollary 1 needs a set L of disjoint loops in the class of L₁ + L₂, and we have no bound on its length: if L₁ and L₂ share just one path, their union contains no other loop.
+
+`check_parity_form.py` tests the statements on groups with |G| ≤ 1,100: independence of direction, invariance under faces, the quadratic rule, and the value on loops and on (abac)ᵏ. In four runs, covering 41 different cases (|G|, |bc|, |ac|, k) with both orders odd, 12,450 random tests of each of the first four statements and 78 of the last gave no failure. For Theorem Q′ it checked single faces when an order is even: 40,800 tests, no failure.
+
+    python3 check_parity_form.py 9 1100 60 9        # degree, max order, seconds, seed
+
+## 4. What (Z1) means for a loop
 
 Theorem L of LOOP.md needs distinct points and (Z1): no triple has exactly two points on the loop.
 
@@ -44,9 +76,9 @@ Theorem L of LOOP.md needs distinct points and (Z1): no triple has exactly two p
 
 *Proof.* A hexagon has three a-edges and three b-edges, and the b-edges lie in its three points. If W used all three a-edges of a hexagon in one stretch, it would leave through the point through which it entered, by another edge of that point, and visit it twice. The two ends of an a-edge lie in different points, since a ∉ D. So a stretch with one a-edge has two of the three points of its hexagon on W, and (Z1) requires the third. ∎
 
-If all stretches have two a-edges, W is (abac)ᵏ up to its starting place. By Lemma R, any other loop with distinct points can satisfy (Z1) only if every stretch with one a-edge has its whole hexagon on W. In the tests of section 4, a shortest loop with distinct points and (Z1) was found in only 53 of 210 cases. So in most cases Theorem L does not apply to a shortest loop. For small d a new criterion is needed that allows blocked triples, as Theorem H of [EVEN.md](EVEN.md) does for large d.
+If all stretches have two a-edges, W is (abac)ᵏ up to its starting place. By Lemma R, any other loop with distinct points can satisfy (Z1) only if every stretch with one a-edge has its whole hexagon on W. In the tests of section 5, a shortest loop with distinct points and (Z1) was found in only 53 of 210 cases. So in most cases Theorem L does not apply to a shortest loop. For small d a new criterion is needed that allows blocked triples, as Theorem H of [EVEN.md](EVEN.md) does for large d.
 
-## 4. Tests
+## 5. Tests
 
 `check_shortest_loop.cpp` takes random groups of order up to 3,000. "Loop" now means a shortest loop with λ even that leaves an odd number of cycles. Up to 24 were tried for each of the two starting matchings. The forest is certified by the rank of a random skew matrix.
 
@@ -62,8 +94,6 @@ Theorem Q was tested on groups with both orders odd and |G| ≤ 800, with random
 
 The second session ran its own code for Theorem Q: about 13 million repeated classes with both orders odd, order up to 2,184, and no mismatch. With an even order, mismatches are common. It did not check the table above.
 
-**A lead.** In all 10 of its runs with enough data (orders 120 and 336), λ + n fitted a quadratic form on the homology exactly. If this is proved, with the intersection form as its bilinear part, it also controls the parity of loops that cross. It should follow from the theory of Kasteleyn orientations and spin structures (Cimasoni and Reshetikhin; from memory, not looked up).
-
 **What being shortest does not give, with the smallest example found.**
 
 - *Distinct points.* |G| = 120, |bc| = |ac| = 15, k = 10: every shortest loop tried has λ = 10 and repeats a point, for both starting matchings. All of them still have the forest.
@@ -73,7 +103,7 @@ The second session ran its own code for Theorem Q: about 13 million repeated cla
     g++ -std=c++17 -O3 -o check_shortest_loop check_shortest_loop.cpp
     ./check_shortest_loop 9 3000 100 49        # degree, max order, seconds, seed
 
-## 5. Bad sets B: outline and gaps
+## 6. Bad sets B: outline and gaps
 
 Let both orders be odd, W a shortest even loop, and B a set of points outside W with fewer than m crossing triples ((Z2) of LOOP.md fails for B). Let S be the faces on the side of B. Then S is bounded by stretches of W and by curves through the crossing triples. If the curves can be realised as loops, the Corollary says that replacing the stretches of W along B by those curves does not make W shorter. If moreover a curve with fewer than m crossings can be followed in a number of steps bounded in terms of m and l, this would give:
 
@@ -83,6 +113,6 @@ This would exclude bad sets that run along a long part of the loop, the kind tha
 
 1. The curve has to be replaced by an actual loop, with no repeated vertex and disjoint from the rest of W. We have not shown that this is possible, nor that the number of steps it needs is bounded in terms of m and l.
 2. Bad sets with short contact are not excluded. The cut bound of PROOF.md allows them, because triples that meet W can supply the missing crossings.
-3. (Z1) usually fails (section 3), so (Z2) is not enough and a criterion with blocked triples is needed.
-4. If |ac| or |bc| is even, Theorem Q is not available, and neither is the Corollary.
+3. (Z1) usually fails (section 4), so (Z2) is not enough and a criterion with blocked triples is needed.
+4. If |ac| or |bc| is even, Theorem Q is not available, and neither is the Corollary. Theorem Q′ is weaker: it needs the number of faces with j even in S.
 5. When points repeat, the number of cycles left on them has to be 1. Another session has an exact formula for it.
