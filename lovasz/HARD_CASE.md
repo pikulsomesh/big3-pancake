@@ -83,6 +83,8 @@ This proves Theorem D.
 
 ## 5. The exceptional case of Glover and Marušič
 
+**Update.** [ZIGZAG.md](ZIGZAG.md) gives a proof for the whole of this case, by a different contraction argument (checked by a second AI session, no human review). The text below is the earlier state.
+
 Let G = ⟨a, x⟩ with a² = xˢ = (ax)³ = 1, s ≡ 2 (mod 4) and |G| divisible by 4. As far as we found, only a Hamilton path is known here. **We have no general proof.** Two versions of the gadget do work on examples.
 
 1. Start from all x-cycles. Toggle a closed walk a x^{±1} a x^{±1}⋯ = 1 with r even and distinct cosets of ⟨x⟩, then switch a forest of hexagons. The argument of section 2 applies unchanged. What is missing is a contraction lemma, because two points lie on two common hexagons here and r is usually more than 4.
