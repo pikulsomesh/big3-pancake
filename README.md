@@ -1,0 +1,62 @@
+# Big-3 pancake network: Hamilton cycles
+
+This repository is a computational attack on the Big-3 conjecture of Sawada and Williams.
+
+## The problem
+
+Take a stack of n pancakes, all of different sizes. A *prefix reversal* (a "flip") of length k reverses the top k pancakes. The **Big-3 flips** are the three longest flips: lengths n, n−1 and n−2.
+
+The **Big-3 pancake network** is the graph whose vertices are the n! orderings of the stack, with an edge between two orderings whenever one Big-3 flip turns one into the other. Every vertex has exactly 3 neighbours, so the graph is cubic. It is a Cayley graph of the symmetric group, because these three flips generate every ordering for n ≥ 4 (Bass and Sudborough, 2003).
+
+A **Hamilton cycle** is a closed walk that visits every vertex exactly once. A **cyclic Gray code** is the same thing seen as a listing: an order of all n! stacks in which each stack follows from the previous one by one Big-3 flip, and the last returns to the first.
+
+**Conjecture (Sawada and Williams, 2016).** For every n ≥ 4, the Big-3 pancake network has a Hamilton cycle (equivalently, a cyclic Gray code by Big-3 flips).
+
+Source: J. Sawada and A. Williams, "Successor rules for flipping pancakes and burnt pancakes", *Theoretical Computer Science* 609 (2016) 60–75. The same paper also conjectures that sorting with Big-3 flips (plain and burnt) is solvable in polynomial time.
+
+Prior computational status: a 2026 paper in *Discrete Mathematics & Theoretical Computer Science* ("Generating the symmetric group by three prefix reversals", Permutation Patterns 2025) reports Hamilton cycles for n = 4 to 8.
+
+## Results so far
+
+| n | vertices (n!) | Hamilton cycle | file |
+|---|---|---|---|
+| 4 | 24 | found | `cycles/big3_n4.txt` |
+| 5 | 120 | found | `cycles/big3_n5.txt` |
+| 6 | 720 | found | `cycles/big3_n6.txt` |
+| 7 | 5,040 | found | `cycles/big3_n7.txt` |
+| 8 | 40,320 | found | `cycles/big3_n8.txt` |
+| **9** | **362,880** | **found (new, as far as we know)** | `cycles/big3_n9.txt` |
+| 10 | 3,628,800 | search in progress | |
+
+Each cycle file is one line of digits. Digit 0, 1, 2 means flip the top n, n−1, n−2 pancakes. Starting from the sorted stack (0, 1, …, n−1) and applying the digits in order visits every ordering exactly once and returns to the sorted stack.
+
+Check any file with the independent verifier:
+
+```
+python3 verify.py 9 cycles/big3_n9.txt
+```
+
+Structural checks from `explore`-style breadth-first search: the network is connected; diameter 4, 8, 12, 15, 21 for n = 4, 5, 6, 7, 8; girth (shortest cycle) 6 for n = 4 and 8 for n = 5 to 8.
+
+## Method
+
+1. **Start from a 2-factor.** Flipping the top n−1 and then the top n−2 pancakes rotates the top n−1 pancakes by one place. So alternating only those two flips walks around a cycle of length 2(n−1). These cycles cover every vertex exactly once (a *2-factor*: every vertex has exactly two cycle edges). There are n!/(2(n−1)) of them. The remaining edges (the full flips) form a perfect matching.
+2. **Merge cycles by alternating-cycle switches.** Pick a closed walk in the graph that alternates between a 2-factor edge and a matching edge (for example the word (n, n−1) repeated n times, which is the identity because two flips of lengths n and n−1 rotate the whole stack). Swapping which of its edges are in the 2-factor gives a new 2-factor. Because the network has girth 8, there are no 4-cycle swaps, which is the usual simplest gluing tool; we use all relators (closed words) up to length 2n+2.
+3. **Exact evaluation.** Each cycle of the current 2-factor is stored as an implicit treap (a balanced binary search tree keyed by position, with lazy reversal). This gives each vertex's position along its cycle in O(log n!) time, so we can compute exactly how many cycles a switch produces, even when it touches the same cycle several times. A switch is accepted if it strictly reduces the number of cycles. Moves are tried greedily in random vertex order, restarting with a new seed when stuck.
+
+Code: `hamsearch.c` (search), `genwords.py` (relator words), `verify.py` (independent check).
+
+```
+gcc -O3 -march=native -o hamsearch hamsearch.c
+python3 genwords.py 9 20 > words_9.txt
+./hamsearch 9 words_9.txt 6 600 cycles/big3_n9.txt   # seed 6 succeeds
+```
+
+## Next steps
+
+- Close n = 10 (the greedy pass gets from 201,600 cycles to a few hundred; needs escape moves).
+- Look for a **successor rule**: a simple local rule that determines the next flip from the current stack, in the style of Sawada and Williams. A rule that works for all small n is the route to a proof for every n.
+
+## Credit
+
+Code and computations were developed by Somesh Mohapatra with the help of Claude (Anthropic), an AI assistant.
