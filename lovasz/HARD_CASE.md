@@ -22,7 +22,7 @@ For the generators a, b, ρ themselves a Hamilton cycle is already known, becaus
 
 Here l = m = p, |G| = p(p² − 1), and all three have determinant −1, a non-square, so X is bipartite. (They generate PGL(2, p): bc is unipotent and fixes only ∞, a moves ∞, so G contains PSL(2, p). Also ab has determinant 1 and trace 1, so order 3, and ρ = bcb = [[1, −1], [0, −1]] commutes with a up to sign.) This is an infinite family in the hard case. (ii) For each odd m ≥ 7 there are infinitely many, because the triangle group ⟨a, b, ρ⟩ with (ab)³ = (bρ)ᵐ = (aρ)² = 1 is infinite and residually finite, and the finite quotients can be chosen to keep orientation and the order m.
 
-**Not proved.** The hard case in general, and the exceptional case of Glover and Marušič (section 5). We have not found Theorem D in the literature, but the search was not exhaustive.
+**Not proved.** The hard case in general, and the exceptional case of Glover and Marušič (section 5). We have not found Theorem D in the literature, but the search was not exhaustive; see [PRIOR_WORK.md](PRIOR_WORK.md).
 
 ## 2. The gadget
 
