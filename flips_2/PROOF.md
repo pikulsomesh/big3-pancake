@@ -112,7 +112,7 @@ For n = 4, …, 9 the files `n4.txt` to `n9.txt` list the switched squares, one 
 
 Let S be the union of the switched 8-cycles. Starting anywhere, repeat: flip n − 1; then flip 2 if the current stack is in S, and flip n otherwise. This visits every stack once. S is given by the recursion above, not by a short formula as in the Big-3 rule.
 
-**What the method needs.** The proof uses that r₂ only touches beads next to the gap, so that its 8-cycles with rₙ act locally. The same plan looks possible for {rₙ, rₙ₋₁, r_k} with k fixed and n large, with a base case for each k. We have not done this. It does not seem to apply when all three flips are long, as in {rₙ, rₙ₋₂, rₙ₋₃}.
+**What the method needs.** The proof uses that r₂ only touches beads next to the gap, so that its 8-cycles with rₙ act locally. [`../flips_k`](../flips_k/PROOF.md) uses the same idea for the flips n, n − 1, k with any k and all large n. It does not seem to apply when all three flips are long, as in {rₙ, rₙ₋₂, rₙ₋₃}.
 
 ## 7. Computer checks
 
