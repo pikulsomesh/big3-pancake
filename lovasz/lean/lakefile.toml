@@ -113,3 +113,6 @@ name = "FaceAny"
 
 [[lean_lib]]
 name = "FaceSmall"
+
+[[lean_lib]]
+name = "CoreLoop"
