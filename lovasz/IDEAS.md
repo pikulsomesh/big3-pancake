@@ -33,3 +33,5 @@ Not searched properly: homology obstructions on surfaces, partition-connected hy
 ## The general conjecture, one subgroup at a time
 
 [PEELING.md](PEELING.md): if part of a Cayley graph lies on a subgroup H and is Hamilton-connected and overlaps are large enough, a counterexample gives a smaller one on the cosets of H. *Proved, in Lean.* It leaves generating sets with two elements, sets of three involutions, and some bipartite cases.
+
+[NORMAL_LIFTS.md](NORMAL_LIFTS.md): for (ab)³ = 1 and a normal subgroup N of odd order, a Hamilton cycle of G/N lifts if its alternating hexagons connect the lifted cycles. *Proved, in Lean.* It rests on a tree theorem for triples with a transitive group on an odd number of points. It does not confine a smallest counterexample to nearly simple groups, because the condition is on the cycle and not on N. For N of any order, a short loop of the quotient is enough if points have many neighbours (Theorems 4 and 5, also in Lean).
