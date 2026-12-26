@@ -1,6 +1,6 @@
 # One loop for every bipartite group: a sharp contraction criterion
 
-**Status.** Theorem J is a written proof with computer checks, by an AI session. It has not been checked by a second session, and no human has reviewed it. The statement for *all* bipartite groups is **not proved**; section 4 says what is missing. Notation is from [PROOF.md](PROOF.md).
+**Status.** Theorem L is a written proof with computer checks, by an AI session. It has not been checked by a second session, and no human has reviewed it. The statement for *all* bipartite groups is **not proved**; section 4 says what is missing. Notation is from [PROOF.md](PROOF.md).
 
 ## 1. The loop
 
@@ -12,7 +12,7 @@ The same loop was found independently in the project thread "Attempt the Lovász
 
 ## 2. Result
 
-**Theorem J.** Let v be even and d ≥ 6. Let Z be a set of λ points, λ ≥ 4 even, such that
+**Theorem L.** Let v be even and d ≥ 6. Let Z be a set of λ points, λ ≥ 4 even, such that
 
 > **(Z1)** no triple has exactly two points in Z;
 >
@@ -22,11 +22,11 @@ After Z is contracted to one point there is a forest of (v − λ)/2 triples, jo
 
 **Corollary.** If d ≥ 6, the 2k points of W are distinct, the ring triples are the only triples with more than one point on W, and (Z2) holds for the points of W, then X has a Hamilton cycle.
 
-*Proof.* Toggle W. As the points are distinct, this gives one cycle through them (HARD_CASE.md, section 2). A hexagon with at most one point in Z is untouched. Switch the forest of Theorem J. ∎
+*Proof.* Toggle W. As the points are distinct, this gives one cycle through them (HARD_CASE.md, section 2). A hexagon with at most one point in Z is untouched. Switch the forest of Theorem L. ∎
 
 There is no condition on the size of Z compared with d, or on m or l. (Z2) is sharp in this sense: if B is a single point it holds with equality, because by (Z1) all m triples at the point meet another point outside Z.
 
-## 3. Proof of Theorem J
+## 3. Proof of Theorem L
 
 Counts of triples are divided by m ("units"). Contract Z to ∗ and drop the triples inside Z. By (Z1) every other triple has at most one point in Z, so every point outside Z keeps its full 1 unit. The contracted system has v′ = v − λ + 1 points, an odd number.
 
@@ -72,20 +72,22 @@ a contradiction. (If there are no big blocks, all t are 0, so f ≥ 0 for ordina
 
 ## 4. What is missing for all bipartite groups
 
-1. **(Z2) for the loop.** In every case tested where the points of W are distinct and (Z1) holds, (Z2) holds too, with equality only as forced by single points. We have no proof. If it can be proved, Theorem J settles all these groups at once, for |ac|, |bc| odd or even and small or large.
+1. **(Z2) for the loop.** In every case tested where the points of W are distinct and (Z1) holds, (Z2) holds too, with equality only as forced by single points. We have no proof. If it can be proved, Theorem L settles all these groups at once, for |ac|, |bc| odd or even and small or large.
 2. **When (Z1) fails.** Then some triples have exactly two points on W. The forest usually still exists for one of the two loops, but a point can have all its neighbours on W, and then it does not.
-3. **When points of W repeat.** Then toggling W may leave several cycles.
-4. **One real exception.** For |G| = 672, |ac| = |bc| = k = 8 the forest fails for both loops. So the loop alone cannot settle every bipartite group. We have not yet looked for another Hamilton cycle in this group.
+3. **When points of W repeat.** Then toggling W may leave several cycles. The other thread has a formula for their number, not independently checked and not in the repository yet.
+4. **One real exception.** For |G| = 672, |ac| = |bc| = k = 8 the forest fails for both loops. So the loop alone cannot settle every bipartite group. The graph does have a Hamilton cycle: `check_order672.cpp` finds one by path rotations and walks it through all 672 elements. For that generating triple both loops leave a point with all its triples blocked.
 
 ## 5. Computer checks
 
 | check | program | result |
 |---|---|---|
 | Toggle W, then test by rank whether a forest of the untouched hexagons finishes the cycle, for either loop. X bipartite, any orders, order up to 6,000 | `check_loop_gadget.cpp` | 390 of 391 different (\|G\|, \|bc\|, \|ac\|, k, result) work, counting those with one quotient odd, which PROOF.md covers. The exception is the one above |
-| Loops with distinct points and (Z1), v ≤ 450, d ≥ 6 | `check_loop.cpp` | 134 different cases, 45 with \|bc\| odd and 89 with \|bc\| even: (Z2) holds in all, by an exact minimum cut (Stoer and Wagner), and the forest of Theorem J exists in all, by rank |
+| Loops with distinct points and (Z1), v ≤ 450, d ≥ 6 | `check_loop.cpp` | 134 different cases, 45 with \|bc\| odd and 89 with \|bc\| even: (Z2) holds in all, by an exact minimum cut (Stoer and Wagner), and the forest of Theorem L exists in all, by rank |
 | The same run, all loops | same | (Z1) and distinct points hold in 134 of 404 cases |
+| Group of order 672 with all three orders 8: Hamilton cycle found and walked | `check_order672.cpp` | walked for two generating triples, one of them the exception of section 4 |
 
 So the hypotheses of the Corollary were met in about a third of the cases tried.
 
     g++ -O3 -march=native -o check_loop check_loop.cpp && ./check_loop 9 7000 50 9        # degree, max order, seconds, seed
+    g++ -O3 -o check_order672 check_order672.cpp && ./check_order672 55                    # seconds
     g++ -O3 -march=native -o check_loop_gadget check_loop_gadget.cpp && ./check_loop_gadget 9 6000 45 9
