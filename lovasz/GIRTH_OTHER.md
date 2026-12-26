@@ -1,6 +1,6 @@
 # Cubic vertex-transitive graphs of girth 3, 4, 5, and longer even cycles
 
-**Status.** Notes by an AI session on 26 December 2026, following [GIRTH6.md](GIRTH6.md). Sections 1 to 3 are short written arguments, not independently checked. Section 4 records where the method of GIRTH6.md fails for longer cycles. No human review.
+**Status.** Notes by an AI session on 26 December 2026, following [GIRTH6.md](GIRTH6.md). Sections 1 to 3 are short written arguments. A second AI session checked them, reproduced the table of pairings in section 4, and corrected an error in item 1 there. Section 4 records where the method of GIRTH6.md fails for longer cycles. No human review.
 
 ## 1. Summary
 
@@ -29,7 +29,7 @@ Symmetry is not used. This is the known fact that a connected 4-regular graph ha
 
 *Proof.* A Hamilton path or cycle of Λ passes each vertex once, and can pick up all three vertices of the triangle there. Conversely let P be a Hamilton path of X. If P meets a triangle in more than one piece, one piece is a single vertex u. An inner vertex of P uses two of its three edges, so at least one edge of the triangle. So u is an end of P. Remove such ends, at most two. Now P meets each triangle in one piece, and contracting the triangles gives a Hamilton path of Λ. For a cycle no piece can be a single vertex. ∎
 
-Λ runs over all connected cubic arc-transitive graphs, of any girth. So girth 3 contains the path question for all of these, and it is not an easier small case. The Petersen graph and the Coxeter graph give truncations without a Hamilton cycle.
+Λ runs over all connected cubic arc-transitive graphs, of any girth. (It may have parallel edges: the triangular prism is the truncation of the graph with two vertices and three edges.) So girth 3 contains the path question for all of these, and it is not an easier small case. The Petersen graph and the Coxeter graph give truncations without a Hamilton cycle.
 
 **Girth 5.** If every vertex lies on one 5-cycle, for example in Cay(⟨x, c⟩; x, c) with x⁵ = c² = 1, a pentagon has no perfect matching. So a 2-factor cannot use all links. If it uses four links at each pentagon, the unused links form a perfect matching F of the 5-regular graph of pentagons, and F already determines the 2-factor: the vertex of the unused link takes both its pentagon edges, and one more edge joins the two opposite vertices. So the free choices are no longer local, one for each pentagon, but the choice of a perfect matching. The method of GIRTH6.md has nothing to act on. Aboomahigir and Nedela also list this Cayley case as undecided.
 
@@ -37,8 +37,8 @@ Symmetry is not used. This is the known fact that a connected 4-regular graph ha
 
 Let every vertex of X lie on exactly one 2k-cycle, and choose one of its two perfect matchings in each. Most of GIRTH6.md does not use k = 3: the set-up, the cycle space Λ as a Lagrangian subspace, the reduction, the quadratic form of Lemma 6 and its link with bipartite graphs, and the cut inequality as an idea. What needs k = 3 is this.
 
-1. **The family L(t).** V₀ = **1**^⊥/**1** has dimension 2k − 2. The argument needs Lagrangian subspaces L(t) between the two matchings L(0) and L(∞). Such a family s_t(w) = t·a(w) + b(w) is isotropic only if ⟨a(w), b(w′)⟩ is an alternating form on a space of dimension k − 1. It must also be nondegenerate, because L(0) and L(∞) are complementary. So k − 1 is even. **For k = 4, 6, 8, … no such family exists.**
-2. **Lemmas 1 and 2.** For k = 3 the form lives on a 2-dimensional space, where [w, w′] = 0 means that w and w′ are proportional. This gives Lemma 1, and Lemma 1 gives Lemma 2: a generic value of t can always be replaced by one of the two matchings. For odd k ≥ 5 the space has dimension at least 4, [w, w′] = 0 no longer means proportional, and Lemma 2 has no proof.
+1. **The family L(t).** V₀ = **1**^⊥/**1** has dimension 2k − 2, and s_t(w) = t·a(w) + b(w), with w in a space of dimension k − 1. Put B(w, w′) = ⟨a(w), b(w′)⟩. In characteristic 2, L(t) is isotropic for all t exactly when B is *symmetric*. Such families exist for every k. But if the quadratic form Q of Lemma 6 is to vanish on L(t) as well, then, as Q(s_t(w)) = t·B(w, w), B has to be *alternating*. It is nondegenerate, because L(0) and L(∞) are complementary, so k − 1 must be even. For k = 4, 6, 8, … a family exists, but not one on which Q vanishes, and the proof of Lemma 6 breaks.
+2. **Lemmas 1 and 2.** For k = 3, B is the determinant form on a 2-dimensional space, where B(w, w′) = 0 means that w and w′ are proportional. This gives Lemma 1, and Lemma 1 gives Lemma 2: a generic value of t can always be replaced by one of the two matchings. For k ≥ 4 the space has dimension at least 3, so B(w, w′) = 0 no longer means proportional, for any choice of B. Lemma 2 then has no proof.
 3. **The conclusion fails locally.** Without symmetry the statement itself changes at k = 4. Take one 2k-gon whose ends are paired by links in any way. *Computed, all pairings:*
 
 | 2k | pairings where both matchings give ≥ 2 cycles, X not bipartite | X bipartite | largest minimum |
@@ -61,7 +61,7 @@ Let every vertex of X lie on exactly one 2k-cycle, and choose one of its two per
 
 So the natural guess is that Theorem 2 holds for all k, with a Hamilton cycle always when k is even. This is a **conjecture** from few examples, above all for 2k = 10. If X may have other short cycles it fails: among Cayley graphs with x¹⁰ = c² = 1 and at most 18 decagons, exhaustive search found some that are not bipartite where the best choice gives two cycles (one-off program, not kept here).
 
-**What a proof would need for k ≥ 4.** A replacement for Lemma 2. One option is to use only part of the choices, such as those that change a 2k-gon in three places at a time, which are like hexagon switches. We tried only the family above.
+**What a proof would need for k ≥ 4.** A replacement for Lemma 2. One option is to use only part of the choices, such as those that change a 2k-gon in three places at a time, which are like hexagon switches. We considered only families of the kind above.
 
     python3 check_long_cycles.py 1 60 4     # seed, seconds, k
     python3 check_long_cycles.py local      # table of pairings

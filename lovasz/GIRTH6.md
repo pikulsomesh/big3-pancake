@@ -1,6 +1,6 @@
 # Cubic vertex-transitive graphs of girth 6
 
-**Status.** A written proof with computer checks (section 8), by an AI session on 26 December 2026. A first version, which proved Hamilton paths only, was re-derived by a second AI session, which found no gap. The parts that give Hamilton *cycles* (Lemma 6, the new section 7, and sections 5 and 6 with κ ≥ 2 in place of κ ≥ 3) are newer and **have not been checked independently yet**. No human has reviewed any of it. It uses three published results, listed in section 9. The full Lovász conjecture remains open. For other girths see [GIRTH_OTHER.md](GIRTH_OTHER.md).
+**Status.** A written proof with computer checks (section 8), by an AI session on 26 December 2026. A second AI session re-derived it, including the later parts that give Hamilton cycles, and found no gap, taking the cited theorems as given. No human has reviewed any of it. It uses three published results, listed in section 9. The full Lovász conjecture remains open. For other girths see [GIRTH_OTHER.md](GIRTH_OTHER.md).
 
 ## 1. Result
 
@@ -214,7 +214,7 @@ They check the steps and do not replace a reader.
 | Sections 4 and 5 without any symmetry: min c(σ) = κ, linking is symmetric, dim Z_D = 2\|D\|, z_D depends only on t_D, Lemma 5, Lemma 6, and the cut inequality for every colouring of the blocks | `check_girth6_lemmas.py` | more than a million random systems of 2 to 6 hexagons; tens of thousands with every hexagon active. Lemma 6: 798 systems with one block, all bipartite. With several blocks, systems that are not bipartite do occur, so symmetry is needed |
 | The numbers in the table of section 6 | `check_girth6_costs.py` | exact fractions |
 
-For the first version (paths), the second session wrote its own code, without reading ours: over 200 graphs of girth 6 with up to 1,500 vertices, including the doubled case, and 1.4 million random hexagon systems, 128,000 of them active with κ ≥ 3. No failure.
+For the first version (paths), the second session wrote its own code, without reading ours: over 200 graphs of girth 6 with up to 1,500 vertices, including the doubled case, and 1.4 million random hexagon systems, 128,000 of them active with κ ≥ 3. No failure. For the present version it tested 172 different graphs of type (c) up to 720 vertices, 23 of them in the doubled case: all 72 that are not bipartite reached one cycle, and in the 100 bipartite ones the parity never varied and decided the outcome.
 
 Our lemma check works over GF(2¹⁶) with random values in place of variables. A few times per run a value is unlucky; the program then draws again, and a real failure would persist.
 
