@@ -55,6 +55,8 @@ Apart from groups of order 48, it would settle the case (ab)⁴ = 1 for three in
 
 The second session tried all 774 cases of order up to 216. All work except two of order 48 with {|bc|, |ac|} = {3, 4}.
 
+All 1,878 cases of order up to 511 were tried later, with one failure (up to exchanging a and b), of order 48: see [OCTAGONS.md](OCTAGONS.md), which also says what blocks a proof.
+
 **Why octagons are better than hexagons here.** In a bipartite graph, switching a hexagon does not change the parity of the number of cycles, so half of the bipartite cases are blocked. Switching an octagon changes the parity.
 
 **Why it is hard.** Glue a disc to every line and to every switched octagon. The number of cycles is the number of boundary circles of this surface. So one asks for a spanning sub-hypermap with one boundary circle, with all hyperedges of size 4. For edges (size 2) such a subgraph always exists, and for size 3 Lovász's matroid parity theorem decides. For size 4 we know no such theorem. For related notions see [Cori and Hetyei, *Spanning hypertrees, vertex tours and meanders*](https://arxiv.org/abs/2110.00176).

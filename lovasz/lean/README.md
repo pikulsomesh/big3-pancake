@@ -197,6 +197,14 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. It also proves Theorem R of [`../NO_SHORT_RELATIONS.md`](../NO_SHORT_RELATIONS.md) with its Corollary for sequences of quotients: the same for all l, m ≥ 4 that are not both even (`NoShort.theoremR`, `NoShort.theoremR_words`, `NoShort.corollaryR`). The proofs differ from the written ones and use no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
 
+## Shortest rings (`ShortRings`)
+
+`ShortRings` proves Lemmas 1 to 3 of [`../SHORT_RINGS.md`](../SHORT_RINGS.md) with nothing assumed. The conjecture there is stated as `ShortRings.ShortestRingConjecture`. It is **not proved**. What is proved is that it would give a Hamilton cycle (`ShortRings.hamiltonian_of_conjecture`). See [`ShortRings/README.md`](ShortRings/README.md).
+
+## Switching along loops (`LoopSurface`)
+
+`LoopSurface` proves the results of [`../LOOP_SURFACE.md`](../LOOP_SURFACE.md) with nothing assumed: Theorem P (`LoopSurface.theorem_P`), the five small cases, and the Corollary that gives a Hamilton cycle (`LoopSurface.corollary`). See [`LoopSurface/README.md`](LoopSurface/README.md).
+
 ## Random generators of SL(2, p)
 
 `RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).
@@ -305,6 +313,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 ## Groups without short extra relations: an explicit length
 
 `Explicit/` proves Theorem R′ of [`../EXPLICIT_LENGTH.md`](../EXPLICIT_LENGTH.md): a Hamilton cycle if (ab)³ = 1, |bc| ≥ 5 is odd, |ac| ≥ 4, and every extra relation has more than |ac| + 8 letters a. Nothing published is assumed. The statement and the proof are on [its own page](Explicit/README.md). `Explicit/Tits.lean` has the reflection representation and Tits's lemma for every Coxeter group with finite orders.
+
+## A ring that leaves the other hexagons connected
+
+`Tutte/` proves Lemmas 1 and 2, Theorem 6 and section 7 of [`../CONNECTED.md`](../CONNECTED.md). Theorem 6 says: for bipartite graphs with (ab)³ = 1, outside finitely many short relations, some ring of hexagons with a letter aba leaves the other hexagons connected, and its chords are described. Nothing published is assumed. This is one half of a plan and gives no new Hamilton cycle by itself. `Tutte/Connectivity.lean` has Hamidoune's theorem that a connected arc-transitive digraph has connectivity equal to its degree. The statements and the proof, which is shorter than the written one, are on [its own page](Tutte/README.md).
 
 ## Nearly spanning cycles
 

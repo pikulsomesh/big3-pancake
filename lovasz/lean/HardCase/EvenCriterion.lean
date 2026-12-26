@@ -15,7 +15,7 @@ open Classical
 
 /-- The triples that are left after the contraction (blocked ones are dropped). A point other than
 `s` lies on at most `m` and at least `5m/6` of them, and on at least `3m/4` that avoid `s`. There is
-a cut condition for sets with at least four points on both sides, and `s` lies on at least `3m`. -/
+a cut condition for sets with at least four points on both sides, and `s` lies on at least `5m/2`. -/
 structure SysE {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (s : V) (m d : ℕ) :
     Prop where
   card3 : ∀ t, (τ t).card = 3
@@ -28,7 +28,7 @@ structure SysE {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (s :
   codeg : ∀ x y, x ≠ s → y ≠ s → x ≠ y → d * (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ 2 * m
   cutK : ∀ A : Finset V, s ∉ A → 4 ≤ A.card → 4 ≤ (univ.filter fun x => x ∉ A ∧ x ≠ s).card →
     23 * m ≤ 10 * (univ.filter fun t => s ∉ τ t ∧ (∃ x ∈ τ t, x ∈ A) ∧ ∃ x ∈ τ t, x ∉ A).card
-  star_deg : 3 * m ≤ (univ.filter fun t => s ∈ τ t).card
+  star_deg : 5 * m ≤ 2 * (univ.filter fun t => s ∈ τ t).card
 
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {m d : ℕ}
 

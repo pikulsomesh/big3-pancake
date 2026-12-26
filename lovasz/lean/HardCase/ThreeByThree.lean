@@ -468,7 +468,7 @@ lemma run (hbc : b (ZMod q) ≠ c (ZMod q)) (x : ℕ → (Matrix (Fin 3) (Fin 3)
       by simp [Row, walk]⟩
   | succ n ih =>
     obtain ⟨u, v, t, h1, h2, h3, -, h5, h6⟩ :=
-      ih ⟨fun i hi => hx.1 i (by omega), fun i hi => hx.2 i (by omega)⟩
+      ih ⟨fun i hi => hx.1 i (by omega), fun i hi => hx.2.1 i (by omega), fun i hi => hx.2.2 i (by omega)⟩
     have hp : (10 : ℤ) ^ (n + 1) = 10 * 10 ^ n := by ring
     rw [abs_le] at h1 h2 h3
     rw [hp]
@@ -478,7 +478,7 @@ lemma run (hbc : b (ZMod q) ≠ c (ZMod q)) (x : ℕ → (Matrix (Fin 3) (Fin 3)
     · have hA : StA u v t := by
         rcases h5 with h5 | ⟨-, h0, h5⟩
         · exact h5
-        · have := hx.2 (n - 1) (by omega) h5
+        · have := hx.2.1 (n - 1) (by omega) h5
           rw [Nat.sub_add_cancel h0] at this
           exact absurd (h.symm.trans this) hbc
       unfold StA StB at *
