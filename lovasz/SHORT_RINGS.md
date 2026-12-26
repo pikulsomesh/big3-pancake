@@ -1,6 +1,6 @@
 # Use a shortest ring, not one fixed loop
 
-**Status.** A lead with strong computer evidence, by an AI session. Section 2 is proved. The statement in section 3 is a **conjecture**. A second AI session re-derived the three lemmas and found no gap, and it tested the conjecture with its own code. No human has reviewed this. Notation is from [PROOF.md](PROOF.md) and [LOOP.md](LOOP.md): G = ⟨a, b, c⟩ with (ab)³ = 1, X = Cay(G; a, b, c), D = ⟨b, c⟩, points are the cosets gD, d is the degree of the point graph. X is bipartite and |G|/2|bc|, |G|/2|ac| are even. This is the only case with (ab)³ = 1 that is still open.
+**Status.** A lead with strong computer evidence, by an AI session. Section 2 is proved. The statement in section 3 is a **conjecture**. A second AI session re-derived the three lemmas and found no gap, and it tested the conjecture with its own code. Lemmas 1 to 3 are checked in Lean, in [`lean/ShortRings`](lean/ShortRings/README.md), and the conjecture is stated there, marked unproved. No human has reviewed this. Notation is from [PROOF.md](PROOF.md) and [LOOP.md](LOOP.md): G = ⟨a, b, c⟩ with (ab)³ = 1, X = Cay(G; a, b, c), D = ⟨b, c⟩, points are the cosets gD, d is the degree of the point graph. X is bipartite and |G|/2|bc|, |G|/2|ac| are even. This is the only case with (ab)³ = 1 that is still open.
 
 ## 1. The idea
 
@@ -30,7 +30,7 @@ So nothing is lost by looking only at such loops, and several disjoint loops at 
 
 ## 3. The conjecture and the tests
 
-> **Conjecture.** Among the rings with an even number of sᵢ in {a, b} that leave an odd number of cycles, starting from the b-edges or from the a-edges, take those with the fewest steps. For at least one of them, the untouched hexagons contain a forest of triples that joins all cycles into one. So X has a Hamilton cycle. (That such a ring exists is part of the conjecture. For (abac)ᵏ the count is odd if its points are distinct, by Lemma 2, or if |ac| or |bc| is odd, for one of the two starts, by Theorem J of the project's note ONE_CYCLE.md. If both are even and points repeat, we know no proof.)
+> **Conjecture.** Among the rings with an even number of sᵢ in {a, b} that leave an odd number of cycles, starting from the b-edges or from the a-edges, take those with the fewest steps. For at least one of them, the untouched hexagons contain a forest of triples that joins all cycles into one. So X has a Hamilton cycle. (We assume |bc|, |ac| ≥ 3, as the tests do. That such a ring exists is part of the conjecture. For (abac)ᵏ the count is odd if its points are distinct, by Lemma 2, or if |ac| or |bc| is odd, for one of the two starts, by Theorem J of the project's note ONE_CYCLE.md. If both are even and points repeat, we know no proof.)
 
 `check_short_rings.cpp` tests up to 12 shortest rings in each group. Forests are certified by the rank of a random skew matrix. Different means a different (|G|, |bc|, |ac|, k), k = |abac|.
 
