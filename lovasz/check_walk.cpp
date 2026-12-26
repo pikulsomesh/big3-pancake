@@ -1,6 +1,7 @@
 // Independent check of a Theorem E instance (written by the reviewing thread).
 // g++ -O3 -march=native -o check_walk check_walk.cpp && ./check_walk 263 80 1     # p, time limit (s), seed; also 307 90 2
-// Optional entries x y z of c = [[x, y], [z, -x]] with x^2 + yz = 1 mod p, for the groups of UNIFORM.md
+// Optional entries x y z of c = [[x, y], [z, -x]] with x^2 + yz = 1 mod p, for the groups of UNIFORM.md,
+// then optionally the largest half length of the word (default m/4, so r <= m/2)
 // Theorem E instance: PGL(2,p), explicit word, forest after contraction, cycle walked through all of G
 #include <bits/stdc++.h>
 using namespace std;typedef array<int,4>A;int p;vector<int>iv;
@@ -15,7 +16,7 @@ int main(int c_,char**v_){p=atoi(v_[1]);double lim=atof(v_[2]);mt19937 R(atoi(v_
  vector<int>pt(sz,-1);int v=0;for(int i=0;i<sz;i++)if(val[i]&&pt[i]<0){int x=i;do{pt[x]=v;x=N[1][x];pt[x]=v;x=N[2][x];}while(x!=i);v++;}int m=n/v/2;
  printf("p=%d |G|=%ld m=%d v=%d %.0fs\n",p,n,m,v,el());int I=ix({1,0,0,1});
  // word by meet in the middle: r even <= m/2, distinct points
- vector<int>wd;int r=0;for(int hl=6;hl<=m/4&&wd.empty();hl++){unordered_map<int,unsigned long>seen;int lim2=300000;for(int t=0;t<lim2&&wd.empty();t++){unsigned long w=0;int x=I;for(int i=0;i<hl;i++){int b=R()&1;w|=(unsigned long)b<<i;x=N[1+b][N[0][x]];}
+ int hmax=c_>7?atoi(v_[7]):m/4;vector<int>wd;int r=0;for(int hl=6;hl<=hmax&&wd.empty();hl++){unordered_map<int,unsigned long>seen;int lim2=300000;for(int t=0;t<lim2&&wd.empty();t++){unsigned long w=0;int x=I;for(int i=0;i<hl;i++){int b=R()&1;w|=(unsigned long)b<<i;x=N[1+b][N[0][x]];}
     // x = product; want second half u with x*u=1: store by x; for u use inverse matrix
     A q=un(x);A in={q[3],(p-q[1])%p,(p-q[2])%p,q[0]};auto it=seen.find(ix(in));seen.emplace(x,w);
     if(it!=seen.end()){vector<int>s;for(int i=0;i<hl;i++)s.push_back(1+(it->second>>i&1));for(int i=0;i<hl;i++)s.push_back(1+(w>>i&1));set<int>Z;int y=I;for(int c:s){y=N[c][N[0][y]];Z.insert(pt[y]);}if(y==I&&Z.size()==s.size())wd=s;}}}
