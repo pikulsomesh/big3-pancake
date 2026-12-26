@@ -1,1 +1,1 @@
-import NormalCayley.Main
+import NormalCayley.General

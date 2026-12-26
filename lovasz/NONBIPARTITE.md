@@ -1,6 +1,6 @@
 # Non-bipartite graphs: a Hamilton cycle in every case
 
-**Status.** A written proof with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 5 and found no gap, taking the cited theorems and PROOF.md as given. No human has reviewed it yet. Notation is from [PROOF.md](PROOF.md). The full Lovász conjecture remains open.
+**Status.** A written proof with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 5 and found no gap, taking the cited theorems and PROOF.md as given. No human has reviewed it yet. The theorem also has a Lean proof, by a shorter argument: [SYMMETRY.md](SYMMETRY.md), [lean/PathTheorem](lean/PathTheorem). Notation is from [PROOF.md](PROOF.md). The full Lovász conjecture remains open.
 
 ## 1. Result
 
