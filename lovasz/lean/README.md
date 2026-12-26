@@ -164,3 +164,27 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 | `RandomMain.lean` | Theorem R2 |
 
 Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts all seven files. Compiled by calling `lean` directly, not with `lake`.
+
+## When ⟨a, b⟩ and ⟨b, c⟩ share a four-group
+
+`Klein/` proves the theorem of [`../KLEIN.md`](../KLEIN.md). Nothing published is assumed.
+
+```lean
+theorem Klein.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hr : orderOf (b * c) = 2 * r) (hz : a * b * a = (b * c) ^ r)
+    (haD : a ∉ Subgroup.closure ({b, c} : Set G))
+    (p q : G ⧸ Subgroup.closure ({b, c} : Set G)) (w : (lineGraph a b c).Walk p q)
+    (hw : w.IsHamiltonian)
+    (h : Nat.card (G ⧸ Subgroup.closure ({b, c} : Set G)) % 3 ≠ 2 ∨
+      ∀ p, 3 ≤ ((lineGraph a b c).neighborSet p).ncard) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+In words: let a, b, c be involutions with bc of order 2r, aba = (bc)^r and a not in ⟨b, c⟩. If the graph of the cosets of ⟨b, c⟩ has a Hamilton path, and the number of cosets is not 2 mod 3 or every coset has at least three neighbours, then the Cayley graph has a Hamilton cycle.
+
+**What to read to trust it.** This statement and one definition of ours, `lineGraph` in `Klein/Main.lean`: two cosets are joined when an a-edge joins them.
+
+**Not proved.** `Klein/Conjecture.lean` states a conjecture about spanning trees as a `def`. It is not used anywhere.
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
