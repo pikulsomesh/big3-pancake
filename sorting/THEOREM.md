@@ -10,7 +10,7 @@
 >
 > M(p) and a flip sequence within the upper bound can be computed in polynomial time.
 
-M(p) is of order n² for typical stacks (computed, not proved: about 0.16 n² for random stacks with n = 200 to 800). For all stacks with M(p) much larger than n log² n, the method is therefore optimal up to a factor that tends to 1. It does not give the exact minimum. The proof was written by Claude and tested by program. It has not had an independent review yet.
+M(p) is of order n² for typical stacks (computed, not proved: about 0.16 n² for random stacks with n = 200 to 800). For all stacks with M(p) much larger than n log² n, the method is therefore optimal up to a factor that tends to 1. It does not give the exact minimum. The proof was written by Claude and tested by program. A second Claude session re-derived sections 1 to 4, found no gap, and tested them with its own programs. No mathematician has reviewed it.
 
 What is **proved** is in sections 1 to 4. What is only **computed** is in section 5. What **failed** is in section 6.
 
@@ -47,7 +47,7 @@ A state stands for the sorted stack exactly when the circle reads 1, 2, …, n i
 |---|---|---|
 | δ ≥ 2 | 2δ − 3 | 2δ |
 | δ = 1 | 1 | 2 |
-| δ = 0 | 3 | – |
+| δ = 0 | 3 | 0 (no move) |
 | δ < 0 | 3 + 2\|δ\| | 2\|δ\| |
 
 For sign −, replace δ by −δ. In particular:
@@ -98,7 +98,7 @@ Fix the optimal lift t from section 3, with ℓ(t) = M(p).
 
 **Diagrams.** Let two neighbouring runs of pancakes L (size k) and R (size m) each be increasing in t. Merging them swaps exactly the pairs (x, y) with x in L, y in R, x > y. Number L from its right end and R from its left end. The cells (a, b), for the a-th of L and the b-th of R, that must be swapped form a Young diagram. Cell (a, b) is a swap at gap g₀ + b − a, where g₀ + 0 is the gap between L and R. It can be done as soon as (a − 1, b) and (a, b − 1) are done.
 
-**Lemma 3 (rectangle).** A full a₀ × b₀ rectangle takes 2a₀b₀ − 1 + (a₀ + b₀ − 2) flips from its first swap to its last.
+**Lemma 3 (rectangle).** A full a₀ × b₀ rectangle takes at most 2a₀b₀ − 1 + (a₀ + b₀ − 2) flips from its first swap to its last.
 
 *Proof.* Do the cells level by level, a + b constant, alternating direction. On one level consecutive gaps differ by 2, so each move costs one flip by (T1). From the last cell of a level to the first of the next, the gap changes by ±1 and the direction turns, which costs two flips by (T2). There are a₀b₀ swaps, a₀b₀ − 1 moves between them, and a₀ + b₀ − 2 of these moves cost one extra flip. ∎
 
