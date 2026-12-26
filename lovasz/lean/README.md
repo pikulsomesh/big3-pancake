@@ -306,7 +306,7 @@ theorem TwoPower.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
 
-Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** a conjecture, `TwoPower.OctagonConjecture`; it is not proved and nothing uses it.
+Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** two conjectures, `TwoPower.OctagonConjecture` and `TwoPower.LinearOctagonConjecture`; they are not proved and nothing uses them.
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
