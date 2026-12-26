@@ -344,3 +344,31 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t �
 | `Peeling/Examples.lean` | three starting sets, checked by the kernel | Theorem 4 |
 
 `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`).
+
+## Lifting through a normal subgroup of odd order
+
+`NormalLift/` proves the three theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
+
+```lean
+theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P] [DecidableEq P]
+    [MulAction Γ P] [MulAction.IsPretransitive Γ P] (hodd : Odd (Fintype.card P))
+    (T : Finset (Finset P)) (h3 : ∀ t ∈ T, t.card = 3)
+    (hinv : ∀ γ : Γ, ∀ t ∈ T, t.image (γ • ·) ∈ T)
+    (hconn : ∀ R : Setoid P, (∀ t ∈ T, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q) :
+    ∃ S ⊆ T, 2 * S.card + 1 = Fintype.card P ∧
+      ∀ R : Setoid P, (∀ t ∈ S, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q
+```
+
+`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem.
+
+**What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one.
+
+| file | content | in `NORMAL_LIFTS.md` |
+|---|---|---|
+| `Exchange.lean` | the core never identifies two points of a triple that is not dead | section 2, Step 1 |
+| `Relations.lean`, `Count.lean` | the count when no triple is dead | section 2, Step 3 |
+| `Tree.lean` | the induction and the tree theorem | section 2, Step 2 |
+| `Switch.lean` | switching a tree of hexagons | section 3 |
+| `Main.lean` | the count of lifted cycles and the lifting theorem | sections 1, 3 |
+
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. Compiled by calling `lean` directly, not with `lake`.
