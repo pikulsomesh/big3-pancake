@@ -332,3 +332,27 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t �
 | `Peeling/Examples.lean` | three starting sets, checked by the kernel | Theorem 4 |
 
 `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`).
+
+## Graphs with a transitive group of shifts
+
+`Shifts/` proves the theorem and corollaries of [`../SHIFTS.md`](../SHIFTS.md). Nothing published is assumed, and the graphs need not be Cayley graphs.
+
+```lean
+/-- The shifts of a graph: automorphisms that move every vertex to a neighbour. -/
+def shifts (X : SimpleGraph V) : Set (X ≃g X) := {φ | ∀ x, X.Adj x (φ x)}
+
+theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.card V)
+    (h : ∀ x y, ∃ φ ∈ Subgroup.closure (shifts X), φ x = y) : X.IsHamiltonian
+```
+
+**What to read to trust it.** The statements in `Main.lean` and the definitions `shifts` and `cosetGraph` there.
+
+| file | content |
+|---|---|
+| `Shifts/Tour.lean` | tours as permutations, inserting one tour into another |
+| `Shifts/Grow.lean` | the claim of section 3: property (∗) is `State`, the growing step is `State.grow` |
+| `Shifts/Main.lean` | the theorem, coset graphs, simple groups |
+
+`Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
+
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
