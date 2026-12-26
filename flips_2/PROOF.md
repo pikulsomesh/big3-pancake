@@ -1,6 +1,6 @@
 # Hamilton cycles with the flips n, n − 1 and 2
 
-**Status.** A written proof for every n ≥ 10 that uses a finite computer check (one base case and four small cases, section 7), and explicit cycles for n = 4 to 9. By an AI session, 26 December 2026. Not yet reviewed by a human mathematician.
+**Status.** A written proof for every n ≥ 10 that uses a finite computer check (one base case and four small cases, section 7), and explicit cycles for n = 4 to 9. By an AI session, 26 December 2026. A second AI session re-derived sections 1 to 5, rewrote the finite checks independently, and found no gap. No human mathematician has reviewed it yet.
 
 Write r_k for the flip of the top k pancakes.
 
@@ -10,7 +10,7 @@ No two of the three flips have a product of order 3 when n ≥ 5 (the orders are
 
 **What was known.** These three flips generate Sₙ (Bass and Sudborough 2003). [Konstantinova and co-authors](https://arxiv.org/abs/2511.16959) report by computer that cubic pancake graphs are Hamiltonian for n ≤ 7. We found no proof for all n for this family, in a web search only. "Not found" does not mean new.
 
-**Idea.** The flips n and n − 1 alone split the stacks into cycles, one for each circular arrangement. The 8-cycles made by the flips n and 2 join them. We build one cycle inside a window of w beads and pass from w to w + 1 by joining w + 1 relabelled copies. What a joint does depends only on the cyclic order in which each copy meets six special words, and this order repeats with period 3. So a finite check covers all n.
+**Idea.** The flips n and n − 1 alone split the stacks into cycles, one for each circular arrangement. The 8-cycles made by the flips n and 2 join them. We build one cycle inside a window of w beads and pass from w to w + 1 by joining w + 1 relabelled copies. What a joint does depends only on the cyclic order in which each copy meets six special words, and only three orders P, Q, R ever occur, each leading to the next. So a finite check covers all n.
 
 ## 1. A traveller on circles
 
@@ -94,6 +94,8 @@ and all these 2w + 1 sets are disjoint and pairwise unlinked.
 *Proof.* By computer (`tower.py`, function `check`). `base6.txt` holds a window cycle H₆, found by random search, with two J-sets, a K-set and one L-set. Joining seven copies of it, in an order found by search, gives H₇. The program follows H₇ through all its words and gaps, and verifies each part of I(7). ∎
 
 So I(w) holds for all w ≥ 7.
+
+The J-type at w + 1 is the K-type at w, and the K-type at w + 1 follows the J-type at w. From w = 7 the J-types are P, Q, Q, R, R, P, and then repeat with period 6. The first joint of type R is at w = 10. No window that large was built, so that case rests on the finite check of Lemma 2, which two independent programs confirm.
 
 ## 5. Closing the circle
 
