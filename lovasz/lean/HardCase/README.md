@@ -17,9 +17,25 @@ Machine-checked versions of the results behind the bipartite case of (ab)³ = 1.
 
 Corollary 2 of that file is not covered yet, because it uses contraction lemmas from `UNIFORM.md` and `EVEN.md`.
 
+## Proved, assuming Lovász's formula for graphs
+
+Lovász's 1980 min-max formula for forests of triples in a graph is not proved here. It is the proposition `GraphicParity` in [`Blocks.lean`](Blocks.lean), and each theorem below takes it as an open hypothesis `hP`. It is not an axiom, so it shows in the statement of every theorem that needs it.
+
+| result | Lean | file |
+|---|---|---|
+| Theorem L of `lovasz/LOOP.md` | `theoremL` | [`TheoremL.lean`](TheoremL.lean) |
+| Theorem L⁺ of `lovasz/LOOP.md` | `theoremLplus` | [`TheoremL.lean`](TheoremL.lean) |
+| Corollary in section 2 of `lovasz/LOOP.md` | `corollaryL` | [`CorollaryL.lean`](CorollaryL.lean) |
+
+The Proposition of section 4 of `LOOP.md` is not covered.
+
+In these statements a triple is counted once for each of the six elements of its hexagon. So m = |bc| triples are `3 * Nat.card D` elements, with D = ⟨b, c⟩ and |D| = 2m.
+
+The proof of L⁺ is for an abstract system of triples (`Sys` in `Account.lean`, `Sys.exists_forest` in `Criterion.lean`). `Triples.lean` proves the cut bound, Lemma 1 of `PROOF.md`, with nothing assumed.
+
 ## What to read to trust it
 
-The two statements, and the definitions they use. The rest is mathlib's own.
+The statements, and the definitions they use. The rest is mathlib's own.
 
 | definition | file | meaning |
 |---|---|---|
@@ -28,6 +44,10 @@ The two statements, and the definitions they use. The rest is mathlib's own.
 | `toggled` | `OneCycle.lean` | symmetric difference of the walk and the b- and c-edges |
 | `loopPoints` | `OneCycle.lean` | the cosets of ⟨b, c⟩ that the walk visits |
 | `loopCycles` | `OneCycle.lean` | the connected components of `toggled` that meet these cosets |
+| `tri` | `Triples.lean` | the triple gD, gaD, gbaD |
+| `nbrs` | `Triples.lean` | the points next to the point D; their number is d |
+| `outGraph`, `Z1`, `Z2` | `TheoremL.lean` | points outside Z joined by common triples; conditions (Z1) and (Z2) |
+| `joinS`, `classes`, `IsForest`, `GraphicParity` | `Blocks.lean` | Lovász's formula, the assumption |
 | `Glues`, `JoinsAll` | `Switch.lean` | a set of triples and Z join all points |
 
 `u` and `u′` in the statement are any integers with tᵘ = (bc)ʲ and t^{u′} = a(cb)^{j′}a, where j, j′ ≥ 1 are least such that these elements are powers of t.
