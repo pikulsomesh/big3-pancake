@@ -59,14 +59,17 @@ lemma Good.const {L : Type*} {Z : Set (G ⧸ D)} {T : Finset G} {col : G → G}
   · rw [QuotientGroup.mk_mul_of_mem u hc]
 
 open Classical in
-/-- Switching one more triple whose three points lie in different components. Only the hexagon of
-the triple changes. -/
-lemma Hex.insert' {L : Type*} [Finite G] (H : Hex a b D) (I : Invs a b c) (hcD : c ∈ D)
+/-- Switching one more triple whose three points lie in different components. The colour is `b` on the
+hexagon of the triple and unchanged elsewhere. -/
+lemma Hex.insert_col {L : Type*} [Finite G] (H : Hex a b D) (I : Invs a b c) (hcD : c ∈ D)
     {Z : Set (G ⧸ D)} {T : Finset G} {col : G → G} (hG : Good a b c Z T col) (e : G)
     (f : G ⧸ D → L) (hf : Glues a b Z T (Setoid.ker f)) (h1 : f (e : G) ≠ f (e * a : G))
     (h2 : f (e : G) ≠ f (e * b * a : G)) (h3 : f (e * a : G) ≠ f (e * b * a : G)) :
-    ∃ col', Good a b c Z (insert e T) col' ∧ ∀ g, col' g = col g ∨ col' g = b ∧
-      (g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨ g = e * b * a ∨ g = e * b * a * b) := by
+    ∃ col', Good a b c Z (insert e T) col' ∧
+      (∀ g, (g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨ g = e * b * a ∨ g = e * b * a * b) →
+        col' g = b) ∧
+      ∀ g, ¬ (g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨ g = e * b * a ∨ g = e * b * a * b) →
+        col' g = col g := by
   -- the hexagon
   let O : Set G := {e, e * b, e * a, e * a * b, e * b * a, e * b * a * b}
   have hO : ∀ g, g ∈ O ↔ g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨ g = e * b * a ∨
@@ -145,7 +148,8 @@ lemma Hex.insert' {L : Type*} [Finite G] (H : Hex a b D) (I : Invs a b c) (hcD :
   have hnew : ∀ g ∈ O, (fac a b c col').Reachable g (g * a) := fun g hg =>
     (I.adj hv (by simp) g (by rw [hin g hg]; exact I.ab)).reachable
   refine ⟨col', ⟨hv, fun g => hkeep _ _ (hG.rb g), fun g => hkeep _ _ (hG.rc g),
-    fun g g' hg hg' => hkeep _ _ (hG.rZ g g' hg hg'), ?_, ?_⟩, fun g => ?_⟩
+    fun g g' hg hg' => hkeep _ _ (hG.rZ g g' hg hg'), ?_, ?_⟩,
+    fun g hg => hin g ((hO g).2 hg), fun g hg => hout g fun h => hg ((hO g).1 h)⟩
   · intro e' he'
     rcases Finset.mem_insert.1 he' with rfl | he'
     · refine ⟨hnew _ ((hO _).2 (by simp)), ?_⟩
@@ -164,9 +168,21 @@ lemma Hex.insert' {L : Type*} [Finite G] (H : Hex a b D) (I : Invs a b c) (hcD :
     · rw [hout g hg]
       refine (hG.free g).imp id fun h R hR => h R ⟨hR.1, fun e' he' => ?_⟩
       exact hR.2 e' (Finset.mem_insert_of_mem he')
-  · by_cases hg : g ∈ O
-    · exact Or.inr ⟨hin g hg, (hO g).1 hg⟩
-    · exact Or.inl (hout g hg)
+
+open Classical in
+/-- Switching one more triple whose three points lie in different components. Only the hexagon of
+the triple changes. -/
+lemma Hex.insert' {L : Type*} [Finite G] (H : Hex a b D) (I : Invs a b c) (hcD : c ∈ D)
+    {Z : Set (G ⧸ D)} {T : Finset G} {col : G → G} (hG : Good a b c Z T col) (e : G)
+    (f : G ⧸ D → L) (hf : Glues a b Z T (Setoid.ker f)) (h1 : f (e : G) ≠ f (e * a : G))
+    (h2 : f (e : G) ≠ f (e * b * a : G)) (h3 : f (e * a : G) ≠ f (e * b * a : G)) :
+    ∃ col', Good a b c Z (insert e T) col' ∧ ∀ g, col' g = col g ∨ col' g = b ∧
+      (g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨ g = e * b * a ∨ g = e * b * a * b) := by
+  obtain ⟨col', h, h4, h5⟩ := H.insert_col I hcD hG e f hf h1 h2 h3
+  refine ⟨col', h, fun g => ?_⟩
+  by_cases hg : g = e ∨ g = e * b ∨ g = e * a ∨ g = e * a * b ∨ g = e * b * a ∨ g = e * b * a * b
+  · exact Or.inr ⟨h4 g hg, hg⟩
+  · exact Or.inl (h5 g hg)
 
 open Classical in
 /-- Switching one more triple whose three points lie in different components. -/
