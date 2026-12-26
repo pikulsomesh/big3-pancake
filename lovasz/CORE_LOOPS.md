@@ -51,5 +51,6 @@ In Lean, `Data` collects the hypotheses on the walk. The condition on the gcd is
 - We took 118 groups in which no loop works on either side: one for each of the 117 quadruples of TWO_POINTS.md, section 5, and the group of order 3600. In 87 of them, some walk as in Theorem 1 with the largest possible K has the forest, on one side or the other. The forest was tested by rank over a prime field. For 43 of the 87, all of order at most 800, the Hamilton cycle was completed and walked.
 - Of the other 31, 21 have a Hamilton cycle that takes the hexagons one after another ([HEXAGON_WORDS.md](HEXAGON_WORDS.md)). In 20 of them a search found it, and for (2352, 28, 28, 14) the theorem there gives it.
 - That leaves 10 groups for which neither method gave a Hamilton cycle. Their (|G|, |bc|, |ac|, |abac|) are (720, 30, 30, 6), (1080, 45, 45, 9), (1152, 24, 24, 12), (1440, 60, 60, 12), (1440, 60, 60, 4), (2016, 42, 42, 6), (2592, 36, 36, 4), (4032, 28, 28, 4) and (4032, 36, 36, 4), and the group of order 3600 with |bc| = |ac| = 30.
+  They are not counterexamples. A local search (switching hexagons and random alternating cycles in a 2-factor) found a Hamilton cycle in each of the 10. The program is not in the repository.
 
 These groups come from random searches. This is not a classification.
