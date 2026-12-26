@@ -62,7 +62,7 @@ The second session's own code tested 5,118 more colourings, some possibly repeat
 ## 4. Scope and prior work
 
 - [Potočnik and Vidali](https://arxiv.org/pdf/2005.01635) classify cubic vertex-transitive graphs of girth 6 (Theorem 1, read through a page summary). Apart from torus maps and the Desargues graph there are two types. In one, every vertex lies on one hexagon. PROOF.md and Theorem F cover the graphs of that type whose hexagons can be coloured a, b consistently with a group transitive on the b-edges.
-- **Update:** [GIRTH6.md](GIRTH6.md) gives a written proof of a Hamilton path for these too, not yet independently checked.
+- **Update:** [GIRTH6.md](GIRTH6.md) gives a written proof of a Hamilton path for these too, checked by a second AI session, no human review.
 - **Left open here:** the graphs of that type with no such colouring. Then this method has no symmetric 2-factor to start from, and the cut bound has nothing to act on. A small experiment on nine such graphs, G/⟨t⟩ for G = PSL(2, p), p = 11, 13, 23 (330 to 3,036 vertices), found a Hamilton cycle by hexagon switches every time. That is computed, not proved.
 - **To check before calling this new:** Aboomahigir and Nedela, [Cubic Cayley graphs of girth at most six and their hamiltonicity](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034). We could not open its full text here, so we do not know what it says about one involution and an element of order 6. Searches for Hamilton cycles in Haar graphs returned results for cyclic groups (bicirculants) only.
 - The stronger cycle theorems of [CYCLES.md](CYCLES.md) and [HARD_CASE.md](HARD_CASE.md) use the group structure of D = ⟨b, c⟩. We have not tried to extend them.

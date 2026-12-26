@@ -1,6 +1,6 @@
 # Cubic vertex-transitive graphs of girth 6
 
-**Status.** A written proof with computer checks (section 8), by an AI session on 26 December 2026. No independent check yet, and no human review. It uses four published results, listed in section 9. The full Lovász conjecture remains open.
+**Status.** A written proof with computer checks (section 8), by an AI session on 26 December 2026. A second AI session re-derived sections 2 to 7 and found no gap, taking the cited theorems as given. No human has reviewed it. It uses three published results, listed in section 9. The full Lovász conjecture remains open.
 
 ## 1. Result
 
@@ -31,9 +31,13 @@ Theorem 2 does not need a symmetric a/b colouring of the hexagons and does not n
 
 *Y is simple.* Y is edge-transitive, so all edges have the same multiplicity. This rules out loops and double edges. A triple edge gives a map with 2 triangles, hence 6 arcs, against ℓ ≥ 7.
 
-*Y is cyclically 4-edge-connected, or Y = K₄.* If every edge of Y is in λ triangles, a vertex is in 3λ/2 triangles, so λ is 0 or 2, and λ = 2 means K₄. If λ = 0, Y has girth at least 4, and the cyclic connectivity of a cubic edge-transitive graph equals its girth (Nedela and Škoviera). If Y = K₄, then M has 12 arcs and ℓ divides 12, so ℓ = 12 and the single vertex cycle is a Hamilton cycle.
+*Y is cyclically 4-edge-connected*, by the following lemma.
 
-*Forests.* Let S be a largest set of vertices of Y that induces a forest, and N = |V(Y)|. By Payan and Sakarovitch, one of these holds:
+**Lemma 0.** In a connected simple cubic edge-transitive graph Y, no set of at most 3 edges separates two parts that both have at least 2 vertices, and no set of at most 2 edges separates Y at all.
+
+*Proof.* Let δ(A) be the number of edges leaving A. If the edge-connectivity k is at most 2, let A be a smallest nonempty set with δ(A) = k. If k = 3, suppose there is A with δ(A) = 3 and |A|, |Aᶜ| ≥ 2, and take a smallest one. In both cases 2|A| ≤ |V(Y)|. Let B ≠ A be an image of A under an automorphism with C = A ∩ B nonempty. We have δ(C) + δ(A∪B) ≤ 2k and δ(A∖B) + δ(B∖A) ≤ 2k, and every term is at least k (note that A ∪ B is not everything, as |(A∪B)ᶜ| ≥ |C|). So C and A∖B are smaller sets with δ = k. For k ≤ 2 this contradicts the choice of A. For k = 3 it does if |C| ≥ 2 or |A∖B| ≥ 2. Otherwise |A| = 2, but then δ(A) ≥ 4. So images of A are equal or disjoint, and an edge leaving A lies inside no image of A. By edge-transitivity no edge lies inside A, so δ(A) = 3|A|. This is at least 3 for k ≤ 2 and at least 6 for k = 3, a contradiction. ∎
+
+*Forests.* By Payan and Sakarovitch there is a set S of vertices of Y with one of these properties (for Y = K₄ take two adjacent vertices, the second case):
 
 - S induces a tree and its complement is independent;
 - S induces a tree and its complement spans exactly one edge;
@@ -174,7 +178,7 @@ Now each hexagon h has three neighbours A, B, C, the links at positions 1, 4 goi
 
 *Proof.* Add vu. If there are now two faces, both pass v, once each: the two corners at v are on different faces. The face at the corner for vw at w is one of them. Put vw at v into the corner of the other one; the two faces merge. If there is still one face, then the band vu was twisted relative to the face. The face now arrives at v along the old edge twice, once on each side of it, and both times continues along vu. So it passes the two corners at v in opposite directions of rotation around v. For an edge added inside one face, whether the face splits depends on its twist relative to the directions at its two ends. So exactly one of the two corners at v leaves one face. ∎
 
-*Choosing the order.* If Δ₀ = K₄, all 64 twist patterns were checked by computer: the least number of faces is at most 2. Otherwise Δ₀ is triangle-free (as for Y in section 2) and cyclically 4-edge-connected, and Payan and Sakarovitch give S with one of the three properties in section 2. The final cyclic order at a vertex is fixed only when its third edge is added, so all positions are allowed on the way.
+*Choosing the order.* Δ₀ is simple, connected and edge-transitive, so by Lemma 0 it is cyclically 4-edge-connected, and there is S with one of the three properties in section 2. The final cyclic order at a vertex is fixed only when its third edge is added, so all positions are allowed on the way.
 
 - *S a tree, complement independent.* The tree has one face. Each v outside S has its three neighbours in S. Add one edge (v is then a leaf, one face), then the other two by (7). At the end there is one face.
 - *S a tree, complement with one edge vv′.* Add the other outside vertices as before. Attach v and v′ to S by one edge each. Add the other edge from v to S and the edge vv′ by (7). Then add the last edge at v′. At most two faces.
@@ -193,7 +197,9 @@ They check the steps and do not replace a reader.
 | Section 7: least number of faces over all cyclic orders | `check_girth6_faces.py` | K₄, all 64 twist patterns: 2. K₃,₃, all 512: 1. Heawood graph, 40 random patterns: 1 |
 | The numbers in the table of section 6 | `check_girth6_costs.py` | exact fractions |
 
-The lemma check works over GF(2¹⁶) with random values in place of variables. A few times per run a value is unlucky; the program then draws again, and a real failure would persist.
+The second session wrote its own code, without reading ours: over 200 graphs of girth 6 with up to 1,500 vertices, including the doubled case, and 1.4 million random hexagon systems, 128,000 of them active with κ ≥ 3. No failure.
+
+Our lemma check works over GF(2¹⁶) with random values in place of variables. A few times per run a value is unlucky; the program then draws again, and a real failure would persist.
 
     python3 check_girth6_graphs.py 1 60     # seed, seconds
     python3 check_girth6_lemmas.py 1 60
@@ -201,9 +207,9 @@ The lemma check works over GF(2¹⁶) with random values in place of variables. 
 
 ## 9. What is used, and prior work
 
-**Used without proof:** the classification of Potočnik and Vidali (read through a page-reading tool, including its Theorem 1); [Nedela and Škoviera 1995](https://dml.cz/bitstream/handle/10338.dmlcz/132921/MathSlov_45-1995-5_3.pdf), Theorem 17, cyclic connectivity equals girth for cubic vertex-transitive and edge-transitive graphs; Payan and Sakarovitch 1975, as quoted in [Glover and Marušič](https://arxiv.org/pdf/math/0508647), Proposition 3.2; a connected vertex-transitive graph has a matching missing at most one vertex (Godsil and Royle, *Algebraic Graph Theory*, section 3.5).
+**Used without proof:** the classification of Potočnik and Vidali (read through a page-reading tool, including its Theorem 1); Payan and Sakarovitch 1975, as quoted in [Glover and Marušič](https://arxiv.org/pdf/math/0508647), Proposition 3.2 (we did not see the original); a connected vertex-transitive graph has a matching missing at most one vertex (Godsil and Royle, *Algebraic Graph Theory*, section 3.5).
 
-**Known before.** Type (a): Hamilton cycles in torus maps of this kind have been studied for a long time, and these graphs are Cayley graphs of generalised dihedral groups. Type (b): Glover and Marušič proved it for Cayley graphs of (2, s, 3)-groups. The argument in section 2 is theirs; it needs only the triangulation, so it also covers graphs that are not Cayley graphs. Cubic Cayley graphs of girth at most 6: Aboomahigir and Nedela 2019, whose full text we could not read. Section 7 is close to known results on upper embeddable graphs.
+**Known before.** Type (a): Hamilton cycles in torus maps of this kind have been studied for a long time, and these graphs are Cayley graphs of generalised dihedral groups. Type (b): Glover and Marušič proved it for Cayley graphs of (2, s, 3)-groups. The argument in section 2 is theirs; it needs only the triangulation, so it also covers graphs that are not Cayley graphs. Cubic Cayley graphs of girth at most 6: Aboomahigir and Nedela ([2019](https://www.iam.fmph.uniba.sk/amuc/ojs/index.php/amuc/article/view/1034)). According to the second session, which read it through a page-reading tool, it lists a² = b⁶ = 1 as undecided, with no path result. Section 7 is close to known results on upper embeddable graphs.
 
 **Not found** in a short search: a proof for type (c), or Theorem 1 as a whole. The structure in section 5 is close to the theory of linear matroid and delta-matroid parity (Lovász; Geelen, Iwata, Murota). An expert may recognise it. Do not call the result new before someone has checked.
 
