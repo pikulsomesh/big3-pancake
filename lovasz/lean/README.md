@@ -191,7 +191,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## Groups without short extra relations (`NoShort`)
 
-`NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. The proof is new and uses no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
+`NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. It also proves Theorem R of [`../NO_SHORT_RELATIONS.md`](../NO_SHORT_RELATIONS.md) with its Corollary for sequences of quotients: the same for all l, m ≥ 4 that are not both even (`NoShort.theoremR`, `NoShort.theoremR_words`, `NoShort.corollaryR`). The proofs differ from the written ones and use no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
 
 ## Random generators of SL(2, p)
 
@@ -281,8 +281,58 @@ In words: a connected graph in which every vertex has at least three neighbours 
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
+## When aba lies in ⟨b, c⟩ and |ab| is a power of 2
+
+`TwoPower/` proves the theorem of [`../TWO_POWER.md`](../TWO_POWER.md). Nothing published is assumed.
+
+```lean
+theorem TwoPower.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hbc : b ≠ c)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hD : a * b * a ∈ Subgroup.closure ({b, c} : Set G))
+    (m : ℕ) (hm : orderOf (a * b) = 2 ^ m) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** a conjecture, `TwoPower.OctagonConjecture`; it is not proved and nothing uses it.
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
+## Groups without short extra relations: an explicit length
+
+`Explicit/` proves Theorem R′ of [`../EXPLICIT_LENGTH.md`](../EXPLICIT_LENGTH.md): a Hamilton cycle if (ab)³ = 1, |bc| ≥ 5 is odd, |ac| ≥ 4, and every extra relation has more than |ac| + 8 letters a. Nothing published is assumed. The statement and the proof are on [its own page](Explicit/README.md). `Explicit/Tits.lean` has the reflection representation and Tits's lemma for every Coxeter group with finite orders.
+
 ## Nearly spanning cycles
 
 `NearSpanning/` proves Theorems N, G and O of [`../NEAR_SPANNING.md`](../NEAR_SPANNING.md): `NearSpanning.long_cycle`, `NearSpanning.cubic_girth` and `NearSpanning.cayley_order`. **Two results of a 2026 preprint are assumed**, as the explicit hypotheses `PublishedMerging` and `PublishedDichotomy` at the top of `NearSpanning/Merge.lean`. `Merge.lean` has the repeated merging. `Main.lean` has the matching (from Tutte's theorem in mathlib and `Obstructions/SymmetryCuts.lean`) and the two applications.
 
 Lean 4.35.0, same mathlib commit. No `sorry`, only the axioms `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts both files. Compiled by calling `lean` directly, not with `lake`.
+
+## One subgroup at a time
+
+`Peeling/` proves the four theorems of [`../PEELING.md`](../PEELING.md). Nothing published is assumed. The two reductions:
+
+```lean
+theorem Peeling.counterexample_path [Fintype (G ⧸ H)] (hgen : Subgroup.closure S = ⊤)
+    (hinv : ∀ s ∈ S, s⁻¹ ∈ S)
+    (hno : ¬ Traceable (mulCayley S)) (hH : H ≠ ⊥) (h : Connected S H)
+    (hover : ∀ s ∈ S, s ∉ H → 3 ≤ Nat.card (overlap H s)) :
+    (cosetGraph S H).Connected ∧ (∀ p q, ∃ φ : cosetGraph S H ≃g cosetGraph S H, φ p = q) ∧
+      ¬ Traceable (cosetGraph S H) ∧ Fintype.card (G ⧸ H) < Fintype.card G
+
+theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t ∈ S, t ∉ H → t = s)
+    (hno : ¬ (mulCayley S).IsHamiltonian) (h : Connected S H) (h3 : 3 ≤ Fintype.card (G ⧸ H)) :
+    (cosetGraph S H).Connected ∧ (arc-transitive) ∧ ¬ (cosetGraph S H).IsHamiltonian
+```
+
+**What to read to trust it.** The statements, and the definitions `HamPath` (`Blocks.lean`), `Arc`, `Connected`, `Laceable`, `overlap` and `cosetGraph` (`Group.lean`), `Traceable` (`Cosets.lean`), `fixing`, `Climbs` and `incl` (`Symmetric.lean`). `Peeling.Connected` means Hamilton-connected, not mathlib's connected.
+
+| file | content | in `PEELING.md` |
+|---|---|---|
+| `Peeling/Blocks.lean` | joining paths of blocks | Lemma A, Theorem 3 |
+| `Peeling/Group.lean` | cosets, overlaps, from paths to mathlib's Hamilton cycles | Lemma B, Theorem 3 |
+| `Peeling/Cosets.lean` | the coset graph and the reductions | Theorems 1, 2 |
+| `Peeling/Symmetric.lean` | symmetric and alternating groups | Theorem 4 |
+| `Peeling/Examples.lean` | three starting sets, checked by the kernel | Theorem 4 |
+
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`).

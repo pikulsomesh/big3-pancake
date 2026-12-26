@@ -215,6 +215,76 @@ lemma wset_core {Q : Type*} [Group Q] {w C : Q} (hw : w ^ 3 = 1) :
   have hm : ∀ j : Fin 3, (bl w C 0)⁻¹ * bl w C j.succ ∈ Subgroup.closure (wset w C : Set Q) :=
     fun j => Subgroup.subset_closure (by
       rw [wset, Finset.coe_image]; exact ⟨(j, true), by simp, by simp⟩)
-  exact blocks_core hw (hm 0) (hm 1) (hm 2)
+  obtain ⟨h1, h2, h3, -⟩ := blocks_core hw (hm 0) (hm 1) (hm 2)
+  exact ⟨h1, h2, h3⟩
+
+/-- The group that the `tⱼ` generate is normalised by `w` and `C`. -/
+lemma wset_normal {Q : Type*} [Group Q] {w C : Q} (hw : w ^ 3 = 1) :
+    ∀ x ∈ Subgroup.closure (wset w C : Set Q),
+      (w * x * w⁻¹ ∈ Subgroup.closure (wset w C : Set Q) ∧
+        w⁻¹ * x * w ∈ Subgroup.closure (wset w C : Set Q)) ∧
+      (C * x * C⁻¹ ∈ Subgroup.closure (wset w C : Set Q) ∧
+        C⁻¹ * x * C ∈ Subgroup.closure (wset w C : Set Q)) := by
+  have hw' : w * w * w = 1 := by rw [← hw, pow_succ, pow_two]
+  set K := Subgroup.closure (wset w C : Set Q) with hK
+  have hm : ∀ j : Fin 3, (bl w C 0)⁻¹ * bl w C j.succ ∈ K :=
+    fun j => Subgroup.subset_closure (by
+      rw [wset, Finset.coe_image]; exact ⟨(j, true), by simp, by simp⟩)
+  obtain ⟨-, -, -, hJK⟩ := blocks_core hw (hm 0) (hm 1) (hm 2)
+  set t := w * C⁻¹ with ht
+  set J := Subgroup.closure {t, w * t * w⁻¹, w * w * t * w⁻¹ * w⁻¹} with hJ
+  have j0 : t ∈ J := Subgroup.subset_closure (by simp)
+  have hwJ : ∀ x ∈ J, w * x * w⁻¹ ∈ J := by
+    intro x hx
+    have : J ≤ J.comap (MulAut.conj w).toMonoidHom := by
+      refine (Subgroup.closure_le _).2 ?_
+      rintro y (rfl | rfl | rfl)
+      · exact Subgroup.subset_closure (by simp)
+      · change w * (w * t * w⁻¹) * w⁻¹ ∈ J
+        have : w * (w * t * w⁻¹) * w⁻¹ = w * w * t * w⁻¹ * w⁻¹ := by group
+        rw [this]; exact Subgroup.subset_closure (by simp)
+      · change w * (w * w * t * w⁻¹ * w⁻¹) * w⁻¹ ∈ J
+        have : w * (w * w * t * w⁻¹ * w⁻¹) * w⁻¹ = (w * w * w) * t * (w * w * w)⁻¹ := by group
+        rw [this, hw']; simpa using j0
+    exact this hx
+  have hwJ' : ∀ x ∈ J, w⁻¹ * x * w ∈ J := by
+    intro x hx
+    have : w⁻¹ * x * w = (w * w * w)⁻¹ * (w * (w * x * w⁻¹) * w⁻¹) * (w * w * w) := by group
+    rw [this, hw']; simpa using hwJ _ (hwJ _ hx)
+  have hCJ : ∀ x ∈ J, C * x * C⁻¹ ∈ J := by
+    intro x hx
+    have : C * x * C⁻¹ = t⁻¹ * (w * x * w⁻¹) * t := by rw [ht]; group
+    rw [this]; exact J.mul_mem (J.mul_mem (J.inv_mem j0) (hwJ x hx)) j0
+  have hCJ' : ∀ x ∈ J, C⁻¹ * x * C ∈ J := by
+    intro x hx
+    have : C⁻¹ * x * C = w⁻¹ * (t * x * t⁻¹) * w := by rw [ht]; group
+    rw [this]; exact hwJ' _ (J.mul_mem (J.mul_mem j0 hx) (J.inv_mem j0))
+  have hKJ : K ≤ J := by
+    have h2 := hCJ' _ (hCJ' _ j0)
+    have hj : ∀ j : Fin 3, (bl w C 0)⁻¹ * bl w C j.succ ∈ J := by
+      intro j
+      fin_cases j
+      · change (w * C ^ 5)⁻¹ * (w * C * w * C ^ 3) ∈ J
+        have : (w * C ^ 5)⁻¹ * (w * C * w * C ^ 3) =
+            C⁻¹ * (C⁻¹ * (C⁻¹ * (C⁻¹ * t * C) * C) * C) * C := by
+          rw [ht]; simp only [pow_succ, pow_zero, one_mul]; group
+        rw [this]; exact hCJ' _ (hCJ' _ h2)
+      · change (w * C ^ 5)⁻¹ * (w * C ^ 2 * w * C ^ 2) ∈ J
+        have : (w * C ^ 5)⁻¹ * (w * C ^ 2 * w * C ^ 2) =
+            C⁻¹ * (C⁻¹ * (C⁻¹ * t * C) * C) * C := by
+          rw [ht]; simp only [pow_succ, pow_zero, one_mul]; group
+        rw [this]; exact hCJ' _ h2
+      · change (w * C ^ 5)⁻¹ * (w * C ^ 3 * w * C) ∈ J
+        have : (w * C ^ 5)⁻¹ * (w * C ^ 3 * w * C) =
+            C⁻¹ * (C⁻¹ * t * C) * C := by
+          rw [ht]; simp only [pow_succ, pow_zero, one_mul]; group
+        rw [this]; exact h2
+    refine (Subgroup.closure_le _).2 fun x hx => ?_
+    obtain ⟨⟨j, s⟩, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hx)
+    cases s
+    · simpa using J.inv_mem (hj j)
+    · simpa using hj j
+  exact fun x hx => ⟨⟨hJK (hwJ x (hKJ hx)), hJK (hwJ' x (hKJ hx))⟩,
+    hJK (hCJ x (hKJ hx)), hJK (hCJ' x (hKJ hx))⟩
 
 end HardCase

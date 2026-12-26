@@ -6,3 +6,5 @@ import HardCase.EitherParity
 import HardCase.QuotientLift
 import HardCase.EdgeTransitive
 import HardCase.Modulus
+import HardCase.ModulusTwo
+import HardCase.ThreeByThree
