@@ -1,6 +1,6 @@
 # Switching one face: both orders even, no short extra relations
 
-**Status.** Written proof with computer checks (section 7), by an AI session. Nobody has checked it yet, neither a second session nor a human. It takes Lovász's matroid parity theorem as given and uses [PROOF.md](PROOF.md), sections 3 to 7, the accounting of [ORDER4.md](ORDER4.md), section 3, and fact 2 of [CONTRACTION.md](CONTRACTION.md). The full Lovász conjecture remains open.
+**Status.** Written proof with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 6, with its own code for the tests; it found no gap in the theorem, and a missing case in section 5 that is now included. No human has reviewed it. It takes Lovász's matroid parity theorem as given and uses [PROOF.md](PROOF.md), sections 3 to 7, the accounting of [ORDER4.md](ORDER4.md), section 3, and fact 2 of [CONTRACTION.md](CONTRACTION.md). The full Lovász conjecture remains open.
 
 ## 1. Result
 
@@ -41,7 +41,7 @@ From now on assume (P1), (P2), l ≤ m and v even.
 
 ## 3. The switch, and the outer points
 
-By (P1) the point graph Γ has degree d = 2m ≥ 8. Let s₀, …, s_{l−1} be the points of S in cyclic order, Tᵢ the side triple of sᵢ, sᵢ₊₁, and zᵢ its third point. By (P2), zᵢ is outside S, the zᵢ are different, and the side triples are different. Put U = V∖S.
+By (P1) the point graph Γ has degree d = 2m ≥ 8. Let s₀, …, s_{l−1} be the points of S in cyclic order, Tᵢ the side triple of sᵢ, sᵢ₊₁, and zᵢ its third point. The reflection in E that exchanges sᵢ and sᵢ₊₁ fixes zᵢ but, as l is even, no point of S. So zᵢ is outside S. By (P2) the zᵢ are different, and the side triples are different. Put U = V∖S.
 
 *Switching the face* replaces the c-edges of E by its a-edges. The l c-edges lie on l different points, so their cycles become one. A hexagon whose triple is not a side triple has at most one point in S and shares no vertex with E: at a common vertex g it would contain gD and gaD, both in S. So, as in ORDER4.md, it is enough to find a forest of (v − l)/2 triples, none of them a side triple, after S is merged to one point.
 
@@ -106,7 +106,7 @@ Put α = φ − 2m and β = φ − 4m + 2, and use φ ≥ 8m²/9, m ≥ 4. Then 
 
 So (r₀, r₁) is (1, 0), (1, 1) or (2, 0).
 
-**l ≤ 8m/9.** (1, 0): (3) gives p ≥ m > l, impossible. (1, 1): p ≥ m − 1, so l ≥ m − 1, and with l even and l ≤ 8m/9 only m = 9, l = 8 is possible. There φ = 78, α + β = 104, and the middle term of (5) is 92. (2, 0): (3) gives 𝒢 ≤ p, and (4) gives 2φ ≤ 2l(m − 1) < 16m²/9, impossible. So the theorem is proved in this case, without (P3).
+**l ≤ 8m/9.** (1, 0): (3) gives p ≥ m > l, impossible. (1, 1): p ≥ m − 1, so l ≥ m − 1, and with l even and l ≤ 8m/9 only (m, l) = (5, 4), (7, 6) and (9, 8) are possible. There φ = 28, 50, 78 and α + β = 28, 60, 104, but the middle term of (5) is 12, 44, 92. (2, 0): (3) gives 𝒢 ≤ p, and (4) gives 2φ ≤ 2l(m − 1) < 16m²/9, impossible. So the theorem is proved in this case, without (P3).
 
 ## 6. l > 8m/9, with (P3)
 
@@ -155,3 +155,7 @@ In the same test the forest existed in **all 172 results with |D ∩ aDa| = 1** 
 This would give a Hamilton cycle for all groups with both orders even and D ∩ aDa = 1. What the proof above needs from (P2) is that points outside S have few neighbours in S, and few triples with two points in S.
 
 If D ∩ aDa ≠ 1, the switch of one face failed in 45 of 274 results, all with l ≥ d or d ≤ 5, where d = 2m/|D ∩ aDa|. There another loop is needed.
+
+**Which loop works then.** `check_face_or_loop.cpp` compares four switches in random bipartite groups with both orders even and ≥ 6 and both quotients even: the ⟨a, c⟩-face, the ⟨b, c⟩-face, and the loop (abac)ᵏ of [LOOP.md](LOOP.md) with its exchanged version. In 286 different cases (listed by |G|, m, l, k), |G| ≤ 40,000, both faces failed in 26, both loops failed in 2, and **at least one of the four always worked**. This is a test, not a proof.
+
+    g++ -std=c++17 -O3 -o check_face_or_loop check_face_or_loop.cpp && ./check_face_or_loop 9 40000 240 9
