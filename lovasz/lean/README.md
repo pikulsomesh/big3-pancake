@@ -189,6 +189,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `ShortestLoop` proves all results of [`../SHORTEST_LOOP.md`](../SHORTEST_LOOP.md): the parity of a set of disjoint loops depends only on its homology class when all orders are odd (`ShortestLoop.theorem_Q`), the rule for even orders (`ShortestLoop.theorem_Q'`), the quadratic form behind it with its corollaries, and Lemma R. Nothing published is assumed. See [`ShortestLoop/README.md`](ShortestLoop/README.md).
 
+## Groups without short extra relations (`NoShort`)
+
+`NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. The proof is new and uses no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
+
 ## Random generators of SL(2, p)
 
 `RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).

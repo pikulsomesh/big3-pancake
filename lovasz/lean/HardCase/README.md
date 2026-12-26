@@ -39,7 +39,7 @@ Theorem H and Lemma 7 are both cases of `contraction_eighth`, which allows any e
 
 The Proposition of section 4 of `LOOP.md` does not use Lovász's formula or the assumption d ≥ 6; only its Corollary does. Where the text uses the Euler characteristic of a surface, [`LoopParity.lean`](LoopParity.lean) compares the signs of the three permutations "turn around a point, a triple, an ⟨a, c⟩-coset". Condition (F) is `LoopF`.
 
-Not covered: Theorem I of `EVEN.md` and Theorem G of `UNIFORM.md`.
+Not covered here: Theorem I of `EVEN.md`, which is in [`../NoShort`](../NoShort/README.md), and Theorem G of `UNIFORM.md`.
 
 In these statements a triple is counted once for each of the six elements of its hexagon. So m = |bc| triples are `3 * Nat.card D` elements, with D = ⟨b, c⟩ and |D| = 2m.
 
