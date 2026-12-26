@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = (bc)³ = 1 and |ac| odd
 
-**Status.** Written proof with a computer check (section 7), by an AI session. A second AI session re-derived sections 2 to 5 and found no gap. No human has reviewed it. It relies on Lovász's matroid parity theorem (section 4), taken as given, and on [PROOF.md](PROOF.md) and [NONBIPARTITE.md](NONBIPARTITE.md). The full Lovász conjecture remains open, and so does the bipartite case of (ab)³ = 1 with |bc| ≥ 5.
+**Status.** Written proof with a computer check (section 7), by an AI session. A second AI session re-derived sections 2 to 5 and found no gap. No human has reviewed it. **Theorem U is also proved in Lean, with nothing assumed:** see [lean/Order3](lean/Order3/README.md). The Lean proof replaces section 5 by a shorter argument, written out there. It relies on Lovász's matroid parity theorem (section 4), taken as given, and on [PROOF.md](PROOF.md) and [NONBIPARTITE.md](NONBIPARTITE.md). The full Lovász conjecture remains open, and so does the bipartite case of (ab)³ = 1 with |bc| ≥ 5.
 
 ## 1. Result
 
