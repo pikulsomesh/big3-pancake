@@ -82,7 +82,7 @@ lemma Good.Ev_le (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h)) (hne 
   let F := Rat2 (Bool × H × Bool)
   have hB : BlockMap P Unit (fun _ => ()) := ⟨fun _ => hne.elim fun h => ⟨h, rfl⟩,
     fun h k => ⟨fun _ => G.one_block hP hn h k, fun _ => rfl⟩⟩
-  have h1 := le_finrank_ZT hB G hP hn (fun _ => True)
+  have h1 := le_finrank_ZT hB G.toRot hP hn (fun _ => True)
   symm
   have hle : ZT P (fun _ => ()) (fun _ => True) ≤ Submodule.map ka (Ev F τ) := by
     unfold ZT

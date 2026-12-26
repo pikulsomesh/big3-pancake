@@ -43,16 +43,21 @@ lemma dl_map (g : Sym τ) (S : Finset H) : dl τ (S.map g.σ.toEmbedding) = dl �
     rw [g.app_comm, key, key] at hy
     exact ⟨x, hy, rfl⟩
 
-/-- The hypotheses on a system of hexagons. Symmetries move every link to every other link. Every
-hexagon has a symmetry that rotates it by a third of a turn. Either all hexagons are equivalent, or
-the two ends of each edge of the first matching have links to the same hexagon. -/
-structure Good (τ : H × Fin 6 → H × Fin 6) : Prop where
+/-- Hexagons with links: every hexagon has a symmetry that rotates it by a third of a turn. -/
+structure Rot (τ : H × Fin 6 → H × Fin 6) : Prop where
   inv : ∀ x, τ (τ x) = x
   ne : ∀ x, τ x ≠ x
+  rot : ∀ h, ∃ g : Sym τ, g.σ h = h ∧ g.fl h = false ∧ ∀ x, g.π h x ≠ x
+
+/-- The hypotheses on a system of hexagons. Symmetries move every link to every other link. Every
+hexagon has a symmetry that rotates it by a third of a turn. Either all hexagons are equivalent, or
+the two ends of each edge of the first matching have links to the same hexagon, or solutions that
+are all constant on one hexagon are all constant on every hexagon. -/
+structure Good (τ : H × Fin 6 → H × Fin 6) : Prop extends Rot τ where
   conn : ∀ S : Finset H, S.Nonempty → (∀ x, x.1 ∈ S → (τ x).1 ∈ S) → S = univ
   trans : ∀ x y, ∃ g : Sym τ, g.app x = y ∨ g.app x = τ y
-  rot : ∀ h, ∃ g : Sym τ, g.σ h = h ∧ g.fl h = false ∧ ∀ x, g.π h x ≠ x
-  hex : (∀ h k, ∃ g : Sym τ, g.σ h = k) ∨ ∀ h i, (τ (h, ma i)).1 = (τ (h, i)).1
+  hex : (∀ h k, ∃ g : Sym τ, g.σ h = k) ∨ (∀ h i, (τ (h, ma i)).1 = (τ (h, i)).1) ∨
+    ∀ k, (∀ Q ∈ GSol τ, ¬ NC (Q k)) → ∀ Q ∈ GSol τ, ∀ h, ¬ NC (Q h)
 
 lemma Good.dl_pos (G : Good τ) {S : Finset H} (h0 : S.Nonempty) (h1 : S ≠ univ) : 0 < dl τ S := by
   by_contra h
