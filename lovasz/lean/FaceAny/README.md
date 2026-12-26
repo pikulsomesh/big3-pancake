@@ -2,7 +2,7 @@
 
 This is Theorem 2 of [`FACE_SMALL.md`](../../FACE_SMALL.md) with its Hamilton cycle. It contains Theorem 1 and Corollaries 2 and 3 of [`FACE_ANY.md`](../../FACE_ANY.md) and Theorem M⁺ of [`FACE_DENSE.md`](../../FACE_DENSE.md), all with d ≥ 40. Nothing published is assumed. A second AI session rebuilt the files, checked the statements against the written theorems and found no gap. It re-derived the account of the parts and the end by hand, and read the block cases only in Lean. No human has reviewed the statements or the proof.
 
-Not covered: Theorem 1 of `FACE_SMALL.md` (8 ≤ d < 40 with a condition), and Corollary 4 of `FACE_ANY.md` (a face that visits points several times).
+Theorem 1 of `FACE_SMALL.md` (8 ≤ d < 40 with a condition) and Corollary 4 of `FACE_ANY.md` (a face that visits points several times) are in [`FaceSmall`](../FaceSmall/README.md).
 
 ## The statements
 
