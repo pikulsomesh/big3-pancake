@@ -332,7 +332,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## Merging any even set of points
 
-`FaceAny/` proves Theorem 2 of [`../FACE_SMALL.md`](../FACE_SMALL.md): if (ab)³ = 1, |ac| is even, |ac| ≤ |bc|, |bc| ≥ 20 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle (`FaceAny.hamilton_cycle_of_free`). With a large overlap the same holds if a point has at least 40 and at least 2|ac| neighbours and ⟨a, c⟩ visits |ac| different points. This contains Theorem 1 and Corollaries 2 and 3 of [`../FACE_ANY.md`](../FACE_ANY.md) and Theorem M⁺ of [`../FACE_DENSE.md`](../FACE_DENSE.md). Nothing published is assumed. The statements and the proof, which uses a different count, are on [its own page](FaceAny/README.md).
+`FaceAny/` proves Theorem 2 of [`../FACE_SMALL.md`](../FACE_SMALL.md) (`FaceAny.forest`) and its Hamilton cycle: if (ab)³ = 1, |ac| is even, |ac| ≤ |bc|, |bc| ≥ 20 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle (`FaceAny.hamilton_cycle_of_free`). With a large overlap the same holds if |ac| is even, a point has at least 40 and at least 2|ac| neighbours and ⟨a, c⟩ visits |ac| different points. This contains Theorem 1 and Corollaries 2 and 3 of [`../FACE_ANY.md`](../FACE_ANY.md) and Theorem M⁺ of [`../FACE_DENSE.md`](../FACE_DENSE.md). Nothing published is assumed. The statements and the proof, which uses a different count, are on [its own page](FaceAny/README.md).
 
 ## A ring that leaves the other hexagons connected
 

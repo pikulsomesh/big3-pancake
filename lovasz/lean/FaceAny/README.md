@@ -1,6 +1,6 @@
 # Merging any even set of points, in Lean
 
-This is Theorem 2 of [`FACE_SMALL.md`](../../FACE_SMALL.md) with its Hamilton cycle. It contains Theorem 1 and Corollaries 2 and 3 of [`FACE_ANY.md`](../../FACE_ANY.md) and Theorem M⁺ of [`FACE_DENSE.md`](../../FACE_DENSE.md), all with d ≥ 40. Nothing published is assumed. No human has reviewed the statements or the proof.
+This is Theorem 2 of [`FACE_SMALL.md`](../../FACE_SMALL.md) with its Hamilton cycle. It contains Theorem 1 and Corollaries 2 and 3 of [`FACE_ANY.md`](../../FACE_ANY.md) and Theorem M⁺ of [`FACE_DENSE.md`](../../FACE_DENSE.md), all with d ≥ 40. Nothing published is assumed. A second AI session rebuilt the files, checked the statements against the written theorems and found no gap. It re-derived the account of the parts and the end by hand, and read the block cases only in Lean. No human has reviewed the statements or the proof.
 
 Not covered: Theorem 1 of `FACE_SMALL.md` (8 ≤ d < 40 with a condition), and Corollary 4 of `FACE_ANY.md` (a face that visits points several times).
 
@@ -25,7 +25,7 @@ The other theorems use the number d of neighbours of a point, that is, the numbe
 |---|---|
 | `hamilton_cycle_of_face` (`Main.lean`) | (ab)³ = 1, d ≥ 40, \|ac\| even and at most d/2, and only the power 1 of ac lies in D (so the face ⟨a, c⟩ visits \|ac\| different points): Hamilton cycle. D ∩ aDa may be large |
 | `hamilton_cycle_of_short_word` (`Main.lean`) | (ab)³ = 1, d ≥ 40, and a·x₁⋯a·x_r = 1 with xᵢ ∈ {b, c}, r even, 4 ≤ r ≤ d/2, that visits r different points: Hamilton cycle. This is the stronger form of part 2 of the Corollary of Theorem H in [`EVEN.md`](../../EVEN.md) that `FACE_ANY.md` names |
-| `forest` (`Group.lean`) | d ≥ 40, an even number v of points, and any even set Z with 2 ≤ \|Z\| ≤ d/2: some (v − \|Z\|)/2 triples join all points once Z is merged |
+| `forest` (`Group.lean`) | d ≥ 40, an even number v of points, and any even set Z with 2 ≤ \|Z\| ≤ d/2: some (v − \|Z\|)/2 triples join all points once Z is merged. By their number they form a forest and none is blocked: a blocked triple would join at most two components |
 | `not_separated` (`Group.lean`) | Lemma B of `FACE_SMALL.md`, Proposition 5 of `FACE_ANY.md`: removing fewer than d points leaves the others connected. From `Tutte/Connectivity.lean` |
 
 ## The proof
@@ -42,18 +42,20 @@ Only blocks with N ≥ 3 matter. *Singles* are the parts of one point other than
 
 - Y₀ keeps 2n and gives each block the weight τ_Q of its three-part triples with a point in Y₀ outside Z.
 - A part of two points lacks at most 2, and nothing if it is in no block.
-- A part of k ≥ 3 points can give s_k times its three-part triples to their blocks, s₃ = 1/4, s₄ = 2/5, s_k = 1/2 for k ≥ 5. For k ≥ 5 this is the inequality (k − n)((n − 4)k − 4(n − 1)) ≤ 0 for k ≤ n. This is where η is needed.
+- A part of k ≥ 3 points can give s_k times its three-part triples to their blocks, s₃ = 1/4, s₄ = 2/5, s_k = 1/2 for k ≥ 5. For k ≥ 5 and k ≤ n this is the inequality (k − n)((n − 4)k − 4(n − 1)) ≤ 0. For k > n it uses instead that the free singles together ask for at most p ≤ n(n − 1)/2. This is where η is needed.
 - A single in β ≥ 1 blocks gives each of them the weight of its unblocked triples outside the block, and has (β − 1)·bl(w) left.
+
+The value of a block is val(Q) = n·wt(Q) + τ_Q + what its parts give it, minus n for each single and minus 2 for each part of two points.
 
 The result is `main_ineq`: 2n + Σ_Q val(Q) + Σ (β − 1)·bl(w) ≤ η·Σ bl(w), the last sum over the singles in no block.
 
 **The blocks** (`Blocks.lean`, `Rows.lean`, `Special.lean`). Let B be the set of singles of Q, b = |B|, and c the number of points outside B and Z.
 
-- If Y₀ ∉ Q, then val(Q) ≥ 0, with two exceptions: Q is four singles, or b ≥ d/3 and c ≤ 4. For b < d/3 this comes from counting pairs, for b ≥ d/3 and c small from the neighbours of the c points, and otherwise from the bound for large cuts, used for B and for B ∪ Z (`cut_free`).
-- If Y₀ ∈ Q and val(Q) < 0, then b ≥ d/3, and either val(Q) ≥ −2, or val(Q) ≥ F(B) − n, where F(B) is the weight of the triples that join B to other points outside Z (`rowS`).
-- All blocks of four singles together, with what their singles have left, and the free singles lack at most η·p ≤ 3n/2 (`D_pp`). If each such block has at least 3 (or 2) singles in a set R that contains the free singles, they lack at most 2|R| (or 3|R|) (`D_few`).
+- If Y₀ ∉ Q, then val(Q) ≥ 0, with two exceptions: Q is four singles, or b ≥ d/3 and c ≤ 4. For b < d/3 this comes from counting pairs, for b ≥ d/3 and c small from the neighbours of the c points, and otherwise from the bound for large cuts, used for W and for W ∪ Z, where W is B, or B with some of the larger parts of Q added (`cut_free`).
+- If Y₀ ∈ Q and val(Q) < 0, then b ≥ d/3 and F(B) ≤ 2n + 2, and either val(Q) ≥ −2, or val(Q) ≥ F(B) − n, where F(B) is the weight of the triples that join B to other points outside Z (`rowS`).
+- All blocks of four singles together, with what their singles have left, and the free singles lack at most η·p ≤ 3n/2 (`D_pp`). If each of these blocks with val(Q) < 0 has at least 3 (or 2) singles in a set R that contains the free singles, they lack at most 2|R| (or 3|R|) (`D_few`).
 
-**The end** (`Count.lean`). If a block without Y₀ has b ≥ d/3 and c ≤ 4, everything else lacks at most 2c and the total is less than 2n (`no_large`). Otherwise only blocks with Y₀ remain. Their sets B are disjoint, so the cut bound allows at most two of them. If at most one of the two lacks more than 2, there is a contradiction from the degrees of the remaining points if they are fewer than d/3, and else from the cut bounds for its B and for the remaining points, with p ≤ n(n − 1)/2. If both do, F(B₁) + F(B₂) ≤ 3|R|, where R is the set of remaining points. This is impossible by the degrees or by the cut bound, unless R is empty. Then no triple joins B₁ and B₂, against `not_separated`.
+**The end** (`Count.lean`). If a block without Y₀ has b ≥ d/3 and c ≤ 4, everything else lacks at most 2c and the total is less than 2n (`no_large`). Otherwise only the blocks of four singles, which are counted as above, and blocks with Y₀ can have val(Q) < 0. For the blocks with Y₀ the sets B are disjoint, so the cut bound with F(B) ≤ 2n + 2 allows at most two of them. If at most one of the two lacks more than 2, there is a contradiction from the degrees of the remaining points if they are fewer than d/3, and else from the cut bounds for its B and for the remaining points, with ζ + 2p ≤ 2n², where ζ is the number of pairs of neighbours with one point in Z and one outside. If both do, F(B₁) + F(B₂) ≤ 3|R|, where R is the set of remaining points. This is impossible by the degrees or by the cut bound, unless R is empty. Then no triple joins B₁ and B₂, against `not_separated`.
 
 **The cycle** (`Group.lean`, `Main.lean`). Switching the face ⟨a, c⟩ joins the cycles around its points into one, as in [`PathTheorem/CyclesA.lean`](../PathTheorem/CyclesA.lean), and the forest adds the others. If the number of points is odd, `PathTheorem` gives the cycle.
 
