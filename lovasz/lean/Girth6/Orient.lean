@@ -131,11 +131,11 @@ theorem hamilton_cycle_of_card_hexagons [Fintype V] [DecidableEq V] (X : SimpleG
   by_cases hb : T.up.IsBipartite
   · obtain ⟨col, hcol⟩ := exists_col hb
     obtain ⟨c, hc⟩ := core_factor T.up (T.up_conn hconn) (T.good hconn) fun _ _ => Iff.rfl
-    refine T.cycle_of hconn _ _ c (one_of_two _ _ (fun x hx => T.ne x ?_) T.hA col
-      (fun x => hcol _ _ (Or.inl rfl)) (fun x y hxy => hcol _ _ (Or.inr hxy)) ?_ c hc)
-    · refine Prod.ext hx (T.inj x.1 ?_)
+    refine T.cycle_of hconn _ _ c (one_of_two _ _ (fun x hx => T.ne x ?_) col
+      (fun x => hcol _ _ (Or.inl rfl)) (fun x y hxy => hcol _ _ (Or.inr hxy)) T.hA ?_ c hc)
+    · refine Prod.ext hx.1.symm (T.inj x.1 ?_)
       have := T.f_tau x
-      simp only [hx] at this
+      simp only [← hx.1] at this
       exact this
     · rwa [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
   · exact T.cycle hconn hb

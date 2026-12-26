@@ -132,9 +132,11 @@ lemma conn_of {τ : H × Fin 6 → H × Fin 6} {X : SimpleGraph (H × Fin 6)} (h
       · rw [← h'.1]; exact h
   exact key _ _ q hh
 
-theorem from_nb (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (hnb : ∀ x y, nb x y → X.Adj x y)
+/-- The edges outside the hexagons are links, and the symmetry assumptions hold. -/
+theorem exists_good (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (hnb : ∀ x y, nb x y → X.Adj x y)
     (h3 : ∀ x, (X.neighborSet x).ncard = 3)
-    (tr : ∀ x y, ∃ φ : X ≃g X, φ x = y ∧ ∀ a b, nb a b ↔ nb (φ a) (φ b)) : Concl X := by
+    (tr : ∀ x y, ∃ φ : X ≃g X, φ x = y ∧ ∀ a b, nb a b ↔ nb (φ a) (φ b)) :
+    ∃ τ, Good τ ∧ (∀ x y, X.Adj x y ↔ y = τ x ∨ nb x y) ∧ ∀ x, ¬ nb x (τ x) := by
   classical
   -- the third neighbour
   have h1 : ∀ x : H × Fin 6, ∃ y, {y | X.Adj x y ∧ ¬ nb x y} = {y} := by
@@ -180,11 +182,17 @@ theorem from_nb (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (hnb : ∀ x y
       ((hτ' _ _).1 ⟨φ.map_adj_iff.2 (ha x), fun h => hn x ((hnbφ _ _).2 h)⟩).symm
     obtain ⟨g, hg⟩ := exists_sym φ φ.injective hcomm fun a b h => (hnbφ a b).1 h
     exact ⟨g, (hg x).trans hφ⟩
-  refine core X hX (τ := τ) ⟨?_, fun x h => (ha x).ne h.symm, ?_,
+  refine ⟨τ, ⟨?_, fun x h => (ha x).ne h.symm, ?_,
     fun x y => (htr x y).imp fun g hg => Or.inl hg, exists_rot htr, Or.inl fun h k =>
-      (htr (h, 0) (k, 0)).imp fun g hg => congrArg Prod.fst hg⟩ hadj hn
+      (htr (h, 0) (k, 0)).imp fun g hg => congrArg Prod.fst hg⟩, hadj, hn⟩
   · intro x
     exact ((hτ' _ _).1 ⟨(ha x).symm, fun h => hn x (nb_symm h)⟩).symm
   · exact conn_of hX hadj
+
+theorem from_nb (X : SimpleGraph (H × Fin 6)) (hX : X.Connected) (hnb : ∀ x y, nb x y → X.Adj x y)
+    (h3 : ∀ x, (X.neighborSet x).ncard = 3)
+    (tr : ∀ x y, ∃ φ : X ≃g X, φ x = y ∧ ∀ a b, nb a b ↔ nb (φ a) (φ b)) : Concl X := by
+  obtain ⟨τ, G, hadj, hn⟩ := exists_good X hX hnb h3 tr
+  exact core X hX G hadj hn
 
 end Girth6

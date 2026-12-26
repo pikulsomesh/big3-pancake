@@ -58,9 +58,15 @@ theorem Girth6.hamilton_cycle_of_oneHexagon [Fintype V] [DecidableEq V] (X : Sim
 
 The assumption that X has girth 6 turned out not to be needed.
 
-Not in Lean: the Remark in section 1 of `GIRTH6.md`, that for bipartite X the number of cycles has the same parity for every choice. For truncated triangulations the part that is needed is in `Sign.lean`.
+**The Remark on parity** (section 1 of `GIRTH6.md`) is in `Parity.lean`. `IsChoice X F` says that F is a set of edges of X with two edges at every vertex that contains every edge outside the 6-cycles. This is a choice of a perfect matching in every hexagon.
 
-**What to read to trust it.** The statements, and one definition, `OneHexagon` in `Graph.lean`: from every vertex there is a cycle of length 6, and all such cycles use the same edges. Everything else in the statements is mathlib's own.
+| theorem in `Parity.lean` | conclusion |
+|---|---|
+| `parity_of_oneHexagon` | if X is bipartite, all choices have the same number of cycles modulo 2 |
+| `hamilton_cycle_of_odd_choice` | if some choice has an odd number of cycles, X has a Hamilton cycle |
+| `not_connected_of_even_choice` | if X is bipartite and some choice has an even number of cycles, no choice is a single cycle |
+
+**What to read to trust it.** The statements, and one definition, `OneHexagon` in `Graph.lean` (for the Remark also `sixEdges` and `IsChoice`): from every vertex there is a cycle of length 6, and all such cycles use the same edges. Everything else in the statements is mathlib's own.
 
 ## The proof
 
@@ -90,7 +96,7 @@ The proof that one block forces X to be bipartite follows Lemma 6 (`Quad.lean`).
 | `GraphA.lean`, `Graph.lean` | from the graph to hexagons and links, and Theorem 2 |
 | `TwoHex.lean`, `Signature.lean` | two hexagons at each vertex; signatures |
 | `Torus.lean` | grids on a torus, the Desargues graph |
-| `Sign.lean`, `Orient.lean` | parity of the number of cycles; Theorem 3 |
+| `Sign.lean`, `Orient.lean`, `Parity.lean` | parity of the number of cycles; Theorem 3; the Remark |
 | `Main.lean` | the classification as a hypothesis, and Theorem 1 |
 
 ## Checks
