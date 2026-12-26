@@ -112,6 +112,8 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/OBSTRUCTIONS.md`](lovasz/OBSTRUCTIONS.md) looks for a counterexample to the Lovász conjecture. None was found. It proves (also in Lean) that cut, toughness and comb conditions can never be the reason for one, and reports a computer check of all vertex-transitive graphs with at most 47 vertices.
 
+[`lovasz/NEAR_SPANNING.md`](lovasz/NEAR_SPANNING.md) proves that a cubic vertex-transitive graph of large girth has a cycle through nearly all vertices, and the same for Cayley graphs with a generator of large order. It is checked in Lean, with two results of a 2026 preprint as stated assumptions.
+
 [`lovasz/WIDER.md`](lovasz/WIDER.md) widens the random walk result to integer matrices modulo every large q, a family of 3 × 3 matrices, and almost all generators of PSL(2, q) and PGL(2, q) of this kind.
 
 ## Sorting with the fewest Big-3 flips
