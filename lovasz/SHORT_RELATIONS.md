@@ -77,6 +77,11 @@ If q does not divide i, some power of Tⁱ is T². So the loop has 8 different p
 
 **What is left.** Family 2 with degree < 64. The forest existed in all cases we tested there (quotient degree from 6 to 12, G of order up to 12,000; `check_short_loops.cpp`). So we expect no exceptions, but there is no proof.
 
+*A lead for the small degrees (by hand, not in Lean).* Work in G/⟨T⁴⟩. There s = ctc commutes with a and b, because it commutes with u and with t. Conjugating "s commutes with b" by c and then by b shows that bcbcb commutes with a. So a, b and c′ = cbc satisfy (abac′)² = 1, the relation of Theorem D, and the triples around a point are glued along common pairs of points.
+
+- If bc has odd order, c lies in ⟨b, cbc⟩, so a, b, c′ generate the whole quotient and the points are the same as those of Theorem D. The counting in [SHORT_PROOF.md](SHORT_PROOF.md) should then carry over to the loop with 8 points once the degree is at least 13. The odd degrees below that need separate arguments.
+- If bc has even order, the triples at a point split into two rounds, and a, b, c′ may generate a much smaller group (S₄ if bc has order 6). Then functions that are affine on triples can have a different slope on each round, and the counting breaks. This is the real gap.
+
 ## 5. Family 3, open
 
 Let u commute with v. Then K = ⟨u, c⟩ has order 18 (or the group is degenerate), and G is a quotient of the amalgam of ⟨u, t⟩ and K over ⟨u⟩. Call the cosets of K *pieces*. Each has 9 c-edges, which join 3 even to 3 odd half-hexagons completely. So the pieces and hexagons form a digraph Γ with three arcs in and three arcs out at each vertex, and Q is its line digraph.
