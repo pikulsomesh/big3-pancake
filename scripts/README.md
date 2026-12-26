@@ -14,3 +14,4 @@ Run these from a working folder that contains the cycle files they read. Copy `c
 | `extract.py` | Recovers the set S from a cycle file: `python3 extract.py 8 gham` | A.5 |
 | `tmodel.py` | Checks the carrier reformulation (T-cycles = 2 × graph cycles) | 7.4, A.9 |
 | `words_N.txt` | Relator words for Method 1 (`../genwords.py N 2N+2`) | 4 |
+| `shift_invariant.py` | All gluing sets invariant under v → v+1, n = 4–6: none gives one cycle | NOTES.md, 8 |
