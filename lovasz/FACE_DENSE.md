@@ -2,7 +2,7 @@
 
 **Status.** Written proof with computer checks (section 6), by an AI session. A second AI session re-derived sections 1 to 5 by hand and found no gap, and tested the theorem on 327 further sets with its own code. No human has reviewed it. It takes Lovász's matroid parity theorem as given, and follows [CONTRACTION.md](CONTRACTION.md). It uses the normalisation of [PROOF.md](PROOF.md), section 5, and Lemma 1″ of [EVEN.md](EVEN.md). The full Lovász conjecture remains open.
 
-**Superseded.** [FACE_ANY.md](FACE_ANY.md) and [FACE_SMALL.md](FACE_SMALL.md) remove (Q1) to (Q3) (not checked by a second session yet). The guess about many blocked triples in section 7 is false, see FACE_ANY.md, section 6.
+**Superseded.** [FACE_ANY.md](FACE_ANY.md) and [FACE_SMALL.md](FACE_SMALL.md) remove (Q1) to (Q3). The guess about many blocked triples in section 7 is false, see FACE_ANY.md, section 6.
 
 ## 1. Result
 

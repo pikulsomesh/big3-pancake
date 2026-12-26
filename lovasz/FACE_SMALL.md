@@ -1,6 +1,6 @@
 # Merging a set of points, for smaller degree
 
-**Status.** Written proof with computer checks, by an AI session. Nobody has checked it yet, neither a second session nor a human. The finite inequalities are checked in exact fractions. Taken as given: Lovász's min-max formula with the normalisation of [PROOF.md](PROOF.md), section 5, Lemma 1'' of [EVEN.md](EVEN.md), the face switch of [FACE.md](FACE.md), section 3, and [ORDER4.md](ORDER4.md), section 3 (only for |S| = 2).
+**Status.** Written proof with computer checks, by an AI session. A second AI session checked it line by line and found no gap in the theorems. No human has reviewed it. The finite inequalities are checked in exact fractions. Taken as given: Lovász's min-max formula with the normalisation of [PROOF.md](PROOF.md), section 5, Lemma 1'' of [EVEN.md](EVEN.md), the face switch of [FACE.md](FACE.md), section 3, and [ORDER4.md](ORDER4.md), section 3 (only for |S| = 2).
 
 [FACE_ANY.md](FACE_ANY.md) has a shorter proof for d >= 72, found independently and with a different count. Here the bound is d >= 40, or d >= 8 with one condition.
 
@@ -41,8 +41,8 @@ e(X, U∖X) <= 2F(X), and as x in X has >= 2n − ζ(x) − (|X|−1) neighbours
 k0 = ⌈d/3⌉; φ = min of i(d−i+1), k0<=i<=2k0−2, and d·k0. **Lemma 1''** (EVEN.md): |A|, |A^c| >= k0 implies δ(A) >= φ. And φ >= 2d²/9 = 8n²/9.
 
 **Lemma A (cut bound).** If d >= 6 and |A|, |A^c| >= 3, then δ(A) >= 3(d−2), so at least 3n − 3 units cross A.
-*Proof.* The proof of Lemma 1 in PROOF.md with 3(d−2) in place of 2d: a counterexample with δ, then |A|, minimal, has |A| <= 4 if a translate
-meets it, and 3(d−2) <= 4(d−3) for d >= 6; otherwise A is independent and δ(A) = d|A| >= 3d. ∎
+*Proof.* The proof of Lemma 1 in PROOF.md with 3(d−2) in place of 2d: take a counterexample with δ, then |A|, minimal, so |A| <= v/2. If a translate gA ≠ A meets A, the uncrossing
+step there, used for A∩gA and A∪gA and also for A∖gA and gA∖A, gives |A| <= 4, and 3(d−2) <= 4(d−3) for d >= 6; otherwise A is independent and δ(A) = d|A| >= 3d. ∎
 
 **Lemma B (connectivity).** Removing fewer than d points from Γ leaves a connected graph. (Watkins, Mader; proof for completeness.)
 *Proof.* N(A) = points outside A with a neighbour in A. Suppose Γ is not complete; κ = min |N(A)| over nonempty A with A ∪ N(A) ≠ V. A set
@@ -90,7 +90,7 @@ Shares: a pair with f < 0 (then t > 0) gives its whole f to ONE block that conta
 −f = 3q + t − 2n. k = 3: f/2 to each block with t_Q > n. k >= 4: t_Q/2. Other pairs 0. (Difference to PROOF.md section 7: there −f is split among the blocks.)
 
 **Blocks without Y0 pay for themselves:** C_Q + nj + shares >= 2n (N even), >= n (N odd). Put γ = n − 3 >= 1, so Lemma A says: >= 2n + γ units cross. The complement of every set below
-contains S, so has >= 4 points. W = union of the parts of Q; F(Y) = units not in Q touching Y; w (j = 2) = units inside Y1 ∪ Y2, not inside one of them. (4): F(Y) + t_Q(Y) + w <= nk − q.
+contains S, so has >= 4 points. W = union of the parts of Q; F(Y) = units not in Q that touch Y and leave W; w (j = 2) = units inside Y1 ∪ Y2, not inside one of them. (4): F(Y) + t_Q(Y) + w <= nk − q.
  (W) C + ΣF(Y) >= 2n+γ.  (Z) b >= 3: C + Σt_Q(Y) >= 2n+γ.  (ZY) j = 2: C + F(Y1) + w + t2 >= 2n+γ.
  (Z) holds also for b = 2, j = 2, C <= n: with s <= 1 units {z,z',y}, t1+t2 = 2(2n−C−2s)+s, so C+t1+t2 >= 4n−C−3 >= 2n+γ.
 - j >= 3: nj − j >= 2n (n >= 4: 3n−3 >= 2n). j = 2, N odd: 2n − 2 >= n. j = 0: C >= 2n+γ.
