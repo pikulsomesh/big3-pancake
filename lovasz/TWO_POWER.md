@@ -1,6 +1,6 @@
 # When aba lies in ⟨b, c⟩ and |ab| is a power of 2
 
-**Status.** By an AI session on 26 December 2026. The theorem is fully proved in Lean, with nothing published assumed ([`lean/TwoPower`](lean/TwoPower)). No human has reviewed it. A short web search did not find the statement; that is not enough to call it new. Section 4 is a conjecture with computer evidence only.
+**Status.** By an AI session on 26 December 2026. The theorem is fully proved in Lean, with nothing published assumed ([`lean/TwoPower`](lean/TwoPower)). A second AI session re-derived the proof, checked the Lean statement and ran its own tests, and found no gap. No human has reviewed it. The case |ab| = 2 (aba = b) is classical: E. Rapaport-Strasser 1959, see Lemma 1 in Pak and Radoičić, *Hamiltonian paths in Cayley graphs*. For |ab| ≥ 4 a short search did not find the statement; that is not enough to call it new. Section 4 is a conjecture with computer evidence only.
 
 ## 1. Statement
 
@@ -28,7 +28,7 @@ Let f : G → GF(2) be constant on the cycles of F. We show that f is constant.
 
 - J is 0 off the switched cycles, and J is constant on each coset gE.
 - On a switched cycle J(ya) = J(y) + ε. Indeed f(ya) = f(y), and f(yab) = f(yaba) = f(ybt⁻¹) = f(yb) + ε.
-- Let s > 0 be least with ρˢ ∈ E. Then ρˢ and t are powers of each other, which gives f(yρˢ) = f(y) + ε. On the way from y to yρˢ along the line, f changes only at b-edges, and the way meets each coset of E in the line exactly once. So the jumps of the switched cycles at a line add up to ε.
+- Let s > 0 be least with ρˢ ∈ E. Then ρˢ and t are powers of each other: ρˢ = tⁱ gives f(yρˢ) = f(y) + iε, and if i is even, then t, a power of ρˢ, does not change f, so ε = 0. In every case f(yρˢ) = f(y) + ε. On the way from y to yρˢ along the line, f changes only at b-edges, and the way meets each coset of E in the line exactly once. So the jumps of the switched cycles at a line add up to ε.
 
 Add this over all n lines. A switched cycle has jumps x and x + ε at its two lines, so it contributes ε. There are n − 1 switched cycles, so nε = (n − 1)ε and ε = 0.
 
@@ -41,6 +41,7 @@ Now each switched cycle has the same jump at both of its lines, and the jumps at
 - **Lean.** `TwoPower.hamilton` follows this proof. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` passes.
 - **Walked cycles.** `python3 check_two_power.py 1 150` and the same with seed 2 switched random spanning trees in random permutation groups. For |ab| = 4 or 8 the result was one cycle in all 119 and 116 groups, up to order 2,880.
 - **Other orders of ab.** One cycle is not guaranteed there. The same two runs, with one random tree for each group, gave more than one cycle in 94 of 600 groups. In some small groups no choice of ab-cycles at all gives one cycle: for example |G| = 24, |ab| = |bc| = |ac| = 6. The step that fails is step 2.
+- **Second check.** The second session listed all quotients of index at most 232 with |ab| dividing 32, took 30 random trees in each of 1,266 cases, and always got one cycle.
 
 ## 4. Conjecture: (ab)⁴ = 1 in general
 
@@ -51,6 +52,8 @@ If aba is not in ⟨b, c⟩, an octagon (a coset of ⟨a, b⟩ with |ab| = 4) no
 Apart from groups of order 48, it would settle the case (ab)⁴ = 1 for three involutions, because |bc| = 2 and |ac| = 2 are easy (4-cycles). It is stated in Lean, marked as unproved, in [`lean/TwoPower/Conjecture.lean`](lean/TwoPower/Conjecture.lean).
 
 **Evidence.** `check_octagons.cpp` looked at random permutation groups, two runs with orders up to 1,500 and up to 300. It found one cycle in 1,093 and in 339 cases (the runs overlap). It failed in 16 cases in each run. All failures have |bc| = 2 or |ac| = 2, except two of order 48 with {|bc|, |ac|} = {3, 4}, where all 64 choices were tried.
+
+The second session tried all 774 cases of order up to 216. All work except two of order 48 with {|bc|, |ac|} = {3, 4}.
 
 **Why octagons are better than hexagons here.** In a bipartite graph, switching a hexagon does not change the parity of the number of cycles, so half of the bipartite cases are blocked. Switching an octagon changes the parity.
 
