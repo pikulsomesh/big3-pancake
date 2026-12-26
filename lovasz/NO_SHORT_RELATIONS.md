@@ -131,4 +131,4 @@ The second session tested seven pairs, among them (5, 7), (5, 12) and (7, 7), wi
 
 - Groups with a short extra relation. For fixed (l, m) this is not a finite list. The proof fails at three places there: points of W may repeat, (Z1) may fail, and a small set B may meet W in a way that does not occur in the tiling.
 - l and m both even. The proof works when U has one component. When it has two, their parity is not known.
-- An explicit R.
+- An explicit R: see [EXPLICIT_LENGTH.md](EXPLICIT_LENGTH.md).
