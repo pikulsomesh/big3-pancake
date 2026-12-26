@@ -185,6 +185,14 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `Girth6` proves the theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). It also proves a Hamilton cycle in truncated triangulations if the surface is not orientable or the number of triangles is 2 modulo 4 (`Girth6/Orient.lean`). Only the first assumes a published result, the classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
 
+## The parity of a loop (`ShortestLoop`)
+
+`ShortestLoop` proves all results of [`../SHORTEST_LOOP.md`](../SHORTEST_LOOP.md): the parity of a set of disjoint loops depends only on its homology class when all orders are odd (`ShortestLoop.theorem_Q`), the rule for even orders (`ShortestLoop.theorem_Q'`), the quadratic form behind it with its corollaries, and Lemma R. Nothing published is assumed. See [`ShortestLoop/README.md`](ShortestLoop/README.md).
+
+## Groups without short extra relations (`NoShort`)
+
+`NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. The proof is new and uses no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
+
 ## Random generators of SL(2, p)
 
 `RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).
@@ -270,6 +278,23 @@ In words: a connected graph in which every vertex has at least three neighbours 
 | `PathLemma.lean` | trivial branches, lengths divisible by 3 |
 | `TwoExchanges.lean` | the last case |
 | `Main.lean` | the theorem |
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
+## When aba lies in ⟨b, c⟩ and |ab| is a power of 2
+
+`TwoPower/` proves the theorem of [`../TWO_POWER.md`](../TWO_POWER.md). Nothing published is assumed.
+
+```lean
+theorem TwoPower.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hbc : b ≠ c)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hD : a * b * a ∈ Subgroup.closure ({b, c} : Set G))
+    (m : ℕ) (hm : orderOf (a * b) = 2 ^ m) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** a conjecture, `TwoPower.OctagonConjecture`; it is not proved and nothing uses it.
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 

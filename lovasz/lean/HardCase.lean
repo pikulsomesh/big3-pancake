@@ -4,3 +4,6 @@ import HardCase.LoopSides
 import HardCase.ShortWords
 import HardCase.QuotientLift
 import HardCase.EdgeTransitive
+import HardCase.Modulus
+import HardCase.ModulusTwo
+import HardCase.ThreeByThree
