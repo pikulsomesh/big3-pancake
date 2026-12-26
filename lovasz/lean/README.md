@@ -177,6 +177,10 @@ In words: a connected Cayley graph of a finite solvable group with at least thre
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
+## Girth 6 (`Girth6`)
+
+`Girth6` proves the two theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). The second assumes nothing. The first assumes the published classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
+
 ## Random generators of SL(2, p)
 
 `RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).
