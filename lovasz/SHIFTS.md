@@ -94,15 +94,17 @@ A group G acts transitively on a finite set V, and S ⊆ G is closed under inver
 - *N = G.* If r fixes a point, use the assumption. If not, no conjugate of r fixes a point, and the claim of section 3 gives a tour.
 - *N ≠ G.* The N-orbits all have at least 2 points, since conjugates of r move them. By induction the orbit of a point has a tour with steps in S ∩ N, and the set of N-orbits, on which G acts, has a tour O₁, …, O_m. Let s_i ∈ S map O_i to O_{i+1}. Give O₁ its tour T₁, and put T_{i+1} = s_iT_i, taken backwards. Join the orbits one after another. At O_i choose a step from w to w′ of T_i that has not been used, open it, and open T_{i+1} between s_iw and s_iw′. The new edges from w to s_iw and from s_iw′ to w′ are made by s_i and its inverse. An orbit of n ≥ 2 points has n steps in its tour, and one of them is used for the orbit before it, so a step is left for the next. ∎
 
-*Proof of Theorem 3.* The same induction works inside nilpotent groups, since N is nilpotent. In the case N = G, the conjugates of r generate G. If ⟨r⟩ ≠ G, it lies in a maximal subgroup. This is normal, as G is nilpotent, so it contains all conjugates of r, a contradiction. So G = ⟨r⟩, and o, ro, r²o, … is a tour. ∎
+*Proof of Theorem 3.* Add 1 and all inverses to the generating set; it still consists of adjacency automorphisms and is closed under conjugation. The same induction works inside nilpotent groups, since N is nilpotent. In the case N = G, the conjugates of r generate G. If ⟨r⟩ ≠ G, it lies in a maximal subgroup. This is normal, as G is nilpotent, so it contains all conjugates of r, a contradiction. So G = ⟨r⟩, and o, ro, r²o, … is a tour. ∎
 
 ### Where the general proof stops
 
 The following is a sketch, not claimed as proved and not in Lean.
 
-In section 3, t may now fix sw. Inserting two missing orbits into one step still works. Let a = sw and b = stw. If some element of S ∩ H′ moves both, argue as before. If S ∩ H′ fixes a, then a is adjacent to tb for every t in it, because tb is the image of b, so a → tb ⇝ b works, and the same with a and b exchanged. If t₁ moves only a and t₂ moves only b, then t₁a is adjacent to t₁t₂t₁⁻¹b, so a ⇝ t₁a → t₁t₂t₁⁻¹b ⇝ b works.
+In section 3, t may now fix sw. Joining two missing orbits into one step still works. Let a = sw and b = stw. If some element of S ∩ H′ moves both, argue as before. If S ∩ H′ fixes a, then a is adjacent to tb for every t in it, because tb is the image of b, so a → tb ⇝ b works if some t moves b, and the same with a and b exchanged. If S ∩ H′ fixes both, both orbits are single points and a → b is enough. If t₁ moves only a and t₂ moves only b, then t₁a is adjacent to t₁t₂t₁⁻¹b, so a ⇝ t₁a → t₁t₂t₁⁻¹b ⇝ b works.
 
-What fails is inserting a *single* orbit P next to an orbit O when P has at least two vertices and the elements of S ∩ H′ that move a vertex of P are a proper part of those that move a neighbouring vertex of O. Call this pair *stuck*.
+Two things can still fail. The first is inserting a *single* orbit P next to an orbit O when P has at least two vertices and the elements of S ∩ H′ that move a vertex of P are a proper part of those that move a neighbouring vertex of O. Call this pair *stuck*.
+
+The second is condition (∗) of section 3, that every vertex z already reached has sz reached or an unused H′-step next to it. An orbit of H′ with a single vertex a has no H′-step at all. After it is inserted, (∗) fails at a if sa is still missing, and the growth may stop there.
 
 *Computed.* Often one can choose H′ and s so that no pair is stuck. We took the case left by Theorem 2, one class whose elements fix points, and left out the cases where a division into blocks gives a further reduction (some element of S preserves a block and moves a point of it). For degrees 5 to 18, 20, 21, 27, 28, 30, group order at most 3,000 and class size at most 250, there are 584 such cases.
 
@@ -111,7 +113,9 @@ What fails is inserting a *single* orbit P next to an orbit O when P has at leas
 | some H′, s with ⟨H′, s⟩ transitive and no stuck pair | 580 |
 | no such choice | 4 |
 
-The four are A₆ and S₆ on 15 points, A₇ on 21 points and S₆ on 30 points. In each of them some H′ has only two orbits, and then a stuck pair does no harm: start with the orbit that causes the trouble. So a proof could look for a good subgroup H′ instead of a better way to join. We have no argument that one always exists.
+The four are A₆ and S₆ on 15 points, A₇ on 21 points and S₆ on 30 points. The table counts stuck pairs only. It does not test the second obstacle, so "no stuck pair" does not by itself show that the growth reaches every orbit. A second, smaller search by an independent checker (145 cases from random groups) met no choice of H′, s where a one-vertex orbit blocked the growth, which is weak evidence.
+
+In each of the four some H′ has only two orbits, and then a stuck pair does no harm: start with the orbit that causes the trouble. So a proof could look for a good subgroup H′, one that avoids both obstacles, instead of a better way to join. We have no argument that one always exists.
 
 ## 6. Prior work
 
