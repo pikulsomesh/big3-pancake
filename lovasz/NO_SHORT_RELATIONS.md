@@ -8,11 +8,11 @@ Let l, m ≥ 4 be integers, at least one of them odd, and
 
     Δ = ⟨a, b, c | a² = b² = c² = (ab)³ = (bc)ᵐ = (ac)ˡ = 1⟩.
 
-**Theorem V.** There is a number R = R(l, m) such that the following holds. Let G be a finite quotient of Δ in which every word of length ≤ R that is 1 in G is already 1 in Δ. Then Cay(G; a, b, c) has a Hamilton cycle.
+**Theorem R.** There is a number R = R(l, m) such that the following holds. Let G be a finite quotient of Δ in which every word of length ≤ R that is 1 in G is already 1 in Δ. Then Cay(G; a, b, c) has a Hamilton cycle.
 
 **Corollary.** Let G₁, G₂, … be finite quotients of Δ such that each element ≠ 1 of Δ becomes trivial in only finitely many of them. Then all but finitely many of the Cayley graphs have a Hamilton cycle. This applies to the reductions of Δ ⊂ PGL(2, K), K a number field, modulo the primes of K, of any degree.
 
-For these pairs (l, m) the Corollary contains Theorem S, which needed one order ≥ 7 and the other ≥ 16, and only primes of degree one. No expansion is used. In particular |bc| = 5 is covered, for groups of this kind. R is not explicit here, and for each (l, m) the theorem says nothing about the groups with a shorter relation. Orders equal to 3 are not covered, nor are l and m both even.
+For these pairs (l, m) the Corollary contains Theorem S, which needed one order ≥ 7 and the other ≥ 16, and only primes of degree one. No expansion is used. In particular |bc| = 5 is covered, for groups of this kind. R is not explicit here, and for each (l, m) the theorem says nothing about the groups with a shorter relation. Orders equal to 3 are not covered here (ORDER3.md and ORDER3_EVEN.md settle the case where both ab and bc have order 3), nor are l and m both even.
 
 Exchanging a and b exchanges l and m, so **m is odd, m ≥ 5, l ≥ 4**. By NONBIPARTITE.md and PROOF.md we may assume that X is bipartite and v = |G|/2m is even. "R is large" means larger than a bound that depends only on l and m.
 
@@ -115,13 +115,13 @@ So the condition of Theorem L⁺ holds, and there is a forest of triples that jo
 
 *Order of choices:* N depends on l, m; ρ on l, m, N; R on all of these.
 
-*Corollary.* Only finitely many elements of Δ have length ≤ R. So all but finitely many Gᵢ satisfy the condition of Theorem V. An element ≠ 1 of Δ ⊂ PGL(2, K) is the class of a matrix that is not scalar, and it becomes scalar modulo only finitely many primes. ∎
+*Corollary.* Only finitely many elements of Δ have length ≤ R. So all but finitely many Gᵢ satisfy the condition of Theorem R. An element ≠ 1 of Δ ⊂ PGL(2, K) is the class of a matrix that is not scalar, and it becomes scalar modulo only finitely many primes. ∎
 
 ## 7. Computer checks
 
 `check_planar.py` builds the tiling from matrices, for (m, l) = (5, 4), (5, 5), (5, 6), (5, 9), (7, 4), (7, 5), (9, 4), (11, 7). In each case it confirms Lemma 14 on a piece of the loop with 30 points, looking at all triples and faces at ten of them, and Lemma 15 for 60 connected sets grown next to the loop, up to 12 points each. The least value of f is always m, for one point. The sets are random, so this is a test and not a proof.
 
-The end result was tested earlier by rank, for all bipartite groups that came up and not only those of this theorem: the loop (abac)ᵏ worked in 835 of 847 cases, and in all 74 with both orders odd (SYMMETRIC_LOOP.md). We have not checked whether the theorem was known before. No group was tested for the condition of Theorem V with a definite R, since R is not explicit.
+The end result was tested earlier by rank, for all bipartite groups that came up and not only those of this theorem: the loop (abac)ᵏ worked in 835 of 847 cases, and in all 74 with both orders odd (SYMMETRIC_LOOP.md). We have not checked whether the theorem was known before. No group was tested for the condition of Theorem R with a definite R, since R is not explicit.
 
 The second session tested seven pairs, among them (5, 7), (5, 12) and (7, 7), with its own code, `check_planar_second.py`, on patches of 140,000 to 190,000 elements. Lemma 14 held, every even element found that commutes with τ was a power of τ, and searches for sets with small f, up to 29 points, never got below m.
 
