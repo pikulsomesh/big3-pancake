@@ -1,0 +1,79 @@
+# Bounds for the pancake number, in Lean
+
+`P n` is the largest number of flips that a stack of `n` different pancakes can need.
+
+**These are not new results.** The theorems belong to the people named below. This folder contains machine-checked proofs of them.
+
+## What is proved
+
+| Lean theorem | Statement | Source |
+|---|---|---|
+| `P_upper` | 3 P(n) ≤ 5n + 5, every n | W. H. Gates and C. H. Papadimitriou, *Bounds for sorting by prefix reversal*, 1979 |
+| `P_lower` | P(n) ≥ 13 ⌊(n − 2)/12⌋, every n | Daniil Shapko, *A 13/12 Lower Bound for Pancake Sorting*, [hexagon 2612.01895](https://hexagonmath.org/2612.01895v1) |
+| `P_lower_linear` | 13n ≤ 12 P(n) + 169, every n | the same |
+| `le_P_self` | P(n) ≥ n, n ≥ 4 | folklore |
+| `P_le_two_mul_sub` | P(n) ≤ 2n − 3, n ≥ 2 | folklore |
+| `P_mono` | P(n) ≤ P(k) when n ≤ k | folklore |
+
+`P_bounds` puts the first and third together:
+
+```lean
+theorem P_bounds (n : ℕ) : 13 * n ≤ 12 * P n + 169 ∧ 3 * P n ≤ 5 * n + 5
+```
+
+Nothing published is assumed.
+
+## What is not proved here
+
+- **The best upper bound.** Qin, Sun and Wang ([arXiv 2612.29200](https://arxiv.org/abs/2612.29200)) report P(n) ≤ (4/3 + o(1)) n. Earlier: 18/11 (Chitturi and others) and 8/5 (Amano). None of these is in Lean here. Our upper bound has 5/3.
+- **Shapko's exact constant.** His abstract states P(n) ≥ n + ⌊(n + 17)/12⌋ for n ≥ 11, and one more for n = 30. Ours has the same 13/12 but a weaker constant.
+
+## What to read to trust it
+
+Lean checks the proofs. A reader only has to check the statements and the short definitions `flip`, `flips`, `SortsIn` and `P` in [`Basic.lean`](lean/PancakeBounds/Basic.lean). A stack is a list with the top pancake first, and the pancakes are 0, …, n − 1. `P n` is defined as the least m such that every stack can be sorted with at most m flips. `exists_worst` shows that some stack really needs that many.
+
+## The upper bound
+
+Neighbouring sizes count as touching in a circle, so n − 1 and 0 also match. The measure is S = 5·(touching pairs) − 2·(runs of touching pancakes). As long as the stack is not one run, some 1, 2 or 4 flips raise S by at least 3 per flip. One full run has S = 5n − 7, and 4 more flips sort it.
+
+Where there is room to spare:
+
+- **None:** one flip that joins two single pancakes (gain 3), and the four-flip rounds (gain 12).
+- **Some:** one flip that joins a single pancake to a run gains 5, and one that joins two runs gains 7. The two-flip rounds gain 7 where 6 is needed.
+- These two tight cases together force 5/3 for any measure of this form.
+
+## The lower bound
+
+The bad stack is one pancake, then m shifted copies of Shapko's block `1 9 3 6 12 4 7 10 2 8 11 5`, then one more pancake.
+
+1. Each flip makes one new contact, which has two sides. Every side belongs to at most one block. A block is charged for each of its sides on a contact that is later broken. Adding up gives 2·(flips) ≥ 24m + (all charges).
+2. If every block is charged at least 2, then there are at least 13m flips.
+3. A block charged at most 1 has charge exactly 1. All flips inside it then happen in one go, there are 13 of them, and leaving the block out gives a sorting of the stack with m − 1 blocks. Induction finishes the proof.
+
+Step 3 needs a finite check of one block. With everything outside the block written as 0, there are 10,486 states with charge at most 1. Of these, 10,370 can never lead to the sorted stack, and 116 can. The lists are produced by [`gen_lower.py`](gen_lower.py) and checked again by Lean's kernel, without `native_decide`.
+
+The way steps 1 to 3 are organised was worked out from the abstract of Shapko's paper and from the description of his method in [long-mathematics/sorting-theory](https://github.com/long-mathematics/sorting-theory/tree/main/pancake), because his full text could not be opened from our environment. The details may differ from his. A separate Lean proof of the weaker 14/13 bound is in [somethingnew179/pancake-sorting](https://github.com/somethingnew179/pancake-sorting). No code from either repository is used.
+
+## Files in `lean/PancakeBounds/`
+
+| file | content |
+|---|---|
+| `Basic` | definitions, `P`, simple facts |
+| `UpperPotential`, `UpperStep`, `Upper` | the upper bounds |
+| `LowerGraph` | the finite graph and the tests |
+| `LowerData`, `LowerCheck`, `LowerCheck1` to `4` | generated data and the finite check |
+| `LowerWords`, `LowerBlock` | from stacks to words, and removing a block |
+| `LowerCount`, `LowerStart` | adding up the charges, the bad stack, the sorted stack |
+| `Lower`, `Main` | the lower bounds for `P`, both bounds together |
+
+## Checks
+
+- Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
+- Lean's separate `leanchecker` accepts all compiled files, run one module at a time.
+- The files were compiled by calling `lean` directly. The `lake` commands below were not run here, because the download of prebuilt mathlib is blocked in our environment. The four `LowerCheck` files take about a minute together on four cores.
+
+```
+cd pancake-bounds/lean
+lake exe cache get
+lake build
+```
