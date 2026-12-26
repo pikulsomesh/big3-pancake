@@ -56,7 +56,7 @@ d = 1 cannot occur. From here on **d ≥ 6**, so **μ ≤ m/3**.
 
 ## 5. The min-max formula and the accounting identity
 
-**Theorem (Lovász 1980, graphic case; see Szigeti, *On the graphic matroid parity problem*, J. Combin. Theory Ser. B, 2003, and Schrijver, *Combinatorial Optimization*, Cor. 43.2c).** This is the version for graphic matroids, where vertex partitions suffice. The version for general linear matroids minimises over subspaces instead.
+**Theorem (Lovász 1980, graphic case; see Szigeti, *On the graphic matroid parity problem*, J. Combin. Theory Ser. B, 2003, and Schrijver, *Combinatorial Optimization*, Cor. 43.2c).** This is the version for graphic matroids, where vertex partitions suffice. The version for general linear matroids minimises over subspaces instead. Both are proved in Lean, with nothing assumed: [GRAPH_PARITY.md](GRAPH_PARITY.md).
 
     ν = min  v − |P| + Σᵢ ⌊ rᵢ / 2 ⌋
 
