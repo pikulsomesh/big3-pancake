@@ -191,7 +191,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 ## Groups without short extra relations (`NoShort`)
 
-`NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. The proof is new and uses no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
+`NoShort` proves Theorem I of [`../EVEN.md`](../EVEN.md) (`NoShort.theoremI`): a Hamilton cycle in every finite quotient of the triangle group Δ(3, m, l), m ≥ 21, l ≥ 4 even, that has no short extra relations. "Short" is explicit: words of length at most 2m(8l + 19) (`NoShort.theoremI_words`). Nothing published is assumed. It also proves Theorem R of [`../NO_SHORT_RELATIONS.md`](../NO_SHORT_RELATIONS.md) with its Corollary for sequences of quotients: the same for all l, m ≥ 4 that are not both even (`NoShort.theoremR`, `NoShort.theoremR_words`, `NoShort.corollaryR`). The proofs differ from the written ones and use no hyperbolic geometry. See [`NoShort/README.md`](NoShort/README.md).
 
 ## Random generators of SL(2, p)
 
@@ -278,6 +278,23 @@ In words: a connected graph in which every vertex has at least three neighbours 
 | `PathLemma.lean` | trivial branches, lengths divisible by 3 |
 | `TwoExchanges.lean` | the last case |
 | `Main.lean` | the theorem |
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
+
+## When aba lies in ⟨b, c⟩ and |ab| is a power of 2
+
+`TwoPower/` proves the theorem of [`../TWO_POWER.md`](../TWO_POWER.md). Nothing published is assumed.
+
+```lean
+theorem TwoPower.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hbc : b ≠ c)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hD : a * b * a ∈ Subgroup.closure ({b, c} : Set G))
+    (m : ℕ) (hm : orderOf (a * b) = 2 ^ m) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+Every notion in this statement is mathlib's own. `Core.lean` shows that the switched tree gives one cycle, `Main.lean` builds the tree and proves the theorem. It uses `Klein.hamilton_all` for the case where aba is a power of bc. `Conjecture.lean` only **states** a conjecture, `TwoPower.OctagonConjecture`; it is not proved and nothing uses it.
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
