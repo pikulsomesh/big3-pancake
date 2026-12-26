@@ -54,6 +54,15 @@ Step 3 needs a finite check of one block. With everything outside the block writ
 
 The way steps 1 to 3 are organised was worked out from the abstract of Shapko's paper and from the description of his method in [long-mathematics/sorting-theory](https://github.com/long-mathematics/sorting-theory/tree/main/pancake), because his full text could not be opened from our environment. The details may differ from his. A separate Lean proof of the weaker 14/13 bound is in [somethingnew179/pancake-sorting](https://github.com/somethingnew179/pancake-sorting). No code from either repository is used.
 
+## Steps towards 4/3
+
+These files do **not** prove the 4/3 bound. They cover two pieces that a proof along the lines of Qin, Sun and Wang needs. We know their paper only from summaries, so the proofs here are our own and may differ from theirs.
+
+- **Rows** (`Rows.lean`). A row visits places to be cut, one flip each, and every flip puts the pancake just freed onto the next one it should touch. `row_works`: a row with at most one link between its cuts works in at least one direction, unless that link joins two pancakes that the row itself should put together. This is their Lemma 5. `run_real`: on any real stack this takes one flip per cut, makes all the contacts, and leaves the pieces between the cuts intact.
+- **Copies** (`Copies.lean`). `copies`: take any sequence of rows with at most three cuts each, each able to run alone. The pieces of M copies can then be placed so that all copies run one after another with no extra flip, for every M. The proof adds one row at a time and uses a table of 30 cases, written by [`gen_copies.py`](gen_copies.py) and checked by Lean.
+
+Still missing for 4/3: how to bring the pieces into such a placement cheaply, how to choose the rows for a given pair of stacks, and the final count.
+
 ## Files in `lean/PancakeBounds/`
 
 | file | content |
@@ -65,6 +74,8 @@ The way steps 1 to 3 are organised was worked out from the abstract of Shapko's 
 | `LowerWords`, `LowerBlock` | from stacks to words, and removing a block |
 | `LowerCount`, `LowerStart` | adding up the charges, the bad stack, the sorted stack |
 | `Lower`, `Main` | the lower bounds for `P`, both bounds together |
+| `Rows` | rows of cuts, and what they do to a stack |
+| `CopiesCheck`, `CopiesData`, `Copies` | the copies lemma and its table |
 
 ## Checks
 
