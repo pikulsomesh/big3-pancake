@@ -165,7 +165,6 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts all seven files. Compiled by calling `lean` directly, not with `lake`.
 
-<<<<<<< HEAD
 ## Cut conditions and clique blocks
 
 `Obstructions/` goes with [`../OBSTRUCTIONS.md`](../OBSTRUCTIONS.md).
@@ -180,7 +179,7 @@ Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Cl
 | `SymmetryCuts.hamiltonian_or_combs` | Corollary 4 | the theorem of van den Heuvel and Jackson, as the hypothesis `SmallCutTheorem` |
 
 **What to read to trust it.** The statements and the definitions `e`, `cut`, `VertexTransitive`, `Linked`, `TwoTrees`, `Blocks` and `SmallCutTheorem`. The comb inequalities are stated for equal weights. That Hamilton cycles satisfy them is a known fact and is not proved here. Compiled with `lean` directly and accepted by `leanchecker`.
-=======
+
 ## When ⟨a, b⟩ and ⟨b, c⟩ share a four-group
 
 `Klein/` proves the theorem of [`../KLEIN.md`](../KLEIN.md). Nothing published is assumed.
@@ -204,4 +203,3 @@ In words: let a, b, c be involutions with bc of order 2r, aba = (bc)^r and a not
 **Not proved.** `Klein/Conjecture.lean` states a conjecture about spanning trees as a `def`. It is not used anywhere.
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
->>>>>>> origin/main
