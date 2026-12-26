@@ -9,34 +9,6 @@ namespace Girth6
 
 variable {H : Type*} [DecidableEq H] [Fintype H] {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- The partners in the two matchings. -/
-def mA (x : H × Fin 6) : H × Fin 6 := (x.1, ma x.2)
-def mB (x : H × Fin 6) : H × Fin 6 := (x.1, mb x.2)
-
-omit [DecidableEq H] [Fintype H] in
-lemma nb_iff (x y : H × Fin 6) : nb x y ↔ y = mA x ∨ y = mB x := by
-  have key : ∀ i j : Fin 6, (j = i + 1 ∨ i = j + 1) ↔ (j = ma i ∨ j = mb i) := by decide
-  obtain ⟨h, i⟩ := x
-  obtain ⟨k, j⟩ := y
-  simp only [nb, mA, mB, Prod.mk.injEq, key i j, eq_comm (a := h)]
-  tauto
-
-omit [DecidableEq H] [Fintype H] in
-lemma mA_mA (x : H × Fin 6) : mA (mA x) = x := by
-  have h1 : ∀ i, ma (ma i) = i := by decide
-  simp [mA, h1]
-
-omit [DecidableEq H] [Fintype H] in
-lemma mB_mB (x : H × Fin 6) : mB (mB x) = x := by
-  have h1 : ∀ i, mb (mb i) = i := by decide
-  simp [mB, h1]
-
-omit [DecidableEq H] [Fintype H] in
-lemma mA_ne_mB (x : H × Fin 6) : mA x ≠ mB x := by
-  have h1 : ∀ i, ma i ≠ mb i := by decide
-  intro h
-  exact h1 _ (Prod.mk.inj h).2
-
 /-- A rotation by two steps gives a symmetry without fixed slot. -/
 lemma rot_pi (π : Equiv.Perm (Fin 3)) (fl : Bool) (d : Fin 6) (hd : d = 2 ∨ d = 4)
     (h : ∀ i, sa (i + d) = π (if fl then sb i else sa i) ∧
