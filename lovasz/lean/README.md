@@ -201,6 +201,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `ShortRings` proves Lemmas 1 to 3 of [`../SHORT_RINGS.md`](../SHORT_RINGS.md) with nothing assumed. The conjecture there is stated as `ShortRings.ShortestRingConjecture`. It is **not proved**. What is proved is that it would give a Hamilton cycle (`ShortRings.hamiltonian_of_conjecture`). See [`ShortRings/README.md`](ShortRings/README.md).
 
+## Switching along loops (`LoopSurface`)
+
+`LoopSurface` proves the results of [`../LOOP_SURFACE.md`](../LOOP_SURFACE.md) with nothing assumed: Theorem P (`LoopSurface.theorem_P`), the five small cases, and the Corollary that gives a Hamilton cycle (`LoopSurface.corollary`). See [`LoopSurface/README.md`](LoopSurface/README.md).
+
 ## Random generators of SL(2, p)
 
 `RandomSL2` proves Theorems R1 and R2 of [`../RANDOM_SL2.md`](../RANDOM_SL2.md): Cayley graphs of SL(2, p) of large constant degree have a Hamilton cycle if the generators satisfy no short relation (`RandGen.hamilton_of_girth`), and almost all choices of generators do (`RandGen.hamilton_random`).
