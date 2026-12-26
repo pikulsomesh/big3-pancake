@@ -38,7 +38,7 @@ Each part gives the following to the blocks that contain it.
 - **An ordinary part with k ≥ 3 points** gives (2/7)t_Q(Y) to each block. It can: 2q + l + Σt_Q ≤ mk and q ≤ k(k − 1)/2. For k = 3, 4, 5 use the second bound for q, for k ≥ 6 the first.
 - **Y₀** gives (2/3)τ_Q to each block Q that contains it, where τ_Q counts the triples of Q that meet Y₀ in a point other than ∗, and m more to at most one *heavy* block. With k points other than ∗, 2q(Y₀) + Στ_Q ≤ (3/2)mk, because each of these points is on at most m triples and at most m/2 of them contain ∗. So Y₀ has at least 3m + m(k − 1) − (4/3)q ≥ 2m + (2/3)Στ_Q. After paying, at least m > 0 is left.
 
-A block Q that contains Y₀ is heavy if its set B of singles has Σ_B ζ > m²/2, or fewer than 2m/3 points lie outside B. Two blocks with Y₀ have disjoint sets of singles, so by Σζ ≤ m² and v > 2m at most one is heavy.
+A block Q that contains Y₀ is heavy if its set B of singles has Σ_B ζ > m²/2, or fewer than 2m/3 points lie outside B. Two blocks with Y₀ have disjoint sets of singles, so at most one is heavy, by Σζ ≤ m² and v > 2m (a point has 2m neighbours).
 
 ## 4. Every block is paid
 
@@ -71,7 +71,7 @@ Also t_Q(Y) ≤ |Y|·b if j ≤ 2, t_Q(Y) ≤ 2m for a pair, and t_Q(Y) ≤ b(b 
 
 In all other cases the weight of the block alone is enough. For instance, for j ≥ 3 the block has at least (j − 2)m, and the ordinary parts take at most 4j/3.
 
-*Q contains Y₀.* If j ≥ 2, the weight is enough. Let j ≤ 1. If Q is heavy, the extra m is enough. If not, (2) with Σ_B ζ ≤ min(mb/2, m²/2) gives C + T + τ_Q ≥ b(3m/2 − b + 1)/2 for b ≤ 2m/3, and ≥ 7m²/36 for larger b. For j = 0 and b ≥ 3 we need C + (2/3)τ_Q ≥ m, and for j = 1 with a pair and b ≥ 2 we need C + (2/3)τ_Q ≥ 4/3. Both follow.
+*Q contains Y₀.* If j ≥ 2, the weight is enough. Let j ≤ 1. If Q is heavy, the extra m is enough. If not, (2) with Σ_B ζ ≤ min(mb/2, m²/2) gives C + T + τ_Q ≥ b(3m/2 − b + 1)/2 for b ≤ 2m/3, and ≥ 7m²/36 for larger b. The second bound is fact 2, which applies because Q is not heavy, so at least 2m/3 points lie outside B. For j = 0 and b ≥ 3 we need C + (2/3)τ_Q ≥ m, and for j = 1 with a pair and b ≥ 2 we need C + (2/3)τ_Q ≥ 4/3. Both follow.
 
 So the right side of (1) is positive, a contradiction. ∎
 

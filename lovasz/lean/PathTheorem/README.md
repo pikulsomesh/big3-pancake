@@ -32,7 +32,7 @@ Theorem A uses the graph version of Lovász's 1980 min-max formula, which is pro
 |---|---|---|
 | `ContractCounts.lean` | the abstract system of triples and its counts | 2, 3 |
 | `ContractBlocks.lean` | every block is paid | 4 |
-| `Contract.lean` | every part can pay; the lemma for the abstract system | 4 |
+| `Contract.lean` | every part can pay; the lemma for the abstract system | 3, 4 |
 | `ContractGroup.lean` | the two cut bounds in the group | 2 |
 | `ContractSys.lean` | the group gives such a system; the Contraction Lemma | 2 |
 | `CyclesA.lean` | the first gadget of `CYCLES.md` and Theorem A | 5 |
