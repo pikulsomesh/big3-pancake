@@ -485,3 +485,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
     (hcard : Fintype.card G = 12 * n ^ 2) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
+
+## Loops modulo a normal subgroup of ⟨bc⟩
+
+`CoreLoop/` proves [`../CORE_LOOPS.md`](../CORE_LOOPS.md), apart from its computed section. Nothing published is assumed. The main statements are `CoreLoop.hamilton_of_forest`, `hamilton_of_forest_two` and `hamilton_of_core_walk`. See [its page](CoreLoop/README.md).
