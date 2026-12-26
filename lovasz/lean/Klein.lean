@@ -1,2 +1,3 @@
 import Klein.Main
-import Klein.Conjecture
+import Klein.General
+#print axioms Klein.hamilton_all
