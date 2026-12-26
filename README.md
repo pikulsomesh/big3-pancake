@@ -16,6 +16,18 @@ Source: J. Sawada and A. Williams, "Successor rules for flipping pancakes and bu
 
 Prior computational status: a 2026 paper in *Discrete Mathematics & Theoretical Computer Science* ("Generating the symmetric group by three prefix reversals", Permutation Patterns 2025) reports Hamilton cycles for n = 4 to 8.
 
+## Main result: an explicit rule for every n ≥ 5
+
+[`explicit_rule/PROOF.md`](explicit_rule/PROOF.md) gives a simple successor rule and a written proof that it produces a Hamilton cycle for **every n ≥ 5**. With the known n = 4 cycle, this would settle the conjecture. The rule was walked in full for n = 5 to 13, and each step of the proof was checked by brute force for n = 5 to 9. **The proof has not yet been independently reviewed.**
+
+```
+cd explicit_rule
+gcc -O3 -march=native -o big3_rule big3_rule.c && ./big3_rule 10
+python3 check_proof.py
+```
+
+The sections below describe the earlier search work.
+
 ## Results so far
 
 | n | vertices (n!) | Hamilton cycle | file |
@@ -67,9 +79,8 @@ INITM=2 ./hamsearch 10 gamma_10.txt 1 600 out.txt   # gamma_n.txt holds the word
 
 ## Next steps
 
-- n = 12 has 479 million vertices and needs more memory than this machine has, or a symmetry reduction (see NOTES.md).
-- Prove the restricted-pool conjecture (NOTES.md, section 3).
-- Look for a **successor rule**: a simple local rule that determines the next flip from the current stack, in the style of Sawada and Williams. A rule that works for all small n is the route to a proof for every n.
+- Independent review of `explicit_rule/PROOF.md`, then a formal version (for example in Lean).
+- The conjecture on sorting with Big-3 flips in polynomial time is untouched.
 
 ## Full report and all experiments
 
