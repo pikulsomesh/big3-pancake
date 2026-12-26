@@ -306,6 +306,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `Explicit/` proves Theorem R′ of [`../EXPLICIT_LENGTH.md`](../EXPLICIT_LENGTH.md): a Hamilton cycle if (ab)³ = 1, |bc| ≥ 5 is odd, |ac| ≥ 4, and every extra relation has more than |ac| + 8 letters a. Nothing published is assumed. The statement and the proof are on [its own page](Explicit/README.md). `Explicit/Tits.lean` has the reflection representation and Tits's lemma for every Coxeter group with finite orders.
 
+## A ring that leaves the other hexagons connected
+
+`Tutte/` proves Theorem 6 and section 7 of [`../CONNECTED.md`](../CONNECTED.md): for bipartite graphs with (ab)³ = 1, outside finitely many short relations, some ring of hexagons with a letter aba leaves the other hexagons connected, and its chords are described. Nothing published is assumed. This is one half of a plan and gives no new Hamilton cycle by itself. `Tutte/Connectivity.lean` has Hamidoune's theorem that a connected arc-transitive digraph has connectivity equal to its degree. The statements and the proof, which is shorter than the written one, are on [its own page](Tutte/README.md).
+
 ## Nearly spanning cycles
 
 `NearSpanning/` proves Theorems N, G and O of [`../NEAR_SPANNING.md`](../NEAR_SPANNING.md): `NearSpanning.long_cycle`, `NearSpanning.cubic_girth` and `NearSpanning.cayley_order`. **Two results of a 2026 preprint are assumed**, as the explicit hypotheses `PublishedMerging` and `PublishedDichotomy` at the top of `NearSpanning/Merge.lean`. `Merge.lean` has the repeated merging. `Main.lean` has the matching (from Tutte's theorem in mathlib and `Obstructions/SymmetryCuts.lean`) and the two applications.

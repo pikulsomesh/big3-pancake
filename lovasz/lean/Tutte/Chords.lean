@@ -45,6 +45,7 @@ inductive Lk (E : V → V → Prop) (T : V → V → V → Prop) (r : ℤ → V)
   | corner' (i : ℤ) (x y : V) (h : ¬ Tp T r i) (hx : T x (r i) (r (i + 1))) (hy : T (r (i - 1)) (r i) y) :
       Lk E T r (r i, y) (x, r i)
 
+omit [Fintype V] in
 lemma Lk.symm {r : ℤ → V} {e f : V × V} (h : Lk E T r e f) : Lk E T r f e := by
   cases h with
   | outs i x y h hx hy hxy x1 y1 => exact .outs i y x h hy hx hxy.symm y1 x1
@@ -314,7 +315,6 @@ lemma no_down {i q q' : ℤ} (he : E (r i) (r q)) (h1 : q < i - 1) (ht : T (r i)
     exacts [f0.le, (mf 0 k h hk).le]
   obtain ⟨r', R', T', hr'⟩ := Rg.mk' (E := E) (T := T) (N := s + 2) (by omega) (fun k => r (f k))
     (by
-      change r (f (s + 2)) = r (f 0)
       rw [fN, f0, ← B.R.per (i - n), sub_add_cancel])
     (fun j hj k hk h => by
       have a1 := hlow j hj; have a2 := hlow k hk; have a3 := hup j hj.le; have a4 := hup k hk.le
