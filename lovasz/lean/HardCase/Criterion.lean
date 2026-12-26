@@ -13,10 +13,10 @@ open Finset
 open Classical
 
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {m d : ℕ} {c : V → V}
-  {Z : Finset V} {e : ℕ}
+  {Z : Finset V} {e o : ℕ}
 
 section Common
-variable (H : SysC τ s m d Z) (N : Normal τ e)
+variable (H : SysC τ s m d Z) (N : Normal τ e o)
 
 /-- `f(Y) = m(k-2) + l - q` -/
 noncomputable def fY (m : ℕ) (Y : N.P) : ℚ :=

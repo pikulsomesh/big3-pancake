@@ -23,7 +23,7 @@ When D ∩ aDa = 1, part 1 is weaker than Theorem A, which allows l ≤ m/2. Par
 
 Exchanging a and b gives the same with m and l exchanged. Δ is infinite and residually finite, so for each pair (m, l) there are infinitely many such N, and they can be chosen inside any given subgroup of finite index. In particular X can be made bipartite, and v and |G|/2l even. When l > m/2 and m > l/2, none of the earlier theorems covers all of these groups. For example m = 21, l = 22.
 
-"N ∩ S = ∅" means that G has no short relations beyond those of Δ. Put differently, there is a number R = R(m, l) such that X has a Hamilton cycle whenever every word of length ≤ R that is trivial in G is already trivial in Δ. S and R are not computed here, and we do not know how many groups the condition excludes.
+"N ∩ S = ∅" means that G has no short relations beyond those of Δ. Put differently, there is a number R = R(m, l) such that X has a Hamilton cycle whenever every word of length ≤ R that is trivial in G is already trivial in Δ. The proof here does not compute S and R. The Lean proof gives R = 2m(8l + 19) (`NoShort.theoremI_words` in [`lean/NoShort`](lean/NoShort/README.md)). We do not know how many groups the condition excludes.
 
 ## 2. Cuts
 

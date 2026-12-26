@@ -53,7 +53,7 @@ lemma run (hs : 2 ≤ s) (hbc : b (ZMod q) ≠ c (ZMod q) s) (x : ℕ → (Matri
   | succ n ih =>
     have hs' : (2 : ℤ) ≤ s := by exact_mod_cast hs
     have hx' : GoodWord (b (ZMod q)) (c (ZMod q) s) x n :=
-      ⟨fun i hi => hx.1 i (by omega), fun i hi => hx.2 i (by omega)⟩
+      ⟨fun i hi => hx.1 i (by omega), fun i hi => hx.2.1 i (by omega), fun i hi => hx.2.2 i (by omega)⟩
     have hN : (N : ℤ) * (s + 1) ^ (n + 1) = ((N * (s + 1) : ℕ) : ℤ) * (s + 1) ^ n := by
       push_cast; ring
     have e : ∀ w, (walk (a (ZMod q)) x (n + 1)).1.mulVec w =
@@ -73,7 +73,7 @@ lemma run (hs : 2 ≤ s) (hbc : b (ZMod q) ≠ c (ZMod q) s) (x : ℕ → (Matri
         (by push_cast; rw [abs_le]; constructor <;> nlinarith)
         (by push_cast; rw [abs_le]; constructor <;> nlinarith)
         (Or.inr ⟨by unfold StA StB at *; omega, fun hn => by
-          have hn' := hx.2 (n - 1) (by omega)
+          have hn' := hx.2.1 (n - 1) (by omega)
           rw [Nat.sub_add_cancel hn] at hn'
           rcases hx.1 (n - 1) (by omega) with h4 | h4
           · exact absurd (h.symm.trans (hn' h4)) hbc
@@ -129,7 +129,7 @@ lemma not_mem (hs : 2 ≤ s) (hbc : b (ZMod q) ≠ c (ZMod q) s)
       (walk (a (ZMod q)) x n).1.mulVec (vec q 0 1) := by
     rw [← h3, Matrix.mulVec_mulVec, ← Units.val_mul, ← mul_assoc]; rfl
   obtain ⟨u, v, h4, h5, h6⟩ := run hs hbc x n
-    ⟨fun i hi => hx.1 i (by omega), fun i hi => hx.2 i (by omega)⟩ 0 1 1 (by simp) (by simp)
+    ⟨fun i hi => hx.1 i (by omega), fun i hi => hx.2.1 i (by omega), fun i hi => hx.2.2 i (by omega)⟩ 0 1 1 (by simp) (by simp)
     (Or.inl (Or.inl (by norm_num)))
   rw [e, h6] at h2
   have h7 : (v : ZMod q) = 0 := by simpa [vec] using congrFun h2 1
