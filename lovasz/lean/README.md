@@ -307,3 +307,32 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 `NearSpanning/` proves Theorems N, G and O of [`../NEAR_SPANNING.md`](../NEAR_SPANNING.md): `NearSpanning.long_cycle`, `NearSpanning.cubic_girth` and `NearSpanning.cayley_order`. **Two results of a 2026 preprint are assumed**, as the explicit hypotheses `PublishedMerging` and `PublishedDichotomy` at the top of `NearSpanning/Merge.lean`. `Merge.lean` has the repeated merging. `Main.lean` has the matching (from Tutte's theorem in mathlib and `Obstructions/SymmetryCuts.lean`) and the two applications.
 
 Lean 4.35.0, same mathlib commit. No `sorry`, only the axioms `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts both files. Compiled by calling `lean` directly, not with `lake`.
+
+## One subgroup at a time
+
+`Peeling/` proves the four theorems of [`../PEELING.md`](../PEELING.md). Nothing published is assumed. The two reductions:
+
+```lean
+theorem Peeling.counterexample_path [Fintype (G ⧸ H)] (hgen : Subgroup.closure S = ⊤)
+    (hinv : ∀ s ∈ S, s⁻¹ ∈ S)
+    (hno : ¬ Traceable (mulCayley S)) (hH : H ≠ ⊥) (h : Connected S H)
+    (hover : ∀ s ∈ S, s ∉ H → 3 ≤ Nat.card (overlap H s)) :
+    (cosetGraph S H).Connected ∧ (∀ p q, ∃ φ : cosetGraph S H ≃g cosetGraph S H, φ p = q) ∧
+      ¬ Traceable (cosetGraph S H) ∧ Fintype.card (G ⧸ H) < Fintype.card G
+
+theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t ∈ S, t ∉ H → t = s)
+    (hno : ¬ (mulCayley S).IsHamiltonian) (h : Connected S H) (h3 : 3 ≤ Fintype.card (G ⧸ H)) :
+    (cosetGraph S H).Connected ∧ (arc-transitive) ∧ ¬ (cosetGraph S H).IsHamiltonian
+```
+
+**What to read to trust it.** The statements, and the definitions `HamPath` (`Blocks.lean`), `Arc`, `Connected`, `Laceable`, `overlap` and `cosetGraph` (`Group.lean`), `Traceable` (`Cosets.lean`), `fixing`, `Climbs` and `incl` (`Symmetric.lean`). `Peeling.Connected` means Hamilton-connected, not mathlib's connected.
+
+| file | content | in `PEELING.md` |
+|---|---|---|
+| `Peeling/Blocks.lean` | joining paths of blocks | Lemma A, Theorem 3 |
+| `Peeling/Group.lean` | cosets, overlaps, from paths to mathlib's Hamilton cycles | Lemma B, Theorem 3 |
+| `Peeling/Cosets.lean` | the coset graph and the reductions | Theorems 1, 2 |
+| `Peeling/Symmetric.lean` | symmetric and alternating groups | Theorem 4 |
+| `Peeling/Examples.lean` | three starting sets, checked by the kernel | Theorem 4 |
+
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`).
