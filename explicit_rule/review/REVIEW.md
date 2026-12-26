@@ -59,11 +59,12 @@ The first version of the proof said no earlier proof was found. That was wrong. 
 | question | finding |
 |---|---|
 | Is it the same statement? | Yes. For every m ≥ 3 it gives a Hamilton cycle in the Cayley graph on permutations of m + 1 labels, with generators the reversals of the first m + 1, m and m − 1 positions. That is the conjecture for every n = m + 1 ≥ 4. |
-| Are there visible holes? | A text search of the 106 files it depends on found no `sorry`, no added axiom and no `native_decide`. The project marks the theorem as machine-checked. |
-| Did we rebuild it? | **No.** It has not been compiled here, and its long chain of lemmas was not checked by hand. One file it uses still carries a comment calling itself "not yet kernel checked", which may simply be out of date. |
-| When was the Lean version finished? | Not established. It was present on 26 December 2026. |
+| Are there visible holes? | A text search of the 106 files it depends on found no `sorry`, no added axiom and no `native_decide`. The rebuild below confirms this. |
+| Did we rebuild it? | **Yes, on 26 December 2026, and it checks.** All 106 files of commit `8f4fbd5b7` compile with Lean 4.35.0 and mathlib `56a005855`, compiled from source. The final theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Lean's separate `leanchecker` tool also accepted every one of the 106 compiled files. |
+| Is the statement what it seems? | We restated the conjecture with our own definition of the flips and derived it from their theorem in Lean (`earlier_lean_proof/Final.lean`). |
+| When was the Lean version finished? | Not established here. It was present on 26 December 2026. |
 
-So this repository does **not** claim the first proof. The same project also announced cycles for n = 9 ([13560](https://github.com/the-omega-institute/trureturing/pull/13560)) and n = 10 ([13580](https://github.com/the-omega-institute/trureturing/pull/13580)); only the titles of those two were seen.
+So the Big-3 conjecture is **proved for every n ≥ 4 by that project**, and this repository does **not** claim the first proof. The same project also announced cycles for n = 9 ([13560](https://github.com/the-omega-institute/trureturing/pull/13560)) and n = 10 ([13580](https://github.com/the-omega-institute/trureturing/pull/13580)); only the titles of those two were seen.
 
 **How the two proofs compare.**
 
@@ -73,7 +74,7 @@ So this repository does **not** claim the first proof. The same project also ann
 | Which rings are used | chosen by induction on the number of labels handled, tracking many conditions on paths and cut edges | one short test on the bottom value and the first value after n |
 | What it gives | that a cycle exists, from a recursive construction | an explicit rule for the next flip, which lists all n! stacks while storing only the current stack and whose turn it is |
 | Length | about 26,000 lines of Lean, including supporting files | about two pages |
-| Checked by | the project reports a machine check | two AI sessions and computer walks for n = 5 to 13; no human referee, no formal proof |
+| Checked by | Lean, rebuilt here | two AI sessions and computer walks for n = 5 to 13; no human referee, no formal proof |
 
 No explicit next-flip rule was found in the parts of that repository that were read. That is what may be new here, and a specialist should confirm it.
 
@@ -82,3 +83,7 @@ No explicit next-flip rule was found in the parts of that repository that were r
 ## 6. A side point: the diameter for n = 8
 
 A fresh breadth-first search gives diameter 21 for flips (8, 7, 6) and 20 for (8, 6, 5), confirming the 21 in the report. The value 16 quoted there for the published paper came from an automated summary, and would contradict the same summary's statement that the smallest diameter for n = 8 is 20.
+
+## 7. Repeating the Lean rebuild
+
+`earlier_lean_proof/` holds only our own two files. Copy them into an empty folder with a `lean-toolchain` file containing `leanprover/lean4:v4.35.0`, add the `D5` folder of `the-omega-institute/trureturing` at commit `8f4fbd5b7`, and run `lake exe cache get` and then `lake build`. The last line of output should list the three axioms above for `big3`.
