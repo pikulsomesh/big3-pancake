@@ -440,7 +440,7 @@ It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was spli
 
 ## Lifting through a normal subgroup
 
-`NormalLift/` proves the five theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
+`NormalLift/` proves the six theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
 
 ```lean
 theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P] [DecidableEq P]
@@ -452,9 +452,9 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
       ∀ R : Setoid P, (∀ t ∈ S, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q
 ```
 
-`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem for odd order. `hamilton_of_short_loop` and `hamilton_of_normal_loop` in `Loops.lean` are Theorems 4 and 5, for any order; `hamilton_of_order_two` is the corollary for order 2.
+`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem for odd order. `hamilton_of_short_loop` and `hamilton_of_normal_loop` in `Loops.lean` are Theorems 4 and 5, for any order; `hamilton_of_order_two` is the corollary for order 2. `hamilton_of_kernel_two` in `OrderTwo.lean` is Theorem 6: order 2 without a condition on N ∩ ⟨b, c⟩.
 
-**What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one. For Theorems 4 and 5: `ShortWalk`, `walk` and `nbrs` in [`HardCase`](HardCase/README.md). The normal subgroup N is the kernel of `φ`, and `down` and `rep` occur only in proofs.
+**What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one. For Theorems 4 to 6: `ShortWalk`, `walk` and `nbrs` in [`HardCase`](HardCase/README.md). The normal subgroup N is the kernel of `φ`, and `down` and `rep` occur only in proofs.
 
 | file | content | in `NORMAL_LIFTS.md` |
 |---|---|---|
@@ -464,6 +464,8 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
 | `Switch.lean` | switching a tree of hexagons | section 3 |
 | `Main.lean` | the count of lifted cycles and the lifting theorem | sections 1, 3 |
 | `Loops.lean` | short loops of the quotient, N of any order | section 5 |
+| `Half.lean` | the 2-factor of a walk that ends at a central involution of ⟨b, c⟩ | section 5, Theorem 6 |
+| `OrderTwo.lean` | the switching, and Theorem 6 | section 5, Theorem 6 |
 
 `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. Compiled by calling `lean` directly, not with `lake`.
 
