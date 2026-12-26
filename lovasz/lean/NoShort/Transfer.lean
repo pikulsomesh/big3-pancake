@@ -322,16 +322,13 @@ lemma exists_low (hm : 0 < m) (B : Finset (G ⧸ DD f b c)) (hB : B.Nonempty) (h
     exact hmax w' ⟨hw', by rw [← h4]; exact h3⟩
   rcases h12 δ hδ h7 with rfl | rfl <;> simp
 
-/-- A set of fewer than `N` points contains at most `4` directed edges per point. -/
-lemma edges_le (hm : 0 < m) (hN1 : 1 ≤ N) (B : Finset (G ⧸ DD f b c)) (hN : B.card + 1 ≤ N) :
-    (univ.filter fun x : G => (x : G ⧸ DD f b c) ∈ B ∧
-      ((x * f a : G) : G ⧸ DD f b c) ∈ B).card ≤ 4 * B.card := by
-  induction hn : B.card generalizing B with
-  | zero => rw [card_eq_zero] at hn; subst hn; simp
-  | succ n ih =>
-    obtain ⟨p, hp, h1⟩ := E.exists_low hS hf hm B (card_pos.1 (by omega)) hN
-    have hcard : (B.erase p).card = n := by rw [card_erase_of_mem hp, hn]; rfl
-    have h2 := ih (B.erase p) (by omega) hcard
+/-- Removing the right point removes at most four directed inner edges. -/
+lemma edges_step (hm : 0 < m) (B : Finset (G ⧸ DD f b c)) (hB : B.Nonempty) (hN : B.card + 1 ≤ N) :
+    ∃ p ∈ B, (univ.filter fun x : G => (x : G ⧸ DD f b c) ∈ B ∧
+      ((x * f a : G) : G ⧸ DD f b c) ∈ B).card ≤ (univ.filter fun x : G =>
+        (x : G ⧸ DD f b c) ∈ B.erase p ∧ ((x * f a : G) : G ⧸ DD f b c) ∈ B.erase p).card + 4 := by
+    obtain ⟨p, hp, h1⟩ := E.exists_low hS hf hm B hB hN
+    refine ⟨p, hp, ?_⟩
     have ha2 : f a * f a = 1 := by rw [← map_mul, E.a2, map_one]
     have h3 : (univ.filter fun x : G => ((x * f a : G) : G ⧸ DD f b c) = p ∧
         (x : G ⧸ DD f b c) ∈ B).card ≤ 2 := by
@@ -359,6 +356,39 @@ lemma edges_le (hm : 0 < m) (hN1 : 1 ≤ N) (B : Finset (G ⧸ DD f b c)) (hN : 
     have h6 := card_union_le (univ.filter fun x : G => (x : G ⧸ DD f b c) = p ∧
       ((x * f a : G) : G ⧸ DD f b c) ∈ B)
       (univ.filter fun x : G => ((x * f a : G) : G ⧸ DD f b c) = p ∧ (x : G ⧸ DD f b c) ∈ B)
+    omega
+
+/-- A set of fewer than `N` points contains at most `4` directed edges per point. -/
+lemma edges_le (hm : 0 < m) (B : Finset (G ⧸ DD f b c)) (hN : B.card + 1 ≤ N) :
+    (univ.filter fun x : G => (x : G ⧸ DD f b c) ∈ B ∧
+      ((x * f a : G) : G ⧸ DD f b c) ∈ B).card ≤ 4 * B.card := by
+  induction hn : B.card generalizing B with
+  | zero => rw [card_eq_zero] at hn; subst hn; simp
+  | succ n ih =>
+    obtain ⟨p, hp, h1⟩ := E.edges_step hS hf hm B (card_pos.1 (by omega)) hN
+    have hcard : (B.erase p).card = n := by rw [card_erase_of_mem hp, hn]; rfl
+    have h2 := ih (B.erase p) (by omega) hcard
+    omega
+
+/-- The same, a little sharper. -/
+lemma edges_le' (hm : 0 < m) (hN1 : 1 ≤ N) (B : Finset (G ⧸ DD f b c)) (hB : B.Nonempty) (hN : B.card + 1 ≤ N) :
+    (univ.filter fun x : G => (x : G ⧸ DD f b c) ∈ B ∧
+      ((x * f a : G) : G ⧸ DD f b c) ∈ B).card + 4 ≤ 4 * B.card := by
+  obtain ⟨n, hn⟩ : ∃ n, B.card = n + 1 := ⟨B.card - 1, by have := card_pos.2 hB; omega⟩
+  induction n generalizing B with
+  | zero =>
+    obtain ⟨p, rfl⟩ := card_eq_one.1 hn
+    rw [filter_eq_empty_iff.2]
+    · simp
+    · rintro x - ⟨h1, h2⟩
+      rw [mem_singleton] at h1 h2
+      have := QuotientGroup.eq.1 (h1.trans h2.symm)
+      rw [inv_mul_cancel_left] at this
+      exact E.quot_a hS hN1 this
+  | succ n ih =>
+    obtain ⟨p, hp, h1⟩ := E.edges_step hS hf hm B hB hN
+    have hcard : (B.erase p).card = n + 1 := by rw [card_erase_of_mem hp, hn]; rfl
+    have h2 := ih (B.erase p) (card_pos.1 (by omega)) (by omega) hcard
     omega
 
 end Geo
@@ -411,11 +441,8 @@ lemma six (p : G ⧸ D) (Q : G ⧸ D → Prop) (hp : ¬ Q p) :
   rw [sum_congr rfl h2, sum_const, smul_eq_mul]
   exact Nat.mul_le_mul_right _ hs
 
-/-- The cut of a set from the number of its inner edges. -/
-lemma cr_edges (S : Finset (G ⧸ D)) : S.card * (3 * Nat.card D) ≤ HardCase.Pts.cr A B D S +
-    3 * (univ.filter fun x : G => (x : G ⧸ D) ∈ S ∧ ((x * A : G) : G ⧸ D) ∈ S).card := by
-  have h1 := H.cr_pairs S
-  have h2 : ∑ p ∈ S, ∑ q ∈ S.erase p, HardCase.Pts.cod A B D p q ≤
+/-- Pairs of points on a triple from the number of inner edges. -/
+lemma cod_edges (S : Finset (G ⧸ D)) : ∑ p ∈ S, ∑ q ∈ S.erase p, HardCase.Pts.cod A B D p q ≤
       6 * (univ.filter fun x : G => (x : G ⧸ D) ∈ S ∧ ((x * A : G) : G ⧸ D) ∈ S).card := by
     have h3 : ∀ p ∈ S, ∀ q ∈ S.erase p, HardCase.Pts.cod A B D p q ≤
         6 * (univ.filter fun x : G => (x : G ⧸ D) = p ∧ ((x * A : G) : G ⧸ D) = q).card := by
@@ -444,6 +471,12 @@ lemma cr_edges (S : Finset (G ⧸ D)) : S.card * (3 * Nat.card D) ≤ HardCase.P
       refine sum_eq_zero fun p hp => sum_eq_zero fun q hq => if_neg ?_
       rintro ⟨rfl, rfl⟩
       exact hx ⟨hp, mem_of_mem_erase hq⟩
+
+/-- The cut of a set from the number of its inner edges. -/
+lemma cr_edges (S : Finset (G ⧸ D)) : S.card * (3 * Nat.card D) ≤ HardCase.Pts.cr A B D S +
+    3 * (univ.filter fun x : G => (x : G ⧸ D) ∈ S ∧ ((x * A : G) : G ⧸ D) ∈ S).card := by
+  have h1 := H.cr_pairs S
+  have h2 := cod_edges H S
   omega
 
 end Six
@@ -456,7 +489,7 @@ include E hS hf
 lemma small_cut (hm : 0 < m) (hN1 : 1 ≤ N) (S : Finset (G ⧸ DD f b c)) (hN : S.card + 1 ≤ N) :
     S.card * (3 * Nat.card (DD f b c)) ≤ HardCase.Pts.cr (f a) (f b) (DD f b c) S + 12 * S.card := by
   have h1 := cr_edges (E.pts hS hf hN1) S
-  have h2 := E.edges_le hS hf hm hN1 S hN
+  have h2 := E.edges_le hS hf hm S hN
   omega
 
 /-- The cut of a set with at least `k` points inside and outside. -/

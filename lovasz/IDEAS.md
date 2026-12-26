@@ -14,7 +14,7 @@
 5. **The hard triangulation case.** [Slides by Nedela and Škoviera](https://leemans.dimitri.web.ulb.be/SCDO2016/SCDO-TALKS/Monday/Skoviera-Nedela.pdf) state, without proofs, cycle criteria for truncated triangulations. [Coherent decycling](https://arxiv.org/pdf/2309.11606), Theorem 1.4, gives an induced tree whose complement spans exactly one edge when n ≡ 0 (mod 4). That single edge may fit the toggled walk of [HARD_CASE.md](HARD_CASE.md), section 5.
 6. **Uniform expansion for all generators.** [Breuillard and Gamburd](https://arxiv.org/pdf/0911.3022) and [a 2026 paper](https://arxiv.org/pdf/2608.00755) might replace the single triple in [RANDOM_WALKS.md](RANDOM_WALKS.md) by all triples, outside few primes. Obstacle: a random closed walk must also visit distinct points.
 7. **Graphs of bounded width.** Structure theorems of DeVos and Mohar, as used in [this paper](https://arxiv.org/pdf/2610.02053), suggest that for each fixed width the question is a finite transfer-matrix check. Conjectured; no uniform theorem would follow.
-8. **Switching with 2k-gons, k ≥ 4.** [Girth 7 and signatures](https://arxiv.org/html/2508.19880v1). A switch then joins up to k cycles, and no min-max formula of matroid parity type is available. *Update: a special case with (ab)⁴ = 1 (aba = (bc)^r with |bc| = 2r) is done in Lean, see [KLEIN.md](KLEIN.md) and [ODD_TREES.md](ODD_TREES.md).*
+8. **Switching with 2k-gons, k ≥ 4.** [Girth 7 and signatures](https://arxiv.org/html/2508.19880v1). A switch then joins up to k cycles, and no min-max formula of matroid parity type is available. *Update: a special case with (ab)⁴ = 1 (aba = (bc)^r with |bc| = 2r) is done in Lean, see [KLEIN.md](KLEIN.md) and [ODD_TREES.md](ODD_TREES.md). The case aba ∈ ⟨b, c⟩ with |ab| any power of 2 is also done, see [TWO_POWER.md](TWO_POWER.md), which has a conjecture for (ab)⁴ = 1 in general.*
 
 ## Dead ends for cubic graphs
 
@@ -29,3 +29,7 @@
 Random Cayley graphs of bounded degree: see [RANDOM_SL2.md](RANDOM_SL2.md) for SL(2, p) and a large constant degree.
 
 Not searched properly: homology obstructions on surfaces, partition-connected hypergraphs.
+
+## The general conjecture, one subgroup at a time
+
+[PEELING.md](PEELING.md): if part of a Cayley graph lies on a subgroup H and is Hamilton-connected and overlaps are large enough, a counterexample gives a smaller one on the cosets of H. *Proved, in Lean.* It leaves generating sets with two elements, sets of three involutions, and some bipartite cases.
