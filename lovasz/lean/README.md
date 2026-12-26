@@ -118,7 +118,15 @@ The proof follows `ZIGZAG.md`, written in terms of subsets of G instead of graph
 
 ## Connection sets closed under conjugation
 
-`NormalCayley/` proves the results of [`../NORMAL_CAYLEY.md`](../NORMAL_CAYLEY.md), sections 1 to 4. Nothing published is assumed.
+The main result, for every finite group, with the written proof in [`../CONJUGATION.md`](../CONJUGATION.md):
+
+```lean
+theorem NormalCayley.isHamiltonian_of_conj {G : Type u} [Group G] [Fintype G] [DecidableEq G]
+    (h3 : 3 ≤ Fintype.card G) (S : Set G) (hgen : Subgroup.closure S = ⊤)
+    (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) : (SimpleGraph.mulCayley S).IsHamiltonian
+```
+
+`NormalCayley/` also proves the results of [`../NORMAL_CAYLEY.md`](../NORMAL_CAYLEY.md), sections 1 to 4. Nothing published is assumed.
 
 ```lean
 theorem NormalCayley.isHamiltonian_of_solvable {G : Type u} [Group G] [Fintype G] [DecidableEq G]
@@ -135,6 +143,7 @@ In words: a connected Cayley graph of a finite solvable group with at least thre
 | `NormalCayley/Layers.lean` | Lemma A, layered digraphs with a p-group acting |
 | `NormalCayley/Abelian.lean` | abelian groups |
 | `NormalCayley/Main.lean` | Lemma B, the reduction, the theorems |
+| `NormalCayley/General.lean` | all finite groups |
 
 Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
 
@@ -159,3 +168,27 @@ Lean 4.35.0, same mathlib commit. No `sorry`, and only the axioms `propext`, `Cl
 ## Girth 6 (`Girth6`)
 
 `Girth6` proves the two theorems of [`../GIRTH6.md`](../GIRTH6.md): every connected cubic vertex-transitive graph of girth 6 has a Hamilton path (`Girth6.hamilton_path_of_girth_six`), and it has a Hamilton cycle if every vertex lies on exactly one 6-cycle and the graph is not bipartite (`Girth6.hamilton_cycle_of_oneHexagon`). The second assumes nothing. The first assumes the published classification of these graphs, as the explicit hypothesis `PotocnikVidali`. See [`Girth6/README.md`](Girth6/README.md).
+
+## When ⟨a, b⟩ and ⟨b, c⟩ share a four-group
+
+`Klein/` proves the theorem of [`../KLEIN.md`](../KLEIN.md). Nothing published is assumed.
+
+```lean
+theorem Klein.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G) (r : ℕ)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hr : orderOf (b * c) = 2 * r) (hz : a * b * a = (b * c) ^ r)
+    (haD : a ∉ Subgroup.closure ({b, c} : Set G))
+    (p q : G ⧸ Subgroup.closure ({b, c} : Set G)) (w : (lineGraph a b c).Walk p q)
+    (hw : w.IsHamiltonian)
+    (h : Nat.card (G ⧸ Subgroup.closure ({b, c} : Set G)) % 3 ≠ 2 ∨
+      ∀ p, 3 ≤ ((lineGraph a b c).neighborSet p).ncard) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+In words: let a, b, c be involutions with bc of order 2r, aba = (bc)^r and a not in ⟨b, c⟩. If the graph of the cosets of ⟨b, c⟩ has a Hamilton path, and the number of cosets is not 2 mod 3 or every coset has at least three neighbours, then the Cayley graph has a Hamilton cycle.
+
+**What to read to trust it.** This statement and one definition of ours, `lineGraph` in `Klein/Main.lean`: two cosets are joined when an a-edge joins them.
+
+**Not proved.** `Klein/Conjecture.lean` states a conjecture about spanning trees as a `def`. It is not used anywhere.
+
+Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly, not through `lake`.
