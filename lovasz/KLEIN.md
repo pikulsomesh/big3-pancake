@@ -1,6 +1,6 @@
 # Beyond order 3: when ⟨a, b⟩ and ⟨b, c⟩ share a four-group
 
-**Status.** By an AI session on 26 December 2026. Both theorems in section 1 are proved in Lean with no published result assumed ([`lean/Klein`](lean/Klein), [`lean/OddTree`](lean/OddTree)). Section 4 is computed only. A second AI session checked the first version of this page, with Theorem 2, re-derived section 3 and found no gap. It has not checked the written proof in ODD_TREES.md. No human has reviewed this. It does not settle the Lovász conjecture.
+**Status.** By an AI session on 26 December 2026. Both theorems in section 1 are proved in Lean with no published result assumed ([`lean/Klein`](lean/Klein), [`lean/OddTree`](lean/OddTree)). Section 4 is computed only. A second AI session checked the first version of this page, with Theorem 2, re-derived section 3 and found no gap. Another one checked the proofs in ODD_TREES.md, also with no gap. No human has reviewed this. It does not settle the Lovász conjecture.
 
 ## 1. Result
 
