@@ -1,6 +1,6 @@
 # Merging a set of points, for smaller degree
 
-**Status.** Written proof with computer checks, by an AI session. A second AI session checked it line by line and found no gap in the theorems. No human has reviewed it. The finite inequalities are checked in exact fractions. Taken as given: Lovász's min-max formula with the normalisation of [PROOF.md](PROOF.md), section 5, Lemma 1'' of [EVEN.md](EVEN.md), the face switch of [FACE.md](FACE.md), section 3, and [ORDER4.md](ORDER4.md), section 3 (only for |S| = 2).
+**Status.** Written proof with computer checks, by an AI session. A second AI session checked it line by line and found no gap in the theorems. Theorem 2 and its Hamilton cycle are proved in Lean by a different count, with nothing assumed and also for l = 2 ([`lean/FaceAny`](lean/FaceAny/README.md)). No human has reviewed it. The finite inequalities are checked in exact fractions. Taken as given: Lovász's min-max formula with the normalisation of [PROOF.md](PROOF.md), section 5, Lemma 1'' of [EVEN.md](EVEN.md), the face switch of [FACE.md](FACE.md), section 3, and [ORDER4.md](ORDER4.md), section 3 (only for |S| = 2).
 
 [FACE_ANY.md](FACE_ANY.md) has a shorter proof for d >= 72, found independently and with a different count. Here the bound is d >= 40, or d >= 8 with one condition.
 
