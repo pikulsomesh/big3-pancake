@@ -1,6 +1,6 @@
 # Sorting burnt pancakes with the three longest flips: bounds and a fast method
 
-**Status.** This does not settle the conjecture. It proves that the least number of flips can be computed in polynomial time up to an error of O(n log² n), while the number itself can be of order n². The exact value stays open. The proof was written by an AI (Claude) and has had no human review. The code `near_optimal_sort.py` checks the statements as described in section 6.
+**Status.** This does not settle the conjecture. It proves that the least number of flips can be computed in polynomial time up to an error of O(n log² n), while the number itself can be of order n². The exact value stays open. The proof was written by an AI (Claude) and has had no human review. A second AI session re-derived sections 1 to 5, tested them with its own checker and found no gap. The code `near_optimal_sort.py` checks the statements as described in section 6.
 
 **The conjecture** (Sawada and Williams 2016, Conjecture 2). The least number of flips that sorts a burnt stack, using only burnt flips of the top n, n − 1 and n − 2 pancakes, can be computed in time polynomial in n. We found no paper that settles it (search of 26 December 2026).
 
@@ -33,7 +33,7 @@ and any swap of two neighbours that are in the wrong order lowers it by exactly 
 
 As P is a multiple of n, c_ij = |a_ij − (P/n)(kᵢ − kⱼ)| for an integer constant a_ij. This is a convex function of kᵢ − kⱼ. A sum of such functions is L♮-convex, and two standard facts apply. If k is not a minimiser, then raising or lowering some set X of the kᵢ by 1 lowers ℓ. Lowering X is the same as raising its complement, as only differences count. The best X is found by a minimum cut, since the function of X is submodular with pairwise terms.
 
-Start from k = 0. There ℓ ≤ 3·n(n − 1)/2, and each round lowers ℓ by at least 1. So O(n²) minimum cuts suffice. ∎
+Start from k = 0. There ℓ ≤ n(n − 1), and each round lowers ℓ by at least 1. So O(n²) minimum cuts suffice. ∎
 
 **Lemma 1.** In a lift with ℓ(e) = S\*, all displacements Dᵢ = eᵢ − i differ by less than 2P.
 
@@ -47,7 +47,7 @@ C undoes itself, so a shortest sort never has two C flips in a row. With d flips
 
 Take a lift with ℓ(e) = S\*. We only ever swap neighbours that are in the wrong order, so exactly S\* swaps are made. Call *extra* the number of flips beyond 2 per swap.
 
-**Moving.** After a rightward swap at gap c the walker is at gap c + 1 and steps left next. It is ready for a leftward swap at gap c + δ after 2|δ| flips. The mirrored statement holds too. So going from one swap to the next at distance δ costs at most 2|δ| extra. Two cases are cheaper. The next swap at gap c + 2 in the same direction needs one A in between, so it has no extra. The next swap at gap c ± 1 in the opposite direction needs two flips in between, so its extra is 1.
+**Moving.** After a rightward swap at gap c the walker is at gap c + 1 and steps left next. It is ready for a leftward swap at gap c + δ after 2|δ| flips. The mirrored statement holds too. So going from one swap to the next at distance δ costs at most 2|δ| extra, if we do the next swap in the opposite direction, which we may always choose. Two cases are cheaper. The next swap at gap c + 2 in the same direction needs one A in between, so it has no extra. The next swap at gap c ± 1 in the opposite direction needs two flips in between, so its extra is 1.
 
 **Exchanging blocks.** Let blocks of q and r neighbouring pancakes be such that each pancake of the first must pass each of the second. The qr swaps can be indexed by (u, v), 0 ≤ u < q, 0 ≤ v < r, with swap (u, v) at gap g − u + v, needing (u − 1, v) and (u, v − 1) first. The swaps with u + v = t form layer t. Their gaps are 2 apart, and the end gaps of consecutive layers differ by 1. Do the layers in order, sweeping right and left in turn. The first layer is a single swap, so it can be done in whichever direction the walker arrives. The extra is then at most q + r − 2, one for each change of layer.
 
@@ -59,7 +59,7 @@ Take a lift with ℓ(e) = S\*. We only ever swap neighbours that are in the wron
 
     aₙ − a_{h+1},   aₙ − a₁ − n,   a_h − a_{h+1} + n,   a_h − a₁.
 
-The third is less than n. The others are smaller than the old span by at least h, because the targets are distinct integers. By Lemma 1 the span is less than 2P + n = 5n at the start. So a bounded number of rounds (at most 16) brings it below n. Each round has extra O(n log n).
+The third is less than n. The others are smaller than the old span by at least h, because the targets are distinct integers. By Lemma 1 the span is less than 2P + n = 5n at the start. So a bounded number of rounds (at most 12) brings it below n. Each round has extra O(n log n).
 
 **Finishing.** The stack now differs from the sorted one by A and B flips only, so at most 2n more flips sort it. The total is 2S\* + O(n log² n). ∎
 
