@@ -58,7 +58,7 @@ variable {P : H → Fin 3 → Rat2 (H × Bool)}
 theorem Good.four_le (G : Good τ) (hP : P ∈ GSol τ) (hn : ∀ h, NC (P h)) (h : H) :
     4 ≤ (blk P h).card := by
   by_contra hlt
-  obtain ⟨g, h1, h2, h3⟩ := exists_rot G.trans h
+  obtain ⟨g, h1, h2, h3⟩ := G.rot h
   have hh : h ∈ blk P h := mem_blk.2 .refl
   have hmap : ∀ k ∈ blk P h, g.σ k ∈ blk P h := fun k hk => by
     rw [mem_blk] at *

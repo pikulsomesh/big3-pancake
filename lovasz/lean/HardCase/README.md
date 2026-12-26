@@ -2,7 +2,7 @@
 
 Machine-checked versions of the results behind the bipartite case of (ab)³ = 1. Work in progress: only what is listed under "Proved" is covered.
 
-## Proved, with nothing published assumed
+## Theorem J
 
 `theoremJ` and `corollaryJ1` in [`TheoremJ.lean`](TheoremJ.lean) are Theorem J and Corollary 1 of `lovasz/ONE_CYCLE.md`.
 
@@ -15,23 +15,44 @@ Machine-checked versions of the results behind the bipartite case of (ab)³ = 1.
 
 **Corollary 1.** If moreover |ac| is odd and there are (v − |Z|)/2 triples that, together with the set Z of points of the walk, join all points, the graph has a Hamilton cycle.
 
-Corollary 2 of that file is not covered yet, because it uses contraction lemmas from `UNIFORM.md` and `EVEN.md`.
+Corollary 2 of that file is in the next section.
 
-## Proved, assuming Lovász's formula for graphs
+## Proved, using Lovász's formula for graphs
 
-Lovász's 1980 min-max formula for forests of triples in a graph is not proved here. It is the proposition `GraphicParity` in [`Blocks.lean`](Blocks.lean), and each theorem below takes it as an open hypothesis `hP`. It is not an axiom, so it shows in the statement of every theorem that needs it.
+These use Lovász's 1980 min-max formula for forests of triples in a graph, stated as `GraphicParity` in [`Blocks.lean`](Blocks.lean). It is proved in [`Graphic/Main.lean`](../Graphic/Main.lean) (`Graphic.graphicParity`), so nothing published is assumed here either.
 
 | result | Lean | file |
 |---|---|---|
 | Theorem L of `lovasz/LOOP.md` | `theoremL` | [`TheoremL.lean`](TheoremL.lean) |
 | Theorem L⁺ of `lovasz/LOOP.md` | `theoremLplus` | [`TheoremL.lean`](TheoremL.lean) |
 | Corollary in section 2 of `lovasz/LOOP.md` | `corollaryL` | [`CorollaryL.lean`](CorollaryL.lean) |
+| Proposition in section 3 of `lovasz/EVEN.md` | `even_criterion` | [`TheoremH.lean`](TheoremH.lean) |
+| Theorem H of `lovasz/EVEN.md` | `theoremH` | [`TheoremH.lean`](TheoremH.lean) |
+| Corollary of Theorem H, parts 1 and 2 | `corollaryH`, `corollaryH_words` | [`ShortWords.lean`](ShortWords.lean) |
+| Lemma 7 of `lovasz/UNIFORM.md` | `lemma7` | [`TheoremH.lean`](TheoremH.lean) |
+| Theorem F of `lovasz/UNIFORM.md` | `theoremF` | [`ShortWords.lean`](ShortWords.lean) |
+| Corollary 2 of `lovasz/ONE_CYCLE.md` | `corollaryJ2` | [`ShortWords.lean`](ShortWords.lean) |
 
-The Proposition of section 4 of `LOOP.md` is not covered.
+Theorem H and Lemma 7 are both cases of `contraction_eighth`, which allows any even set of 4 to d/8 points. This is slightly stronger than the written Theorem H (d/12) and Lemma 7 (2λ² ≤ d), and gives `short_walk_cycle`: a walk with r ≤ d/8 different points is enough. The Lean proof of Lemma 7 goes through the counting argument of `EVEN.md`, so the separate written proof in `UNIFORM.md` was not checked line by line. Lemma 1″ of `EVEN.md` and Lemma 1′ of `UNIFORM.md` are `cut_ninth` and `cut_edges` in [`Cuts.lean`](Cuts.lean), with nothing assumed.
+
+Not covered: the Proposition of section 4 of `LOOP.md`, Theorem I of `EVEN.md` and Theorem G of `UNIFORM.md`.
 
 In these statements a triple is counted once for each of the six elements of its hexagon. So m = |bc| triples are `3 * Nat.card D` elements, with D = ⟨b, c⟩ and |D| = 2m.
 
 The proof of L⁺ is for an abstract system of triples (`Sys` in `Account.lean`, `Sys.exists_forest` in `Criterion.lean`). `Triples.lean` proves the cut bound, Lemma 1 of `PROOF.md`, with nothing assumed.
+
+## Lifting Hamilton cycles from quotients
+
+The results of `lovasz/QUOTIENT_LIFTS.md`, in [`QuotientLift.lean`](QuotientLift.lean) (tools in [`LiftCore.lean`](LiftCore.lean)), namespace `HardCase.Lift`. G is a finite group acting transitively on a finite connected graph X with at least 3 vertices.
+
+| result | Lean | assumed |
+|---|---|---|
+| Theorem 1 (N_v normal in N) | `theorem1` | nothing |
+| Theorem 2 (commutators with a stabiliser element) | `theorem2` | nothing |
+| Theorem 3 (nilpotent groups: the vertex-transitive case follows from the Cayley case) | `theorem3` | nothing; the Cayley case is part of the statement |
+| Corollary 4 (nilpotent, cyclic commutator subgroup) | `corollary4` | `GhaderpourMorris`: Theorem 1.2 of [Ghaderpour and Morris](https://arxiv.org/abs/1111.6216), as cited in the written version |
+
+Theorem 2 needs the lemma of Maghsoudi, Marušič and Miraftab and, when N is transitive, Witte's theorem on p-groups. Both are covered by `Layered.cyc` in [`NormalCayley/Layers.lean`](../NormalCayley/Layers.lean), which is proved. In Theorem 1 the case distinction by the number m of orbits is not needed: the merging argument works for every m.
 
 ## What to read to trust it
 
@@ -47,7 +68,12 @@ The statements, and the definitions they use. The rest is mathlib's own.
 | `tri` | `Triples.lean` | the triple gD, gaD, gbaD |
 | `nbrs` | `Triples.lean` | the points next to the point D; their number is d |
 | `outGraph`, `Z1`, `Z2` | `TheoremL.lean` | points outside Z joined by common triples; conditions (Z1) and (Z2) |
-| `joinS`, `classes`, `IsForest`, `GraphicParity` | `Blocks.lean` | Lovász's formula, the assumption |
+| `joinS`, `classes`, `IsForest`, `GraphicParity` | `Blocks.lean` | the statement of Lovász's formula |
+| `CondT`, `CondK`, `CondM` | `TheoremH.lean` | conditions (T), (K) and (M) of `EVEN.md` |
+| `walk`, `ShortWalk`, `walkPoints` | `Gadget.lean` | the closed walk a x₁ a x₂ ⋯ a x_r and its points |
+| `overlap` | `ShortWords.lean` | μ = \|D ∩ aDa\| |
+| `HasCycle`, `classGraph` | `LiftCore.lean` | X has a Hamilton cycle; the graph on the classes of a map |
+| `quotientGraph` | `QuotientLift.lean` | the quotient graph X_N |
 | `Glues`, `JoinsAll` | `Switch.lean` | a set of triples and Z join all points |
 
 `u` and `u′` in the statement are any integers with tᵘ = (bc)ʲ and t^{u′} = a(cb)^{j′}a, where j, j′ ≥ 1 are least such that these elements are powers of t.
@@ -56,4 +82,4 @@ The statements, and the definitions they use. The rest is mathlib's own.
 
 ## Checks
 
-Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the compiled files. They were compiled by calling `lean` directly, not through `lake`.
+Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the compiled files. They were compiled by calling `lean` directly with the option set in `lakefile.toml`, not through `lake`.

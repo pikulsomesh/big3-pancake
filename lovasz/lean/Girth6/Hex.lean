@@ -15,6 +15,10 @@ namespace Girth6
 def sa : Fin 6 → Fin 3 := ![0, 0, 1, 1, 2, 2]
 def sb : Fin 6 → Fin 3 := ![1, 2, 2, 0, 0, 1]
 
+/-- Partner in the first matching `01, 23, 45` and in the second matching `12, 34, 50`. -/
+def ma : Fin 6 → Fin 6 := ![1, 0, 3, 2, 5, 4]
+def mb : Fin 6 → Fin 6 := ![5, 2, 1, 4, 3, 0]
+
 section Bracket
 variable {F : Type*} [Field F] [CharP F 2]
 

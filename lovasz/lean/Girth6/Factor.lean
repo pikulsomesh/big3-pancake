@@ -11,10 +11,10 @@ namespace Girth6
 variable {V : Type*} [Fintype V] [DecidableEq V] {X A : SimpleGraph V}
 
 /-- A cycle through all vertices of a component of a 2-factor. -/
-lemma comp_cycle (hle : A ≤ X) (hc : A.IsCycles) (hne : ∀ v, (A.neighborSet v).Nonempty) (v : V) :
+lemma comp_cycle (hle : A ≤ X) (hc : A.IsCycles) {v : V} (hne : (A.neighborSet v).Nonempty) :
     ∃ p : X.Walk v v, p.IsCycle ∧ ∀ w, w ∈ p.support ↔ A.Reachable v w := by
   obtain ⟨p, hp, hv⟩ := hc.exists_cycle_toSubgraph_verts_eq_connectedComponentSupp
-    (c := A.connectedComponentMk v) rfl (hne v)
+    (c := A.connectedComponentMk v) rfl hne
   refine ⟨p.mapLe hle, hp.mapLe hle, fun w => ?_⟩
   have hs : (p.mapLe hle).support = p.support := by simp [Walk.mapLe]
   rw [hs, ← Walk.mem_verts_toSubgraph, hv, ConnectedComponent.mem_supp_iff, ConnectedComponent.eq]
@@ -23,7 +23,7 @@ lemma comp_cycle (hle : A ≤ X) (hc : A.IsCycles) (hne : ∀ v, (A.neighborSet 
 /-- A connected 2-factor is a Hamilton cycle. -/
 theorem ham_cycle (hle : A ≤ X) (hc : A.IsCycles) (hne : ∀ v, (A.neighborSet v).Nonempty) (v : V)
     (h : ∀ w, A.Reachable v w) : ∃ p : X.Walk v v, p.IsHamiltonianCycle := by
-  obtain ⟨p, hp, hs⟩ := comp_cycle hle hc hne v
+  obtain ⟨p, hp, hs⟩ := comp_cycle hle hc (hne v)
   refine ⟨p, ?_⟩
   rw [Walk.isHamiltonianCycle_iff_isCycle_and_support_count_tail_eq_one]
   refine ⟨hp, fun g => ?_⟩
@@ -64,8 +64,8 @@ theorem ham_path (hle : A ≤ X) (hc : A.IsCycles) (hne : ∀ v, (A.neighborSet 
         · exact ⟨a, c, hadj, ha, hc⟩
     exact key v w q (Reachable.refl v) (Reachable.refl w)
   obtain ⟨x, y, hxy, hx, hy⟩ := hedge
-  obtain ⟨p, hp, hps⟩ := comp_cycle hle hc hne x
-  obtain ⟨q, hq, hqs⟩ := comp_cycle hle hc hne y
+  obtain ⟨p, hp, hps⟩ := comp_cycle hle hc (hne x)
+  obtain ⟨q, hq, hqs⟩ := comp_cycle hle hc (hne y)
   obtain ⟨p1, p2⟩ := tail_support hp
   obtain ⟨q1, q2⟩ := tail_support hq
   refine ⟨_, _, p.tail.append (Walk.cons hxy q.tail.reverse), fun z => ?_⟩
