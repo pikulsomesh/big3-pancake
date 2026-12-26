@@ -1,4 +1,6 @@
-# Lean proof of Theorem D
+# Lean proofs: Theorem D, and Lovász's matroid parity formula
+
+Two independent parts: `TheoremD` (next) and [`Parity`](#lovászs-min-max-formula) (at the end).
 
 This is a complete, machine-checked proof of Theorem D in [`../HARD_CASE.md`](../HARD_CASE.md). It uses only Lean's library mathlib. **No published theorem is assumed**: the parts of the written proof that rest on Lovász's 1980 min-max theorem and on other cited results are replaced by a direct argument, written out in [`../SHORT_PROOF.md`](../SHORT_PROOF.md).
 
@@ -23,7 +25,7 @@ Lean checks the proof, so a reader only has to check the statement above. Every 
 
 ## What is not covered
 
-Only Theorem D. The general path theorem in `PROOF.md`, Theorems A and B in `CYCLES.md`, Theorem C and Theorem E are not formalized. This does not settle the Lovász conjecture.
+Of the results on Cayley graphs, only Theorem D. The general path theorem in `PROOF.md`, Theorems A and B in `CYCLES.md`, Theorem C and Theorem E are not formalized. This does not settle the Lovász conjecture.
 
 ## Files
 
@@ -38,7 +40,7 @@ Only Theorem D. The general path theorem in `PROOF.md`, Theorems A and B in `CYC
 ## Checks
 
 - Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
-- Lean's separate `leanchecker` accepts all five compiled files.
+- Lean's separate `leanchecker` accepts all compiled files.
 - The files were compiled by calling `lean` directly. The `lake` commands below were not run here, because the download of prebuilt mathlib is blocked in our environment.
 
 ## Run it
@@ -48,3 +50,39 @@ cd lovasz/lean
 lake exe cache get
 lake build
 ```
+
+## Lovász's min-max formula
+
+`Parity/` proves Lovász's 1980 min-max theorem for matroid parity, in the form for pairs of vectors. Nothing published is assumed.
+
+```lean
+theorem Parity.matroid_parity [Infinite F] (a b : ι → U) :
+    (∀ S (K : Submodule F U) p, IsMatching F a b S → S.card ≤ value a b K p) ∧
+    ∃ S, ∃ K : Submodule F U, ∃ p, IsMatching F a b S ∧ S.card = value a b K p
+```
+
+Here F is an infinite field, U a finite-dimensional space over F, and (aᵢ, bᵢ) finitely many pairs of vectors. In words: the largest number of pairs that are linearly independent together equals the minimum of
+
+    dim K + Σ_c ⌊r_c / 2⌋
+
+over subspaces K of U and partitions of the pairs, where r_c is the rank of block c modulo K. The partition is given as a colouring p : ι → ι, which allows every partition.
+
+**What to read to trust it.** The statement, and three definitions: `IsMatching` (linear independence of the chosen vectors) in `Parity/Main.lean`, and `pairSpan` and `value` in `Parity/Rank.lean`.
+
+`Parity.le_span_of_card_eq` is Lemma N2 of [`../NONBIPARTITE.md`](../NONBIPARTITE.md): if K attains the minimum, it lies in the span of every largest matching.
+
+**Which proofs it covers.**
+
+- [`../NONBIPARTITE.md`](../NONBIPARTITE.md), section 2, uses this formula for vectors over GF(2). Lean's version needs an infinite field, so read it over an infinite extension of GF(2), as that section allows. Ranks do not change.
+- [`../PROOF.md`](../PROOF.md), section 5, uses the version for graphs, where K comes from a partition of the points. **That version is not proved here.** The formula above gives some subspace K. We did not find a proof that K can be taken from a partition of the points. So it stays a cited theorem, and so does everything that rests on it, the path theorem and Theorem N included.
+
+**Idea of the proof.** Take a generic sum A = Σ tᵢ (aᵢ ∧ bᵢ). Its rank is twice the size of the largest matching. If some vector lies in the image of every such A of largest rank, divide by it and use induction. Otherwise put two pairs in one block when changing the weight of one affects how the other acts on the kernel of A. The parts of the blocks inside the image of A are then independent, and A induces a nondegenerate alternating form on each. So their dimensions are even, and adding them up gives the formula. We have not checked whether this argument is in the literature.
+
+| file | content |
+|---|---|
+| `Parity/Form.lean` | generic sums, changing one weight, conditions that hold for almost all weights |
+| `Parity/Blocks.lean` | the blocks and their orthogonality |
+| `Parity/Rank.lean` | even dimension, matchings from the rank, the definition of `value` |
+| `Parity/Main.lean` | the count, the induction, the theorem, Lemma N2 |
+
+The checks listed above were run for these files too.
