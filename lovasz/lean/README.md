@@ -426,3 +426,31 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 | `TwoGen/Eight.lean` | orders 4, 8 with a² = b⁴ | 6 |
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
+
+## Lifting through a normal subgroup of odd order
+
+`NormalLift/` proves the three theorems of [`../NORMAL_LIFTS.md`](../NORMAL_LIFTS.md). Nothing published is assumed.
+
+```lean
+theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P] [DecidableEq P]
+    [MulAction Γ P] [MulAction.IsPretransitive Γ P] (hodd : Odd (Fintype.card P))
+    (T : Finset (Finset P)) (h3 : ∀ t ∈ T, t.card = 3)
+    (hinv : ∀ γ : Γ, ∀ t ∈ T, t.image (γ • ·) ∈ T)
+    (hconn : ∀ R : Setoid P, (∀ t ∈ T, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q) :
+    ∃ S ⊆ T, 2 * S.card + 1 = Fintype.card P ∧
+      ∀ R : Setoid P, (∀ t ∈ S, ∀ p ∈ t, ∀ q ∈ t, R p q) → ∀ p q, R p q
+```
+
+`NormalLift.hamilton_lift` in `Main.lean` is the lifting theorem.
+
+**What to read to trust it.** The two statements, and the definitions `lifted`, `hexagon` and `Alternates` in `Main.lean`. The hypothesis `hconn` says that the only equivalence relation that joins neighbours on lifted cycles and the vertices of each usable hexagon is the full one.
+
+| file | content | in `NORMAL_LIFTS.md` |
+|---|---|---|
+| `Exchange.lean` | the core never identifies two points of a triple that is not dead | section 2, Step 1 |
+| `Relations.lean`, `Count.lean` | the count when no triple is dead | section 2, Step 3 |
+| `Tree.lean` | the induction and the tree theorem | section 2, Step 2 |
+| `Switch.lean` | switching a tree of hexagons | section 3 |
+| `Main.lean` | the count of lifted cycles and the lifting theorem | sections 1, 3 |
+
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. Compiled by calling `lean` directly, not with `lake`.
