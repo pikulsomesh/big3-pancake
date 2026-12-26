@@ -44,7 +44,7 @@ structure Sys (τ : T → Finset V) (s : V) (w n : ℚ) (Z : Finset V) : Prop wh
   cod : ∀ x y, x ≠ y → w * (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ 1
   cut : ∀ A : Finset V, Lg n A → Lg n Aᶜ → 4 * n ^ 2 ≤ 9 * K τ w A Aᶜ
   mem : s ∈ Z
-  four : 4 ≤ Z.card
+  two : 2 ≤ Z.card
   hl : (Z.card : ℚ) ≤ n
   /-- the points outside `Z` stay connected -/
   conn : ∀ A : Finset V, Disjoint A Z → A.Nonempty → (∃ x, x ∉ A ∧ x ∉ Z) → 0 < K τ w A (A ∪ Z)ᶜ
@@ -258,7 +258,7 @@ lemma two_pp : 2 * pp τ w Z ≤ Z.card * (Z.card - 1) := by
 lemma pp_le : 2 * pp τ w Z ≤ n * (n - 1) := by
   have h1 := two_pp H
   have h2 := H.hl
-  have h3 : (4 : ℚ) ≤ Z.card := by exact_mod_cast H.four
+  have h3 : (2 : ℚ) ≤ Z.card := by exact_mod_cast H.two
   nlinarith
 
 lemma pp_nonneg : 0 ≤ pp τ w Z := sum_nonneg fun x _ => bl_nonneg H x

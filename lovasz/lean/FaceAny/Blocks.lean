@@ -344,7 +344,7 @@ lemma Fz (h : RR N Z s B = ∅) : 2 * n ≤ CC N w Z s B := by
       simp [this]; omega
     · simp
     · simp
-  have h4 : (4 : ℚ) ≤ Z.card := by exact_mod_cast H.four
+  have h4 : (2 : ℚ) ≤ Z.card := by exact_mod_cast H.two
   have h5 := H.hl
   rw [h2] at h3
   nlinarith
