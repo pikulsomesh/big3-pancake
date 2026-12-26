@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "NormalCayley", "RandomSL2", "Klein", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "ShortestLoop", "TwoPower"]
+defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "NormalCayley", "RandomSL2", "Klein", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "ShortestLoop", "NoShort", "TwoPower"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -32,6 +32,9 @@ name = "Girth6"
 
 [[lean_lib]]
 name = "ShortestLoop"
+
+[[lean_lib]]
+name = "NoShort"
 
 [[lean_lib]]
 name = "NormalCayley"
