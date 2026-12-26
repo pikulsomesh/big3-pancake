@@ -1,6 +1,6 @@
 # Research notes: a structural route to the Big-3 conjecture
 
-> **Update, 26 December 2026.** These notes predate `explicit_rule/PROOF.md`, which gives an explicit rule and a written proof for every n ≥ 5 (checked by a second AI session, not yet by a human mathematician).
+> **Update, 26 December 2026.** These notes predate `explicit_rule/PROOF.md`, which gives an explicit rule and a written proof for every n ≥ 5 (machine-checked in Lean, see `explicit_rule/lean`; not yet read by a human mathematician).
 
 All terms are defined before use. Flips are written by their length: **A** reverses the top n pancakes (the whole stack), **B** the top n−1, **C** the top n−2. A stack is read top to bottom as a sequence p₁ … pₙ of the values 1 … n.
 
@@ -71,7 +71,7 @@ T uses only "rotate" or "swap the first two, then rotate twice". This is close t
 - Find an explicit rule for S using sigma-tau successor-rule ideas, testing candidates on T
 - (earlier idea) Find an explicit rule for S (for example by fixing a canonical position of n and testing on n = 5 … 11), then prove the doubled switches merge.
 - Use the cyclic relabelling symmetry (values v ↦ v+1 mod n) and the factor group lemma: a Hamilton cycle in the quotient graph whose net relabelling generates the cyclic group lifts to a Hamilton cycle. This shrinks the search by a factor of n.
-- Formalize the reduction in Lean once a rule is found.
+- Formalize the reduction in Lean once a rule is found. (Done: `explicit_rule/lean`.)
 
 ## 8. Symmetric cycles and n = 12
 
