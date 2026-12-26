@@ -209,6 +209,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `ShortRings` proves Lemmas 1 to 3 of [`../SHORT_RINGS.md`](../SHORT_RINGS.md) with nothing assumed. The conjecture there is stated as `ShortRings.ShortestRingConjecture`. It is **not proved**. What is proved is that it would give a Hamilton cycle (`ShortRings.hamiltonian_of_conjecture`). See [`ShortRings/README.md`](ShortRings/README.md).
 
+## Steps towards the forest (`ForestSteps`)
+
+`ForestSteps` proves all results of [`../FOREST_STEPS.md`](../FOREST_STEPS.md) with nothing assumed: Lemma K (the loop does not separate the surface when |ac| and |bc| are odd) and its Corollary, Lemmas M and N, and the Corollary that a loop that is short compared with the degree gives a Hamilton cycle (`ForestSteps.corollary_short`). See [`ForestSteps/README.md`](ForestSteps/README.md).
+
 ## Girth 3, 4 and longer cycles (`GirthOther`)
 
 `GirthOther` proves the results of [`../GIRTH_OTHER.md`](../GIRTH_OTHER.md): every connected cubic vertex-transitive graph of girth 4 has a Hamilton cycle (`GirthOther.hamiltonian_of_girth_four`, nothing assumed), and truncating a cubic graph does not change whether it has a Hamilton cycle or path. The Corollary for girth 4 or 6 assumes the published classification for girth 6. The guess for longer cycles is stated as `GirthOther.LongCycleConjecture` and is **not proved**. See [`GirthOther/README.md`](GirthOther/README.md).
@@ -401,10 +405,14 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `TwoGen.hamilton_four_six` | 4, 6 | Hamilton cycle |
 | `TwoGen.hamilton_six_six` | 6, 6, graph not bipartite | Hamilton cycle |
 | `TwoGen.path_six_six` | 6, 6 | Hamilton path |
+| `TwoGen.hamilton_four_shared` | 4, 2k with k odd and a² = bᵏ | Hamilton cycle |
+| `TwoGen.hamilton_four_eight_shared` | 4, 8 with a² = b⁴ | Hamilton cycle |
+
+`TwoGen.FourEvenConjecture` is a statement only. **It is not proved**, and nothing uses it.
 
 Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 
-**What to read to trust it.** Only the four statements. They use mathlib's own notions.
+**What to read to trust it.** Only the statements of the six theorems. They use mathlib's own notions.
 
 | file | content | section of `TWO_GENERATORS.md` |
 |---|---|---|
@@ -414,5 +422,7 @@ Where the orders are equal, the theorems assume a ≠ b and ab ≠ 1.
 | `TwoGen/Half.lean` | the Proposition (`half_choice`) | 4 |
 | `TwoGen/Even.lean` | orders 4, 4 and 4, 6 | 3, 4 |
 | `TwoGen/Six.lean` | orders 6, 6 | 5 |
+| `TwoGen/Shared.lean` | orders 4, 2k with k odd and a² = bᵏ; the conjecture | 6 |
+| `TwoGen/Eight.lean` | orders 4, 8 with a² = b⁴ | 6 |
 
 It reuses `Girth6`. For this, the structure `Good` in `Girth6/Cut.lean` was split in two (`Rot` and `Good`) and got one more alternative in its field `hex`. The statements of the theorems of `Girth6` did not change, and all its files were compiled again.
