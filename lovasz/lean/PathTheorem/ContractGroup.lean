@@ -87,14 +87,17 @@ lemma cut_small (A : Finset (G ⧸ D)) :
     simp only [zero_add, Nat.add_sub_cancel] at h1 h2 ⊢
     nlinarith
 
-/-- The second cut bound: at least `8m²/9` edges leave a set if it and its complement have at least
-`2m/3` points. -/
-theorem cut_large (hm : 18 ≤ m) (A : Finset (G ⧸ D)) (hA : 2 * m ≤ 3 * A.card)
-    (hA' : 2 * m ≤ 3 * Aᶜ.card) : 8 * (m * m) ≤ 3 * cr a b D A := by
+/-- The second cut bound, for sets that have, as well as their complements, at least `2m/3` points.
+The number `K` need only be a bound for small sets and for sets without edges inside. -/
+theorem cut_gen (hm : 4 ≤ m) {K : ℕ}
+    (hK : ∀ i, 2 * m ≤ 3 * i → 3 * i + 1 < 4 * m → K + 3 * (i * i) ≤ 6 * (m * i) + 3 * i)
+    (hK' : ∀ i, 2 * m ≤ 3 * i → K ≤ 6 * (m * i))
+    (A : Finset (G ⧸ D)) (hA : 2 * m ≤ 3 * A.card)
+    (hA' : 2 * m ≤ 3 * Aᶜ.card) : K ≤ cr a b D A := by
   by_contra hcon
   push Not at hcon
   let 𝓕 : Finset (Finset (G ⧸ D)) := univ.filter fun A =>
-    2 * m ≤ 3 * A.card ∧ 2 * m ≤ 3 * Aᶜ.card ∧ 3 * cr a b D A < 8 * (m * m)
+    2 * m ≤ 3 * A.card ∧ 2 * m ≤ 3 * Aᶜ.card ∧ cr a b D A < K
   let M := Fintype.card (G ⧸ D) + 1
   obtain ⟨A, hAF, hmin⟩ := exists_min_image 𝓕 (fun A => cr a b D A * M + A.card)
     ⟨A, mem_filter.2 ⟨mem_univ _, hA, hA', hcon⟩⟩
@@ -103,7 +106,7 @@ theorem cut_large (hm : 18 ≤ m) (A : Finset (G ⧸ D)) (hA : 2 * m ≤ 3 * A.c
   have hle : ∀ B : Finset (G ⧸ D), 2 * m ≤ 3 * B.card → 2 * m ≤ 3 * Bᶜ.card →
       cr a b D A ≤ cr a b D B ∧ (B.card < A.card → cr a b D A < cr a b D B) := by
     intro B h1 h2
-    by_cases h3 : 3 * cr a b D B < 8 * (m * m)
+    by_cases h3 : cr a b D B < K
     · have h4 := hmin B (mem_filter.2 ⟨mem_univ _, h1, h2, h3⟩)
       have h5 := hlt B
       have h6 := hlt A
@@ -129,8 +132,8 @@ theorem cut_large (hm : 18 ≤ m) (A : Finset (G ⧸ D)) (hA : 2 * m ≤ 3 * A.c
     by_contra h
     push Not at h
     have h1 := H.cut_small A
-    zify at h1 h k1 k3 hm
-    nlinarith
+    have h2 := hK _ k1 h
+    omega
   have htr : ∀ x : G, (∃ p, p ∈ A ∧ p ∈ A.image fun p => x • p) →
       (A.image fun p => x • p) = A := by
     rintro x ⟨p, hp, hp'⟩
@@ -188,8 +191,23 @@ theorem cut_large (hm : 18 ≤ m) (A : Finset (G ⧸ D)) (hA : 2 * m ≤ 3 * A.c
       · exact hin h hp (e ▸ mem_of_mem_erase hq)
       · refine hin (h * b) (by rwa [H.pb]) (e ▸ mem_of_mem_erase hq)
     have h1 := H.cr_pairs A
+    have h2 := hK' _ k1
+    have h3 : A.card * (3 * (2 * m)) = 6 * (m * A.card) := by ring
     rw [h0, H.cardD, add_zero] at h1
-    nlinarith
+    omega
+
+/-- At least `8m²/9` edges leave a set if it and its complement have at least `2m/3` points. -/
+theorem cut_large (hm : 18 ≤ m) (A : Finset (G ⧸ D)) (hA : 2 * m ≤ 3 * A.card)
+    (hA' : 2 * m ≤ 3 * Aᶜ.card) : 8 * (m * m) ≤ 3 * cr a b D A := by
+  have := H.cut_gen (K := (8 * (m * m) + 2) / 3) (by omega) (fun i h1 h2 => ?_)
+    (fun i h1 => ?_) A hA hA'
+  · omega
+  · have : 8 * (m * m) + 2 + 9 * (i * i) ≤ 18 * (m * i) + 9 * i := by
+      zify at h1 h2 hm ⊢
+      nlinarith
+    omega
+  · have : 8 * (m * m) + 2 ≤ 18 * (m * i) := by nlinarith
+    omega
 
 end Free2
 
