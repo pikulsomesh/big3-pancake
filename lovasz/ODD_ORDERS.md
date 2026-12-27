@@ -46,6 +46,6 @@ The result is a 2-factor. Its cycles are: one long cycle C₀ through all points
 
 ## 4. What is left for (ab)³ = 1
 
-- Relations with at most 4 letters a, for example |ac| = 3, |abac| = 4, and all groups with v below about 4m². There the pairs at different points of the curve can overlap, and two points can have many common neighbours. For even |bc| ≥ 21,000 and D ∩ aDa = 1 this is no obstacle, by EXPLODE.md. [SHORT_CHAINS.md](SHORT_CHAINS.md) settles many of these groups for |bc| odd.
+- Relations with at most 4 letters a, for example |ac| = 3, |abac| = 4, and all groups with v below about 4m². There the pairs at different points of the curve can overlap, and two points can have many common neighbours. For even |bc| ≥ 21,000 and D ∩ aDa = 1 this is no obstacle, by EXPLODE.md. [SHORT_CHAINS.md](SHORT_CHAINS.md) settles many of these groups for |bc| odd, and [DENSE.md](DENSE.md) all of them with D ∩ aDa = 1 and |bc| ≥ 10⁸³⁶.
 - D ∩ aDa ≠ 1.
 - |bc| below the bound.
