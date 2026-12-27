@@ -59,8 +59,9 @@ structure Central (a b c : G) (D : Subgroup G) (M : ℕ) : Prop where
   refl : ∀ k k' : ℕ, (b * c) ^ k ≠ (b * c) ^ k' * b
   memD : ∀ d ∈ D, ∃ k : ℕ, d = (b * c) ^ k ∨ d = (b * c) ^ k * b
 
-/-- The setting. The hexagon of `e` has its corners at the points of `e`, `eab` and `eba`. -/
-structure Gather (a b c : G) (D : Subgroup G) (M : ℕ) (col₀ : G → G) (Z : Set (G ⧸ D)) (e : G) (q : ℕ) : Prop
+/-- The setting. The hexagon of `e` has its corners at the points of `e`, `eab` and `eba`. There may be more than the
+`q` cycles on `Z`. -/
+structure Copies (a b c : G) (D : Subgroup G) (M : ℕ) (col₀ : G → G) (Z : Set (G ⧸ D)) (e : G) (q : ℕ) : Prop
     extends Central a b c D M where
   val : Valid a b c col₀
   inv : ∀ g, col₀ ((b * c) ^ M * g) = col₀ g
@@ -74,6 +75,10 @@ structure Gather (a b c : G) (D : Subgroup G) (M : ℕ) (col₀ : G → G) (Z : 
   xy : ((e * a : G) : G ⧸ D) ≠ (e * b * a : G)
   odd : Odd q
   sep : ∀ i < q, ∀ k < q, (fac a b c col₀).Reachable (((b * c) ^ M) ^ i * e) (((b * c) ^ M) ^ k * e) → i = k
+
+/-- The same if there are only the `q` cycles on `Z`. -/
+structure Gather (a b c : G) (D : Subgroup G) (M : ℕ) (col₀ : G → G) (Z : Set (G ⧸ D)) (e : G) (q : ℕ) : Prop
+    extends Copies a b c D M col₀ Z e q where
   all : ∀ g : G, (g : G ⧸ D) ∈ Z → ∃ i < q, (fac a b c col₀).Reachable (((b * c) ^ M) ^ i * e) g
 
 namespace Central
@@ -118,9 +123,9 @@ lemma comm_or (hgen : Subgroup.closure {a, b, c} = ⊤) (g : G) :
 
 end Central
 
-namespace Gather
+namespace Copies
 variable {a b c : G} {D : Subgroup G} {M : ℕ} {col₀ : G → G} {Z : Set (G ⧸ D)} {e : G} {q : ℕ}
-  (L : Gather a b c D M col₀ Z e q)
+  (L : Copies a b c D M col₀ Z e q)
 include L
 
 /-- The flags of the switched hexagons. -/
@@ -485,8 +490,8 @@ lemma one [Finite G] {i : ℕ} (hi : i < q) : R e (ν ^ i * e) := by
   · have := key (k + t + 1)
     rwa [show 2 * (k + t + 1) = i + q by omega, Nat.add_mod_right, Nat.mod_eq_of_lt hi] at this
 
-/-- Everything at `Z`, `eaD` and `ebaD` is on one cycle. -/
-lemma reach_all [Finite G] {g : G} (h : (g : G ⧸ D) ∈ Z ∨ (g : G ⧸ D) = (e * a : G) ∨ (g : G ⧸ D) = (e * b * a : G)) :
+/-- The `q` cycles and everything at `eaD` and `ebaD` are on one cycle. -/
+lemma reach_copies [Finite G] {g : G} (h : (∃ i < q, R₀ (ν ^ i * e) g) ∨ (g : G ⧸ D) = (e * a : G) ∨ (g : G ⧸ D) = (e * b * a : G)) :
     R e g := by
   have hq := L.odd.pos
   have P₁ := L.circ (Or.inl ⟨rfl, rfl⟩)
@@ -518,13 +523,26 @@ lemma reach_all [Finite G] {g : G} (h : (g : G ⧸ D) ∈ Z ∨ (g : G ⧸ D) = 
     obtain ⟨k, hk, rfl⟩ := back i hi
     exact (b2 k hk).trans (L.next P₂ hk)
   rcases h with h | h | h
-  · obtain ⟨i, hi, h⟩ := L.all g h
+  · obtain ⟨i, hi, h⟩ := h
     exact (L.one hi).trans (L.old hi h)
   · obtain ⟨d, hd, rfl⟩ := get _ (h.trans L.ptq.symm)
     exact L.cover P₁ (fun i hi => ⟨a1 i hi, b1 i hi⟩) hd
   · obtain ⟨d, hd, rfl⟩ := get _ h
     exact L.cover P₂ (fun i hi => ⟨a2 i hi, b2 i hi⟩) hd
 
+end Copies
+
+namespace Gather
+variable {a b c : G} {D : Subgroup G} {M : ℕ} {col₀ : G → G} {Z : Set (G ⧸ D)} {e : G} {q : ℕ}
+  (L : Gather a b c D M col₀ Z e q)
+include L
+
+/-- Everything at `Z`, `eaD` and `ebaD` is on one cycle. -/
+lemma reach_all [Finite G] {g : G} (h : (g : G ⧸ D) ∈ Z ∨ (g : G ⧸ D) = (e * a : G) ∨ (g : G ⧸ D) = (e * b * a : G)) :
+    (fac a b c (Copies.col a b c M col₀ e q)).Reachable e g :=
+  L.toCopies.reach_copies (h.imp_left (L.all g))
+
+open Copies in
 /-- **Joining an odd number of cycles.** After switching the `q` copies there is one cycle on `Z` and the points of
 `ea` and `eba`, and nothing changes at the other points. -/
 theorem good [Finite G] {Z' : Set (G ⧸ D)}
@@ -533,11 +551,11 @@ theorem good [Finite G] {Z' : Set (G ⧸ D)}
   have pb := L.hex.pb
   have pc : ∀ g : G, ((g * c : G) : G ⧸ D) = g := fun g => QuotientGroup.mk_mul_of_mem g L.cD
   have hxZ : ∀ g, Hx a b c M e q g → (g : G ⧸ D) ∈ Z' := fun g h => by
-    obtain ⟨i, -, p, hp, h⟩ := (L.hx_iff g).1 h
+    obtain ⟨i, -, p, hp, h⟩ := (L.toCopies.hx_iff g).1 h
     have h5 : (g : G ⧸ D) = p := by
       rcases h with rfl | rfl
-      · exact L.pt_ν (L.even_all hp) i
-      · rw [L.hex.pb]; exact L.pt_ν (L.even_all hp) i
+      · exact L.toCopies.pt_ν (L.even_all hp) i
+      · rw [L.hex.pb]; exact L.toCopies.pt_ν (L.even_all hp) i
     rw [h5, hZ]
     rcases hp with rfl | rfl | rfl
     exacts [Or.inl L.eZ, Or.inr (Or.inl L.ptq), Or.inr (Or.inr rfl)]
@@ -545,7 +563,7 @@ theorem good [Finite G] {Z' : Set (G ⧸ D)}
     unfold col
     rw [ite_eq_right fun h => hg (hxZ g h)]
     exact L.off g fun h => hg ((hZ _).2 (Or.inl h))
-  have rZ : ∀ g g' : G, (g : G ⧸ D) ∈ Z' → (g' : G ⧸ D) ∈ Z' → R g g' := fun g g' h h' =>
+  have rZ : ∀ g g' : G, (g : G ⧸ D) ∈ Z' → (g' : G ⧸ D) ∈ Z' → (fac a b c (col a b c M col₀ e q)).Reachable g g' := fun g g' h h' =>
     (L.reach_all ((hZ _).1 h)).symm.trans (L.reach_all ((hZ _).1 h'))
   refine ⟨L.valid, fun g => ?_, fun g => ?_, rZ, by simp, fun g => ?_⟩
   · by_cases hg : (g : G ⧸ D) ∈ Z'
