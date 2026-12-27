@@ -336,6 +336,8 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `FaceSmall/` proves the rest: Theorem 1 of `FACE_SMALL.md` for at least 8 neighbours and few blocked triples (`FaceSmall.forest`), its Hamilton cycle (`FaceSmall.hamilton_cycle_of_few_blocked`, and `FaceSmall.hamilton_cycle_of_face` with conditions read off the face), and Corollary 4 of `FACE_ANY.md` for a face that visits its points several times (`FaceSmall.hamilton_cycle_of_repeated`). Nothing published is assumed. See [its own page](FaceSmall/README.md).
 
+`FaceAll/` proves Theorem A and Corollaries B, C and D of [`../FACE_ALL.md`](../FACE_ALL.md): any even set of 4 to d/2 points can be merged, for every degree d (`FaceAll.forest`), and if (ab)³ = 1, |ac| is even, 4 ≤ |ac| ≤ |bc| and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle (`FaceAll.hamilton_cycle_of_free`). This is the conjecture of section 8 of [`../FACE.md`](../FACE.md). Nothing published is assumed. The count for d ≥ 12 is in `FaceAny`, and `FaceSmall` covers d < 12. See [its own page](FaceAll/README.md).
+
 ## Small orders of ac and bc
 
 `OrderSix/` proves Theorem A of [`../order6/ORDER6.md`](../order6/ORDER6.md) (`OrderSix.hamilton_cycle_of_small_orders`): if (ab)³ = 1 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle when |ac| = 6 and |bc| ≥ 5, or (|ac|, |bc|) is (8,5), (8,7), (10,7), (5,6), (5,8), (7,6) or (7,8). The relations that the written proof excludes by computer are excluded by certificates that the kernel of Lean checks (`OrderSix/Check.lean`). Nothing published is assumed. See [its own page](OrderSix/README.md).

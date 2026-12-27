@@ -1,6 +1,6 @@
 import Face.Count
 
-/-! Merging any even set of points (`lovasz/FACE_SMALL.md`, Theorem 2): an abstract system of
+/-! Merging any set of points (`lovasz/FACE_ALL.md`, `d ≥ 12`): an abstract system of
 triples with a set `Z` of points. `Z` is not merged. It lies in one part of the normal form. A triple
 is *blocked* if it has two points in `Z`. Every triple has the weight `w`, so that two points have at
 most `1` in common and each point has `n`. -/
@@ -39,12 +39,14 @@ def Lg (n : ℚ) (A : Finset V) : Prop := 2 * n ≤ 3 * A.card
 structure Sys (τ : T → Finset V) (s : V) (w n : ℚ) (Z : Finset V) : Prop where
   card3 : ∀ t, (τ t).card = 3
   wpos : 0 < w
-  hn : 20 ≤ n
+  hn : 6 ≤ n
+  int : ∃ d : ℕ, (d : ℚ) = 2 * n
   deg : ∀ x, w * (univ.filter fun t => x ∈ τ t).card = n
   cod : ∀ x y, x ≠ y → w * (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ 1
-  cut : ∀ A : Finset V, Lg n A → Lg n Aᶜ → 4 * n ^ 2 ≤ 9 * K τ w A Aᶜ
+  cut : ∀ A : Finset V, Lg n A → Lg n Aᶜ → 4 * n ^ 2 + 3 * n ≤ 9 * K τ w A Aᶜ
   mem : s ∈ Z
   two : 2 ≤ Z.card
+  four : 4 ≤ Z.card ∨ 20 ≤ n
   hl : (Z.card : ℚ) ≤ n
   /-- the points outside `Z` stay connected -/
   conn : ∀ A : Finset V, Disjoint A Z → A.Nonempty → (∃ x, x ∉ A ∧ x ∉ Z) → 0 < K τ w A (A ∪ Z)ᶜ
@@ -264,16 +266,18 @@ lemma pp_le : 2 * pp τ w Z ≤ n * (n - 1) := by
 lemma pp_nonneg : 0 ≤ pp τ w Z := sum_nonneg fun x _ => bl_nonneg H x
 
 /-- `M + 2p ≤ 2nl` -/
-lemma zeta_all : ζ τ w Z Zᶜ + 2 * pp τ w Z ≤ 2 * n ^ 2 := by
-  have h1 : ζ τ w Z Zᶜ + 2 * pp τ w Z ≤ 2 * (Z.card * n) := by
-    rw [← inc_all H, pp, sum_bl H, ζ, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_mul, ← μ_add]
-    refine μ_le H.wpos fun t => ?_
-    have h := Zc H t
-    rw [np_Z (Z := Z)]
-    generalize nZ τ Z t = a at *
-    generalize np τ Zᶜ t = b at *
-    have : a ≤ 3 := by omega
-    interval_cases a <;> simp <;> omega
+lemma zeta_all : ζ τ w Z Zᶜ + 2 * pp τ w Z ≤ 2 * (Z.card * n) := by
+  rw [← inc_all H, pp, sum_bl H, ζ, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_mul, ← μ_add]
+  refine μ_le H.wpos fun t => ?_
+  have h := Zc H t
+  rw [np_Z (Z := Z)]
+  generalize nZ τ Z t = a at *
+  generalize np τ Zᶜ t = b at *
+  have : a ≤ 3 := by omega
+  interval_cases a <;> simp <;> omega
+
+lemma zeta_all' : ζ τ w Z Zᶜ + 2 * pp τ w Z ≤ 2 * n ^ 2 := by
+  have h1 := zeta_all H
   have h2 := H.hl
   have h3 := H.hn
   nlinarith
@@ -324,52 +328,79 @@ lemma K_ge {A R : Finset V} (hAR : A ⊆ R) (hR : Disjoint R Z) :
 noncomputable def xW (τ : T → Finset V) (w : ℚ) (Z W : Finset V) : ℚ :=
   μ w fun t => if nZ τ Z t ≤ 1 ∧ 0 < np τ W t ∧ 0 < np τ Wᶜ t then 1 else 0
 
-/-- The cut bound without the blocked triples: `Θ ≥ n²/9`. -/
-lemma cut_free {W : Finset V} (hW : Disjoint W Z) (h1 : Lg n W) (h2 : Lg n (W ∪ Z)ᶜ) :
-    n ^ 2 ≤ 9 * xW τ w Z W := by
-  have h1' : Lg n (W ∪ Z) := h1.trans (by
-    have : W.card ≤ (W ∪ Z).card := card_le_card subset_union_left
-    have : (W.card : ℚ) ≤ (W ∪ Z).card := by exact_mod_cast this
-    linarith)
-  have h2' : Lg n Wᶜ := h2.trans (by
-    have : (W ∪ Z)ᶜ.card ≤ Wᶜ.card := card_le_card (compl_subset_compl.2 subset_union_left)
-    have : ((W ∪ Z)ᶜ.card : ℚ) ≤ Wᶜ.card := by exact_mod_cast this
-    linarith)
-  have c1 := H.cut W h1 h2'
-  have c2 := H.cut (W ∪ Z) h1' h2
+/-- all cuts by the degree -/
+lemma K_deg (A : Finset V) : A.card * (2 * n + 1 - A.card) ≤ 2 * K τ w A Aᶜ := by
+  have h1 : μ w (fun t => np τ A t * np τ Aᶜ t) ≤ 2 * K τ w A Aᶜ := by
+    rw [K, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul]
+    refine μ_le H.wpos fun t => ?_
+    have h := np_compl H A t
+    generalize np τ Aᶜ t = b at *
+    generalize np τ A t = a at *
+    have : a ≤ 3 := by omega
+    obtain rfl : b = 3 - a := by omega
+    interval_cases a <;> simp
+  refine le_trans ?_ h1
+  have h2 : μ w (fun t => np τ A t * np τ Aᶜ t) + μ w (fun t => np τ A t * (np τ A t - 1)) =
+      2 * (A.card * n) := by
+    rw [← inc_all H, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_add]
+    refine μ_congr fun t => ?_
+    have h := np_compl H A t
+    generalize np τ Aᶜ t = b at *
+    generalize np τ A t = a at *
+    have : a ≤ 3 := by omega
+    obtain rfl : b = 3 - a := by omega
+    interval_cases a <;> simp
+  have h3 := pairs_self H A
+  linarith
+
+/-- Cuts around a set whose size may be a little below `2n/3`. -/
+lemma cut_near {A : Finset V} {h : ℚ} (h0 : -1 ≤ h) (hA : 2 * n ≤ 3 * A.card + 3 + 3 * h) (hA' : Lg n Aᶜ) :
+    8 * n ^ 2 - 6 * h * n - 9 * (1 + h) * (2 + h) ≤ 18 * K τ w A Aᶜ := by
+  have hn := H.hn
+  rcases le_or_gt (2 * n) (3 * A.card) with h1 | h1
+  · have := H.cut A h1 hA'
+    nlinarith
+  · have := K_deg H A
+    have a0 : (0 : ℚ) ≤ A.card := Nat.cast_nonneg _
+    generalize (A.card : ℚ) = e at *
+    nlinarith [mul_nonneg (by linarith : (0 : ℚ) ≤ 3 * e + 3 + 3 * h - 2 * n) (by linarith : (0 : ℚ) ≤ 4 * n + 6 + 3 * h - 3 * e)]
+
+/-- The two cut bounds for a set `W` outside `Z`, without the blocked triples. -/
+lemma cut_free {W : Finset V} (hW : Disjoint W Z) :
+    K τ w (W ∪ Z)ᶜ (W ∪ Z) + ∑ x ∈ W, bl τ w Z x + pp τ w Z ≤ xW τ w Z W + Z.card * n ∧
+    K τ w Wᶜ W ≤ xW τ w Z W + ∑ x ∈ W, bl τ w Z x := by
   have hs : ∀ t, np τ W t + nZ τ Z t + np τ (W ∪ Z)ᶜ t = 3 := fun t => by
     rw [← np_Z, ← np_add hW, np_compl H]
   have hc : ∀ t, np τ W t + np τ Wᶜ t = 3 := np_compl H W
-  have d1 : K τ w W Wᶜ ≤ xW τ w Z W + ∑ x ∈ W, bl τ w Z x := by
-    rw [sum_bl H, K, xW, ← μ_add]
+  constructor
+  · have d2 : 2 * K τ w (W ∪ Z)ᶜ (W ∪ Z) + 2 * ∑ x ∈ W, bl τ w Z x ≤ 2 * xW τ w Z W + ζ τ w Z Zᶜ := by
+      rw [sum_bl H, K, xW, ζ, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_mul, ← μ_mul,
+        ← μ_add, ← μ_add]
+      refine μ_le H.wpos fun t => ?_
+      have a1 := hs t; have a2 := hc t; have a3 := Zc H t
+      have a4 : np τ (W ∪ Z) t = np τ W t + nZ τ Z t := np_add hW t
+      rw [a4]
+      generalize np τ W t = a at *
+      generalize np τ Wᶜ t = a' at *
+      generalize nZ τ Z t = b at *
+      generalize np τ Zᶜ t = b' at *
+      generalize np τ (W ∪ Z)ᶜ t = c at *
+      have : a ≤ 3 := by omega
+      have : b ≤ 3 := by omega
+      obtain rfl : a' = 3 - a := by omega
+      obtain rfl : b' = 3 - b := by omega
+      obtain rfl : c = 3 - a - b := by omega
+      interval_cases a <;> interval_cases b <;> simp at *
+    have d3 := zeta_all H
+    linarith
+  · rw [sum_bl H, K, xW, ← μ_add]
     refine μ_le H.wpos fun t => ?_
     have := hs t; have := hc t
     split_ifs <;> omega
-  have d2 : 2 * K τ w (W ∪ Z) (W ∪ Z)ᶜ + 2 * ∑ x ∈ W, bl τ w Z x ≤ 2 * xW τ w Z W + ζ τ w Z Zᶜ := by
-    rw [sum_bl H, K, xW, ζ, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_mul, ← μ_mul,
-      ← μ_add, ← μ_add]
-    refine μ_le H.wpos fun t => ?_
-    have a1 := hs t; have a2 := hc t; have a3 := Zc H t
-    have a4 : np τ (W ∪ Z) t = np τ W t + nZ τ Z t := np_add hW t
-    rw [a4]
-    generalize np τ W t = a at *
-    generalize np τ Wᶜ t = a' at *
-    generalize nZ τ Z t = b at *
-    generalize np τ Zᶜ t = b' at *
-    generalize np τ (W ∪ Z)ᶜ t = c at *
-    have : a ≤ 3 := by omega
-    have : b ≤ 3 := by omega
-    obtain rfl : a' = 3 - a := by omega
-    obtain rfl : b' = 3 - b := by omega
-    obtain rfl : c = 3 - a - b := by omega
-    interval_cases a <;> interval_cases b <;> simp at *
-  have d3 := zeta_all H
-  have d4 := sum_bl_le H hW
-  linarith
 
 /-- The cut bound for a set outside `Z`, with the neighbours in `Z`. -/
 lemma cut_zeta {W : Finset V} (hW : Disjoint W Z) (h1 : Lg n W) (h2 : Lg n Wᶜ) :
-    8 * n ^ 2 ≤ 9 * (2 * K τ w W (W ∪ Z)ᶜ + ζ τ w Z W) := by
+    8 * n ^ 2 + 6 * n ≤ 9 * (2 * K τ w W (W ∪ Z)ᶜ + ζ τ w Z W) := by
   have c1 := H.cut W h1 h2
   have d2 : 2 * K τ w W Wᶜ ≤ 2 * K τ w W (W ∪ Z)ᶜ + ζ τ w Z W := by
     rw [K, K, ζ, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_mul, ← μ_add]

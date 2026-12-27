@@ -195,7 +195,7 @@ it compares a quadratic with a linear function; in between the bounds are concav
 
 ## 7. Conjecture (guess, supported by tests)
 
-For d >= 6 and any even S with |S| <= d/2 the forest exists, without any condition.
+For d >= 6 and any even S with |S| <= d/2 the forest exists, without any condition. *Now proved for |S| >= 4 (so d >= 8) in [FACE_ALL.md](FACE_ALL.md) and in Lean ([`lean/FaceAll`](lean/FaceAll/README.md)). The case |S| = 2 with d < 40 is not covered there.*
 
 ## 8. Tests (rank of a random skew matrix mod 2^31−1; full rank certifies the forest)
 

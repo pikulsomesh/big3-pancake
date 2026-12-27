@@ -44,7 +44,7 @@ For each relation in the lists J, BL, TRI, PAIRS and OV of the written proof the
 - **(10,7)** only needs that no nine points are pairwise neighbours. The written proof shows this for eight.
 - **The groups of order 240, 672 and 672.** The written proof finds G by going through quotients. Here a certificate gives a map from a table with N rows onto G. If two rows had the same value, one of 15 or 17 words, one for each class of conjugate elements, would be 1 in G, and each of these is excluded. So |G| = N, and the written cycles from `order6/out` are followed in the table.
 - **The groups of order 2,184 and 21,504** are not constructed. A certificate shows that (abac)³ = 1 in both cases, and the closed walk through these six points gives the cycle (`hamilton_cycle_of_walk`). The cycles in `order6/out` are not used.
-- **(6, m) for m ≥ 6** follows the written proof, with Theorem 1 of `FACE_SMALL.md` from `FaceSmall`.
+- **(6, m) for m ≥ 6** follows the written proof, with Theorem 1 of `FACE_SMALL.md` from `FaceSmall`. This part is also contained in [`FaceAll`](../FaceAll/README.md), which treats every even |ac| with 4 ≤ |ac| ≤ |bc|.
 
 The statements about indices, orders and points in the tables of section 6 (for example that a certain quotient has order 2) are not in Lean, because the proof does not need them.
 
