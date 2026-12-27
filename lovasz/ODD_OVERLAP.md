@@ -50,7 +50,7 @@ If (ac)³ ∈ K and (ac)³ ≠ 1, the group G/K has |ac| = 3 and a Hamilton cycl
 
 ## 4. K contains a reflection
 
-Now let K contain an element r of D outside ⟨bc⟩, and let K₀ = K ∩ ⟨bc⟩. Again K₀ is normal in G. Let |K₀| be odd; this holds by itself if |bc| is odd.
+Now let K contain an element r of D outside ⟨bc⟩, and let K₀ = K ∩ ⟨bc⟩. Let |K₀| be odd; this holds by itself if |bc| is odd. Then K₀ is normal in G again.
 
 > **Theorem 4.** Let D ∩ aDa contain an element r outside ⟨bc⟩, let |K₀| be odd and (rb)² ∉ K₀, and let |bc|/|K₀| ≥ 150,000 J, where J is the largest number of common neighbours of two points. Then X has a Hamilton cycle.
 
@@ -67,6 +67,6 @@ For K₀ ≠ 1 do this in G/K₀ and lift the tree as in section 2. ∎
 ## 5. What is left
 
 - The exception (ac)³ ∈ K, (ac)³ ≠ 1 in Theorem 3.
-- Two points with many common neighbours: settled for very large |bc| in most cases, see [OVERLAP_LARGE.md](OVERLAP_LARGE.md).
+- Two points with many common neighbours: settled for very large |bc|/|K₀| in most cases, see [OVERLAP_LARGE.md](OVERLAP_LARGE.md).
 - |K₀| even, and (rb)² ∈ K₀. For |bc| even, [EXPLODE.md](EXPLODE.md) covers K inside ⟨bc⟩ when d is at least 84,000.
 - |bc| below the bounds.
