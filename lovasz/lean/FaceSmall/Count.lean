@@ -259,15 +259,19 @@ lemma account (hcount : Fintype.card V + 4 + ∑ B ∈ N.𝓑, wt B.card ≤ 2 *
   rw [h7]
   linarith
 
-/-- A normal form gives sets of the two kinds. If such sets do not exist, there is no normal form. -/
-theorem no_normal_of (hbad : ∀ (I₀ I₁ : Finset (Finset N.P)) (A : Finset N.P → Finset V),
-      Disjoint I₀ I₁ → (∀ i, i ∈ I₀ ∨ i ∈ I₁ → ∀ z ∈ Z, z ∉ A i) →
-      (∀ i, i ∈ I₀ ∨ i ∈ I₁ → ∀ j, j ∈ I₀ ∨ j ∈ I₁ → i ≠ j → Disjoint (A i) (A j)) →
-      (∀ i ∈ I₀, 3 ≤ (A i).card ∧ FF τ Z (A i) + zz τ Z (A i) < M) →
-      (∀ i ∈ I₁, 4 ≤ (A i).card ∧ FF τ Z (A i) + zz τ Z (A i) < 2 * w) →
-      2 * M + (∑ i ∈ I₀, (FF τ Z (A i) + zz τ Z (A i)) +
-          ∑ i ∈ I₁, (FF τ Z (A i) + zz τ Z (A i))) ≤
-        zz τ Z Zᶜ + I₀.card * M + I₁.card * (2 * w) → False)
+/-- There are no disjoint sets of points that could come from the bad blocks. -/
+def NoBad (τ : T → Finset V) (M w : ℕ) (Z : Finset V) {ι : Type*} (I₀ I₁ : Finset ι)
+    (A : ι → Finset V) : Prop :=
+  Disjoint I₀ I₁ → (∀ i ∈ I₀ ∪ I₁, ∀ z ∈ Z, z ∉ A i) →
+    (∀ i ∈ I₀ ∪ I₁, ∀ j ∈ I₀ ∪ I₁, i ≠ j → Disjoint (A i) (A j)) →
+    (∀ i ∈ I₀, 3 ≤ (A i).card ∧ FF τ Z (A i) + zz τ Z (A i) < M) →
+    (∀ i ∈ I₁, 4 ≤ (A i).card ∧ FF τ Z (A i) + zz τ Z (A i) < 2 * w) →
+    2 * M + (∑ i ∈ I₀, (FF τ Z (A i) + zz τ Z (A i)) +
+        ∑ i ∈ I₁, (FF τ Z (A i) + zz τ Z (A i))) ≤
+      zz τ Z Zᶜ + I₀.card * M + I₁.card * (2 * w) → False
+
+/-- Without sets from bad blocks there is no normal form. -/
+theorem no_normal_of (HB : ∀ I₀ I₁ : Finset (Finset N.P), NoBad τ M w Z I₀ I₁ (pts N s))
     (hcount : Fintype.card V + 4 + ∑ B ∈ N.𝓑, wt B.card ≤ 2 * Fintype.card N.P + l) : False := by
   obtain ⟨x, hx, hacc⟩ := account H N same hcount
   have hpp : pp N s Z ≤ zz τ Z Zᶜ := by
@@ -293,10 +297,10 @@ theorem no_normal_of (hbad : ∀ (I₀ I₁ : Finset (Finset N.P)) (A : Finset N
     intro Q h
     obtain ⟨h1, h2, h3⟩ := hG Q (Or.inr h)
     exact (kinds H N same h1 h2 (fun Y => x Y Q) (hx Q h1) h3).resolve_left (mem_filter.1 h).2.2
-  refine hbad R₀ R₁ (pts N s) hR (fun Q _ => pts_Z N same Q) (fun Q hQ Q' hQ' hne => ?_)
+  refine HB R₀ R₁ hR (fun Q _ => pts_Z N same Q) (fun Q hQ Q' hQ' hne => ?_)
     (fun Q hQ => ?_) (fun Q hQ => ?_) ?_
-  · have h1 := hG Q hQ
-    have h2 := hG Q' hQ'
+  · have h1 := hG Q ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hQ)
+    have h2 := hG Q' ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hQ')
     exact pts_disj N (mem_filter.1 h1.1).1 (mem_filter.1 h2.1).1 hne h1.2.1 h2.2.1
   · obtain ⟨⟨h1, h2⟩, h3⟩ := hk0 Q hQ
     refine ⟨h2, ?_⟩
@@ -332,9 +336,6 @@ theorem no_normal_of (hbad : ∀ (I₀ I₁ : Finset (Finset N.P)) (A : Finset N
 /-- **Theorem 1** of `FACE_SMALL.md` for an abstract system: there is no normal form. -/
 theorem no_normal (HB : Big τ M d w l φ Z)
     (hcount : Fintype.card V + 4 + ∑ B ∈ N.𝓑, wt B.card ≤ 2 * Fintype.card N.P + l) : False :=
-  no_normal_of H N same (fun I₀ I₁ A h1 h2 h3 h4 h5 h6 => HB.no_bad I₀ I₁ A h1
-    (fun i hi => h2 i ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hi))
-    (fun i hi j hj => h3 i ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hi) j
-      ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hj)) h4 h5 h6) hcount
+  no_normal_of H N same (fun I₀ I₁ => HB.no_bad I₀ I₁ (pts N s)) hcount
 
 end FaceSmall

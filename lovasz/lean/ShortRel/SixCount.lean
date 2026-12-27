@@ -294,11 +294,7 @@ theorem six_forest (P : Par a b c χ) (R : Rel a b c)
           (nbrs a (Subgroup.closure {b, c})).ncard →
         k * FaceSmall.unit a (Subgroup.closure {b, c}) ≤ meet (tri a b (Subgroup.closure {b, c})) A B :=
       fun A B hAB _ hB k hk hk' h => lemmaC H A B hAB hB k hk hk' (by rw [hZc]; exact h)
-    refine no_normal_of hS N hN (fun I₀ I₁ A h1 h2 h3 h4 h5 h6 =>
-      no_bad_six hS hp hpd hpairs conn I₀ I₁ A h1
-        (fun i hi => h2 i ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hi))
-        (fun i hi j hj => h3 i ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hi) j
-          ((@mem_union _ (fun _ _ => propDecidable _) _ _ _).1 hj)) h4 h5 h6) ?_
+    refine no_normal_of hS N hN (fun I₀ I₁ => no_bad_six hS hp hpd hpairs conn I₀ I₁ _) ?_
     have e : ∀ n, 2 * n + 6 = 2 * n + Z.card := fun n => by rw [hZc]
     rw [e]
     have := N.count
