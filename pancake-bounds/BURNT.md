@@ -102,4 +102,4 @@ Joining, JoiningProof, BurntPlan, BurntCount, Burnt): sections 1 to 7 (not the 1
  - `burnt_plan` (BurntPlan.lean): sections 1, 4, 5. `role_or_role`, `pack_main` (BurntCount.lean): sections 2, 3.
  - `two_plans`, `glue`, `reach_upper`, `burnt_upper` (Burnt.lean): sections 3, 5, 6, 7.
 
-**Only computed:** the runs of `sim_burnt.py`. **Not done:** a better constant, an explicit C, a full literature check.
+**Only computed:** the runs of `sim_burnt.py`. **Not done here:** an explicit C, a full literature check. A better constant is in [`BURNT-27-16.md`](BURNT-27-16.md).

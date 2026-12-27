@@ -2,7 +2,7 @@
 
 `P n` is the largest number of flips that a stack of `n` different pancakes can need.
 
-**Except for the burnt pancake bound, these are results of the people named below.** The burnt bound is our own derivation; we have not established that it is new. This folder contains machine-checked proofs of them.
+Except for the burnt pancake bound, the results below belong to the people named; this folder contains machine-checked proofs of them. The burnt bound is our own derivation, and we have not established that it is new.
 
 ## What is proved
 
@@ -79,7 +79,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 
 ## Burnt pancakes
 
-`burnt_upper_27_16` (in `BurntBetter.lean`): for every ε > 0 there is a C with burnt(n) ≤ (27/16 + ε) n + C for every n. 27/16 is 1.6875. A shorter first proof, `burnt_upper` in `Burnt.lean`, gives 148/81, about 1.827. Here `burnt n` is the least m such that every stack of n burnt pancakes can be sorted, all burnt sides down, with at most m flips. The proof uses Lemma 3 of Qin, Sun and Wang in a form with signs (`batching_joiningS`); the two plans are our own. The best published bound we found is the 2n − 2 of Cohen and Blum (1995). Our search was short, and one project that may be relevant could not be opened, so we do not claim that this is the first bound below 2n. The written proofs are in [`BURNT.md`](BURNT.md) (148/81) and [`BURNT-27-16.md`](BURNT-27-16.md). To trust the statement, read `rv` in `Rows.lean`, `Full` and `SReach` in `FourThirds.lean`, and `sorted` and `burnt` in `Burnt.lean`.
+`burnt_upper_27_16` (in `BurntBetter.lean`): for every ε > 0 there is a C with burnt(n) ≤ (27/16 + ε) n + C for every n. 27/16 is 1.6875. An earlier, simpler proof, `burnt_upper` in `Burnt.lean`, gives 148/81, about 1.827. Here `burnt n` is the least m such that every stack of n burnt pancakes can be sorted, all burnt sides down, with at most m flips. The proof uses Lemma 3 of Qin, Sun and Wang in a form with signs (`batching_joiningS`); the two plans are our own. The best published bound we found is the 2n − 2 of Cohen and Blum (1995). Our search was short, so we do not claim that this is the first bound below 2n. The written proofs are in [`BURNT.md`](BURNT.md) (148/81) and [`BURNT-27-16.md`](BURNT-27-16.md). To trust the statement, read `rv` in `Rows.lean`, `End`, `Stack`, `Full` and `SReach` in `FourThirds.lean`, and `sorted` and `burnt` in `Burnt.lean`.
 
 ## Files in `lean/PancakeBounds/`
 
