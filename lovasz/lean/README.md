@@ -512,7 +512,11 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## Large |bc| of either parity, with short relations
 
-`ShortChains/` and `BagTree/` prove [`../SHORT_CHAINS.md`](../SHORT_CHAINS.md), sections 1 and 2: a Hamilton cycle when there is a closed chain of 3 or 4 hexagons, |bc| is large against the number of common neighbours of two points, and the turns of 3-chains are not small. Nothing published is assumed. The main statements are `ShortChains.hamilton_cycle_of_short_chain` and `hamilton_cycle_of_common`. See [its page](ShortChains/README.md).
+`SmallTurns/`, `ShortChains/` and `BagTree/` prove [`../SHORT_CHAINS.md`](../SHORT_CHAINS.md), sections 1 and 2: a Hamilton cycle when there is a closed chain of 3 or 4 hexagons and |bc| is large against the number of common neighbours of two points. Nothing published is assumed. The main statements are `SmallTurns.hamilton_cycle_of_short_chain` and `hamilton_cycle_of_common`. See [its page](SmallTurns/README.md).
+
+## Overlaps of odd order
+
+`OddOverlap/` proves [`../ODD_OVERLAP.md`](../ODD_OVERLAP.md): the result for large |bc| without very short relations when ⟨b, c⟩ ∩ a⟨b, c⟩a consists of powers of bc and has odd order, and CORE_LOOPS.md without its condition on the gcd. Nothing published is assumed. The main statements are `OddOverlap.theoremA` and `hamilton_of_core_walk`. See [its page](OddOverlap/README.md).
 
 ## A face that is the set of all neighbours of a point
 
