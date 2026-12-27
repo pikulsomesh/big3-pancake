@@ -15,6 +15,7 @@ import PancakeBounds.LowerGraph
 import PancakeBounds.LowerStart
 import PancakeBounds.LowerWords
 import PancakeBounds.Main
+import PancakeBounds.Plans
 import PancakeBounds.Rows
 import PancakeBounds.Upper
 import PancakeBounds.UpperPotential
