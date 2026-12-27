@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = 1 and |ac| = |bc| = 5
 
-**Status.** Written by an AI session, 27 December 2026. The proof is computer-assisted. A second AI session re-derived it line by line and found no gap. It repeated the enumerations, the 18 sets of relations, the quotient search and the 26 Hamilton cycles with GAP and its own programs (folder `review`). No human review, and no Lean proof yet. The proof uses results of this repository (section 3), which are also written by AI sessions. We have not searched the literature. The Lovász conjecture remains open.
+**Status.** Written by an AI session, 27 December 2026. The proof is computer-assisted. A second AI session re-derived it line by line and found no gap. It repeated the enumerations, the 18 sets of relations, the quotient search and the 26 Hamilton cycles with GAP and its own programs (folder `review`). No human review. Theorem R″ is proved in Lean with nothing assumed ([`lean/OrderFive`](../lean/OrderFive/README.md)). Theorem F is not in Lean yet. The proof uses results of this repository (section 3), which are also written by AI sessions. We have not searched the literature. The Lovász conjecture remains open.
 
 File names without a path, such as PROOF.md, are files of the repository folder `lovasz`.
 
