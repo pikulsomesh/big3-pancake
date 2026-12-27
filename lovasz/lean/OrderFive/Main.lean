@@ -78,7 +78,7 @@ theorem hamilton_cycle_of_no_short_relations [Fintype G] [DecidableEq G] (a b c 
     · rw [← pad]; exact hrel _ (by simp; omega) pad'
     · exact hrel ω h h2
   have S : Sh cs a b c χ π 4 := by
-    refine ⟨L, hπ 0, hπ 1, hπ 2, le_rfl, hinj, fun u u' d d' x n hu hu' hd hd' hx h => ?_⟩
+    refine Sh.of L (hπ 0) (hπ 1) (hπ 2) (le_rfl) hinj fun u u' d d' x n hu hu' hd hd' hx h => ?_
     have fU : ∀ v, (v = 1 ∨ v = cs.simple 0) → ∃ ω : List (Fin 3), (ω = [] ∨ ω = [0]) ∧ cs.wordProd ω = v := by
       rintro v (rfl | rfl)
       exacts [⟨[], Or.inl rfl, by simp⟩, ⟨[0], Or.inr rfl, by simp⟩]

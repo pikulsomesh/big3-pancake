@@ -346,7 +346,7 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `OrderSix/` proves Theorem A of [`../order6/ORDER6.md`](../order6/ORDER6.md) (`OrderSix.hamilton_cycle_of_small_orders`): if (ab)³ = 1 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle when |ac| = 6 and |bc| ≥ 5, or (|ac|, |bc|) is (8,5), (8,7), (10,7), (5,6), (5,8), (7,6) or (7,8). The relations that the written proof excludes by computer are excluded by certificates that the kernel of Lean checks (`OrderSix/Check.lean`). Nothing published is assumed. See [its own page](OrderSix/README.md).
 
-`OrderFive/` proves Theorem R″ of [`../order5/ORDER5.md`](../order5/ORDER5.md) (`Tiling.hamilton_cycle_of_no_short_relations`): if (ab)³ = 1, |bc| is odd, and |ac|, |bc| ≥ 5, the Cayley graph has a Hamilton cycle when no word with 3 or 4 letters a is an extra relation and no element of an explicit finite set becomes a power of abac. Nothing published is assumed. Theorem F of the page (|ac| = |bc| = 5) is not in Lean. See [its own page](OrderFive/README.md).
+`OrderFive/` proves both theorems of [`../order5/ORDER5.md`](../order5/ORDER5.md). Theorem F (`OrderFive.hamilton_cycle_of_orders_5_5`): if (ab)³ = 1, |ac| = |bc| = 5 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle. Theorem R″ (`Tiling.hamilton_cycle_of_no_short_relations`): if (ab)³ = 1, |bc| is odd, and |ac|, |bc| ≥ 5, the Cayley graph has a Hamilton cycle when no word with 3 or 4 letters a is an extra relation and no element of an explicit finite set becomes a power of abac. Nothing published is assumed. The lists and the finite groups are certificates that Lean checks in its kernel. See [its own page](OrderFive/README.md).
 
 ## A ring that leaves the other hexagons connected
 

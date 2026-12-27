@@ -50,8 +50,8 @@ lemma card_pts {D : Subgroup G} (B : Finset (G ⧸ D)) :
   simp only [mem_filter, mem_univ, true_and, and_iff_right_iff_imp]
   rintro rfl; exact hp
 
-namespace Sh
-variable (S : Sh cs a b c χ π R)
+namespace Ps
+variable (S : Ps cs a b c χ π)
 include S
 
 lemma esc_few (B : Finset (G ⧸ 𝔻)) {r : ℕ} {w : W} (hw : Few cs r w) : esc 𝔻 B (π w) ≤ r * esc 𝔻 B a := by
@@ -162,6 +162,13 @@ lemma ball_far (H : Pts a b c 𝔻) (j : ℕ) (h : Ball cs b c π (4 + 9 * j) �
     have h3 := ih h1
     rw [show 4 + 9 * (j + 1) = 4 + 9 * j + 9 by ring, add_mul (j + 1), one_mul]
     omega
+
+end Ps
+
+namespace Sh
+open Ps
+variable (S : Sh cs a b c χ π R)
+include S
 
 /-- **Inequality (4)**: at most `8(m - 1)²/m` points. -/
 theorem few_points (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
