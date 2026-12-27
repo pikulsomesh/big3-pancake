@@ -4,8 +4,9 @@ import HardCase.Cuts
 import Tutte.Connectivity
 import PathTheorem.CyclesA
 
-/-! Merging any even set of at most `d/2` points of a group (`lovasz/FACE_SMALL.md`, Theorem 2), and
-the 2-factor of a face that visits different points. -/
+/-! Merging any set of at most `d/2` points of a group, for `d ≥ 12` (`lovasz/FACE_ALL.md`,
+Theorem A, and `lovasz/FACE_SMALL.md`, Theorem 2), and the 2-factor of a face that visits different
+points. -/
 
 namespace FaceAny
 
@@ -88,18 +89,64 @@ lemma not_separated {A Z : Finset (G ⧸ D)} (hZ : Z.card < (nbrs a D).ncard) (h
   have := card_le_card hb
   omega
 
+/-- If `A` and its complement have at least `d/3` points, at least `(2d + 3)m/9` triples cross. This
+is a little more than `HardCase.Pts.cut_ninth`. -/
+lemma cut_more (hd : 3 ≤ (nbrs a D).ncard) (A : Finset (G ⧸ D))
+    (hA : (nbrs a D).ncard ≤ 3 * A.card) (hA' : (nbrs a D).ncard ≤ 3 * Aᶜ.card) :
+    (2 * (nbrs a D).ncard + 3) * (3 * Nat.card D) ≤ 9 * Pts.cr a b D A := by
+  have hge := fun A => H.cr_ge (A := A)
+  set d := (nbrs a D).ncard with hdd
+  set m := 3 * Nat.card D with hm
+  have key : ((2 * d + 3) * m + 8) / 9 ≤ Pts.cr a b D A := by
+    refine H.cut_general (k := (d + 2) / 3) (t := ((2 * d + 3) * m + 8) / 9) (by omega) ?_ ?_ A
+      (by omega) (by
+        have h : (d + 2) / 3 ≤ Aᶜ.card := by omega
+        convert h)
+    · rw [← hm]
+      have h2 := Nat.mul_le_mul_right m (by omega : 2 * d + 3 ≤ 9 * ((d + 2) / 3))
+      have h3 : 9 * ((d + 2) / 3) * m = 9 * ((d + 2) / 3 * m) := by ring
+      omega
+    · intro A h1 h2 h3
+      have h4 := hge A
+      have h5 : d ≤ 3 * A.card := by omega
+      have h6 : 3 * A.card + 2 ≤ 2 * d := by omega
+      obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_le (by omega : 1 ≤ A.card)
+      rw [hn] at h4 h5 h6
+      rw [Nat.add_sub_cancel_left] at h4
+      have h8 : (2 * d + 3) * d ≤ 9 * ((1 + n) * (d - n)) := by
+        obtain ⟨e, he⟩ := Nat.exists_eq_add_of_le (show n ≤ d by omega)
+        rw [he] at h5 h6 ⊢
+        rw [Nat.add_sub_cancel_left]
+        zify at h5 h6 ⊢
+        nlinarith [mul_nonneg (sub_nonneg.2 h5) (sub_nonneg.2 h6)]
+      have h9 : (1 + n) * (d - n) * m ≤ Pts.cr a b D A * d := by
+        obtain ⟨e, he⟩ := Nat.exists_eq_add_of_le (show n ≤ d by omega)
+        rw [he] at h4 ⊢
+        rw [Nat.add_sub_cancel_left]
+        nlinarith
+      have h10 : (2 * d + 3) * m ≤ 9 * Pts.cr a b D A := by
+        refine Nat.le_of_mul_le_mul_right ?_ (by omega : 0 < d)
+        calc (2 * d + 3) * m * d = (2 * d + 3) * d * m := by ring
+          _ ≤ 9 * ((1 + n) * (d - n)) * m := Nat.mul_le_mul_right m h8
+          _ = 9 * ((1 + n) * (d - n) * m) := by ring
+          _ ≤ 9 * (Pts.cr a b D A * d) := Nat.mul_le_mul_left 9 h9
+          _ = _ := by ring
+      omega
+  omega
+
 /-- The triples of a group satisfy the conditions of the count. -/
-lemma toSys {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hd : 40 ≤ (nbrs a D).ncard)
-    (h2 : 2 ≤ Z.card) (hZ : 2 * Z.card ≤ (nbrs a D).ncard) :
+lemma toSys {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hd : 12 ≤ (nbrs a D).ncard)
+    (h2 : 2 ≤ Z.card) (h4 : 4 ≤ Z.card ∨ 40 ≤ (nbrs a D).ncard) (hZ : 2 * Z.card ≤ (nbrs a D).ncard) :
     Sys (tri a b D) s ((nbrs a D).ncard / (2 * (3 * Nat.card D)) : ℚ) ((nbrs a D).ncard / 2 : ℚ) Z := by
   set d := (nbrs a D).ncard with hdd
   have hD : (0 : ℚ) < Nat.card D := by exact_mod_cast (Nat.card_pos : 0 < Nat.card D)
-  have hdq : (40 : ℚ) ≤ d := by exact_mod_cast hd
+  have hdq : (12 : ℚ) ≤ d := by exact_mod_cast hd
   have hw : (0 : ℚ) < d / (2 * (3 * Nat.card D)) := by positivity
   exact
     { card3 := H.tri_card
       wpos := hw
       hn := by linarith
+      int := ⟨d, by ring⟩
       deg := fun x => by
         have h1 : (univ.filter fun g => x ∈ tri a b D g).card = 3 * Nat.card D := by convert H.deg_eq x
         have : ((univ.filter fun g => x ∈ tri a b D g).card : ℚ) = 3 * Nat.card D := by exact_mod_cast h1
@@ -120,7 +167,7 @@ lemma toSys {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hd : 40 ≤ (nb
                                         exact_mod_cast this
         have h2' : d ≤ 3 * Aᶜ.card := by unfold Lg at h2; have : (d : ℚ) ≤ 3 * Aᶜ.card := by linarith
                                          exact_mod_cast this
-        have h3 := H.cut_ninth (by omega) A h1' (by convert h2')
+        have h3 := cut_more H (by omega) A h1' (by convert h2')
         have h4 : K (tri a b D) (d / (2 * (3 * Nat.card D)) : ℚ) A Aᶜ =
             (d / (2 * (3 * Nat.card D)) : ℚ) * Pts.cr a b D A := by
           have h7 : Pts.cr a b D A = (univ.filter fun g =>
@@ -130,15 +177,18 @@ lemma toSys {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hd : 40 ≤ (nb
           congr 3
           refine filter_congr fun t _ => ?_
           rw [np_pos, np_pos]; simp only [mem_compl]
-        have h5 : (2 * d * (3 * Nat.card D) : ℚ) ≤ 9 * Pts.cr a b D A := by exact_mod_cast h3
+        have h5 : ((2 * d + 3) * (3 * Nat.card D) : ℚ) ≤ 9 * Pts.cr a b D A := by exact_mod_cast h3
         have h6 := mul_le_mul_of_nonneg_left h5 hw.le
         rw [h4]
-        calc (4 * (d / 2) ^ 2 : ℚ) = d / (2 * (3 * Nat.card D)) * (2 * d * (3 * Nat.card D)) := by
-              field_simp; norm_num
+        calc (4 * (d / 2) ^ 2 + 3 * (d / 2) : ℚ) =
+              d / (2 * (3 * Nat.card D)) * ((2 * d + 3) * (3 * Nat.card D)) := by field_simp; ring
           _ ≤ _ := h6
           _ = _ := by ring
       mem := hs
       two := h2
+      four := h4.imp id fun h => by
+        have : (40 : ℚ) ≤ d := by exact_mod_cast h
+        linarith
       hl := by
         have : (2 * Z.card : ℚ) ≤ d := by exact_mod_cast hZ
         linarith
@@ -149,16 +199,25 @@ lemma toSys {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hd : 40 ≤ (nb
           mem_compl.2 fun h => (mem_union.1 h).elim h2 h3⟩⟩]
         exact Nat.one_pos }
 
+/-- **Merging any set of points.** Let `d ≥ 12` be the number of neighbours of a point, and let `Z` be
+any set of points with `4 ≤ |Z| ≤ d/2` whose size has the parity of the number of all points. Then
+there is a forest of triples that joins all points to `Z`, when `Z` is merged. If `d ≥ 40`, also
+`|Z| = 2` and `|Z| = 3` are allowed. -/
+theorem forest_all {Z : Finset (G ⧸ D)} (hd : 12 ≤ (nbrs a D).ncard) (hv : Even (Nat.card (G ⧸ D) + Z.card))
+    (h2 : 2 ≤ Z.card) (h4 : 4 ≤ Z.card ∨ 40 ≤ (nbrs a D).ncard) (hZ : 2 * Z.card ≤ (nbrs a D).ncard) :
+    ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + Z.card = Nat.card (G ⧸ D) := by
+  obtain ⟨s, hs⟩ := card_pos.1 (by omega : 0 < Z.card)
+  rcases Order4.forest_or_part' H hv hs with h | ⟨N, hN⟩
+  · exact h
+  · exact (no_normal (toSys H hs hd h2 h4 hZ) hN).elim
+
 /-- **Theorem 2** of `lovasz/FACE_SMALL.md`. Let `d ≥ 40` be the number of neighbours of a point, let
 the number of points be even, and let `Z` be any even set of points with `2 ≤ |Z| ≤ d/2`. Then there is
 a forest of triples that joins all points to `Z`, when `Z` is merged. -/
 theorem forest {Z : Finset (G ⧸ D)} (hd : 40 ≤ (nbrs a D).ncard) (hv : Even (Nat.card (G ⧸ D)))
     (hZe : Even Z.card) (h2 : 2 ≤ Z.card) (hZ : 2 * Z.card ≤ (nbrs a D).ncard) :
-    ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + Z.card = Nat.card (G ⧸ D) := by
-  obtain ⟨s, hs⟩ := card_pos.1 (by omega : 0 < Z.card)
-  rcases Order4.forest_or_part H hv hZe hs with h | ⟨N, hN⟩
-  · exact h
-  · exact (no_normal (toSys H hs hd h2 hZ) hN).elim
+    ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + Z.card = Nat.card (G ⧸ D) :=
+  forest_all H (by omega) (hv.add hZe) h2 (Or.inr hd) hZ
 
 end
 
