@@ -209,19 +209,27 @@ lemma lpow {u : W} (hu : u = 1 ∨ u = s0) (k : ℤ) : Lp cs (tau cs ^ k * u) :=
   rcases hu with rfl | rfl
   exacts [⟨k, Or.inl (mul_one _)⟩, ⟨k, Or.inr rfl⟩]
 
-/-- Two points of the loop joined by a short word: the same holds in `Δ`. -/
-lemma up_wordT {u u' d d' x : W} {n n' : ℤ} (hu : u = 1 ∨ u = s0) (hu' : u' = 1 ∨ u' = s0)
-    (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hx : x ∈ T cs)
+/-- Two points of the loop joined by a short word of a set `P`: the same holds in `Δ`. -/
+lemma up_word_of {P : W → Prop} {u u' : W} (pw : ∀ d d' x : W, ∀ n : ℤ, d ∈ D cs → d' ∈ D cs →
+      P x → π (u * d * x * (u' * d')⁻¹) = turn a b c ^ n → ∃ k : ℤ, u * d * x * (u' * d')⁻¹ = tau cs ^ k)
+    {d d' x : W} {n n' : ℤ} (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hx : P x)
     (h : turn a b c ^ n * π (u * d) * π x = turn a b c ^ n' * π (u' * d')) :
     ∃ k : ℤ, u * d * x = tau cs ^ k * u' * d' ∧ turn a b c ^ (n + k) = turn a b c ^ n' := by
   have e : π (u * d * x * (u' * d')⁻¹) = turn a b c ^ (n' - n) := by
     rw [map_mul, map_inv, map_mul π (u * d) x, mul_inv_eq_iff_eq_mul, sub_eq_neg_add, zpow_add, mul_assoc, ← h,
       zpow_neg]
     group
-  obtain ⟨k, hk⟩ := S.pwT u u' d d' x _ hu hu' hd hd' hx e
+  obtain ⟨k, hk⟩ := pw d d' x _ hd hd' hx e
   refine ⟨k, ?_, ?_⟩
   · rw [mul_assoc (tau cs ^ k), ← hk]; group
   · rw [zpow_add, ← S.πτ, ← map_zpow π _ k, ← hk, e, S.πτ, ← zpow_add]; congr 1; ring
+
+/-- The same for the elements of `⟨a, b⟩`. -/
+lemma up_wordT {u u' d d' x : W} {n n' : ℤ} (hu : u = 1 ∨ u = s0) (hu' : u' = 1 ∨ u' = s0)
+    (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hx : x ∈ T cs)
+    (h : turn a b c ^ n * π (u * d) * π x = turn a b c ^ n' * π (u' * d')) :
+    ∃ k : ℤ, u * d * x = tau cs ^ k * u' * d' ∧ turn a b c ^ (n + k) = turn a b c ^ n' :=
+  S.up_word_of (fun d d' x n h1 h2 h3 => S.pwT u u' d d' x n hu hu' h1 h2 h3) hd hd' hx h
 
 lemma flags {g : G} {p q : G ⧸ Subgroup.closure {b, c}} (hp : p ∈ tri a b (Subgroup.closure {b, c}) g)
     (hq : q ∈ tri a b (Subgroup.closure {b, c}) g) (hpq : p ≠ q) :
@@ -313,6 +321,63 @@ lemma hd [Finite G] (hm' : 5 ≤ orderOf (b * c)) : 6 ≤ (nbrs a (Subgroup.clos
   have h2 : (Subgroup.closure {b, c} : Set G).ncard = 2 * orderOf (b * c) := PathTheorem.card_dihedral S.L.I
   omega
 
+/-- **Condition (F) at the points `xᵢ`**: `u = 1` is enough. -/
+lemma face_of [Finite G] (pw : ∀ u' d d' x : W, ∀ n : ℤ, (u' = 1 ∨ u' = s0) → d ∈ D cs → d' ∈ D cs →
+    x ∈ F cs → π (1 * d * x * (u' * d')⁻¹) = turn a b c ^ n → ∃ k : ℤ, 1 * d * x * (u' * d')⁻¹ = tau cs ^ k)
+    (i : ℕ) (x : G) (hx : x ∈ Subgroup.closure {a, c})
+    (h : ((turn a b c ^ i * x : G) : G ⧸ Subgroup.closure {b, c}) ∈ loopPoints a b c (Subgroup.closure {b, c})) :
+    x = 1 ∨ x = c ∨ x = a ∨ x = a * c ∨ x = c * a ∨ x = c * a * c := by
+  obtain ⟨x, hx', rfl⟩ := S.liftF hx
+  obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h
+  obtain ⟨k, k1, -⟩ := S.up_word_of (P := fun x => x ∈ F cs) (u := 1) (d := 1) (n := i) (fun d d' x n => pw u' d d' x n hu') (one_mem _) hd'
+    hx' (by rw [← e2]; simp)
+  have := loop_F cs (S.lpow hu' k) hd' hx' (by simpa using k1)
+  rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [S.πa, S.πc]
+
+lemma edge_of [Finite G] (pw : ∀ u' d d' x : W, ∀ n : ℤ, (u' = 1 ∨ u' = s0) → d ∈ D cs → d' ∈ D cs →
+    x ∈ F cs → π (1 * d * x * (u' * d')⁻¹) = turn a b c ^ n → ∃ k : ℤ, 1 * d * x * (u' * d')⁻¹ = tau cs ^ k)
+    (i : ℕ) (x : G) (hx : x ∈ Subgroup.closure {a, c})
+    (h : ((turn a b c ^ i * b * x : G) : G ⧸ Subgroup.closure {b, c}) ∈ loopPoints a b c (Subgroup.closure {b, c})) :
+    x = 1 ∨ x = c ∨ x = a ∨ x = a * c := by
+  obtain ⟨x, hx', rfl⟩ := S.liftF hx
+  obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h
+  obtain ⟨k, k1, -⟩ := S.up_word_of (P := fun x => x ∈ F cs) (u := 1) (d := s1) (n := i) (fun d d' x n => pw u' d d' x n hu') (bD cs) hd'
+    hx' (by rw [← e2]; simp [S.πb])
+  have := loop_bF cs (S.lpow hu' k) hd' hx' (by simpa using k1)
+  rcases this with rfl | rfl | rfl | rfl <;> simp [S.πa, S.πc]
+
+lemma other_of [Finite G] {u : W} (hu : u = 1 ∨ u = s0) (pw : ∀ u' d d' x : W, ∀ n : ℤ, (u' = 1 ∨ u' = s0) → d ∈ D cs → d' ∈ D cs →
+    x ∈ F cs → π (u * d * x * (u' * d')⁻¹) = turn a b c ^ n → ∃ k : ℤ, u * d * x * (u' * d')⁻¹ = tau cs ^ k)
+    {g : G} (h1 : ∀ i : ℕ, (turn a b c ^ i)⁻¹ * g ∉ Subgroup.closure {a, c})
+    (h2 : ∀ i : ℕ, (turn a b c ^ i * b)⁻¹ * g ∉ Subgroup.closure {a, c}) {x : G} (hx : x ∈ Subgroup.closure {a, c})
+    (h3 : ∃ n : ℤ, ∃ d ∈ D cs, g = turn a b c ^ n * π (u * d))
+    (h4 : ((g * x : G) : G ⧸ Subgroup.closure {b, c}) ∈ loopPoints a b c (Subgroup.closure {b, c})) : x = 1 ∨ x = c := by
+  obtain ⟨x, hx', rfl⟩ := S.liftF hx
+  obtain ⟨n, d, hd, e1⟩ := h3
+  obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h4
+  obtain ⟨k, k1, -⟩ := S.up_word_of (P := fun x => x ∈ F cs) (fun d d' x n => pw u' d d' x n hu') hd hd' hx' (by rw [← e1, e2])
+  rcases loop_face cs hu (S.lpow hu' k) hd hd' hx' k1 with (rfl | rfl) | ⟨j, hj⟩ | ⟨j, hj⟩
+  · left; simp
+  · right; exact S.πc
+  · obtain ⟨i, hi⟩ := S.pow_nat (n + j)
+    refine absurd ?_ (h1 i)
+    convert S.mapF hj using 1
+    rw [← hi, map_mul, map_inv, map_zpow, S.πτ, e1, zpow_add]; group
+  · obtain ⟨i, hi⟩ := S.pow_nat (n + j)
+    refine absurd ?_ (h2 i)
+    convert S.mapF hj using 1
+    rw [← hi, map_mul, map_inv, map_mul, map_zpow, S.πτ, S.πb, e1, zpow_add]; group
+
+
+theorem loopF_of [Finite G] (pw : ∀ u u' d d' x : W, ∀ n : ℤ, (u = 1 ∨ u = s0) → (u' = 1 ∨ u' = s0) → d ∈ D cs → d' ∈ D cs →
+    x ∈ F cs → π (u * d * x * (u' * d')⁻¹) = turn a b c ^ n → ∃ k : ℤ, u * d * x * (u' * d')⁻¹ = tau cs ^ k) :
+    LoopF a b c (Subgroup.closure {b, c}) where
+  face i x hx h := S.face_of (fun u' d d' x n => pw 1 u' d d' x n (Or.inl rfl)) i x hx h
+  edge i x hx h := S.edge_of (fun u' d d' x n => pw 1 u' d d' x n (Or.inl rfl)) i x hx h
+  other g h1 h2 x hx h3 h4 := by
+    obtain ⟨n, u, hu, d, hd, e⟩ := S.mem_loop.1 h3
+    exact S.other_of hu (fun u' d d' x n => pw u u' d d' x n hu) h1 h2 hx ⟨n, d, hd, e⟩ h4
+
 end Ps
 
 namespace Sh
@@ -354,51 +419,9 @@ lemma inj' {g h : W} {n k : ℕ} (hg : Few cs n g) (hh : Few cs k h) (hn : n + k
   have := S.inj (g * h⁻¹) ((hg.mul hh.inv).mono hn) (by rw [map_mul, map_inv, e, mul_inv_cancel])
   exact mul_inv_eq_one.1 this
 
-/-- Two points of the loop joined by a short word: the same holds in `Δ`. -/
-lemma up_word {u u' d d' x : W} {n n' : ℤ} (hu : u = 1 ∨ u = s0) (hu' : u' = 1 ∨ u' = s0)
-    (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hx : x ∈ T cs ∨ x ∈ F cs)
-    (h : turn a b c ^ n * π (u * d) * π x = turn a b c ^ n' * π (u' * d')) :
-    ∃ k : ℤ, u * d * x = tau cs ^ k * u' * d' ∧ turn a b c ^ (n + k) = turn a b c ^ n' := by
-  have e : π (u * d * x * (u' * d')⁻¹) = turn a b c ^ (n' - n) := by
-    rw [map_mul, map_inv, map_mul π (u * d) x, mul_inv_eq_iff_eq_mul, sub_eq_neg_add, zpow_add, mul_assoc, ← h,
-      zpow_neg]
-    group
-  obtain ⟨k, hk⟩ := S.pw u u' d d' x _ hu hu' hd hd' hx e
-  refine ⟨k, ?_, ?_⟩
-  · rw [mul_assoc (tau cs ^ k), ← hk]; group
-  · rw [zpow_add, ← S.πτ, ← map_zpow π _ k, ← hk, e, S.πτ, ← zpow_add]; congr 1; ring
-
-theorem loopF [Finite G] : LoopF a b c (Subgroup.closure {b, c}) where
-  face i x hx h := by
-    obtain ⟨x, hx', rfl⟩ := S.liftF hx
-    obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h
-    obtain ⟨k, k1, -⟩ := S.up_word (u := 1) (d := 1) (n := i) (Or.inl rfl) hu' (one_mem _) hd'
-      (Or.inr hx') (by rw [← e2]; simp)
-    have := loop_F cs (S.lpow hu' k) hd' hx' (by simpa using k1)
-    rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [S.πa, S.πc]
-  edge i x hx h := by
-    obtain ⟨x, hx', rfl⟩ := S.liftF hx
-    obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h
-    obtain ⟨k, k1, -⟩ := S.up_word (u := 1) (d := s1) (n := i) (Or.inl rfl) hu' (bD cs) hd'
-      (Or.inr hx') (by rw [← e2]; simp [S.πb])
-    have := loop_bF cs (S.lpow hu' k) hd' hx' (by simpa using k1)
-    rcases this with rfl | rfl | rfl | rfl <;> simp [S.πa, S.πc]
-  other g h1 h2 x hx h3 h4 := by
-    obtain ⟨x, hx', rfl⟩ := S.liftF hx
-    obtain ⟨n, u, hu, d, hd, e1⟩ := S.mem_loop.1 h3
-    obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h4
-    obtain ⟨k, k1, -⟩ := S.up_word hu hu' hd hd' (Or.inr hx') (by rw [← e1, e2])
-    rcases loop_face cs hu (S.lpow hu' k) hd hd' hx' k1 with (rfl | rfl) | ⟨j, hj⟩ | ⟨j, hj⟩
-    · left; simp
-    · right; exact S.πc
-    · obtain ⟨i, hi⟩ := S.pow_nat (n + j)
-      refine absurd ?_ (h1 i)
-      convert S.mapF hj using 1
-      rw [← hi, map_mul, map_inv, map_zpow, S.πτ, e1, zpow_add]; group
-    · obtain ⟨i, hi⟩ := S.pow_nat (n + j)
-      refine absurd ?_ (h2 i)
-      convert S.mapF hj using 1
-      rw [← hi, map_mul, map_inv, map_mul, map_zpow, S.πτ, S.πb, e1, zpow_add]; group
+/-- The condition (F). -/
+theorem loopF [Finite G] : LoopF a b c (Subgroup.closure {b, c}) :=
+  S.toPs.loopF_of fun u u' d d' x n h1 h2 h3 h4 h5 => S.pw u u' d d' x n h1 h2 h3 h4 (Or.inr h5)
 
 end Sh
 

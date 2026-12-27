@@ -39,7 +39,8 @@ def reason(w):
 def block(x, u, v):
     ws = [('a' if u else '') + dw(d) + ['', 'a', 'aca'][x] + dw(e) + ('a' if v else '') for d in range(10) for e in (range(10) if x else [0])]
     with ThreadPoolExecutor(4) as ex: ks = list(ex.map(reason, ws))
-    return f'theorem place{x}{int(u)}{int(v)} : ∃ ks, kindsOk {16 if x == 2 else 13} (placesOf {x} {B[u]} {B[v]}) ks = true := ⟨[\n' + ',\n'.join(ks) + '], by decide +kernel⟩\n\n'
+    m = 0 if x < 2 or u != v else 14 if u else 15       # W3 joins two points y, W4 two points x
+    return f'theorem place{x}{int(u)}{int(v)} : ∃ ks, kindsOk {m} (placesOf {x} {B[u]} {B[v]}) ks = true := ⟨[\n' + ',\n'.join(ks) + '], by decide +kernel⟩\n\n'
 for f, l in {'T0': [(0, 0), (1, 0)], 'T1': [(0, 1), (1, 1)], 'F0': [(2, 0)], 'F1': [(2, 1)]}.items():
     s = 'import OrderFive.Place\n\n/-! The places of the loop: the reasons. Written by `certificates/make.sh`. -/\n\nset_option maxRecDepth 100000\n\nnamespace OrderFive\n\n'
     for x, u in l:

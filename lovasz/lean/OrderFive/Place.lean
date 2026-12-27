@@ -40,10 +40,11 @@ def cs (g : List Bool) : List ℕ := g.flatMap fun x => bif x then [2] else [0, 
 /-- the two relations that hold if `w` is a power of `t` -/
 def invRel (w : List ℕ) : List (List ℕ) := [2 :: (w ++ 2 :: w), 0 :: 1 :: 0 :: (w ++ 0 :: 1 :: 0 :: w)]
 
+/-- the check of a reason; the words number 14 and more may only be used if their number is `m` -/
 def Kind.ok (m : ℕ) (w : List ℕ) : Kind → Bool
   | .ex C => bad 5 5 C.t && check (base 5 5 ++ invRel w) (target C.t) C
   | .pw s k C => check (base 5 5) (w ++ tpow s k) C
-  | .rp r g s C => Nat.blt r m && check (base 5 5) (w ++ (cs g ++ ((bif s then (places.getD r []).reverse else places.getD r []) ++ (cs g).reverse))) C
+  | .rp r g s C => (Nat.blt r 14 || Nat.beq r m) && check (base 5 5) (w ++ (cs g ++ ((bif s then (places.getD r []).reverse else places.getD r []) ++ (cs g).reverse))) C
   | .odd => Nat.beq (Nat.mod w.length 2) 1
 
 /-- all words of a list, the reasons are in a second list -/
@@ -152,7 +153,7 @@ theorem kinds_spec {W : Type} [Group W] {x y z : W} (hx : x * x = 1) (hy : y * y
     (O : Ok a b c 5 5) {χ : G →* ℤˣ} (X : Odd3 χ a b c) {m : ℕ} {ws : List (List ℕ)} {ks : List Kind}
     (h : kindsOk m ws ks = true) {w : List ℕ} (hw : w ∈ ws) (hlt : ∀ w ∈ ws, ∀ g ∈ w, g < 3)
     {n : ℤ} (h1 : ev a b c w = turn a b c ^ n) :
-    (∃ k : ℤ, ev x y z w = turn x y z ^ k) ∨ ∃ r < m, Holds a b c r := by
+    (∃ k : ℤ, ev x y z w = turn x y z ^ k) ∨ ∃ r, (r < 14 ∨ r = m) ∧ Holds a b c r := by
   have I := O.I
   induction ws generalizing ks with
   | nil => simp at hw
@@ -177,7 +178,7 @@ theorem kinds_spec {W : Type} [Group W] {x y z : W} (hx : x * x = 1) (hy : y * y
           have h2 := check_spec I.a2 I.b2 I.c2 (fun v hv => O.base hv) h.2
           rw [ev_append, ev_append, ev_append, ev_rev I (cs g), ← mul_assoc (ev a b c (cs g)), h1] at h2
           have h3 := conj_cs I g (n := -n) (by rw [zpow_neg]; exact eq_inv_of_mul_eq_one_right h2)
-          refine ⟨r, Nat.le_of_ble_eq_true h.1, ?_⟩
+          refine ⟨r, (Bool.or_eq_true_iff.1 h.1).imp Nat.le_of_ble_eq_true Nat.eq_of_beq_eq_true, ?_⟩
           obtain ⟨j, hj⟩ := h3
           cases s
           · exact ⟨j, hj⟩
