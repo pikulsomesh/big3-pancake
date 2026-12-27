@@ -9,10 +9,10 @@ def words(name, l, m):
             for x in range(2 * m):
                 for y in range(2 * m):
                     if (x + y) % 2 == 1: yield 'ac' * i + dw(x) + 'a' + dw(y)
-    elif name == 'J3':
+    elif name in ('J2', 'J3'):
         for x in range(2 * m):
             for y in range(2 * m):
-                if (x + y) % 2 == 1: yield 'ac' * 3 + dw(x) + 'a' + dw(y)
+                if (x + y) % 2 == 1: yield 'ac' * int(name[1]) + dw(x) + 'a' + dw(y)
     elif name == 'BL':
         for i in range(1, l):
             for k in range(m): yield 'ab' + 'ac' * i + 'ba' + dw(2 * k)

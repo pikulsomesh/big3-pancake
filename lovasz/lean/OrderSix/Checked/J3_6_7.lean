@@ -7,7 +7,7 @@ set_option maxRecDepth 100000
 
 namespace OrderSix
 
-theorem run_J3_6_7 : run 6 7 [] (listJ3 7) cJ3_6_7 = true := by
+theorem run_J3_6_7 : run 6 7 [] (listI 3 7) cJ3_6_7 = true := by
   decide +kernel
 
 end OrderSix
