@@ -27,7 +27,7 @@ lemma cr_rest {A : Finset V} (hA : ∀ x ∈ A, x ∉ Z) : cr τ Z (rest Z A) = 
     exact ⟨⟨y, hy, h3, h4⟩, x, hx, fun h => h.1 h1, hA x h1⟩
 
 section
-variable (H : SysM τ w Z m v (Nm m)) (N : Normal τ) (h7 : 7 ≤ m) (h20 : m ≤ 20)
+variable (H : SysM τ w Z m v (Nm m)) (N : Normal τ) (h7 : 6 ≤ m) (h20 : m ≤ 20)
 include H h7 h20
 
 /-- **(4)** -/
@@ -235,9 +235,8 @@ theorem no_normal : False := by
         sum_le_sum fun t _ => by omega
       rw [sum_const, hS, smul_eq_mul, sum_add_distrib, ← mul_sum] at this
       omega
-    have x0 : X 0 = 0 := by decide +kernel
-    have x1 : X 1 = 0 := by decide +kernel
-    have x2 : X 2 = 1 := by decide +kernel
+    have x1 : Xs m 1 = 0 := Nat.le_zero.1 ((Xs_le m 1).trans (by decide +kernel))
+    have x2 : Xs m 2 ≤ 1 := (Xs_le m 2).trans (by decide +kernel)
     rcases (by omega : ww w R = 0 ∨ ww w R = 1 ∨ ww w R = 2 ∨ 3 ≤ ww w R) with h | h | h | h
     · -- nothing is left: one more hexagon
       have hR0 : R = ∅ := card_eq_zero.1 (by omega)
@@ -254,7 +253,7 @@ theorem no_normal : False := by
       rw [sum_const, card_insert_of_notMem ht₀, hS, smul_eq_mul] at h3
       omega
     · rw [h, x1] at hcrge; omega
-    · rw [h, x2] at hcrge; omega
+    · rw [h] at hcrge; omega
     · have := (hP4 (by omega)).2.1 h; omega
   · -- one other part
     obtain ⟨Y, hY⟩ := card_eq_one.1 hj

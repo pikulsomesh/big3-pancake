@@ -20,29 +20,38 @@ structure PartN (m s d q : ℕ) (sp : Prop) : Prop where
   spec : 7 * q ≤ s * (7 * m - 8) + 6 * (m - 1) * d
   two : ¬ sp → s + d ≤ 2 → q ≤ s + d - 1
 
-lemma num_partN {m s d q a11 a12 a22 b1 b2 : ℕ} {sp : Prop} (h7 : 7 ≤ m) (h20 : m ≤ 20)
-    (hq : q ≤ a11 + a12 + a22 + b1 + b2) (h1 : 2 * a11 + a12 + b1 ≤ m * s) (h2 : a12 + b1 ≤ 5 * s)
-    (h3 : a12 ≤ 2 * (m - 1) * d) (h4 : b1 ≤ 2 * s) (h5 : 2 * a22 + b2 ≤ 4 * d) (h6 : 2 * a22 ≤ d * (d - 1))
-    (h7' : a11 ≤ X s) (h8 : a12 ≤ s * d) (h9 : ¬ sp → b1 = 0 ∧ b2 = 0 ∧ q ≤ X (s + 2 * d)) :
+lemma num_partN {m s d q a11 a12 a22 b1 b2 : ℕ} {sp : Prop} (h7 : 6 ≤ m) (h20 : m ≤ 20)
+    (hq : q ≤ a11 + a12 + a22 + b1 + b2) (h1 : 2 * a11 + a12 + b1 ≤ m * s) (h2 : a12 + 2 * b1 ≤ lc m * s)
+    (h3 : a12 ≤ 2 * (m - 1) * d) (h4 : b1 ≤ 2 * s) (h5 : 2 * a22 + b2 ≤ pc m * d) (h6 : 2 * a22 ≤ d * (d - 1))
+    (h7' : a11 ≤ Xs m s) (h8 : a12 ≤ s * d) (h9 : ¬ sp → b1 = 0 ∧ b2 = 0 ∧ q ≤ Xs m (s + 2 * d)) :
     PartN m s d q sp := by
+  have hlp : (m = 6 ∧ lc m = 4 ∧ pc m = 2) ∨ (7 ≤ m ∧ lc m = 5 ∧ pc m = 4) := by
+    unfold lc pc; split_ifs <;> omega
   refine ⟨fun hs hk => ?_, ?_, fun hs hk => ?_⟩
   · obtain ⟨rfl, rfl, h0⟩ := h9 hs
     by_cases hb : s < 40 ∧ d < 40
     · have h := P1_small m (mem_range.2 (by omega)) s (mem_range.2 hb.1) d (mem_range.2 hb.2) h7 hk
       rcases h with h | h
       · refine le_trans (Nat.add_le_add_right (Nat.add_le_add_right (le_min h0 ?_) _) _) h
-        have : a12 ≤ min (5 * s) (s * d) := le_min (by omega) h8
-        have : a22 ≤ min (2 * d) (d * (d - 1) / 2) := le_min (by omega) (by omega)
+        have : a12 ≤ min (lc m * s) (s * d) := le_min (by omega) h8
+        have : a22 ≤ min (pc m * d / 2) (d * (d - 1) / 2) := le_min (by omega) (by omega)
         omega
       · refine le_trans ?_ h
-        have : a12 ≤ min (5 * s) (2 * (m - 1) * d) := le_min (by omega) h3
+        have : a12 ≤ min (lc m * s) (2 * (m - 1) * d) := le_min (by omega) h3
         omega
+    · clear h7'
+      rcases hlp with ⟨rfl, e1, e2⟩ | ⟨h7, e1, e2⟩ <;> rw [e1] at h2 <;> rw [e2] at h5
+      · omega
+      · interval_cases m <;> omega
+  · clear h7'
+    rcases hlp with ⟨rfl, e1, e2⟩ | ⟨h7, e1, e2⟩ <;> rw [e1] at h2 <;> rw [e2] at h5
+    · omega
     · interval_cases m <;> omega
-  · interval_cases m <;> omega
   · obtain ⟨rfl, rfl, -⟩ := h9 hs
     have x0 : X 0 = 0 := by decide +kernel
     have x1 : X 1 = 0 := by decide +kernel
     have x2 : X 2 = 1 := by decide +kernel
+    have h7' := h7'.trans (Xs_le m s)
     rcases (by omega : (s = 0 ∧ d = 0) ∨ (s = 0 ∧ d = 1) ∨ (s = 1 ∧ d = 0) ∨ (s = 0 ∧ d = 2) ∨ (s = 1 ∧ d = 1) ∨ (s = 2 ∧ d = 0)) with
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp only [x0, x1, x2] at h7' <;> omega
 
@@ -93,7 +102,7 @@ lemma qz_zero {Y : N.P} (h : ¬ ∃ z ∈ Z, N.π z = Y) : qz N Z Y = 0 := by
   exact h ⟨z, h1, h2⟩
 
 /-- **The numbers of a part**: `s` bags with one point, `d` with two, `T` incidences with triples of blocks. -/
-lemma nums (h7 : 7 ≤ m) (h20 : m ≤ 20) (Y : N.P) : ∃ s d : ℕ, Facts τ w Z m (Fw N Z Y) s d ∧
+lemma nums (h7 : 6 ≤ m) (h20 : m ≤ 20) (Y : N.P) : ∃ s d : ℕ, Facts τ w Z m (Fw N Z Y) s d ∧
     PartN m s d (cQ N Y) (∃ z ∈ Z, N.π z = Y) ∧
     2 * cQ N Y + ∑ B ∈ big N, tw N Z B Y ≤ m * s + 2 * (m - 1) * d + qz N Z Y := by
   have hA : ∀ x ∈ Fw N Z Y, x ∉ Z := fun x hx => (mem_filter.1 hx).2.2
@@ -115,12 +124,12 @@ lemma nums (h7 : 7 ≤ m) (h20 : m ≤ 20) (Y : N.P) : ∃ s d : ℕ, Facts τ w
   have f1 : ∑ t, σ t ≤ m * s := F.f1
   have f1' : ∑ t, π t = 2 * (m - 1) * d := F.f1'
   have f2 : ∑ t, σ t * zt τ Z t ≤ 2 * s := F.f2
-  have f3 : ∑ t, (σ t * zt τ Z t + σ t * π t) ≤ 5 * s := by rw [sum_add_distrib]; exact F.f3
-  have f4 : ∑ t, (π t * zt τ Z t + π t * (π t - 1)) ≤ 4 * d := by rw [sum_add_distrib]; exact F.f4'
+  have f3 : ∑ t, (2 * (σ t * zt τ Z t) + σ t * π t) ≤ lc m * s := by rw [sum_add_distrib, ← mul_sum]; exact F.f3
+  have f4 : ∑ t, (π t * zt τ Z t + π t * (π t - 1)) ≤ pc m * d := by rw [sum_add_distrib]; exact F.f4'
   have f5 : ∑ t, σ t * π t ≤ s * d := F.f5
   have f6 : ∑ t, π t * (π t - 1) ≤ d * (d - 1) := F.f6
-  have f7 : ∑ t, (σ t - 1) ≤ X s := F.f7
-  have f8 : ∑ t, (σ t + π t - 1) ≤ X (s + 2 * d) := F.f8
+  have f7 : ∑ t, (σ t - 1) ≤ Xs m s := F.f7
+  have f8 : ∑ t, (σ t + π t - 1) ≤ Xs m (s + 2 * d) := F.f8
   refine num_partN (m := m) (s := s) (d := d) h7 h20
     (a11 := ∑ t, if σ t = 2 ∧ ζ t = 0 then 1 else 0) (a12 := ∑ t, if σ t = 1 ∧ π t = 1 ∧ ζ t = 0 then 1 else 0)
     (a22 := ∑ t, if π t = 2 ∧ ζ t = 0 ∧ σ t = 0 then 1 else 0) (b1 := ∑ t, if σ t = 1 ∧ π t = 0 ∧ ζ t = 1 then 1 else 0)
@@ -139,7 +148,7 @@ lemma nums (h7 : 7 ≤ m) (h20 : m ≤ 20) (Y : N.P) : ∃ s d : ℕ, Facts τ w
   · rw [mul_sum, ← sum_add_distrib, ← sum_add_distrib]
     refine key _ _ f1 _ fun t => ?_
     split_ifs <;> omega
-  · rw [← sum_add_distrib]
+  · rw [mul_sum, ← sum_add_distrib]
     refine key _ _ f3 _ fun t => ?_
     have := hζz t
     split_ifs with h1 h2 h2
@@ -225,7 +234,7 @@ lemma tw_le {B : Finset N.P} (hB : B ∈ big N) (Y : N.P) : tw N Z B Y ≤ TT N 
 end Pay
 
 section
-variable (H : SysM τ w Z m v N₀) (N : Normal τ) (h7 : 7 ≤ m) (h20 : m ≤ 20)
+variable (H : SysM τ w Z m v N₀) (N : Normal τ) (h7 : 6 ≤ m) (h20 : m ≤ 20)
 include H h7 h20
 
 /-- What a large part has left. -/
@@ -277,7 +286,7 @@ lemma cT_le {Y : N.P} (hs : ¬ Spc N Z Y) (B : Finset N.P) : cT N B Y ≤ tw N Z
   rw [ite_eq_left ⟨h, x, hx, hx', fun hz => hs ⟨x, hz, hx'⟩⟩]
 
 omit h7 h20 in
-lemma dg_pos {x : V} (h7 : 7 ≤ m) (hx : x ∉ Z) : m - 1 ≤ dg τ x ∧ dg τ x ≤ 2 * (m - 1) := by
+lemma dg_pos {x : V} (h7 : 6 ≤ m) (hx : x ∉ Z) : m - 1 ≤ dg τ x ∧ dg τ x ≤ 2 * (m - 1) := by
   rcases H.w12 x with h | h
   · rcases H.deg1 x hx h with h | h <;> omega
   · rw [H.deg2 x hx h]; omega
@@ -293,7 +302,7 @@ lemma one_bag {Y : N.P} (hs : ¬ Spc N Z Y) (h1 : sz N Y = 1) : ∃ x, x ∉ Z �
 /-- **What the parts pay in total.** -/
 lemma part_pay (Y : N.P) : ∑ B ∈ (big N).filter (fun B => Y ∈ B), pay N Z m B Y ≤
     (m - 1) * ((sz N Y : ℚ) - 2 + rr N Y) + cL N Y - cQ N Y + (m - 1) * dl N Z Y := by
-  have hm : (7 : ℚ) ≤ m := by exact_mod_cast h7
+  have hm : (6 : ℚ) ≤ m := by exact_mod_cast h7
   have hm1 : ((m - 1 : ℕ) : ℚ) = m - 1 := by rw [Nat.cast_sub (by omega)]; simp
   have hsz := sz_split N (Z := Z) Y
   have hpos := sz_pos N Y
