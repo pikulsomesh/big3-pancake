@@ -124,7 +124,9 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/SHORT_CHAINS.md`](lovasz/SHORT_CHAINS.md) allows such short relations too: for ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 there is a Hamilton cycle if |bc| is large against the number of common neighbours of two cosets of ⟨b, c⟩. Proved in Lean with nothing assumed ([`lovasz/lean/SmallTurns`](lovasz/lean/SmallTurns/README.md)).
 
-[`lovasz/ODD_OVERLAP.md`](lovasz/ODD_OVERLAP.md) extends ODD_ORDERS.md to the case where ⟨b, c⟩ ∩ a⟨b, c⟩a consists of powers of bc and has odd order, and removes a condition from CORE_LOOPS.md. Proved in Lean with nothing assumed ([`lovasz/lean/OddOverlap`](lovasz/lean/OddOverlap/README.md)).
+[`lovasz/MANY_NEIGHBOURS.md`](lovasz/MANY_NEIGHBOURS.md) removes the condition on common neighbours when ⟨b, c⟩ and a⟨b, c⟩a share only 1, some relation has 4 letters a but none has 3, and |bc| ≥ 10¹⁸. Proved in Lean with nothing assumed ([`lovasz/lean/ManyNeighbours`](lovasz/lean/ManyNeighbours/README.md)).
+
+[`lovasz/ODD_OVERLAP.md`](lovasz/ODD_OVERLAP.md) treats groups in which ⟨b, c⟩ and a⟨b, c⟩a overlap: the results of ODD_ORDERS.md and SHORT_CHAINS.md when the overlap consists of powers of bc and has odd order, and a result for overlaps that contain a reflection. It also removes a condition from CORE_LOOPS.md. Proved in Lean with nothing assumed ([`lovasz/lean/OddOverlap`](lovasz/lean/OddOverlap/README.md), [`lovasz/lean/Reflection`](lovasz/lean/Reflection/README.md)).
 
 [`lovasz/FACE_OVERLAP.md`](lovasz/FACE_OVERLAP.md) has partial results when ⟨b, c⟩ and a⟨b, c⟩a overlap, or when the face visits points several times, and lists which groups are left. Everything it marks as proved is proved in Lean with nothing assumed ([`lovasz/lean/FaceOverlap`](lovasz/lean/FaceOverlap/README.md)).
 

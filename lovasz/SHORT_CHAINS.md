@@ -58,7 +58,7 @@ The script `check_short_chains.py` tests these facts on all pairs (w, z) for p =
 
 For |bc| odd and D ∩ aDa = 1:
 
-- Two points with very many common neighbours. This does happen: for w = 0, z = 1 above, D ∩ aDa = 1 holds, and for p = 23, 43, 67 some two points have (m − 1)/2 common neighbours.
+- Two points with very many common neighbours, if there are 3-chains. Without 3-chains [MANY_NEIGHBOURS.md](MANY_NEIGHBOURS.md) settles m ≥ 10¹⁸.
 - Very large v without 3- and 4-chains, that is m below the bound of ODD_ORDERS.md.
 
 Exploding whole points, as in EXPLODE.md, cannot replace the chain. If this is done at any set E of points, the number of cycles is v − |E|(1 + m) modulo 2 (written argument, checked by a second AI session, not in Lean), so for m odd and v even it stays even.
