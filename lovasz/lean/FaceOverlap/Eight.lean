@@ -49,7 +49,10 @@ theorem theorem8 {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
     hk hu hcop hl (notMem_of_degree (by omega)) fun Z' hZ' hZc HQ => ?_
   obtain rfl : Z' = Z := by ext p; rw [hZ, hZ']
   rw [← hZc] at hv hl5 hs
-  exact theorem5 HQ h40 hv h1 hZ1 hl5 hs
+  refine theorem5 HQ h40 hv h1 hZ1 hl5 (hs.imp id fun h => ?_)
+  have h2 := Nat.mul_le_mul_right (unit (a : G ⧸ N) (Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}))
+    (phi0_ge (by omega : 4 ≤ (nbrs (a : G ⧸ N) (Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)})).ncard))
+  nlinarith
 
 end FaceOverlap
 

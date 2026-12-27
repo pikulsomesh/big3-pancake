@@ -135,6 +135,66 @@ theorem theorem3 (hd : 40 ≤ (nbrs a D).ncard) (hv : Even (Nat.card (G ⧸ D) +
 
 /-! ### The weak cut condition -/
 
+/-- The number `φ` of edges that leave a large set, exactly: `φ = k₀ (d + 1 - k₀)` with `k₀ = ⌈d/3⌉`. This is
+the least value of `i (d + 1 - i)` for `d/3 ≤ i ≤ 2(d - 1)/3`. -/
+def phi0 (d : ℕ) : ℕ := (d + 2) / 3 * (d + 1 - (d + 2) / 3)
+
+omit [Fintype G] H [Group G] in
+lemma phi0_ge {d : ℕ} (hd : 4 ≤ d) : 2 * (d * d) ≤ 9 * phi0 d := by
+  unfold phi0
+  obtain ⟨t, r, hr, rfl⟩ : ∃ t r, r < 3 ∧ d = 3 * t + r := ⟨d / 3, d % 3, Nat.mod_lt _ (by norm_num), by omega⟩
+  interval_cases r
+  · rw [show (3 * t + 0 + 2) / 3 = t by omega, show 3 * t + 0 + 1 - t = 2 * t + 1 by omega]; nlinarith
+  · rw [show (3 * t + 1 + 2) / 3 = t + 1 by omega, show 3 * t + 1 + 1 - (t + 1) = 2 * t + 1 by omega]; nlinarith
+  · rw [show (3 * t + 2 + 2) / 3 = t + 1 by omega, show 3 * t + 2 + 1 - (t + 1) = 2 * t + 2 by omega]; nlinarith
+
+omit [Fintype G] H [Group G] in
+lemma phi0_le {d i : ℕ} (h1 : d ≤ 3 * i) (h2 : 3 * i + 2 ≤ 2 * d) : phi0 d ≤ i * (d + 1 - i) := by
+  unfold phi0
+  obtain ⟨x, hx⟩ := Nat.exists_eq_add_of_le (show (d + 2) / 3 ≤ i by omega)
+  obtain ⟨y, hy⟩ := Nat.exists_eq_add_of_le (show i + (d + 2) / 3 ≤ d + 1 by omega)
+  generalize (d + 2) / 3 = k at *
+  rw [show d + 1 - k = i + y by omega, show d + 1 - i = k + y by omega, hx]
+  nlinarith
+
+/-- **Lemma 1''** with the exact `φ`. -/
+lemma cut_exact (hd : 4 ≤ (nbrs a D).ncard) (A : Finset (G ⧸ D)) (h1 : (nbrs a D).ncard ≤ 3 * A.card)
+    (h2 : (nbrs a D).ncard ≤ 3 * Aᶜ.card) :
+    phi0 (nbrs a D).ncard * unit a D ≤ 2 * Pts.cr a b D A := by
+  have hu := unit_mul (a := a) (D := D)
+  have hge := fun A => H.cr_ge (A := A)
+  set d := (nbrs a D).ncard with hdd
+  set w := unit a D with hw
+  suffices (phi0 d * w + 1) / 2 ≤ Pts.cr a b D A by omega
+  refine H.cut_general (k := (d + 2) / 3) (by omega) ?_ (fun B hB _ hB2 => ?_) A (by omega) (by
+    have h : (d + 2) / 3 ≤ Aᶜ.card := by omega
+    convert h)
+  · have h3 : phi0 d ≤ (d + 2) / 3 * d := Nat.mul_le_mul_left _ (by omega)
+    have h4 := Nat.mul_le_mul_right w h3
+    rw [mul_assoc, ← hu] at h4
+    have h5 : (d + 2) / 3 * (2 * (3 * Nat.card D)) = 2 * ((d + 2) / 3 * (3 * Nat.card D)) := by ring
+    omega
+  · have h3 := phi0_le (show d ≤ 3 * B.card by omega) (by omega)
+    have h4 := hge B
+    have h5 := Nat.mul_le_mul_right w h3
+    suffices phi0 d * w ≤ 2 * Pts.cr a b D B by omega
+    refine h5.trans ?_
+    generalize Pts.cr a b D B = C at *
+    obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le (show B.card ≤ d + 1 by omega)
+    rw [hj, Nat.add_sub_cancel_left]
+    have h6 : 0 < B.card := by omega
+    generalize B.card = i at *
+    refine Nat.le_of_mul_le_mul_right (c := d) ?_ (by omega)
+    obtain ⟨i, rfl⟩ : ∃ x, i = x + 1 := ⟨i - 1, by omega⟩
+    rw [Nat.add_sub_cancel] at h4
+    have h7 : (i + 1) * (2 * (3 * Nat.card D)) * d ≤
+        2 * C * d + (i + 1) * i * (2 * (3 * Nat.card D)) := by nlinarith
+    rw [hu] at h7
+    have h8 : d = i + j := by omega
+    have h9 : (i + 1) * (d * w) * d = (i + 1) * j * w * d + (i + 1) * i * (d * w) := by
+      nth_rewrite 2 [h8]; ring
+    omega
+
 /-- twice the crossing flags of a large set, in units -/
 lemma cr_large (hd : 40 ≤ (nbrs a D).ncard) (A : Finset (G ⧸ D)) (k1 : (nbrs a D).ncard ≤ 3 * A.card)
     (k2 : (nbrs a D).ncard ≤ 3 * Aᶜ.card) :
@@ -233,8 +293,7 @@ lemma crk_K {W : Finset V} (hW : Disjoint W (new Z ρ)) (w : ℚ) :
 
 /-- the weak cut condition from the size of `Z` or from the number of blocked triples -/
 lemma weak_cut (hd : 40 ≤ (nbrs a D).ncard) (hs : 3 * Z.card + 20 ≤ 2 * (nbrs a D).ncard ∨
-      90 * blocked a b D Z + 99 * (nbrs a D).ncard * unit a D ≤
-        10 * ((nbrs a D).ncard * (nbrs a D).ncard) * unit a D)
+      10 * blocked a b D Z + 11 * (nbrs a D).ncard * unit a D ≤ 5 * phi0 (nbrs a D).ncard * unit a D)
     (W : Finset V) (hW : Disjoint W (new Z ρ)) (k1 : 2 * ((nbrs a D).ncard / 2 : ℚ) ≤ 3 * W.card)
     (k2 : 2 * ((nbrs a D).ncard / 2 : ℚ) ≤ 3 * (W ∪ new Z ρ)ᶜ.card) :
     11 / 5 * ((nbrs a D).ncard / 2 : ℚ) ≤ K (trip a b D Z ρ) (1 / unit a D) W Wᶜ := by
@@ -277,9 +336,12 @@ lemma weak_cut (hd : 40 ≤ (nbrs a D).ncard) (hs : 3 * Z.card + 20 ≤ 2 * (nbr
     nlinarith
   · have l3 : (Pts.cr a b D (M.back W) : ℚ) ≤ crk a b D Z (M.back W) + blocked a b D Z := by
       exact_mod_cast crk_blocked H hb
-    have hs : (90 * blocked a b D Z + 99 * (nbrs a D).ncard * unit a D : ℚ) ≤
-        10 * ((nbrs a D).ncard * (nbrs a D).ncard) * unit a D := by exact_mod_cast hs
-    nlinarith
+    have hs : (10 * blocked a b D Z + 11 * (nbrs a D).ncard * unit a D : ℚ) ≤
+        5 * phi0 (nbrs a D).ncard * unit a D := by exact_mod_cast hs
+    have l4 : (phi0 (nbrs a D).ncard * unit a D : ℚ) ≤ 2 * Pts.cr a b D (M.back W) := by
+      exact_mod_cast cut_exact H (by omega) (M.back W) k1' (k2'.trans (Nat.mul_le_mul_left 3 (card_le_card
+        (compl_subset_compl.2 subset_union_left))))
+    linarith
 
 /-- Lemma C and the count for several sets give the conditions of Theorem 5. -/
 lemma toWeak (hd : 40 ≤ (nbrs a D).ncard) (hs : 6 * Z.card < 5 * (nbrs a D).ncard) :
@@ -416,16 +478,16 @@ lemma toWeak (hd : 40 ≤ (nbrs a D).ncard) (hs : 6 * Z.card < 5 * (nbrs a D).nc
 end
 
 /-- **Theorem 5** of `lovasz/FACE_OVERLAP.md`. As Theorem 3, but instead of (H2) the set `Z` has less than
-`5d/6` points, and at most `2d/3 - 6.6` points, or at most `d²/9 - 1.1 d` units of triples have exactly two
-points in `Z`. -/
+`5d/6` points, and at most `2d/3 - 6.6` points, or at most `φ/2 - 1.1 d` units of triples have exactly two
+points in `Z`, where `φ = k₀ (d + 1 - k₀)` and `k₀ = ⌈d/3⌉` (`phi0`). Since `φ ≥ 2d²/9` (`phi0_ge`), at most
+`d²/9 - 1.1 d` units are enough. -/
 theorem theorem5 [Fintype G] (H : Pts a b c D) (hd : 40 ≤ (nbrs a D).ncard)
     (hv : Even (Nat.card (G ⧸ D) + Z.card))
     (h1 : ∀ p ∉ Z, 2 * zeta a Z p + 8 ≤ (nbrs a D).ncard)
     (h3 : ∃ g, Kept a b D Z g ∧ ∃ q ∈ tri a b D g, q ∈ Z)
     (hs : 6 * Z.card < 5 * (nbrs a D).ncard)
     (hs' : 3 * Z.card + 20 ≤ 2 * (nbrs a D).ncard ∨
-      90 * blocked a b D Z + 99 * (nbrs a D).ncard * unit a D ≤
-        10 * ((nbrs a D).ncard * (nbrs a D).ncard) * unit a D) :
+      10 * blocked a b D Z + 11 * (nbrs a D).ncard * unit a D ≤ 5 * phi0 (nbrs a D).ncard * unit a D) :
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + Z.card = Nat.card (G ⧸ D) := by
   have hZ := Z_nonempty h3
   have M := merge_proj (D := D) hZ

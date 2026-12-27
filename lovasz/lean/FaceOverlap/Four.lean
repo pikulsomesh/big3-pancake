@@ -122,6 +122,52 @@ lemma alt_of_kept (H : Pts a b c (Subgroup.closure {b, c})) (hZ : IsFace a c (Su
   · rw [H.aa, H.pb] at p2; exact h2 ⟨p2, p1⟩
   · rw [H.pb] at p1; rw [← H.aba, H.aa, H.pb] at p2; exact h3 ⟨p2, p1⟩
 
+/-- **Theorems 3 and 4** of `lovasz/FACE_OVERLAP.md`, the forest, for the face `⟨a, c⟩`. Replace the points of
+the face by the `g` cycles that it leaves (`trip`). If (H1) with the bound `m`, (H2) and (H3) hold, `|U| + g` is odd,
+where `U` is the set of the other points, and `g = 1` or there are enough triples with exactly one point in `Z`,
+then some `(|U| + g - 1)/2` unblocked triples join all points and cycles, so they form a tree. -/
+theorem forest_of_conditions [Fintype (Pt a b c (gadget a c))] (R : Rep0 a b c u)
+    (hZ : IsFace a c (Subgroup.closure {b, c}) Z) (H : Pts a b c (Subgroup.closure {b, c}))
+    (hd : 40 ≤ (nbrs a (Subgroup.closure {b, c})).ncard) {m : ℚ} (hm0 : 0 ≤ m)
+    (hm : m ≤ (nbrs a (Subgroup.closure {b, c})).ncard / 2 - 4) (h1 : ∀ p ∉ Z, (zeta a Z p : ℚ) ≤ m)
+    (h2 : ∀ W : Finset (G ⧸ Subgroup.closure ({b, c} : Set G)), Disjoint W Z →
+      (nbrs a (Subgroup.closure {b, c})).ncard ≤ 3 * W.card →
+      (nbrs a (Subgroup.closure {b, c})).ncard ≤ 3 * (W ∪ Z)ᶜ.card →
+      11 * (nbrs a (Subgroup.closure {b, c})).ncard * unit a (Subgroup.closure {b, c}) ≤
+        10 * meets a b (Subgroup.closure {b, c}) W (W ∪ Z)ᶜ)
+    (h3 : ∃ g, Kept a b (Subgroup.closure {b, c}) Z g ∧ ∃ q ∈ tri a b (Subgroup.closure {b, c}) g, q ∈ Z)
+    (g : ℕ) (hg : Int.gcd (orderOf (a * c)) (u - 1) = g) (z n : ℚ)
+    (hz : z = single a b (Subgroup.closure {b, c}) Z / unit a (Subgroup.closure {b, c}))
+    (hn : n = (nbrs a (Subgroup.closure {b, c})).ncard / 2)
+    (hgz : g = 1 ∨ g * n ≤ z ∧ 2 * n ^ 2 * g ≤ (g - 1) * (n - m) * z ∧ 4 * n ≤ z)
+    (hodd : Odd (Zᶜ.card + g)) :
+    ∃ S : Finset {g : G // Kept a b (Subgroup.closure ({b, c} : Set G)) Z g},
+      (∀ x y, joinS (trip a b (Subgroup.closure ({b, c} : Set G)) Z (cyc a b c)) (S : Set _) x y) ∧
+        2 * S.card + 1 = Zᶜ.card + g := by
+  subst hz hn
+  have M := merge_cyc R hZ
+  have hP : (new Z (cyc a b c)).card = g := by rw [← hg]; exact R.card_cycles (mem_new_cyc R hZ)
+  have hV := card_new M
+  rw [hP, Nat.card_eq_fintype_card, ← card_add_card_compl Z] at hV
+  have hV : Fintype.card (Pt a b c (gadget a c)) = Zᶜ.card + g := by omega
+  rw [← hV] at hodd ⊢
+  have hcut := strong_cut H M h2
+  have hS := toSys H M hd hm0 hm h1 (fun W hW k1 k2 => (hcut W hW k1 k2).trans (by
+    refine K_mono ?_ subset_rfl (compl_subset_compl.2 subset_union_left)
+    have : (0 : ℚ) < unit a (Subgroup.closure ({b, c} : Set G)) := by
+      exact_mod_cast unit_pos (a := a) (D := Subgroup.closure ({b, c} : Set G))
+    positivity)) h3
+  exact forest_or (M.trip_card H) hodd fun N =>
+    no_normal hS (by
+      rw [hP]
+      refine hgz.imp id fun ⟨k1, k2, k3⟩ => ?_
+      have e : Z0 (trip a b (Subgroup.closure ({b, c} : Set G)) Z (cyc a b c))
+          (1 / unit a (Subgroup.closure ({b, c} : Set G))) (new Z (cyc a b c)) =
+          single a b (Subgroup.closure {b, c}) Z / unit a (Subgroup.closure {b, c}) := by
+        rw [Z0_eq M]; ring
+      refine equal_of hS (fun i hi k hk => alike R hZ H.gen hi hk) ?_ ?_ ?_ <;> rw [e] <;> try rw [hP]
+      exacts [k1, k2, k3]) hcut N
+
 /-- **Theorems 3 and 4** of `lovasz/FACE_OVERLAP.md` for the face `⟨a, c⟩`. `K = ⟨ac⟩ ∩ ⟨bc⟩` has `k`
 elements, `(bc)^(m/k) = (ac)^u`, and no power of `ac` is of the form `(bc)^j c`. Let `Z` be the set of points
 of the face, and let `d ≥ 40` be the number of neighbours of a point. If (H1) with the bound `m`, (H2) and
@@ -143,38 +189,26 @@ theorem hamilton_of_conditions [DecidableEq G] (R : Rep0 a b c u)
     (hn : n = (nbrs a (Subgroup.closure {b, c})).ncard / 2)
     (hgz : g = 1 ∨ g * n ≤ z ∧ 2 * n ^ 2 * g ≤ (g - 1) * (n - m) * z ∧ 4 * n ≤ z) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  subst hz hn
   have : Fintype (Pt a b c (gadget a c)) := Fintype.ofFinite _
   have M := merge_cyc R hZ
   have hP : (new Z (cyc a b c)).card = g := by rw [← hg]; exact R.card_cycles (mem_new_cyc R hZ)
-  have hV := card_new M
-  rw [hP] at hV
+  have hV := card_add_card_compl Z
+  rw [← Nat.card_eq_fintype_card] at hV
   have hZc := R.card_pts hZ
   have hpar := R.parity hl
   rw [hg, ← hZc, Nat.mul_div_cancel _ Rep0.kpos] at hpar
-  have hodd : Odd (Fintype.card (Pt a b c (gadget a c))) := by
+  have hodd : Odd (Zᶜ.card + g) := by
     obtain ⟨x, hx⟩ := hv
     obtain ⟨y, hy⟩ := hpar
     by_contra h
     rw [Nat.not_odd_iff_even] at h
     obtain ⟨t, ht⟩ := h
     omega
-  have hcut := strong_cut H M h2
-  have hS := toSys H M hd hm0 hm h1 (fun W hW k1 k2 => (hcut W hW k1 k2).trans (by
-    refine K_mono ?_ subset_rfl (compl_subset_compl.2 subset_union_left)
-    have : (0 : ℚ) < unit a (Subgroup.closure ({b, c} : Set G)) := by
-      exact_mod_cast unit_pos (a := a) (D := Subgroup.closure ({b, c} : Set G))
-    positivity)) h3
-  obtain ⟨S, hS1, hS2⟩ := forest_or (M.trip_card H) hodd fun N =>
-    no_normal hS (by
-      rw [hP]
-      refine hgz.imp id fun ⟨k1, k2, k3⟩ => ?_
-      have e : Z0 (trip a b (Subgroup.closure ({b, c} : Set G)) Z (cyc a b c))
-          (1 / unit a (Subgroup.closure ({b, c} : Set G))) (new Z (cyc a b c)) =
-          single a b (Subgroup.closure {b, c}) Z / unit a (Subgroup.closure {b, c}) := by
-        rw [Z0_eq M]; ring
-      refine equal_of hS (fun i hi k hk => alike R hZ H.gen hi hk) ?_ ?_ ?_ <;> rw [e] <;> try rw [hP]
-      exacts [k1, k2, k3]) hcut N
+  obtain ⟨S, hS1, hS2⟩ := forest_of_conditions R hZ H hd hm0 hm h1 h2 h3 g hg z n hz hn hgz hodd
+  have hS2 : 2 * S.card + 1 = Fintype.card (Pt a b c (gadget a c)) := by
+    have h := card_new M
+    rw [hP] at h
+    omega
   obtain ⟨hv', -, -⟩ := gadget_edges R.I
   obtain ⟨col, hc1, -, hc2⟩ := switch_tree R.I H.braid hv'
     (fun t : {g : G // Kept a b (Subgroup.closure ({b, c} : Set G)) Z g} => t.1) (fun _ => a) (fun _ => b)
