@@ -7,7 +7,7 @@ namespace FaceCycles
 open Finset HardCase
 open Classical
 
-/-- A failure of the parity formula: a partition of the points with the set `S` in one part `o`, and blocks of
+/-- A normal form of the parity formula, without its count: a partition of the points with the set `S` in one part `o`, and blocks of
 parts. -/
 structure Bad {V : Type*} [Fintype V] {d : ℕ} (U : Umb V d) (S : Finset V) (P : Type*) [Fintype P] where
   π : V → P
@@ -17,11 +17,13 @@ structure Bad {V : Type*} [Fintype V] {d : ℕ} (U : Umb V d) (S : Finset V) (P 
   𝓑 : Finset (Finset P)
   cover : ∀ {x y z}, U.L x y z → π x ≠ π y → ∃ B ∈ 𝓑, π x ∈ B ∧ π y ∈ B ∧ π z ∈ B
   inter : ∀ {B C}, B ∈ 𝓑 → C ∈ 𝓑 → ∀ {X Y}, X ≠ Y → X ∈ B → Y ∈ B → X ∈ C → Y ∈ C → B = C
-  count : Fintype.card V + 4 + ∑ B ∈ 𝓑, wt B.card ≤ 2 * Fintype.card P + S.card
 
 namespace Bad
 variable {V : Type*} [Fintype V] {d : ℕ} {U : Umb V d} {S : Finset V} {P : Type*} [Fintype P] (N : Bad U S P)
 open Umb
+
+/-- the count: `e = 4` for a failure when `S` is merged to one point -/
+def Cnt (e : ℕ) : Prop := Fintype.card V + e + ∑ B ∈ N.𝓑, wt B.card ≤ 2 * Fintype.card P + S.card
 
 /-- the size of a part -/
 noncomputable def sz (X : P) : ℕ := (univ.filter fun v => N.π v = X).card
@@ -166,6 +168,15 @@ noncomputable def ch0 (w x : V) : ℕ := ((N.pr x).filter fun p => p.1 = w).card
 
 lemma mem_pr {x : V} {p : V × V} : p ∈ N.pr x ↔ U.L x p.1 p.2 ∧ N.Sg p.1 ∧ N.π p.2 = N.π x := by simp [pr]
 
+lemma prB_disj {x : V} {B C : Finset P} (hB : B ∈ N.𝓑) (hC : C ∈ N.𝓑) (hne : B ≠ C) : Disjoint (N.prB B x) (N.prB C x) := by
+  refine disjoint_left.2 fun p h h' => hne ?_
+  obtain ⟨h1, h2, h3⟩ := mem_filter.1 h
+  obtain ⟨-, h4, h5⟩ := mem_filter.1 h'
+  obtain ⟨a1, a2, -⟩ := mem_pr.1 h1
+  by_cases hb : N.β p.1 = 1
+  · exact beta_one hb hB hC h2 h4
+  · exact N.inter hB hC (fun e => U.ne a1 (sg_eq a2 e)) (h3.resolve_left hb) (act_B h2) (h5.resolve_left hb) (act_B h4)
+
 /-- **Every pair and every umbrella belongs to at most one item.** -/
 lemma ch_sum (x : V) : ∑ B ∈ N.𝓑, N.ch B x + ∑ w ∈ univ.filter (fun w => N.β w = 0), N.ch0 w x ≤
     (N.pr x).card + 2 * (N.en x).card := by
@@ -196,14 +207,7 @@ lemma ch_sum (x : V) : ∑ B ∈ N.𝓑, N.ch B x + ∑ w ∈ univ.filter (fun w
       omega
     · intro w _ w' _ hne
       exact disjoint_left.2 fun p h h' => hne ((mem_filter.1 h).2.symm.trans (mem_filter.1 h').2)
-    · intro B hB C hC hne
-      refine disjoint_left.2 fun p h h' => hne ?_
-      obtain ⟨h1, h2, h3⟩ := mem_filter.1 h
-      obtain ⟨-, h4, h5⟩ := mem_filter.1 h'
-      obtain ⟨a1, a2, -⟩ := mem_pr.1 h1
-      by_cases hb : N.β p.1 = 1
-      · exact beta_one hb hB hC h2 h4
-      · exact N.inter hB hC (fun e => U.ne a1 (sg_eq a2 e)) (h3.resolve_left hb) (act_B h2) (h5.resolve_left hb) (act_B h4)
+    · exact fun B hB C hC hne => prB_disj hB hC hne
   omega
 
 /-! ### What a point pays -/
