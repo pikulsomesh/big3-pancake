@@ -911,12 +911,25 @@ structure LoopF (a b c : G) (D : Subgroup G) : Prop where
     ∀ x ∈ Subgroup.closure {a, c}, (g : G ⧸ D) ∈ loopPoints a b c D →
       ((g * x : G) : G ⧸ D) ∈ loopPoints a b c D → x = 1 ∨ x = c
 
-lemma Loop.flat [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c})
+/-- The same with the last condition only for the points `xᵢ`. -/
+structure LoopFX (a b c : G) (D : Subgroup G) : Prop where
+  face : ∀ i : ℕ, ∀ x ∈ Subgroup.closure {a, c},
+    ((turn a b c ^ i * x : G) : G ⧸ D) ∈ loopPoints a b c D →
+      x = 1 ∨ x = c ∨ x = a ∨ x = a * c ∨ x = c * a ∨ x = c * a * c
+  edge : ∀ i : ℕ, ∀ x ∈ Subgroup.closure {a, c},
+    ((turn a b c ^ i * b * x : G) : G ⧸ D) ∈ loopPoints a b c D →
+      x = 1 ∨ x = c ∨ x = a ∨ x = a * c
+  other : ∀ g, (∃ i : ℕ, (turn a b c ^ i)⁻¹ * g ∈ D) → (∀ i : ℕ, (turn a b c ^ i)⁻¹ * g ∉ Subgroup.closure {a, c}) →
+    (∀ i : ℕ, (turn a b c ^ i * b)⁻¹ * g ∉ Subgroup.closure {a, c}) →
+    ∀ x ∈ Subgroup.closure {a, c}, (g : G ⧸ D) ∈ loopPoints a b c D →
+      ((g * x : G) : G ⧸ D) ∈ loopPoints a b c D → x = 1 ∨ x = c
+
+lemma Loop.flatX [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c})
     (h2k : (loopPoints a b c D).ncard = 2 * orderOf (turn a b c))
     (hring : ∀ g, (∃ p ∈ tri a b D g, ∃ q ∈ tri a b D g, p ≠ q ∧
         p ∈ loopPoints a b c D ∧ q ∈ loopPoints a b c D) →
       ∃ i : ℕ, (turn a b c ^ i)⁻¹ * g ∈ Subgroup.closure {a, b})
-    (hF : LoopF a b c D) (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c D) : Flat a b c χ D Z := by
+    (hF : LoopFX a b c D) (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c D) : FlatX a b c χ D Z := by
   subst hD
   have hn : ∀ τ ∈ Subgroup.zpowers (turn a b c), ∃ i : ℕ, τ = turn a b c ^ i := fun τ hτ => by
     obtain ⟨i, hi⟩ := (mem_powers_iff_mem_zpowers (x := turn a b c)).2 hτ
@@ -929,13 +942,7 @@ lemma Loop.flat [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c}
   have hb : b ∈ Subgroup.closure ({b, c} : Set G) := Subgroup.subset_closure (by simp)
   have hc : c ∈ Subgroup.closure ({b, c} : Set G) := Subgroup.subset_closure (by simp)
   have ha : a⁻¹ = a := L.toPar.ia
-  have f3 : ∀ g, (∀ τ ∈ Subgroup.zpowers (turn a b c), τ⁻¹ * g ∉ Subgroup.closure {a, c}) →
-      (∀ τ ∈ Subgroup.zpowers (turn a b c), (τ * b)⁻¹ * g ∉ Subgroup.closure {a, c}) →
-      ∀ x ∈ Subgroup.closure {a, c}, (g : G ⧸ Subgroup.closure {b, c}) ∈ Z →
-        ((g * x : G) : G ⧸ Subgroup.closure {b, c}) ∈ Z → x = 1 ∨ x = c := by
-    intro g h1 h2 x hx h3 h4
-    exact hF.other g (fun i => h1 _ (hp i)) (fun i => h2 _ (hp i)) x hx ((hZ _).1 h3) ((hZ _).1 h4)
-  refine ⟨⟨L.toPar, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun g _ => f3 g⟩, f3⟩
+  refine ⟨L.toPar, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro τ hτ h
     obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.1 hτ
     refine orderOf_dvd_iff_zpow_eq_one.1 (Loop.dvd_of_distinct h2k false n ?_)
@@ -974,6 +981,21 @@ lemma Loop.flat [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c}
   · intro τ hτ x hx h
     obtain ⟨i, rfl⟩ := hn τ hτ
     exact hF.edge i x hx ((hZ _).1 h)
+  · rintro g ⟨τ, hτ, h⟩ h1 h2 x hx h3 h4
+    obtain ⟨i, rfl⟩ := hn τ hτ
+    exact hF.other g ⟨i, h⟩ (fun i => h1 _ (hp i)) (fun i => h2 _ (hp i)) x hx ((hZ _).1 h3) ((hZ _).1 h4)
+
+lemma Loop.flat [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c})
+    (h2k : (loopPoints a b c D).ncard = 2 * orderOf (turn a b c))
+    (hring : ∀ g, (∃ p ∈ tri a b D g, ∃ q ∈ tri a b D g, p ≠ q ∧
+        p ∈ loopPoints a b c D ∧ q ∈ loopPoints a b c D) →
+      ∃ i : ℕ, (turn a b c ^ i)⁻¹ * g ∈ Subgroup.closure {a, b})
+    (hF : LoopF a b c D) (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c D) : Flat a b c χ D Z := by
+  have hp : ∀ i : ℕ, turn a b c ^ i ∈ Subgroup.zpowers (turn a b c) := fun i =>
+    Subgroup.pow_mem _ (Subgroup.mem_zpowers _) i
+  refine ⟨L.flatX hD h2k hring ⟨hF.face, hF.edge, fun g _ => hF.other g⟩ hZ, ?_⟩
+  intro g h1 h2 x hx h3 h4
+  exact hF.other g (fun i => h1 _ (hp i)) (fun i => h2 _ (hp i)) x hx ((hZ _).1 h3) ((hZ _).1 h4)
 
 lemma Loop.orders [Finite G] (L : Loop a b c χ) (H : Flat a b c χ D Z)
     (hk : 3 ≤ orderOf (turn a b c)) (hmo : Odd (orderOf (b * c))) :
