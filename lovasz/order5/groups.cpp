@@ -1,0 +1,29 @@
+// groups.cpp: ./groups out/cycles.txt seconds < in/finite.in  (name|relators). For each finite group: all its quotients in which |ac|=|bc|=5,
+// D n aDa = 1 and the Cayley graph is bipartite (normal closures of single elements, repeatedly), each once, with a Hamilton cycle found by
+// local search. cycles.txt has 4 lines for each: name, relators besides (ab)3,(ac)5,(bc)5, order, the cycle as a word.
+#include "tc.h"
+int l=5,m=5;vector<W> Dn;typedef vector<array<int,3>> TB;W rd(string t){W w;for(char c:t)w.push_back(c-'a');return w;}
+int tr(const TB&t,int x,const W&w){for(int g:w)x=t[x][g];return x;}
+bool qual(const TB&t){int N=t.size();for(int j=1;j<=l;j++)if((tr(t,0,pw({0,2},j))==0)!=(j==l))return false;for(int j=1;j<=m;j++)if((tr(t,0,pw({1,2},j))==0)!=(j==m))return false;
+ vector<int>p(N,-1),q{0};p[0]=0;for(size_t i=0;i<q.size();i++)for(int y:t[q[i]]){if(p[y]<0){p[y]=!p[q[i]];q.push_back(y);}else if(p[y]==p[q[i]])return false;}
+ set<int> d;for(auto&w:Dn)d.insert(tr(t,0,w));for(auto&y:Dn)if(!y.empty()&&d.count(tr(t,0,cat(cat({0},y),{0}))))return false;return true;}
+set<string> seen;string sig(const TB&t){ // canonical: BFS relabelled table
+ int N=t.size();vector<int> id(N,-1),q{0};id[0]=0;string s;for(size_t i=0;i<q.size();i++)for(int y:t[q[i]]){if(id[y]<0){id[y]=q.size();q.push_back(y);}s.append((char*)&id[y],4);}return s;}
+int cntq=0;ofstream out;
+string rels(const vector<W>&R){string s;for(size_t i=3;i<R.size();i++)s+=(i>3?";":"")+str(R[i]);return s;}
+bool ham(const TB&t,string nm,string rl,int secs){int N=t.size();mt19937 rg(1);auto t0=chrono::steady_clock::now();
+ for(int att=0;;att++){vector<char>M(N,0);vector<int>cy(N);auto cyc=[&](){fill(cy.begin(),cy.end(),-1);int c=0;for(int i=0;i<N;i++)if(cy[i]<0){int x=i,e=-1;do{cy[x]=c;int g=0;while(g==M[x]||g==e)g++;x=t[x][g];e=g;}while(x!=i);c++;}return c;};int best=cyc();vector<int> on(N,0);int st=0;
+  long lim=2000000;for(long it=0;best>1&&it<lim;it++){if(it%256==0&&chrono::duration<double>(chrono::steady_clock::now()-t0).count()>secs)return false;
+   int g=rg()%N;vector<int> f;st++;int x=g;bool ok=false;int L=3+rg()%12; if(rg()%2==0){int y=t[g][M[g]];int h=(M[g]+1+rg()%2)%3; /* hexagon-like: repeat pattern */ int A=M[g];x=g;ok=true;for(int i=0;i<3;i++){if(M[x]!=A){ok=false;break;}f.push_back(x);x=t[x][A];f.push_back(x);x=t[x][h];}if(x!=g)ok=false;(void)y;}
+   else{for(int i=0;i<L;i++){if(on[x]==st)break;int y=t[x][M[x]];if(on[y]==st)break;on[x]=on[y]=st;f.push_back(x);f.push_back(y);int h=(M[y]+1+rg()%2)%3;for(int q=0;q<2;q++){if(t[y][h]==g){ok=true;break;}h=3-M[y]-h;}if(ok)break;x=t[y][h];}}
+   if(!ok)continue;int k=f.size();vector<char> old(k);for(int i=0;i<k;i++)old[i]=M[f[i]];
+   {set<int>cs;for(int z:f)cs.insert(cy[z]);if(cs.size()==1&&rg()%50)continue;}
+   for(int i=1;i<k;i+=2){int a=f[i],b=f[(i+1)%k];int h=0;while(h<3&&(h==old[i]||t[a][h]!=b))h++;if(h==3){for(int j=0;j<k;j++)M[f[j]]=old[j];ok=false;break;}M[a]=M[b]=h;}
+   if(!ok)continue;int c=cyc();if(c<=best+(rg()%3000==0?1:0))best=c;else{for(int j=0;j<k;j++)M[f[j]]=old[j];cyc();}}
+  if(best==1){string h;int x=0,e=-1;do{int g=0;while(g==M[x]||g==e)g++;h+="abc"[g];x=t[x][g];e=g;}while(x);
+   // independent walk
+   vector<char> v(N,0);x=0;bool good=h.size()==(size_t)N;for(char c:h){if(v[x])good=false;v[x]=1;x=t[x][c-'a'];}good&=x==0;out<<nm<<"\n"<<rl<<"\n"<<N<<"\n"<<h<<"\n";out.flush();return good;}}}
+void rec(const vector<W>&R,string nm,int secs){TC T;int N=T.run(R,{},4000000);if(N<0){printf("%s NOT FINITE\n",nm.c_str());return;}TB t=T.t;if(!qual(t))return;if(!seen.insert(sig(t)).second)return;cntq++;bool h=ham(t,nm,rels(R),secs);printf("%s order %d v=%d qualifies, Hamilton cycle %s\n",nm.c_str(),N,N/10,h?"FOUND+walked":"not found");fflush(stdout);
+ vector<W>w(N);vector<char>s(N,0);vector<int>q{0};s[0]=1;for(size_t i=0;i<q.size();i++)for(int k=0;k<3;k++){int y=t[q[i]][k];if(!s[y]){s[y]=1;w[y]=w[q[i]];w[y].push_back(k);q.push_back(y);}}
+ size_t mx=N/110;vector<char>dn(N,0);dn[0]=1;for(int y:q)if(!dn[y]){vector<int>c{y};dn[y]=1;for(size_t i=0;i<c.size();i++)for(int k=0;k<3;k++){int z=t[tr(t,t[0][k],w[c[i]])][k];if(!dn[z]){dn[z]=1;c.push_back(z);}}if(c.size()>=mx)continue;auto R2=R;R2.push_back(w[y]);rec(R2,nm+" + "+str(w[y]),secs);}}
+int main(int n,char**v){Dn=dih(m);out.open(v[1]);int secs=atoi(v[2]);string ln;while(getline(cin,ln)){auto b=ln.find('|');auto R=base(l,m);stringstream ss(ln.substr(b+1));string t;while(getline(ss,t,';'))R.push_back(rd(t));rec(R,ln.substr(0,b),secs);printf("done %s\n",ln.substr(0,b).c_str());fflush(stdout);}printf("# %d marked groups\n",cntq);}

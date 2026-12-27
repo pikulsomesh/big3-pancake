@@ -1,0 +1,32 @@
+T2: 16 relations, same list: True, trivial in the triangle group: 0
+T3: 60 relations, same list: True, trivial in the triangle group: 0
+T4: 314 relations, same list: True, trivial in the triangle group: 0
+W: 304 elements, 104 orbits; the list has one word for each orbit: True; bcbcbacacbcb and bcbacacabcbc in one orbit: True
+T2: first program # excl: 16 | second # excl: 16
+   same verdict for every line
+T3: first program # excl: 56 fini: 1 open: 3 | second # excl: 56 fini: 1 open: 3
+   same verdict for every line
+T4: first program # excl: 292 fini: 12 open: 10 | second # excl: 292 fini: 12 open: 10
+   same verdict for every line
+W: first program # excl: 88 fini: 12 open: 4 | second # excl: 88 fini: 12 open: 4
+   same verdict for every line
+same: first program # excl: 90 fini: 11 open: 4 | second # excl: 90 fini: 11 open: 4
+   same verdict for every line
+cross: first program # excl: 16 fini: 1 | second # excl: 16 fini: 1
+   same verdict for every line
+W12_prove: 5 and 5 of 5 proved
+W12_finite: first program # fini: 2 | second # fini: 2
+   same verdict for every line
+W12_order: 2 and 2 of 2 proved
+W12_collapse: first program # excl: 40 | second # excl: 40
+   same verdict for every line
+W3_prove: 2 and 2 of 2 proved
+W3_points: first program # excl: 20 | second # excl: 20
+   same verdict for every line
+37 finite groups; 18 sets of T relations; open pairs: [['T4:abcbabcbabcbabcb', 'T4:abcbcbabcbcbabcbcbabcbcb'], ['T4:abcbabcbabcbabcb', 'T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb'], ['T4:abcbcbabcbcbabcbcbabcbcb', 'T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb'], ['T4:abcbabcbcbcbcbabcbabcbcbcbcb', 'W:abcbacabca']]
+# 26 marked groups
+26 qualifying marked groups found, orders [240, 600, 600, 720, 810, 1200, 1320, 1320, 1320, 1320, 1920, 1920, 1920, 1920, 2160, 2430, 2430, 2430, 2430, 2640, 3840, 3840, 3840, 6600, 7290, 13200]
+26 Hamilton cycles walked and correct; the two lists of groups are equal
+18
+of 18 sets of T relations: no violating set
+ALL DONE

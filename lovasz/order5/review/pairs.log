@@ -1,0 +1,66 @@
+#I  grape package is not available. Check that the name is correct
+#I  and it is present in one of the GAP root directories (see '??RootPaths')
+single FINITE 240 true T3:abcbacbcbabcbc
+single FINITE 600 true T4:abcabcbabcabcb
+single FINITE 2430 true T4:abcabcbacbac
+single FINITE 240 true T4:abcabcbcacabcb
+single FINITE 1320 true T4:abcacbabcbcacbcb
+single FINITE 1200 true T4:abcacbcabcacbc
+single FINITE 1320 true T4:abcacbcacbabcbcb
+single FINITE 2640 true T4:abcacbcbabcbcacb
+single FINITE 600 true T4:abcbabcbcabcbabcbc
+single FINITE 2430 true T4:abcbcabcbcbacbcbacbc
+single FINITE 1200 true T4:abcbcacbcabcbcacbc
+single FINITE 1320 true T4:abcbcbacabcbcbac
+single FINITE 240 true T4:abcbcbacbcacacbc
+single FINITE 1200 true W:cbcbcacbcbccbcbcacbcbc
+single FINITE 1200 true W:cabcbcacbcabcbcacb
+single FINITE 600 true W:cacbcbacacbcacbcbacacb
+single FINITE 600 true W:cabcabacbcabcabacb
+single FINITE 1200 true W:cacbcacbccacbcacbc
+single FINITE 1200 true W:cabcbcacabccabcbcacabc
+single FINITE 600 true W:cacbcbacacabccacbcbacacabc
+single FINITE 600 true W:cacbcacabcbcacbcacabcb
+single FINITE 600 true W:cacabacbccacabacbc
+single FINITE 600 true W:cabcbcacabcbccabcbcacabcbc
+single FINITE 13200 true W:cabcbcabacbcacabcbcabacbca
+single FINITE 13200 true W:cacbcbacacbcbcacacbcbacacbcbca
+single excluded/finite/open [ 0, 25, 0 ]
+pairs FINITE 3840 true T3:abcbabcbabcb&T4:acbcacbcacbcacbc
+pairs FINITE 3840 true T3:abcbcbabcbcbabcbcb&T4:abcbabcbabcbabcb
+pairs FINITE 720 true T3:acbcacbcacbc&T4:abcabcabcabc
+pairs FINITE 2160 true T3:acbcacbcacbc&T4:abcbabcbabcbabcb
+pairs FINITE 1320 true T3:acbcacbcacbc&T4:abcbabcbcbabcbabcbcb
+pairs FINITE 2160 true T3:acbcacbcacbc&T4:abcbcbabcbcbabcbcbabcbcb
+pairs FINITE 720 true T4:abcabcabcabc&T4:abcbabcbabcbabcb
+pairs FINITE 720 true T4:abcabcabcabc&T4:abcbcbabcbcbabcbcbabcbcb
+pairs OPEN T4:abcbabcbabcbabcb&T4:abcbcbabcbcbabcbcbabcbcb
+pairs FINITE 1920 true T4:abcbabcbabcbabcb&T4:abcbcbacbcabcbcbacbc
+pairs OPEN T4:abcbabcbabcbabcb&T4:acbcacbcacbcacbc
+pairs FINITE 1920 true T4:abcbacabcbac&T4:acbcacbcacbcacbc
+pairs OPEN T4:abcbacabcbac&W3:cabcbacabcacabcbacabca
+pairs OPEN T4:abcbcbabcbcbabcbcbabcbcb&T4:acbcacbcacbcacbc
+pairs FINITE 3840 true T4:acbcacbcacbcacbc&W3:cabcbacabcacabcbacabca
+pairs excluded/finite/open [ 90, 11, 4 ]
+cross FINITE 7290 true W4&swW4
+cross excluded/finite/open [ 16, 1, 0 ]
+W3pts excluded/finite/open [ 20, 0, 0 ]
+Syntax warning: Unbound global variable in r2.g:19
+  for n in [0..Order(ev(t,G))-1] do z:=ev(q[2],G)*ev(t,G)^-n; N:=NormalClosure\
+(K,Group(z)); f:=NaturalHomomorphismByNormalSubgroup(K,N); Print(" ",n,":",qua\
+l(List(G,y->Image(f,y)))); od; Print("\n"); fi; od;
+                                                                              \
+                                                                              \
+                  ^
+W1 order 19200 |t| 20
+Error, no method found! For debugging hints type ?Recovery from NoMethodFound
+Error, no 1st choice method found for `GroupByGenerators' on 2 arguments at /usr/share/gap/lib/methsel2.g:249 called from
+GroupByGenerators( arg[1], arg[2] ) at /usr/share/gap/lib/grp.gi:4767 called from
+Group( g, () ) at g.g:9 called from
+qual( List( G, function ( y )
+        return Image( f, y );
+    end ) ) at r2.g:19 called from
+<function "unknown">( <arguments> )
+ called from read-eval loop at r2.g:19
+type 'quit;' to quit to outer loop
+[1m[34m[0m[31m

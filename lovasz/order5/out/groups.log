@@ -1,0 +1,64 @@
+T3:abcbabcbcbcabcbc order 240 v=24 qualifies, Hamilton cycle FOUND+walked
+done T3:abcbabcbcbcabcbc
+T4:abcabcbabcabcb order 600 v=60 qualifies, Hamilton cycle FOUND+walked
+done T4:abcabcbabcabcb
+done T4:abcabcbcabcbcbcbcbabcb
+done T4:abcbabcbcabcbabcbc
+T4:abcabcbcbcbabcbcbcbcabcbcb order 1320 v=132 qualifies, Hamilton cycle FOUND+walked
+done T4:abcabcbcbcbabcbcbcbcabcbcb
+T4:abcabcbcbcbcabcbcabcbcbc order 1320 v=132 qualifies, Hamilton cycle FOUND+walked
+done T4:abcabcbcbcbcabcbcabcbcbc
+T4:abcabcbcbcbabcabcbcbcb order 1200 v=120 qualifies, Hamilton cycle FOUND+walked
+T4:abcabcbcbcbabcabcbcbcb + abcbacabcbac order 600 v=60 qualifies, Hamilton cycle FOUND+walked
+done T4:abcabcbcbcbabcabcbcbcb
+done T4:abcbcabcbcbcbabcbcabcbcbcb
+T4:abcbcabcbcbabcbcbcabcbcbcb order 2430 v=243 qualifies, Hamilton cycle FOUND+walked
+T4:abcbcabcbcbabcbcbcabcbcbcb + abcabcbacbac order 810 v=81 qualifies, Hamilton cycle FOUND+walked
+done T4:abcbcabcbcbabcbcbcabcbcbcb
+done T4:abcbcbabcbcbcbabcbcbcbcbabcbcbcb
+T4:abcabcbcbcabcbcabcbcbcbc order 2640 v=264 qualifies, Hamilton cycle FOUND+walked
+T4:abcabcbcbcabcbcabcbcbcbc + abcbacacabcbacac order 1320 v=132 qualifies, Hamilton cycle FOUND+walked
+done T4:abcabcbcbcabcbcabcbcbcbc
+done T4:abcbcbabcbcbcbcbabcbcbabcbcbcbcb
+T4:abcabcbabcbcbcbcabcbcbcbcb order 2430 v=243 qualifies, Hamilton cycle FOUND+walked
+done T4:abcabcbabcbcbcbcabcbcbcbcb
+W:abcbcbacabcbca order 13200 v=1320 qualifies, Hamilton cycle FOUND+walked
+W:abcbcbacabcbca + abacabacabacabacabac order 6600 v=660 qualifies, Hamilton cycle FOUND+walked
+done W:abcbcbacabcbca
+done W:abcbcbabcbca
+done W:abcbcbacacbc
+done W:bcacabcbca
+done W:abcbcacabcbc
+done W:abcbcacabc
+done W:bcbacacbca
+done W:bacacbca
+done W:bcbcbcbacbca
+done W:bcbabcba
+done W:bcbcbcabca
+done W:bcbcbacbcb
+T3:abcbabcbabcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb order 3840 v=384 qualifies, Hamilton cycle FOUND+walked
+T3:abcbabcbabcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb + abcabcabcabcabcabc order 1920 v=192 qualifies, Hamilton cycle FOUND+walked
+done T3:abcbabcbabcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb
+T3:abcbcbabcbcbabcbcb & T4:abcbabcbabcbabcb order 3840 v=384 qualifies, Hamilton cycle FOUND+walked
+T3:abcbcbabcbcbabcbcb & T4:abcbabcbabcbabcb + abcacbcbacabcacbcbac order 1920 v=192 qualifies, Hamilton cycle FOUND+walked
+done T3:abcbcbabcbcbabcbcb & T4:abcbabcbabcbabcb
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcabcabcabc order 720 v=72 qualifies, Hamilton cycle FOUND+walked
+done T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcabcabcabc
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbabcbabcb order 2160 v=216 qualifies, Hamilton cycle FOUND+walked
+done T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbabcbabcb
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbabcbabcbcb order 1320 v=132 qualifies, Hamilton cycle FOUND+walked
+done T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbabcbabcbcb
+done T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbcbabcbcbabcbcbabcbcb
+done T4:abcabcabcabc & T4:abcbabcbabcbabcb
+done T4:abcabcabcabc & T4:abcbcbabcbcbabcbcbabcbcb
+T4:abcbabcbabcbabcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb order 1920 v=192 qualifies, Hamilton cycle FOUND+walked
+done T4:abcbabcbabcbabcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb
+T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb order 1920 v=192 qualifies, Hamilton cycle FOUND+walked
+done T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb
+T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & W:abcbacabca order 3840 v=384 qualifies, Hamilton cycle FOUND+walked
+done T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & W:abcbacabca
+W:bcbacabcbc & exchanged W:bcbacabcbc order 7290 v=729 qualifies, Hamilton cycle FOUND+walked
+W:bcbacabcbc & exchanged W:bcbacabcbc + abacacabcbcacbcbacac order 2430 v=243 qualifies, Hamilton cycle FOUND+walked
+W:bcbacabcbc & exchanged W:bcbacabcbc + abcacabcacbacbcbacbc order 2430 v=243 qualifies, Hamilton cycle FOUND+walked
+done W:bcbacabcbc & exchanged W:bcbacabcbc
+# 26 marked groups
