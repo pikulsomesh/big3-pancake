@@ -123,6 +123,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `LayoutInput`, `LayoutData`, `LayoutFit`, `LayoutGlue`, `LayoutCount`, `LayoutUnits`, `LayoutThm` | ordinary pancakes, some with a fixed sign: the layout theorem (`layout_bound`) |
 | `LayoutWeight` | 4/3 flips for a pancake without a sign and 2 for one with a sign (`mixed_two`) |
 | `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart`, `LayoutRestart` | ordinary pancakes: one open statement that would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
+| `Scatter*` | ordinary pancakes: a constant below 4/3 for pairs of stacks in which a fixed share of the pancakes is far from short cycles (`theoremA`), see [`SCATTER.md`](SCATTER.md) |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks

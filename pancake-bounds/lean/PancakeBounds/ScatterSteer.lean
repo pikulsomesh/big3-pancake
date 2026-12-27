@@ -259,13 +259,11 @@ theorem occ_mean (hK : 0 < K) (N₀ : ℕ) (y : α) : Ex (fun ω : α → Fin K 
   rw [Ex_sum, sum_congr rfl fun i _ => Ex_one hK _, sum_const, card_range, nsmul_eq_mul]
   exact le_of_eq (by ring)
 
-/-- a visited place adds little to the loss -/
-theorem ee_mean (hK : 0 < K) {N₀ m : ℕ} {c : α} (H : FreeAt p q N₀ m c) :
-    -(sig K N₀ ^ (3 * m) * (N₀ / K)) ≤ Ex (fun ω : α → Fin K => ind (c ∈ Oc p q N₀ ω) * (ee (up q (Oc p q N₀ ω) c) : ℚ)) := by
-  have hs : 0 ≤ sig K N₀ := by
-    refine pow_nonneg ?_ _
-    have h : (1 : ℚ) / K ≤ 1 := by rw [div_le_one (by exact_mod_cast hK)]; exact_mod_cast hK
-    linarith
+/-- a bound for the value at `c`, by what is near `c` -/
+noncomputable def lowf (p q : Perm α) (N₀ m : ℕ) (c : α) (ω : α → Fin K) : ℚ :=
+  ind (c ∈ Oc p q N₀ ω) * (jj p q q N₀ c m 1 ω - jj p q q N₀ c m 2 ω - nx p q q N₀ c (3 * m) ω)
+
+theorem lowf_le (N₀ m : ℕ) (c : α) (ω : α → Fin K) : lowf p q N₀ m c ω ≤ ind (c ∈ Oc p q N₀ ω) * (ee (up q (Oc p q N₀ ω) c) : ℚ) := by
   have h1 : ∀ ω : α → Fin K, jj p q q N₀ c m 1 ω - jj p q q N₀ c m 2 ω - nx p q q N₀ c (3 * m) ω ≤ (ee (up q (Oc p q N₀ ω) c) : ℚ) := by
     intro ω
     rw [jj_eq N₀ c m (by norm_num) le_rfl, jj_eq N₀ c m le_rfl (by norm_num), nx_eq]
@@ -281,26 +279,45 @@ theorem ee_mean (hK : 0 < K) {N₀ m : ℕ} {c : α} (H : FreeAt p q N₀ m c) :
     · rw [ind_neg (by omega), ind_neg (by omega), ind_pos (p := u = 0 ∨ 3 * m < u) (by omega)]
       have : (-1 : ℚ) ≤ ee u := by exact_mod_cast ee_ge u
       linarith
+  exact mul_le_mul_of_nonneg_left (h1 ω) (ind_nonneg _)
+
+theorem occ_on (N₀ : ℕ) (c : α) : On (fun ω : α → Fin K => ind (c ∈ Oc p q N₀ ω)) (Hit p q N₀ c) := by
+  intro ω ω' h
+  show ind _ = ind _
+  congr 1
+  refine propext ⟨?_, ?_⟩ <;> rintro ⟨x, h3, h4⟩ <;> refine ⟨x, h3, ?_⟩
+  · rw [← h x h3]; exact h4
+  · rw [h x h3]; exact h4
+
+theorem near_on (N₀ m : ℕ) (c : α) : On (fun ω : α → Fin K => jj p q q N₀ c m 1 ω - jj p q q N₀ c m 2 ω - nx p q q N₀ c (3 * m) ω) (DW p q q N₀ (3 * m) c) := by
+  intro ω ω' h
+  show _ - _ - _ = _ - _ - _
+  rw [jj_on p q q N₀ c (by norm_num) ω ω' h, jj_on p q q N₀ c le_rfl ω ω' h, nx_on p q q N₀ c le_rfl ω ω' h]
+
+theorem lowf_on (N₀ m : ℕ) (c : α) : On (lowf (K := K) p q N₀ m c) (Hit p q N₀ c ∪ DW p q q N₀ (3 * m) c) :=
+  ((occ_on N₀ c).mono Set.subset_union_left).mul ((near_on N₀ m c).mono Set.subset_union_right)
+
+theorem lowf_mean (hK : 0 < K) {N₀ m : ℕ} {c : α} (H : FreeAt p q N₀ m c) : -(sig K N₀ ^ (3 * m) * (N₀ / K)) ≤ Ex (lowf (K := K) p q N₀ m c) := by
+  have hs : 0 ≤ sig K N₀ := by
+    refine pow_nonneg ?_ _
+    have h : (1 : ℚ) / K ≤ 1 := by rw [div_le_one (by exact_mod_cast hK)]; exact_mod_cast hK
+    linarith
   have h2 : Ex (fun ω : α → Fin K => ind (c ∈ Oc p q N₀ ω) * (jj p q q N₀ c m 1 ω - jj p q q N₀ c m 2 ω - nx p q q N₀ c (3 * m) ω)) =
       Ex (fun ω : α → Fin K => ind (c ∈ Oc p q N₀ ω)) * (al K N₀ m - sig K N₀ * al K N₀ m - sig K N₀ ^ (3 * m)) := by
-    rw [Ex_mul hK (A := Hit p q N₀ c) (B := DW p q q N₀ (3 * m) c) ?_ ?_ H.self, Ex_sub, Ex_sub, jj_mean hK H.right (by norm_num) le_rfl,
+    rw [Ex_mul hK (occ_on N₀ c) (near_on N₀ m c) H.self, Ex_sub, Ex_sub, jj_mean hK H.right (by norm_num) le_rfl,
       jj_mean hK H.right le_rfl (by norm_num), nx_mean hK H.right le_rfl]
-    · congr 1; unfold al sig; ring
-    · intro ω ω' h
-      show ind _ = ind _
-      congr 1
-      refine propext ⟨?_, ?_⟩ <;> rintro ⟨x, h3, h4⟩ <;> refine ⟨x, h3, ?_⟩
-      · rw [← h x h3]; exact h4
-      · rw [h x h3]; exact h4
-    · intro ω ω' h
-      show _ - _ - _ = _ - _ - _
-      rw [jj_on p q q N₀ c (by norm_num) ω ω' h, jj_on p q q N₀ c le_rfl ω ω' h, nx_on p q q N₀ c le_rfl ω ω' h]
-  refine le_trans ?_ (h2.symm.le.trans (Ex_mono fun ω => mul_le_mul_of_nonneg_left (h1 ω) (ind_nonneg _)))
+    congr 1; unfold al sig; ring
+  refine le_trans ?_ h2.symm.le
   have h3 := occ_mean (p := p) (q := q) hK N₀ c
   have h4 := Ex_nonneg (α := α) (K := K) fun ω => ind_nonneg (c ∈ Oc p q N₀ ω)
   have h5 : 0 ≤ al K N₀ m := mul_nonneg (by linarith [sig_le hK N₀]) (sum_nonneg fun t _ => by positivity)
   have h6 : 0 ≤ (1 - sig K N₀) * al K N₀ m := mul_nonneg (by linarith [sig_le hK N₀]) h5
   have h7 := mul_le_mul_of_nonneg_left h3 (pow_nonneg hs (3 * m))
   nlinarith [mul_nonneg h4 h6]
+
+/-- a visited place adds little to the loss -/
+theorem ee_mean (hK : 0 < K) {N₀ m : ℕ} {c : α} (H : FreeAt p q N₀ m c) :
+    -(sig K N₀ ^ (3 * m) * (N₀ / K)) ≤ Ex (fun ω : α → Fin K => ind (c ∈ Oc p q N₀ ω) * (ee (up q (Oc p q N₀ ω) c) : ℚ)) :=
+  (lowf_mean hK H).trans (Ex_mono fun ω => lowf_le N₀ m c ω)
 
 end Pancake.FT.Scat
