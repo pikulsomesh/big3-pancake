@@ -8,8 +8,8 @@ import Mathlib.Data.Set.Card
 THIS FILE PROVES NO BOUND. It fixes the definitions and splits the proof of the theorem of Qin, Sun and
 Wang (arXiv 2612.29200) into three parts that can be proved separately:
 
-* `Batching` is their Proposition 9 (Section 6);
-* `Joining` is their Lemma 3 (Section 5), to be derived from `Batching`;
+* `Batching` is their Proposition 9 (Section 6), proved in `BatchingProof.lean`;
+* `Joining` is their Lemma 3 (Section 5), proved in `JoiningProof.lean`;
 * `FourThirds` is their Theorem 1, to be derived from `Joining` (Sections 3 and 4).
 
 These are definitions of propositions, not theorems and not axioms.
