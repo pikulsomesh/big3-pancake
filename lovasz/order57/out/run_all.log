@@ -1,0 +1,49 @@
+57 T2: 33 lines, {'excluded': 33}; second program: same verdict for every line
+57 T3: 182 lines, {'excluded': 177, 'open': 5}; second program: same verdict for every line
+57 W: 229 lines, {'excluded': 217, 'open': 10, 'finite': 2}; second program: same verdict for every line
+75 T2: 16 lines, {'excluded': 16}; second program: same verdict for every line
+75 T3: 60 lines, {'excluded': 57, 'open': 3}; second program: same verdict for every line
+75 W: 160 lines, {'excluded': 149, 'open': 11}; second program: same verdict for every line
+57 T4: 1461 lines, {'open': 27, 'excluded': 1427, 'finite': 7}; second program: no contradiction; decided only by the second: ['T4:abcbabcbcbcbcbcabcbcbcbcbabcbc', 'T4:abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcbcbcbcbcb']; decided only by the first: []
+75 T4: 314 lines, {'open': 12, 'excluded': 301, 'finite': 1}; second program: same verdict for every line
+57 WW: 45 lines, {'excluded': 44, 'open': 1}; second program: same verdict for every line
+75 WW: 55 lines, {'excluded': 50, 'open': 5}; second program: no contradiction; decided only by the second: ['W:bcbacabcbc & W:abcbacacabca']; decided only by the first: []
+57 overlap: 80 lines, {'excluded': 80}; second program: same verdict for every line
+75 overlap: 297 lines, {'excluded': 297}; second program: same verdict for every line
+57 TT: 496 lines, {'excluded': 418, 'finite': 13, 'open': 65}; second program: no contradiction; decided only by the second: ['T4:abcbcbcabcbcbcabcbcbcabcbcbc & T4:abcbcabcbcbabcbcbcbcbcabcbcbcbcbcb', 'T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & T4:abcbcabcbcbcbcbcabcbcabcbcbcbcbc']; decided only by the first: []
+75 TT: 105 lines, {'excluded': 101, 'open': 3, 'finite': 1}; second program: same verdict for every line
+57 link_points: 196 lines, {'excluded': 196}; second program: same verdict for every line
+75 link_points: 10 lines, {'excluded': 10}; second program: same verdict for every line
+57 cross: 45 lines, {'open': 4, 'excluded': 40, 'finite': 1}; second program: same verdict for every line
+57 norm_finite: 1 lines, {'finite': 1}; second program: same verdict for every line
+57 norm_prove: 2 and 2 of 2 proved
+57 link_prove: 16 and 16 of 16 proved
+75 link_prove: 4 and 4 of 4 proved
+57: 24 finite groups; 32 open relations T3, T4 with 65 open pairs, 35 maximal sets, largest 5
+   open pairs of W: ['W:bcbcbcbacacbcbcb & W:abcbcbcacbcbca']
+75: 2 finite groups; 15 open relations T3, T4 with 3 open pairs, 13 maximal sets, largest 3
+   open pairs of W: ['W:bcbcacabcbcb & W:abcbcacbca', 'W:bcbacabcbc & W:abcbacacabca', 'W:abcbcbabcbca & W:abcbcbacabcbca', 'W:abcbcbabcbca & W:abcbcbacacabcbca', 'W:abcbcbacabcbca & W:abcbcbacacabcbca']
+   open lines of cross: ['W:abcbcacbca & exchanged W:abcbcacbca', 'W:bcbacacabcbc & exchanged W:bcbacacabcbc', 'W:bcbacacabcbc & exchanged W:abcbacacacabca', 'W:bcbacabcbc & exchanged W:bcbacabcbc']
+l=5 m=7: P has 648 elements, 229 orbits, the orbits of the list W are disjoint and fill P: True
+   bcbcbacabcbcbc: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbcbcbacacbcbcb: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   abcbacabca: coincidences [('L', 'yy')]; 22 l-gon links, 2 other links: all arcs in one component
+   abcbcbacabcbca: coincidences [('L', 'yy')]; 22 l-gon links, 2 other links: all arcs in one component
+   abcbcbacacabcbca: coincidences [('L', 'yy')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbacacabcbc & 2:bcbacacabcbc: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbacacabcbc & 2:abcbacacacabca: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbacabcbc & 2:bcbacabcbc: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+l=7 m=5: P has 466 elements, 160 orbits, the orbits of the list W are disjoint and fill P: True
+   abcbacabca: coincidences [('L', 'yy')]; 14 l-gon links, 2 other links: all arcs in one component
+   abcbcbacabcbca: coincidences [('L', 'yy')]; 14 l-gon links, 1 other links: all arcs in one component
+   abcbcbacacabcbca: coincidences [('L', 'yy')]; 14 l-gon links, 1 other links: all arcs in one component
+ALL OK
+l=7 m=5: classes of closed words with 3, 4 letters a from the pairs of points at distance <=2: [60, 314] ; the same as the lists T3, T4: [True, True]
+75 step3: 14 of 14 sets of T relations: no violating set
+l=5 m=7: classes of closed words with 3, 4 letters a from the pairs of points at distance <=2: [182, 1461] ; the same as the lists T3, T4: [True, True]
+57 step3: 36 of 36 sets of T relations: no violating set
+75 3 qualifying marked groups found, orders [5040, 5040, 322560]
+3 Hamilton cycles walked and correct; the two lists of groups are equal
+57 22 qualifying marked groups found, orders [5040, 5040, 5040, 24360, 24360, 24360, 24360, 24360, 24360, 24360, 24360, 24360, 40320, 48720, 68880, 80640, 137760, 161280, 161280, 161280, 322560, 322560]
+22 Hamilton cycles walked and correct; the two lists of groups are equal
+ALL DONE

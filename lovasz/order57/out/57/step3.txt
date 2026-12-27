@@ -1,0 +1,73 @@
+l=5 m=7: classes of closed words with 3, 4 letters a from the pairs of points at distance <=2: [182, 1461] ; the same as the lists T3, T4: [True, True]
+none
+   b(2)=183, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [50, 63, 78, 95, 114, 135, 158, 183], G(1,0)=37; 6650 cases, least sum G - n^2 = 258, not contradicted: 0 []
+abcabcbabcbcbcbcbcbcabcbcbcbcbcbcb
+   b(2)=155, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [43, 54, 66, 80, 96, 114, 134, 155], G(1,0)=32; 6650 cases, least sum G - n^2 = 214, not contradicted: 0 []
+abcbabcbcbcbcbcabcbcbcbcbabcbc
+   b(2)=155, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [40, 51, 64, 79, 96, 114, 134, 155], G(1,0)=29; 6650 cases, least sum G - n^2 = 190, not contradicted: 0 []
+abcbabcbcbcbcbcbcbabcbabcbcbcbcbcbcb
+   b(2)=169, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [44, 56, 70, 86, 104, 124, 146, 169], G(1,0)=32; 6650 cases, least sum G - n^2 = 216, not contradicted: 0 []
+abcbcbabcbcbabcbcb
+   b(2)=155, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [41, 50, 64, 77, 95, 112, 134, 155], G(1,0)=28; 6650 cases, least sum G - n^2 = 186, not contradicted: 0 []
+abcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcb
+   b(2)=169, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [45, 56, 70, 86, 104, 124, 146, 169], G(1,0)=32; 6650 cases, least sum G - n^2 = 218, not contradicted: 0 []
+abcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=155, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [41, 50, 64, 77, 95, 112, 134, 155], G(1,0)=28; 6650 cases, least sum G - n^2 = 186, not contradicted: 0 []
+abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcbcbcbcbcb
+   b(2)=169, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [45, 56, 70, 86, 104, 124, 146, 169], G(1,0)=32; 6650 cases, least sum G - n^2 = 218, not contradicted: 0 []
+abcbabcbabcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 48, 61, 73, 90, 107, 128, 148], G(1,0)=27; 6650 cases, least sum G - n^2 = 176, not contradicted: 0 []
+abcbcabcbcbcbcbcabcbcabcbcbcbcbc & abcbcbcbabcbcbcbabcbcbcbabcbcbcb
+   b(2)=162, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [43, 54, 67, 82, 100, 119, 140, 162], G(1,0)=31; 6650 cases, least sum G - n^2 = 208, not contradicted: 0 []
+abcbcbcabcbcbcbcabcbcbcabcbcbcbc & abcbcbcbcbabcbcbcbcbcbabcbcbcbcbabcbcbcbcbcb
+   b(2)=155, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [41, 51, 64, 79, 96, 114, 134, 155], G(1,0)=29; 6650 cases, least sum G - n^2 = 192, not contradicted: 0 []
+abcbcbcabcbcbcbcabcbcbcabcbcbcbc & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=162, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [42, 53, 67, 82, 100, 119, 140, 162], G(1,0)=30; 6650 cases, least sum G - n^2 = 200, not contradicted: 0 []
+abcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 48, 61, 73, 90, 107, 128, 148], G(1,0)=27; 6650 cases, least sum G - n^2 = 176, not contradicted: 0 []
+abcabcabcabc & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=155, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 50, 63, 78, 95, 114, 134, 155], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcabcbcabcbcabcbc & abcbcbcabcbcbcabcbcbcabcbcbc
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [36, 48, 61, 75, 91, 109, 128, 148], G(1,0)=27; 6650 cases, least sum G - n^2 = 170, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcabcbcabcbcabcbc & abcbcbcbabcbcbcbcbabcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [38, 48, 61, 75, 91, 109, 128, 148], G(1,0)=27; 6650 cases, least sum G - n^2 = 174, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcabcbcbabcbcbcbcbcabcbcbcbcbcb & abcbcbcabcbcbcabcbcbcabcbcbc
+   b(2)=134, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [36, 45, 56, 68, 83, 99, 116, 134], G(1,0)=26; 6650 cases, least sum G - n^2 = 164, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbcbcbcbabcbcbabcbcbcbcbcb & abcbcbcabcbcbcabcbcbcabcbcbc
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [37, 47, 60, 74, 91, 109, 128, 148], G(1,0)=26; 6650 cases, least sum G - n^2 = 166, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbcbcbcbabcbcbabcbcbcbcbcb & abcbcbcbabcbcbcbcbabcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbcabcbcbcbabcbcbcbcabcbcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=141, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [38, 47, 58, 71, 87, 104, 122, 141], G(1,0)=27; 6650 cases, least sum G - n^2 = 174, not contradicted: 0 []
+abcbabcbcbcbabcbabcbcbcb & abcbcabcbcabcbcabcbc & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [38, 48, 61, 75, 91, 109, 128, 148], G(1,0)=27; 6650 cases, least sum G - n^2 = 174, not contradicted: 0 []
+abcbabcbcbcbcbcbabcbabcbcbcbcbcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcabcbcbcabcbcbcabcbcbc
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [37, 47, 60, 74, 91, 109, 128, 148], G(1,0)=26; 6650 cases, least sum G - n^2 = 166, not contradicted: 0 []
+abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=141, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [37, 46, 58, 70, 86, 102, 122, 141], G(1,0)=26; 6650 cases, least sum G - n^2 = 166, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcabcbcabcbcabcbc & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [38, 48, 61, 75, 91, 109, 128, 148], G(1,0)=27; 6650 cases, least sum G - n^2 = 174, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcabcbcbcabcbcbcabcbcbc & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [37, 47, 60, 74, 91, 109, 128, 148], G(1,0)=26; 6650 cases, least sum G - n^2 = 166, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbcbabcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbcbabcbcbcbabcbcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbcbcbabcbcbcbabcbcbcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbcbabcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbcbcbabcbcbabcbcbcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbcbcbcbabcbcbabcbcbcbcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbcbabcbabcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbcbcbabcbabcbcbcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbcbcbcbabcbabcbcbcbcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbcbcbcbcbabcbabcbcbcbcbcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb & abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb
+   b(2)=148, methods agree: True; largest n for f=1..6: [2, 6, 15, 22, 29, 36]; G(0,beta): [39, 49, 62, 76, 92, 109, 128, 148], G(1,0)=28; 6650 cases, least sum G - n^2 = 182, not contradicted: 0 []

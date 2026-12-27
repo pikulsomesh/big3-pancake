@@ -1,0 +1,29 @@
+l=7 m=5: classes of closed words with 3, 4 letters a from the pairs of points at distance <=2: [60, 314] ; the same as the lists T3, T4: [True, True]
+none
+   b(2)=91, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [26, 35, 46, 59, 74, 91], G(1,0)=17; 893 cases, least sum G - n^2 = 84, not contradicted: 0 []
+abcabcabcabc
+   b(2)=81, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [21, 30, 40, 52, 66, 81], G(1,0)=14; 893 cases, least sum G - n^2 = 62, not contradicted: 0 []
+abcabcbabcbcbcbcabcbcbcbcb
+   b(2)=71, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [21, 28, 36, 46, 58, 71], G(1,0)=14; 893 cases, least sum G - n^2 = 62, not contradicted: 0 []
+abcbabcbabcb
+   b(2)=71, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [20, 25, 35, 44, 58, 71], G(1,0)=11; 893 cases, least sum G - n^2 = 48, not contradicted: 0 []
+abcbabcbcbabcbabcbcb
+   b(2)=81, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [23, 30, 40, 52, 66, 81], G(1,0)=14; 893 cases, least sum G - n^2 = 66, not contradicted: 0 []
+abcbabcbcbcbabcbabcbcbcb
+   b(2)=81, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [23, 30, 40, 52, 66, 81], G(1,0)=14; 893 cases, least sum G - n^2 = 66, not contradicted: 0 []
+abcbabcbcbcbcbabcbabcbcbcbcb
+   b(2)=81, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [22, 30, 40, 52, 66, 81], G(1,0)=14; 893 cases, least sum G - n^2 = 64, not contradicted: 0 []
+abcbcabcbcabcbcabcbc
+   b(2)=81, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [21, 30, 40, 52, 66, 81], G(1,0)=14; 893 cases, least sum G - n^2 = 62, not contradicted: 0 []
+abcbcabcbcbabcbcbcabcbcbcb
+   b(2)=71, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [21, 28, 36, 46, 58, 71], G(1,0)=14; 893 cases, least sum G - n^2 = 62, not contradicted: 0 []
+abcbcabcbcbcabcbcabcbcbc
+   b(2)=81, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [21, 30, 40, 52, 66, 81], G(1,0)=14; 893 cases, least sum G - n^2 = 62, not contradicted: 0 []
+abcbcbabcbcbabcbcb
+   b(2)=71, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [20, 25, 35, 44, 58, 71], G(1,0)=11; 893 cases, least sum G - n^2 = 48, not contradicted: 0 []
+abcbcbabcbcbcbabcbcbabcbcbcb
+   b(2)=81, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [22, 30, 40, 52, 66, 81], G(1,0)=14; 893 cases, least sum G - n^2 = 64, not contradicted: 0 []
+abcbcbcbabcbcbcbabcbcbcb
+   b(2)=71, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [20, 25, 35, 44, 58, 71], G(1,0)=11; 893 cases, least sum G - n^2 = 48, not contradicted: 0 []
+abcbabcbabcbabcb & abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbcbcbabcbcbcbabcbcbcb
+   b(2)=76, methods agree: True; largest n for f=1..4: [2, 8, 15, 22]; G(0,beta): [21, 28, 38, 49, 62, 76], G(1,0)=13; 893 cases, least sum G - n^2 = 58, not contradicted: 0 []
