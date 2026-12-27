@@ -39,4 +39,4 @@ PGL(2, p), p ≤ 31, |K₀| = 1, 23 cases with |bc| from 8 to 16, five of them w
 
 ## 3. What is left for m′ very large
 
-[EVEN_CASES.md](EVEN_CASES.md) settles r ≡ c and bcb modulo K₀ and replaces m′ ≥ 10¹⁹ J³ in Theorem 1 by m′ ≥ 32·10¹² (J + 1). Its section 7 lists what is left.
+[EVEN_CASES.md](EVEN_CASES.md) settles r ≡ c and bcb modulo K₀ and replaces m′ ≥ 10¹⁹ J³ in Theorem 1 by m′ ≥ 32·10¹² (J + 1). Its section 8 lists what is left.
