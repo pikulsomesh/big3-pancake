@@ -520,6 +520,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `ManyNeighbours/` proves [`../MANY_NEIGHBOURS.md`](../MANY_NEIGHBOURS.md): a closed chain of 4 hexagons but none of 3, and |bc| ≥ 10¹⁸, with no condition on common neighbours. Nothing published is assumed. The main statement is `ManyNeighbours.hamilton_cycle_of_four_chain`. See [its page](ManyNeighbours/README.md).
 
+`LargeOdd/` proves [`../large_odd/LARGE_ODD.md`](../large_odd/LARGE_ODD.md): the loop (abac)ᵏ gives a Hamilton cycle when ⟨b, c⟩ and a⟨b, c⟩a share only 1 and the average distance of two points is small compared with |bc|, or when balls of points grow and the points outside the loop are connected. Nothing published is assumed. The main statements are `LargeOdd.hamilton_cycle_of_average`, `LargeOdd.hamilton_cycle_of_growth`, `LargeOdd.hamilton_cycle_of_prime` and `LargeOdd.hamilton_cycle_of_odd_order`. See [its page](LargeOdd/README.md).
+
 ## Overlaps of odd order
 
 `OddOverlap/` proves [`../ODD_OVERLAP.md`](../ODD_OVERLAP.md): the result for large |bc| without very short relations when ⟨b, c⟩ ∩ a⟨b, c⟩a consists of powers of bc and has odd order, and CORE_LOOPS.md without its condition on the gcd. Nothing published is assumed. The main statements are `OddOverlap.theoremA` and `hamilton_of_core_walk`. See [its page](OddOverlap/README.md). `Reflection/` proves Theorems 3 and 4 there: overlaps with short relations, and overlaps that contain a reflection (`OddShort.theoremB`, `Reflection.theoremC`). See [its page](Reflection/README.md).

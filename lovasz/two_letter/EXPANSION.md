@@ -1,6 +1,6 @@
 # Loops are good when the point graph expands a little
 
-**Status.** Written by an AI session, 26 December 2026. A second AI session re-derived it line by line, with its own programs for sections 3 and 7, and found no gap; its three text corrections are included. No human has reviewed it. Section 7 needs a finite case check by computer (`constants.py`, exact fractions). This does not prove the conjecture of SHORTEST_TWO_LETTER.md: nothing here uses that a loop is shortest.
+**Status.** Written by an AI session, 26 December 2026. A second AI session re-derived it line by line, with its own programs for sections 3 and 7, and found no gap; its three text corrections are included. No human has reviewed it. Theorem A′ and the average distance part of Corollary B for even λ are proved in Lean, by a shorter count ([`../lean/LargeOdd`](../lean/LargeOdd/README.md)). Section 7 needs a finite case check by computer (`constants.py`, exact fractions). This does not prove the conjecture of SHORTEST_TWO_LETTER.md: nothing here uses that a loop is shortest.
 
 ## 1. Setting and notation
 

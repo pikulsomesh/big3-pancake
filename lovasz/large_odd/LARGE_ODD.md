@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = 1 and |bc| large and odd
 
-**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived sections 3 to 6 by hand and found no gap, taking the cited results as given. Its own program tested Theorem N on 1,252 loops without a violation. No group it tried met the hypothesis of Lemma P, and the conclusion of Theorem G has no numerical test. No human review, nothing in Lean yet. The proofs use results of the repository folder `lovasz`, which are also written by AI sessions (section 2). We have not searched the literature. The Lovász conjecture remains open, and this text does not settle all groups with |bc| large. Section 8 says what is missing.
+**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived sections 3 to 6 by hand and found no gap, taking the cited results as given. Its own program tested Theorem N on 1,252 loops without a violation. No group it tried met the hypothesis of Lemma P, and the conclusion of Theorem G has no numerical test. No human review. Theorems N, G, 1, 2, 3 and Lemmas C, P, R are proved in Lean, with nothing assumed ([`../lean/LargeOdd`](../lean/LargeOdd/README.md)). The proofs use results of the repository folder `lovasz`, which are also written by AI sessions (section 2). We have not searched the literature. The Lovász conjecture remains open, and this text does not settle all groups with |bc| large. Section 8 says what is missing.
 
 File names such as PROOF.md are files of the folder `lovasz`.
 
