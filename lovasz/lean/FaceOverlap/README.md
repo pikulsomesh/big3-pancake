@@ -1,6 +1,6 @@
 # One face when ⟨b, c⟩ and a⟨b, c⟩a overlap, in Lean
 
-This is [`FACE_OVERLAP.md`](../../FACE_OVERLAP.md): Theorems 1, 1', 3, 4, 5, 7 and 8, Corollary 2, Lemma 6, facts 1.1 to 1.7 and 5.1 to 5.3. Nothing published is assumed. No second reader has checked these statements yet, neither a person nor another AI session.
+This is [`FACE_OVERLAP.md`](../../FACE_OVERLAP.md): Theorems 1, 1', 3, 4, 5, 7 and 8, Corollary 2, Lemma 6, facts 1.1 to 1.7 and 5.1 to 5.3. Nothing published is assumed. A second AI session compared the statements of PRs 143 and 145 with the page. The differences it found are repaired since; it has not read the repaired statements. No human has reviewed them.
 
 ## The setting
 
@@ -17,9 +17,11 @@ Each of the first four says that the Cayley graph of G for a, b, c has a Hamilto
 | `hamilton_cycle_of_quotient` | `Main.lean` | Theorems 1 and 1': g = 1, the number of points of G/N has the parity of l, 2 ≤ l ≤ d/2, and d ≥ 40, or l ≥ 4 and d ≥ 12, or l ≥ 4 is even. `hamilton_cycle_of_normal` is the same for any normal N with K ≤ N ≤ ⟨ac⟩ |
 | `theorem8` | `Eight.lean` | g = 1, the parity as before, d ≥ 40, l < 5d/6. In G/N: every point outside the face has at most d/2 − 4 neighbours on it, some triple has exactly one point on it, and l ≤ 2d/3 − 20/3 or at most d²/9 − 1.1d units of triples have exactly two points on it |
 | `theorem7` | `Seven.lean` | \|ac\| is even, d ≥ 40, l ≤ 4d/9 − 40/9. If N ≠ K: l ≥ 4, and G/N has at least l² + 2.2 l points or at least 2.2 m faces disjoint from the given one, where m is the order of bc in G/N. Then g = 1 or z/n ≥ max(4, g, (2g/(g − 1)) n/(n − zmax)), with z, n, zmax counted in G. No condition on any other parity |
+| `theorem7_half` | `Seven.lean` | the remark after Theorem 7: no point has more than n/2 neighbours on the face, and g = 1 or \|ac\|/k ≥ max(16, 2g) |
 | `theorem7_simple` | `Seven.lean` | the same with 4l ≤ d, and g = 1 or \|ac\|/k ≥ max(16, 2g), so nothing about triples has to be counted |
 | `theorem3` | `Group.lean` | a set Z of points of any size, with conditions (H1), (H2), (H3): some triples join all points once Z is merged, and by their number they form a forest |
-| `theorem5` | `Group.lean` | (H2) replaced by conditions on \|Z\| or on the number of blocked triples |
+| `theorem5` | `Group.lean` | (H2) replaced by \|Z\| < 5d/6 and: \|Z\| ≤ 2d/3 − 20/3, or at most φ/2 − 1.1d units of triples have exactly two points in Z. Here φ = k₀(d + 1 − k₀) with k₀ = ⌈d/3⌉ (`phi0`), and φ ≥ 2d²/9 (`phi0_ge`) |
+| `forest_of_conditions` | `Four.lean` | Theorem 4, the forest: under the same conditions and for \|U\| + g odd, (\|U\| + g − 1)/2 triples join the points of U and the g cycles |
 | `hamilton_of_conditions` | `Four.lean` | Theorem 4 for the face of a group: (H1), (H2), (H3), and g = 1 or many triples with one point on the face, give a Hamilton cycle |
 
 The bound l ≤ 4d/9 − 40/9 is the bound 4d/9 − 4.4 of the page, since l and d are whole numbers.
@@ -34,16 +36,19 @@ Here `core a b c` is N, the largest normal subgroup in ⟨bc⟩, and `core b a c
 |---|---|---|
 | 1.1 | `Tri.mem_core`, `Tri.inv_core`, `Tri.conj_core`, `Tri.inf_core` | N = ⟨bc⟩ ∩ a⟨bc⟩a, a, b, c invert N, even elements centralise it, N ∩ N' = K |
 | 1.2 | `Tri.core_fix`, `Tri.core_free` | N fixes every point, and an element of N' that fixes a point is in K |
+| 1.2, counts | `card_points`, `card_face`, `preimage` | N' ∩ D = K, G has \|N'/K\| times as many points as G/N' and so has the face, and the face of G is everything above the face of G/N' |
 | 1.3 | `Tri.card_lap`, `Tri.card_lap_two` | D ∩ aDa has \|N\| or 2\|N\| elements; for N = 1 it has two exactly if a commutes with some (bc)^j c |
 | 1.4 | `Tri.no_reflection` | (ac)^i is never (bc)^j c |
 | 1.5 | `Tri.degree` | η · d · \|N\| = 2\|bc\| with η ∈ {1, 2, 3, 6}, where d is the degree in G/N' |
+| 1.7 | `cycle_visits`, `cycle_share` | each cycle visits every point of the face, and the hexagons at such a point with two given other points are shared equally between the g cycles |
 | Corollary 2 | `corollary2` | η = 1, g = 1, m = \|bc\|/\|N\| ≥ 20, l ≤ m, and l has the parity of the number of points: Hamilton cycle. Only this side has to satisfy the conditions |
 | 5.1 | `Tri.coxeter` | the relations for r = (bc)^j c with ara = r, and when a, b, r generate G. The words about triangulations are not formalised |
 | 5.2 | `fixed_neighbour` | if the face fixes a neighbour w of D, its points are neighbours of w, and if there are d of them no triple at w is available. The remark about g > 1 is not formalised |
 | 5.3 | `Tri.fix_first`, `Tri.fix_second` | for N = 1: c fixes baD exactly if (abac)² = 1, that is (bc)^(j − 2) = 1, and fixes rbaD exactly if (bc)^(3j − 2) = 1 |
+| 5.3, the link | `Tri.link_first`, `Tri.link_second` | in the two classes the points of the face are exactly the neighbours of baD, or of rbaD; in the second, a, b, r generate G |
 | first class settled | `hamilton_cycle_of_first_class` | if (abac)² = 1 in G/NN', there is a Hamilton cycle (from `ShortRel`) |
 
-`Guess.lean` defines `FaceGuess`, the statement marked GUESSED in section 6. **It is not proved**, and nothing uses it.
+`Guess.lean` defines `FaceGuess`, the statement marked GUESSED in section 6. **It is not proved**, and nothing uses it. It allows hexagons with two points on the face, on different cycles, as the tests did.
 
 ## The proof
 
@@ -53,7 +58,7 @@ Here `core a b c` is N, the largest normal subgroup in ⟨bc⟩, and `core b a c
 - `Cycles.lean`: the number of cycles is gcd(|ac|, u − 1) = gcd(k, u − 1), and it has the other parity than |ac|/k (fact 1.6). The proof of the parity is arithmetic, without surfaces.
 - `Same.lean`: the cycles look alike (fact 1.7): left multiplication by K permutes them and fixes all points.
 - `Ample.lean`, `Fibre.lean`, `Split.lean`, `Six.lean`: Lemma 6. A crossing triple of G/N lifts to |N ∩ D| crossing flags, and a face with points on both sides has at least 4k crossing flags.
-- `Facts.lean`, `Degree.lean`, `Reflect.lean`: the facts of sections 1 and 5 and Corollary 2.
+- `Facts.lean`, `Degree.lean`, `Reflect.lean`, `Extra.lean`: the facts of sections 1 and 5 and Corollary 2.
 - `Seven.lean`: Theorem 7, and the bound l² + 2.2 l for the number of points.
 
 ## Checks
