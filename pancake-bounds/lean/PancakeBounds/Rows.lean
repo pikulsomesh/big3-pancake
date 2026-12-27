@@ -4,8 +4,7 @@ import PancakeBounds.Basic
 # Rows of cuts, and rows with one link
 
 Towards the 4/3 upper bound of Qin, Sun and Wang (arXiv 2612.29200). `row_works` is their Lemma 5;
-the proof is ours. The 4/3 bound itself is NOT proved
-in this project.
+the proof is ours. The 4/3 bound itself is not proved in this file, see `four_thirds`.
 
 A *cut* is a place between two pancakes that shall be separated. Its two *slots* are the pancakes
 on both sides, one called `in`, the other `out`. A *row* visits cuts one after the other. Visiting
