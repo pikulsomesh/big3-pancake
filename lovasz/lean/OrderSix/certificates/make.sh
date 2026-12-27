@@ -10,3 +10,11 @@ T1=abcbcabcbcbcbabcbcbcbcbc; T2=abcbabcbcbcbcabcbcbc
 (for R in abcbabcbabcb abcbcbabcbcbabcbcb abcbcbcbabcbcbcbabcbcbcb abcbcbcbcbabcbcbcbcbabcbcbcbcb abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb; do
   for t in $T1 $T2; do echo 10 7 $R , $t; done; done; echo 10 7 $T1 , $T2) | "$T/gen" 100000 x | emit PAIRS_10_7 "pairs of relations for 10 7"
 (echo 7 6 bacacacacabacacacaca; echo 7 8 bacacacacabacacacaca) | "$T/gen" 200000 x abacabacabac | emit SHORT "(abac)^3 = 1"
+# the three small groups for which the Hamilton cycle is written down
+g++ -O2 -std=c++17 -o "$T/table" "$H/table.cpp"
+special(){ # name l m relation
+  "$T/table" $2 $3 $4 > "$T/t"; python3 "$H/special.py" $1 "$H/../../../order6/out/cycle_$1.txt" < "$T/t" > "$O/T_$1.lean"
+  python3 "$H/special.py" words < "$T/t" | sed "s/^/$2 $3 $4 , /" | "$T/gen" 200000 x | emit R_$1 "representatives of the classes in the group with ${1:0:3} elements"; }
+special 240 6 5 acacbcbcbabcbcbc
+special 672a 8 7 acacacbcbcbcbcbcbabcbcbcbcbcbc
+special 672b 8 7 acacacbcbcbcbcbabcbcbcbcbc
