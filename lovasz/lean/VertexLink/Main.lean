@@ -157,6 +157,31 @@ lemma inner_ge {x : G} {K : Finset (G ⧸ D)} (hw : (x : G ⧸ D) ∈ K)
   refine le_trans (le_of_eq ?_) (card_le_card h1)
   rw [card_union_of_disjoint d2, card_union_of_disjoint d1, inj, inj, hA]; ring
 
+omit [Fintype G] in
+/-- The setting of the forest theorem. -/
+lemma setting : Setting a b s D := {
+  a2 := C.I.a2, b2 := C.I.b2, r2 := C.s2, braid := C.braid, comm := C.sa', a_notMem := C.aD
+  D_eq := by
+    refine le_antisymm ?_ ((Subgroup.closure_le _).2 ?_)
+    · rw [C.hD, Subgroup.closure_le]
+      have hb : b ∈ Subgroup.closure ({b, s} : Set G) := Subgroup.subset_closure (by simp)
+      have hs : s ∈ Subgroup.closure ({b, s} : Set G) := Subgroup.subset_closure (by simp)
+      rintro x (rfl | rfl)
+      · exact hb
+      · rw [C.c_word]; exact mul_mem hs (mul_mem hb (mul_mem hs (mul_mem hb hs)))
+    · rintro x (rfl | rfl)
+      · exact C.bD
+      · exact C.sD
+  gen := by
+    rw [eq_top_iff, ← C.gen, Subgroup.closure_le]
+    have ha : a ∈ Subgroup.closure ({a, b, s} : Set G) := Subgroup.subset_closure (by simp)
+    have hb : b ∈ Subgroup.closure ({a, b, s} : Set G) := Subgroup.subset_closure (by simp)
+    have hs : s ∈ Subgroup.closure ({a, b, s} : Set G) := Subgroup.subset_closure (by simp)
+    rintro x (rfl | rfl | rfl)
+    · exact ha
+    · exact hb
+    · rw [C.c_word]; exact mul_mem hs (mul_mem hb (mul_mem hs (mul_mem hb hs))) }
+
 /-- **Lemma 2 and Theorem 0.** The forest exists when there are not too many parts outside every `K ⊇ Z`. -/
 theorem hamilton_of_parts [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hm8 : 8 ≤ m)
     (hJ₁ : 3 * J₁ + 2 ≤ m)
@@ -271,28 +296,7 @@ theorem hamilton_of_parts [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Ar
     simp only [coe_range, Set.mem_Iio] at hi hj
     exact hrot.inj i (by omega) j (by omega) h
   -- the forest
-  have S : Setting a b s D := {
-    a2 := C.I.a2, b2 := C.I.b2, r2 := C.s2, braid := C.braid, comm := C.sa', a_notMem := C.aD
-    D_eq := by
-      refine le_antisymm ?_ ((Subgroup.closure_le _).2 ?_)
-      · rw [C.hD, Subgroup.closure_le]
-        have hb : b ∈ Subgroup.closure ({b, s} : Set G) := Subgroup.subset_closure (by simp)
-        have hs : s ∈ Subgroup.closure ({b, s} : Set G) := Subgroup.subset_closure (by simp)
-        rintro x (rfl | rfl)
-        · exact hb
-        · rw [C.c_word]; exact mul_mem hs (mul_mem hb (mul_mem hs (mul_mem hb hs)))
-      · rintro x (rfl | rfl)
-        · exact C.bD
-        · exact C.sD
-    gen := by
-      rw [eq_top_iff, ← C.gen, Subgroup.closure_le]
-      have ha : a ∈ Subgroup.closure ({a, b, s} : Set G) := Subgroup.subset_closure (by simp)
-      have hb : b ∈ Subgroup.closure ({a, b, s} : Set G) := Subgroup.subset_closure (by simp)
-      have hs : s ∈ Subgroup.closure ({a, b, s} : Set G) := Subgroup.subset_closure (by simp)
-      rintro x (rfl | rfl | rfl)
-      · exact ha
-      · exact hb
-      · rw [C.c_word]; exact mul_mem hs (mul_mem hb (mul_mem hs (mul_mem hb hs))) }
+  have S : Setting a b s D := C.setting
   have hD2 : Nat.card D = 2 * m := by rw [C.hD, PathTheorem.card_dihedral C.I, C.ord]
   have T : Tight a b D Z := by
     refine ⟨⟨w, wZ⟩, fun x hx => ?_, fun K P hZK h1 h2 h3 h4 h5 => ?_⟩

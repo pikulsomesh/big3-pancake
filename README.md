@@ -118,9 +118,11 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/FACE_ALL.md`](lovasz/FACE_ALL.md) removes the bound on |bc|: when |ac| is even, 4 ≤ |ac| ≤ |bc|, and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is always a Hamilton cycle. This is proved in Lean with nothing assumed, by a shorter count ([`lovasz/lean/FaceAll`](lovasz/lean/FaceAll/README.md)).
 
+[`lovasz/EXPLODE.md`](lovasz/EXPLODE.md) needs no condition on |ac|: when |bc| is even and at least 21,000 and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is a Hamilton cycle. It changes the cycles around one point instead of along a closed walk. Proved in Lean with nothing assumed.
+
 [`lovasz/FACE_OVERLAP.md`](lovasz/FACE_OVERLAP.md) has partial results when ⟨b, c⟩ and a⟨b, c⟩a overlap, or when the face visits points several times, and lists which groups are left. Everything it marks as proved is proved in Lean with nothing assumed ([`lovasz/lean/FaceOverlap`](lovasz/lean/FaceOverlap/README.md)).
 
-[`lovasz/VERTEX_LINK.md`](lovasz/VERTEX_LINK.md) treats the class left open there in which a face is the set of all neighbours of a point: a Hamilton cycle if two points never have too many common neighbours. Its Theorems A and B are proved in Lean with nothing assumed ([`lovasz/lean/VertexLink`](lovasz/lean/VertexLink/README.md)); its Theorems C and D are not in Lean yet.
+[`lovasz/VERTEX_LINK.md`](lovasz/VERTEX_LINK.md) treats the class left open there in which a face is the set of all neighbours of a point: a Hamilton cycle if two points never have too many common neighbours. Its Theorems A, B and D are proved in Lean with nothing assumed ([`lovasz/lean/VertexLink`](lovasz/lean/VertexLink/README.md)); its Theorem C is not in Lean yet.
 
 [`lovasz/FACE_CYCLES.md`](lovasz/FACE_CYCLES.md) continues `FACE_OVERLAP.md`: partial results for faces that leave several cycles or visit more than half as many points as a point has neighbours. It has no Lean proof yet.
 

@@ -24,15 +24,18 @@ structure Base (a b c : G) (D : Subgroup G) (m j : ℕ) : Prop where
   jm : j + 1 < m
   comm : (b * c) ^ j * c * a = a * ((b * c) ^ j * c)
 
-/-- The setting. The points off the face are `w = y ρ⁻ʲ b a D`, `x₃ = ρ^q a D`, `x₄ = ρᵖ a D`, `x₅ = ρᵖ b a D`, with `q = p + j - 1`. -/
-structure Link (a b c y : G) (D : Subgroup G) (m j l p q : ℕ) : Prop
-    extends Base a b c D m j where
-  p0 : 0 < p
-  hq : q + 1 = p + j
-  qm : q + 1 < m
+/-- The face `(ca)ˡ` is closed and passes `l` different points. -/
+structure Rim (a b c : G) (D : Subgroup G) (m j l : ℕ) : Prop extends Base a b c D m j where
   l3 : 3 ≤ l
   pow : (c * a) ^ l = 1
   dist : ∀ i : ℕ, 0 < i → i < l → (c * a) ^ i ∉ D
+
+/-- The setting. The points off the face are `w = y ρ⁻ʲ b a D`, `x₃ = ρ^q a D`, `x₄ = ρᵖ a D`, `x₅ = ρᵖ b a D`, with `q = p + j - 1`. -/
+structure Link (a b c y : G) (D : Subgroup G) (m j l p q : ℕ) : Prop
+    extends Rim a b c D m j l where
+  p0 : 0 < p
+  hq : q + 1 = p + j
+  qm : q + 1 < m
   y_eq : y = 1 ∧ p + j < m ∧ m < 2 * j ∨ y = a * c ∧ p + 1 < j ∧ 2 * j ≤ m
   w_off : ∀ i : ℕ, ((c * a) ^ i)⁻¹ * (y * (c * ((b * c) ^ j * c)) * b * a) ∉ D
   x3_off : ∀ i : ℕ, ((c * a) ^ i)⁻¹ * ((b * c) ^ q * a) ∉ D
@@ -145,24 +148,32 @@ lemma mem_D {d : G} (hd : d ∈ D) : ∃ k < m, d = (b * c) ^ k ∨ d = (b * c) 
 
 end Base
 
-namespace Link
 
-variable {a b c y : G} {D : Subgroup G} {m j l p q : ℕ} (L : Link a b c y D m j l p q)
-include L
+namespace Rim
 
-/-! ### The changed flags -/
+variable {a b c : G} {D : Subgroup G} {m j l : ℕ} (L : Rim a b c D m j l)
 
-omit L in
 /-- The flags of the face. -/
 def Face (a c g : G) : Prop := ∃ i : ℕ, g = (c * a) ^ i ∨ g = (c * a) ^ i * c
 
-/-- The flags of the three hexagons. -/
-def Hexs (a b c y : G) (j p q : ℕ) (g : G) : Prop :=
-  g ∈ hexagon a b (y * (c * ((b * c) ^ j * c))) ∨ g ∈ hexagon a b ((b * c) ^ q) ∨ g ∈ hexagon a b ((b * c) ^ p)
+/-- The places of the face in one row. -/
+def row (a b c : G) (m s : ℕ) : G := (c * a) ^ (s / m) * (b * c) ^ (s % m)
 
-/-- The edge that is left out at each flag. -/
-noncomputable def col (a b c y : G) (j p q : ℕ) (g : G) : G :=
-  if Face a c g then c else if Hexs a b c y j p q g then b else a
+lemma row_eq {i k : ℕ} (hk : k < m) : row a b c m (m * i + k) = (c * a) ^ i * (b * c) ^ k := by
+  have hm : 0 < m := by omega
+  unfold row
+  rw [Nat.mul_add_div hm, Nat.div_eq_of_lt hk, add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hk]
+
+lemma apart {x x' d d' : G} (hn : x⁻¹ * x' ∉ D) (hd : d ∈ D) (hd' : d' ∈ D) : x * d ≠ x' * d' := by
+  intro h
+  refine hn ?_
+  rw [eq_mul_inv_of_mul_eq h.symm, mul_assoc, inv_mul_cancel_left]
+  exact D.mul_mem hd (D.inv_mem hd')
+
+lemma apart' {x x' d d' : G} (hn : x'⁻¹ * x ∉ D) (hd : d ∈ D) (hd' : d' ∈ D) : x * d ≠ x' * d' :=
+  fun h => apart hn hd' hd h.symm
+
+include L
 
 lemma face_c {g : G} (h : Face a c g) : Face a c (g * c) := by
   obtain ⟨i, rfl | rfl⟩ := h
@@ -180,25 +191,6 @@ lemma face_a {g : G} (h : Face a c g) : Face a c (g * a) := by
       rw [pow_zero, one_mul, this]
     · exact ⟨i, Or.inr (by rw [pow_succ]; simp only [mul_assoc, L.I.a2, mul_one])⟩
   · exact ⟨i + 1, Or.inl (by rw [pow_succ]; simp only [mul_assoc])⟩
-
-lemma hexs_b {g : G} (h : Hexs a b c y j p q g) : Hexs a b c y j p q (g * b) := by
-  have : ∀ e : G, g ∈ hexagon a b e → g * b ∈ hexagon a b e := fun e he => by
-    rw [mem_hexagon] at he ⊢
-    rcases he with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [mul_assoc, L.I.b2]
-  exact h.imp (this _) (Or.imp (this _) (this _))
-
-lemma hexs_a {g : G} (h : Hexs a b c y j p q g) : Hexs a b c y j p q (g * a) :=
-  h.imp (hexagon_a L.hex) (Or.imp (hexagon_a L.hex) (hexagon_a L.hex))
-
-/-- The point `y` is on the face. -/
-lemma y_face : ∃ i < l, y = (c * a) ^ i ∧ (y = 1 ∧ i = 0 ∨ y = a * c ∧ i = l - 1) := by
-  have h3 := L.l3
-  rcases L.y_eq with ⟨h, -⟩ | ⟨h, -⟩
-  · exact ⟨0, by omega, by rw [h, pow_zero], Or.inl ⟨h, rfl⟩⟩
-  · refine ⟨l - 1, by omega, ?_, Or.inr ⟨h, rfl⟩⟩
-    have h1 : (c * a) ^ (l - 1) * (c * a) = 1 := by
-      rw [← pow_succ, Nat.sub_add_cancel (by omega), L.pow]
-    rw [h, eq_inv_of_mul_eq_one_left h1, mul_inv_rev, L.ia, L.ic]
 
 /-- The powers of `ca` repeat with period `l`. -/
 lemma pow_mod (i : ℕ) : (c * a) ^ i = (c * a) ^ (i % l) := by
@@ -240,6 +232,44 @@ lemma not_face {x d : G} (hx : ∀ i : ℕ, ((c * a) ^ i)⁻¹ * x ∉ D) (hd : 
   rintro ⟨i, h | h⟩ <;> refine hx i ?_
   · rw [eq_mul_inv_of_mul_eq h, inv_mul_cancel_left]; exact D.inv_mem hd
   · rw [eq_mul_inv_of_mul_eq h, mul_assoc, inv_mul_cancel_left]; exact D.mul_mem L.cD (D.inv_mem hd)
+
+end Rim
+
+namespace Link
+
+open Rim
+
+variable {a b c y : G} {D : Subgroup G} {m j l p q : ℕ} (L : Link a b c y D m j l p q)
+include L
+
+/-! ### The changed flags -/
+
+/-- The flags of the three hexagons. -/
+def Hexs (a b c y : G) (j p q : ℕ) (g : G) : Prop :=
+  g ∈ hexagon a b (y * (c * ((b * c) ^ j * c))) ∨ g ∈ hexagon a b ((b * c) ^ q) ∨ g ∈ hexagon a b ((b * c) ^ p)
+
+/-- The edge that is left out at each flag. -/
+noncomputable def col (a b c y : G) (j p q : ℕ) (g : G) : G :=
+  if Face a c g then c else if Hexs a b c y j p q g then b else a
+
+lemma hexs_b {g : G} (h : Hexs a b c y j p q g) : Hexs a b c y j p q (g * b) := by
+  have : ∀ e : G, g ∈ hexagon a b e → g * b ∈ hexagon a b e := fun e he => by
+    rw [mem_hexagon] at he ⊢
+    rcases he with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [mul_assoc, L.I.b2]
+  exact h.imp (this _) (Or.imp (this _) (this _))
+
+lemma hexs_a {g : G} (h : Hexs a b c y j p q g) : Hexs a b c y j p q (g * a) :=
+  h.imp (hexagon_a L.hex) (Or.imp (hexagon_a L.hex) (hexagon_a L.hex))
+
+/-- The point `y` is on the face. -/
+lemma y_face : ∃ i < l, y = (c * a) ^ i ∧ (y = 1 ∧ i = 0 ∨ y = a * c ∧ i = l - 1) := by
+  have h3 := L.l3
+  rcases L.y_eq with ⟨h, -⟩ | ⟨h, -⟩
+  · exact ⟨0, by omega, by rw [h, pow_zero], Or.inl ⟨h, rfl⟩⟩
+  · refine ⟨l - 1, by omega, ?_, Or.inr ⟨h, rfl⟩⟩
+    have h1 : (c * a) ^ (l - 1) * (c * a) = 1 := by
+      rw [← pow_succ, Nat.sub_add_cancel (by omega), L.pow]
+    rw [h, eq_inv_of_mul_eq_one_left h1, mul_inv_rev, L.ia, L.ic]
 
 /-- The flags of the hexagons, sorted by points. -/
 lemma hexs_iff (g : G) : Hexs a b c y j p q g ↔
@@ -311,17 +341,6 @@ lemma hexs_cases {i₀ : ℕ} (hi : y = (c * a) ^ i₀) {g : G} (h : Hexs a b c 
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
-
-omit L in
-lemma apart {x x' d d' : G} (hn : x⁻¹ * x' ∉ D) (hd : d ∈ D) (hd' : d' ∈ D) : x * d ≠ x' * d' := by
-  intro h
-  refine hn ?_
-  rw [eq_mul_inv_of_mul_eq h.symm, mul_assoc, inv_mul_cancel_left]
-  exact D.mul_mem hd (D.inv_mem hd')
-
-omit L in
-lemma apart' {x x' d d' : G} (hn : x'⁻¹ * x ∉ D) (hd : d ∈ D) (hd' : d' ∈ D) : x * d ≠ x' * d' :=
-  fun h => apart hn hd' hd h.symm
 
 lemma cut_bounds {i₀ i k : ℕ} (h : Cut m j p q i₀ i k) : 0 < k ∧ k + 1 < m := by
   have := L.j2; have := L.jm; have := L.p0; have := L.hq; have := L.qm
@@ -529,16 +548,6 @@ lemma on_x4 : R ((b * c) ^ p * a * b) ((b * c) ^ p * a * (b * c) ^ (j - 1)) ∧
 
 
 /-! ### The face -/
-
-omit L in
-/-- The places of the face in one row. -/
-def row (a b c : G) (m s : ℕ) : G := (c * a) ^ (s / m) * (b * c) ^ (s % m)
-
-omit L in
-lemma row_eq {i k : ℕ} (hk : k < m) : row a b c m (m * i + k) = (c * a) ^ i * (b * c) ^ k := by
-  have hm : 0 < m := by omega
-  unfold row
-  rw [Nat.mul_add_div hm, Nat.div_eq_of_lt hk, add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hk]
 
 lemma row_link (s : ℕ) : R (row a b c m s * b) (row a b c m (s + 1)) := by
   have hm : 0 < m := by have := L.jm; omega
