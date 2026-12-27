@@ -1,4 +1,5 @@
 import ShortRel.Odd
+import ShortRel.Few
 
 /-! The two families of `lovasz/SHORT_RELATIONS.md`: `aba` inverts `c(ab)c`, or commutes with it. -/
 
@@ -370,7 +371,7 @@ theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
 /-- `aba` commutes with `c(ab)c`, for a parity and an even number of points. -/
 theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2)
-    (hd : 64 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
+    (hd : 30 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
       ∃ k : ℕ, Odd k ∧ (b * c) ^ k ∈ Subgroup.zpowers ((a * b * a * c) ^ 4)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have P := L.toPar
@@ -471,7 +472,7 @@ theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     rw [conj_pow P'.I.a2, pow_exponent ht' hk] at h1
     exact tB h1
   rcases hd with hd | ⟨hd, k, hk, hbc⟩
-  · exact hamilton_large L (by decide) hq F P' (by omega) hev hA hB
+  · exact hamilton_few L (by decide) hq F P' (by omega) (by omega) hev hA hB
   -- `c(aba)c = aba t²` commutes with `b`
   have e : φ c * (φ a * φ b * φ a) * φ c = φ a * φ b * φ a * t ^ 2 := by
     rw [htd, pow_two, turn]
@@ -532,13 +533,13 @@ theorem hamilton_of_inverting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b =
   rw [h4, mul_assoc, h2, ← mul_assoc, h1, mul_assoc]
 
 /-- **Family 2.** `a, b, c` are distinct involutions that generate a finite group, `(ab)³ = 1`, and
-`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 64, or degree at
+`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 30, or degree at
 least 13 and there an odd power of `bc` is trivial, the Cayley graph has a Hamilton cycle. -/
 theorem hamilton_of_commuting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (hrel : Commute (a * b * a) (c * (a * b) * c))
-    (hd : 64 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
+    (hd : 30 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
       ∃ k : ℕ, Odd k ∧ (b * c) ^ k ∈ Subgroup.zpowers ((a * b * a * c) ^ 4)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_ hd
