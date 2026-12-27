@@ -1,0 +1,16 @@
+bcbcbacabcbcbc	bcbcbcabcbcbcbcbabcbcbcbabcbcbcbcbcbcbacbcbcbcbcbacbcbcbacabcbcb = 1	proved
+bcbcbacabcbcbc	bcbcabcbcbcbabcbcbcbcbcbcbabcbcabcbcbcbabcbcbcbcbcbcba = 1	proved
+bcbcbcbacacbcbcb	bcbcbabcbcabcbcbcbcabcbcbcbcbcbcbabcbcbcbcbabcbcbcbacacbcbcb = 1	proved
+bcbcbcbacacbcbcb	bcbcbcabcbcabcbcbcbcbcbcbabcbcbcabcbcbcbcbacbabcbcbcbacacbcbcbabac = 1	proved
+abcbacabca	bcbabcbcbcbcbcbcbabcbabcbcbcbcbcacabcbac = 1	proved
+abcbacabca	abcabcbcbcbcbcabcbcbcbcbcbcbacbcbcbcbcbcbacabcbacabacaba = 1	proved
+abcbcbacabcbca	bcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcacabcbcbac = 1	proved
+abcbcbacabcbca	abcabcbcbcbcabcbcbcbcbcbcbacbcbcbcbcbcbacabcbcbacabacaba = 1	proved
+abcbcbacacabcbca	bcbcabcbcbcbcbcbcbabcbcbcbcbabcbacacabcbca = 1	proved
+abcbcbacacabcbca	abcabcbabcbcabcbcbcbcbcbcbacbcacacabcbcbcbcbacacabcbcacabacabacaba = 1	proved
+bcbacacabcbc & 2:bcbacacabcbc	bcbabcabcbcbabcbcbcbcbcbcbabcbcbcbcbcbcacbcbcbcbcbcbacacabcbcbcbacacabcb = 1	proved
+bcbacacabcbc & 2:bcbacacabcbc	bcabcbcbcbcbcbcbabcbcbabcbcbcbcbcbabcbcbcbcbcbcbacbcbcbacaba = 1	proved
+bcbacacabcbc & 2:abcbacacacabca	bcbabcbcbcbabcabcbcbcabcbcbcbcbcbcbabcbacacabcbcbcbacacabcbaba = 1	proved
+bcbacacabcbc & 2:abcbacacacabca	bcabcbcbcbcbcabcbcbcbcbcbcbabcbcbcbacbcbcacacabcbc = 1	proved
+bcbacabcbc & 2:bcbacabcbc	bcabcabcbacbcbacabcbcbcbacabcbabacabacabac = 1	proved
+bcbacabcbc & 2:bcbacabcbc	bcbcabcabcbabcbcbcbcbcbacbcbcbcbcbcabacaba = 1	proved

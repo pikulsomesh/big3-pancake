@@ -1,0 +1,4 @@
+75 3 qualifying marked groups found, orders [5040, 5040, 322560]
+3 Hamilton cycles walked and correct; the two lists of groups are equal
+57 22 qualifying marked groups found, orders [5040, 5040, 5040, 24360, 24360, 24360, 24360, 24360, 24360, 24360, 24360, 24360, 40320, 48720, 68880, 80640, 137760, 161280, 161280, 161280, 322560, 322560]
+22 Hamilton cycles walked and correct; the two lists of groups are equal

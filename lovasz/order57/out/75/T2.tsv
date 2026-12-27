@@ -1,0 +1,17 @@
+T2:abcabc	abcabc	excluded: (ac)^1=1
+T2:abcbabcb	abcbabcb	excluded: (ac)^1=1
+T2:abcabcbc	abcabcbc	excluded: (ac)^1=1
+T2:abcbcabcbc	abcbcabcbc	excluded: (ac)^1=1
+T2:abcbabcbcb	abcbabcbcb	excluded: (ac)^1=1
+T2:abcbcbabcbcb	abcbcbabcbcb	excluded: (ac)^1=1
+T2:abcabcbcbc	abcabcbcbc	excluded: (ac)^1=1
+T2:abcbcabcbcbc	abcbcabcbcbc	excluded: (ac)^1=1
+T2:abcbabcbcbcb	abcbabcbcbcb	excluded: (ac)^1=1
+T2:abcbcbabcbcbcb	abcbcbabcbcbcb	excluded: (ac)^1=1
+T2:abcbcbcbabcbcbcb	abcbcbcbabcbcbcb	excluded: (ac)^1=1
+T2:abcabcbcbcbc	abcabcbcbcbc	excluded: (ac)^1=1
+T2:abcbabcbcbcbcb	abcbabcbcbcbcb	excluded: (ac)^1=1
+T2:abcbcbabcbcbcbcb	abcbcbabcbcbcbcb	excluded: (ac)^1=1
+T2:abcbcbcbabcbcbcbcb	abcbcbcbabcbcbcbcb	excluded: (ac)^1=1
+T2:abcbcbcbcbabcbcbcbcb	abcbcbcbcbabcbcbcbcb	excluded: (ac)^1=1
+# excl: 16

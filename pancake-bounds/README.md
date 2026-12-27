@@ -10,7 +10,7 @@ Except for the burnt pancake bound, the results below belong to the people named
 |---|---|---|
 | `P_upper` | 3 P(n) ≤ 5n + 5, every n | W. H. Gates and C. H. Papadimitriou, *Bounds for sorting by prefix reversal*, 1979 |
 | `four_thirds` | for every ε > 0 there is a C with P(n) ≤ (4/3 + ε) n + C, every n | Qin, Sun and Wang, *A Four-Thirds Upper Bound for Pancake Sorting*, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200) |
-| `burnt_upper_27_16` | for every ε > 0 there is a C with burnt(n) ≤ (27/16 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
+| `burnt_upper_5_3` | for every ε > 0 there is a C with burnt(n) ≤ (5/3 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
 | `P_lower` | P(n) ≥ 13 ⌊(n − 2)/12⌋, every n | Daniil Shapko, *A 13/12 Lower Bound for Pancake Sorting*, [hexagon 2612.01895](https://hexagonmath.org/2612.01895v1) |
 | `P_lower_linear` | 13n ≤ 12 P(n) + 169, every n | the same |
 | `le_P_self` | P(n) ≥ n, n ≥ 4 | folklore |
@@ -79,7 +79,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 
 ## Burnt pancakes
 
-`burnt_upper_27_16` (in `BurntBetter.lean`): for every ε > 0 there is a C with burnt(n) ≤ (27/16 + ε) n + C for every n. 27/16 is 1.6875. An earlier, simpler proof, `burnt_upper` in `Burnt.lean`, gives 148/81, about 1.827. Here `burnt n` is the least m such that every stack of n burnt pancakes can be sorted, all burnt sides down, with at most m flips. The proof uses Lemma 3 of Qin, Sun and Wang in a form with signs (`batching_joiningS`); the two plans are our own. The best published bound we found is the 2n − 2 of Cohen and Blum (1995). Our search was short, so we do not claim that this is the first bound below 2n. The written proofs are in [`BURNT.md`](BURNT.md) (148/81) and [`BURNT-27-16.md`](BURNT-27-16.md). To trust the statement, read `rv` in `Rows.lean`, `End`, `Stack`, `Full` and `SReach` in `FourThirds.lean`, and `sorted` and `burnt` in `Burnt.lean`.
+`burnt_upper_5_3` (in `BurntFiveThirds.lean`): for every ε > 0 there is a C with burnt(n) ≤ (5/3 + ε) n + C for every n. Two earlier proofs give more: `burnt_upper_27_16` in `BurntBetter.lean` gives 27/16 = 1.6875, and `burnt_upper` in `Burnt.lean` gives 148/81, about 1.827. Here `burnt n` is the least m such that every stack of n burnt pancakes can be sorted, all burnt sides down, with at most m flips. The proof uses Lemma 3 of Qin, Sun and Wang in a form with signs (`batching_joiningS`, and `joining_phases` for 5/3); the plans are our own. The best published bound we found is the 2n − 2 of Cohen and Blum (1995). Our search was short, so we do not claim that this is the first bound below 2n. The written proofs are in [`BURNT.md`](BURNT.md) (148/81), [`BURNT-27-16.md`](BURNT-27-16.md) and [`BURNT-5-3.md`](BURNT-5-3.md). To trust the statement, read `rv` in `Rows.lean`, `End`, `Stack`, `Full` and `SReach` in `FourThirds.lean`, and `sorted` and `burnt` in `Burnt.lean`.
 
 ## Files in `lean/PancakeBounds/`
 
@@ -115,6 +115,10 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `JoinPairs`, `JoinBlocks` | the joins, blocks of joined rows, walks along a state |
 | `BurntPlan`, `BurntCount`, `Burnt` | burnt pancakes: the plan, the count, the theorem with 148/81 |
 | `BurntGuard`, `BurntPick`, `BurntBetter` | burnt pancakes: the better plan, the choice of links, the theorem with 27/16 |
+| `BurntPhase` | burnt pancakes: joining a plan in phases with single cuts |
+| `BurntPieces`, `BurntRound`, `BurntMoves` | plans in phases: pieces, the two classes of a round, the three contacts |
+| `BurntPot`, `BurntGame`, `BurntPlay`, `BurntMove` | the potential, and a move for every piece |
+| `BurntRounds`, `BurntFiveThirds` | bounded many rounds, the count, the theorem with 5/3 |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks
