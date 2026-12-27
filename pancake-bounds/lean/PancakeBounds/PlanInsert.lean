@@ -18,7 +18,7 @@ variable {α : Type}
 private theorem visit_cut {r : Row α} {v : Visit α} (h : v ∈ r) : s(v.1, v.2) ∈ cuts r := ⟨v, h, rfl⟩
 
 /-- visits of a row with a common end are equal -/
-private theorem visit_eq {G : Links α} (hG : Matching G) {r : Row α} (hc : cuts r ⊆ G) (hn : (r.map cut).Nodup)
+private theorem visit_eq {G : Links α} (hG : IsMatching G) {r : Row α} (hc : cuts r ⊆ G) (hn : (r.map cut).Nodup)
     {v v' : Visit α} (hv : v ∈ r) (hv' : v' ∈ r) {u : End α} (h : u = v.1 ∨ u = v.2)
     (h' : u = v'.1 ∨ u = v'.2) : v = v' := by
   refine List.inj_on_of_nodup_map hn hv hv' ?_
@@ -47,11 +47,11 @@ private theorem split_inj {β : Type} {A A' B B' : List β} {v : β} (hn : (A ++
 
 private theorem contact_ends {r : Row α} {e f : End α} (h : s(e, f) ∈ contacts r) :
     ∃ A v v' B, r = A ++ v :: v' :: B ∧ ((e = v.2 ∧ f = v'.1) ∨ (e = v'.1 ∧ f = v.2)) := by
-  obtain ⟨A, v, v', B, h1, h2⟩ := mem_contacts.1 h
+  obtain ⟨A, v, v', B, h1, h2⟩ := mem_contacts_iff.1 h
   exact ⟨A, v, v', B, h1, Sym2.eq_iff.1 h2⟩
 
-private theorem matching_perform {G : Links α} (hG : Matching G) {r : Row α} (hc : cuts r ⊆ G)
-    (hn : (r.map cut).Nodup) : Matching (perform G r) := by
+private theorem matching_perform {G : Links α} (hG : IsMatching G) {r : Row α} (hc : cuts r ⊆ G)
+    (hn : (r.map cut).Nodup) : IsMatching (perform G r) := by
   have hr := hn.of_map
   have ve := fun {v v' : Visit α} (h : v ∈ r) (h' : v' ∈ r) {u} => visit_eq hG hc hn h h' (u := u)
   have ne : ∀ v ∈ r, v.1 ≠ v.2 := fun v hv h => hG.2 v.1 (by
@@ -102,7 +102,7 @@ private theorem matching_perform {G : Links α} (hG : Matching G) {r : Row α} (
       rw [h1] at hr; simp [List.nodup_append] at hr
 
 private theorem Proper.cuts_after {G : Links α} {rs₁ rs₂ : List (Row α)} {r : Row α}
-    (h : Proper G (rs₁ ++ r :: rs₂)) : cuts r ⊆ after G rs₁ := by
+    (h : Proper G (rs₁ ++ r :: rs₂)) : cuts r ⊆ afterRows G rs₁ := by
   refine fun l hl => Or.inl ⟨h.sub r (by simp) hl, ?_⟩
   rintro ⟨r', hr', v', hv', rfl⟩
   obtain ⟨v, hv, e⟩ := hl
@@ -115,8 +115,8 @@ private theorem Proper.row_nodup {G : Links α} {rs : List (Row α)} (h : Proper
     (r.map cut).Nodup :=
   h.nodup.sublist ((List.sublist_flatten_of_mem hr).map _)
 
-private theorem matching_after {G : Links α} (hG : Matching G) (rs₂ : List (Row α)) : ∀ rs₁ : List (Row α),
-    Proper G (rs₁ ++ rs₂) → Matching (after G rs₁) := by
+private theorem matching_after {G : Links α} (hG : IsMatching G) (rs₂ : List (Row α)) : ∀ rs₁ : List (Row α),
+    Proper G (rs₁ ++ rs₂) → IsMatching (afterRows G rs₁) := by
   intro rs₁
   induction rs₁ using List.reverseRecOn generalizing rs₂ with
   | nil => intro _; rwa [after_nil]
@@ -153,7 +153,7 @@ private theorem drop_leaf {K K' : Links α} {X : α} {b : Bool} {e : End α} (hK
 
 /-- **The choice of the side.** `l` and `r₀` lie on one piece of `H`, but it is taken apart between them, which gives
 `H'`. Then one of them can be added to the ends `Z` without a second link. -/
-private theorem choose_side {H H' : Links α} (hs : H' ⊆ H) (hM : Matching H') {Z : Set (End α)} {l r₀ s t : End α}
+private theorem choose_side {H H' : Links α} (hs : H' ⊆ H) (hM : IsMatching H') {Z : Set (End α)} {l r₀ s t : End α}
     (hZ : ∀ u ∈ Z, Free H' u) (hl : Free H' l) (hr : Free H' r₀) (hlZ : l ∉ Z) (hrZ : r₀ ∉ Z) (hlr : l ≠ r₀)
     (h1 : ∀ u ∈ Z, ∀ w ∈ Z, u ≠ w → SamePiece H u.1 w.1 → s(u, w) = s(s, t))
     (hp : SamePiece H l.1 r₀.1) :
@@ -168,7 +168,7 @@ private theorem choose_side {H H' : Links α} (hs : H' ⊆ H) (hM : Matching H')
     · exact absurd rfl hne
     · exact absurd ⟨w, hw, h⟩ hc
     · exact absurd ⟨u, hu, h.symm⟩ hc
-    · exact h1 u hu w hw hne (h.mono hs)
+    · exact h1 u hu w hw hne (h.mono_links hs)
   by_cases hL : ∃ u ∈ Z, SamePiece H' l.1 u.1
   swap; · exact ⟨l, Or.inl rfl, easy l hL⟩
   by_cases hR : ∃ u ∈ Z, SamePiece H' r₀.1 u.1
@@ -181,7 +181,7 @@ private theorem choose_side {H H' : Links α} (hs : H' ⊆ H) (hM : Matching H')
     rintro rfl
     exact hlr (free_unique hM (hZ a ha) hl hr (nl a ha).symm (nr a ha).symm hla.symm hrd.symm)
   -- the only link of `H` is that of `a` and `d` through the place taken apart
-  have h2 := h1 a ha d hd had (((hla.mono hs).symm.trans _ _ _ hp).trans _ _ _ (hrd.mono hs))
+  have h2 := h1 a ha d hd had (((hla.mono_links hs).symm.trans _ _ _ hp).trans _ _ _ (hrd.mono_links hs))
   have only : ∀ u ∈ Z, SamePiece H' l.1 u.1 → u = a := fun u hu h =>
     free_unique hM hl (hZ u hu) (hZ a ha) (nl u hu) (nl a ha) h hla
   have none : ∀ g ∈ Z, a ≠ g → ¬ SamePiece H' a.1 g.1 := fun g hg h h' =>
@@ -191,12 +191,12 @@ private theorem choose_side {H H' : Links α} (hs : H' ⊆ H) (hM : Matching H')
   · exact absurd rfl hne
   · rw [only w hw h]
   · rw [only u hu h.symm]; exact Sym2.eq_swap
-  · have h3 := (h1 u hu w hw hne (h.mono hs)).trans h2.symm
+  · have h3 := (h1 u hu w hw hne (h.mono_links hs)).trans h2.symm
     rcases Sym2.eq_iff.1 h3 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact absurd h (none _ hw had)
     · exact absurd h.symm (none _ hu had)
 
-theorem OneLinkAll.oneLink {G H : Links α} (hG : Matching G) {r : Row α} (hc : cuts r ⊆ G)
+theorem OneLinkAll.oneLink {G H : Links α} (hG : IsMatching G) {r : Row α} (hc : cuts r ⊆ G)
     (hn : (r.map cut).Nodup) {s t : End α} (h : OneLinkAll H r s t) : OneLink H r s t := by
   have ce : ∀ v ∈ r, ∀ u : End α, (u = v.1 ∨ u = v.2) → CutEnd r u := by
     rintro v hv u (rfl | rfl)
@@ -271,16 +271,16 @@ private theorem Apart.transfer {H H' : Links α} {pend} {r r' : Row α} {a b : E
     simpa using h ∅
   have sub : ∀ D : Links α, ((H \ {S}) \ D) \ cuts r ⊆ (H \ D) \ cuts r := fun D l hl => ⟨⟨hl.1.1.1, hl.1.2⟩, hl.2⟩
   rcases g with g | ⟨p, hp, g1, g2⟩
-  · exact Or.inl fun k => g ((h0 k).mono (H := H \ cuts r) fun l hl => ⟨hl.1.1, hl.2⟩)
+  · exact Or.inl fun k => g ((h0 k).mono_links (H := H \ cuts r) fun l hl => ⟨hl.1.1, hl.2⟩)
   · by_cases hpq : p = q
     · subst hpq
       left
       rcases hq with rfl | rfl
       · exact fun k => g1 (h0 k)
       · exact fun k => g2 (h0 k)
-    · exact Or.inr ⟨p, ⟨hp, hpq⟩, fun k => g1 ((h _ k).mono (sub _)), fun k => g2 ((h _ k).mono (sub _))⟩
+    · exact Or.inr ⟨p, ⟨hp, hpq⟩, fun k => g1 ((h _ k).mono_links (sub _)), fun k => g2 ((h _ k).mono_links (sub _))⟩
 
-private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (End α) × Sym2 (End α))}
+private theorem insert_core {G : Links α} (hG : IsMatching G) {pend : Set (Sym2 (End α) × Sym2 (End α))}
     {rs₁ rs₂ : List (Row α)} {r P : Row α} {v : Visit α} (hp : Proper G (rs₁ ++ r :: rs₂))
     (hg : Good G pend (rs₁ ++ r :: rs₂)) (ht : Tight G (rs₁ ++ r :: rs₂)) (X : α) (b : Bool) (c c' : End α)
     (hc : c.1 ≠ X) (hO : s(c, (X, b)) ∈ G) (hS : s(c', (X, !b)) ∈ G)
@@ -290,7 +290,7 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
     (r1 : cuts (P ++ [v]) = cuts r) (r2 : ∀ l, l ∈ contacts (P ++ [v]) ↔ l ∈ contacts r)
     (r3 : ((P ++ [v]).map cut).Perm (r.map cut))
     (h1 : ∃ s t, ∀ u ∈ insert c {u | CutEnd r u}, ∀ w ∈ insert c {u | CutEnd r u}, u ≠ w →
-      SamePiece ((after G rs₁ \ cuts r) \ {s(c, (X, b)), s(c', (X, !b))}) u.1 w.1 → s(u, w) = s(s, t)) :
+      SamePiece ((afterRows G rs₁ \ cuts r) \ {s(c, (X, b)), s(c', (X, !b))}) u.1 w.1 → s(u, w) = s(s, t)) :
     ∃ rs' : List (Row α), Proper G rs' ∧ Good G (pend \ {q}) rs' ∧ Tight G rs' ∧
       allCuts rs' = allCuts (rs₁ ++ r :: rs₂) ∪ {s(c, (X, b)), s(c', (X, !b))} ∧
       allContacts rs' = allContacts (rs₁ ++ r :: rs₂) ∪ {s((X, b), v.2)} := by
@@ -331,21 +331,21 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
   have vX : v.2.1 ≠ X := endX r hr _ ⟨v.1, by rw [Sym2.eq_swap, ← r1]; exact visit_cut (by simp)⟩
   have hNG : N ∉ G := hne
   -- without `O` and `S` the pancake `X` has no link in an old state
-  have noX : ∀ M : List (Row α), (∀ r₁ ∈ M, r₁ ∈ rs) → ∀ d f, s((X, d), f) ∉ after G M \ {O, S} := by
+  have noX : ∀ M : List (Row α), (∀ r₁ ∈ M, r₁ ∈ rs) → ∀ d f, s((X, d), f) ∉ afterRows G M \ {O, S} := by
     rintro M hM d f ⟨h | ⟨r₁, h, h2⟩, h3⟩
     · exact h3 (by simpa using atX d f h.1)
     · exact hX d f ⟨r₁, hM r₁ h, h2⟩
   -- transfer of an old row to a new state
   have old : ∀ L r₁ M L', rs = L ++ r₁ :: M → (∀ D : Links α, ∀ a a', a ≠ X → a' ≠ X →
-      SamePiece ((after G L' \ D) \ cuts r₁) a a' → SamePiece (((after G L \ {S}) \ D) \ cuts r₁) a a') →
-      RowGood (after G L') (pend \ {q}) r₁ ∧ ∃ s t, OneLinkAll (after G L' \ cuts r₁) r₁ s t := by
+      SamePiece ((afterRows G L' \ D) \ cuts r₁) a a' → SamePiece (((afterRows G L \ {S}) \ D) \ cuts r₁) a a') →
+      RowGood (afterRows G L') (pend \ {q}) r₁ ∧ ∃ s t, OneLinkAll (afterRows G L' \ cuts r₁) r₁ s t := by
     intro L r₁ M L' h h2
     have hr₁ : r₁ ∈ rs := by simp [h]
-    have h3 : ∃ s t, OneLinkAll (after G L' \ cuts r₁) r₁ s t := by
+    have h3 : ∃ s t, OneLinkAll (afterRows G L' \ cuts r₁) r₁ s t := by
       obtain ⟨s, t, hst⟩ := ht L r₁ M h
       refine ⟨s, t, fun u w hu hw huw k => hst u w hu hw huw ?_⟩
       have := h2 ∅ _ _ (endX r₁ hr₁ u hu) (endX r₁ hr₁ w hw) (by simpa using k)
-      exact this.mono (H := after G L \ cuts r₁) fun l hl => ⟨hl.1.1.1, hl.2⟩
+      exact this.mono_links (H := afterRows G L \ cuts r₁) fun l hl => ⟨hl.1.1.1, hl.2⟩
     refine ⟨⟨?_, fun a a' ha => ?_⟩, h3⟩
     · obtain ⟨s, t, hst⟩ := h3
       exact ⟨s, t, hst.oneLink hG (cutG r₁ hr₁) (hp.row_nodup hr₁)⟩
@@ -391,7 +391,7 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
       · simp [hr']
       · exact hp.nonempty r₁ h
   -- the states before the longer row
-  have st1 : ∀ L, (∀ r₁ ∈ L, r₁ ∈ rs) → after G ([(c', (X, !b))] :: L) ⊆ after G L \ {S} := by
+  have st1 : ∀ L, (∀ r₁ ∈ L, r₁ ∈ rs) → afterRows G ([(c', (X, !b))] :: L) ⊆ afterRows G L \ {S} := by
     rintro L hL l (⟨h, h2⟩ | ⟨r₁, h, h2⟩)
     · refine ⟨Or.inl ⟨h, fun ⟨r₁, h3, h4⟩ => h2 ⟨r₁, by simp [h3], h4⟩⟩, ?_⟩
       rintro rfl
@@ -402,8 +402,8 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
         rintro rfl
         exact hp.new r₁ (hL r₁ h) _ h2 hS
   -- the states after it
-  have st2 : ∀ L, (∀ r₁ ∈ L, r₁ ∈ rs) → after G ([(c', (X, !b))] :: rs₁ ++ r' :: L) ⊆
-      (after G (rs₁ ++ r :: L) \ {O, S}) ∪ {N} := by
+  have st2 : ∀ L, (∀ r₁ ∈ L, r₁ ∈ rs) → afterRows G ([(c', (X, !b))] :: rs₁ ++ r' :: L) ⊆
+      (afterRows G (rs₁ ++ r :: L) \ {O, S}) ∪ {N} := by
     intro L hL l h
     by_cases hN : l = N
     · exact Or.inr hN
@@ -433,9 +433,9 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
       · exact this hS
   -- the longer row itself
   have in1 : ∀ r₁ ∈ rs₁, r₁ ∈ rs := fun r₁ h => by simp [hrs, h]
-  have new : RowGood (after G ([(c', (X, !b))] :: rs₁)) (pend \ {q}) r' ∧
-      ∃ s t, OneLinkAll (after G ([(c', (X, !b))] :: rs₁) \ cuts r') r' s t := by
-    have sb : after G ([(c', (X, !b))] :: rs₁) \ cuts r' ⊆ (after G rs₁ \ cuts r) \ {O, S} := by
+  have new : RowGood (afterRows G ([(c', (X, !b))] :: rs₁)) (pend \ {q}) r' ∧
+      ∃ s t, OneLinkAll (afterRows G ([(c', (X, !b))] :: rs₁) \ cuts r') r' s t := by
+    have sb : afterRows G ([(c', (X, !b))] :: rs₁) \ cuts r' ⊆ (afterRows G rs₁ \ cuts r) \ {O, S} := by
       rintro l ⟨h, h2⟩
       rw [cr'] at h2
       have := st1 rs₁ in1 h
@@ -443,9 +443,9 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
       rintro (k | k)
       · exact h2 (Or.inr k)
       · exact this.2 k
-    have al : ∀ {a a'}, SamePiece (after G ([(c', (X, !b))] :: rs₁) \ cuts r') a a' → (a = X ↔ a' = X) :=
+    have al : ∀ {a a'}, SamePiece (afterRows G ([(c', (X, !b))] :: rs₁) \ cuts r') a a' → (a = X ↔ a' = X) :=
       fun h => alone (fun d f hf => noX rs₁ in1 d f ⟨(sb hf).1.1, (sb hf).2⟩) h
-    have h3 : ∃ s t, OneLinkAll (after G ([(c', (X, !b))] :: rs₁) \ cuts r') r' s t := by
+    have h3 : ∃ s t, OneLinkAll (afterRows G ([(c', (X, !b))] :: rs₁) \ cuts r') r' s t := by
       obtain ⟨s, t, hst⟩ := h1
       have ends : ∀ u, CutEnd r' u → u = (X, b) ∨ (u ∈ insert c {u | CutEnd r u} ∧ u.1 ≠ X) := by
         rintro u ⟨w, hw⟩
@@ -460,13 +460,13 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
       · exact absurd rfl huw
       · exact absurd ((al k).1 rfl) hw'
       · exact absurd ((al k).2 rfl) hu'
-      · exact hst u hu w hw huw (k.mono sb)
+      · exact hst u hu w hw huw (k.mono_links sb)
     refine ⟨⟨?_, fun a a' ha => ?_⟩, h3⟩
     · obtain ⟨s, t, hst⟩ := h3
       have m : r' ∈ [(c', (X, !b))] :: rs₁ ++ r' :: rs₂ := by simp
       exact ⟨s, t, hst.oneLink hG (proper.sub r' m) (proper.row_nodup m)⟩
     · rcases (kr' _).1 ha with ha | ha
-      · refine Apart.transfer hq (fun D k => k.mono ?_) ((hg rs₁ r rs₂ hrs).2 a a' ha)
+      · refine Apart.transfer hq (fun D k => k.mono_links ?_) ((hg rs₁ r rs₂ hrs).2 a a' ha)
         rintro l ⟨⟨h, h2⟩, h4⟩
         have := sb ⟨h, h4⟩
         exact ⟨⟨⟨this.1.1, fun k => this.2 (Or.inr k)⟩, h2⟩, this.1.2⟩
@@ -477,10 +477,10 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
         · exact vX ((al k).2 rfl)
   -- all rows
   have main : ∀ L r₁ M, [(c', (X, !b))] :: rs₁ ++ r' :: rs₂ = L ++ r₁ :: M →
-      RowGood (after G L) (pend \ {q}) r₁ ∧ ∃ s t, OneLinkAll (after G L \ cuts r₁) r₁ s t := by
+      RowGood (afterRows G L) (pend \ {q}) r₁ ∧ ∃ s t, OneLinkAll (afterRows G L \ cuts r₁) r₁ s t := by
     intro L r₁ M h
     rcases split_cases h with ⟨rfl, rfl⟩ | ⟨L', M', rfl, h2⟩ | ⟨rfl, rfl⟩ | ⟨L', rfl, h2⟩
-    · have h3 : OneLinkAll (after G [] \ cuts [((c', (X, !b)) : Visit α)]) [(c', (X, !b))] c' (X, !b) := by
+    · have h3 : OneLinkAll (afterRows G [] \ cuts [((c', (X, !b)) : Visit α)]) [(c', (X, !b))] c' (X, !b) := by
         have ends : ∀ u, CutEnd [((c', (X, !b)) : Visit α)] u → u = c' ∨ u = (X, !b) := by
           rintro u ⟨w, hw⟩
           rw [sideC] at hw
@@ -494,7 +494,7 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
       refine ⟨⟨⟨_, _, h3.oneLink hG (proper.sub _ (by simp)) (by simp)⟩, ?_⟩, _, _, h3⟩
       intro a a' ha; simp [contacts] at ha
     · have h3 : rs = L' ++ r₁ :: (M' ++ r :: rs₂) := by simp [hrs, h2]
-      refine old L' r₁ _ _ h3 fun D a a' _ _ k => k.mono ?_
+      refine old L' r₁ _ _ h3 fun D a a' _ _ k => k.mono_links ?_
       rintro l ⟨⟨g1, g2⟩, g3⟩
       exact ⟨⟨st1 L' (fun x hx => by simp [h3, hx]) g1, g2⟩, g3⟩
     · exact new
@@ -502,9 +502,9 @@ private theorem insert_core {G : Links α} (hG : Matching G) {pend : Set (Sym2 (
       have in2 : ∀ x ∈ L', x ∈ rs := fun x hx => by simp [h3, hx]
       have in3 : ∀ x ∈ rs₁ ++ r :: L', x ∈ rs := fun x hx => by rw [h3]; exact List.mem_append_left _ hx
       refine old _ r₁ _ _ h3 fun D a a' ha ha' k => ?_
-      have := drop_leaf (K := ((after G (rs₁ ++ r :: L') \ {O, S}) \ D) \ cuts r₁) (b := b) (e := v.2)
+      have := drop_leaf (K := ((afterRows G (rs₁ ++ r :: L') \ {O, S}) \ D) \ cuts r₁) (b := b) (e := v.2)
         (fun d f hf => noX _ in3 d f hf.1.1) vX (fun l hl => ?_) ha ha' k
-      · exact this.mono (H := ((after G (rs₁ ++ r :: L') \ {S}) \ D) \ cuts r₁) fun l hl =>
+      · exact this.mono_links (H := ((afterRows G (rs₁ ++ r :: L') \ {S}) \ D) \ cuts r₁) fun l hl =>
           ⟨⟨⟨hl.1.1.1, fun k => hl.1.1.2 (Or.inr k)⟩, hl.1.2⟩, hl.2⟩
       · rcases st2 L' in2 hl.1.1 with g | g
         · exact Or.inl ⟨⟨g, hl.1.2⟩, hl.2⟩
@@ -536,7 +536,7 @@ private theorem back_perm (r : Row α) : ((back r).map cut).Perm (r.map cut) := 
 /-- **Adding a leaf (Lemma 6).** `X` has the cuts `A`, `B` on its two sides, neither is cut by `rs`. The end `e` is at
 a cut of `rs`, not yet joined. Then `X` can be joined to `e` by one of its two ends, all rows staying good. The
 hypothesis `Tight` is also a conclusion, so that leaves can be added again and again. -/
-theorem insert_leaf {G : Links α} (hG : Matching G) {pend : Set (Sym2 (End α) × Sym2 (End α))}
+theorem insert_leaf {G : Links α} (hG : IsMatching G) {pend : Set (Sym2 (End α) × Sym2 (End α))}
     {rs : List (Row α)} (hp : Proper G rs) (hg : Good G pend rs) (ht : Tight G rs) (X : α) (l r₀ e : End α)
     (hl : l.1 ≠ X) (hr : r₀.1 ≠ X)
     (hA : s(l, (X, false)) ∈ G) (hB : s(r₀, (X, true)) ∈ G)
@@ -561,13 +561,13 @@ theorem insert_leaf {G : Links α} (hG : Matching G) {pend : Set (Sym2 (End α) 
       · have : back Q ++ [v₀.swap] = back r := by rw [hPQ]; simp [back]
         exact ⟨back Q, v₀.swap, h.symm, by rw [this, cuts_back], fun l => by rw [this, mem_contacts_back],
           by rw [this]; exact back_perm r⟩
-      · exact absurd (mem_contacts.2 ⟨P, w, v₀, Q, by simp [hPQ], by rw [h]; exact Sym2.eq_swap⟩) (he2 w.2)
+      · exact absurd (mem_contacts_iff.2 ⟨P, w, v₀, Q, by simp [hPQ], by rw [h]; exact Sym2.eq_swap⟩) (he2 w.2)
     · cases Q with
       | nil => exact ⟨P, v₀, h.symm, by rw [hPQ], fun l => by rw [hPQ], by rw [hPQ]⟩
-      | cons w Q => exact absurd (mem_contacts.2 ⟨P, v₀, w, Q, hPQ, by rw [h]⟩) (he2 w.1)
+      | cons w Q => exact absurd (mem_contacts_iff.2 ⟨P, v₀, w, Q, hPQ, by rw [h]⟩) (he2 w.1)
   subst hv
   obtain ⟨rs₁, rs₂, rfl⟩ := List.append_of_mem hrm
-  have hAc : ∀ {l}, l ∈ G → l ∉ allCuts (rs₁ ++ r :: rs₂) → l ∈ after G rs₁ \ cuts r := fun h h' =>
+  have hAc : ∀ {l}, l ∈ G → l ∉ allCuts (rs₁ ++ r :: rs₂) → l ∈ afterRows G rs₁ \ cuts r := fun h h' =>
     ⟨Or.inl ⟨h, fun ⟨r₁, h1, h2⟩ => h' ⟨r₁, by simp [h1], h2⟩⟩, fun h2 => h' ⟨r, hrm, h2⟩⟩
   have a1 := hAc hA hA'
   have b1 := hAc hB hB'
@@ -578,8 +578,8 @@ theorem insert_leaf {G : Links α} (hG : Matching G) {pend : Set (Sym2 (End α) 
       ¬ CutEnd r l' := by
     rintro l' d h h' ⟨w, hw⟩
     exact h' (by rw [hG.1 _ _ _ h (hp.sub r hrm hw)]; exact ⟨r, hrm, hw⟩)
-  obtain ⟨c, hc, h1⟩ := choose_side (H := after G rs₁ \ cuts r)
-    (H' := (after G rs₁ \ cuts r) \ {s(l, (X, false)), s(r₀, (X, true))}) (Z := {u | CutEnd r u})
+  obtain ⟨c, hc, h1⟩ := choose_side (H := afterRows G rs₁ \ cuts r)
+    (H' := (afterRows G rs₁ \ cuts r) \ {s(l, (X, false)), s(r₀, (X, true))}) (Z := {u | CutEnd r u})
     (l := l) (r₀ := r₀) (s := s) (t := t) Set.sdiff_subset (hM.mono fun _ h => h.1.1)
     (by
       rintro u ⟨w, hw⟩ g hg'

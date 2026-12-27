@@ -110,7 +110,7 @@ def RowGood (H : Links α) (pend : Set (Sym2 (End α) × Sym2 (End α))) (r : Ro
 
 /-- the rows can be done one after another -/
 def Good (G : Links α) (pend : Set (Sym2 (End α) × Sym2 (End α))) (rs : List (Row α)) : Prop :=
-  ∀ rs₁ r rs₂, rs = rs₁ ++ r :: rs₂ → RowGood (after G rs₁) pend r
+  ∀ rs₁ r rs₂, rs = rs₁ ++ r :: rs₂ → RowGood (afterRows G rs₁) pend r
 
 /-- `u` is an end of a cut of the row -/
 def CutEnd (r : Row α) (u : End α) : Prop := ∃ w, s(u, w) ∈ cuts r
@@ -122,7 +122,7 @@ def OneLinkAll (H : Links α) (r : Row α) (s t : End α) : Prop :=
 
 /-- every row has at most one link in its state, links between the two ends of one cut included -/
 def Tight (G : Links α) (rs : List (Row α)) : Prop :=
-  ∀ rs₁ r rs₂, rs = rs₁ ++ r :: rs₂ → ∃ s t, OneLinkAll (after G rs₁ \ cuts r) r s t
+  ∀ rs₁ r rs₂, rs = rs₁ ++ r :: rs₂ → ∃ s t, OneLinkAll (afterRows G rs₁ \ cuts r) r s t
 
 /-- the links cut by the rows, and the contacts made -/
 def allCuts (rs : List (Row α)) : Links α := {l | ∃ r ∈ rs, l ∈ cuts r}

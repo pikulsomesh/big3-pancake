@@ -39,8 +39,6 @@ theorem Good.mono {α : Type} {G : Links α} {p p' : Set (Sym2 (End α) × Sym2 
 namespace TargetData
 variable (d : TargetData t K)
 
-theorem pos_of {c : Ct t} (h : c ∈ d.cutsIn ∨ c ∈ d.glue) : (c.1 : ℕ) ≠ 0 := fun e =>
-  d.inside c h (by rw [e, Nat.zero_mod])
 theorem cut_mem_G {c : Ct t} (h : c ∈ d.cutsIn) : cutL c ∈ d.G := .inl ⟨c, .inl h, rfl⟩
 
 /-- the places on the line -/
@@ -53,7 +51,7 @@ theorem G_line : Realizes (lineStack (linePos t) fun _ => false) d.G := by
     simp [linePos] at this ⊢; omega
   · exact ⟨(i, 0), (i, 1), by simp [linePos]; omega, Sym2.eq_swap⟩
   · exact ⟨(i, 1), (i, 2), by simp [linePos]; omega, rfl⟩
-theorem G_matching : Matching d.G := matching_of_realizes (lineStack_full _ _) d.G_line
+theorem G_matching : IsMatching d.G := matching_of_realizes (lineStack_full _ _) d.G_line
 
 /-- in a finite set without cycles some arrow leads out of the set -/
 theorem exists_leaf (S : Finset (Fin t)) (hS : S.Nonempty) (h : ∀ v ∈ S, d.Tree v) :
@@ -291,21 +289,21 @@ theorem mem_allCuts {rs : List (Row α)} {l} : l ∈ allCuts rs ↔ l ∈ rs.fla
   exact ⟨fun ⟨r, hr, v, hv, e⟩ => ⟨v, ⟨r, hr, hv⟩, e.symm⟩, fun ⟨v, ⟨r, hr, hv⟩, e⟩ => ⟨r, hr, v, hv, e.symm⟩⟩
 
 theorem after_congr {G : Links α} {rs rs' : List (Row α)} (h : allCuts rs = allCuts rs')
-    (h' : allContacts rs = allContacts rs') : after G rs = after G rs' :=
+    (h' : allContacts rs = allContacts rs') : afterRows G rs = afterRows G rs' :=
   congrArg₂ (fun A B => (G \ A) ∪ B) h h'
 
 /-- every row gets a direction -/
 theorem directed {G : Links α} (rs : List (Row α)) (hg : Good G ∅ rs) (hne : ∀ r ∈ rs, r ≠ []) :
     ∃ rs' : List (Row α), (rs'.flatten.map cut).Perm (rs.flatten.map cut) ∧
       allContacts rs' = allContacts rs ∧ (∀ r ∈ rs', r ≠ []) ∧
-      ∀ p r q, rs' = p ++ r :: q → Dir (after G p) r := by
+      ∀ p r q, rs' = p ++ r :: q → Dir (afterRows G p) r := by
   induction rs using List.reverseRecOn with
   | nil => exact ⟨[], .refl _, rfl, by simp, by simp⟩
   | append_singleton rs r ih =>
     obtain ⟨rs', h1, h2, h3, h4⟩ := ih
       (fun p q s e => hg p q (s ++ [r]) (by rw [e]; simp)) fun q hq => hne q (by simp [hq])
     obtain ⟨r', hr', hd⟩ := dir_of_good (hne r (by simp)) (hg rs r [] rfl)
-    have e : after G rs' = after G rs :=
+    have e : afterRows G rs' = afterRows G rs :=
       after_congr (by ext l; rw [mem_allCuts, mem_allCuts]; exact h1.mem_iff) h2
     have hne' : r' ≠ [] := by
       rcases hr' with rfl | rfl
@@ -349,7 +347,7 @@ theorem Proper.of_perm {G : Links α} {rs rs' : List (Row α)} (h : Proper G rs)
 
 /-- the cuts of a row are still there before it -/
 theorem Proper.cuts_after {G : Links α} {rs₁ rs₂ : List (Row α)} {r : Row α}
-    (h : Proper G (rs₁ ++ r :: rs₂)) : cuts r ⊆ after G rs₁ ∧ (r.map cut).Nodup := by
+    (h : Proper G (rs₁ ++ r :: rs₂)) : cuts r ⊆ afterRows G rs₁ ∧ (r.map cut).Nodup := by
   have hn := h.nodup
   simp only [List.flatten_append, List.flatten_cons, List.map_append, List.nodup_append] at hn
   refine ⟨fun l hl => .inl ⟨h.sub r (by simp) hl, fun hl' => ?_⟩, hn.2.1.1⟩
@@ -451,7 +449,7 @@ variable (d) in
 /-- `R a` are the rows of the operation `a` -/
 structure Ops (lab : Fin t → Fin t) (ch : Fin t → Bool) (R : Fin t → List (Row (Lt t))) : Prop where
   proper : ∀ a, Proper d.G (R a)
-  dir : ∀ a p r q, R a = p ++ r :: q → Dir (after d.G p) r
+  dir : ∀ a p r q, R a = p ++ r :: q → Dir (afterRows d.G p) r
   cuts : ∀ a l, l ∈ allCuts (R a) ↔ ∃ c ∈ d.cutsIn, lab c.1 = a ∧ l = cutL c
   contacts : ∀ a l, l ∈ allContacts (R a) ↔ ∃ k τ, lab k = a ∧ d.tg k = some τ ∧ l = arrow ch k τ
 
@@ -533,8 +531,8 @@ theorem not_sp {J : List (Fin t)} {c : Ct t} (hc : lab c.1 ∉ J) {u f : End (Lt
 /-- the links after the operations `J` and a part `p` of the operation `a` -/
 theorem Ops.state (h1 : ∀ i τ, d.tg i = some τ → lab τ.owner = lab i) {J : List (Fin t)} {a : Fin t}
     (ha : a ∉ J) {p : List (Row (Lt t))} (hp : ∀ r ∈ p, r ∈ R a) (X : Links (Lt t)) (e f : End (Lt t))
-    (h : s(e, f) ∈ after d.G ((J.map R).flatten ++ p) \ X) :
-    (s(e, f) ∈ after d.G p \ X ∧ ¬ d.Sp {k | lab k ∈ J} e.1 ∧ ¬ d.Sp {k | lab k ∈ J} f.1) ∨
+    (h : s(e, f) ∈ afterRows d.G ((J.map R).flatten ++ p) \ X) :
+    (s(e, f) ∈ afterRows d.G p \ X ∧ ¬ d.Sp {k | lab k ∈ J} e.1 ∧ ¬ d.Sp {k | lab k ∈ J} f.1) ∨
       ∃ k τ, d.tg k = some τ ∧ k ∈ {k | lab k ∈ J} ∧ s(e, f) = arrow ch k τ := by
   obtain ⟨⟨hG, hno⟩ | ⟨r, hr, hl⟩, hX⟩ := h
   · refine .inl ⟨⟨.inl ⟨hG, fun ⟨r, hr, hl⟩ => hno ⟨r, by simp [hr], hl⟩⟩, hX⟩, ?_⟩
@@ -618,7 +616,7 @@ theorem Ops.meet (h1 : ∀ i τ, d.tg i = some τ → lab τ.owner = lab i) {J :
     {a b : Fin t} (ha : a ∉ J) (hb : b ∉ J) {r r' : Row (Lt t)} (hr : r ∈ R a) (hr' : r' ∈ R b)
     (h : Meet (performAll d.G (J.map R).flatten) r r') :
     ∃ i j, lab i = a ∧ lab j = b ∧ (i : ℕ) / K = j / K := by
-  rw [performAll_eq (hR.proper_all hJ)] at h
+  rw [performAll_eq_afterRows (hR.proper_all hJ)] at h
   obtain ⟨v, hv, v', hv', h⟩ := h
   have hend : ∀ {a r v}, a ∉ J → r ∈ R a → v ∈ r → ¬ d.Sp {k | lab k ∈ J} v.1.1 ∧
       ∃ i, lab i = a ∧ (v.1.1.1 : ℕ) / K = i / K := by

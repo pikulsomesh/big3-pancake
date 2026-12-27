@@ -36,7 +36,7 @@ structure Inv (d : TargetData t K) (ch : Fin t → Bool) (T : Set (Fin t)) (R : 
   sub : R ⊆ d.cutsIn
   proper : Proper d.G rs
   good : ∀ rs₁ r rs₂, rs = rs₁ ++ r :: rs₂ →
-    RowGood (after d.G rs₁) (pairsOf T) r ∧ ∃ s t, OneLinkAll (after d.G rs₁ \ cuts r) r s t
+    RowGood (afterRows d.G rs₁) (pairsOf T) r ∧ ∃ s t, OneLinkAll (afterRows d.G rs₁ \ cuts r) r s t
   cutsEq : allCuts rs = {l | ∃ c ∈ R, l = cutL c}
   consEq : allContacts rs = {l | ∃ k ∈ N, ∃ τ, d.tg k = some τ ∧ l = arrow ch k τ}
 
@@ -79,7 +79,7 @@ theorem Inv.snoc {rs : List (Row (Lt t))} (h : Inv d ch T R N rs) {r : Row (Lt t
       obtain ⟨c, h2, h3⟩ := h1.2 ⟨c, hc, rfl⟩
       exact ⟨c, h2, h3.symm⟩
   have hin : ∀ c ∈ d.cutsIn, cutL c ∈ d.G := fun c hc => Or.inl ⟨c, Or.inl hc, rfl⟩
-  have hst : ∀ l ∈ after d.G rs, l ∉ cuts r → ∀ R'' : Set (Ct t), (∀ c ∈ R'', c ∈ R' ∨ l ≠ cutL c) →
+  have hst : ∀ l ∈ afterRows d.G rs, l ∉ cuts r → ∀ R'' : Set (Ct t), (∀ c ∈ R'', c ∈ R' ∨ l ≠ cutL c) →
       l ∈ d.St ch R'' N := by
     rintro l (⟨h1, h2⟩ | h1) h3 R'' hR''
     · rcases h1 with ⟨c, hc, rfl⟩ | h1
@@ -94,8 +94,8 @@ theorem Inv.snoc {rs : List (Row (Lt t))} (h : Inv d ch T R N rs) {r : Row (Lt t
     · have : l ∈ allContacts rs := h1
       rw [h.consEq] at this
       exact Or.inr (Or.inr this)
-  have hst1 : after d.G rs \ cuts r ⊆ d.St ch R' N := fun l hl => hst l hl.1 hl.2 R' fun _ h => Or.inl h
-  have hst2 : ∀ v b, (after d.G rs \ {cutL (v, b)}) \ cuts r ⊆ d.St ch (insert (v, b) R') N := by
+  have hst1 : afterRows d.G rs \ cuts r ⊆ d.St ch R' N := fun l hl => hst l hl.1 hl.2 R' fun _ h => Or.inl h
+  have hst2 : ∀ v b, (afterRows d.G rs \ {cutL (v, b)}) \ cuts r ⊆ d.St ch (insert (v, b) R') N := by
     intro v b l hl
     refine hst l hl.1.1 hl.2 _ fun c hc => ?_
     rcases hc with rfl | hc
@@ -103,14 +103,14 @@ theorem Inv.snoc {rs : List (Row (Lt t))} (h : Inv d ch T R N rs) {r : Row (Lt t
     · exact Or.inl hc
   have tr : ∀ {a b : Lt t}, (¬ SamePiece (d.St ch R' N) a b ∨
       ∃ v ∈ T, ∀ b', ¬ SamePiece (d.St ch (insert (v, b') R') N) a b) →
-      ¬ SamePiece (after d.G rs \ cuts r) a b ∨ ∃ p ∈ pairsOf T,
-        ¬ SamePiece ((after d.G rs \ {p.1}) \ cuts r) a b ∧
-        ¬ SamePiece ((after d.G rs \ {p.2}) \ cuts r) a b := by
+      ¬ SamePiece (afterRows d.G rs \ cuts r) a b ∨ ∃ p ∈ pairsOf T,
+        ¬ SamePiece ((afterRows d.G rs \ {p.1}) \ cuts r) a b ∧
+        ¬ SamePiece ((afterRows d.G rs \ {p.2}) \ cuts r) a b := by
     intro a b hab
     rcases hab with h | ⟨v, hv, h⟩
-    · exact Or.inl fun h' => h (h'.mono hst1)
-    · exact Or.inr ⟨_, ⟨v, hv, rfl⟩, fun h' => h false (h'.mono (hst2 v false)),
-        fun h' => h true (h'.mono (hst2 v true))⟩
+    · exact Or.inl fun h' => h (h'.mono_links hst1)
+    · exact Or.inr ⟨_, ⟨v, hv, rfl⟩, fun h' => h false (h'.mono_links (hst2 v false)),
+        fun h' => h true (h'.mono_links (hst2 v true))⟩
   refine ⟨?_, ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
   · intro c hc
     rcases (hR' c).1 hc with h1 | h1
@@ -154,7 +154,7 @@ theorem Inv.snoc {rs : List (Row (Lt t))} (h : Inv d ch T R N rs) {r : Row (Lt t
       obtain ⟨s, t', h3⟩ := hg.one
       obtain ⟨s₁, t₁, h4⟩ := hg.tight
       exact ⟨⟨⟨s, t', h3.mono hst1⟩, fun a b hab => tr (hg.con a b hab)⟩, s₁, t₁,
-        fun u w hu hw hne hp => h4 u w hu hw hne (hp.mono hst1)⟩
+        fun u w hu hw hne hp => h4 u w hu hw hne (hp.mono_links hst1)⟩
     · have e' : rs ++ [r] = (rs₁ ++ r' :: rs₃) ++ [r''] := by simpa using e
       obtain ⟨h1, -⟩ := List.append_inj' e' rfl
       exact h.good rs₁ r' rs₃ h1

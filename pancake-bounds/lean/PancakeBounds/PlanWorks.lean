@@ -17,43 +17,43 @@ variable {α : Type}
 /-- from the end at which a pancake is left to the end at which the next one is left -/
 def Next (H : Links α) (e e' : End α) : Prop := ∃ f, s(e, f) ∈ H ∧ e' = lower f
 
-theorem lower_lower (e : End α) : lower (lower e) = e := by simp [lower]
+theorem lower_lower_end (e : End α) : lower (lower e) = e := by simp [lower]
 theorem fst_eq {β : Type} {x y : β × Bool} {b d : Bool} (h : (x.1, b) = (y.1, d)) : x.1 = y.1 :=
   (Prod.mk.inj h).1
 theorem lower_ne (e : End α) : lower e ≠ e := fun h => by
   have := congrArg Prod.snd h; simp [lower] at this
-theorem eq_or_lower {e f : End α} (h : e.1 = f.1) : e = f ∨ e = lower f := by
+theorem eq_or_lower_end {e f : End α} (h : e.1 = f.1) : e = f ∨ e = lower f := by
   obtain ⟨a, b⟩ := e; obtain ⟨a', b'⟩ := f
   simp only at h; subst h
   cases b <;> cases b' <;> simp [lower]
 
 /-- a free end of the piece of the free end `s`, other than `s`, is reached by walking from `s` -/
-theorem walk {H : Links α} (hH : Matching H) {s t : End α} (hs : Free H s) (ht : Free H t) (h1 : s ≠ t)
+theorem walk {H : Links α} (hH : IsMatching H) {s t : End α} (hs : Free H s) (ht : Free H t) (h1 : s ≠ t)
     (h : SamePiece H s.1 t.1) : Relation.ReflTransGen (Next H) (lower s) t := by
   have back : ∀ e, Relation.ReflTransGen (Next H) (lower s) e → ∀ g, s(lower e, g) ∈ H →
       Relation.ReflTransGen (Next H) (lower s) g := by
     intro e he g hg
     rcases Relation.ReflTransGen.cases_tail he with rfl | ⟨e', he', f, hf, rfl⟩
-    · rw [lower_lower] at hg; exact absurd hg (hs g)
-    · rw [lower_lower] at hg
+    · rw [lower_lower_end] at hg; exact absurd hg (hs g)
+    · rw [lower_lower_end] at hg
       rwa [hH.1 f g e' hg (by rwa [Sym2.eq_swap])]
   have step : ∀ e f : End α, s(e, f) ∈ H → (∃ x, Relation.ReflTransGen (Next H) (lower s) x ∧ x.1 = e.1) →
       ∃ x, Relation.ReflTransGen (Next H) (lower s) x ∧ x.1 = f.1 := by
     rintro e f hef ⟨x, hx, hxe⟩
-    rcases eq_or_lower hxe with rfl | rfl
+    rcases eq_or_lower_end hxe with rfl | rfl
     · exact ⟨lower f, hx.tail ⟨f, hef, rfl⟩, rfl⟩
-    · exact ⟨f, back _ hx f (by rwa [lower_lower]), rfl⟩
+    · exact ⟨f, back _ hx f (by rwa [lower_lower_end]), rfl⟩
   have h2 := SamePiece.const (fun a => ∃ x, Relation.ReflTransGen (Next H) (lower s) x ∧ x.1 = a)
     (fun e f hef => propext ⟨step e f hef, step f e (by rwa [Sym2.eq_swap])⟩) h
   obtain ⟨x, hx, hxt⟩ := h2.mp ⟨lower s, .refl, rfl⟩
-  rcases eq_or_lower hxt with rfl | rfl
+  rcases eq_or_lower_end hxt with rfl | rfl
   · exact hx
   · rcases Relation.ReflTransGen.cases_tail hx with h3 | ⟨e', -, f, hf, h3⟩
-    · exact absurd (by rw [← lower_lower s, ← h3, lower_lower]) h1
-    · rw [← lower_lower t, h3, lower_lower] at ht
+    · exact absurd (by rw [← lower_lower_end s, ← h3, lower_lower_end]) h1
+    · rw [← lower_lower_end t, h3, lower_lower_end] at ht
       exact absurd (by rwa [Sym2.eq_swap]) (ht e')
 
-theorem free_unique {H : Links α} (hH : Matching H) {s t t' : End α} (hs : Free H s) (ht : Free H t)
+theorem free_unique {H : Links α} (hH : IsMatching H) {s t t' : End α} (hs : Free H s) (ht : Free H t)
     (ht' : Free H t') (h1 : s ≠ t) (h2 : s ≠ t') (h : SamePiece H s.1 t.1) (h' : SamePiece H s.1 t'.1) :
     t = t' := by
   have U : Relator.RightUnique (Next H) := by
@@ -83,7 +83,7 @@ theorem links_right (A : Stack α) {B : Stack α} {l} (h : l ∈ links B) : l �
   obtain ⟨e, f, rfl, U, a, b, V, rfl, h2⟩ := h
   exact ⟨e, f, rfl, A ++ U, a, b, V, by simp, h2⟩
 
-theorem links_rv {A : Stack α} {l} (h : l ∈ links A) : l ∈ links (rv A) := by
+theorem links_turned {A : Stack α} {l} (h : l ∈ links A) : l ∈ links (rv A) := by
   obtain ⟨e, f, rfl, U, a, b, V, rfl, h2⟩ := h
   refine ⟨e, f, rfl, rv V, lower b, lower a, rv U, by simp [rv, lower], ?_⟩
   rcases h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -107,7 +107,7 @@ theorem links_split {A B : Stack α} {l} (h : l ∈ links (A ++ B)) :
       obtain ⟨rfl, rfl, rfl⟩ := h4
       exact Or.inl ⟨e, f, rfl, U, a, b, M, rfl, h2⟩
 
-theorem links_mem {T : Stack α} {e f : End α} (h : s(e, f) ∈ links T) : e.1 ∈ T.map Prod.fst := by
+theorem links_mem_stack {T : Stack α} {e f : End α} (h : s(e, f) ∈ links T) : e.1 ∈ T.map Prod.fst := by
   obtain ⟨A, x, y, B, rfl, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ := facing_of_link h <;> simp [lower, upper]
 
 theorem links_ne {T : Stack α} (hT : (T.map Prod.fst).Nodup) (e : End α) : s(e, e) ∉ links T := by
@@ -142,7 +142,7 @@ theorem map_rv (A : Stack α) : ((rv A).map Prod.fst).Perm (A.map Prod.fst) := b
   rw [e]; exact List.reverse_perm _
 
 theorem matching_of_realizes {G : Links α} {T : Stack α} (hT : Full T) (hG : Realizes T G) :
-    Matching G :=
+    IsMatching G :=
   ⟨fun _ _ _ h h' => links_unique hT.1 (hG h) (hG h'), fun e h => links_ne hT.1 e (hG h)⟩
 
 /-! ### Taking a block out of a stack -/
@@ -180,12 +180,12 @@ theorem extract {H : Links α} {U : Stack α} {s : End α} (hs : Free H s) (hm :
       ((P ++ x :: Q).map Prod.fst).Perm (U.map Prod.fst) ∧ ∀ l ∈ links U, l ∈ links (P ++ x :: Q) := by
     obtain ⟨x, hx, hxs⟩ := List.mem_map.1 hm
     obtain ⟨P, Q, rfl⟩ := List.append_of_mem hx
-    rcases eq_or_lower hxs with rfl | rfl
+    rcases eq_or_lower_end hxs with rfl | rfl
     · have e : rv (P ++ x :: Q) = rv Q ++ lower x :: rv P := by simp [rv, lower]
-      refine ⟨rv Q, lower x, rv P, lower_lower _, ?_, fun l hl => ?_⟩
+      refine ⟨rv Q, lower x, rv P, lower_lower_end _, ?_, fun l hl => ?_⟩
       · rw [← e]; exact map_rv _
-      · rw [← e]; exact links_rv hl
-    · exact ⟨P, _, Q, lower_lower _, .refl _, fun _ h => h⟩
+      · rw [← e]; exact links_turned hl
+    · exact ⟨P, _, Q, lower_lower_end _, .refl _, fun _ h => h⟩
   obtain ⟨P', Z, rfl, h3, h4⟩ := climb (H := H) s.1 P x [] (by
     intro p hp
     rw [List.mem_singleton.1 hp, ← hx]; exact .refl _)
@@ -347,7 +347,7 @@ theorem facing_above {L1 L2 : List (Cut ι)} {c : Cut ι} (hn : ((L1 ++ c :: L2)
 
 /-- The pieces of `H` can be put in an order in which the cuts lie as in `L`. The lower part `V` is built from
 below; `U` holds the pieces that are not used yet. -/
-theorem build {H : Links α} (hM : Matching H) {T : Stack α} (hT : (T.map Prod.fst).Nodup)
+theorem build {H : Links α} (hM : IsMatching H) {T : Stack α} (hT : (T.map Prod.fst).Nodup)
     (hH : Realizes T H) (φ : Slot ι → End α) (hi : Function.Injective φ) (hfr : ∀ z, Free H (φ z))
     (hm : ∀ z, (φ z).1 ∈ T.map Prod.fst)
     (hself : ∀ c : Cut ι, ¬ SamePiece H (φ (lower c)).1 (φ (upper c)).1)
@@ -395,7 +395,7 @@ theorem build {H : Links α} (hM : Matching H) {T : Stack α} (hT : (T.map Prod.
           exact (map_rv _).append_left _
         · rw [← List.cons_append, ← e]
           rcases a2 l hl with h1 | h1
-          · exact (c3 l hl h1).imp id fun h => links_left _ (links_rv h)
+          · exact (c3 l hl h1).imp id fun h => links_left _ (links_turned h)
           · exact Or.inr (links_right _ h1)
         · refine a3.trans ?_
           rw [← List.cons_append]
@@ -448,7 +448,7 @@ theorem build {H : Links α} (hM : Matching H) {T : Stack α} (hT : (T.map Prod.
       have ht : Free H t := by
         intro f h
         rcases hl _ h with h | h
-        · have := links_mem h
+        · have := links_mem_stack h
           rw [List.map_append, List.nodup_append] at hN
           exact hN.2.2 _ this _ (by simp) rfl
         · rw [List.map_append, List.nodup_append] at hN
@@ -476,7 +476,7 @@ theorem slot_link (φ : Slot ι → End α) {vs : List ι} (hv : ∀ i, i ∈ vs
   exact ⟨h, _, List.mem_map.2 ⟨i, hv i, rfl⟩, h⟩
 
 /-- different slots are different ends -/
-theorem slots_injective {G : Links α} (hM : Matching G) (φ : Slot ι → End α) {vs : List ι}
+theorem slots_injective {G : Links α} (hM : IsMatching G) (φ : Slot ι → End α) {vs : List ι}
     (hv : ∀ i, i ∈ vs) (hc : cuts (row φ vs) ⊆ G) (hn : ((row φ vs).map cut).Nodup) :
     Function.Injective φ := by
   have hcut := fun i b => (slot_link φ hv i b).1
@@ -534,9 +534,9 @@ theorem works_named {G : Links α} {T : Stack α} (hT : Full T) (hG : Realizes T
       rw [e] at h6
       have h6' : s(f, e') ∈ links ((A ++ [x]) ++ y :: B) := by rwa [Sym2.eq_swap]
       rcases links_split h6 with h7 | h7 | ⟨A', x', y', B', h7, h8, h9⟩
-      · exact propext ⟨fun _ => links_mem (by rwa [Sym2.eq_swap]), fun _ => links_mem h7⟩
-      · refine propext ⟨fun h => absurd rfl (hN.2.2 _ h _ (links_mem h7)),
-          fun h => absurd rfl (hN.2.2 _ h _ (links_mem (by rwa [Sym2.eq_swap])))⟩
+      · exact propext ⟨fun _ => links_mem_stack (by rwa [Sym2.eq_swap]), fun _ => links_mem_stack h7⟩
+      · refine propext ⟨fun h => absurd rfl (hN.2.2 _ h _ (links_mem_stack h7)),
+          fun h => absurd rfl (hN.2.2 _ h _ (links_mem_stack (by rwa [Sym2.eq_swap])))⟩
       · have g1 : x = x' := by simpa using (List.append_inj' h7 rfl).2
         simp only [List.cons.injEq] at h8
         rw [h9, ← g1, ← h8.1, hxy] at hef
@@ -595,7 +595,7 @@ theorem cuts_back (r : Row α) : cuts (back r) = cuts r := by
   · rintro ⟨_, ⟨v, hv, rfl⟩, rfl⟩; exact ⟨v, hv, Sym2.eq_swap⟩
   · rintro ⟨v, hv, rfl⟩; exact ⟨_, ⟨v, hv, rfl⟩, Sym2.eq_swap⟩
 
-theorem mem_contacts {r : Row α} {l} :
+theorem mem_contacts_iff {r : Row α} {l} :
     l ∈ contacts r ↔ ∃ A v v' B, r = A ++ v :: v' :: B ∧ l = s(v.2, v'.1) := by
   constructor
   · intro h
@@ -618,8 +618,8 @@ theorem mem_contacts {r : Row α} {l} :
 theorem mem_contacts_back (r : Row α) (l) : l ∈ contacts (back r) ↔ l ∈ contacts r := by
   have key : ∀ r : Row α, l ∈ contacts r → l ∈ contacts (back r) := by
     intro r h
-    obtain ⟨A, v, v', B, rfl, rfl⟩ := mem_contacts.1 h
-    exact mem_contacts.2 ⟨back B, v'.swap, v.swap, back A, by simp [back], Sym2.eq_swap⟩
+    obtain ⟨A, v, v', B, rfl, rfl⟩ := mem_contacts_iff.1 h
+    exact mem_contacts_iff.2 ⟨back B, v'.swap, v.swap, back A, by simp [back], Sym2.eq_swap⟩
   refine ⟨fun h => ?_, key r⟩
   have := key _ h
   simpa [back, List.map_reverse, Function.comp_def] using this
@@ -645,7 +645,7 @@ theorem works_direction [DecidableEq α] (r : Row α) (hr : r ≠ []) (s t : End
       rintro ⟨A, u, v, B, h1, h2⟩
       have h3 := row_slot r
       rw [h1, row, List.map_append, List.map_cons, List.map_cons] at h3
-      refine hc (mem_contacts.2 ⟨_, _, _, _, h3.symm, ?_⟩)
+      refine hc (mem_contacts_iff.2 ⟨_, _, _, _, h3.symm, ?_⟩)
       · rcases h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
         · rfl
         · exact Sym2.eq_swap
@@ -697,11 +697,11 @@ theorem works_direction [DecidableEq α] (r : Row α) (hr : r ≠ []) (s t : End
 /-! ### Lists of rows -/
 
 theorem after_append {G : Links α} {rs₁ rs₂ : List (Row α)} {r : Row α}
-    (h : Proper G (rs₁ ++ r :: rs₂)) : perform (after G rs₁) r = after G (rs₁ ++ [r]) := by
+    (h : Proper G (rs₁ ++ r :: rs₂)) : perform (afterRows G rs₁) r = afterRows G (rs₁ ++ [r]) := by
   have h1 : ∀ r' ∈ rs₁, ∀ l ∈ contacts r', l ∉ cuts r := fun r' hr' l hl hl' =>
     h.new r' (by simp [hr']) l hl (h.sub r (by simp) hl')
   ext l
-  simp only [perform, after, Set.mem_union, Set.mem_sdiff, Set.mem_ofPred_eq, List.mem_append,
+  simp only [perform, afterRows, Set.mem_union, Set.mem_sdiff, Set.mem_ofPred_eq, List.mem_append,
     List.mem_singleton, or_and_right, exists_or, exists_eq_left]
   constructor
   · rintro ((⟨⟨h2, h3⟩, h4⟩ | ⟨h2, h4⟩) | h2)
@@ -713,11 +713,11 @@ theorem after_append {G : Links α} {rs₁ rs₂ : List (Row α)} {r : Row α}
     · exact Or.inl (Or.inr ⟨⟨r', h2, h3⟩, h1 r' h2 l h3⟩)
     · exact Or.inr h2
 
-theorem after_nil (G : Links α) : after G [] = G := by simp [after]
+theorem after_nil (G : Links α) : afterRows G [] = G := by simp [afterRows]
 
-theorem performAll_eq {G : Links α} {rs : List (Row α)} (h : Proper G rs) :
-    performAll G rs = after G rs := by
-  have key : ∀ rs₂ rs₁, rs = rs₁ ++ rs₂ → performAll (after G rs₁) rs₂ = after G rs := by
+theorem performAll_eq_afterRows {G : Links α} {rs : List (Row α)} (h : Proper G rs) :
+    performAll G rs = afterRows G rs := by
+  have key : ∀ rs₂ rs₁, rs = rs₁ ++ rs₂ → performAll (afterRows G rs₁) rs₂ = afterRows G rs := by
     intro rs₂
     induction rs₂ with
     | nil => rintro rs₁ rfl; simp [performAll]
@@ -739,10 +739,10 @@ theorem run_full {r : Row α} {T T' : Stack α} (h : RunS r T T') (hT : Full T) 
 /-- if every row works in the state before it as soon as this state is that of a stack, all rows work -/
 theorem workAll_of {G : Links α} {rs : List (Row α)} (h : Proper G rs) {T : Stack α} (hT : Full T)
     (hG : Realizes T G)
-    (hw : ∀ rs₁ r rs₂, rs = rs₁ ++ r :: rs₂ → ∀ T', Full T' → Realizes T' (after G rs₁) →
-      Works (after G rs₁) r) : WorkAll G rs := by
-  have key : ∀ rs₂ rs₁, rs = rs₁ ++ rs₂ → ∀ T', Full T' → Realizes T' (after G rs₁) →
-      WorkAll (after G rs₁) rs₂ := by
+    (hw : ∀ rs₁ r rs₂, rs = rs₁ ++ r :: rs₂ → ∀ T', Full T' → Realizes T' (afterRows G rs₁) →
+      Works (afterRows G rs₁) r) : WorkAll G rs := by
+  have key : ∀ rs₂ rs₁, rs = rs₁ ++ rs₂ → ∀ T', Full T' → Realizes T' (afterRows G rs₁) →
+      WorkAll (afterRows G rs₁) rs₂ := by
     intro rs₂
     induction rs₂ with
     | nil => intros; trivial

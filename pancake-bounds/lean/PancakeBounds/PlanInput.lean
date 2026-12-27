@@ -36,7 +36,7 @@ theorem facing_of_faceB {ι : Type} [DecidableEq ι] :
     · obtain ⟨A, x', y', B', h1, h2⟩ := facing_of_faceB (y :: B) s t h
       exact ⟨x :: A, x', y', B', by rw [h1]; rfl, h2⟩
 
-theorem cut_mem (r : Row α) (i : Fin r.length) : cut r[i] ∈ cuts r := ⟨_, List.getElem_mem _, rfl⟩
+theorem cut_mem_cuts (r : Row α) (i : Fin r.length) : cut r[i] ∈ cuts r := ⟨_, List.getElem_mem _, rfl⟩
 
 theorem slot_partner (r : Row α) (x : Fin r.length × Bool) :
     s(slot r x, slot r (x.1, !x.2)) = cut r[x.1] := by
@@ -44,11 +44,11 @@ theorem slot_partner (r : Row α) (x : Fin r.length × Bool) :
   · rfl
   · exact Sym2.eq_swap
 
-theorem slot_inj {G : Links α} {r : Row α} (hM : Matching G) (hc : cuts r ⊆ G)
+theorem slot_inj {G : Links α} {r : Row α} (hM : IsMatching G) (hc : cuts r ⊆ G)
     (hn : (r.map cut).Nodup) {x y : Fin r.length × Bool} (h : slot r x = slot r y) : x = y := by
   have hx := slot_partner r x
   have hy := slot_partner r y
-  have e := hM.1 _ _ _ (hx ▸ hc (cut_mem r _)) (h ▸ hy ▸ hc (cut_mem r _))
+  have e := hM.1 _ _ _ (hx ▸ hc (cut_mem_cuts r _)) (h ▸ hy ▸ hc (cut_mem_cuts r _))
   rw [e, h, hy] at hx
   have h1 : y.1 = x.1 := by
     have := List.nodup_iff_injective_getElem.1 hn (a₁ := ⟨y.1, by simp⟩) (a₂ := ⟨x.1, by simp⟩)
@@ -60,21 +60,21 @@ theorem slot_inj {G : Links α} {r : Row α} (hM : Matching G) (hc : cuts r ⊆ 
   by_contra hne
   have hb : c = !b := by cases b <;> cases c <;> simp_all
   subst hb
-  have := hc (cut_mem r j)
+  have := hc (cut_mem_cuts r j)
   rw [← slot_partner r (j, b), h] at this
   exact hM.2 _ this
 
-theorem slot_free {G : Links α} {r : Row α} (hM : Matching G) (hc : cuts r ⊆ G)
+theorem slot_free {G : Links α} {r : Row α} (hM : IsMatching G) (hc : cuts r ⊆ G)
     (x : Fin r.length × Bool) : Free (G \ cuts r) (slot r x) := by
   intro f hf
-  have h := cut_mem r x.1
+  have h := cut_mem_cuts r x.1
   have e := hM.1 _ _ _ hf.1 (slot_partner r x ▸ hc h)
   exact hf.2 (by rw [e, slot_partner]; exact h)
 
-theorem Matching.mono {G H : Links α} (h : G ⊆ H) (hM : Matching H) : Matching G :=
+theorem IsMatching.mono {G H : Links α} (h : G ⊆ H) (hM : IsMatching H) : IsMatching G :=
   ⟨fun e f g h1 h2 => hM.1 e f g (h h1) (h h2), fun e h1 => hM.2 e (h h1)⟩
 
-theorem slot_unique {G : Links α} {r : Row α} (hM : Matching G) (hc : cuts r ⊆ G)
+theorem slot_unique {G : Links α} {r : Row α} (hM : IsMatching G) (hc : cuts r ⊆ G)
     (hn : (r.map cut).Nodup) {x y z : Fin r.length × Bool} (h1 : x ≠ y) (h2 : x ≠ z)
     (h : SamePiece (G \ cuts r) (slot r x).1 (slot r y).1)
     (h' : SamePiece (G \ cuts r) (slot r x).1 (slot r z).1) : y = z :=
@@ -403,9 +403,9 @@ variable (d) in
 def RR (J : List (Fin t)) : Set (Lt t) := {a | a ∉ d.kept ∨ ∃ j ∈ J, d.C j a}
 
 theorem after_eq {row : Fin t → Row (Lt t)} (hrow : ∀ i, d.Spec i (row i)) (J : List (Fin t)) :
-    after d.G (J.map row) = d.HS row (d.RR J) J := by
+    afterRows d.G (J.map row) = d.HS row (d.RR J) J := by
   ext l
-  simp only [after, HS, RR, Set.mem_union, Set.mem_sdiff, Set.mem_ofPred_eq, List.mem_map, mem_G,
+  simp only [afterRows, HS, RR, Set.mem_union, Set.mem_sdiff, Set.mem_ofPred_eq, List.mem_map, mem_G,
     exists_exists_and_eq_and, (hrow _).mem_cuts]
   refine or_congr ⟨?_, ?_⟩ Iff.rfl
   · rintro ⟨⟨a, h, rfl⟩, h2⟩
@@ -464,7 +464,7 @@ theorem exists_start (row : Fin t → Row (Lt t)) (J J' : List (Fin t)) : ∀ (n
 /-- **The partner of a right end.** If the right link of `a` is missing but not cut by an operation of `J`,
 then the other free end of the piece of `a` is a left end, not to the right of `a`. -/
 theorem partner {row : Fin t → Row (Lt t)} (hrow : ∀ i, d.Spec i (row i)) {J J' : List (Fin t)}
-    (hJ : ∀ j ∈ J', j ∈ J) (hM : Matching (d.HS row (d.RR J) J')) {a : Lt t} (ha : a ∈ d.RR J)
+    (hJ : ∀ j ∈ J', j ∈ J) (hM : IsMatching (d.HS row (d.RR J) J')) {a : Lt t} (ha : a ∈ d.RR J)
     (haJ : ∀ j ∈ J', ¬ d.C j a) {e : End (Lt t)} (hf : Free (d.HS row (d.RR J) J') e)
     (hne : (a, true) ≠ e) (h : SamePiece (d.HS row (d.RR J) J') a e.1) :
     e.2 = false ∧ (d.pos e.1 : ℕ) ≤ d.pos a := by
@@ -495,21 +495,21 @@ theorem partner {row : Fin t → Row (Lt t)} (hrow : ∀ i, d.Spec i (row i)) {J
 /-- **Every operation works after any others.** -/
 theorem spec_works {row : Fin t → Row (Lt t)} (hrow : ∀ i, d.Spec i (row i)) {J : List (Fin t)}
     {i : Fin t} (hi : (i, 1) ∈ d.kept) (hiJ : i ∉ J) {T : Stack (Lt t)} (hT : Full T)
-    (hG : Realizes T (after d.G (J.map row))) : Works (after d.G (J.map row)) (row i) := by
+    (hG : Realizes T (afterRows d.G (J.map row))) : Works (afterRows d.G (J.map row)) (row i) := by
   classical
   have hM := matching_of_realizes hT hG
   have hdis : ∀ a, d.C i a → ∀ j ∈ J, ¬ d.C j a := fun a ha j hj h => hiJ (C_disj ha h ▸ hj)
-  have hc : cuts (row i) ⊆ after d.G (J.map row) := by
+  have hc : cuts (row i) ⊆ afterRows d.G (J.map row) := by
     intro l hl
     obtain ⟨a, ha, rfl⟩ := (hrow i).mem_cuts.1 hl
     rw [after_eq hrow]
     exact .inl ⟨a, fun h => h.elim (· (C_kept hi ha)) fun ⟨j, hj, h⟩ => hdis a ha j hj h, rfl⟩
   have key : ∀ a, d.C i a → ∀ e : End (Lt t), (∃ x, slot (row i) x = e) → (a, true) ≠ e →
-      SamePiece (after d.G (J.map row) \ cuts (row i)) a e.1 →
+      SamePiece (afterRows d.G (J.map row) \ cuts (row i)) a e.1 →
       e.2 = false ∧ (d.pos e.1 : ℕ) ≤ d.pos a := by
     rintro a ha _ ⟨x, rfl⟩ hne h
     have hf := slot_free hM hc x
-    have hM' := hM.mono (Set.sdiff_subset (s := after d.G (J.map row)) (t := cuts (row i)))
+    have hM' := hM.mono (Set.sdiff_subset (s := afterRows d.G (J.map row)) (t := cuts (row i)))
     rw [after_eq hrow, HS_diff hrow] at hf hM' h
     exact partner hrow (fun j => List.mem_cons_of_mem _) hM' (.inr ⟨i, List.mem_cons_self, ha⟩)
       (hdis a ha) hf hne h
@@ -743,7 +743,7 @@ theorem conf_degree (hK : 0 < K) (o₁ : Fin t) : {o₂ | d.Conf o₁ o₂}.ncar
 
 theorem conf_of_meet {row : Fin t → Row (Lt t)} (hrow : ∀ i, d.Spec i (row i)) {J : List (Fin t)}
     {i j : Fin t} (hi : (i, 1) ∈ d.kept) (hj : (j, 1) ∈ d.kept)
-    (h : Meet (after d.G (J.map row)) (row i) (row j)) : d.Conf i j := by
+    (h : Meet (afterRows d.G (J.map row)) (row i) (row j)) : d.Conf i j := by
   obtain ⟨v, hv, v', hv', h⟩ := h
   rw [after_eq hrow] at h
   obtain ⟨a, ha, h1⟩ := (hrow i).input hv
@@ -847,7 +847,7 @@ theorem input_plan (K : ℕ) (hK : 0 < K) : ∃ D : ℕ, ∀ (t : ℕ) (d : Inpu
         intro i hi
         obtain ⟨k, -, rfl⟩ := List.mem_map.1 hi
         exact hgk k
-      rw [e, performAll_eq (InputData.rows_proper hrow (hS.map hgi) hS')] at h
+      rw [e, performAll_eq_afterRows (InputData.rows_proper hrow (hS.map hgi) hS')] at h
       rw [hg, List.mem_singleton] at hr hr'
       subst hr hr'
       exact InputData.conf_of_meet hrow (hgk a) (hgk b) h

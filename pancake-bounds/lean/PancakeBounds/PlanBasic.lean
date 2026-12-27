@@ -4,7 +4,7 @@ import PancakeBounds.FourThirds
 # Common notions for the two plans of the 4/3 bound
 
 Towards Theorem 1 of Qin, Sun and Wang (arXiv 2612.29200), Sections 3 and 4. The state after some rows is
-written down directly (`after`), and `OneLink` says that the ends of the cuts of a row are linked at most
+written down directly (`afterRows`), and `OneLink` says that the ends of the cuts of a row are linked at most
 in one prescribed way.
 -/
 
@@ -14,14 +14,14 @@ open Pancake.Rows
 variable {α : Type}
 
 /-- every end is in at most one link -/
-def Matching (G : Links α) : Prop :=
+def IsMatching (G : Links α) : Prop :=
   (∀ e f g, s(e, f) ∈ G → s(e, g) ∈ G → f = g) ∧ ∀ e, s(e, e) ∉ G
 
 /-- the end `e` is in no link -/
 def Free (G : Links α) (e : End α) : Prop := ∀ f, s(e, f) ∉ G
 
 /-- the links after the rows `rs`, if no contact is cut later -/
-def after (G : Links α) (rs : List (Row α)) : Links α :=
+def afterRows (G : Links α) (rs : List (Row α)) : Links α :=
   (G \ {l | ∃ r ∈ rs, l ∈ cuts r}) ∪ {l | ∃ r ∈ rs, l ∈ contacts r}
 
 /-- all cuts are different links of `G`, and no contact is a link of `G` -/
@@ -39,7 +39,7 @@ def OneLink (H : Links α) (r : Row α) (s t : End α) : Prop :=
 /-- the row in the opposite direction; it makes the same contacts -/
 def back (r : Row α) : Row α := (r.map Prod.swap).reverse
 
-theorem SamePiece.mono {G H : Links α} (h : G ⊆ H) {a b : α} (g : SamePiece G a b) :
+theorem SamePiece.mono_links {G H : Links α} (h : G ⊆ H) {a b : α} (g : SamePiece G a b) :
     SamePiece H a b := by
   induction g with
   | rel a b h1 => obtain ⟨s, t, h1⟩ := h1; exact .rel _ _ ⟨s, t, h h1⟩
@@ -68,6 +68,6 @@ theorem SamePiece.const {G : Links α} {β : Type*} (φ : α → β)
 
 theorem OneLink.mono {G H : Links α} (h : G ⊆ H) {r : Row α} {s t : End α} (g : OneLink H r s t) :
     OneLink G r s t :=
-  fun v hv v' hv' hne u w hu hw hp => g v hv v' hv' hne u w hu hw (hp.mono h)
+  fun v hv v' hv' hne u w hu hw hp => g v hv v' hv' hne u w hu hw (hp.mono_links h)
 
 end Pancake.FT
