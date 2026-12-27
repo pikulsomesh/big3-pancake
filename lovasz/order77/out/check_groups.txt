@@ -1,0 +1,2 @@
+163 groups enumerated, 59 qualifying marked groups; orders (number of marked groups): 672(1) 1008(1) 2184(10) 2352(2) 4368(5) 4704(1) 5040(7) 7056(3) 10206(1) 12096(1) 15288(9) 19656(1) 21504(1) 24360(3) 30576(5) 30618(3) 79464(1) 84672(1) 158928(1) 556248(1) 1112496(1)
+59 Hamilton cycles walked and correct, 0 not; the two lists of groups are equal

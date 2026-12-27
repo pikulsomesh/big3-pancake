@@ -1,0 +1,223 @@
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=7 k=20 v=4920 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=3 by=6 b2/m=22.1 kap=2 diam=6 av=3.91 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=22 k=21 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=11 by=4 b2/m=38.1 kap=2 diam=4 av=3.01 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=19 k=18 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=5 by=12 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=2184 m=7 l=6 k=6 v=156 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=14.1 kap=2 diam=3 av=2.26 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=9 k=19 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=9 by=6 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=43 k=22 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=6 b2/m=24.1 kap=2 diam=5 av=3.80 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=15 k=14 v=812 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=11 by=12 b2/m=30.1 kap=2 diam=4 av=2.41 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=21 k=21 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=5 by=14 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=2184 m=7 l=6 k=7 v=156 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=3 by=4 b2/m=14.1 kap=2 diam=3 av=2.26 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=5 k=9 v=684 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=5 av=3.24 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=14 k=14 v=2436 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=5 av=3.90 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=11 k=11 v=552 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=5 by=8 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=2184 m=7 l=7 k=7 v=156 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=3 by=5 b2/m=14.1 kap=2 diam=3 av=2.26 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=9 k=10 v=380 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=9 by=6 b2/m=18.1 kap=4 diam=3 av=2.52 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=11 k=11 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=6 b2/m=44.0 kap=2 diam=3 av=2.49 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=10 k=19 v=684 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=5 by=4 b2/m=18.2 kap=1 diam=5 av=3.24 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=15 k=7 v=812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=4 b2/m=30.1 kap=2 diam=3 av=2.41 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=11 k=23 v=552 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=11 by=8 b2/m=21.1 kap=5 diam=3 av=2.54 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=7 k=7 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=22.1 kap=2 diam=4 av=3.38 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=12 k=23 v=552 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=11 by=10 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=15 k=5 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=22.1 kap=2 diam=4 av=3.38 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=19 k=19 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=11 by=12 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=5 k=14 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=20.1 kap=2 diam=6 av=3.44 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=21 k=3 v=4920 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=22.1 kap=2 diam=5 av=3.81 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=7 k=5 v=1640 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=2184 m=7 l=7 k=3 v=156 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=14.1 kap=2 diam=3 av=2.26 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=15 k=14 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=20.1 kap=2 diam=6 av=3.44 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=10 k=7 v=4920 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=26.1 kap=1 diam=5 av=3.62 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=19 k=19 v=684 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=5 by=5 b2/m=14.2 kap=2 diam=5 av=3.46 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=5 k=20 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=5 k=4 v=4920 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=25.1 kap=2 diam=6 av=3.72 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=22 k=22 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=11 by=2 b2/m=42.1 kap=1 diam=5 av=3.00 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=10 k=5 v=684 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=16.2 kap=2 diam=5 av=3.29 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=11 k=4 v=552 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=21.1 kap=5 diam=3 av=2.54 comps=1 odd=0 good=-1 2k<=m:1
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=22 k=11 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=11 by=14 b2/m=44.0 kap=2 diam=3 av=2.49 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=12 k=12 v=552 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=7 by=10 b2/m=21.1 kap=5 diam=3 av=2.54 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=29760 m=5 l=15 k=5 v=2976 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=5 av=3.98 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=15 k=15 v=2436 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=5 by=3 b2/m=16.2 kap=2 diam=6 av=3.98 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=29760 m=5 l=5 k=15 v=2976 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=6 av=3.98 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=7 k=5 v=812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=30.1 kap=2 diam=4 av=2.41 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=7 k=14 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=3 by=6 b2/m=22.1 kap=2 diam=4 av=3.38 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=5 l=7 k=20 v=6888 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=17.2 kap=2 diam=6 av=4.51 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=5 k=15 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=32.1 kap=2 diam=3 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=20 k=21 v=4920 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=25.1 kap=2 diam=6 av=3.72 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=4896 m=9 l=8 k=8 v=272 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=18.1 kap=2 diam=3 av=2.33 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=6 k=9 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=3 by=4 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=5 k=5 v=380 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.1 kap=4 diam=3 av=2.52 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=5 l=10 k=10 v=6888 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=16.2 kap=2 diam=8 av=4.55 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=19 k=10 v=684 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=18.2 kap=1 diam=5 av=3.24 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=15 k=7 v=2436 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=5 av=3.81 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=9 l=19 k=18 v=2812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=6 b2/m=26.1 kap=2 diam=6 av=3.35 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=4896 m=9 l=9 k=4 v=272 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=18.1 kap=2 diam=3 av=2.33 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=23 k=23 v=552 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=11 by=11 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=14 k=7 v=812 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=30.1 kap=2 diam=4 av=2.41 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=15 k=15 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=22.1 kap=2 diam=5 av=3.30 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=7 k=3 v=812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=30.1 kap=2 diam=3 av=2.41 comps=1 odd=0 good=-1 2k<=m:1
+R0!
+R0!
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=9 k=18 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=5 by=10 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=5 k=7 v=812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=30.1 kap=2 diam=4 av=2.41 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=21 k=7 v=3612 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=7 by=4 b2/m=42.1 kap=1 diam=5 av=3.00 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=31 k=16 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=15 by=14 b2/m=32.1 kap=2 diam=3 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=10 k=5 v=380 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=3 b2/m=20.1 kap=2 diam=4 av=2.47 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=10 k=5 v=1640 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=15 k=14 v=2436 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=16.2 kap=2 diam=6 av=4.17 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=19 k=5 v=380 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=6 b2/m=20.1 kap=2 diam=4 av=2.47 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=10 k=9 v=380 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=4 b2/m=18.1 kap=4 diam=3 av=2.52 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=19 k=9 v=684 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=18.2 kap=1 diam=4 av=3.20 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=23 k=12 v=552 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=11 by=11 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=9 k=6 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=5 k=16 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=32.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=2184 m=7 l=7 k=6 v=156 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=3 by=6 b2/m=14.1 kap=2 diam=3 av=2.26 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=19 k=9 v=380 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=9 by=6 b2/m=18.1 kap=4 diam=3 av=2.52 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=11 k=7 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=11 k=22 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=44.0 kap=2 diam=3 av=2.49 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=29760 m=5 l=31 k=16 v=2976 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=18.2 kap=1 diam=6 av=3.98 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=20 k=5 v=1640 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=15 k=16 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=7 by=10 b2/m=32.1 kap=2 diam=3 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=9 k=10 v=684 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=14.2 kap=2 diam=6 av=3.54 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=11 k=43 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=4 b2/m=38.1 kap=2 diam=5 av=3.04 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=14 k=15 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=22.1 kap=2 diam=5 av=3.30 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=31 k=8 v=992 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=8 b2/m=32.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=5 k=21 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=3 by=6 b2/m=42.0 kap=2 diam=4 av=2.44 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+R0!
+R0!
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=16 k=15 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=11 by=8 b2/m=27.1 kap=7 diam=3 av=2.56 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=9 k=19 v=380 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=9 by=8 b2/m=18.1 kap=4 diam=3 av=2.52 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=22 k=21 v=1892 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=15 by=8 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=43 k=43 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=11 by=11 b2/m=34.1 kap=2 diam=5 av=3.09 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=29760 m=5 l=16 k=31 v=2976 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=15.2 kap=2 diam=7 av=4.33 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=21 k=22 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=15 by=16 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=18 k=6 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=6 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=10 k=5 v=4920 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=26.1 kap=1 diam=5 av=3.63 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=15 k=5 v=992 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=32.1 kap=2 diam=3 av=2.48 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=23 k=11 v=552 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=11 by=10 b2/m=21.1 kap=5 diam=3 av=2.54 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=9 l=19 k=19 v=2812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=2 b2/m=30.1 kap=2 diam=4 av=3.21 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=21 k=11 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=32.1 kap=2 diam=5 av=3.17 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=11 k=11 v=3612 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=34.1 kap=2 diam=5 av=3.09 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=31 k=4 v=992 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=32.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=20 k=21 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=11 by=15 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=11 k=3 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=22.1 kap=2 diam=6 av=3.80 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=14 k=5 v=2436 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=5 av=3.81 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=6 k=23 v=552 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=7 by=6 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=4896 m=9 l=9 k=3 v=272 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=18.1 kap=2 diam=3 av=2.33 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=5 k=19 v=380 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=3 by=4 b2/m=20.1 kap=2 diam=4 av=2.47 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=10 k=9 v=684 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=14.2 kap=2 diam=6 av=3.54 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=11 k=6 v=552 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=21.1 kap=5 diam=3 av=2.54 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=21 k=43 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=6 b2/m=24.1 kap=2 diam=5 av=3.75 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=5 k=10 v=380 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=5 by=6 b2/m=20.1 kap=2 diam=4 av=2.47 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=29760 m=5 l=31 k=8 v=2976 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=18.2 kap=1 diam=5 av=3.98 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=9 l=19 k=3 v=380 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=20.1 kap=2 diam=4 av=2.47 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=23 k=6 v=552 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=4 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=15 k=3 v=2436 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=14.2 kap=2 diam=6 av=4.19 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=15 k=7 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=3 by=4 b2/m=22.1 kap=2 diam=5 av=3.34 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=7 k=15 v=2436 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=5 av=3.81 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=7 k=15 v=812 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=7 by=4 b2/m=30.1 kap=2 diam=3 av=2.41 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=9 k=5 v=684 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=5 av=3.24 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=7 k=14 v=2436 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=16.2 kap=2 diam=6 av=3.98 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=9 k=19 v=684 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=5 by=4 b2/m=18.2 kap=1 diam=4 av=3.20 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=6840 m=5 l=5 k=10 v=684 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=16.2 kap=2 diam=5 av=3.29 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=43 k=7 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=6 b2/m=36.1 kap=2 diam=5 av=3.04 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=7 k=15 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=26.1 kap=1 diam=5 av=3.13 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=14 k=5 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=20.1 kap=2 diam=6 av=3.44 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=11 k=11 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=24.1 kap=2 diam=5 av=3.75 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=5 k=14 v=2436 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=6 av=3.88 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=20 k=20 v=4920 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=3 b2/m=26.1 kap=1 diam=5 av=3.62 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=21 k=22 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=11 by=6 b2/m=38.1 kap=2 diam=4 av=3.01 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=22 k=7 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=6 b2/m=38.1 kap=2 diam=5 av=3.04 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=5 l=20 k=21 v=6888 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=16.2 kap=2 diam=6 av=4.57 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=14 k=7 v=2436 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=16.2 kap=2 diam=6 av=3.98 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=5 k=5 v=992 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=27.1 kap=7 diam=3 av=2.56 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=43 k=7 v=1892 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=9 by=10 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=21 k=5 v=1640 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=19 k=9 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=9 by=10 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=5 l=21 k=20 v=6888 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=16.2 kap=2 diam=6 av=4.57 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=21 k=21 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=11 by=8 b2/m=36.0 kap=10 diam=3 av=2.58 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=7 k=21 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=2 b2/m=42.1 kap=1 diam=5 av=3.00 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=29760 m=5 l=31 k=15 v=2976 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=17.2 kap=2 diam=6 av=4.25 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=43 k=11 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=22.1 kap=2 diam=6 av=3.83 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=43 k=21 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=7 b2/m=24.1 kap=2 diam=5 av=3.75 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=9 l=6 k=19 v=2812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=3 by=4 b2/m=34.1 kap=1 diam=5 av=3.08 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=10 k=7 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=42.0 kap=2 diam=4 av=2.44 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=14 k=5 v=812 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=30.1 kap=2 diam=3 av=2.41 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=18 k=9 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=13 by=9 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=5 k=14 v=812 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=9 by=7 b2/m=30.1 kap=2 diam=4 av=2.41 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=20 k=7 v=4920 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=26.1 kap=1 diam=5 av=3.63 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=11 k=21 v=3612 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=7 by=6 b2/m=32.1 kap=2 diam=5 av=3.17 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=14 k=14 v=812 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=7 by=11 b2/m=30.1 kap=2 diam=3 av=2.41 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=11 k=3 v=552 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=24360 m=15 l=14 k=15 v=812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=8 b2/m=30.1 kap=2 diam=3 av=2.41 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=18 k=19 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=12 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=31 k=5 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=6 b2/m=32.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=5 l=21 k=7 v=6888 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=14.2 kap=2 diam=7 av=4.80 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=21 k=20 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=13 by=13 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=5 l=14 k=15 v=2436 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=18.2 kap=1 diam=6 av=3.88 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=5 l=7 k=21 v=6888 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=18.2 kap=1 diam=6 av=4.38 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=22 k=22 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=22.1 kap=2 diam=6 av=3.95 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=8 k=15 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=32.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=8 k=31 v=992 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=9 by=8 b2/m=32.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=43 k=22 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=21 by=20 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=21 k=7 v=4920 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=22.1 kap=2 diam=6 av=3.90 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=12144 m=11 l=6 k=6 v=552 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=24.1 kap=2 diam=4 av=2.48 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=5 k=10 v=4920 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=26.1 kap=1 diam=5 av=3.63 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=10 k=10 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=6 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=7 k=10 v=1640 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=4 b2/m=42.0 kap=2 diam=4 av=2.44 comps=1 odd=0 good=-1 2k<=m:1
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=9 l=18 k=19 v=2812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=32.1 kap=2 diam=5 av=3.18 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=11 k=7 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=22.1 kap=2 diam=6 av=3.95 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=21 k=43 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=21 by=20 b2/m=44.0 kap=2 diam=3 av=2.49 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=29760 m=5 l=8 k=4 v=2976 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=3 b2/m=15.2 kap=2 diam=7 av=4.33 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=11 l=22 k=3 v=3612 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=36.1 kap=2 diam=5 av=3.04 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=24360 m=7 l=14 k=14 v=1740 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=22.1 kap=2 diam=5 av=3.30 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=11 k=21 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=22.1 kap=2 diam=6 av=3.83 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=9 l=9 k=19 v=2812 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=34.1 kap=1 diam=5 av=3.08 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=79464 m=7 l=21 k=21 v=5676 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=5 by=5 b2/m=24.1 kap=2 diam=5 av=3.80 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=29760 m=15 l=16 k=8 v=992 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=27.1 kap=7 diam=3 av=2.56 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=68880 m=7 l=21 k=5 v=4920 dist=1 n_in=4 n_out=1 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=25.1 kap=2 diam=6 av=3.72 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+R0!
+# C2 fails bound ok 172
+# general bound ok 172
+# growth ok 276
+# m prime h=1 R=0 108
+# overlap>1 397
+# vodd C2=1 omega=1 32
+# vodd C2=1 omega=2 12

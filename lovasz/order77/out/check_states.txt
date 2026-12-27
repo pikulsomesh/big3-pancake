@@ -1,0 +1,18 @@
+31 W relations not excluded, 21 of them with l-gon coincidences only; 29 without E1; 104 pairs on one side, 120 pairs across; 610 sets S, largest 8 ; 578 of them do not make a side usable alone
+S does not make side 1 usable and the overlap condition of side 2 is not proved: [(('abcbabca',), ('abcbcbabcbcb',)), (('abcbabca', 'abcbcbcacacbcbca'), ('abcbcbabcbcb',))]
+1208 states with no usable side, minimal ones:
+   abcbcacbca / abcbcacbca
+   abcbcbabcbca / abcbcbcacbcbca
+   abcbcbabcbcb / abcbabca
+   abcbcbacacabcbca / abcbcbacacabcbca
+   abcbcbacacacabcbca / abcbcbacacacabcbca
+   abcbcbcacbcbca / abcbcbacacacabcbca
+   abcbcbcacbcbca / abcbcbcbabcbcbca
+   bcbabcbc / abcbabca
+   bcbacacabcbc / bcbacacabcbc
+   bcbacacacabcbc / abcbcbabcbca
+   bcbcbacacabcbcbc / abcbcbcacbcbca
+   bcbcbacacacabcbcbc / abcbcbacacacabcbca
+   bcbcbacacacabcbcbc / bcbcbacacacabcbcbc
+   bcbcbcbcabcbca / abcbabca
+equal to in/exceptions.txt: True
