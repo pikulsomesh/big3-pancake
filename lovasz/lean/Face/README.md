@@ -48,4 +48,4 @@ It follows `FACE.md`.
 
 Lean 4.35.0, mathlib commit `56a005855`, compiled by calling `lean` directly. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the files.
 
-Not in Lean: the computer checks of section 7 of `FACE.md` and the conjecture of section 8, which is unproved.
+Not in Lean: the computer checks of section 7 of `FACE.md`. The conjecture of section 8 is proved in [`FaceAll`](../FaceAll/README.md).
