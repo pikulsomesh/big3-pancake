@@ -1,0 +1,18 @@
+W:bcbacabcbc & exchanged T2:abcabc	excluded
+W:bcbacabcbc & exchanged T2:abcbabcb	excluded
+W:bcbacabcbc & exchanged T2:abcabcbc	excluded
+W:bcbacabcbc & exchanged T2:abcbcabcbc	excluded
+W:bcbacabcbc & exchanged T2:abcbabcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcbcbabcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcabcbcbc	excluded
+W:bcbacabcbc & exchanged T2:abcbcabcbcbc	excluded
+W:bcbacabcbc & exchanged T2:abcbabcbcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcbcbabcbcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcbcbcbabcbcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcabcbcbcbc	excluded
+W:bcbacabcbc & exchanged T2:abcbabcbcbcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcbcbabcbcbcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcbcbcbabcbcbcbcb	excluded
+W:bcbacabcbc & exchanged T2:abcbcbcbcbabcbcbcbcb	excluded
+W:bcbacabcbc & exchanged W:bcbacabcbc	finite, order 7290
+# excl: 16 fini: 1

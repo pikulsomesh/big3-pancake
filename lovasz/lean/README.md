@@ -479,7 +479,7 @@ theorem NormalLift.spanning_tree {Γ : Type*} [Group Γ] {P : Type u} [Fintype P
 
 ## Hexagon by hexagon
 
-`HexWords/` proves [`../HEXAGON_WORDS.md`](../HEXAGON_WORDS.md), apart from its computed section. Nothing published is assumed. See [its page](HexWords/README.md).
+`HexWords/` proves [`../HEXAGON_WORDS.md`](../HEXAGON_WORDS.md), apart from its computed section, and [`../RING_WORDS.md`](../RING_WORDS.md). Nothing published is assumed. See [its page](HexWords/README.md).
 
 ```lean
 theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)

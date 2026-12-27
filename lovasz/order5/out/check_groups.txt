@@ -1,0 +1,2 @@
+26 qualifying marked groups found, orders [240, 600, 600, 720, 810, 1200, 1320, 1320, 1320, 1320, 1920, 1920, 1920, 1920, 2160, 2430, 2430, 2430, 2430, 2640, 3840, 3840, 3840, 6600, 7290, 13200]
+26 Hamilton cycles walked and correct; the two lists of groups are equal
