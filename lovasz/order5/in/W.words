@@ -1,0 +1,104 @@
+abcbcbacabcbca yy:pentagon
+abcbacacabcbca yy:pentagon
+abcbacabcbca yy:pentagon
+abcbacacbcba yy:pentagon
+abcbacacabca yy:pentagon
+abcbcabcbcba yy:edge yy:pentagon yy:triple
+abcbcbabcbca yy:edge yy:pentagon yy:triple
+abcbacabca yy:pentagon
+abcbcacbca yy:edge yy:pentagon yy:triple
+abcbacbcba yy:edge yy:pentagon yy:triple
+acacabcbca xy:pentagon yy:pentagon
+abcbabcbca yy:edge yy:pentagon yy:triple
+acacabca xy:pentagon yy:pentagon
+acabcbca xy:pentagon yy:edge yy:pentagon yy:triple
+abcbcbac xy:edge xy:pentagon xy:triple yy:pentagon
+aacacbca xy:edge xy:pentagon xy:triple yy:pentagon
+abcbacac xy:pentagon yy:pentagon
+acabca xy:pentagon yy:edge yy:pentagon yy:triple
+abcacbca xy:pentagon yy:edge yy:pentagon yy:triple
+abcbabca yy:edge yy:pentagon yy:triple
+bcbcbacabcbcba xy:pentagon
+bcbacabcbcba xy:pentagon
+abcbcbacacbc xy:pentagon
+bcabcbca xy:edge xy:pentagon xy:triple
+bcbcacabcbca xy:pentagon
+bcbcbcacabcbca xy:pentagon
+bcacabcbca xy:pentagon
+abcbcbcacabc xy:pentagon
+abcbac xy:edge xy:pentagon xy:triple yy:pentagon
+bcbacacabcba xy:pentagon
+abcbcacabcbc xy:pentagon
+bcacabca xy:pentagon
+abcbcacabc xy:pentagon
+bcbcbacabcba xy:pentagon
+bcbacabcba xy:pentagon
+abcbacacbc xy:pentagon
+bcabca xy:edge xy:pentagon xy:triple
+bcbcbacacbca xy:pentagon
+bcbacacbca xy:pentagon
+bcbcbcbacacbca xy:pentagon
+bacacbca xy:edge xy:pentagon xy:triple
+bcbcacabca xy:pentagon
+bcbcbcacabca xy:pentagon
+bcbcbcbcacabca xy:pentagon
+acac xx:pentagon xy:edge xy:pentagon xy:triple yy:pentagon
+bcbcbabcbcba xy:edge xy:pentagon xy:triple
+bcbabcbcba xy:edge xy:pentagon xy:triple
+abcbcbacbc xy:edge xy:pentagon xy:triple
+bcac xx:edge xx:pentagon xx:triple xy:edge xy:equal xy:pentagon xy:triple yy:edge yy:pentagon yy:triple
+bcbcacbcba xy:edge xy:pentagon xy:triple
+abcbcabcbc xy:edge xy:pentagon xy:triple
+abcbcabc xy:edge xy:pentagon xy:triple
+acbcba xy:edge xy:pentagon xy:triple yy:equal yy:pentagon yy:triple
+bcbcabcbca xy:edge xy:pentagon xy:triple
+bcbcbcabcbca xy:edge xy:pentagon xy:triple
+abcbcbcabc xy:edge xy:pentagon xy:triple
+bcbcbacbca xy:edge xy:pentagon xy:triple
+bcbacbca xy:edge xy:pentagon xy:triple
+bcbcbcbacbca xy:edge xy:pentagon xy:triple
+bacbca xx:edge xx:pentagon xx:triple xy:edge xy:equal xy:pentagon xy:triple yy:edge yy:pentagon yy:triple
+bcbcbabcba xy:edge xy:pentagon xy:triple
+bcbabcba xy:edge xy:pentagon xy:triple
+abcbacbc xy:edge xy:pentagon xy:triple
+ac xx:edge xx:pentagon xx:triple xy:edge xy:equal xy:pentagon xy:triple yy:edge yy:pentagon yy:triple
+abcacabcbc xy:pentagon
+bcbacacaba xy:pentagon
+abcacabc xy:pentagon
+acacba xy:pentagon yy:edge yy:pentagon yy:triple
+bcbcacba xy:edge xy:pentagon xy:triple
+abcabcbc xy:edge xy:pentagon xy:triple
+bcacba xx:pentagon xy:edge xy:pentagon xy:triple
+abcabc xy:edge xy:pentagon xy:triple
+acba xy:edge xy:pentagon xy:triple yy:equal yy:pentagon yy:triple
+bcbcabca xy:edge xy:pentagon xy:triple
+bcbcbcabca xy:edge xy:pentagon xy:triple
+abacac xy:edge xy:pentagon xy:triple yy:pentagon
+bcbcbacaba xy:pentagon
+bcbacaba xy:pentagon
+abacacbc xy:pentagon
+bc xx:equal xx:pentagon xx:triple xy:edge xy:pentagon xy:triple
+bcba xx:edge xx:pentagon xx:triple xy:edge xy:equal xy:pentagon xy:triple yy:edge yy:pentagon yy:triple
+ba xx:edge xx:pentagon xx:triple xy:edge xy:equal xy:pentagon xy:triple yy:edge yy:pentagon yy:triple
+bcbcbaca xx:pentagon xy:edge xy:pentagon xy:triple
+bcbaca xx:pentagon xy:edge xy:pentagon xy:triple
+bcbabc xx:edge xx:pentagon xx:triple xy:edge xy:pentagon xy:triple
+bcbcab xx:edge xx:pentagon xx:triple xy:edge xy:pentagon xy:triple
+bcab xx:edge xx:pentagon xx:triple xy:edge xy:pentagon xy:triple
+bcbc xx:equal xx:pentagon xx:triple xy:edge xy:pentagon xy:triple
+bacabc xx:pentagon
+bcacab xx:pentagon
+bcbacabc xx:pentagon
+bcbcacab xx:pentagon
+bcacbc xx:edge xx:pentagon xx:triple
+bcbacb xx:edge xx:pentagon xx:triple
+bcbcbacb xx:edge xx:pentagon xx:triple
+bacacabc xx:pentagon
+bcbcbacacb xx:pentagon
+bcbacacb xx:pentagon
+bcbabcbc xx:edge xx:pentagon xx:triple
+bcbcabcb xx:edge xx:pentagon xx:triple
+bcbcbacbcb xx:edge xx:pentagon xx:triple
+bcbacabcbc xx:pentagon
+bcbcacabcb xx:pentagon
+bcbcbacacbcb xx:pentagon

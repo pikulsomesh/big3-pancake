@@ -1,0 +1,106 @@
+T3:abcbabcbabcb & T3:abcbcbabcbcbabcbcb	excluded
+T3:abcbabcbabcb & T3:abcbcbcbabcbcbcbabcbcbcb	excluded
+T3:abcbabcbabcb & T4:abcabcabcabc	excluded
+T3:abcbabcbabcb & T4:abcbabcbabcbabcb	excluded
+T3:abcbabcbabcb & T4:abcbcabcbcabcbcabcbc	excluded
+T3:abcbabcbabcb & T4:abcbabcbcbabcbabcbcb	excluded
+T3:abcbabcbabcb & T4:abcbcbabcbcbabcbcbabcbcb	excluded
+T3:abcbabcbabcb & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T3:abcbabcbabcb & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T3:abcbabcbabcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T3:abcbabcbabcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	finite, order 3840
+T3:abcbabcbabcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T3:abcbabcbabcb & W:abcbacabca	excluded
+T3:abcbabcbabcb & W:bcbacabcbc	excluded
+T3:abcbcbabcbcbabcbcb & T3:abcbcbcbabcbcbcbabcbcbcb	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcabcabcabc	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbabcbabcbabcb	finite, order 3840
+T3:abcbcbabcbcbabcbcb & T4:abcbcabcbcabcbcabcbc	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbabcbcbabcbabcbcb	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbcbabcbcbabcbcbabcbcb	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T3:abcbcbabcbcbabcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T3:abcbcbabcbcbabcbcb & W:abcbacabca	excluded
+T3:abcbcbabcbcbabcbcb & W:bcbacabcbc	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcabcabcabc	finite, order 720
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbabcbabcb	finite, order 2160
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbcabcbcabcbcabcbc	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbabcbabcbcb	finite, order 1320
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbcbabcbcbabcbcbabcbcb	finite, order 2160
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & W:abcbacabca	excluded
+T3:abcbcbcbabcbcbcbabcbcbcb & W:bcbacabcbc	excluded
+T4:abcabcabcabc & T4:abcbabcbabcbabcb	finite, order 720
+T4:abcabcabcabc & T4:abcbcabcbcabcbcabcbc	excluded
+T4:abcabcabcabc & T4:abcbabcbcbabcbabcbcb	excluded
+T4:abcabcabcabc & T4:abcbcbabcbcbabcbcbabcbcb	finite, order 720
+T4:abcabcabcabc & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T4:abcabcabcabc & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T4:abcabcabcabc & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T4:abcabcabcabc & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T4:abcabcabcabc & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcabcabcabc & W:abcbacabca	excluded
+T4:abcabcabcabc & W:bcbacabcbc	excluded
+T4:abcbabcbabcbabcb & T4:abcbcabcbcabcbcabcbc	excluded
+T4:abcbabcbabcbabcb & T4:abcbabcbcbabcbabcbcb	excluded
+T4:abcbabcbabcbabcb & T4:abcbcbabcbcbabcbcbabcbcb	open
+T4:abcbabcbabcbabcb & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T4:abcbabcbabcbabcb & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T4:abcbabcbabcbabcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb	finite, order 1920
+T4:abcbabcbabcbabcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	open
+T4:abcbabcbabcbabcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcbabcbabcbabcb & W:abcbacabca	excluded
+T4:abcbabcbabcbabcb & W:bcbacabcbc	excluded
+T4:abcbcabcbcabcbcabcbc & T4:abcbabcbcbabcbabcbcb	excluded
+T4:abcbcabcbcabcbcabcbc & T4:abcbcbabcbcbabcbcbabcbcb	excluded
+T4:abcbcabcbcabcbcabcbc & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T4:abcbcabcbcabcbcabcbc & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T4:abcbcabcbcabcbcabcbc & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T4:abcbcabcbcabcbcabcbc & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T4:abcbcabcbcabcbcabcbc & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcbcabcbcabcbcabcbc & W:abcbacabca	excluded
+T4:abcbcabcbcabcbcabcbc & W:bcbacabcbc	excluded
+T4:abcbabcbcbabcbabcbcb & T4:abcbcbabcbcbabcbcbabcbcb	excluded
+T4:abcbabcbcbabcbabcbcb & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T4:abcbabcbcbabcbabcbcb & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T4:abcbabcbcbabcbabcbcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T4:abcbabcbcbabcbabcbcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T4:abcbabcbcbabcbabcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcbabcbcbabcbabcbcb & W:abcbacabca	excluded
+T4:abcbabcbcbabcbabcbcb & W:bcbacabcbc	excluded
+T4:abcbcbabcbcbabcbcbabcbcb & T4:abcbcabcbcbcabcbcabcbcbc	excluded
+T4:abcbcbabcbcbabcbcbabcbcb & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T4:abcbcbabcbcbabcbcbabcbcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T4:abcbcbabcbcbabcbcbabcbcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	open
+T4:abcbcbabcbcbabcbcbabcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcbcbabcbcbabcbcbabcbcb & W:abcbacabca	excluded
+T4:abcbcbabcbcbabcbcbabcbcb & W:bcbacabcbc	excluded
+T4:abcbcabcbcbcabcbcabcbcbc & T4:abcbabcbcbcbabcbabcbcbcb	excluded
+T4:abcbcabcbcbcabcbcabcbcbc & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T4:abcbcabcbcbcabcbcabcbcbc & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T4:abcbcabcbcbcabcbcabcbcbc & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcbcabcbcbcabcbcabcbcbc & W:abcbacabca	excluded
+T4:abcbcabcbcbcabcbcabcbcbc & W:bcbacabcbc	excluded
+T4:abcbabcbcbcbabcbabcbcbcb & T4:abcbcbabcbcbcbabcbcbabcbcbcb	excluded
+T4:abcbabcbcbcbabcbabcbcbcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T4:abcbabcbcbcbabcbabcbcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcbabcbcbcbabcbabcbcbcb & W:abcbacabca	excluded
+T4:abcbabcbcbcbabcbabcbcbcb & W:bcbacabcbc	excluded
+T4:abcbcbabcbcbcbabcbcbabcbcbcb & T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb	excluded
+T4:abcbcbabcbcbcbabcbcbabcbcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	excluded
+T4:abcbcbabcbcbcbabcbcbabcbcbcb & W:abcbacabca	excluded
+T4:abcbcbabcbcbcbabcbcbabcbcbcb & W:bcbacabcbc	excluded
+T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb	finite, order 1920
+T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & W:abcbacabca	finite, order 3840
+T4:abcbcbcbabcbcbcbabcbcbcbabcbcbcb & W:bcbacabcbc	excluded
+T4:abcbabcbcbcbcbabcbabcbcbcbcb & W:abcbacabca	open
+T4:abcbabcbcbcbcbabcbabcbcbcbcb & W:bcbacabcbc	excluded
+W:abcbacabca & W:bcbacabcbc	excluded
+# excl: 90 fini: 11 open: 4

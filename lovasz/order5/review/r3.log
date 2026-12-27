@@ -1,0 +1,18 @@
+Syntax warning: Unbound global variable in r2.g:19
+  for n in [0..Order(ev(t,G))-1] do z:=ev(q[2],G)*ev(t,G)^-n; N:=NormalClosure\
+(K,Subgroup(K,[z])); f:=NaturalHomomorphismByNormalSubgroup(K,N); Print(" ",n,\
+":",qual(List(G,y->Image(f,y)))); od; Print("\n"); fi; od;
+                                                                              \
+                                                                              \
+                         ^
+W1 order 19200 |t| 20
+ 0:ac 1:a=b 2:ac 3:ac 4:ac 5:ac 6:a=b 7:ac 8:ac 9:ac 10:ac 11:a=b 12:ac 13:ac 
+14:ac 15:ac 16:a=b 17:ac 18:ac 19:ac
+W2 order 19200 |t| 20
+ 0:ac 1:a=b 2:ac 3:ac 4:ac 5:ac 6:a=b 7:ac 8:ac 9:ac 10:ac 11:a=b 12:ac 13:ac 
+14:ac 15:ac 16:a=b 17:ac 18:ac 19:ac
+finite groups 37 qualifying marked groups 26 orders 
+[ [ 240, 1 ], [ 600, 2 ], [ 720, 1 ], [ 810, 1 ], [ 1200, 1 ], [ 1320, 4 ], 
+  [ 1920, 4 ], [ 2160, 1 ], [ 2430, 4 ], [ 2640, 1 ], [ 3840, 3 ], 
+  [ 6600, 1 ], [ 7290, 1 ], [ 13200, 1 ] ]
+cycles ok 26 same set of groups true

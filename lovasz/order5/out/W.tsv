@@ -1,0 +1,105 @@
+W:abcbcbacabcbca	cabcbcbacabcbcacabcbcbacabcbca;abaabcbcbacabcbcaabaabcbcbacabcbca	finite, order 13200
+W:abcbacacabcbca	cabcbacacabcbcacabcbacacabcbca;abaabcbacacabcbcaabaabcbacacabcbca	excluded: a=b
+W:abcbacabcbca	cabcbacabcbcacabcbacabcbca;abaabcbacabcbcaabaabcbacabcbca	excluded: a=b
+W:abcbacacbcba	cabcbacacbcbacabcbacacbcba;abaabcbacacbcbaabaabcbacacbcba	excluded: a=b
+W:abcbacacabca	cabcbacacabcacabcbacacabca;abaabcbacacabcaabaabcbacacabca	excluded: a=b
+W:abcbcabcbcba	cabcbcabcbcbacabcbcabcbcba;abaabcbcabcbcbaabaabcbcabcbcba	excluded: a=b
+W:abcbcbabcbca	cabcbcbabcbcacabcbcbabcbca;abaabcbcbabcbcaabaabcbcbabcbca	finite, order 13200
+W:abcbacabca	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca	open
+W:abcbcacbca	cabcbcacbcacabcbcacbca;abaabcbcacbcaabaabcbcacbca	open
+W:abcbacbcba	cabcbacbcbacabcbacbcba;abaabcbacbcbaabaabcbacbcba	excluded: a=b
+W:acacabcbca	cacacabcbcacacacabcbca;abaacacabcbcaabaacacabcbca	excluded: a=b
+W:abcbabcbca	cabcbabcbcacabcbabcbca;abaabcbabcbcaabaabcbabcbca	excluded: a=b
+W:acacabca	cacacabcacacacabca;abaacacabcaabaacacabca	excluded: a=b
+W:acabcbca	cacabcbcacacabcbca;abaacabcbcaabaacabcbca	excluded: a=b
+W:abcbcbac	cabcbcbaccabcbcbac;abaabcbcbacabaabcbcbac	excluded: a=b
+W:aacacbca	caacacbcacaacacbca;abaaacacbcaabaaacacbca	excluded: a=b
+W:abcbacac	cabcbacaccabcbacac;abaabcbacacabaabcbacac	excluded: a=b
+W:acabca	cacabcacacabca;abaacabcaabaacabca	excluded: a=b
+W:abcacbca	cabcacbcacabcacbca;abaabcacbcaabaabcacbca	excluded: a=b
+W:abcbabca	cabcbabcacabcbabca;abaabcbabcaabaabcbabca	excluded: a=b
+W:bcbcbacabcbcba	cbcbcbacabcbcbacbcbcbacabcbcba;ababcbcbacabcbcbaababcbcbacabcbcba	excluded: a=b
+W:bcbacabcbcba	cbcbacabcbcbacbcbacabcbcba;ababcbacabcbcbaababcbacabcbcba	excluded: a=b
+W:abcbcbacacbc	cabcbcbacacbccabcbcbacacbc;abaabcbcbacacbcabaabcbcbacacbc	finite, order 600
+W:bcabcbca	cbcabcbcacbcabcbca;ababcabcbcaababcabcbca	excluded: a=b
+W:bcbcacabcbca	cbcbcacabcbcacbcbcacabcbca;ababcbcacabcbcaababcbcacabcbca	excluded: a=b
+W:bcbcbcacabcbca	cbcbcbcacabcbcacbcbcbcacabcbca;ababcbcbcacabcbcaababcbcbcacabcbca	excluded: a=b
+W:bcacabcbca	cbcacabcbcacbcacabcbca;ababcacabcbcaababcacabcbca	finite, order 600
+W:abcbcbcacabc	cabcbcbcacabccabcbcbcacabc;abaabcbcbcacabcabaabcbcbcacabc	excluded: a=b
+W:abcbac	cabcbaccabcbac;abaabcbacabaabcbac	excluded: a=b
+W:bcbacacabcba	cbcbacacabcbacbcbacacabcba;ababcbacacabcbaababcbacacabcba	excluded: a=b
+W:abcbcacabcbc	cabcbcacabcbccabcbcacabcbc;abaabcbcacabcbcabaabcbcacabcbc	finite, order 600
+W:bcacabca	cbcacabcacbcacabca;ababcacabcaababcacabca	excluded: a=b
+W:abcbcacabc	cabcbcacabccabcbcacabc;abaabcbcacabcabaabcbcacabc	finite, order 1200
+W:bcbcbacabcba	cbcbcbacabcbacbcbcbacabcba;ababcbcbacabcbaababcbcbacabcba	excluded: a=b
+W:bcbacabcba	cbcbacabcbacbcbacabcba;ababcbacabcbaababcbacabcba	excluded: a=b
+W:abcbacacbc	cabcbacacbccabcbacacbc;abaabcbacacbcabaabcbacacbc	excluded: a=b
+W:bcabca	cbcabcacbcabca;ababcabcaababcabca	excluded: a=b
+W:bcbcbacacbca	cbcbcbacacbcacbcbcbacacbca;ababcbcbacacbcaababcbcbacacbca	excluded: a=b
+W:bcbacacbca	cbcbacacbcacbcbacacbca;ababcbacacbcaababcbacacbca	finite, order 600
+W:bcbcbcbacacbca	cbcbcbcbacacbcacbcbcbcbacacbca;ababcbcbcbacacbcaababcbcbcbacacbca	excluded: a=b
+W:bacacbca	cbacacbcacbacacbca;ababacacbcaababacacbca	finite, order 1200
+W:bcbcacabca	cbcbcacabcacbcbcacabca;ababcbcacabcaababcbcacabca	excluded: a=b
+W:bcbcbcacabca	cbcbcbcacabcacbcbcbcacabca;ababcbcbcacabcaababcbcbcacabca	excluded: a=b
+W:bcbcbcbcacabca	cbcbcbcbcacabcacbcbcbcbcacabca;ababcbcbcbcacabcaababcbcbcbcacabca	excluded: a=b
+W:acac	cacaccacac;abaacacabaacac	excluded: a=b
+W:bcbcbabcbcba	cbcbcbabcbcbacbcbcbabcbcba;ababcbcbabcbcbaababcbcbabcbcba	excluded: a=b
+W:bcbabcbcba	cbcbabcbcbacbcbabcbcba;ababcbabcbcbaababcbabcbcba	excluded: a=b
+W:abcbcbacbc	cabcbcbacbccabcbcbacbc;abaabcbcbacbcabaabcbcbacbc	excluded: a=b
+W:bcac	cbcaccbcac;ababcacababcac	excluded: a=b
+W:bcbcacbcba	cbcbcacbcbacbcbcacbcba;ababcbcacbcbaababcbcacbcba	excluded: a=b
+W:abcbcabcbc	cabcbcabcbccabcbcabcbc;abaabcbcabcbcabaabcbcabcbc	excluded: a=b
+W:abcbcabc	cabcbcabccabcbcabc;abaabcbcabcabaabcbcabc	excluded: a=b
+W:acbcba	cacbcbacacbcba;abaacbcbaabaacbcba	excluded: a=b
+W:bcbcabcbca	cbcbcabcbcacbcbcabcbca;ababcbcabcbcaababcbcabcbca	excluded: a=b
+W:bcbcbcabcbca	cbcbcbcabcbcacbcbcbcabcbca;ababcbcbcabcbcaababcbcbcabcbca	excluded: a=b
+W:abcbcbcabc	cabcbcbcabccabcbcbcabc;abaabcbcbcabcabaabcbcbcabc	excluded: a=b
+W:bcbcbacbca	cbcbcbacbcacbcbcbacbca;ababcbcbacbcaababcbcbacbca	excluded: a=b
+W:bcbacbca	cbcbacbcacbcbacbca;ababcbacbcaababcbacbca	excluded: a=b
+W:bcbcbcbacbca	cbcbcbcbacbcacbcbcbcbacbca;ababcbcbcbacbcaababcbcbcbacbca	finite, order 1200
+W:bacbca	cbacbcacbacbca;ababacbcaababacbca	excluded: a=b
+W:bcbcbabcba	cbcbcbabcbacbcbcbabcba;ababcbcbabcbaababcbcbabcba	excluded: a=b
+W:bcbabcba	cbcbabcbacbcbabcba;ababcbabcbaababcbabcba	finite, order 600
+W:abcbacbc	cabcbacbccabcbacbc;abaabcbacbcabaabcbacbc	excluded: a=b
+W:ac	caccac;abaacabaac	excluded: a=b
+W:abcacabcbc	cabcacabcbccabcacabcbc;abaabcacabcbcabaabcacabcbc	excluded: a=b
+W:bcbacacaba	cbcbacacabacbcbacacaba;ababcbacacabaababcbacacaba	excluded: a=b
+W:abcacabc	cabcacabccabcacabc;abaabcacabcabaabcacabc	excluded: a=b
+W:acacba	cacacbacacacba;abaacacbaabaacacba	excluded: a=b
+W:bcbcacba	cbcbcacbacbcbcacba;ababcbcacbaababcbcacba	excluded: a=b
+W:abcabcbc	cabcabcbccabcabcbc;abaabcabcbcabaabcabcbc	excluded: a=b
+W:bcacba	cbcacbacbcacba;ababcacbaababcacba	excluded: a=b
+W:abcabc	cabcabccabcabc;abaabcabcabaabcabc	excluded: a=b
+W:acba	cacbacacba;abaacbaabaacba	excluded: a=b
+W:bcbcabca	cbcbcabcacbcbcabca;ababcbcabcaababcbcabca	excluded: a=b
+W:bcbcbcabca	cbcbcbcabcacbcbcbcabca;ababcbcbcabcaababcbcbcabca	finite, order 600
+W:abacac	cabacaccabacac;abaabacacabaabacac	excluded: a=b
+W:bcbcbacaba	cbcbcbacabacbcbcbacaba;ababcbcbacabaababcbcbacaba	excluded: a=b
+W:bcbacaba	cbcbacabacbcbacaba;ababcbacabaababcbacaba	excluded: a=b
+W:abacacbc	cabacacbccabacacbc;abaabacacbcabaabacacbc	excluded: a=b
+W:bc	cbccbc;ababcababc	excluded: a=b
+W:bcba	cbcbacbcba;ababcbaababcba	excluded: a=b
+W:ba	cbacba;ababaababa	excluded: a=b
+W:bcbcbaca	cbcbcbacacbcbcbaca;ababcbcbacaababcbcbaca	excluded: a=b
+W:bcbaca	cbcbacacbcbaca;ababcbacaababcbaca	excluded: a=b
+W:bcbabc	cbcbabccbcbabc;ababcbabcababcbabc	excluded: a=b
+W:bcbcab	cbcbcabcbcbcab;ababcbcabababcbcab	excluded: a=b
+W:bcab	cbcabcbcab;ababcabababcab	excluded: a=b
+W:bcbc	cbcbccbcbc;ababcbcababcbc	excluded: a=b
+W:bacabc	cbacabccbacabc;ababacabcababacabc	excluded: a=b
+W:bcacab	cbcacabcbcacab;ababcacabababcacab	excluded: a=b
+W:bcbacabc	cbcbacabccbcbacabc;ababcbacabcababcbacabc	excluded: a=b
+W:bcbcacab	cbcbcacabcbcbcacab;ababcbcacabababcbcacab	excluded: a=b
+W:bcacbc	cbcacbccbcacbc;ababcacbcababcacbc	excluded: a=b
+W:bcbacb	cbcbacbcbcbacb;ababcbacbababcbacb	excluded: a=b
+W:bcbcbacb	cbcbcbacbcbcbcbacb;ababcbcbacbababcbcbacb	excluded: a=b
+W:bacacabc	cbacacabccbacacabc;ababacacabcababacacabc	excluded: a=b
+W:bcbcbacacb	cbcbcbacacbcbcbcbacacb;ababcbcbacacbababcbcbacacb	excluded: a=b
+W:bcbacacb	cbcbacacbcbcbacacb;ababcbacacbababcbacacb	excluded: a=b
+W:bcbabcbc	cbcbabcbccbcbabcbc;ababcbabcbcababcbabcbc	excluded: a=b
+W:bcbcabcb	cbcbcabcbcbcbcabcb;ababcbcabcbababcbcabcb	excluded: a=b
+W:bcbcbacbcb	cbcbcbacbcbcbcbcbacbcb;ababcbcbacbcbababcbcbacbcb	finite, order 1200
+W:bcbacabcbc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc	open
+W:bcbcacabcb	cbcbcacabcbcbcbcacabcb;ababcbcacabcbababcbcacabcb	excluded: a=b
+W:bcbacacabcbc	cbcbacacabcbccbcbacacabcbc;ababcbacacabcbcababcbacacabcbc	open
+# excl: 88 fini: 12 open: 4

@@ -15,9 +15,6 @@ open Classical
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {w n : ℚ}
   {Z : Finset V} {e o : ℕ}
 
-/-- the part of `bl` that a free single does not get -/
-def eta (n : ℚ) : ℚ := 3 / (n - 1)
-
 section
 variable (H : Sys τ s w n Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s)
 include H
@@ -27,13 +24,9 @@ lemma mem_Fr {Y : N.P} : Y ∈ Fr N s ↔ sz N Y = 1 ∧ Y ≠ N.π s ∧ ∀ B 
 omit H in
 lemma mem_Sg {Y : N.P} : Y ∈ Sg N s ↔ sz N Y = 1 ∧ Y ≠ N.π s ∧ ∃ B ∈ big N, Y ∈ B := by simp [Sg]
 
-lemma eta_pos : 0 < eta n := by have := H.hn; unfold eta; apply div_pos <;> linarith
-
-lemma eta_mul : eta n * (n - 1) = 3 := by
-  have := H.hn; unfold eta; field_simp [show n - 1 ≠ 0 by linarith]
-
-lemma eta_le : 6 * eta n ≤ 1 := by
-  have h1 := eta_mul H; have h2 := eta_pos H; have := H.hn; nlinarith
+lemma eta_pos : 0 < eta n := eta_pos' H.hn
+lemma eta_mul : eta n * (n - 1) = 15 / 4 := eta_mul' H.hn
+lemma eta_le : eta n ≤ 3 / 4 := eta_le' H.hn
 
 include hZ in
 lemma rho_nonneg (S : N.P) : 0 ≤ rho N w Z S :=
@@ -222,27 +215,47 @@ lemma LL_single {S : N.P} (hS : S ∈ Sg N s) :
   linarith
 
 omit H in
-/-- The inequality for a part with `k ≥ 3` points. -/
-lemma big_num {n k q x t p : ℚ} (hn : 20 ≤ n) (hx : 0 ≤ x) (hxq : x ≤ q) (hq : 2 * q ≤ k * (k - 1))
-    (hxp : x ≤ p) (hp : 2 * p ≤ n * (n - 1)) (ht : 2 * q + t ≤ n * k) (hk : 5 ≤ k)
-    {η : ℚ} (h1 : η * (n - 1) = 3) : 1 / 2 * t + (1 - η) * x + q ≤ n * (k - 2) := by
+/-- The inequality for a part with `k ≥ 6` points. -/
+lemma big_num {n k q x t p : ℚ} (hn : 6 ≤ n) (hx : 0 ≤ x) (hq : 2 * q ≤ k * (k - 1)) (hxq : x ≤ q)
+    (hxp : x ≤ p) (hp : 2 * p ≤ n * (n - 1)) (ht : 2 * q + t ≤ n * k) (hk : 6 ≤ k)
+    {η : ℚ} (h1 : η * (n - 1) = 15 / 4) : 1 / 2 * t + (1 - η) * x + q ≤ n * (k - 2) := by
   have key : (1 - η) * x ≤ n * (k / 2 - 2) := by
-    have h2 : (n - 1) * ((1 - η) * x) = (n - 4) * x := by linear_combination (-x) * h1
-    have h3 : 2 * ((n - 4) * x) ≤ (n - 1) * (n * (k - 4)) := by
+    have h2 : (n - 1) * ((1 - η) * x) = (n - 19 / 4) * x := by linear_combination (-x) * h1
+    have h3 : 2 * ((n - 19 / 4) * x) ≤ (n - 1) * (n * (k - 4)) := by
       rcases le_total k n with h | h
-      · have : 2 * x ≤ k * (k - 1) := by linarith
-        have h4 : (n - k) * ((n - 4) * k - 4 * (n - 1)) ≥ 0 := by
-          refine mul_nonneg (by linarith) ?_
-          nlinarith
-        nlinarith
+      · have h5 : 2 * x ≤ k * (k - 1) := by linarith
+        have h6 : (n - 19 / 4) * (2 * x) ≤ (n - 19 / 4) * (k * (k - 1)) :=
+          mul_le_mul_of_nonneg_left h5 (by linarith)
+        have h7 : (n - 19 / 4) * (k * (k - 1)) ≤ (n - 1) * (n * (k - 4)) := by
+          have h8 : 0 ≤ (n - k) * ((n - 19 / 4) * (k - 6)) :=
+            mul_nonneg (by linarith) (mul_nonneg (by linarith) (by linarith))
+          nlinarith [mul_nonneg (by linarith : 0 ≤ n - k) (by linarith : 0 ≤ k - 6), sq_nonneg (n - 8)]
+        linarith
       · have h5 : 2 * x ≤ n * (n - 1) := by linarith
-        have h6 : (n - 4) * (2 * x) ≤ (n - 4) * (n * (n - 1)) := mul_le_mul_of_nonneg_left h5 (by linarith)
-        have h7 : n * (n - 1) * (n - 4) ≤ n * (n - 1) * (k - 4) :=
+        have h6 : (n - 19 / 4) * (2 * x) ≤ (n - 19 / 4) * (n * (n - 1)) := mul_le_mul_of_nonneg_left h5 (by linarith)
+        have h7 : n * (n - 1) * (n - 19 / 4) ≤ n * (n - 1) * (k - 4) :=
           mul_le_mul_of_nonneg_left (by linarith) (by nlinarith)
         nlinarith
     have h4 : (n - 1) * ((1 - η) * x) ≤ (n - 1) * (n * (k / 2 - 2)) := by rw [h2]; linarith
     exact le_of_mul_le_mul_left h4 (by linarith)
   linarith
+
+omit H in
+/-- the same for `3`, `4`, `5` points -/
+lemma small_num {n q x t η : ℚ} (hn : 6 ≤ n) (hx : 0 ≤ x) (hxq : x ≤ q) (h1 : η * (n - 1) = 15 / 4)
+    (h0 : 0 < η) (h2 : η ≤ 3 / 4) (h3 : 3 / 2 - 3 / 20 * (n - 1) ≤ η) :
+    (2 * q ≤ 6 → 2 * q + t ≤ n * 3 → 1 / 6 * t + (1 - η) * x + q ≤ n) ∧
+    (2 * q ≤ 12 → 2 * q + t ≤ n * 4 → 1 / 3 * t + (1 - η) * x + q ≤ n * 2) ∧
+    (2 * q ≤ 20 → 2 * q + t ≤ n * 5 → 4 / 9 * t + (1 - η) * x + q ≤ n * 3) := by
+  have h4 : (1 - η) * x ≤ (1 - η) * q := mul_le_mul_of_nonneg_left hxq (by linarith)
+  have hq : 0 ≤ q := hx.trans hxq
+  refine ⟨fun a b => ?_, fun a b => ?_, fun a b => ?_⟩
+  · have : (5 / 3 - η) * q ≤ (5 / 3 - η) * 3 := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    nlinarith
+  · have : (4 / 3 - η) * q ≤ (4 / 3 - η) * 6 := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    nlinarith
+  · have : (10 / 9 - η) * q ≤ (10 / 9 - η) * 10 := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    nlinarith
 
 include hZ in
 lemma LL_big {Y : N.P} (hY : Y ≠ N.π s) (hk : 2 ≤ sz N Y) :
@@ -259,18 +272,21 @@ lemma LL_big {Y : N.P} (hY : Y ≠ N.π s) (hk : 2 ≤ sz N Y) :
   have x4 := pp_le H
   have e1 := eta_mul H
   have e2 := eta_pos H
+  have e3 := eta_le H
   have hn := H.hn
+  have e4 : 3 / 2 - 3 / 20 * (n - 1) ≤ eta n := by have := eta_tan hn (1 / 5); linarith
   have h6 : ∑ B ∈ (big N).filter (fun B => Y ∈ B), tt N w B Y ≤ ∑ B ∈ big N, tt N w B Y :=
     sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun B _ _ => tt_nonneg H N B Y
   have ex : 0 ≤ eta n * XX N w Z s Y := mul_nonneg e2.le x1
   rw [LL]
-  rcases (by omega : sz N Y = 2 ∨ sz N Y = 3 ∨ sz N Y = 4 ∨ 5 ≤ sz N Y) with h | h | h | h
+  rcases (by omega : sz N Y = 2 ∨ sz N Y = 3 ∨ sz N Y = 4 ∨ sz N Y = 5 ∨
+    6 ≤ sz N Y) with h | h | h | h | h
   · -- a pair
     have h8 : ee N w Z Y = 0 := by
       rw [ee, μ, sum_eq_zero, Nat.cast_zero, mul_zero]
       exact fun t _ => ite_eq_right fun h => by have := ct_le_sz N Y t; omega
     have h13 := bP_le H N hZ hY
-    rw [sum_congr rfl fun B _ => show xx N w n Z B Y = -2 by rw [xx]; simp [h], sum_const, nsmul_eq_mul]
+    rw [sum_congr rfl fun B _ => show xx N w n Z B Y = eta n - 2 by rw [xx]; simp [h], sum_const, nsmul_eq_mul]
     rw [h] at h5 h7 h13 ⊢
     push_cast at *
     rcases ((big N).filter fun B => Y ∈ B).eq_empty_or_nonempty with h0 | h0
@@ -286,20 +302,34 @@ lemma LL_big {Y : N.P} (hY : Y ≠ N.π s) (hk : 2 ≤ sz N Y) :
       push_cast
       linarith
     · have : (1 : ℚ) ≤ ((big N).filter fun B => Y ∈ B).card := by exact_mod_cast card_pos.2 h0
-      linarith
+      nlinarith [mul_nonneg (sub_nonneg.2 this) (by linarith : 0 ≤ 2 - eta n),
+        mul_nonneg (by linarith : 0 ≤ 1 - eta n) (by linarith : 0 ≤ 1 - XX N w Z s Y)]
   all_goals
     rw [sum_congr rfl fun B _ => show xx N w n Z B Y = sh (sz N Y) * tt N w B Y by
       rw [xx, ite_eq_right (by omega), ite_eq_right (by omega)], ← mul_sum]
   · rw [h] at h5 h7 ⊢
-    have : sh 3 = 1 / 4 := by simp [sh]
-    rw [this]; push_cast at *; linarith
+    have : sh 3 = 1 / 6 := by simp [sh]
+    rw [this]; push_cast at *
+    have := (small_num (t := ∑ B ∈ (big N).filter (fun B => Y ∈ B), tt N w B Y) hn x1 x2 e1 e2 e3 e4).1
+      (by linarith) (by linarith)
+    linarith
   · rw [h] at h5 h7 ⊢
-    have : sh 4 = 2 / 5 := by simp [sh]
-    rw [this]; push_cast at *; linarith
-  · have : sh (sz N Y) = 1 / 2 := by rw [sh, ite_eq_right (by omega), ite_eq_right (by omega)]
-    have h' : (5 : ℚ) ≤ sz N Y := by exact_mod_cast h
+    have : sh 4 = 1 / 3 := by simp [sh]
+    rw [this]; push_cast at *
+    have := (small_num (t := ∑ B ∈ (big N).filter (fun B => Y ∈ B), tt N w B Y) hn x1 x2 e1 e2 e3 e4).2.1
+      (by linarith) (by linarith)
+    linarith
+  · rw [h] at h5 h7 ⊢
+    have : sh 5 = 4 / 9 := by simp [sh]
+    rw [this]; push_cast at *
+    have := (small_num (t := ∑ B ∈ (big N).filter (fun B => Y ∈ B), tt N w B Y) hn x1 x2 e1 e2 e3 e4).2.2
+      (by linarith) (by linarith)
+    linarith
+  · have : sh (sz N Y) = 1 / 2 := by
+      rw [sh, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
+    have h' : (6 : ℚ) ≤ sz N Y := by exact_mod_cast h
     rw [this]
-    have := big_num hn x1 x2 (by linarith) x3 x4
+    have := big_num hn x1 (by linarith) x2 x3 x4
       (t := ∑ B ∈ (big N).filter (fun B => Y ∈ B), tt N w B Y) (by linarith) h' e1
     linarith
 
@@ -380,6 +410,72 @@ lemma main_ineq : 2 * n + ∑ B ∈ big N, val N w n Z s B + ∑ Y ∈ Sg N s, (
   change _ ≤ ∑ Y ∈ G, _ at a2
   change _ + ∑ Y ∈ G, _ ≤ _
   rw [h2]
+  linarith
+
+/-- the singles in no block of a family -/
+noncomputable def out (N : Normal τ e o) (s : V) (𝓡 : Finset (Finset N.P)) : Finset N.P :=
+  univ.filter fun Y => sz N Y = 1 ∧ Y ≠ N.π s ∧ ∀ B ∈ 𝓡, Y ∉ B
+
+/-- **The main inequality, with the pay of the special part.** If every block outside a family `𝓡`
+lacks at most `θ·bl` of its singles, then only the singles outside `𝓡` are paid by the special part. -/
+lemma main_out (𝓡 : Finset (Finset N.P)) (h𝓡 : 𝓡 ⊆ big N) (h : ∀ B ∈ big N, B ∉ 𝓡 →
+    0 ≤ val N w n Z s B + eta n * ∑ Y ∈ B.filter (fun Y => sz N Y = 1 ∧ Y ≠ N.π s), bP N w Z Y) :
+    2 * n + ∑ B ∈ 𝓡, val N w n Z s B ≤ eta n * ∑ Y ∈ out N s 𝓡, bP N w Z Y := by
+  have M := main_ineq H N hZ
+  have e2 := eta_pos H
+  have e3 := eta_le H
+  rw [← sum_sdiff h𝓡] at M
+  have h1 : 0 ≤ ∑ B ∈ big N \ 𝓡, (val N w n Z s B +
+      eta n * ∑ Y ∈ B.filter (fun Y => sz N Y = 1 ∧ Y ≠ N.π s), bP N w Z Y) :=
+    sum_nonneg fun B hB => h B (mem_sdiff.1 hB).1 (mem_sdiff.1 hB).2
+  rw [sum_add_distrib, ← mul_sum] at h1
+  let mu : N.P → ℕ := fun Y => ((big N \ 𝓡).filter fun B => Y ∈ B).card
+  have h2 : ∑ B ∈ big N \ 𝓡, ∑ Y ∈ B.filter (fun Y => sz N Y = 1 ∧ Y ≠ N.π s), bP N w Z Y =
+      ∑ Y ∈ Sg N s, mu Y * bP N w Z Y := by
+    rw [sum_comm' (t' := Sg N s) (s' := fun Y => (big N \ 𝓡).filter fun B => Y ∈ B)]
+    · exact sum_congr rfl fun Y _ => by rw [sum_const, nsmul_eq_mul]
+    · intro B Y
+      simp only [mem_filter, mem_Sg, mem_sdiff]
+      constructor
+      · rintro ⟨h1, h2, h3, h4⟩; exact ⟨⟨h1, h2⟩, h3, h4, B, h1.1, h2⟩
+      · rintro ⟨⟨h1, h2⟩, h3, h4, -⟩; exact ⟨h1, h2, h3, h4⟩
+  rw [h2] at h1
+  have h3 : eta n * ∑ Y ∈ Sg N s, mu Y * bP N w Z Y - ∑ Y ∈ Sg N s, (be N Y - 1) * bP N w Z Y ≤
+      eta n * ∑ Y ∈ (Sg N s).filter (fun Y => ∀ B ∈ 𝓡, Y ∉ B), bP N w Z Y := by
+    rw [mul_sum, mul_sum, ← sum_sub_distrib, sum_filter]
+    refine sum_le_sum fun Y hY => ?_
+    have b0 := bP_nonneg H N (Z := Z) Y
+    obtain ⟨-, -, B, hB, hYB⟩ := (mem_Sg N).1 hY
+    have b1 : 1 ≤ be N Y := card_pos.2 ⟨B, mem_filter.2 ⟨hB, hYB⟩⟩
+    have hsub : (big N \ 𝓡).filter (fun B => Y ∈ B) ⊆ (big N).filter fun B => Y ∈ B :=
+      filter_subset_filter _ sdiff_subset
+    split_ifs with h'
+    · have b2 : (mu Y : ℚ) ≤ be N Y := by exact_mod_cast card_le_card hsub
+      have b1' : (1 : ℚ) ≤ be N Y := by exact_mod_cast b1
+      have : eta n * mu Y - (be N Y - 1) ≤ eta n := by nlinarith
+      nlinarith
+    · push Not at h'
+      obtain ⟨C, hC, hYC⟩ := h'
+      have b2 : mu Y < be N Y := card_lt_card ((ssubset_iff_of_subset hsub).2
+        ⟨C, mem_filter.2 ⟨h𝓡 hC, hYC⟩, fun h => (mem_sdiff.1 (mem_filter.1 h).1).2 hC⟩)
+      have b2' : (mu Y : ℚ) + 1 ≤ be N Y := by exact_mod_cast b2
+      have b3 : (0 : ℚ) ≤ mu Y := Nat.cast_nonneg _
+      have : eta n * mu Y - (be N Y - 1) ≤ 0 := by nlinarith
+      nlinarith
+  have hd : Disjoint (Fr N s) ((Sg N s).filter fun Y => ∀ B ∈ 𝓡, Y ∉ B) := disjoint_left.2 fun Y h h' => by
+    obtain ⟨-, -, B, hB, hYB⟩ := (mem_Sg N).1 (mem_filter.1 h').1
+    exact ((mem_Fr N).1 h).2.2 B hB hYB
+  have h4 : ∑ S ∈ Fr N s, bP N w Z S + ∑ Y ∈ (Sg N s).filter (fun Y => ∀ B ∈ 𝓡, Y ∉ B), bP N w Z Y ≤
+      ∑ Y ∈ out N s 𝓡, bP N w Z Y := by
+    rw [← sum_union hd]
+    refine sum_le_sum_of_subset_of_nonneg (fun Y hY => ?_) fun Y _ _ => bP_nonneg H N Y
+    rcases mem_union.1 hY with h | h
+    · obtain ⟨h1, h2, h3⟩ := (mem_Fr N).1 h
+      exact mem_filter.2 ⟨mem_univ _, h1, h2, fun B hB => h3 B (h𝓡 hB)⟩
+    · obtain ⟨h, h3⟩ := mem_filter.1 h
+      obtain ⟨h1, h2, -⟩ := (mem_Sg N).1 h
+      exact mem_filter.2 ⟨mem_univ _, h1, h2, h3⟩
+  have := mul_le_mul_of_nonneg_left h4 e2.le
   linarith
 
 end
