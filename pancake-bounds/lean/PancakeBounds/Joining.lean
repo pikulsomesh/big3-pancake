@@ -361,9 +361,20 @@ theorem cell_sums {κ Z : Type} [Fintype κ] [DecidableEq κ] [DecidableEq Z] (E
     have := card_eq_sum_card_fiberwise (s := E₀ \ Z₀) (f := cell) (t := univ) (fun _ _ => mem_univ _)
     rw [this]; push_cast; rfl
 
+/-- **`Joining` with signs.** The statement is that of `Joining`, but the flips lead from the signed stack `P` to
+the signed stack `Q`. -/
+def JoiningS : Prop :=
+  ∃ c : ℚ, ∀ (B D : ℕ) (ε : ℚ), 0 < ε → ∃ n₀ : ℕ, ∀ (α : Type) [Fintype α] [DecidableEq α],
+    n₀ ≤ Fintype.card α → ∀ (P Q : Stack α) (GP GQ E F : Links α) (opsP opsQ : List (List (Row α)))
+      (L : ℕ), Full P → Full Q → GP ⊆ links P → GQ ⊆ links Q →
+      (links P \ GP).ncard ≤ L → (links Q \ GQ).ncard ≤ L → Disjoint E F →
+      IsPlan GP F E opsP → IsPlan GQ E F opsQ → Flexible GP opsP B D → Flexible GQ opsQ B D →
+      ∃ m : ℕ, SReach m P Q ∧
+        (m : ℚ) ≤ 2 * Fintype.card α - E.ncard - F.ncard + c * (L + 1) + ε * Fintype.card α
+
 set_option maxHeartbeats 4000000 in
-/-- **Lemma 3 of Qin, Sun and Wang**, from their Proposition 9. -/
-theorem batching_joining (hBat : Batching) : Joining := by
+/-- **Lemma 3 of Qin, Sun and Wang**, from their Proposition 9, with signs. -/
+theorem batching_joiningS (hBat : Batching) : JoiningS := by
   classical
   refine ⟨40, ?_⟩
   intro B₀ D ε hε
@@ -500,7 +511,7 @@ theorem batching_joining (hBat : Batching) : Joining := by
   obtain ⟨m₂, d3, d4⟩ := near_sort p2 q2
   obtain ⟨m₃, d5, d6⟩ := near_sort q1 hQ
   have total := (((d1.symm'.trans' p3).trans' d3).trans' q3.symm').trans' d5
-  refine ⟨_, total.reach, ?_⟩
+  refine ⟨_, total, ?_⟩
   set N := Fintype.card α with hN
   have fin : ∀ A : Links α, A.Finite := fun A => Set.toFinite A
   have ncu : ∀ A A' : Links α, (A ∪ A').ncard ≤ A.ncard + A'.ncard := Set.ncard_union_le
@@ -650,6 +661,15 @@ theorem batching_joining (hBat : Batching) : Joining := by
   qify at x1 x2 y1 y2 y3 hAc z1 z2 z3 j4 sumP sumQ gP gQ d2 d4 d6
   push_cast at z4 z5 z6 ⊢
   linarith
+
+/-- **Lemma 3 of Qin, Sun and Wang**, from their Proposition 9. -/
+theorem batching_joining (hBat : Batching) : Joining := by
+  obtain ⟨c, h⟩ := batching_joiningS hBat
+  refine ⟨c, fun B D ε hε => ?_⟩
+  obtain ⟨n₀, h⟩ := h B D ε hε
+  refine ⟨n₀, fun α _ _ hα P Q GP GQ E F opsP opsQ L h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 => ?_⟩
+  obtain ⟨m, h12, h13⟩ := h α hα P Q GP GQ E F opsP opsQ L h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
+  exact ⟨m, h12.reach, h13⟩
 
 end Pancake.FT
 
