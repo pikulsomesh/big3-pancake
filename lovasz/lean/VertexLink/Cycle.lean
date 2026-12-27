@@ -14,18 +14,22 @@ universe u
 
 variable {G : Type u} [Group G]
 
-/-- The setting. The points off the face are `w = y ρ⁻ʲ b a D`, `x₃ = ρ^q a D`, `x₄ = ρᵖ a D`, `x₅ = ρᵖ b a D`, with `q = p + j - 1`. -/
-structure Link (a b c y : G) (D : Subgroup G) (m j l p q : ℕ) : Prop where
+/-- The relations: `ρ = bc` has order `m`, and `ρʲc` commutes with `a`. -/
+structure Base (a b c : G) (D : Subgroup G) (m j : ℕ) : Prop where
   I : Invs a b c
   braid : a * b * a = b * a * b
   hD : D = Subgroup.closure {b, c}
   ord : orderOf (b * c) = m
   j2 : 2 < j
   jm : j + 1 < m
+  comm : (b * c) ^ j * c * a = a * ((b * c) ^ j * c)
+
+/-- The setting. The points off the face are `w = y ρ⁻ʲ b a D`, `x₃ = ρ^q a D`, `x₄ = ρᵖ a D`, `x₅ = ρᵖ b a D`, with `q = p + j - 1`. -/
+structure Link (a b c y : G) (D : Subgroup G) (m j l p q : ℕ) : Prop
+    extends Base a b c D m j where
   p0 : 0 < p
   hq : q + 1 = p + j
   qm : q + 1 < m
-  comm : (b * c) ^ j * c * a = a * ((b * c) ^ j * c)
   l3 : 3 ≤ l
   pow : (c * a) ^ l = 1
   dist : ∀ i : ℕ, 0 < i → i < l → (c * a) ^ i ∉ D
@@ -41,9 +45,9 @@ structure Link (a b c y : G) (D : Subgroup G) (m j l p q : ℕ) : Prop where
   x35 : ((b * c) ^ q * a)⁻¹ * ((b * c) ^ p * b * a) ∉ D
   x45 : ((b * c) ^ p * a)⁻¹ * ((b * c) ^ p * b * a) ∉ D
 
-namespace Link
+namespace Base
 
-variable {a b c y : G} {D : Subgroup G} {m j l p q : ℕ} (L : Link a b c y D m j l p q)
+variable {a b c : G} {D : Subgroup G} {m j : ℕ} (L : Base a b c D m j)
 include L
 
 lemma bD : b ∈ D := by rw [L.hD]; exact Subgroup.subset_closure (by simp)
@@ -139,6 +143,12 @@ lemma mem_D {d : G} (hd : d ∈ D) : ∃ k < m, d = (b * c) ^ k ∨ d = (b * c) 
     refine ⟨k, hk, Or.inr ?_⟩
     rw [h, ← h1, zpow_sub, zpow_one, mul_inv_rev, L.ib, L.ic, mul_assoc, mul_assoc, L.I.b2, mul_one]
 
+end Base
+
+namespace Link
+
+variable {a b c y : G} {D : Subgroup G} {m j l p q : ℕ} (L : Link a b c y D m j l p q)
+include L
 
 /-! ### The changed flags -/
 
