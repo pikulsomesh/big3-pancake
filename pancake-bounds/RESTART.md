@@ -1,10 +1,12 @@
-# Restart: one open statement that would give a constant below 4/3
+# Restart: one statement that would give a constant below 4/3 (open)
 
-**No bound below 4n/3 is proved here.** Proved in Lean:
+**No bound below 4n/3 that holds for all stacks is proved here.** (Special stacks, such as those with many common links, do get less: `glue_common`.) The statement that is missing, `SiteLayout`, is open and may be false.
+
+Proved in Lean:
 - **Layout theorem** (`layout_bound`): an upper bound for two stacks in which some pancakes have a fixed sign.
-- **Weight 2** (`mixed_two : Mixed (4/3) 2`): 4/3 flips for every pancake without a sign and 2 for every one with a sign, up to eps n + C.
+- **Weight 2** (`mixed_two : Mixed (4/3) 2`): (4/3 + eps) flips for every pancake without a sign and (2 + eps) for every one with a sign, plus C.
 - **Reduction** (`restart_layout`): if `SiteLayout` holds, there are delta > 0 and C with P(n) <= (4/3 - delta) n + C for every n. `SiteLayout` is open. It is a definition, not an axiom.
-- **Reduction with a fixed weight** (`restart_sites`): the same with `SiteGain (2/3)` in place of `SiteLayout`. This is open too.
+- **Reduction with a fixed weight** (`restart_sites`): the same with `SiteGain (2/3)` in place of `SiteLayout`. This is open too, and also asks for every order.
 
 Files: `Layout*`, `Restart*`. No `sorry`; axioms propext, Classical.choice, Quot.sound; `leanchecker` accepts them.
 
@@ -33,13 +35,15 @@ This is a statement about words in three letters. The word is read from its end;
 There is eta > 0, and for every theta > 0 there are B and D, such that all stacks P and Q of n pancakes have *sites*:
  - A site is a list of rows with at most B cuts in all. No link of P is cut twice. At most theta n + D links of P may be left out first; the sites need not work on the uncut P.
  - The sites work in every order.
- - T is a stack with the links that no site cuts and with the contacts. The directions of the pieces of T may be chosen.
+ - T is a stack with the contacts and with the links that no site cuts, except those left out first. The directions of the pieces of T may be chosen.
  - T and Q are read as stacks of blocks, with a layout (X, M).
  - eta n <= 4n/3 - |contacts| - 2 (rows) - [2 (blocks) - |X| - |M| + (bad quartets)] + D (c + 1), where c is the number of common links of P and Q.
 
 If the contacts are links of Q, there are n - |contacts| blocks (`read_blocks`). The last line then says eta n <= |contacts| + (|X| + |M| - bad quartets) - 2n/3 - 2 (rows) + D (c + 1).
 
 `SiteGain w` is the older form with a fixed weight: no links may be left out, and a block of k pancakes counts (k - 1)/3 - w. It was not shown in Lean that `SiteGain (2/3)` implies `SiteLayout`; both are proved to be enough.
+
+*Doubt.* "In every order" is a strong demand. In random stacks most long rows that were tried can be blocked by other sites done first. This is computed, not a refutation. A version with sites in boundedly many classes would be weaker.
 
 ## The proof of the reduction
 1. **Few extra flips** (`go_near`). T is given: any stack with the kept links and the contacts. P can be turned into T with |contacts| + 2 (rows) + c0 (links left out) + eps n + C flips; c0 does not depend on eps or B.

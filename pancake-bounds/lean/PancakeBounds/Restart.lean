@@ -483,7 +483,8 @@ theorem P_of_reach {n : ℕ} {b : ℚ} (h : ∀ P Q : Stack (Fin n), Full P → 
     exact (Nat.cast_nonneg m).trans h3
   exact (Nat.cast_le.2 (P_le key)).trans (Nat.floor_le h0)
 
-/-- **Restart.** The mixed bound and sites with a linear gain give a constant below `4/3`. Both hypotheses are open. -/
+/-- **Restart.** The mixed bound and sites with a linear gain give a constant below `4/3`. `SiteGain` is open. The mixed bound is
+proved for `w = 2/3` (`Lay.mixed_two`) and open for smaller `w`. -/
 theorem restart {w : ℚ} (hw : 0 ≤ w) (hw' : w < 4 / 3) (hM : MixedFree (4 / 3) (4 / 3 + w)) (hE : SiteGain w) :
     ∃ δ : ℚ, 0 < δ ∧ ∃ C : ℚ, ∀ n : ℕ, (Pancake.P n : ℚ) ≤ (4 / 3 - δ) * n + C := by
   classical
