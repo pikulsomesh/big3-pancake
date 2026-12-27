@@ -3,6 +3,8 @@
 **Claim.** For every eps > 0 there is C such that every stack of n burnt pancakes can be sorted, all burnt sides
 down, with at most (148/81 + eps) n + C signed prefix flips. So delta = 14/81 = 0.1728..., 148/81 = 1.8271...
 
+A better constant, 27/16, is in [`BURNT-27-16.md`](BURNT-27-16.md).
+
 Status: see the end of this file (what is proved in Lean, what is only computed). We make no claim of novelty.
 It uses the joining lemma of Qin, Sun and Wang (arXiv 2612.29200), which this project has proved in Lean (`joining`).
 
@@ -13,7 +15,7 @@ linked to it in G, in H. A plan starts from G, keeps F, cuts all other links onc
 The signed joining lemma (`JoiningS`): if the P-plan keeps F and makes E, the Q-plan keeps E and makes F, E and F are
 disjoint, at most L links of P and of Q are missing, and both plans are `Flexible` with constants that do not depend on
 n, then Q is reached from P in at most 2n - |E| - |F| + c(L+1) + eps n signed flips (n large).
-The existing proof of `Joining` already builds a signed sequence and forgets the signs in its last line.
+It is `batching_joiningS` in `Joining.lean`; the unsigned `Joining` follows from it.
 
 ## 1. No common link: the operation
 Let x be an end with H-link {x, t}, t = q(x). Call x a *role* if the links
@@ -25,8 +27,8 @@ Row 2 makes the contact {t, x}. Three cuts, one wanted link.
 **Why it works at any time.** Take roles X with pairwise disjoint tri. After row 1, the pancake b of x is linked at most
 at x: the link at x' is cut, and a contact at x' would belong to a role y with x' = y or x' = q(y), whose tri contains
 p2. So when the cuts of row 2 are open, b alone is a piece. In row 2 the ends are p(t), t, x, p(x), and b lies on no
-piece with the other three. So at most one uncut piece joins two of the three other slots, or (by the matching property)
-only one of p(t)~p(x), t~p(x) holds. If t and p(x) are on one piece, use the order [cut 2 reversed, cut 1]; otherwise
+piece with the other three. By the matching property at most one of p(t)~p(x), t~p(x) holds.
+If t and p(x) are on one piece, use the order [cut 2 reversed, cut 1]; otherwise
 use the order [cut 1, cut 2]. In both the run is right and the linked slots face each other (`works_ordRow` pattern).
 The direction is fixed, so nothing can be blocked. One-cut rows always work.
 
@@ -63,7 +65,7 @@ missing. Give a pancake a the number of its block, except that a pancake b of a 
 gets the block of q(x). In every state between whole operations this number is constant along all present links:
  - a present G-link touches no finished b (both links of b are cut), and its two ends are in one block;
  - a contact {q(x), x} joins b, which has the block of q(x), to the pancake of q(x), which is itself not a finished b
-   (its links are in tri(x), and the tri are disjoint).
+   (its link at q(x) is in tri(x), and the tri are disjoint).
 A cut not yet done does not touch a finished b. So two unfinished operations with cuts on one piece have cuts in one
 block. An operation has at most 3 cuts, a block at most 2K ends: the degree is at most 6K, independent of n.
 
@@ -88,7 +90,7 @@ about 13 to 17 links at n = 40, more than the proved count. It does not test the
 
 ## Status
 **Proved in Lean** (Lean 4.35.0, no `sorry`; axioms propext, Classical.choice, Quot.sound; `leanchecker` passes on
-Joining, JoiningProof, BurntPlan, BurntCount, Burnt): everything above, sections 1 to 7.
+Joining, JoiningProof, BurntPlan, BurntCount, Burnt): sections 1 to 7 (not the 17/9 remark and the computer check).
 
     theorem Pancake.FT.burnt_upper (ε : ℚ) (hε : 0 < ε) :
         ∃ C : ℚ, ∀ n : ℕ, (burnt n : ℚ) ≤ (148 / 81 + ε) * n + C

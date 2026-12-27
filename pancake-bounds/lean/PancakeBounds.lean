@@ -4,6 +4,7 @@ import PancakeBounds.BatchRun
 import PancakeBounds.BatchingProof
 import PancakeBounds.Box
 import PancakeBounds.Burnt
+import PancakeBounds.BurntBetter
 import PancakeBounds.BurntCount
 import PancakeBounds.BurntPlan
 import PancakeBounds.Copies

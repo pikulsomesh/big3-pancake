@@ -2,7 +2,7 @@
 
 `P n` is the largest number of flips that a stack of `n` different pancakes can need.
 
-**Except for the burnt pancake bound, these are not new results.** The theorems belong to the people named below. This folder contains machine-checked proofs of them.
+**Except for the burnt pancake bound, these are results of the people named below.** The burnt bound is our own derivation; we have not established that it is new. This folder contains machine-checked proofs of them.
 
 ## What is proved
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `P_upper` | 3 P(n) ≤ 5n + 5, every n | W. H. Gates and C. H. Papadimitriou, *Bounds for sorting by prefix reversal*, 1979 |
 | `four_thirds` | for every ε > 0 there is a C with P(n) ≤ (4/3 + ε) n + C, every n | Qin, Sun and Wang, *A Four-Thirds Upper Bound for Pancake Sorting*, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200) |
-| `burnt_upper` | for every ε > 0 there is a C with burnt(n) ≤ (148/81 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
+| `burnt_upper_27_16` | for every ε > 0 there is a C with burnt(n) ≤ (27/16 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
 | `P_lower` | P(n) ≥ 13 ⌊(n − 2)/12⌋, every n | Daniil Shapko, *A 13/12 Lower Bound for Pancake Sorting*, [hexagon 2612.01895](https://hexagonmath.org/2612.01895v1) |
 | `P_lower_linear` | 13n ≤ 12 P(n) + 169, every n | the same |
 | `le_P_self` | P(n) ≥ n, n ≥ 4 | folklore |
@@ -79,7 +79,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 
 ## Burnt pancakes
 
-`burnt_upper` (in `Burnt.lean`): for every ε > 0 there is a C with burnt(n) ≤ (148/81 + ε) n + C for every n. Here `burnt n` is the least m such that every stack of n burnt pancakes can be sorted, all burnt sides down, with at most m flips. The proof uses Lemma 3 of Qin, Sun and Wang in a form with signs (`batching_joiningS`); the two plans are our own. The best published bound we found is the 2n − 2 of Cohen and Blum (1995). Our search was short, and one project that may be relevant could not be opened, so we do not claim that this is the first bound below 2n. The written proof is in [`BURNT.md`](BURNT.md). The constant 148/81 = 2 − 14/81 comes from a crude count and was not optimised. `BurntPlan.lean` has one plan, `BurntCount.lean` the count, `Burnt.lean` the blocks, the gluing of common links and the theorem.
+`burnt_upper_27_16` (in `BurntBetter.lean`): for every ε > 0 there is a C with burnt(n) ≤ (27/16 + ε) n + C for every n. 27/16 is 1.6875. A shorter first proof, `burnt_upper` in `Burnt.lean`, gives 148/81, about 1.827. Here `burnt n` is the least m such that every stack of n burnt pancakes can be sorted, all burnt sides down, with at most m flips. The proof uses Lemma 3 of Qin, Sun and Wang in a form with signs (`batching_joiningS`); the two plans are our own. The best published bound we found is the 2n − 2 of Cohen and Blum (1995). Our search was short, and one project that may be relevant could not be opened, so we do not claim that this is the first bound below 2n. The written proofs are in [`BURNT.md`](BURNT.md) (148/81) and [`BURNT-27-16.md`](BURNT-27-16.md). To trust the statement, read `rv` in `Rows.lean`, `Full` and `SReach` in `FourThirds.lean`, and `sorted` and `burnt` in `Burnt.lean`.
 
 ## Files in `lean/PancakeBounds/`
 
@@ -113,7 +113,8 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `JoinCount`, `JoinClock` | counting lemmas, balanced start times for two plans |
 | `JoinPlan`, `JoinEnds` | the rows of one tick, the free ends of a plan |
 | `JoinPairs`, `JoinBlocks` | the joins, blocks of joined rows, walks along a state |
-| `BurntPlan`, `BurntCount`, `Burnt` | burnt pancakes: the plan, the count, the theorem |
+| `BurntPlan`, `BurntCount`, `Burnt` | burnt pancakes: the plan, the count, the theorem with 148/81 |
+| `BurntGuard`, `BurntPick`, `BurntBetter` | burnt pancakes: the better plan, the choice of links, the theorem with 27/16 |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks
