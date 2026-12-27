@@ -2,7 +2,7 @@ import ShortRel.Main
 import Tutte.Connectivity
 
 /-! The forest for a loop with eight points, when `aba` commutes with `c(ab)c` and `bc` has odd
-order (`lovasz/SHORT_RELATIONS.md`, Theorem 4). Then `a`, `b` and `r = bcbcb` are as in Theorem D, and
+order (`lovasz/SHORT_RELATIONS.md`, Theorem 3). Then `a`, `b` and `r = bcbcb` are as in Theorem D, and
 the proof of Theorem D works for the loop, because fewer than `d` points never separate the others. -/
 
 namespace ShortRel
