@@ -1,0 +1,32 @@
+l:=7;;m:=7;;
+Read("head.g");
+seen:=[];;
+doit:=function(name,ws) local t,g,G,H,h,N,o,q,k,i,x,reg,A;
+ t:=tab(ws,3000000); if t=fail then Print("#fail ",name,"\n");return;fi;
+ g:=gens(t);G:=Group(g);
+ for N in NormalSubgroups(G) do o:=Size(G)/Size(N); if o>=42 then
+  h:=NaturalHomomorphismByNormalSubgroup(G,N); q:=List(g,x->Image(h,x)); H:=Group(q);
+  k:=qual(q,10^9);
+  Print("#",name," size ",Size(G)," quotient ",o," ",k,"\n");
+  if k<>"ac" and k<>"bc" and k<>"ab" and k<>"a=b" and k<>"overlap" and ForAll([1],i->GroupHomomorphismByImages(H,SymmetricGroup(2),q,[(1,2),(1,2),(1,2)])<>fail) then
+   A:=RegularActionHomomorphism(H); reg:=List(q,x->ListPerm(Image(A,x),o));
+   if not reg in seen then Add(seen,reg); PrintTo(Concatenation("Q",String(Length(seen)),".txt"),o,"\n"); for i in [1..o] do AppendTo(Concatenation("Q",String(Length(seen)),".txt"),reg[1][i]-1," ",reg[2][i]-1," ",reg[3][i]-1,"\n"); od; Print("  -> Q",Length(seen),"\n"); fi;
+  fi; fi; od; end;;
+doit("S2:abcbcbabcbcb",["abacacabacac", "abcbcbabcbcb"]);;
+doit("S3:abcbcbabcbcbabcbcb",["abacacabacac", "abcbcbabcbcbabcbcb"]);;
+doit("S3:abcbcbcbabcbcbcbabcbcbcb",["abacacabacac", "abcbcbcbabcbcbcbabcbcbcb"]);;
+doit("S4:abcabcabcbcabcbcbc",["abacacabacac", "abcabcabcbcabcbcbc"]);;
+doit("S4:abcabcbcbcabcbcbcbcbcabcbcbcbcbc",["abacacabacac", "abcabcbcbcabcbcbcbcbcabcbcbcbcbc"]);;
+doit("S4:abcabcbcbcbcbcabcbcbcbcabcbcbcbc",["abacacabacac", "abcabcbcbcbcbcabcbcbcbcabcbcbcbc"]);;
+doit("S4:abcbabcbcabcbcbabcbcbcbcbc",["abacacabacac", "abcbabcbcabcbcbabcbcbcbcbc"]);;
+doit("S4:abcbabcbcbcbabcbabcbcbcb",["abacacabacac", "abcbabcbcbcbabcbabcbcbcb"]);;
+doit("S4:abcbabcbcbcbcbcbabcbabcbcbcbcbcb",["abacacabacac", "abcbabcbcbcbcbcbabcbabcbcbcbcbcb"]);;
+doit("S4:abcbcabcbcabcbcabcbc",["abacacabacac", "abcbcabcbcabcbcabcbc"]);;
+doit("S4:abcbcabcbcbcbcbcabcbcabcbcbcbcbc",["abacacabacac", "abcbcabcbcbcbcbcabcbcabcbcbcbcbc"]);;
+doit("S4:abcbcbabcbcbabcbcbabcbcb",["abacacabacac", "abcbcbabcbcbabcbcbabcbcb"]);;
+doit("S4:abcbcbabcbcbcabcbcbcbcbcbabcbcbcbc",["abacacabacac", "abcbcbabcbcbcabcbcbcbcbcbabcbcbcbc"]);;
+doit("S4:abcbcbabcbcbcbabcbcbabcbcbcb",["abacacabacac", "abcbcbabcbcbcbabcbcbabcbcbcb"]);;
+doit("S4:abcbcbcabcbcbcabcbcbcabcbcbc",["abacacabacac", "abcbcbcabcbcbcabcbcbcabcbcbc"]);;
+doit("S4:abcbcbcabcbcbcbcabcbcbcabcbcbcbc",["abacacabacac", "abcbcbcabcbcbcbcabcbcbcabcbcbcbc"]);;
+doit("S4:abcbcbcbabcbcbcbcbcbabcbcbcbabcbcbcbcbcb",["abacacabacac", "abcbcbcbabcbcbcbcbcbabcbcbcbabcbcbcbcbcb"]);;
+QUIT;

@@ -1,0 +1,1 @@
+abcabcbcbcbcbcbcabcabcbcbcbcbcbc & abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcbcbcbcbcb: b(2)=155, methods agree True, P <= 40, rho=0.147 (needs <= 0.4), n <= 17, 3218 cases, least sum G - n^2 = 154, not contradicted: 0 []

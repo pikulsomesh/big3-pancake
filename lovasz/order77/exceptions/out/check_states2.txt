@@ -1,0 +1,7 @@
+sets S that cannot be complete: 21
+610 564 failing 26 minimal 5
+   ('abcbcacbca',) ('abcbcacbca',)
+   ('abcbcbabcbca',) ('abcbcbcacbcbca',)
+   ('abcbcbcacbcbca',) ('abcbcbcbabcbcbca',)
+   ('abcbcbcacbcbca',) ('abcbcbacacacabcbca',)
+   ('abcbcbacacabcbca',) ('abcbcbacacabcbca',)
