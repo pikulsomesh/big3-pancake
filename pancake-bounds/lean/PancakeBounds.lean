@@ -73,6 +73,10 @@ import PancakeBounds.PlanTarget
 import PancakeBounds.PlanWorks
 import PancakeBounds.Plans
 import PancakeBounds.Poor
+import PancakeBounds.Restart
+import PancakeBounds.RestartGlue
+import PancakeBounds.RestartRandom
+import PancakeBounds.RestartSched
 import PancakeBounds.Rows
 import PancakeBounds.Share
 import PancakeBounds.Stage
