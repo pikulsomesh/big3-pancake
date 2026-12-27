@@ -47,5 +47,5 @@ Here |K₀| may be even or odd.
 
 ## 4. What is left for m′ very large
 
-- |bc| odd: nothing, by [ODD_DEGREE.md](ODD_DEGREE.md).
-- |bc| even: see section 7 of [EVEN_CASES.md](EVEN_CASES.md). K inside ⟨bc⟩ is settled for d ≥ 168,000. If K contains a reflection, the open cases have m′ < 32·10¹² (J + 1).
+- |bc| odd: nothing, by [ODD_DEGREE.md](ODD_DEGREE.md). [ODD_SHARP.md](ODD_SHARP.md) has smaller constants for Theorems 1 and 4: 10⁴² instead of 10⁸³⁶ and 10¹⁴².
+- |bc| even: see section 8 of [EVEN_CASES.md](EVEN_CASES.md). K inside ⟨bc⟩ is settled for d ≥ 168,000. If K contains a reflection, the open cases have m′ < 32·10¹² (J + 1).

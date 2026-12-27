@@ -41,5 +41,5 @@ With ε = 1/(2.8 · 10⁶) and at least εm common neighbours this gives, for m 
 
 - D ∩ aDa = 1 and m < 10⁴², m odd, with 3-chains and λ > m/(2.8 · 10⁶), or with 4-chains only and m below the bound of [MANY_NEIGHBOURS.md](MANY_NEIGHBOURS.md).
 - Groups without 3- and 4-chains and m ≤ 20; [sparse/SPARSE.md](sparse/SPARSE.md) settles m ≥ 21.
-- The bounds for D ∩ aDa ≠ 1 in [OVERLAP_LARGE.md](OVERLAP_LARGE.md) and [ODD_DEGREE.md](ODD_DEGREE.md) still use the old constants.
+- The bounds for D ∩ aDa ≠ 1 in [OVERLAP_LARGE.md](OVERLAP_LARGE.md) and [ODD_DEGREE.md](ODD_DEGREE.md) use older constants; [ODD_SHARP.md](ODD_SHARP.md) lowers them to 10⁴².
 - No group of this size was tested by computer.
