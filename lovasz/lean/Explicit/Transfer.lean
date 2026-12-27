@@ -123,14 +123,23 @@ lemma pow_of_pow {cs : CoxeterSystem (triM l m hl hm) W} {π : W →* G} (L : Lo
   · refine mul_inv_eq_one.1 (inj _ (((hg.mul Few.tau).mul (Few.tau.mul hg).inv).mono (by omega)) ?_)
     rw [map_mul, map_inv, mul_inv_eq_one, map_mul, map_mul, πτ, h, ← zpow_add_one, ← zpow_one_add, add_comm]
 
-/-- `G` is a quotient of `Δ` in which `⟨b, c⟩` meets its conjugate by `a` only in 1, and an element
-`u d x (u' d')⁻¹`, with `u, u'` in `{1, a}`, `d, d'` in `⟨b, c⟩`, and `x` in `⟨a, b⟩`, is a power of `t` in `G`
-only if it is a power of `τ` in `Δ`. -/
-structure Ps (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (χ : G →* ℤˣ) (π : W →* G) : Prop where
-  L : Loop a b c χ
+/-- `G` is a quotient of `Δ`. -/
+structure Qu (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (π : W →* G) : Prop where
   πa : π (cs.simple 0) = a
   πb : π (cs.simple 1) = b
   πc : π (cs.simple 2) = c
+
+/-- `G` is a quotient of `Δ` without extra relations with at most `R` letters `a`. -/
+structure Qi (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (π : W →* G) (R : ℕ) : Prop
+    extends Qu cs a b c π where
+  inj : ∀ g, Few cs R g → π g = 1 → g = 1
+
+/-- `G` is a quotient of `Δ` in which `⟨b, c⟩` meets its conjugate by `a` only in 1, and an element
+`u d x (u' d')⁻¹`, with `u, u'` in `{1, a}`, `d, d'` in `⟨b, c⟩`, and `x` in `⟨a, b⟩`, is a power of `t` in `G`
+only if it is a power of `τ` in `Δ`. -/
+structure Ps (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (χ : G →* ℤˣ) (π : W →* G) : Prop
+    extends Qu cs a b c π where
+  L : Loop a b c χ
   free : ∀ x ∈ Subgroup.closure {b, c}, a * x * a ∈ Subgroup.closure {b, c} → x = 1
   hk' : 3 ≤ orderOf (turn a b c)
   pwT : ∀ u u' d d' x : W, ∀ n : ℤ, (u = 1 ∨ u = cs.simple 0) → (u' = 1 ∨ u' = cs.simple 0) → d ∈ D cs → d' ∈ D cs →
@@ -141,12 +150,27 @@ structure Ps (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (χ : G →* �
 `u d x (u' d')⁻¹`, with `u, u'` in `{1, a}`, `d, d'` in `⟨b, c⟩`, and `x` in `⟨a, b⟩` or `⟨a, c⟩`, is a
 power of `t` in `G` only if it is a power of `τ` in `Δ`. -/
 structure Sh (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (χ : G →* ℤˣ) (π : W →* G) (R : ℕ) :
-    Prop extends Ps cs a b c χ π where
+    Prop extends Ps cs a b c χ π, Qi cs a b c π R where
   hR : 4 ≤ R
-  inj : ∀ g, Few cs R g → π g = 1 → g = 1
   pw : ∀ u u' d d' x : W, ∀ n : ℤ, (u = 1 ∨ u = cs.simple 0) → (u' = 1 ∨ u' = cs.simple 0) → d ∈ D cs → d' ∈ D cs →
     (x ∈ T cs ∨ x ∈ F cs) → π (u * d * x * (u' * d')⁻¹) = turn a b c ^ n →
       ∃ k : ℤ, u * d * x * (u' * d')⁻¹ = tau cs ^ k
+
+namespace Qu
+variable {cs} {π : W →* G} (S : Qu cs a b c π)
+include S
+
+lemma liftD {d : G} (hd : d ∈ Subgroup.closure {b, c}) : ∃ d' ∈ D cs, π d' = d := by
+  have : Subgroup.closure {b, c} = (D cs).map π := by
+    rw [D, MonoidHom.map_closure, Set.image_pair, S.πb, S.πc]
+  rw [this] at hd; exact Subgroup.mem_map.1 hd
+end Qu
+
+/-- An element with few letters `a` has only one lift with few letters `a`. -/
+lemma Qi.inj' {cs : CoxeterSystem (triM l m hl hm) W} {π : W →* G} {R : ℕ} (S : Qi cs a b c π R) {g h : W}
+    {n k : ℕ} (hg : Few cs n g) (hh : Few cs k h) (hn : n + k ≤ R) (e : π g = π h) : g = h := by
+  have := S.inj (g * h⁻¹) ((hg.mul hh.inv).mono hn) (by rw [map_mul, map_inv, e, mul_inv_cancel])
+  exact mul_inv_eq_one.1 this
 
 namespace Ps
 variable {cs} {π : W →* G} {R : ℕ} (S : Ps cs a b c χ π)
@@ -154,10 +178,6 @@ include S
 
 lemma πτ : π (tau cs) = turn a b c := by simp [tau, turn, S.πa, S.πb, S.πc]
 
-lemma liftD {d : G} (hd : d ∈ Subgroup.closure {b, c}) : ∃ d' ∈ D cs, π d' = d := by
-  have : Subgroup.closure {b, c} = (D cs).map π := by
-    rw [D, MonoidHom.map_closure, Set.image_pair, S.πb, S.πc]
-  rw [this] at hd; exact Subgroup.mem_map.1 hd
 lemma liftF {d : G} (hd : d ∈ Subgroup.closure {a, c}) : ∃ d' ∈ F cs, π d' = d := by
   have : Subgroup.closure {a, c} = (F cs).map π := by
     rw [F, MonoidHom.map_closure, Set.image_pair, S.πa, S.πc]
@@ -395,8 +415,8 @@ theorem of [Finite G] (L : Loop a b c χ) (πa : π (cs.simple 0) = a) (πb : π
     have : Subgroup.closure {b, c} = (D cs).map π := by
       rw [D, MonoidHom.map_closure, Set.image_pair, πb, πc]
     rw [this] at hd; exact Subgroup.mem_map.1 hd
-  refine ⟨⟨L, πa, πb, πc, fun x hx hy => ?_, ?_, fun u u' d d' x n h1 h2 h3 h4 h5 => pw u u' d d' x n h1 h2 h3 h4 (Or.inl h5)⟩,
-    hR, inj, pw⟩
+  refine ⟨⟨⟨πa, πb, πc⟩, L, fun x hx hy => ?_, ?_, fun u u' d d' x n h1 h2 h3 h4 h5 => pw u u' d d' x n h1 h2 h3 h4 (Or.inl h5)⟩,
+    inj, hR, pw⟩
   · obtain ⟨x, kx, rfl⟩ := lift x hx
     obtain ⟨z, hz, hz'⟩ := lift _ hy
     have e := inj (s0 * x * s0 * z⁻¹) (((Few.s0'.mul (Few.ofD kx)).mul Few.s0').mul (Few.ofD hz).inv |>.mono (by omega)) (by
@@ -413,11 +433,6 @@ theorem of [Finite G] (L : Loop a b c χ) (πa : π (cs.simple 0) = a) (πb : π
 
 variable (S : Sh cs a b c χ π R)
 include S
-
-lemma inj' {g h : W} {n k : ℕ} (hg : Few cs n g) (hh : Few cs k h) (hn : n + k ≤ R)
-    (e : π g = π h) : g = h := by
-  have := S.inj (g * h⁻¹) ((hg.mul hh.inv).mono hn) (by rw [map_mul, map_inv, e, mul_inv_cancel])
-  exact mul_inv_eq_one.1 this
 
 /-- The condition (F). -/
 theorem loopF [Finite G] : LoopF a b c (Subgroup.closure {b, c}) :=

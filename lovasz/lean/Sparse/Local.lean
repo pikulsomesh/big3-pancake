@@ -27,7 +27,7 @@ structure Cu (a b c : G) (D : Subgroup G) (χ : G →* ℤˣ) (L : ℕ) (y g : Z
   xb : χ b = -1
   xc : χ c = -1
   hD : Nat.card D = 2 * orderOf (c * b)
-  hm : 21 ≤ orderOf (c * b)
+  hm : 5 ≤ orderOf (c * b)
   hL : 5 ≤ L
   geo : Geo a b D y
   C : Curve a b c D χ L g i neg

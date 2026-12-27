@@ -21,10 +21,16 @@ lemma val_succ {L : ℕ} [NeZero L] (hL : 1 < L) (k : ZMod L) :
   · rw [ZMod.val_add, h3, h, Nat.mod_self]
   · rw [ZMod.val_add_of_lt (by rw [h3]; omega), h3]
 
-/-- **The curve.** -/
-theorem Cov.geo (V : Cov π A B C a b c D) (H : Pts a b c D) (hG : NoShort a b D) :
+/-- The nodes of the curve, numbered by integers. -/
+def ndZ (a b : G) (D : Subgroup G) {L : ℕ} (y : ZMod L → G) (t : ℤ) : Nd a b D :=
+  nod a b D y ((t / 2 : ℤ) : ZMod L) (decide (t % 2 = 1))
+
+/-- **The curve**, with a line above it. -/
+theorem Cov.geo_line (V : Cov π A B C a b c D) (H : Pts a b c D) (hG : NoShort a b D) :
     ∃ (L : ℕ) (y : ZMod L → G), 5 ≤ L ∧ Geo a b D y ∧ (¬ ∀ k, y (k + 1) = y k * a * c) ∧
-      ∀ k, Op π A B C k → 2 * L ≤ k := by
+      (∀ k, Op π A B C k → 2 * L ≤ k) ∧ ∃ (ν : E) (Q : ℤ → Nd A B (Dt B C)), ν ≠ 1 ∧ π ν = 1 ∧
+        (∀ t, Ed (Q t) (Q (t + 1))) ∧ (∀ t, Q (t + 2 * L) = mv ν (Q t)) ∧
+          ∀ t, V.pn (Q t) = ndZ a b D y t := by
   obtain ⟨n, ν, q, hmin, hn, hν, hν', hq, hqn, hq0⟩ := V.walk
   -- sides
   have hside : ∀ i ≤ n, ((q i).isLeft ↔ i % 2 = 0) := by
@@ -172,7 +178,8 @@ theorem Cov.geo (V : Cov π A B C a b c D) (H : Pts a b c D) (hG : NoShort a b D
     cases e
     · simp only [nod, Bool.false_eq_true, ite_false, add_zero]; rw [(hY _ this).1, hP _ this.le]
     · simp only [nod, ite_true]; rw [(hY _ this).2.1, hK _ this]
-  refine ⟨L, fun k => Y k.val, L5, ⟨adj, ?_, ?_, ?_⟩, ?_, hmin⟩
+  refine ⟨L, fun k => Y k.val, L5, ⟨adj, ?_, ?_, ?_⟩, ?_, hmin,
+    ν, fun t => mv (ν ^ (t / (2 * L))) (q (t % (2 * L)).toNat), hν, hν', ?_, ?_, ?_⟩
   · intro k l h
     rw [(hY _ (hv k)).1, (hY _ (hv l)).1] at h
     apply ZMod.val_injective
@@ -257,5 +264,66 @@ theorem Cov.geo (V : Cov π A B C a b c D) (H : Pts a b c D) (hG : NoShort a b D
     have h1 := hq' L le_rfl
     rw [hL2, mul_one, ← hX, hqn] at h1
     exact hν (V.free hν' h1)
+
+  · intro t
+    beta_reduce
+    have h0 : (0 : ℤ) < 2 * L := by omega
+    have h1 := Int.emod_nonneg t h0.ne'
+    have h2 := Int.emod_lt_of_pos t h0
+    have h3 := Int.mul_ediv_add_emod t (2 * L)
+    by_cases h : t % (2 * L) + 1 = 2 * L
+    · have e1 : (t + 1) / (2 * L) = t / (2 * L) + 1 := by
+        rw [show t + 1 = (t / (2 * L) + 1) * (2 * L) by linarith, Int.mul_ediv_cancel _ h0.ne']
+      have e2 : (t + 1) % (2 * L) = 0 := by
+        rw [show t + 1 = (t / (2 * L) + 1) * (2 * L) by linarith, Int.mul_emod_left]
+      rw [e1, e2, Int.toNat_zero, zpow_add_one, mv_mul, ← hqn]
+      refine mv_ed _ ?_
+      have := hq (t % (2 * L)).toNat (by omega)
+      rwa [show (t % (2 * L)).toNat + 1 = 2 * L by omega] at this
+    · have e1 : (t + 1) / (2 * L) = t / (2 * L) := by
+        rw [Int.ediv_eq_iff_of_pos h0]
+        constructor <;> linarith [lt_of_le_of_ne (show t % (2 * L) + 1 ≤ 2 * L by omega) h]
+      have e2 : (t + 1) % (2 * L) = t % (2 * L) + 1 := by
+        have := Int.mul_ediv_add_emod (t + 1) (2 * L)
+        rw [e1] at this; linarith
+      rw [e1, e2]
+      refine mv_ed _ ?_
+      have := hq (t % (2 * L)).toNat (by omega)
+      rwa [show (t % (2 * L)).toNat + 1 = (t % (2 * L) + 1).toNat by omega] at this
+  · intro t
+    beta_reduce
+    have h0 : (2 * L : ℤ) ≠ 0 := by omega
+    rw [Int.add_ediv_of_dvd_right (dvd_refl _), Int.ediv_self h0, Int.add_emod_right, add_comm (t / _), zpow_add, zpow_one,
+      mv_mul]
+  · intro t
+    beta_reduce
+    have h0 : (0 : ℤ) < 2 * L := by omega
+    have h1 := Int.emod_nonneg t h0.ne'
+    have h2 := Int.emod_lt_of_pos t h0
+    have h3 := Int.mul_ediv_add_emod t (2 * L)
+    rw [V.pn_mv (by rw [map_zpow, hν', one_zpow]), ndZ, hnod]
+    congr 2
+    have h4 : t / 2 = (t / (2 * L)) * L + (t % (2 * L)) / 2 := by
+      have : t = 2 * ((t / (2 * L)) * L) + t % (2 * L) := by linarith
+      omega
+    have h5 : (((t / 2 : ℤ) : ZMod L)).val = ((t % (2 * L)) / 2).toNat := by
+      rw [h4]
+      have : (((t / (2 * L)) * L + (t % (2 * L)) / 2 : ℤ) : ZMod L) = (((t % (2 * L)) / 2).toNat : ℕ) := by
+        obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ t % (2 * L) / 2 by omega)
+        rw [hn]; simp
+      rw [this, ZMod.val_natCast_of_lt (by omega)]
+    rw [h5]
+    have h6 : t % 2 = (t % (2 * L)) % 2 := by
+      have : t = 2 * ((t / (2 * L)) * L) + t % (2 * L) := by linarith
+      omega
+    rw [h6]
+    by_cases h : (t % (2 * L)) % 2 = 1 <;> simp only [h, decide_true, decide_false, ite_true, Bool.false_eq_true, ite_false] <;> omega
+
+/-- **The curve.** -/
+theorem Cov.geo (V : Cov π A B C a b c D) (H : Pts a b c D) (hG : NoShort a b D) :
+    ∃ (L : ℕ) (y : ZMod L → G), 5 ≤ L ∧ Geo a b D y ∧ (¬ ∀ k, y (k + 1) = y k * a * c) ∧
+      ∀ k, Op π A B C k → 2 * L ≤ k := by
+  obtain ⟨L, y, h1, h2, h3, h4, -⟩ := V.geo_line H hG
+  exact ⟨L, y, h1, h2, h3, h4⟩
 
 end Sparse

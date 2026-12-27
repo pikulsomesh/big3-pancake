@@ -76,10 +76,11 @@ lemma hx_curve (hG : NoShort a b D) (hL : 5 ≤ L) {y : ZMod L → G} (geo : Geo
 
 include xa xc
 
-/-- **Lemma 2.** -/
-theorem direction [Finite G] (hG : NoShort a b D) (hL : 5 ≤ L) (hm : 3 ≤ orderOf (c * b)) {y : ZMod L → G}
-    (geo : Geo a b D y) (hac : ¬ ∀ k, y (k + 1) = y k * a * c) :
-    ∃ (y g : ZMod L → G) (i : ZMod L → ℕ) (neg : ZMod L → Prop), Geo a b D y ∧ Curve a b c D χ L g i neg ∧
+/-- **Lemma 2.** The new curve is the old one, or the old one run through in the other sense. -/
+theorem direction_of [Finite G] (hG : NoShort a b D) (hL : 5 ≤ L) (hm : 3 ≤ orderOf (c * b)) {y : ZMod L → G}
+    (geo : Geo a b D y) (hac : ¬ ∀ k, y (k + 1) = y k * a * c) {P : (ZMod L → G) → Prop} (hP : P y)
+    (hP' : P fun k => y (-k) * a) :
+    ∃ (y g : ZMod L → G) (i : ZMod L → ℕ) (neg : ZMod L → Prop), P y ∧ Geo a b D y ∧ Curve a b c D χ L g i neg ∧
       (∀ k, (g k : G ⧸ D) = y k) ∧ (∃ k, neg k) ∧ ∃ k, i k + 3 ≤ orderOf (c * b) := by
   have hneq : ∀ k : ZMod L, k - 1 ≠ k := by
     intro k h
@@ -135,9 +136,9 @@ theorem direction [Finite G] (hG : NoShort a b D) (hL : 5 ≤ L) (hm : 3 ≤ ord
   have geo' := geo_rev H geo
   obtain ⟨g', i', C', hg'⟩ := mk geo'
   by_cases h1 : (∃ k, χ (y k) = 1) ∧ ∃ k, i k + 3 ≤ orderOf (c * b)
-  · exact ⟨y, g, i, _, geo, C, hg, h1⟩
+  · exact ⟨y, g, i, _, hP, geo, C, hg, h1⟩
   by_cases h2 : (∃ k, χ (y (-k) * a) = 1) ∧ ∃ k, i' k + 3 ≤ orderOf (c * b)
-  · exact ⟨_, g', i', _, geo', C', hg', h2⟩
+  · exact ⟨_, g', i', _, hP', geo', C', hg', h2⟩
   exfalso
   have u1 : ∀ x : G, χ x ≠ 1 → χ x = -1 := fun x h => (Int.units_eq_one_or _).resolve_left h
   have all2 : (∀ k, χ (y (-k) * a) = 1) → (∀ k, ¬ i' k + 3 ≤ orderOf (c * b)) → False := by
@@ -185,6 +186,13 @@ theorem direction [Finite G] (hG : NoShort a b D) (hL : 5 ≤ L) (hm : 3 ≤ ord
     rw [pow_two, e2]
   have := Nat.le_of_dvd (by omega) (orderOf_dvd_of_pow_eq_one e3)
   omega
+
+theorem direction [Finite G] (hG : NoShort a b D) (hL : 5 ≤ L) (hm : 3 ≤ orderOf (c * b)) {y : ZMod L → G}
+    (geo : Geo a b D y) (hac : ¬ ∀ k, y (k + 1) = y k * a * c) :
+    ∃ (y g : ZMod L → G) (i : ZMod L → ℕ) (neg : ZMod L → Prop), Geo a b D y ∧ Curve a b c D χ L g i neg ∧
+      (∀ k, (g k : G ⧸ D) = y k) ∧ (∃ k, neg k) ∧ ∃ k, i k + 3 ≤ orderOf (c * b) := by
+  obtain ⟨y, g, i, neg, -, h⟩ := direction_of H xa xb xc hG hL hm geo hac (P := fun _ => True) trivial trivial
+  exact ⟨y, g, i, neg, h⟩
 
 end
 

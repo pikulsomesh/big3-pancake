@@ -381,7 +381,7 @@ lemma few_card (f : G ⧸ D → Z) {x : Ver a b c D g i neg Z} {p : G ⧸ D} (h1
 
 /-- A free hexagon at `U_k` that avoids a small set of points. -/
 lemma free_at_U {k : ZMod L} (hk : neg k) (A : Finset (G ⧸ D)) (hA : ∀ p ∈ A, ¬ OnC a b c D g i neg p)
-    (h8 : A.card ≤ 8) : ∃ e, Fr a b c g i neg e ∧ ((nxt a b c g i k : G) : G ⧸ D) ∈ tri a b D e ∧
+    (h8 : A.card + 2 ≤ orderOf (c * b)) : ∃ e, Fr a b c g i neg e ∧ ((nxt a b c g i k : G) : G ⧸ D) ∈ tri a b D e ∧
       ∀ p ∈ tri a b D e, p ∉ A := by
   set u : G ⧸ D := ((nxt a b c g i k : G) : G ⧸ D) with hu
   have hU : u = (y k * b * a : G) := K.U_eq hk
