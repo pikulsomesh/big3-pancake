@@ -14,9 +14,9 @@ open Classical
 
 variable {G : Type u} [Group G] {a b c : G} {χ : G →* ℤˣ} {D : Subgroup G} {Z : Finset (G ⧸ D)}
 
-/-- What the proof of the Proposition uses about the loop. `T = ⟨t⟩`, `t = abac`; the points
-`xᵢ, yᵢ` are `τD, τaD` for `τ ∈ T`. The last condition only for the points `xᵢ`. -/
-structure FlatX (a b c : G) (χ : G →* ℤˣ) (D : Subgroup G) (Z : Finset (G ⧸ D)) : Prop where
+/-- The loop. `T = ⟨t⟩`, `t = abac`; the points `xᵢ, yᵢ` are `τD, τaD` for `τ ∈ T`, all different, and two of
+them share an `⟨a, b⟩`-coset only along the loop. -/
+structure LoopX (a b c : G) (χ : G →* ℤˣ) (D : Subgroup G) (Z : Finset (G ⧸ D)) : Prop where
   P : Par a b c χ
   D_eq : D = Subgroup.closure {b, c}
   x1 : ∀ τ ∈ Subgroup.zpowers (turn a b c), τ ∈ D → τ = 1
@@ -26,6 +26,9 @@ structure FlatX (a b c : G) (χ : G →* ℤˣ) (D : Subgroup G) (Z : Finset (G 
     a * (τ⁻¹ * g) ∈ D
   ring : ∀ g, (∃ p ∈ tri a b D g, ∃ q ∈ tri a b D g, p ≠ q ∧ p ∈ Z ∧ q ∈ Z) →
     ∃ τ ∈ Subgroup.zpowers (turn a b c), τ⁻¹ * g ∈ Subgroup.closure {a, b}
+
+/-- What the proof of the Proposition uses about the loop. The last condition only for the points `xᵢ`. -/
+structure FlatX (a b c : G) (χ : G →* ℤˣ) (D : Subgroup G) (Z : Finset (G ⧸ D)) : Prop extends LoopX a b c χ D Z where
   f1 : ∀ τ ∈ Subgroup.zpowers (turn a b c), ∀ x ∈ Subgroup.closure {a, c},
     ((τ * x : G) : G ⧸ D) ∈ Z →
       x = 1 ∨ x = c ∨ x = a ∨ x = a * c ∨ x = c * a ∨ x = c * a * c
@@ -60,8 +63,8 @@ lemma of_tri {g : G} (hp : p ∉ Z) (hq : q ∉ Z) (h1 : p ∈ tri a b D g) (h2 
   · exact SimpleGraph.Adj.reachable ⟨fun h' => h (congrArg Subtype.val h'), g, h1, h2⟩
 end Rel
 
-namespace FlatX
-variable (H : FlatX a b c χ D Z)
+namespace LoopX
+variable (H : LoopX a b c χ D Z)
 include H
 
 local notation "T0" => Subgroup.zpowers (turn a b c)
@@ -282,47 +285,6 @@ lemma ring_c {τ : G} (hτ : τ ∈ T0) : Ring a b c (τ * c) := by
 lemma ring_ca {τ : G} (hτ : τ ∈ T0) : Ring a b c (τ * (c * a)) := by
   rw [← mul_assoc]; exact (H.ring_mul (Or.inl rfl)).2 (H.ring_c hτ)
 
-/-- Two flags at a point of `Z` joined by a `c`-edge, both outside the ring. -/
-lemma stepC [Finite G] (hl : 2 ≤ orderOf (a * c)) {g : G} (h : (g : G ⧸ D) ∈ Z)
-    (h3f : (∀ τ ∈ T0, τ⁻¹ * g ∉ Subgroup.closure {a, c}) → (∀ τ ∈ T0, (τ * b)⁻¹ * g ∉ Subgroup.closure {a, c}) →
-      ∀ x ∈ Subgroup.closure {a, c}, (g : G ⧸ D) ∈ Z → ((g * x : G) : G ⧸ D) ∈ Z → x = 1 ∨ x = c)
-    (hr : ¬ Ring a b c g) (hr' : ¬ Ring a b c (g * c)) :
-    Rel a b D Z (g * a : G) (g * c * a : G) := by
-  have key := H.pathL (g * a) (orderOf (a * c) - 2) ?_
-  · rwa [mul_assoc g a, H.cac_eq hl, ← mul_assoc, H.pc, ← mul_assoc] at key
-  intro s hs hz
-  rw [mul_assoc] at hz
-  have hcc : ∀ x : G, x * c * c = x := fun x => by rw [mul_assoc, H.P.I.c2, mul_one]
-  by_cases h1 : ∃ τ ∈ T0, τ⁻¹ * g ∈ Subgroup.closure ({a, c} : Set G)
-  · obtain ⟨τ, hτ, h1⟩ := h1
-    have e : g = τ * (τ⁻¹ * g) := by group
-    have h2 := H.f1 τ hτ _ h1 (by rwa [← e])
-    generalize τ⁻¹ * g = w at *
-    subst e
-    rcases h2 with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact hr (ring_t hτ (Subgroup.one_mem _))
-    · exact hr (H.ring_c hτ)
-    · exact hr (ring_t hτ ma)
-    · rw [← mul_assoc, hcc] at hr'; exact hr' (ring_t hτ ma)
-    · exact hr (H.ring_ca hτ)
-    · rw [← mul_assoc, hcc] at hr'; exact hr' (H.ring_ca hτ)
-  by_cases h3 : ∃ τ ∈ T0, (τ * b)⁻¹ * g ∈ Subgroup.closure ({a, c} : Set G)
-  · obtain ⟨τ, hτ, h1⟩ := h3
-    have e : g = τ * b * ((τ * b)⁻¹ * g) := by group
-    have h2 := H.f2 τ hτ _ h1 (by rwa [← e])
-    generalize (τ * b)⁻¹ * g = w at *
-    subst e
-    have hb := ring_t hτ mb
-    rcases h2 with rfl | rfl | rfl | rfl
-    · rw [mul_one] at hr; exact hr hb
-    · rw [hcc] at hr'; exact hr' hb
-    · exact hr ((H.ring_mul (Or.inl rfl)).2 hb)
-    · rw [← mul_assoc, hcc] at hr'; exact hr' ((H.ring_mul (Or.inl rfl)).2 hb)
-  push Not at h1 h3
-  rcases h3f h1 h3 _ (aca_mem s) h hz with h4 | h4
-  · exact H.ne_one' s h4
-  · exact absurd (Nat.le_of_dvd (by omega) (H.eq_c h4)) (by omega)
-
 lemma xbc (s : ℕ) : χ ((b * c) ^ s) = 1 := by simp [H.P.xb, H.P.xc]
 
 /-- The elements of `D`. -/
@@ -340,33 +302,6 @@ lemma mem_D [Finite G] {δ : G} (h : δ ∈ D) :
     refine ⟨j, hj, Or.inr ?_⟩
     rw [h, ← e, zpow_sub_one, mul_inv_rev, H.P.ib, H.P.ic]
     simp only [mul_assoc, H.P.I.b2, mul_one]
-
-/-- A run of flags around a point of `Z`, all outside the ring. -/
-lemma chain [Finite G] (hl : 2 ≤ orderOf (a * c)) {u : G} (hu : (u : G ⧸ D) ∈ Z) {N : ℕ}
-    (h3f : ∀ δ ∈ D, (∀ τ ∈ T0, τ⁻¹ * (u * δ) ∉ Subgroup.closure {a, c}) →
-      (∀ τ ∈ T0, (τ * b)⁻¹ * (u * δ) ∉ Subgroup.closure {a, c}) →
-      ∀ x ∈ Subgroup.closure {a, c}, ((u * δ : G) : G ⧸ D) ∈ Z → ((u * δ * x : G) : G ⧸ D) ∈ Z → x = 1 ∨ x = c)
-    (h1 : ∀ j, 1 ≤ j → j ≤ N → ¬ Ring a b c (u * (b * c) ^ j)) {j : ℕ} (hj : 1 ≤ j) (hN : j ≤ N) :
-    Rel a b D Z (u * (b * c) * a : G) (u * (b * c) ^ j * a : G) ∧
-    Rel a b D Z (u * (b * c) * a : G) (u * (b * c) ^ j * b * a : G) := by
-  have hz : ∀ j, ((u * (b * c) ^ j : G) : G ⧸ D) ∈ Z := fun j => by
-    rwa [QuotientGroup.mk_mul_of_mem _ (D.pow_mem (D.mul_mem H.bD H.cD) j)]
-  induction j, hj using Nat.le_induction with
-  | base =>
-    have := H.stepB (hz 1) (h1 1 le_rfl hN)
-    rw [pow_one] at this ⊢
-    exact ⟨Rel.refl this.1, this⟩
-  | succ j hj ih =>
-    have h2 := (ih (by omega)).2
-    have e : u * (b * c) ^ (j + 1) = u * (b * c) ^ j * b * c := by
-      rw [pow_succ]; simp only [mul_assoc]
-    have h3 := H.stepC hl (g := u * (b * c) ^ j * b) (by rw [H.pb]; exact hz j)
-      (by rw [mul_assoc u]; exact h3f _ (D.mul_mem (D.pow_mem (D.mul_mem H.bD H.cD) j) H.bD))
-      (by rw [H.ring_mul (Or.inr rfl)]; exact h1 j hj (by omega))
-      (by rw [← e]; exact h1 _ (by omega) hN)
-    rw [← e] at h3
-    have h4 := h2.trans h3
-    exact ⟨h4, h4.trans (H.stepB (hz _) (h1 _ (by omega) hN))⟩
 
 lemma pow_ne_b (j : ℕ) : (b * c) ^ j ≠ b := fun h => by
   have := congrArg χ h
@@ -392,36 +327,6 @@ lemma nr_y {τ : G} (hτ : τ ∈ T0) {j : ℕ} (h1 : 1 ≤ j) (h2 : j + 1 ≤ o
   · exact absurd (Nat.le_of_dvd (by omega) (orderOf_dvd_of_pow_eq_one h)) (by omega)
   · exact H.pow_ne_b j h
 
-/-- All outside neighbours of `xᵢ` are in one component. -/
-lemma around_x [Finite G] (hl : 2 ≤ orderOf (a * c)) {τ g : G} (hτ : τ ∈ T0) (hg : τ⁻¹ * g ∈ D)
-    (hr : ¬ Ring a b c g) : Rel a b D Z (τ * (b * c) * a : G) (g * a : G) := by
-  have e : g = τ * (τ⁻¹ * g) := by group
-  obtain ⟨j, hj, h⟩ := H.mem_D hg
-  rw [e] at hr ⊢
-  have hbc : (b * c) ^ (orderOf (b * c) - 1) = c * b := by
-    have h1 : (b * c) ^ (orderOf (b * c) - 1 + 1) = 1 := by
-      rw [Nat.sub_add_cancel (by omega), pow_orderOf_eq_one]
-    rw [pow_succ, ← eq_inv_iff_mul_eq_one, mul_inv_rev, H.P.ib, H.P.ic] at h1
-    exact h1
-  have hj1 : 1 ≤ j := by
-    by_contra h0
-    obtain rfl : j = 0 := by omega
-    refine hr ?_
-    rcases h with h | h <;> rw [h]
-    · exact ring_t hτ (by simp)
-    · rw [pow_zero, one_mul]; exact ring_t hτ mb
-  have hj2 : j ≤ orderOf (b * c) - 2 := by
-    by_contra h0
-    obtain rfl : j = orderOf (b * c) - 1 := by omega
-    refine hr ?_
-    rcases h with h | h <;> rw [h, hbc]
-    · rw [← mul_assoc]; exact (H.ring_mul (Or.inr rfl)).2 (H.ring_c hτ)
-    · rw [mul_assoc c, H.P.I.b2, mul_one]; exact H.ring_c hτ
-  have key := H.chain hl (H.onZ_x hτ) (fun δ hδ => H.f3x _ ⟨τ, hτ, by rwa [inv_mul_cancel_left]⟩) (fun j h1 h2 => H.nr_x hτ h1 (by omega)) hj1 hj2
-  rcases h with h | h <;> rw [h]
-  · exact key.1
-  · rw [← mul_assoc τ _ b]; exact key.2
-
 /-! ### Going around the loop -/
 
 omit H in
@@ -435,46 +340,6 @@ lemma walk [Finite G] {f : G → G ⧸ D} (h1 : f 1 ∉ Z)
   | succ n ih =>
     rw [pow_succ]
     exact (ih (Subgroup.pow_mem _ tT n)).trans (h _ (Subgroup.pow_mem _ tT n))
-
-/-- the coset `Gᵢ` joins the outside neighbours of `xᵢ` and `xᵢ₊₁` -/
-lemma step_x [Finite G] (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * c)) {τ : G}
-    (hτ : τ ∈ T0) :
-    Rel a b D Z (τ * (b * c) * a : G) (τ * turn a b c * (b * c) * a : G) := by
-  have key := H.pathL (τ * b * (a * (c * a))) (orderOf (a * c) - 3) ?_
-  · have e : τ * b * (a * (c * a)) * (c * a) ^ (orderOf (a * c) - 3) =
-        τ * b * (a * (c * a) ^ (orderOf (a * c) - 2)) := by
-      rw [show orderOf (a * c) - 2 = orderOf (a * c) - 3 + 1 by omega, pow_succ']
-      simp only [mul_assoc]
-    have e1 : τ * b * (a * (c * a)) = τ * turn a b c * (c * b * c) * a := by
-      calc _ = τ * (b * a) * c * a := by simp only [mul_assoc]
-        _ = _ := by rw [← H.t_cb]; simp only [mul_assoc]
-    rw [e, H.cac_eq (by omega), ← mul_assoc _ (c * a) c, H.pc, e1] at key
-    have h2 := H.around_x (by omega) (Subgroup.mul_mem _ hτ tT)
-      (g := τ * turn a b c * (c * b * c))
-      (by rw [inv_mul_cancel_left]; exact D.mul_mem (D.mul_mem H.cD H.bD) H.cD) fun h => by
-        rcases H.ring_x (Subgroup.mul_mem _ hτ tT)
-          (D.mul_mem (D.mul_mem H.cD H.bD) H.cD) h with h | h | h | h
-        · have := congrArg χ h
-          rw [map_mul, map_mul, H.P.xb, H.P.xc, map_one] at this; exact absurd this (by decide)
-        · have : (b * c) ^ 2 = 1 := by
-            rw [pow_two, mul_assoc, ← mul_assoc c, h, H.P.I.b2]
-          exact absurd (Nat.le_of_dvd (by omega) (orderOf_dvd_of_pow_eq_one this)) (by omega)
-        · have h' := mul_eq_one_iff_eq_inv.1 (mul_right_cancel (h.trans (one_mul c).symm))
-          rw [H.P.ib] at h'
-          exact H.P.I.bc h'.symm
-        · exact H.P.I.c1 (mul_left_cancel (h.trans (mul_one _).symm))
-    have e3 : τ * b * (c * a) = τ * (b * c) * a := by simp only [mul_assoc]
-    rw [e3] at key
-    exact key.symm.trans h2.symm
-  intro s hs hz
-  have e : τ * b * (a * (c * a)) * (c * a) ^ s = τ * b * (a * (c * a) ^ (s + 1)) := by
-    rw [pow_succ']; simp only [mul_assoc]
-  rw [e] at hz
-  rcases H.f2 τ hτ _ (aca_mem _) hz with h | h | h | h
-  · exact H.ne_one' _ h
-  · exact absurd (Nat.le_of_dvd (by omega) (H.eq_c h)) (by omega)
-  · exact absurd (Nat.le_of_dvd (by omega) (H.eq_a h)) (by omega)
-  · exact H.ne_ac _ h
 
 /-- a flag at `Z` outside the ring -/
 def Out (a b c : G) (D : Subgroup G) (Z : Finset (G ⧸ D)) (g : G) : Prop :=
@@ -536,18 +401,165 @@ lemma rel_smul_of {x : G} (hx : ∀ p : G ⧸ D, x • p ∈ Z ↔ p ∈ Z) {p q
 lemma rel_smul {x : G} (hx : x ∈ T0) {p q : G ⧸ D} (h : Rel a b D Z p q) :
     Rel a b D Z (x • p) (x • q) := rel_smul_of (fun _ => H.smul_mem hx) h
 
+end LoopX
+
+namespace FlatX
+open LoopX
+variable (H : FlatX a b c χ D Z)
+include H
+
+local notation "T0" => Subgroup.zpowers (turn a b c)
+
+/-- Two flags at a point of `Z` joined by a `c`-edge, both outside the ring. -/
+lemma stepC [Finite G] (hl : 2 ≤ orderOf (a * c)) {g : G} (h : (g : G ⧸ D) ∈ Z)
+    (h3f : (∀ τ ∈ T0, τ⁻¹ * g ∉ Subgroup.closure {a, c}) → (∀ τ ∈ T0, (τ * b)⁻¹ * g ∉ Subgroup.closure {a, c}) →
+      ∀ x ∈ Subgroup.closure {a, c}, (g : G ⧸ D) ∈ Z → ((g * x : G) : G ⧸ D) ∈ Z → x = 1 ∨ x = c)
+    (hr : ¬ Ring a b c g) (hr' : ¬ Ring a b c (g * c)) :
+    Rel a b D Z (g * a : G) (g * c * a : G) := by
+  have key := H.pathL (g * a) (orderOf (a * c) - 2) ?_
+  · rwa [mul_assoc g a, H.cac_eq hl, ← mul_assoc, H.pc, ← mul_assoc] at key
+  intro s hs hz
+  rw [mul_assoc] at hz
+  have hcc : ∀ x : G, x * c * c = x := fun x => by rw [mul_assoc, H.P.I.c2, mul_one]
+  by_cases h1 : ∃ τ ∈ T0, τ⁻¹ * g ∈ Subgroup.closure ({a, c} : Set G)
+  · obtain ⟨τ, hτ, h1⟩ := h1
+    have e : g = τ * (τ⁻¹ * g) := by group
+    have h2 := H.f1 τ hτ _ h1 (by rwa [← e])
+    generalize τ⁻¹ * g = w at *
+    subst e
+    rcases h2 with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact hr (ring_t hτ (Subgroup.one_mem _))
+    · exact hr (H.ring_c hτ)
+    · exact hr (ring_t hτ ma)
+    · rw [← mul_assoc, hcc] at hr'; exact hr' (ring_t hτ ma)
+    · exact hr (H.ring_ca hτ)
+    · rw [← mul_assoc, hcc] at hr'; exact hr' (H.ring_ca hτ)
+  by_cases h3 : ∃ τ ∈ T0, (τ * b)⁻¹ * g ∈ Subgroup.closure ({a, c} : Set G)
+  · obtain ⟨τ, hτ, h1⟩ := h3
+    have e : g = τ * b * ((τ * b)⁻¹ * g) := by group
+    have h2 := H.f2 τ hτ _ h1 (by rwa [← e])
+    generalize (τ * b)⁻¹ * g = w at *
+    subst e
+    have hb := ring_t hτ mb
+    rcases h2 with rfl | rfl | rfl | rfl
+    · rw [mul_one] at hr; exact hr hb
+    · rw [hcc] at hr'; exact hr' hb
+    · exact hr ((H.ring_mul (Or.inl rfl)).2 hb)
+    · rw [← mul_assoc, hcc] at hr'; exact hr' ((H.ring_mul (Or.inl rfl)).2 hb)
+  push Not at h1 h3
+  rcases h3f h1 h3 _ (aca_mem s) h hz with h4 | h4
+  · exact H.ne_one' s h4
+  · exact absurd (Nat.le_of_dvd (by omega) (H.eq_c h4)) (by omega)
+
+/-- A run of flags around a point of `Z`, all outside the ring. -/
+lemma chain [Finite G] (hl : 2 ≤ orderOf (a * c)) {u : G} (hu : (u : G ⧸ D) ∈ Z) {N : ℕ}
+    (h3f : ∀ δ ∈ D, (∀ τ ∈ T0, τ⁻¹ * (u * δ) ∉ Subgroup.closure {a, c}) →
+      (∀ τ ∈ T0, (τ * b)⁻¹ * (u * δ) ∉ Subgroup.closure {a, c}) →
+      ∀ x ∈ Subgroup.closure {a, c}, ((u * δ : G) : G ⧸ D) ∈ Z → ((u * δ * x : G) : G ⧸ D) ∈ Z → x = 1 ∨ x = c)
+    (h1 : ∀ j, 1 ≤ j → j ≤ N → ¬ Ring a b c (u * (b * c) ^ j)) {j : ℕ} (hj : 1 ≤ j) (hN : j ≤ N) :
+    Rel a b D Z (u * (b * c) * a : G) (u * (b * c) ^ j * a : G) ∧
+    Rel a b D Z (u * (b * c) * a : G) (u * (b * c) ^ j * b * a : G) := by
+  have hz : ∀ j, ((u * (b * c) ^ j : G) : G ⧸ D) ∈ Z := fun j => by
+    rwa [QuotientGroup.mk_mul_of_mem _ (D.pow_mem (D.mul_mem H.bD H.cD) j)]
+  induction j, hj using Nat.le_induction with
+  | base =>
+    have := H.stepB (hz 1) (h1 1 le_rfl hN)
+    rw [pow_one] at this ⊢
+    exact ⟨Rel.refl this.1, this⟩
+  | succ j hj ih =>
+    have h2 := (ih (by omega)).2
+    have e : u * (b * c) ^ (j + 1) = u * (b * c) ^ j * b * c := by
+      rw [pow_succ]; simp only [mul_assoc]
+    have h3 := H.stepC hl (g := u * (b * c) ^ j * b) (by rw [H.pb]; exact hz j)
+      (by rw [mul_assoc u]; exact h3f _ (D.mul_mem (D.pow_mem (D.mul_mem H.bD H.cD) j) H.bD))
+      (by rw [H.ring_mul (Or.inr rfl)]; exact h1 j hj (by omega))
+      (by rw [← e]; exact h1 _ (by omega) hN)
+    rw [← e] at h3
+    have h4 := h2.trans h3
+    exact ⟨h4, h4.trans (H.stepB (hz _) (h1 _ (by omega) hN))⟩
+
+/-- All outside neighbours of `xᵢ` are in one component. -/
+lemma around_x [Finite G] (hl : 2 ≤ orderOf (a * c)) {τ g : G} (hτ : τ ∈ T0) (hg : τ⁻¹ * g ∈ D)
+    (hr : ¬ Ring a b c g) : Rel a b D Z (τ * (b * c) * a : G) (g * a : G) := by
+  have e : g = τ * (τ⁻¹ * g) := by group
+  obtain ⟨j, hj, h⟩ := H.mem_D hg
+  rw [e] at hr ⊢
+  have hbc : (b * c) ^ (orderOf (b * c) - 1) = c * b := by
+    have h1 : (b * c) ^ (orderOf (b * c) - 1 + 1) = 1 := by
+      rw [Nat.sub_add_cancel (by omega), pow_orderOf_eq_one]
+    rw [pow_succ, ← eq_inv_iff_mul_eq_one, mul_inv_rev, H.P.ib, H.P.ic] at h1
+    exact h1
+  have hj1 : 1 ≤ j := by
+    by_contra h0
+    obtain rfl : j = 0 := by omega
+    refine hr ?_
+    rcases h with h | h <;> rw [h]
+    · exact ring_t hτ (by simp)
+    · rw [pow_zero, one_mul]; exact ring_t hτ mb
+  have hj2 : j ≤ orderOf (b * c) - 2 := by
+    by_contra h0
+    obtain rfl : j = orderOf (b * c) - 1 := by omega
+    refine hr ?_
+    rcases h with h | h <;> rw [h, hbc]
+    · rw [← mul_assoc]; exact (H.ring_mul (Or.inr rfl)).2 (H.ring_c hτ)
+    · rw [mul_assoc c, H.P.I.b2, mul_one]; exact H.ring_c hτ
+  have key := H.chain hl (H.onZ_x hτ) (fun δ hδ => H.f3x _ ⟨τ, hτ, by rwa [inv_mul_cancel_left]⟩) (fun j h1 h2 => H.nr_x hτ h1 (by omega)) hj1 hj2
+  rcases h with h | h <;> rw [h]
+  · exact key.1
+  · rw [← mul_assoc τ _ b]; exact key.2
+
+/-- the coset `Gᵢ` joins the outside neighbours of `xᵢ` and `xᵢ₊₁` -/
+lemma step_x [Finite G] (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * c)) {τ : G}
+    (hτ : τ ∈ T0) :
+    Rel a b D Z (τ * (b * c) * a : G) (τ * turn a b c * (b * c) * a : G) := by
+  have key := H.pathL (τ * b * (a * (c * a))) (orderOf (a * c) - 3) ?_
+  · have e : τ * b * (a * (c * a)) * (c * a) ^ (orderOf (a * c) - 3) =
+        τ * b * (a * (c * a) ^ (orderOf (a * c) - 2)) := by
+      rw [show orderOf (a * c) - 2 = orderOf (a * c) - 3 + 1 by omega, pow_succ']
+      simp only [mul_assoc]
+    have e1 : τ * b * (a * (c * a)) = τ * turn a b c * (c * b * c) * a := by
+      calc _ = τ * (b * a) * c * a := by simp only [mul_assoc]
+        _ = _ := by rw [← H.t_cb]; simp only [mul_assoc]
+    rw [e, H.cac_eq (by omega), ← mul_assoc _ (c * a) c, H.pc, e1] at key
+    have h2 := H.around_x (by omega) (Subgroup.mul_mem _ hτ tT)
+      (g := τ * turn a b c * (c * b * c))
+      (by rw [inv_mul_cancel_left]; exact D.mul_mem (D.mul_mem H.cD H.bD) H.cD) fun h => by
+        rcases H.ring_x (Subgroup.mul_mem _ hτ tT)
+          (D.mul_mem (D.mul_mem H.cD H.bD) H.cD) h with h | h | h | h
+        · have := congrArg χ h
+          rw [map_mul, map_mul, H.P.xb, H.P.xc, map_one] at this; exact absurd this (by decide)
+        · have : (b * c) ^ 2 = 1 := by
+            rw [pow_two, mul_assoc, ← mul_assoc c, h, H.P.I.b2]
+          exact absurd (Nat.le_of_dvd (by omega) (orderOf_dvd_of_pow_eq_one this)) (by omega)
+        · have h' := mul_eq_one_iff_eq_inv.1 (mul_right_cancel (h.trans (one_mul c).symm))
+          rw [H.P.ib] at h'
+          exact H.P.I.bc h'.symm
+        · exact H.P.I.c1 (mul_left_cancel (h.trans (mul_one _).symm))
+    have e3 : τ * b * (c * a) = τ * (b * c) * a := by simp only [mul_assoc]
+    rw [e3] at key
+    exact key.symm.trans h2.symm
+  intro s hs hz
+  have e : τ * b * (a * (c * a)) * (c * a) ^ s = τ * b * (a * (c * a) ^ (s + 1)) := by
+    rw [pow_succ']; simp only [mul_assoc]
+  rw [e] at hz
+  rcases H.f2 τ hτ _ (aca_mem _) hz with h | h | h | h
+  · exact H.ne_one' _ h
+  · exact absurd (Nat.le_of_dvd (by omega) (H.eq_c h)) (by omega)
+  · exact absurd (Nat.le_of_dvd (by omega) (H.eq_a h)) (by omega)
+  · exact H.ne_ac _ h
+
 variable [Finite G]
 
 lemma from_x (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * c)) {τ g : G} (hτ : τ ∈ T0)
     (hg : τ⁻¹ * g ∈ D) (hr : ¬ Ring a b c g) : Rel a b D Z (ox a b c D) (g * a : G) := by
   have h0 := H.out_x hm (Subgroup.one_mem _)
-  exact (walk (f := fun τ => ((τ * (b * c) * a : G) : G ⧸ D)) (H.off h0.1 h0.2)
+  exact (LoopX.walk (f := fun τ => ((τ * (b * c) * a : G) : G ⧸ D)) (H.off h0.1 h0.2)
     (fun τ hτ => H.step_x hl hm hτ) hτ).trans (H.around_x (by omega) hτ hg hr)
 
 end FlatX
 
 namespace Flat
-open FlatX
+open LoopX FlatX
 variable (H : Flat a b c χ D Z)
 include H
 
@@ -863,7 +875,7 @@ theorem sides (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * c)) (hmo : O
       | h p =>
         rcases hcov p with h1 | ⟨g, ⟨τ, hτ, h1, h2⟩, h3⟩
         · exact Or.inl (SimpleGraph.ConnectedComponent.eq.2 h1.2.2).symm
-        · have h4 := (FlatX.walk (f := fun τ => ((τ * a * (b * c) * a : G) : G ⧸ D)) hoy
+        · have h4 := (LoopX.walk (f := fun τ => ((τ * a * (b * c) * a : G) : G ⧸ D)) hoy
             (fun τ hτ => H.step_y hl4 hτ) hτ).trans (H.around_y (by omega) hτ h1 h2)
           exact Or.inr (SimpleGraph.ConnectedComponent.eq.2 (h4.trans h3).2.2).symm
     have e1 : K.supp.ncard = {p | Rel a b D Z (ox a b c D) p}.ncard := by
@@ -924,12 +936,12 @@ structure LoopFX (a b c : G) (D : Subgroup G) : Prop where
     ∀ x ∈ Subgroup.closure {a, c}, (g : G ⧸ D) ∈ loopPoints a b c D →
       ((g * x : G) : G ⧸ D) ∈ loopPoints a b c D → x = 1 ∨ x = c
 
-lemma Loop.flatX [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c})
+lemma Loop.loopX [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c})
     (h2k : (loopPoints a b c D).ncard = 2 * orderOf (turn a b c))
     (hring : ∀ g, (∃ p ∈ tri a b D g, ∃ q ∈ tri a b D g, p ≠ q ∧
         p ∈ loopPoints a b c D ∧ q ∈ loopPoints a b c D) →
       ∃ i : ℕ, (turn a b c ^ i)⁻¹ * g ∈ Subgroup.closure {a, b})
-    (hF : LoopFX a b c D) (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c D) : FlatX a b c χ D Z := by
+    (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c D) : LoopX a b c χ D Z := by
   subst hD
   have hn : ∀ τ ∈ Subgroup.zpowers (turn a b c), ∃ i : ℕ, τ = turn a b c ^ i := fun τ hτ => by
     obtain ⟨i, hi⟩ := (mem_powers_iff_mem_zpowers (x := turn a b c)).2 hτ
@@ -942,7 +954,7 @@ lemma Loop.flatX [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c
   have hb : b ∈ Subgroup.closure ({b, c} : Set G) := Subgroup.subset_closure (by simp)
   have hc : c ∈ Subgroup.closure ({b, c} : Set G) := Subgroup.subset_closure (by simp)
   have ha : a⁻¹ = a := L.toPar.ia
-  refine ⟨L.toPar, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨L.toPar, rfl, ?_, ?_, ?_, ?_, ?_⟩
   · intro τ hτ h
     obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.1 hτ
     refine orderOf_dvd_iff_zpow_eq_one.1 (Loop.dvd_of_distinct h2k false n ?_)
@@ -975,6 +987,21 @@ lemma Loop.flatX [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c
   · rintro g ⟨p, hp1, q, hq1, hpq, hp2, hq2⟩
     obtain ⟨i, hi⟩ := hring g ⟨p, hp1, q, hq1, hpq, (hZ p).1 hp2, (hZ q).1 hq2⟩
     exact ⟨_, hp i, hi⟩
+
+lemma Loop.flatX [Finite G] (L : Loop a b c χ) (hD : D = Subgroup.closure {b, c})
+    (h2k : (loopPoints a b c D).ncard = 2 * orderOf (turn a b c))
+    (hring : ∀ g, (∃ p ∈ tri a b D g, ∃ q ∈ tri a b D g, p ≠ q ∧
+        p ∈ loopPoints a b c D ∧ q ∈ loopPoints a b c D) →
+      ∃ i : ℕ, (turn a b c ^ i)⁻¹ * g ∈ Subgroup.closure {a, b})
+    (hF : LoopFX a b c D) (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c D) : FlatX a b c χ D Z := by
+  have hX := L.loopX hD h2k hring hZ
+  subst hD
+  have hn : ∀ τ ∈ Subgroup.zpowers (turn a b c), ∃ i : ℕ, τ = turn a b c ^ i := fun τ hτ => by
+    obtain ⟨i, hi⟩ := (mem_powers_iff_mem_zpowers (x := turn a b c)).2 hτ
+    exact ⟨i, hi.symm⟩
+  have hp : ∀ i : ℕ, turn a b c ^ i ∈ Subgroup.zpowers (turn a b c) := fun i =>
+    Subgroup.pow_mem _ (Subgroup.mem_zpowers _) i
+  refine ⟨hX, ?_, ?_, ?_⟩
   · intro τ hτ x hx h
     obtain ⟨i, rfl⟩ := hn τ hτ
     exact hF.face i x hx ((hZ _).1 h)

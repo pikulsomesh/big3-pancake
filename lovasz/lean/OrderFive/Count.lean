@@ -415,7 +415,14 @@ theorem no_small (h5 : 5 ≤ l) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m
   have h10 := mul_le_mul_of_nonneg_left h9 (show (0 : ℤ) ≤ 2 * m - 1 by linarith)
   have h7' : ∑ p ∈ C, (1 + ((ex a 𝔻 C p.out).card : ℤ) ^ 2 - (β p).card) ≤ (C.card : ℤ) ^ 2 := h7
   refine count_arith hm' (by exact_mod_cast h2) ?_ (n := C.card) (by linarith)
-  exact (S.few_points2 H (Or.inl (by have := S.ball_two H (by omega); rwa [hN] at this)) hN C h3 he).imp (fun h => by exact_mod_cast h) id
+  have h11 : 21 * (m - 1) ^ 2 < m * (Ball cs b c π 2).card := by
+    have h := S.ball_two H (by omega)
+    rw [hN] at h
+    obtain ⟨x, rfl⟩ : ∃ x, m = x + 1 := ⟨m - 1, by omega⟩
+    rw [show 2 * (x + 1) - 1 = 2 * x + 1 by omega] at h
+    rw [Nat.add_sub_cancel]
+    nlinarith [Nat.mul_le_mul_left (x + 1) h, Nat.mul_le_mul_left (x ^ 2) (show 4 ≤ x by omega)]
+  exact (S.few_points2 H h11 hN C h3 he).imp (fun h => by exact_mod_cast h) id
 
 end Sh
 
