@@ -76,6 +76,10 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
   - `target_plan` (Lemmas 5 to 8): `core_rows` orders the rows on the cycles of the map from each x to the triple it is joined to, `insert_leaf` adds the trees one x at a time without making a second link, and `target_plan` shows that different operations do not disturb each other. How cycles that are blocked on both sides are handled was worked out here from our outline of the paper and may differ from its Lemma 7.
   - `chop`: deleting few arrows leaves only small components.
 
+## Burnt pancakes
+
+`burnt_upper` (in `Burnt.lean`): for every ε > 0 there is a C with burnt(n) ≤ (148/81 + ε) n + C for every n. Here `burnt n` is the least m such that every stack of n burnt pancakes can be sorted, all burnt sides down, with at most m flips. The proof uses Lemma 3 of Qin, Sun and Wang in a form with signs (`batching_joiningS`); the two plans are our own. We have not checked whether a bound below 2n was known before. The constant 148/81 = 2 − 14/81 comes from a crude count and was not optimised. `BurntPlan.lean` has one plan, `BurntCount.lean` the count, `Burnt.lean` the blocks, the gluing of common links and the theorem.
+
 ## Files in `lean/PancakeBounds/`
 
 | file | content |
