@@ -338,6 +338,10 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `FaceAll/` proves Theorem A and Corollaries B, C and D of [`../FACE_ALL.md`](../FACE_ALL.md): any even set of 4 to d/2 points can be merged, for every degree d (`FaceAll.forest`), and if (ab)³ = 1, |ac| is even, 4 ≤ |ac| ≤ |bc| and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle (`FaceAll.hamilton_cycle_of_free`). This is the conjecture of section 8 of [`../FACE.md`](../FACE.md). Nothing published is assumed. The count for d ≥ 12 is in `FaceAny`, and `FaceSmall` covers d < 12. See [its own page](FaceAll/README.md).
 
+`FaceOverlap/` proves the theorems of [`../FACE_OVERLAP.md`](../FACE_OVERLAP.md), for groups in which ⟨b, c⟩ and a⟨b, c⟩a overlap or the face visits its points several times: Theorems 1 and 1' (a forest in a quotient G/N lifts, `FaceOverlap.hamilton_cycle_of_quotient`), 3 and 5 (a criterion with no bound on the size of the set), 4 and 7 (the face may leave several cycles, `FaceOverlap.theorem7`) and 8 (a face with up to 5/6 of the degree, `FaceOverlap.theorem8`). The conditions are on |ac|, the degree and the number of points in G/N, and on g = gcd(k, u − 1). Nothing published is assumed. See [its own page](FaceOverlap/README.md).
+
+`FaceCycles/` proves Theorem C' and Theorem C (1) of [`../FACE_CYCLES.md`](../FACE_CYCLES.md): if D = ⟨b, c⟩ and aDa share a reflection and there are at most two umbrellas at a point, the face may have more than d/2 points (`FaceCycles.hamilton_cycle_of_reflection`), and sets with more than d points work too (`FaceCycles.forest_of_fan`). Nothing published is assumed. Theorems A, B and C (2) are not in Lean yet. See [its own page](FaceCycles/README.md).
+
 ## Small orders of ac and bc
 
 `OrderSix/` proves Theorem A of [`../order6/ORDER6.md`](../order6/ORDER6.md) (`OrderSix.hamilton_cycle_of_small_orders`): if (ab)³ = 1 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle when |ac| = 6 and |bc| ≥ 5, or (|ac|, |bc|) is (8,5), (8,7), (10,7), (5,6), (5,8), (7,6) or (7,8). The relations that the written proof excludes by computer are excluded by certificates that the kernel of Lean checks (`OrderSix/Check.lean`). Nothing published is assumed. See [its own page](OrderSix/README.md).
@@ -497,3 +501,11 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 ## Loops modulo a normal subgroup of ⟨bc⟩
 
 `CoreLoop/` proves [`../CORE_LOOPS.md`](../CORE_LOOPS.md), apart from its computed section. Nothing published is assumed. The main statements are `CoreLoop.hamilton_of_forest`, `hamilton_of_forest_two` and `hamilton_of_core_walk`. See [its page](CoreLoop/README.md).
+
+## Exploding one point
+
+`Explode/` proves [`../EXPLODE.md`](../EXPLODE.md): a Hamilton cycle when |bc| is even and large and ⟨b, c⟩ ∩ a⟨b, c⟩a contains only powers of bc. Nothing published is assumed. The main statements are `Explode.hamilton_cycle_of_rotations` and `hamilton_cycle_of_free_even`. See [its page](Explode/README.md).
+
+## A face that is the set of all neighbours of a point
+
+`VertexLink/` proves Theorems A, B and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`). Nothing published is assumed. Theorem C is not in Lean yet. See [its page](VertexLink/README.md).

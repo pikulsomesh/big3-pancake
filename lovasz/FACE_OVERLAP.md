@@ -1,6 +1,6 @@
 # One face when ⟨b, c⟩ and a⟨b, c⟩a overlap, or the face visits points several times
 
-**Status.** Partial results, written by an AI session. PROVED = proof written here, with inequalities checked by program where said. A second AI session re-derived sections 1 to 4, 5.1 and 5.3. It repaired one count in Theorem 4 (included here) and found no other gap. It did not check the tests in section 6, the remark on g > 1 in 5.2, or 5.4. No human has reviewed this page, and it has no Lean proof yet. The conjecture remains open for the groups in section 7.
+**Status.** Partial results, written by an AI session. PROVED = proof written here, with inequalities checked by program where said. A second AI session re-derived sections 1 to 4, 5.1 and 5.3. It repaired one count in Theorem 4 (included here) and found no other gap. It did not check the tests in section 6, the remark on g > 1 in 5.2, or 5.4. No human has reviewed this page. Every statement marked PROVED is proved in Lean, partly by other counts ([lean/FaceOverlap](lean/FaceOverlap/README.md), which also says which remarks are not formalised). The conjecture remains open for the groups in section 7.
 
 This continues [FACE_ANY.md](FACE_ANY.md) and [FACE_ALL.md](FACE_ALL.md), which treat a face that visits an even number l' <= d/2 of points and leaves one cycle on them.
 
@@ -141,7 +141,7 @@ not covered before by the face or the exchanged face. S is split into its g cycl
 - Several faces together (random 3 or 5 cosets of E, up to 400 tries) in 39 pairs of the last runs where both faces fail: works in all 4 with [(abac)^2,ab] != 1 (d=10, 11, 13, 13), in none of the 35 where (abac)^2 commutes with ab.
   Those 35 are family 1 of SHORT_RELATIONS.md.
 - The hypotheses n>=20 of the theorems were met by only a few of these groups (q=23, 29); the theorems rest on the proofs.
-**GUESSED:** if lb<=db, the face works for every parity and every g, unless S=N(w).
+**GUESSED:** if lb<=db, the face works for every parity and every g, unless S=N(w). Here an untouched hexagon with two points of the face on different cycles may be used too, as in the tests. If only hexagons with at most one point on the face are allowed, the statement is false: [FACE_CYCLES.md](FACE_CYCLES.md), section 2.
 
 Runs: `g++ -std=c++17 -O3 -march=native -o face check_face_overlap.cpp`, `./face pgl 11 80000 150 21 600 1000 6 1` (group type, q or degree, largest order, seconds, seed, largest n, largest matrix, smallest db, only open cases).
 `python3 check_face_overlap.py 600` (all inequalities exact, d=40..600). For larger d: every bound for a block is concave in b (or c), so only the ends of its range matter. At the lower end b, c or k is a fixed small number, both sides are linear in n, and the side that must be larger has the larger slope and wins from n = 20 on. At the upper end b or c is about 2n/3, and a quadratic in n is compared with a linear function. The second session found no violation for d = 40..1500 with its own program.

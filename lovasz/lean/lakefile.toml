@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "OrderSix", "OrderFive"]
+defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -118,10 +118,22 @@ name = "FaceSmall"
 name = "FaceAll"
 
 [[lean_lib]]
+name = "FaceOverlap"
+
+[[lean_lib]]
+name = "FaceCycles"
+
+[[lean_lib]]
 name = "CoreLoop"
 
 [[lean_lib]]
+name = "Explode"
+
+[[lean_lib]]
 name = "OrderSix"
+
+[[lean_lib]]
+name = "VertexLink"
 
 [[lean_lib]]
 name = "OrderFive"
