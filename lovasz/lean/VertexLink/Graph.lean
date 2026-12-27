@@ -505,20 +505,15 @@ lemma bound_D : ∑ C ∈ P, out E C + 2 * m + m * J₁ + 10 ≤ m * (m + 1 + (r
   nlinarith
 
 include hm Q hw hN hg hP in
-/-- **(G)** -/
-lemma bound_G : P.card * m + 2 + m ≤ m * J₁ + (rest E w K).card * J + (rest E w K).card * P.card := by
+/-- **(G)**, with the numbers of neighbours of the parts. -/
+lemma bound_G' : ∑ C ∈ P, (Tutte.bdry E C).card + 2 + m ≤
+    m * J₁ + (rest E w K).card * J + (rest E w K).card * P.card := by
   have hm0 : 0 < m := by omega
-  -- a part has at least `m` neighbours in `K`
-  have h1 : ∀ C ∈ P, m ≤ (Tutte.bdry E C).card := fun C hC =>
-    H.arc.connectivity C (hP.ne C hC) ⟨w, Tutte.mem_far.2 ⟨fun h => hP.out C hC _ h hw, fun x hx h =>
-      hP.out C hC x hx (hN (mem_nb.2 (H.symm _ _ h)))⟩⟩
   have h2 : ∀ C ∈ P, Tutte.bdry E C ⊆ K := fun C hC y hy => by
     obtain ⟨h1, x, hx, h⟩ := Tutte.mem_bdry.1 hy
     exact (hP.closed C hC x hx y h).resolve_left h1
   let κ : V → ℕ := fun z => (P.filter fun C => ∃ x ∈ C, E z x).card
-  have h3 : P.card * m ≤ ∑ z ∈ K, κ z := by
-    rw [← smul_eq_mul]
-    refine (card_nsmul_le_sum _ _ _ h1).trans ?_
+  have h3 : ∑ C ∈ P, (Tutte.bdry E C).card ≤ ∑ z ∈ K, κ z := by
     have e : ∀ C ∈ P, (Tutte.bdry E C).card = ∑ z ∈ K, if z ∈ Tutte.bdry E C then 1 else 0 :=
       fun C hC => by
         rw [← card_filter]
@@ -632,6 +627,18 @@ lemma bound_G : P.card * m + 2 + m ≤ m * J₁ + (rest E w K).card * J + (rest 
   rw [sum_add_distrib, sum_const, H.deg, smul_eq_mul] at h9
   rw [H.sum_K hw hN, hκw] at h3
   nlinarith
+
+include hm Q hw hN hg hP in
+/-- **(G)** -/
+lemma bound_G : P.card * m + 2 + m ≤ m * J₁ + (rest E w K).card * J + (rest E w K).card * P.card := by
+  -- a part has at least `m` neighbours in `K`
+  have h1 : ∀ C ∈ P, m ≤ (Tutte.bdry E C).card := fun C hC =>
+    H.arc.connectivity C (hP.ne C hC) ⟨w, Tutte.mem_far.2 ⟨fun h => hP.out C hC _ h hw, fun x hx h =>
+      hP.out C hC x hx (hN (mem_nb.2 (H.symm _ _ h)))⟩⟩
+  have h2 := card_nsmul_le_sum _ _ _ h1
+  rw [smul_eq_mul] at h2
+  have := H.bound_G' hm Q hw hN hg hP
+  omega
 
 end Bounds
 

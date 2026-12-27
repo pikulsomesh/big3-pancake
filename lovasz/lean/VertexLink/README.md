@@ -4,10 +4,11 @@ Theorems A and B of [`../../VERTEX_LINK.md`](../../VERTEX_LINK.md). Nothing publ
 
 | result | Lean | file |
 |---|---|---|
-| Theorem A for \|bc\| ≥ 10 | `VertexLink.theoremA` | `Theorems.lean` |
+| Theorem A | `VertexLink.theoremA` | `Theorems.lean` |
 | Theorem B | `VertexLink.theoremB` | `Theorems.lean` |
 | Lemma 1 and 1' (one cycle on the points of Z) | `VertexLink.Link.good` | `Cycle.lean` |
-| Lemma 2 and Theorem 0, for all pairs J, J1 that the counting allows | `VertexLink.Cls.hamilton_of_few` | `Main.lean` |
+| Lemma 2 and Theorem 0, when the counting allows it | `VertexLink.Cls.hamilton_of_parts` | `Main.lean` |
+| Lemma 3 (sets with few neighbours, \|bc\| = 8, 10) | `VertexLink.Surf.many_nb` | `Atom.lean` |
 | inequalities (B), (C), (D), (E), (G) of section 4 | `Surf.bound_B`, `bound_C`, `bound_D`, `ins_sq`, `bound_G` | `Graph.lean` |
 
 Definitions to read besides mathlib's own:
@@ -25,11 +26,13 @@ Files:
 | `Cycle.lean` | toggling the face ⟨a, c⟩ and switching three hexagons; works for every triple of hexagons in the position of Lemma 1' |
 | `Graph.lean` | the counting, for any arc-transitive graph whose links are cycles; no group with three involutions is used |
 | `Numbers.lean` | why the inequalities exclude too many parts; `smallCheck_all` is the finite check for \|bc\| = 22, 24, …, 48, done by `decide +kernel` |
+| `Atom.lean` | Lemma 3: smallest sets with few neighbours do not exist |
+| `Small.lean` | the numbers for \|bc\| = 8 and 10 |
 | `Points.lean` | section 1: links of points, and the face visits the neighbours of one point |
 | `Main.lean` | a good place for the hexagons, the forest, and the Hamilton cycle |
 
 The forest comes from `ShortRel.diamond_forest`, the counting of Theorem D for a contracted set Z.
 
-Not in Lean yet: Theorem A for \|bc\| = 8 and 10, and Theorems C and D.
+Not in Lean yet: Theorems C and D.
 
 Checks: Lean 4.35.0, mathlib commit `56a005855`. No `sorry`; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` accepts every file here. They were compiled by calling `lean` directly, not through `lake`.

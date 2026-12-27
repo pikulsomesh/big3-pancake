@@ -1,4 +1,5 @@
 import VertexLink.Points
+import VertexLink.Small
 import FaceSmall.Main
 
 /-! Theorems 0, A and B of `lovasz/VERTEX_LINK.md`. -/
@@ -157,12 +158,15 @@ lemma inner_ge {x : G} {K : Finset (G ⧸ D)} (hw : (x : G ⧸ D) ∈ K)
   rw [card_union_of_disjoint d2, card_union_of_disjoint d1, inj, inj, hA]; ring
 
 /-- **Lemma 2 and Theorem 0.** The forest exists when there are not too many parts outside every `K ⊇ Z`. -/
-theorem hamilton_of_few [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hF : Few m J J₁)
+theorem hamilton_of_parts [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hm8 : 8 ≤ m)
+    (hJ₁ : 3 * J₁ + 2 ≤ m)
+    (few : ∀ (w z₀ : G ⧸ D) (g : ℕ → G ⧸ D) (K : Finset (G ⧸ D)) (P : Finset (Finset (G ⧸ D))),
+      Pocket (FaceAny.Arc a D) m w z₀ g → w ∈ K → nb (FaceAny.Arc a D) w ⊆ K → (∀ k < 3, g k ∈ K) →
+      Parts (FaceAny.Arc a D) K P → 2 * P.card + 3 ≤ K.card → P.card + (m + 4) ≤ K.card + 1)
     (hm : Even m) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have hj := C.j2; have hjm := C.jm; have hj3 := C.j3
-  have hm8 : 8 ≤ m := by rcases hF with h | h <;> omega
-  obtain ⟨p, hp0, hpj, hpm, hoff⟩ := C.choose H (by rcases hF with h | h <;> omega)
+  obtain ⟨p, hp0, hpj, hpm, hoff⟩ := C.choose H hJ₁
   set q := p + (j - 1) with hq
   have o4 := hoff p (Or.inl rfl)
   have o3 := hoff q (Or.inr (Or.inl rfl))
@@ -308,7 +312,7 @@ theorem hamilton_of_few [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc 
         exact h4 C hC g hx⟩
       have h6 := C.inner_ge (hZK wZ) fun x hx => hZK (nZ x hx)
       rw [hcard]
-      refine H.parts_le hF hm8 Q (hZK wZ) (NZ.trans hZK) (fun k hk => hZK (fZ k hk)) hP ?_
+      refine few _ _ _ _ _ Q (hZK wZ) (NZ.trans hZK) (fun k hk => hZK (fZ k hk)) hP ?_
       rw [hD2] at h5 h6
       have h7 : 2 * m * (2 * P.card + 3) ≤ 2 * m * K.card := by nlinarith
       exact Nat.le_of_mul_le_mul_left h7 (by omega)
@@ -318,7 +322,68 @@ theorem hamilton_of_few [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc 
     rw [add_right_comm]; exact (hv.add h1).add_one)
   exact C.hex.hamiltonian C.I C.hD ⟨w, wZ⟩ (L.good fun x => by rw [Finset.mem_coe]; exact hZ x) hF1 hF2
 
+/-- The degrees and numbers of common neighbours in `Few`. -/
+theorem hamilton_of_few [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hF : Few m J J₁)
+    (hm : Even m) (hv : Even (Nat.card (G ⧸ D))) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  have hm8 : 8 ≤ m := by rcases hF with h | h <;> omega
+  exact C.hamilton_of_parts H hm8 (by rcases hF with h | h <;> omega)
+    (fun _ _ _ _ _ Q hw hN hg hP h => H.parts_le hF hm8 Q hw hN hg hP h) hm hv
+
+omit [Fintype G] in
+/-- `s` fixes `D` and `aD` and exchanges their common neighbours `baD` and `sbaD`. -/
+lemma swap (hm8 : 8 ≤ m) : Swap G (FaceAny.Arc a D) := by
+  intro x y h
+  have h1 : FaceAny.Arc a D ((1 : G) : G ⧸ D) (a : G) := ⟨1, rfl, by rw [one_mul]⟩
+  have s1 : s • ((1 : G) : G ⧸ D) = ((1 : G) : G ⧸ D) := by
+    change ((s * 1 : G) : G ⧸ D) = _
+    rw [mul_one]; have := QuotientGroup.mk_mul_of_mem (1 : G) C.sD; rwa [one_mul] at this
+  have s2 : s • ((a : G) : G ⧸ D) = (a : G) := by
+    change ((s * a : G) : G ⧸ D) = _
+    rw [C.sa']; exact QuotientGroup.mk_mul_of_mem _ C.sD
+  have p1 : FaceAny.Arc a D ((1 : G) : G ⧸ D) ((b * a : G) : G ⧸ D) :=
+    ⟨b, by have := QuotientGroup.mk_mul_of_mem (1 : G) C.bD; rwa [one_mul] at this, rfl⟩
+  have p2 : FaceAny.Arc a D ((a : G) : G ⧸ D) ((b * a : G) : G ⧸ D) := by
+    refine ⟨a * b, QuotientGroup.mk_mul_of_mem _ C.bD, ?_⟩
+    have e : a * b * a = b * a * b := C.braid
+    rw [e]; exact QuotientGroup.mk_mul_of_mem _ C.bD
+  have ne : ((b * a : G) : G ⧸ D) ≠ s • ((b * a : G) : G ⧸ D) := by
+    change ((b * a : G) : G ⧸ D) ≠ ((s * (b * a) : G) : G ⧸ D)
+    rw [← mul_assoc]
+    intro h
+    have hj := C.j2; have hjm := C.jm; have hj3 := C.j3
+    rcases C.eq_pt C.bD (D.mul_mem C.sD C.bD) h with h | h
+    · have : s = 1 := mul_eq_right.1 h
+      have h' := C.bs_ne 0
+      rw [pow_zero, this] at h'; exact h' rfl
+    · have h4 : (b * s) ^ 4 = 1 := by
+        have h5 : b * s * (b * s) = 1 := by
+          rw [← mul_assoc, mul_assoc b s b, h, ← mul_assoc, C.I.b2, one_mul, C.s2]
+        rw [show 4 = 2 * 2 by norm_num, pow_mul, pow_two (b * s), h5, one_pow]
+      have := Nat.le_of_dvd (by norm_num) (C.bs_order h4)
+      omega
+  obtain ⟨g, rfl, rfl⟩ : ∃ g : G, g • ((1 : G) : G ⧸ D) = x ∧ g • ((a : G) : G ⧸ D) = y := by
+    obtain ⟨g, rfl, rfl⟩ := h
+    exact ⟨g, by change ((g * 1 : G) : G ⧸ D) = _; rw [mul_one], rfl⟩
+  have mv : ∀ {x y : G ⧸ D}, FaceAny.Arc a D x y → ∀ g : G, FaceAny.Arc a D (g • x) (g • y) := fun h g => FaceAny.arc_smul g h
+  have q1 := mv p1 s; have q2 := mv p2 s
+  rw [s1] at q1; rw [s2] at q2
+  refine ⟨g • ((b * a : G) : G ⧸ D), g • s • ((b * a : G) : G ⧸ D), g * s * g⁻¹, fun h => ne (MulAction.injective g h),
+    ⟨mv p1 g, mv p2 g⟩, ⟨mv q1 g, mv q2 g⟩, ?_, ?_, ?_⟩
+  · rw [mul_smul, inv_smul_smul, mul_smul, s1]
+  · rw [mul_smul, inv_smul_smul, mul_smul, s2]
+  · rw [mul_smul, inv_smul_smul, mul_smul]
+
+/-- Degrees 8 and 10, two common neighbours at most. -/
+theorem hamilton_small [DecidableEq G] (H : Surf G (FaceAny.Arc a D) m 2 2) (hm : m = 8 ∨ m = 10)
+    (hv : Even (Nat.card (G ⧸ D))) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  C.hamilton_of_parts H (by omega) (by omega)
+    (fun _ _ _ _ _ Q hw hN hg hP h => H.parts_small (C.swap (by omega)) hm Q hw hN hg hP h)
+    (by rcases hm with rfl | rfl <;> decide) hv
+
 end Cls
 end VertexLink
 
 #print axioms VertexLink.Cls.hamilton_of_few
+#print axioms VertexLink.Cls.hamilton_small

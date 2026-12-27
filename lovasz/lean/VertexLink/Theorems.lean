@@ -131,17 +131,24 @@ lemma Surf.two_le {V : Type*} [Fintype V] [MulAction G V] {E : V → V → Prop}
   refine le_trans (le_of_eq ?_) (card_le_card this)
   rw [card_pair fun h => absurd (R.inj 0 (by omega) 2 (by omega) h) (by norm_num)]
 
-/-- **Theorem A** of `lovasz/VERTEX_LINK.md` for `m ≥ 10`. Two adjacent points have exactly two common neighbours, and
-two others at most `(m - 5)/3`. Then the Cayley graph for `a, b, c` has a Hamilton cycle. -/
+/-- **Theorem A** of `lovasz/VERTEX_LINK.md`. Let `m = |bc| ≥ 8`. Two adjacent points have exactly two common
+neighbours, and two others at most two, or at most `(m - 5)/3`. Then the Cayley graph for `a, b, c` has a Hamilton
+cycle. -/
 theorem theoremA {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {j : ℕ} (S : Setup a b c j)
-    (hm : 10 ≤ orderOf (b * c)) (h₁ : common a (Subgroup.closure {b, c}) (1 : G) (a : G) = 2)
+    (hm : 8 ≤ orderOf (b * c)) (h₁ : common a (Subgroup.closure {b, c}) (1 : G) (a : G) = 2)
     (h₂ : ∀ x y : G ⧸ Subgroup.closure {b, c}, x ≠ y → ¬ FaceAny.Arc a (Subgroup.closure {b, c}) x y →
-      3 * common a (Subgroup.closure {b, c}) x y + 5 ≤ orderOf (b * c)) :
+      common a (Subgroup.closure {b, c}) x y ≤ 2 ∨
+        3 * common a (Subgroup.closure {b, c}) x y + 5 ≤ orderOf (b * c)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  rcases S.cls (by omega) with h | ⟨hv, s, i, C⟩
+  rcases S.cls hm with h | ⟨hv, s, i, C⟩
   · exact h
-  have H := C.surf' (J := (orderOf (b * c) - 5) / 3) fun x y h h' => by have := h₂ x y h h'; omega
-  exact C.hamilton_of_few H (Or.inl ⟨h₁, by omega, hm⟩) S.even hv
+  have he := Nat.even_iff.1 S.even
+  by_cases hs : orderOf (b * c) = 8 ∨ orderOf (b * c) = 10
+  · have H := C.surf' (J := 2) fun x y h h' => by have := h₂ x y h h'; omega
+    rw [h₁] at H
+    exact C.hamilton_small H hs hv
+  · have H := C.surf' (J := (orderOf (b * c) - 5) / 3) fun x y h h' => by have := h₂ x y h h'; omega
+    exact C.hamilton_of_few H (Or.inl ⟨h₁, by omega, by omega⟩) S.even hv
 
 /-- **Theorem B** of `lovasz/VERTEX_LINK.md`. Two different points never have more than `m/5` common neighbours, and
 `m = 14` or `m ≥ 22`. Then the Cayley graph for `a, b, c` has a Hamilton cycle. -/

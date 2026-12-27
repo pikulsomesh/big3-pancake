@@ -1,6 +1,6 @@
 # When a face is the set of all neighbours of a point
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page. **In Lean, with nothing assumed** ([lean/VertexLink](lean/VertexLink/README.md)): Theorem 0 with a free choice of the hexagons (1'), Theorem A except J = J1 = 2 with m = 8, 10, and Theorem B. **Not in Lean yet:** Theorem A for m = 8, 10, Lemma 3, and Theorems C and D. The proofs of Theorems A and B below were shortened with the Lean proof, and the second session has not seen the new versions. The class is not closed, see section 9.
+**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page. **In Lean, with nothing assumed** ([lean/VertexLink](lean/VertexLink/README.md)): Theorem 0 with a free choice of the hexagons (1'), Theorem A and Theorem B. **Not in Lean yet:** Theorems C and D. The proofs of Theorems A and B below were shortened with the Lean proof, and the second session has not seen the new versions. The class is not closed, see section 9.
 
 This is the class left open in [FACE_OVERLAP.md](FACE_OVERLAP.md), section 5: (ab)^3 = 1 and r = (bc)^j c commutes with a, with 3j = 2 mod m, m = |bc|. Programs and inputs are in [vertex_link/](vertex_link).
 
@@ -84,17 +84,24 @@ K contains Z, A = K - Z, alpha = |A|, C_1..C_h the components of Gamma - K, c_i 
  *Simple cut bound:* if 3k <= m+3 and C and its complement have at least k points, delta(C) >= k(m+1-k). [For k <= c <= 2k-2, delta(C) >= c(m+1-c) >= k(m+1-k); then Lemma 1''.]
  With k = 4: delta(C_i) >= 4(m-3) for all but one i, and delta >= m for that one. So (D) gives m + 4(t-2)(m-3) <= m(m+t-3) - 10, that is 3t(m-4) <= m^2+4m-34. But 3t(m-4) >= 2(m+1)(m-4), and 2(m+1)(m-4) - (m^2+4m-34) = m^2-10m+26 > 0. Contradiction. QED
 *Proof for J = 2, m = 8, 10* uses
-**Lemma 3.** J1 = J = 2, m = 8 or 10. If |A|, |V-A-N(A)| >= 2 then |N(A)| >= 2m-4.
- *Proof.* Let kappa be the least |N(A)| for such sets, assume kappa <= 2m-5, and let A be a set with |N(A)| = kappa of least size s. As in Lemma B: v - kappa >= 2s, and two different translates of A share at most one point
- [if A n B has >= 2 points it is allowed, so |N(A u B)| <= kappa; A u B has <= 2s-2 points and at least 2 points outside it and its neighbours, so |N(A u B)| >= kappa, |N(A n B)| <= kappa, and A n B is smaller].
- s = 2: |N(A)| >= 2m-2-2. So s >= 3. If A is disconnected, a component with >= 2 points, or A minus one point if A has no edge, is a smaller allowed set. So A is connected. For each edge xy in A the elements of G that preserve the edge {x,y} preserve A.
- So the group of A is transitive on A and contains the reflection at x in each edge of A at x. So the edges of A at x are equally spaced, k = m/t of them. k >= 2 as s >= 3. If t = 1, A = V. So t >= 2 and A contains no face triangle, hence, as J1 = 2, no triangle; so s >= 4.
- Every u in N(A) has at least 2 neighbours in A [if p points of N(A) have x as only neighbour in A, |N(A-x)| = kappa-p+1; by minimality p = 0].
- t = 2: every triangle at a point of A contains exactly one more point of A. So for u in N(A), going around u, every triangle at u has its two other points in A. So N(u) is in A, and A u N(A) = V, contradiction.
- t > 2: k = 2 (k divides 8 or 10). Then sum over u of deg_A(u) = s(m-2), over at most 2m-5 points, and sum C(deg_A(u),2) <= 2*C(s,2). By convexity s(m-2)^2/(2m-5) - (m-2) <= 2(s-1): m = 8 gives s <= 3.2, m = 10 gives s <= 2.7. Contradiction. QED
- *End.* q = 0, J = 2. By (B), alpha = 0 gives c_i >= m-4 >= 2, and then |N(C_i)| >= 2m-4, but N(C_i) lies in K-w with m+3 points. No for m = 8 (12 > 11) and m = 10 (16 > 13).
- alpha >= 1: by (C) c_i+c_k >= 2m-7-alpha >= 3, so at most one component is a single point. The count of (G) gives m + (h-1)(2m-4) <= m + 4 + 2alpha + h(alpha+3). This fails for all alpha >= 1, h >= alpha+2 allowed by (A) (alpha <= 4 for m = 8, <= 6 for m = 10; `checks.py` part 3;
- h = alpha+2 by hand, m = 8: 24>18, 28>20, 30>22, 30>24; m = 10: 36>22, 44>24, 50>26, 54>28, 56>30, 56>32; larger h is worse). QED
+**Lemma 3.** J1 = J = 2, m = 8 or 10. If |A| >= 2 and |V-A-N(A)| >= 2 then |N(A)| >= m+2.
+ *Proof.* Let kappa be the least |N(A)| for such sets, assume kappa <= m+1, and let A be a set with |N(A)| = kappa of least size s. As in Lemma B: V-A-N(A) has at least s points, and a translate of A that shares two points with A is equal to A.
+ So for two arcs (x,y), (x',y') inside A the element of G that takes the first to the second preserves A.
+ (1) *No point of A has all its neighbours in A.* Otherwise the same holds for each of its neighbours, and A = V.
+ (2) *A contains no triangle.* Let x,y,z be one. The element of G that fixes x and y and exchanges their two common neighbours preserves A, so both are in A. This goes on around x, and all neighbours of x are in A, against (1).
+ So of two consecutive neighbours of x in A at most one is in A, and x has at most m/2 neighbours in A.
+ (3) *No point of A has m/2 neighbours in A.* Let F be the set of points of A with m/2 neighbours in A. All points of A with a neighbour in A have the same number of them, so a neighbour in A of a point of F is in F. At x in F every second neighbour is in A. So every triangle x,u,y with x in F, u not in A, has y in A, hence y in F.
+ Going around u: all neighbours of u are in F. So F together with its neighbours is closed under taking neighbours and is V, but A u N(A) is not V.
+ (4) Let D <= m/2-1 be the average number of neighbours in A of the points of A. Count pairs of points of A with a common neighbour: the sum of deg_A(u)^2 over all u is at most sm + 2s(s-1). The points of A give at least sD^2, those of N(A) at least s^2(m-D)^2/(m+1). So
+ s(m-D)^2 <= (m+1)(m+2s-2-D^2). As (m-D)^2 > 2(m+1), the worst case is s = 2. There it says 11D^2-32D+38 <= 0 for m = 8 and 13D^2-40D+68 <= 0 for m = 10. Both are false. QED
+ *End.* Put t = alpha+3 and h = t-1 again; t <= m by (A). (B) says c_i >= m-1-t, (C) says c_i+c_k >= 2m-4-t, and (D) says that the sum of the delta(C_i) is at most m(m+t-3)-10.
+ In (G) the numbers |N(C_i)| may stay in place of m: their sum is at most m+t(t+1)-2.
+ - m = 8, t = 3, 4, 5: all c_i >= 2 by (B), so by Lemma 3 the sum is at least 10(t-1) = 20, 30, 40. The bound is 18, 26, 36.
+ - m = 8, t = 6, 7: all c_i but one are >= 3 by (C), so by the simple cut bound the sum of the delta(C_i) is at least 8+18(t-2) = 80, 98. The bound is 78, 86.
+ - m = 8, t = 8: if some c_i = 1, the others are >= 3 and the sum is at least 8+6*18 = 116; if not, it is at least 7*14 = 98. The bound is 94.
+ - m = 10, t = 3, ..., 7: all c_i >= 2, and 12(t-1) = 24, 36, 48, 60, 72. The bound is 20, 28, 38, 50, 64.
+ - m = 10, t = 8, 9: all c_i but one are >= 4, and 10+28(t-2) = 178, 206. The bound is 140, 150.
+ - m = 10, t = 10: all c_i but one are >= 3, and 10+24*8 = 202. The bound is 160. QED
 
 **Theorem B (PROVED, small finite part checked inside Lean).** N = 1, v even, m = 14 or m >= 22 even, J <= m/5 and J1 <= m/5. Then X has a Hamilton cycle.
 *Proof.* A good j exists (1'). If J1 = 2, then 3J <= 3m/5 <= m-5 and Theorem A applies; this covers m = 14. So let J1 >= 3, m >= 22. As in Theorem A put t = alpha+3 and h = t-1. By (A), t <= m, and (D) says sum delta(C_i) <= m(m+t-1-J1) - 10 <= m(m+t-4) - 10.
