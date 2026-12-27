@@ -120,7 +120,9 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `BurntPot`, `BurntGame`, `BurntPlay`, `BurntMove` | the potential, and a move for every piece |
 | `BurntRounds`, `BurntFiveThirds` | bounded many rounds, the count, the theorem with 5/3 |
 | `GameSigns`, `Game` | ordinary pancakes: a one-sided game that would give a constant below 4/3; that it can be played well enough is an open conjecture, see [`GAME.md`](GAME.md) |
-| `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart` | ordinary pancakes: two open statements that together would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
+| `LayoutInput`, `LayoutData`, `LayoutFit`, `LayoutGlue`, `LayoutCount`, `LayoutUnits`, `LayoutThm` | ordinary pancakes, some with a fixed sign: the layout theorem (`layout_bound`) |
+| `LayoutWeight` | 4/3 flips for a pancake without a sign and 2 for one with a sign (`mixed_two`) |
+| `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart`, `LayoutRestart` | ordinary pancakes: one open statement that would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks

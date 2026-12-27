@@ -3,12 +3,13 @@ import PancakeBounds.RestartSched
 /-!
 # Restart: local gains and a mixed bound give a constant below 4/3
 
-* `Mixed A W` (NOT proved for `A = 4/3`): at most `A` flips for every unsigned pancake and `W` for every signed one.
+* `Mixed A W`: at most `A` flips for every unsigned pancake and `W` for every signed one. `Mixed (4/3) 2` is proved in `LayoutWeight`; it is
+  not proved for `A = 4/3` and a smaller `W`.
 * `SiteGain w` (NOT proved): every stack has sites that work in every order and whose total gain is linear, when a signed pancake
   has the weight `4/3 + w`.
 * `restart`: `Mixed (4/3) (4/3 + w)` and `SiteGain w` give a constant below `4/3` for all stacks.
 
-First the sites are carried out, up to a few of them (`go_near`); the stack `T` reached keeps all links of `P` that the sites do not cut,
+First the sites are carried out, up to a few of them (`go_near`); the stack `T` reached, which may be chosen, keeps all links of `P` that the sites do not cut,
 so this costs only about one flip for every contact and two for every row. The links made are glued, and the mixed bound is applied from scratch.
 -/
 
@@ -83,18 +84,30 @@ theorem links_low [Fintype α] [DecidableEq α] {P : Stack α} (hP : Full P) : F
   rw [Set.ncard_coe_finset, card_range] at h2
   omega
 
+/-- **The end of the sites.** The sites, carried out in the order given, lead to a stack with the links that are kept and the contacts. -/
+theorem sites_end {P : Stack α} {G F E : Links α} {ops : List (List (Row α))} (hP : Full P) (hG : G ⊆ links P) (hp : IsPlan G F E ops)
+    (hw : WorkAll G ops.flatten) : ∃ T, Full T ∧ F ⊆ links T ∧ E ⊆ links T := by
+  have hn : ∀ r ∈ ops.flatten, (r.map cut).Nodup := fun r hr =>
+    List.Nodup.sublist ((List.sublist_flatten_of_mem hr).map _) hp.once
+  obtain ⟨T, hT, hTr⟩ := workAll_real hw hn ⟨P, hP, hG⟩
+  rw [performAll_eq (hP.matching.mono hG) ops.flatten (fun r hr l ⟨v, hv, e⟩ =>
+    ((hp.all l).2 ⟨v, List.mem_flatten.2 ⟨r, hr, hv⟩, e⟩).1) hn] at hTr
+  refine ⟨T, hT, fun l hl => hTr (.inl ⟨hp.keep hl, fun r hr ⟨v, hv, e⟩ => ?_⟩), fun l hl => hTr (.inr ((hp.contacts l).1 hl))⟩
+  exact ((hp.all l).2 ⟨v, List.mem_flatten.2 ⟨r, hr, hv⟩, e⟩).2 hl
+
 set_option maxHeartbeats 2000000 in
-/-- **The sites are cheap.** Up to `ε n + C`, a contact costs one flip and a row two. -/
-theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ ∀ (α : Type) [Fintype α] [DecidableEq α] (P Q : Stack α)
-    (F E : Links α) (ops : List (List (Row α))), Full P → Full Q → IsPlan (links P) F E ops →
+/-- **The sites are cheap.** `T` is any stack with the links `F` that the sites keep and the contacts `E`; so the direction of each
+piece of `T` may be chosen. The sites are planned on the links `G` of `P`. Up to `ε n + C`, a contact costs one flip, a row two, and
+a link of `P` outside `G` a bounded number `c₀`. -/
+theorem go_near : ∃ c₀ : ℚ, 0 ≤ c₀ ∧ ∀ (B : ℕ) (ε : ℚ), 0 < ε → ∃ C : ℚ, 0 ≤ C ∧ ∀ (α : Type) [Fintype α] [DecidableEq α]
+    (P T : Stack α) (G F E : Links α) (ops : List (List (Row α))), Full P → G ⊆ links P → Full T → IsPlan G F E ops →
     (∀ o ∈ ops, o ≠ [] ∧ o.flatten.length ≤ B) →
-    (∀ ops' : List (List (Row α)), ops'.Perm ops → WorkAll (links P) ops'.flatten) →
-    (∀ l ∈ E, ∃ e f, l = s(e, f) ∧ Fit ∅ Q e f) →
-    ∃ (T : Stack α) (E' : Links α) (q : ℕ), Full T ∧ E' ⊆ links T ∧ E' ⊆ E ∧ SReach q P T ∧
-      (E.ncard : ℚ) ≤ E'.ncard + ε * Fintype.card α + C ∧
-      (q : ℚ) ≤ E'.ncard + 2 * ops.flatten.length + ε * Fintype.card α + C := by
+    (∀ ops' : List (List (Row α)), ops'.Perm ops → WorkAll G ops'.flatten) → F ⊆ links T → E ⊆ links T →
+    ∃ q : ℕ, SReach q P T ∧
+      (q : ℚ) ≤ E.ncard + 2 * ops.flatten.length + c₀ * (links P \ G).ncard + ε * Fintype.card α + C := by
   classical
   obtain ⟨c, hc, hj⟩ := short_joining
+  refine ⟨c + 2, by linarith, fun B ε hε => ?_⟩
   -- the constants
   set b : ℚ := (B : ℚ) + 1 with hb
   have hb1 : 1 ≤ b := by rw [hb]; have : (0 : ℚ) ≤ B := Nat.cast_nonneg _; linarith
@@ -107,27 +120,34 @@ theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ �
   have hK0 : (0 : ℚ) < K := lt_of_le_of_lt (by positivity) hK
   have hKp : 0 < K := by exact_mod_cast hK0
   obtain ⟨D, hD, hj⟩ := hj (B + 1) (K + K) (m * (B + 1)) (ε / 4) (by linarith)
-  refine ⟨(c + 3) * (8 * b) + D + 4, by positivity, fun α _ _ P Q F₀ E ops hP hQ hplan hsz hord hfit => ?_⟩
+  refine ⟨(c + 3) * (8 * b) + D + 4, by positivity, fun α _ _ P T G F₀ E ops hP hG hT hplan hsz hord hFT hET₀ => ?_⟩
   set n : ℚ := (Fintype.card α : ℚ) with hn
   have hn0 : 0 ≤ n := Nat.cast_nonneg _
-  have O : Ops (links P) ops (B + 1) := ⟨⟨P, hP, subset_rfl⟩, hplan.once, fun v hv => ((hplan.all _).2 ⟨v, hv, rfl⟩).1,
+  have hfit : ∀ l ∈ E, ∃ e f, l = s(e, f) ∧ Fit Set.univ T e f := by
+    intro l hl
+    induction l with
+    | h e f =>
+      rcases (mem_links_iff hT).1 (hET₀ hl) with h | h
+      · exact ⟨e, f, rfl, h⟩
+      · exact ⟨f, e, Sym2.eq_swap, h⟩
+  have O : Ops G ops (B + 1) := ⟨⟨P, hP, hG⟩, hplan.once, fun v hv => ((hplan.all _).2 ⟨v, hv, rfl⟩).1,
     hplan.nonempty, fun o h => (hsz o h).2.trans (Nat.le_succ B), hord⟩
-  obtain ⟨X, f, good₀, hg₀, hcount⟩ := hsch α P ops hP O fun o h => (hsz o h).1
-  obtain ⟨GQ₀, blk, -, hblk, hblkK, hblkL⟩ := Burnt.exists_blocks hQ hKp
-  -- contacts across two blocks of `Q`
-  set cr : Set α := {a | ∃ b, Below Q a b ∧ blk a ≠ blk b} with hcr
+  obtain ⟨X, f, good₀, hg₀, hcount⟩ := hsch α P G ops hP hG O fun o h => (hsz o h).1
+  obtain ⟨GQ₀, blk, -, hblk, hblkK, hblkL⟩ := Burnt.exists_blocks hT hKp
+  -- contacts across two blocks of `T`
+  set cr : Set α := {a | ∃ b, Below T a b ∧ blk a ≠ blk b} with hcr
   have hcr1 : cr.ncard ≤ Fintype.card α / K + 1 := by
     refine le_trans ?_ hblkL
-    refine card_rel (Set.toFinite _) (fun a l => ∃ e f, l = s(e, f) ∧ Fit Set.univ Q e f ∧ e.1 = a) ?_ ?_
+    refine card_rel (Set.toFinite _) (fun a l => ∃ e f, l = s(e, f) ∧ Fit Set.univ T e f ∧ e.1 = a) ?_ ?_
     · rintro a ⟨b, h1, h2⟩
-      obtain ⟨x, hx, rfl⟩ := exists_entry hQ a
-      obtain ⟨y, hy, rfl⟩ := exists_entry hQ b
-      have h3 : Fit Set.univ Q (lower x) y := ⟨h1, fun _ => by rwa [lower_lower_end], fun _ => hy⟩
-      exact ⟨_, ⟨(mem_links_iff hQ).2 (.inl h3), fun h => h2 (hblk (lower x) y h)⟩, _, _, rfl, h3, rfl⟩
+      obtain ⟨x, hx, rfl⟩ := exists_entry hT a
+      obtain ⟨y, hy, rfl⟩ := exists_entry hT b
+      have h3 : Fit Set.univ T (lower x) y := ⟨h1, fun _ => by rwa [lower_lower_end], fun _ => hy⟩
+      exact ⟨_, ⟨(mem_links_iff hT).2 (.inl h3), fun h => h2 (hblk (lower x) y h)⟩, _, _, rfl, h3, rfl⟩
     · rintro a a' l - - ⟨e, f, rfl, h1, rfl⟩ ⟨e', f', h2, h3, rfl⟩
       rcases Sym2.eq_iff.1 h2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · rfl
-      · exact absurd rfl (h1.1.ne hQ h3.1)
+      · exact absurd rfl (h1.1.ne hT h3.1)
   set far : Set (Fin ops.length) := {i | ∃ r ∈ ops[i], ∃ e f, s(e, f) ∈ contacts r ∧ blk e.1 ≠ blk f.1} with hfar
   have hfar1 : far.ncard ≤ 2 * (Fintype.card α / K + 1) := by
     have h1 : far.ncard ≤ (cr ×ˢ (Set.univ : Set Bool)).ncard := by
@@ -146,7 +166,7 @@ theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ �
     rw [Set.ncard_prod, Set.ncard_univ, Nat.card_eq_fintype_card, Fintype.card_bool] at h1
     omega
   set good : Set (Fin ops.length) := good₀ \ far with hgood
-  have hg : Good ops (links P) X f good := ⟨fun i hi => hg₀.cut i hi.1, fun i hi => hg₀.apart i hi.1⟩
+  have hg : Good ops G X f good := ⟨fun i hi => hg₀.cut i hi.1, fun i hi => hg₀.apart i hi.1⟩
   have hbad : goodᶜ.ncard ≤ good₀ᶜ.ncard + far.ncard := by
     refine le_trans (Set.ncard_le_ncard ?_ (Set.toFinite _)) (Set.ncard_union_le _ _)
     intro i hi
@@ -158,8 +178,8 @@ theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ �
   set A : Links α := {l | ∃ i ∈ good, ∃ r ∈ ops[i], l ∈ cuts r} with hA
   set A' : Links α := {l | ∃ i ∈ goodᶜ, ∃ r ∈ ops[i], l ∈ cuts r} with hA'
   set E' : Links α := {l | ∃ i ∈ good, ∃ r ∈ ops[i], l ∈ contacts r} with hE'
-  set G₁ : Links α := links P \ (X ∪ A') with hG₁
-  have hAP : A ⊆ links P := by
+  set G₁ : Links α := G \ (X ∪ A') with hG₁
+  have hAP : A ⊆ G := by
     rintro _ ⟨i, -, r, hr, v, hv, rfl⟩; exact O.cut_in hr hv
   have hAG : A ⊆ G₁ := by
     rintro l h
@@ -177,20 +197,21 @@ theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ �
     · intro i hi r hr l hl h; exact (h2 h).2 (.inr ⟨i, hi, r, hr, hl⟩)
     · intro i hi r hr l hl; exact h1 ⟨i, hi, r, hr, hl⟩
   have hflat : ∀ r, r ∈ C.flatten ↔ ∃ i ∈ good, r ∈ ops[i] := fun r => O.mem_cls
-  obtain ⟨T, hT, hTr⟩ := classes_realize (cl G₁ hAG subset_rfl) O.cls_once ⟨P, hP, fun l h => h.1⟩
   have hrC : ∀ r ∈ C.flatten, r ∈ ops.flatten := fun r hr => by
     obtain ⟨i, -, h⟩ := (hflat r).1 hr; exact O.row_mem h
-  rw [performAll_eq (hP.matching.mono fun l h => h.1) C.flatten (fun r hr l hl => by
-      obtain ⟨i, hi, h⟩ := (hflat r).1 hr; exact hAG ⟨i, hi, r, h, hl⟩)
-    (fun r hr => List.Nodup.sublist ((List.sublist_flatten_of_mem (hrC r hr)).map _) O.once)] at hTr
-  have hET : E' ⊆ links T := by
-    rintro l ⟨i, hi, r, hr, hl⟩; exact hTr (.inr ⟨r, (hflat r).2 ⟨i, hi, hr⟩, hl⟩)
-  have hF₁T : G₁ \ A ⊆ links T := by
-    rintro l ⟨h1, h2⟩
-    refine hTr (.inl ⟨h1, fun r hr hl => h2 ?_⟩)
-    obtain ⟨i, hi, h⟩ := (hflat r).1 hr; exact ⟨i, hi, r, h, hl⟩
   have hEE : E' ⊆ E := by
     rintro l ⟨i, hi, r, hr, hl⟩; exact (hplan.contacts l).2 ⟨r, O.row_mem hr, hl⟩
+  have hET : E' ⊆ links T := hEE.trans hET₀
+  have hF₁T : G₁ \ A ⊆ links T := by
+    rintro l ⟨h1, h2⟩
+    refine hFT ?_
+    by_contra h3
+    obtain ⟨v, hv, h4⟩ := (hplan.all l).1 ⟨h1.1, h3⟩
+    obtain ⟨r, hr, hv⟩ := List.mem_flatten.1 hv
+    obtain ⟨i, k, hk⟩ := mem_ops.1 hr
+    by_cases hi : i ∈ good
+    · exact h2 ⟨i, hi, r, hk.mem, v, hv, h4⟩
+    · exact h1.2 (.inr ⟨i, hi, r, hk.mem, v, hv, h4⟩)
   have hEb : ∀ e f : End α, s(e, f) ∈ E' → blk e.1 = blk f.1 := by
     rintro e f ⟨i, hi, r, hr, hl⟩
     by_contra h; exact hi.2 ⟨r, hr, e, f, hl, h⟩
@@ -218,18 +239,21 @@ theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ �
     by_cases hi : i ∈ good
     · exact .inl ⟨i, hi, r, hk.mem, h1⟩
     · exact .inr ⟨i, hi, r, hk.mem, h1⟩
-  set L : ℕ := (links P ∩ X).ncard + goodᶜ.ncard * (B + 1) + (Fintype.card α / K + 1) with hL
+  set L : ℕ := (links P \ G).ncard + (G ∩ X).ncard + goodᶜ.ncard * (B + 1) + (Fintype.card α / K + 1) with hL
   have hLP : (links P \ GP).ncard ≤ L := by
-    have h1 : links P \ GP ⊆ ((links P ∩ X) ∪ A') ∪ (links T \ GQ) := by
-      rintro l ⟨h1, h2⟩
+    have h1 : links P \ GP ⊆ (((links P \ G) ∪ (G ∩ X)) ∪ A') ∪ (links T \ GQ) := by
+      rintro l ⟨h0, h2⟩
+      by_cases h1 : l ∈ G
+      swap
+      · exact .inl (.inl (.inl ⟨h0, h1⟩))
       by_cases h3 : l ∈ G₁
       · have h4 : l ∉ A := fun h => h2 (.inl h)
         exact .inr ⟨hF₁T ⟨h3, h4⟩, fun h5 => h2 (.inr ⟨⟨h3, h4⟩, h5⟩)⟩
       · by_cases h4 : l ∈ X
-        · exact .inl (.inl ⟨h1, h4⟩)
+        · exact .inl (.inl (.inr ⟨h1, h4⟩))
         · exact .inl (.inr (by by_contra h5; exact h3 ⟨h1, by rintro (h | h); exacts [h4 h, h5 h]⟩))
     refine (Set.ncard_le_ncard h1 (Set.toFinite _)).trans ((Set.ncard_union_le _ _).trans ?_)
-    exact add_le_add ((Set.ncard_union_le _ _).trans (Nat.add_le_add_left few1 _)) hlost
+    exact add_le_add ((Set.ncard_union_le _ _).trans (Nat.add_le_add (Set.ncard_union_le _ _) few1)) hlost
   have hp : IsPlan GP F E' C := by
     refine ⟨fun l h => .inr h, O.cls_once, fun l => ?_, fun l => ?_, fun r hr => O.ne r (hrC r hr)⟩
     · constructor
@@ -246,7 +270,7 @@ theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ �
       · rintro ⟨i, hi, r, hr, hl⟩; exact ⟨r, (hflat r).2 ⟨i, hi, hr⟩, hl⟩
       · rintro ⟨r, hr, hl⟩
         obtain ⟨i, hi, hr⟩ := (hflat r).1 hr; exact ⟨i, hi, r, hr, hl⟩
-  obtain ⟨q, q1, q2⟩ := hj F.ncard α P T GP GQ F E' C blk' L rfl hP hT (fun l h => (hGP1 h).1) (fun l h => h.1) hLP
+  obtain ⟨q, q1, q2⟩ := hj F.ncard α P T GP GQ F E' C blk' L rfl hP hT (fun l h => hG (hGP1 h).1) (fun l h => h.1) hLP
     (hlost.trans (by omega)) hp (fun l h => h.2)
     (fun l h => ⟨hET h, fun e f hl => b1 e f (hl ▸ h)⟩) (cl GP (fun l h => .inl h) hGP1) (by simp [hC, cls])
     (fun c hc r hr => by
@@ -254,53 +278,48 @@ theorem go_near (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ �
       refine le_trans ?_ (O.size _ (List.getElem_mem i.2))
       exact (List.sublist_flatten_of_mem h).length_le)
     (fun e f h => h.2 e f rfl) b2
-  refine ⟨T, E', q, hT, hET, hEE, q1, ?_, ?_⟩
-  all_goals
-    have w1 : ((Fintype.card α / K : ℕ) : ℚ) ≤ ε₁ * n := by
-      refine Nat.cast_div_le.trans ?_
-      rw [div_le_iff₀ hK0]
-      rw [div_lt_iff₀ hε₁0] at hK
-      nlinarith
-    have w2 : (goodᶜ.ncard : ℚ) ≤ (good₀ᶜ.ncard : ℚ) + 2 * (ε₁ * n + 1) := by
-      have : (goodᶜ.ncard : ℚ) ≤ good₀ᶜ.ncard + 2 * ((Fintype.card α / K : ℕ) + 1) := by
-        exact_mod_cast hbad.trans (Nat.add_le_add_left hfar1 _)
-      linarith
-    have w3 : (0 : ℚ) ≤ (links P ∩ X).ncard := Nat.cast_nonneg _
-    have w4 : (0 : ℚ) ≤ good₀ᶜ.ncard := Nat.cast_nonneg _
-    have w5 : (goodᶜ.ncard : ℚ) * b ≤ (3 * (ε₁ * n) + 2) * b := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-    have w6 : 0 ≤ ε₁ * n := by positivity
-    have w7 : ε * n = ε₁ * n * (8 * b * (c + 3)) := by rw [← hεe]; ring
-  · have x1 : (E.ncard : ℚ) ≤ E'.ncard + goodᶜ.ncard * b := by rw [hb]; exact_mod_cast few2
-    have x2 : (3 * (ε₁ * n) + 2) * b ≤ ε₁ * n * (8 * b * (c + 3)) + (c + 3) * (8 * b) := by
-      have a1 : 0 ≤ ε₁ * n * b := by positivity
-      have a2 : 0 ≤ ε₁ * n * b * c := by positivity
-      have a3 : 0 ≤ b * c := by positivity
-      nlinarith
-    rw [w7]; linarith
-  · have x1 : (A.ncard : ℚ) ≤ E'.ncard + ops.flatten.length := by exact_mod_cast O.contact_card good
-    have x2 : n ≤ F.ncard + A.ncard + L + 1 := by
-      have h1 := links_low hP
-      have h2 : (links P).ncard ≤ GP.ncard + (links P \ GP).ncard := by
-        refine (Set.ncard_le_ncard ?_ (Set.toFinite _)).trans (Set.ncard_union_le _ _)
-        intro l hl; by_cases h : l ∈ GP; exacts [.inl h, .inr ⟨hl, h⟩]
-      have h3 : GP.ncard ≤ A.ncard + F.ncard := Set.ncard_union_le _ _
-      rw [hn]; exact_mod_cast (by omega : Fintype.card α ≤ F.ncard + A.ncard + L + 1)
-    have x3 : (L : ℚ) ≤ (5 * (ε₁ * n) + 3) * b := by
-      have : (L : ℚ) = (links P ∩ X).ncard + goodᶜ.ncard * b + ((Fintype.card α / K : ℕ) + 1) := by
-        rw [hL, hb]; push_cast; ring
-      rw [this]
-      nlinarith
-    have x4 : (0 : ℚ) ≤ L := Nat.cast_nonneg _
-    have x5 : (c + 2) * L ≤ (c + 2) * ((5 * (ε₁ * n) + 3) * b) := mul_le_mul_of_nonneg_left x3 (by linarith)
-    have x6 : (c + 2) * ((5 * (ε₁ * n) + 3) * b) + c ≤ ε₁ * n * (8 * b * (c + 3)) * (1 - 3 / 8) + (c + 3) * (8 * b) := by
-      have a1 : 0 ≤ ε₁ * n * b := by positivity
-      have a3 : c ≤ c * b := by nlinarith
-      nlinarith
-    have x7 : ε₁ * n * (8 * b * (c + 3)) * (1 - 3 / 8) = ε * n * (5 / 8) := by rw [w7]; ring
-    have x8 : 0 ≤ ε * n := by positivity
-    change (q : ℚ) ≤ 2 * (n - F.ncard) - E'.ncard + c * (L + 1) + ε / 4 * n + D at q2
-    have x9 : (c + 2) * (L : ℚ) = c * (L + 1) + 2 * L - c := by ring
+  refine ⟨q, q1, ?_⟩
+  set lost : ℚ := (((links P \ G).ncard : ℕ) : ℚ) with hlo
+  have w1 : ((Fintype.card α / K : ℕ) : ℚ) ≤ ε₁ * n := by
+    refine Nat.cast_div_le.trans ?_
+    rw [div_le_iff₀ hK0]
+    rw [div_lt_iff₀ hε₁0] at hK
+    nlinarith
+  have w2 : (goodᶜ.ncard : ℚ) ≤ (good₀ᶜ.ncard : ℚ) + 2 * (ε₁ * n + 1) := by
+    have : (goodᶜ.ncard : ℚ) ≤ good₀ᶜ.ncard + 2 * ((Fintype.card α / K : ℕ) + 1) := by
+      exact_mod_cast hbad.trans (Nat.add_le_add_left hfar1 _)
     linarith
+  have w3 : (0 : ℚ) ≤ (G ∩ X).ncard := Nat.cast_nonneg _
+  have w4 : (0 : ℚ) ≤ good₀ᶜ.ncard := Nat.cast_nonneg _
+  have w5 : (goodᶜ.ncard : ℚ) * b ≤ (3 * (ε₁ * n) + 2) * b := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+  have w6 : 0 ≤ ε₁ * n := by positivity
+  have w7 : ε * n = ε₁ * n * (8 * b * (c + 3)) := by rw [← hεe]; ring
+  have x0 : (E'.ncard : ℚ) ≤ E.ncard := by exact_mod_cast Set.ncard_le_ncard hEE (Set.toFinite _)
+  have x1 : (A.ncard : ℚ) ≤ E'.ncard + ops.flatten.length := by exact_mod_cast O.contact_card good
+  have x2 : n ≤ F.ncard + A.ncard + L + 1 := by
+    have h1 := links_low hP
+    have h2 : (links P).ncard ≤ GP.ncard + (links P \ GP).ncard := by
+      refine (Set.ncard_le_ncard ?_ (Set.toFinite _)).trans (Set.ncard_union_le _ _)
+      intro l hl; by_cases h : l ∈ GP; exacts [.inl h, .inr ⟨hl, h⟩]
+    have h3 : GP.ncard ≤ A.ncard + F.ncard := Set.ncard_union_le _ _
+    rw [hn]; exact_mod_cast (by omega : Fintype.card α ≤ F.ncard + A.ncard + L + 1)
+  have x3 : (L : ℚ) ≤ lost + (5 * (ε₁ * n) + 3) * b := by
+    have : (L : ℚ) = lost + (G ∩ X).ncard + goodᶜ.ncard * b + ((Fintype.card α / K : ℕ) + 1) := by
+      rw [hL, hb, hlo]; push_cast; ring
+    rw [this]
+    nlinarith
+  have x4 : (0 : ℚ) ≤ L := Nat.cast_nonneg _
+  have x5 : (c + 2) * L ≤ (c + 2) * (lost + (5 * (ε₁ * n) + 3) * b) := mul_le_mul_of_nonneg_left x3 (by linarith)
+  have x6 : (c + 2) * ((5 * (ε₁ * n) + 3) * b) + c ≤ ε₁ * n * (8 * b * (c + 3)) * (1 - 3 / 8) + (c + 3) * (8 * b) := by
+    have a1 : 0 ≤ ε₁ * n * b := by positivity
+    have a3 : c ≤ c * b := by nlinarith
+    nlinarith
+  have x7 : ε₁ * n * (8 * b * (c + 3)) * (1 - 3 / 8) = ε * n * (5 / 8) := by rw [w7]; ring
+  have x8 : 0 ≤ ε * n := by positivity
+  change (q : ℚ) ≤ 2 * (n - F.ncard) - E'.ncard + c * (L + 1) + ε / 4 * n + D at q2
+  have x9 : (c + 2) * (L : ℚ) = c * (L + 1) + 2 * L - c := by ring
+  rw [mul_add (c + 2) lost] at x5
+  linarith
 
 /-! ### Gluing the links that were made -/
 
@@ -478,7 +497,8 @@ theorem restart {w : ℚ} (hw : 0 ≤ w) (hw' : w < 4 / 3) (hM : MixedFree (4 / 
     rw [hθ, mul_div_assoc', div_le_iff₀ (by positivity)]; nlinarith
   set d := min ((4 / 3 - w) * θ) (η / 2) with hd
   have hd0 : 0 < d := lt_min (mul_pos (by linarith) hθ0) (by linarith)
-  obtain ⟨C₁, hC₁, near⟩ := go_near B (d / 8) (by linarith)
+  obtain ⟨c₀, -, near⟩ := go_near
+  obtain ⟨C₁, hC₁, near⟩ := near B (d / 8) (by linarith)
   obtain ⟨C₂, mix⟩ := mixed_of_free (by linarith) (by linarith) hM (d / 8) (by linarith)
   have glue := glue_common (a := 4 / 3 + d / 8) (w := w) (C := C₂) (fun α _ _ S P Q hP hQ => by
     obtain ⟨k, Q', a1, a2, a3⟩ := mix α S P Q hP hQ
@@ -506,27 +526,23 @@ theorem restart {w : ℚ} (hw : 0 ≤ w) (hw' : w < 4 / 3) (hM : MixedFree (4 / 
     nlinarith
   · push Not at hc
     obtain ⟨F, E, ops, h1, h2, h3, h4, h5⟩ := hE (Fin n) P Q hP hQ
-    obtain ⟨T, E', q, a1, a2, a3, a4, a5, a6⟩ := near (Fin n) P Q F E ops hP hQ h1 h2 h3 h4
-    obtain ⟨Q₁, q1, q2⟩ := read_signs (S := ∅) (E := E') a1 hQ a2 fun l h => h4 l (a3 h)
-    obtain ⟨k, Q', b1, b2, b3⟩ := glue _ (Fin n) ∅ T Q₁ E' rfl a1 (q1.full hQ) a2 q2
+    obtain ⟨T, a1, a3, a2⟩ := sites_end hP subset_rfl h1 (h3 _ (.refl _))
+    obtain ⟨q, a4, a6⟩ := near (Fin n) P T _ F E ops hP subset_rfl a1 h1 h2 h3 a3 a2
+    obtain ⟨Q₁, q1, q2⟩ := read_signs (S := ∅) (E := E) a1 hQ a2 h4
+    obtain ⟨k, Q', b1, b2, b3⟩ := glue _ (Fin n) ∅ T Q₁ E rfl a1 (q1.full hQ) a2 q2
     refine ⟨q + k, Q', q1.trans b1, a4.trans' b2, ?_⟩
-    rw [Fintype.card_fin] at h5 a5 a6 b3
+    rw [Fintype.card_fin] at h5 a6 b3
+    rw [Set.sdiff_self, Set.ncard_empty, Nat.cast_zero, mul_zero, add_zero] at a6
     rw [Set.empty_union] at b3
-    have t1 : ((touched E').ncard : ℚ) ≤ (touched E).ncard := by
-      exact_mod_cast Set.ncard_le_ncard (touched_mono a3) (Set.toFinite _)
-    have t2 := mul_le_mul_of_nonneg_left t1 hw
     have t3 : D * ((E₀.ncard : ℚ) + 1) ≤ η / 2 * n + D' := by
       have x1 : D * ((E₀.ncard : ℚ) + 1) ≤ D' * (E₀.ncard + 1) := mul_le_mul_of_nonneg_right hD1 (by positivity)
       have x2 : D' * (E₀.ncard : ℚ) ≤ D' * (θ * n) := mul_le_mul_of_nonneg_left hc.le hD0
       have x3 : D' * (θ * n) ≤ η / 2 * n := by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hθ1 hn
       linarith
     have t4 : d * n ≤ η / 2 * n := mul_le_mul_of_nonneg_right (min_le_right _ _) hn
-    have t5 := mul_le_mul_of_nonneg_left a5 (show 0 ≤ 1 / 3 + w by linarith)
-    have t6 : (1 / 3 + w) * (d / 8 * n + C₁) ≤ 2 * (d / 8 * n + C₁) :=
-      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-    have t7 : (0 : ℚ) ≤ d / 8 * E'.ncard := by positivity
+    have t7 : (0 : ℚ) ≤ d / 8 * E.ncard := by positivity
     push_cast
-    have e1 : (4 / 3 + d / 8) * ((n : ℚ) - E'.ncard) = 4 / 3 * n - 4 / 3 * E'.ncard + d / 8 * n - d / 8 * E'.ncard := by ring
+    have e1 : (4 / 3 + d / 8) * ((n : ℚ) - E.ncard) = 4 / 3 * n - 4 / 3 * E.ncard + d / 8 * n - d / 8 * E.ncard := by ring
     rw [e1] at b3
     linarith
 

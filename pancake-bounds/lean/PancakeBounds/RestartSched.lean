@@ -768,9 +768,9 @@ end Ops
 
 /-- **Most operations can be scheduled.** -/
 theorem exists_good (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m : ℕ, ∀ (α : Type) [Fintype α] [DecidableEq α] (P : Stack α)
-    (ops : List (List (Row α))), Full P → Ops (links P) ops B → (∀ o ∈ ops, o ≠ []) →
-    ∃ (X : Links α) (f : Fin ops.length → Fin m) (good : Set (Fin ops.length)), Good ops (links P) X f good ∧
-      ((goodᶜ.ncard : ℚ) + (links P ∩ X).ncard) ≤ ε * Fintype.card α := by
+    (G : Links α) (ops : List (List (Row α))), Full P → G ⊆ links P → Ops G ops B → (∀ o ∈ ops, o ≠ []) →
+    ∃ (X : Links α) (f : Fin ops.length → Fin m) (good : Set (Fin ops.length)), Good ops G X f good ∧
+      ((goodᶜ.ncard : ℚ) + (G ∩ X).ncard) ≤ ε * Fintype.card α := by
   classical
   obtain ⟨K, hK⟩ := exists_nat_gt (3 * (2 * B + 1) / ε)
   have hK0 : (0 : ℚ) < K := lt_of_le_of_lt (by positivity) hK
@@ -778,7 +778,7 @@ theorem exists_good (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m : ℕ, ∀ (α :
   have hq0 : (0 : ℚ) < q := lt_of_le_of_lt (by positivity) hq
   obtain ⟨m₁, hm⟩ := exists_nat_gt (3 * (q * (4 * B * K)) / ε)
   have hm0 : (0 : ℚ) < m₁ := lt_of_le_of_lt (by positivity) hm
-  refine ⟨q * m₁ + m₁, fun α _ _ P ops hP O h0 => ?_⟩
+  refine ⟨q * m₁ + m₁, fun α _ _ P G ops hP hG O h0 => ?_⟩
   set n := Fintype.card α
   obtain ⟨f, g, h⟩ := exists_colour (m₀ := q * m₁) (m₁ := m₁) (K := K) (by exact_mod_cast hK0) (by exact_mod_cast hm0)
     (2 * B) n (4 * B * K) (by positivity)
@@ -788,13 +788,14 @@ theorem exists_good (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m : ℕ, ∀ (α :
       have h3 := List.toFinset_card_le ((ops[i].flatten.map cut) ++ ops[i].flatMap contacts)
       rw [List.length_append, List.length_map] at h3
       have h4 : ops[i].flatten.length ≤ B := h1
-      exact_mod_cast (by omega : _ ≤ 2 * B)) (links P).toFinite.toFinset (by
-      rw [← Set.ncard_eq_toFinset_card]; exact_mod_cast links_card hP) (by
-      rw [Fintype.card_fin]; exact_mod_cast O.count hP subset_rfl h0) (by positivity)
-    (fun W g i i' => Conn (links P) ops {l | (g l).val = 0} W i i') (fun W i => O.conn_mean (by exact_mod_cast hK0) W i)
+      exact_mod_cast (by omega : _ ≤ 2 * B)) G.toFinite.toFinset (by
+      rw [← Set.ncard_eq_toFinset_card]
+      exact_mod_cast (Set.ncard_le_ncard hG (Set.toFinite _)).trans (links_card hP)) (by
+      rw [Fintype.card_fin]; exact_mod_cast O.count hP hG h0) (by positivity)
+    (fun W g i i' => Conn G ops {l | (g l).val = 0} W i i') (fun W i => O.conn_mean (by exact_mod_cast hK0) W i)
   set bd : Set (Fin ops.length) := {i | Bad (q * m₁)
     (fun i : Fin ops.length => ((ops[i].flatten.map cut) ++ ops[i].flatMap contacts).toFinset)
-    (fun W g i i' => Conn (links P) ops {l | (g l).val = 0} W i i') f g i} with hbd
+    (fun W g i i' => Conn G ops {l | (g l).val = 0} W i i') f g i} with hbd
   refine ⟨{l | (g l).val = 0}, f, bdᶜ, ⟨fun i hi r hr => ⟨?_, ?_⟩, ?_⟩, ?_⟩
   · rintro _ ⟨v, hv, rfl⟩ hl
     refine hi (.inr (.inl ⟨cut v, ?_, hl⟩))
@@ -805,7 +806,7 @@ theorem exists_good (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m : ℕ, ∀ (α :
     rw [List.mem_toFinset, List.mem_append]
     exact .inr (List.mem_flatMap.2 ⟨r, hr, h1⟩)
   · exact fun i hi i' h1 h2 h3 => hi (.inr (.inr ⟨i', h1, h2, h3⟩))
-  · have e2 : links P ∩ {l | (g l).val = 0} = {l | l ∈ (links P).toFinite.toFinset ∧ (g l).val = 0} := by ext; simp
+  · have e2 : G ∩ {l | (g l).val = 0} = {l | l ∈ G.toFinite.toFinset ∧ (g l).val = 0} := by ext; simp
     rw [compl_compl, e2]
     refine h.trans ?_
     rw [mul_comm]
