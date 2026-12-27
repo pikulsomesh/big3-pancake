@@ -26,7 +26,7 @@ variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G} {χ : G →* ℤˣ}
 
 /-- **The tree**: a set of free hexagons that joins all bags. -/
 theorem Cu.exists_tree [Fintype G] (K : Cu a b c D χ L y g i neg) (f : G ⧸ D → Z) [Fintype Z]
-    (S : Spr a b c D L) (hZ : Fintype.card Z ≤ 2) {k₀ : ZMod L} (hk₀ : neg k₀)
+    (S : Spr a b c D L) (hm : 21 ≤ orderOf (c * b)) (hZ : Fintype.card Z ≤ 2) {k₀ : ZMod L} (hk₀ : neg k₀)
     (hZp : ∀ z, ∃ e, Fr a b c g i neg e ∧ ∃ p ∈ tri a b D e, OnC a b c D g i neg p ∧ f p = z)
     (hodd : Odd (Nat.card (Ver a b c D g i neg Z))) :
     ∃ S : Finset G, (∀ e ∈ S, ∀ x ∈ hexagon a b e, col0 a b c g i neg x = a) ∧
@@ -36,7 +36,7 @@ theorem Cu.exists_tree [Fintype G] (K : Cu a b c D χ L y g i neg) (f : G ⧸ D 
   have : Fintype (Ver a b c D g i neg Z) := Fintype.ofFinite _
   have : Fintype (TF a b c g i neg) := Fintype.ofFinite _
   rw [Nat.card_eq_fintype_card] at hodd ⊢
-  obtain ⟨S, hS, hcard⟩ := SysS.exists_forest (K.toSys f hZ hk₀ hZp (K.many S)) hodd
+  obtain ⟨S, hS, hcard⟩ := SysS.exists_forest (K.toSys f hZ hk₀ hZp (K.many S hm) hm) hodd
   refine ⟨S.image Subtype.val, ?_, ?_, ?_⟩
   · intro e he
     obtain ⟨t, -, rfl⟩ := mem_image.1 he
@@ -66,7 +66,7 @@ theorem Cu.exists_tree [Fintype G] (K : Cu a b c D χ L y g i neg) (f : G ⧸ D 
     omega
 
 /-- From the curve to a Hamilton cycle, for both parities of the number of cycles. -/
-theorem Cu.finish [Fintype G] (K : Cu a b c D χ L y g i neg) (S : Spr a b c D L) (hneg : ∃ k, neg k)
+theorem Cu.finish [Fintype G] (K : Cu a b c D χ L y g i neg) (S : Spr a b c D L) (hm : 21 ≤ orderOf (c * b)) (hneg : ∃ k, neg k)
     (hw : ∃ k, i k + 3 ≤ orderOf (c * b)) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ col, Valid a b c col ∧ ∀ x, (fac a b c col).Reachable 1 x := by
   obtain ⟨k₀, hk₀⟩ := hneg
@@ -76,12 +76,12 @@ theorem Cu.finish [Fintype G] (K : Cu a b c D χ L y g i neg) (S : Spr a b c D L
   have e2 := card_ver (Z := Bool) K.H K.C
   rw [Nat.card_eq_fintype_card (α := Unit), Fintype.card_unit] at e1
   rw [Nat.card_eq_fintype_card (α := Bool), Fintype.card_bool] at e2
-  obtain ⟨eU, hU1, hU2, -⟩ := K.free_at_U hk₀ ∅ (by simp) (by simp)
+  obtain ⟨eU, hU1, hU2, -⟩ := K.free_at_U hk₀ ∅ (by simp) (by rw [card_empty]; omega)
   have oU : OnC a b c D g i neg ((nxt a b c g i k₀ : G) : G ⧸ D) := Or.inr ⟨k₀, hk₀, rfl⟩
   rcases Nat.even_or_odd (Nat.card (Ver a b c D g i neg Unit)) with hp | hp
   · -- an even number of cycles
     obtain ⟨eP, hP1, hP2⟩ := K.free_at_P hk₁
-    obtain ⟨S, h1, h2, h4⟩ := K.exists_tree (fun p => decide (¬ ∃ k, p = (g k : G ⧸ D))) S (by simp) hk₀
+    obtain ⟨S, h1, h2, h4⟩ := K.exists_tree (fun p => decide (¬ ∃ k, p = (g k : G ⧸ D))) S hm (by simp) hk₀
       (fun z => by
         cases z
         · exact ⟨eP, hP1, _, hP2, Or.inl ⟨k₁, rfl⟩, by simpa using ⟨k₁, rfl⟩⟩
@@ -91,7 +91,7 @@ theorem Cu.finish [Fintype G] (K : Cu a b c D χ L y g i neg) (S : Spr a b c D L
       unfold ver₂; congr!
     exact hamilton_even K.H K.I K.xa K.xb K.xc K.C ⟨k₀, hk₀⟩ h1 (by rw [hf]; exact h2) h4
   · -- an odd number of cycles
-    obtain ⟨S, h1, h2, h4⟩ := K.exists_tree (fun _ => ()) S (by simp) hk₀
+    obtain ⟨S, h1, h2, h4⟩ := K.exists_tree (fun _ => ()) S hm (by simp) hk₀
       (fun _ => ⟨eU, hU1, _, hU2, oU, rfl⟩) hp
     exact hamilton_odd K.H K.I K.xa K.xb K.xc K.C h1 h2 h4
 
@@ -131,6 +131,6 @@ theorem hamilton_cycle_of_noShort {G : Type u} [Group G] [Fintype G] [DecidableE
   rw [hcb] at hDcard hm
   obtain ⟨L, y, hL, geo, hy, S⟩ := exists_curve H hG xa xb xc hm
   obtain ⟨y, g, i, neg, geo, C, hg, hneg, hw⟩ := direction H xa xb xc hG hL (by omega) geo hy
-  exact Cu.finish ⟨H, hG, I, xa, xb, xc, hDcard, hm, hL, geo, C, hg⟩ S hneg hw hv
+  exact Cu.finish ⟨H, hG, I, xa, xb, xc, hDcard, by omega, hL, geo, C, hg⟩ S hm hneg hw hv
 
 end Sparse
