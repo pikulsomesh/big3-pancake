@@ -306,10 +306,11 @@ theorem theorem7 {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
     refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ (by linarith)) hz0
     linarith [min_le_left (zmax : ℚ) ((nbrs a (Subgroup.closure ({b, c} : Set G))).ncard / 2 - 4)]
 
-/-- **Theorem 7, a simple case.** With `G`, `N`, `l`, `d ≥ 40`, `k`, `u` and `g = gcd(k, u - 1)` as in
-`theorem7`: if `4l ≤ d`, if `N = K` or there are at least `l² + 2.2 l` points in `G/N` and `l ≥ 4`, and if
-`g = 1` or the face visits at least `max(16, 2g)` points (`|ac|/k` is their number), there is a Hamilton cycle. -/
-theorem theorem7_simple {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
+/-- **The remark after Theorem 7.** With `G`, `N`, `l`, `d`, `k`, `u`, `g` and the conditions on `G/N` as in
+`theorem7`: if every point has at most `n/2` neighbours on the face (`J ≤ n/2` for the points on it and
+`zmax ≤ n/2` for the others, where `2n` is the number of neighbours of a point) and the face visits at least
+`max(16, 2g)` points, there is a Hamilton cycle. -/
+theorem theorem7_half {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1) (heven : Even (orderOf (a * c)))
@@ -318,9 +319,15 @@ theorem theorem7_simple {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b 
     (hu : (b * c) ^ (orderOf (b * c) / k) = (a * c) ^ u) (hg : Int.gcd k (u - 1) = g)
     (N : Subgroup G) [N.Normal] (hN : N = (Subgroup.zpowers (a * c)).normalCore)
     (hl : orderOf ((a * c : G) : G ⧸ N) = l)
-    (hd : (nbrs (a : G ⧸ N) (im N (Subgroup.closure {b, c}))).ncard = d) (h40 : 40 ≤ d) (hld : 4 * l ≤ d)
+    (hd : (nbrs (a : G ⧸ N) (im N (Subgroup.closure {b, c}))).ncard = d) (h40 : 40 ≤ d) (hld : 9 * l + 40 ≤ 4 * d)
     (hfaces : N ≤ Subgroup.zpowers (b * c) ∨ 4 ≤ l ∧
-      5 * l ^ 2 + 11 * l ≤ 5 * Nat.card ((G ⧸ N) ⧸ im N (Subgroup.closure {b, c})))
+      (5 * l ^ 2 + 11 * l ≤ 5 * Nat.card ((G ⧸ N) ⧸ im N (Subgroup.closure {b, c})) ∨
+        11 * orderOf ((b * c : G) : G ⧸ N) ≤ 5 * Nat.card {F : (G ⧸ N) ⧸ im N (Subgroup.closure ({a, c} : Set G)) //
+          ∀ x : G ⧸ N, (x : (G ⧸ N) ⧸ im N (Subgroup.closure ({a, c} : Set G))) = F →
+            ∀ y ∈ im N (Subgroup.closure ({a, c} : Set G)),
+              (x : (G ⧸ N) ⧸ im N (Subgroup.closure {b, c})) ≠ y}))
+    (hzeta : ∀ Z : Finset (G ⧸ Subgroup.closure ({b, c} : Set G)), IsFace a c (Subgroup.closure {b, c}) Z →
+      ∀ p, 4 * zeta a Z p ≤ (nbrs a (Subgroup.closure ({b, c} : Set G))).ncard)
     (hgl : g = 1 ∨ 16 ≤ orderOf (a * c) / k ∧ 2 * g ≤ orderOf (a * c) / k) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have I := invs_of_order ha hb hc hab hac hbc
@@ -339,15 +346,10 @@ theorem theorem7_simple {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b 
     (hN ▸ Subgroup.normal_le_normalCore.2 inf_le_left) hrefl _ rfl haD
   have H : Pts a b c (Subgroup.closure {b, c}) := ⟨HX, I.c2, rfl, hgen, fun h => haD ⟨a, h, rfl⟩⟩
   have hZ : IsFace a c (Subgroup.closure {b, c}) (above N Y) := fun p => by rw [mem_above, hYG]
-  have hzeta : ∀ p, 4 * zeta a (above N Y) p ≤ (nbrs a (Subgroup.closure ({b, c} : Set G))).ncard := fun p => by
-    have h1 := zeta_above N (a := a) Y p
-    rw [hd, hYc, hl] at h1
-    refine Nat.le_of_mul_le_mul_left (?_ : d * _ ≤ d * _) (by omega : 0 < d)
-    have := Nat.mul_le_mul_left (nbrs a (Subgroup.closure ({b, c} : Set G))).ncard hld
-    nlinarith
+  have hzeta := hzeta _ hZ
   refine theorem7 a b c ha hb hc hab hac hbc hgen h3 heven u _ l d g
-    ((nbrs a (Subgroup.closure ({b, c} : Set G))).ncard / 4) _ _ rfl hu hg N hN hl hd h40 (by omega)
-    (hfaces.imp id fun h => ⟨h.1, Or.inl h.2⟩) (above N Y) hZ rfl (fun p _ => by have := hzeta p; omega) rfl
+    ((nbrs a (Subgroup.closure ({b, c} : Set G))).ncard / 4) _ _ rfl hu hg N hN hl hd h40 hld
+    hfaces (above N Y) hZ rfl (fun p _ => by have := hzeta p; omega) rfl
     (or_iff_not_imp_left.2 fun hg1 => ?_)
   obtain ⟨h16, h2g⟩ := hgl.resolve_left hg1
   have hg2 : 2 ≤ g := by
@@ -389,7 +391,46 @@ theorem theorem7_simple {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b 
       (mul_nonneg (by linarith) (by linarith))
   nlinarith [mul_nonneg (sub_nonneg.2 hg2) (mul_nonneg he he)]
 
+/-- **Theorem 7, a simple case.** With `G`, `N`, `l`, `d ≥ 40`, `k`, `u` and `g = gcd(k, u - 1)` as in
+`theorem7`: if `4l ≤ d`, if `N = K` or there are at least `l² + 2.2 l` points in `G/N` and `l ≥ 4`, and if
+`g = 1` or the face visits at least `max(16, 2g)` points (`|ac|/k` is their number), there is a Hamilton cycle. -/
+theorem theorem7_simple {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1) (heven : Even (orderOf (a * c)))
+    (u : ℤ) (k l d g : ℕ)
+    (hk : Nat.card (Subgroup.zpowers (a * c) ⊓ Subgroup.zpowers (b * c) : Subgroup G) = k)
+    (hu : (b * c) ^ (orderOf (b * c) / k) = (a * c) ^ u) (hg : Int.gcd k (u - 1) = g)
+    (N : Subgroup G) [N.Normal] (hN : N = (Subgroup.zpowers (a * c)).normalCore)
+    (hl : orderOf ((a * c : G) : G ⧸ N) = l)
+    (hd : (nbrs (a : G ⧸ N) (im N (Subgroup.closure {b, c}))).ncard = d) (h40 : 40 ≤ d) (hld : 4 * l ≤ d)
+    (hfaces : N ≤ Subgroup.zpowers (b * c) ∨ 4 ≤ l ∧
+      5 * l ^ 2 + 11 * l ≤ 5 * Nat.card ((G ⧸ N) ⧸ im N (Subgroup.closure {b, c})))
+    (hgl : g = 1 ∨ 16 ≤ orderOf (a * c) / k ∧ 2 * g ≤ orderOf (a * c) / k) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  have I := invs_of_order ha hb hc hab hac hbc
+  by_cases hrefl : ∀ i j : ℤ, (a * c) ^ i ≠ (b * c) ^ j * c
+  swap
+  · push Not at hrefl
+    obtain ⟨i, j, h⟩ := hrefl
+    exact cycle_of_reflection ha hb hc hab hac hbc hgen h3 h
+  have HX : Hex a b (Subgroup.closure {b, c}) :=
+    ⟨I.a2, I.b2, braid_of_pow I h3, Subgroup.subset_closure (by simp)⟩
+  have hKn := normal_K hgen I
+  have haD : (a : G ⧸ N) ∉ im N (Subgroup.closure {b, c}) := notMem_of_degree (by omega)
+  obtain ⟨hK, HQ, Y, hYm, hYc, hYG⟩ := quot_face I hgen HX N (hN ▸ Subgroup.normalCore_le _)
+    (hN ▸ Subgroup.normal_le_normalCore.2 inf_le_left) hrefl _ rfl haD
+  refine theorem7_half a b c ha hb hc hab hac hbc hgen h3 heven u k l d g hk hu hg N hN hl hd h40 (by omega)
+    (hfaces.imp id fun h => ⟨h.1, Or.inl h.2⟩) (fun Z hZ p => ?_) hgl
+  obtain rfl : Z = above N Y := by ext p; rw [hZ, mem_above, hYG]
+  have h1 := zeta_above N (a := a) Y p
+  rw [hd, hYc, hl] at h1
+  refine Nat.le_of_mul_le_mul_left (?_ : d * _ ≤ d * _) (by omega : 0 < d)
+  have := Nat.mul_le_mul_left (nbrs a (Subgroup.closure ({b, c} : Set G))).ncard hld
+  nlinarith
+
 end FaceOverlap
 
 #print axioms FaceOverlap.theorem7
+#print axioms FaceOverlap.theorem7_half
 #print axioms FaceOverlap.theorem7_simple
