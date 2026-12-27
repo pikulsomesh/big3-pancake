@@ -57,3 +57,13 @@ def dMask : List (List Nat) := [{", ".join("[" + ", ".join(hex(sum(1 << i for i 
 
 end OrderFive
 ''')
+for ks in ((0, 1, 2, 3), (4, 5, 6, 7), (8, 9, 10)):
+    open(f'{OUT}/Checked/Colour{ks[0]}.lean', 'w').write(f'''import OrderFive.Colour
+
+/-! The check of the colours for the sets number {' '.join(map(str, ks))}. -/
+
+set_option maxRecDepth 100000
+
+namespace OrderFive
+
+''' + '\n'.join(f'theorem set{k}_ok : setOk {k} = true := by decide +kernel\n' for k in ks) + '\nend OrderFive\n')

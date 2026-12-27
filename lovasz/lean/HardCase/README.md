@@ -28,6 +28,7 @@ These use Lovász's 1980 min-max formula for forests of triples in a graph, stat
 | Corollary in section 2 of `lovasz/LOOP.md` | `corollaryL` | [`CorollaryL.lean`](CorollaryL.lean) |
 | Proposition in section 4 of `lovasz/LOOP.md` | `loop_sides` | [`LoopSides.lean`](LoopSides.lean) |
 | Corollary in section 4 of `lovasz/LOOP.md` | `loop_sides_hamiltonian` | [`LoopSides.lean`](LoopSides.lean) |
+| The points outside the loop are connected (section 9b of `lovasz/order5/ORDER5.md`) | `loop_connected_hamiltonian` | [`LoopConnected.lean`](LoopConnected.lean) |
 | Proposition in section 3 of `lovasz/EVEN.md` | `even_criterion` | [`TheoremH.lean`](TheoremH.lean) |
 | Theorem H of `lovasz/EVEN.md` | `theoremH` | [`TheoremH.lean`](TheoremH.lean) |
 | Corollary of Theorem H, parts 1 and 2 | `corollaryH`, `corollaryH_words` | [`ShortWords.lean`](ShortWords.lean) |
