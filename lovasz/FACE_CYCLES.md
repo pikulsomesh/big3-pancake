@@ -1,6 +1,6 @@
 # One face that leaves several cycles, and faces with more than d/2 points
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. A second AI session re-derived sections 1 to 4, taking the files listed as given. It repaired one missed case in 3.3 (included here) and found no other gap. It did not check the numbers in section 5. No human has reviewed this page. Theorem C' and Theorem C (1) are proved in Lean ([lean/FaceCycles](lean/FaceCycles/README.md)); Theorems A, B and C (2) are not yet. The second session compiled the strong form of `no_normal` in 3.1, on which Theorem A rests ([patch](face_cycles/no_normal_slack.patch), not merged into the Lean folder).
+**Status.** Partial results, written by an AI session. Theorem E and section 1a were added later and have not been checked by a second session. Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. A second AI session re-derived sections 1 to 4, taking the files listed as given. It repaired one missed case in 3.3 (included here) and found no other gap. It did not check the numbers in section 5. No human has reviewed this page. Theorem C' and Theorem C (1) are proved in Lean ([lean/FaceCycles](lean/FaceCycles/README.md)); Theorems A, B and C (2) are not yet. The second session compiled the strong form of `no_normal` in 3.1, on which Theorem A rests ([patch](face_cycles/no_normal_slack.patch), not merged into the Lean folder).
 
 This continues [FACE_OVERLAP.md](FACE_OVERLAP.md). It also shows that the guess in section 6 there is false if hexagons with two points on the face are not allowed.
 
@@ -28,6 +28,12 @@ The tests behind the guess (check_face_overlap.cpp) also use untouched hexagons 
 
 What is open: section 6.
 
+**Theorem E (PROVED in section 1a, not checked by a second session yet).** The bounds on g above are not needed. If g is odd and M_1 is perfect, or if g is even and M_{g'} is perfect for some even g' <= g, X has a Hamilton cycle. The idea (switch all copies k^i H of one hexagon) comes from the
+ thread "Settle groups with very short relations". Consequences:
+ (1) vb-lb even (then g is odd): Hamilton cycle for every g and nu, if the face is good in R. That is the case for 4 <= lb <= db/2 with db >= 8 (lb even) or db >= 12 (lb odd), for db >= 40 and 2 <= lb <= db/2, and under the conditions of Theorem C (1) or of Theorem 8 of FACE_OVERLAP.md.
+ (2) nu = 1, g even: the conditions of Theorem A for g = 2 (d >= 18, 4 <= lb <= d/2, J < 8(n-1)/15, Z0 >= n), or of Theorem C (2) for g = 2 (d >= 11), are enough for every even g.
+ (3) nu >= 2, vb-lb odd: Theorem B (2) holds for all g >= 1 + nu*exc(F0), so for lb <= db/2-3 and all g >= nu+1. If l' is even and 4 <= l' <= d/2, it holds for every g (then g is odd, and M_1 is perfect by FACE_ALL.md in G).
+
 ## 1. The system M_g and the formula
 M_g: points U and S_1..S_g; triples: the triples inside U, and {S_i,x,x'} for every i and every triple {s,x,x'}, s in S, x,x' in U. By 1.7 of FACE_OVERLAP (mu is a multiple of k, k of g)
  there is a hexagon over each of them, untouched by the face. **If M_g has a forest of (|U|+g-1)/2 triples joining everything ("M_g is perfect"), X has a Hamilton cycle**, for the true g. |U|+g is odd by 1.6.
@@ -52,6 +58,19 @@ A part is *special* if it contains some S_i; sigma = number of special parts, e_
  (b) sigma = 1, g0 <= g, M_{g0} perfect: val_g(P) >= -1+(g-g0) (leave out S_i's from Y*).
  (c) Q0 exists, g0 <= g, g0 = g mod 2, M_{g0} perfect: val_g(P) >= -1. *Proof.* Remove g-g0 of the S_i, first from special parts that keep another point (b removals, each lowers val by 1), then a special parts of one point (removing them changes val by a-(drop of c) <= 1, and by 0 for a even).
  a+b is even; so the total change is <= 0 (a odd implies b >= 1). The result is a partition for M_{g0}, val >= -1. QED
+
+## 1a. All copies of one hexagon (PROVED)
+**Lemma.** Toggle the face. Let H be a hexagon over an unblocked triple {s,x,x'}, s in S, x, x' in U, and let m be odd, 1 <= m <= g. Let k be the generator of K that moves the flags of H on the cycle C(x), in its direction, to the next of their K-translates.
+ Switching H, kH, ..., k^{m-1}H joins C(x), C(x') and m of the g cycles on S into one cycle.
+*Proof.* K fixes all points, so all these hexagons lie over {s,x,x'}. They are different and untouched. Direct all cycles so that the b-edges of hexagons are run from s-flags to e-flags, as in VERTEX_LINK.md, 1.4; all s-flags have the same parity.
+ K is centralised by the even elements (FACE_OVERLAP, 1.1), so k is the same rotation on C(x) and on C(x'): on both, the corners of H, kH, k^2H, ... follow each other in this order. K permutes the g cycles on S cyclically (FACE_OVERLAP, 1.7: the arc at y^{m'i} is in class i mod g), so k^iH, 0 <= i < m, has its corner at s on m different cycles S_i, one each.
+ Number the copies mod m; on C(x) and C(x') copy i is followed by copy i+1, and copy m-1 by copy 0. After the switch, one that arrives at one corner of a copy goes on from the next corner of the same copy. Let the order of the corners be s, x, x'. Arrive at s in copy i: go on from x in copy i, along C(x) to x in copy i+1, go on from x' in copy i+1, along C(x') to x' in copy i+2,
+ go on from s in copy i+2, once around S_{i+2} to s in copy i+2. So i goes to i+2 mod m. For m odd this is one cycle through all i, and it uses every arc of C(x), C(x') and the S_i. QED
+ (For m even two cycles are left.)
+*Proof of Theorem E.* Let g' = 1 for g odd. A forest that shows that M_{g'} is perfect joins S_1 to other points, so it contains a triple {S_i,x,x'}. Apply the Lemma with m = g-g'+1, which is odd, to a hexagon over it. Now g'-1 cycles on S and the big one are left, as if the triple had been switched in M_{g'}. Over each other triple {S_j,y,y'} of the forest there is a hexagon with its corner at s
+ on the cycle wanted (1.7), different from the copies used, since its triple is different. Switch them one after another; each joins three cycles. QED
+ (1) Good in R means a forest over R that lifts (FACE_OVERLAP, Theorem 1), so M_1 is perfect in G; |U| = nu(vb-lb) is even and g is odd. (2) M_2 is perfect by the proofs of Theorems A and C (2). (3) By 3.4, M_{g'} is perfect for g' = 1 + nu*exc(F0), and g = g' mod 2 as both are = |U|+1.
+*TESTED* (`check_copies.py` on groups from `small_groups.cpp`): 617 groups Q x Dih_n type with |G| <= 40,000 and g up to 27: the copies always joined what the Lemma says. For g odd and |U| even the forest was then searched greedily and the whole cycle walked: 183 of 185 Hamilton cycles, in the other 2 the greedy search found no forest. The group of section 2 (|G| = 36,288, g = 27) is one of the 183.
 
 ## 2. The strict guess fails for large g (PROVED)
 If M_g is perfect then g <= |U|-1 (or g = 1). *Proof.* In a forest choose from each {S_i,x,x'} the edge xx' and from each triple inside U two edges. These edges form a forest on U, so there are at most |U|-1 triples: (|U|+g-1)/2 <= |U|-1. QED
@@ -144,14 +163,15 @@ All are rank certificates for the *strict* systems M_g (no triple with two point
 Not tested: the inequality chain of 3.2 and the accounts (4.1)-(4.5) as such (only their conclusions).
 
 ## 6. What is open (beyond FACE_OVERLAP, Theorem 7)
+ Here Theorem E is used.
  1. eta = 1, lb <= db/2:
-    - db < 12 (except what is known for g = 1), and lb = 2, 3 with db < 40;
-    - nu = 1: g even with 12 <= db < 18 or J >= 8(n-1)/15 (unless Theorem B(2) applies); g > 1+Z0/n (unless B applies);
-    - nu >= 2, vb-lb even: g > 1 + nu*exc(F) for the best F with lb+|W| <= db/2 (so all g >= 3 if lb is close to db/2);
-    - nu >= 2, vb-lb odd: g <= nu-1, or lb > db/2-3, or g too large.
- 2. eta = 2, lb < db: f >= 3; db < 8; lb*J >= 2db (never seen; that J = 2 always is not proved); nu = 1 and g > (d-7)/2; nu >= 2 and vb-lb odd; nu >= 2, vb-lb even, g > 1 outside the last remark of section 4.
- 3. eta = 3, 6: nothing new, except that Theorems A and B do not use eta.
- 4. For large g the strict statement is false; what must be proved there is the version with untouched hexagons {w,s,s'}. Nothing is proved about it here.
+    - lb even >= 4 with db < 8, lb odd >= 5 with db < 12, lb = 2, 3 with db < 40;
+    - vb-lb odd, nu = 1 (g even): d < 18, or J >= 8(n-1)/15, or Z0 < n;
+    - vb-lb odd, nu >= 2: g <= nu-1, or lb > db/2-3, unless l' is even and at most d/2.
+    With vb-lb even nothing else is left.
+ 2. eta = 2, lb < db: f >= 3; db < 8; lb*J >= 2db (never seen; that J = 2 always is not proved); vb-lb odd with nu >= 2, or with nu = 1 and (d < 11 or J > 2).
+ 3. eta = 3, 6 (never seen): lb > db/2.
+ 4. The classes with lb = db in VERTEX_LINK.md, section 9.
  Why f >= 3 resists: a face point then has f-2 umbrellas without a face neighbour, each can be one run of the same item, and (4.4) for S fails.
 
 ## 7. Run
@@ -162,4 +182,5 @@ In the folder [face_cycles/](face_cycles):
     g++ -O3 -march=native -std=c++17 -o tstnu tstnu.cpp ; ./tstnu pgl 19 90000 330 32 3 1700
     g++ -O3 -march=native -std=c++17 -o bigg bigg.cpp ; ./bigg pgl 7 150000 280 1
     g++ -O3 -march=native -std=c++17 -o bigg2 bigg2.cpp ; ./bigg2 pgl 7 40000 100 1 | grep / > strict.txt ; python3 strict.py
+    g++ -O3 -march=native -std=c++17 -o small small_groups.cpp ; ./small pgl 7 40000 25 3 > lines.txt ; python3 check_copies.py lines.txt
     g++ -O2 -std=c++17 -o scan scan.cpp ; ./scan sym 7 20000 100 1 12 > s7.txt ; python3 st.py
