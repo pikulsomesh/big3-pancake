@@ -1,0 +1,1 @@
+for x in "1 29 5 11 400 12" "0 29 5 12 400 12" "0 31 5 13 400 12" "1 31 5 14 400 12" "1 41 7 15 400 8" "1 43 7 16 400 8"; do timeout 280 ./sparse $x | cut -c1-600 | grep -v example; done > out/trees.txt

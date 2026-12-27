@@ -522,6 +522,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `LargeOdd/` proves [`../large_odd/LARGE_ODD.md`](../large_odd/LARGE_ODD.md): the loop (abac)ᵏ gives a Hamilton cycle when ⟨b, c⟩ and a⟨b, c⟩a share only 1 and the average distance of two points is small compared with |bc|, or when balls of points grow and the points outside the loop are connected. Nothing published is assumed. The main statements are `LargeOdd.hamilton_cycle_of_average`, `LargeOdd.hamilton_cycle_of_growth`, `LargeOdd.hamilton_cycle_of_prime` and `LargeOdd.hamilton_cycle_of_odd_order`. See [its page](LargeOdd/README.md).
 
+`Pgl2/` proves Theorems A and B and Propositions D and E of [`../pgl2/PGL2.md`](../pgl2/PGL2.md): for groups inside PGL(2, q), q odd, with ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, there is a Hamilton cycle when |bc| ≥ 12 and |bc|⁴ ≥ 20q³. Nothing published is assumed. The main statement is `Pgl2.hamilton_cycle_of_pgl`. Theorem C, which needs a computation, is not included. See [its page](Pgl2/README.md).
+
 ## Short relations
 
 `Dense/` proves [`../DENSE.md`](../DENSE.md): ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, a closed chain of 3 or 4 hexagons, and |bc| ≥ 10⁸³⁶, with no other condition. Nothing published is assumed. The main statements are `Dense.hamilton_cycle_of_chain` and `Dense.hamilton_cycle_of_large`. See [its page](Dense/README.md).

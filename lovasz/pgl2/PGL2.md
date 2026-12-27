@@ -1,6 +1,6 @@
 # Groups inside PGL(2, q), with and without many common neighbours
 
-**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived the lemmas, Theorems A to C and Propositions D and E by hand, taking LARGE_ODD.md and EXPANSION.md as given, and found no gap. It repeated the computation for p < 331 with its own programs (`review/`) and walked a Hamilton cycle for every s with p ≤ 47. No human review, not in Lean. The proofs use ../large_odd/LARGE_ODD.md and results of the repository folder `lovasz`. We have not searched the literature. The Lovász conjecture remains open.
+**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived the lemmas, Theorems A to C and Propositions D and E by hand, taking LARGE_ODD.md and EXPANSION.md as given, and found no gap. It repeated the computation for p < 331 with its own programs (`review/`) and walked a Hamilton cycle for every s with p ≤ 47. No human review. Lemmas 1 and 2, Theorems A and B (with m ≥ 12 instead of 40) and Propositions D and E are proved in Lean, with nothing assumed ([`../lean/Pgl2`](../lean/Pgl2/README.md)); Lemma 3 and Theorem C are not. The proofs use ../large_odd/LARGE_ODD.md and results of the repository folder `lovasz`. We have not searched the literature. The Lovász conjecture remains open.
 
 **Main points**
 

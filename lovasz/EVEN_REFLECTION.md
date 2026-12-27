@@ -27,7 +27,7 @@ The number L is a solution. For 2 ≤ N ≤ m′/32000 and J < ⌊m′/8⌋ ther
 
 *Choice.* Each of the at most 2N inner cycles of G/K₀ gets two free places. All their outer points (at most 8N) must be different, and no point may have more than m′/4000 neighbours among them. A greedy choice works.
 - For 9N²J ≤ m′ and 32000N ≤ m′: fix one free place for each kind and choose k, that is, use the neighbour with number i + kN. A used point rules out at most J values of k. There are ⌊m′/N⌋ values and at most 8N used points.
-- For N ≥ 10⁹ J: stay at Sᵢ and choose j; at least N − 2J − 1 values are free. Call a point full if it has ⌊N/4000⌋ used neighbours. Counting pairs of full points with a common used neighbour shows that there are at most 100000 of them. Avoid used points and neighbours of full points other than Sᵢ.
+- For N ≥ 10⁹ J: stay at Sᵢ and choose j; at least N − 2J − 1 values are free. Call a point full if it has ⌊N/4000⌋ used neighbours. Counting pairs of full points with a common used neighbour shows that there are at most 100000 of them. Avoid used points and neighbours of full points other than Sᵢ. Choices made at other neighbours of P avoid the neighbours of Sᵢ once Sᵢ is full, so Sᵢ has only about N/4000 used neighbours, and the used points exclude few values of j.
 
 One of the two cases holds if m′ ≥ 10¹⁹ J³.
 
@@ -41,4 +41,3 @@ PGL(2, p), p ≤ 31, |K₀| = 1, 23 cases with |bc| from 8 to 16, five of them w
 
 - |K₀| even and r ≡ c or bcb modulo K₀ (n = 1 or m′ − 1). Then no free place exists on the short interval. A change that is the same on all translates by K₀ seems to have the wrong parity or to leave this cycle isolated; this is a heuristic remark, not a proof. For |K₀| odd this case is covered by [ODD_OVERLAP.md](ODD_OVERLAP.md), Theorem 4, if m′ ≥ 150,000 J.
 - J above about (m′/10¹⁹)^(1/3) if n or m′ − n is below 10⁹ J. For |K₀| odd see also [ODD_OVERLAP.md](ODD_OVERLAP.md), Theorem 4, and [OVERLAP_LARGE.md](OVERLAP_LARGE.md), Theorem 4.
-- A bound v ≤ const·m′ for J of the size of m′ is false in general, because G can be a fibre product with any finite group (written argument, not in Lean).

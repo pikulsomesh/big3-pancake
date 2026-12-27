@@ -1,0 +1,6 @@
+kind=1 p=29 m=5: Hamilton cycle walked:14 L=5:7 L=6:5 groups:12 l<5:5 not whole:4 one special:11 short chain:4 tree found:14 two specials:3 walk tests r=2:12 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
+kind=0 p=29 m=5: Hamilton cycle walked:15 L=5:9 L=6:3 groups:12 l<5:2 not whole:3 one special:14 short chain:11 tree found:15 two specials:1 walk tests r=2:12 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
+kind=0 p=31 m=5: Hamilton cycle walked:19 L=5:5 L=6:7 groups:12 l<5:1 not whole:1 one special:10 short chain:6 tree found:19 two specials:9 walk tests r=2:12 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
+kind=1 p=31 m=5: Hamilton cycle walked:18 L=6:12 groups:12 l<5:43 not whole:43 one special:6 short chain:89 tree found:18 two specials:12 walk tests r=2:12 | max nbrs on C 1, among U 1, free C0 1, M 1 | violations 0
+kind=1 p=41 m=7: Hamilton cycle walked:9 L=5:7 L=6:1 groups:8 not whole:3 one special:7 short chain:11 tree found:9 two specials:2 walk tests r=2:8 | max nbrs on C 1, among U 2, free C0 1, M 2 | violations 0
+kind=1 p=43 m=7: Hamilton cycle walked:15 L=5:3 L=6:5 groups:8 l<5:2 not whole:2 one special:15 short chain:25 tree found:15 walk tests r=2:8 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
