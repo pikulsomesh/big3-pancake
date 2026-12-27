@@ -73,3 +73,5 @@ So any walk with different points that closes up in G/K will do if d is large ag
 *r − g even.* Let C₁ stand for two vertices, one at a point P with letter b and one at a point P′ with letter c. All other new vertices are at P. Now the number of vertices is odd again, and there is a tree as before. Switching all its hexagons but a suitably chosen one leaves two cycles, and the last switch joins them, for the same reason of direction as in Theorem 1 of TWO_POINTS.md. ∎
 
 Theorem 3 does not say that such a walk exists.
+
+If |K| is odd, Theorems 1 and 2 hold without the condition on the gcd, and no bound on g is needed ([ODD_OVERLAP.md](ODD_OVERLAP.md)).
