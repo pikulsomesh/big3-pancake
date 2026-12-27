@@ -1,0 +1,4 @@
+order 357840 v 25560 loop points 70 of 70 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 59220 385 0 35 | components of U: 1 x (size 25490, T2 0)
+parity (b): pieces consistent 1, components violating it 0
+forest 12745 of 12745 (30307 steps)
+closed walk of length 357840, visits 357840 of 357840, Hamilton cycle: YES

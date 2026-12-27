@@ -1,0 +1,3 @@
+// reflection.cpp: in <a,b,c | a2,b2,c2,(ab)3,(ac)7,(bacaca)2> the relation (bc)^7 = 1 follows (partial coset table)
+#include "tc.h"
+int main(){vector<W> R={pw({0,1},3),pw({0,2},7),{1,0,2,0,2,0,1,0,2,0,2,0}};TC U;long N=U.run(R,{},3000000);int x=U.fd(0);bool ok=true;for(int i=0;i<14&&ok;i++){int y=U.t[x][i%2?2:1];if(y<0)ok=false;else x=U.fd(y);}printf("rows used, index %ld; (bc)^7 = 1 follows: %s\n",N,ok&&x==U.fd(0)?"yes":"not shown");}

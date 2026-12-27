@@ -1,0 +1,58 @@
+INDEX finite TR:bcbacacabcbc+bcbcbcacabcbcbcb&2:bcbacacabcbc bc 1092 size 
+15288 orders 7 7 3 a=b false ov 14
+INDEX1 excluded L:bcbcbacacabcbcbc:bcbcabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcbcba:b\
+cbcbcbcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cba:bcbcbcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcbabcbca:bcbc bc
+INDEX1 excluded L:abcbcbacacacabcbca:abcbcbabcbcbcabcbcbcbcbcbcbabcbcbcbcbca:b\
+cbcbcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcba:bcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcba:bcbcbcb bc
+INDEX1 excluded L:abcbcbacacacabcbca:abcbcbabcbcbcabcbcbcbcbcbcbabcbcbcbcbca:b\
+cb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcba:bcbcbcbcb \
+bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcbabcbca:bcbcbc bc
+INDEX1 excluded L:abcbcbacacacabcbca:abcbcbabcbcbcabcbcbcbcbcbcbabcbcbcbcbca:b\
+cbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcba:bcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcba:bcbcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcbabcbca:bcbcbcbcbc bc
+FAIL excluded L:bcbcbacacabcbcbc:bcbcabcbcbcba:bcbcbcbcb
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcba:bcbcbcbcbc\
+b bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcbabcbca:bc bc
+INDEX1 excluded L:abcbcbacacacabcbca:abcbcbabcbcbcabcbcbcbcbcbcbabcbcbcbcbca:b\
+cbcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cba:bcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcbabcbca:bcbcbcbcb bc
+INDEX1 excluded L:abcbcbacacacabcbca:abcbcbabcbcbcabcbcbcbcbcbcbabcbcbcbcbca:b\
+cbcbcbcbc bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cba:bcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcba:bcbcbcbcbcbc bc
+INDEX1 excluded L:abcbcbacacacabcbca:abcbcbabcbcbcabcbcbcbcbcbcbabcbcbcbcbca:b\
+cbcb bc
+INDEX1 excluded L:bcbcbacacabcbcbc:bcbcabcbcbcbabcbcbcbcbcbcba:bcbc bc
+FAIL excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcbcb\
+a:bcb
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcbabcbca:bcbcbcbc bc
+INDEX1 excluded L:bcbcbacacabcbcbc:bcbcabcbcbcbabcbcbcbcbcbcba:bcbcbcbc bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcba:bcbcbcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cbabcbcbcbcbcbcbabcbca:bcbcbcbcbcbc bc
+INDEX1 excluded L:bcbcbacacabcbcbc:bcbcabcbcbcba:bcbcbcbcb bc
+INDEX1 excluded L:bcbcbacacacabcbcbc:bcbcbcbabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcb\
+cba:bcb bc

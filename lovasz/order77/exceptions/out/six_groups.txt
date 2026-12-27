@@ -1,0 +1,7 @@
+abcbcbabcbcbabcbcb | order 2184 v 156 k 6 |D^aDa| 1 closed 1 points 6/6 two 2 one 32 degenerate 0 min f' 7 OK
+abcbcbcbabcbcbcbabcbcbcb | order 2184 v 156 k 13 |D^aDa| 1 closed 1 points 6/6 two 2 one 32 degenerate 0 min f' 7 OK
+abcbcabcbcabcbcabcbc | order 2184 v 156 k 7 |D^aDa| 1 closed 1 points 6/6 two 2 one 32 degenerate 0 min f' 7 OK
+abcbcbabcbcbabcbcbabcbcb | order 21504 v 1536 k 8 |D^aDa| 1 closed 1 points 6/6 two 2 one 32 degenerate 0 min f' 7 OK
+abcbcbabcbcbabcbcbabcbcb / abacbcabacbc | order 336 v 24 k 4 |D^aDa| 2 closed 1 points 6/6 two 10 one 16 degenerate 0 min f' 7 OK
+abcabcabcbcabcbcbc | order 1008 v 72 k 9 |D^aDa| 1 closed 1 points 6/6 two 2 one 32 degenerate 0 min f' 7 OK
+r10 | order 24360 v 1740 k 15 |D^aDa| 1 closed 1 points 6/6 two 2 one 32 degenerate 0 min f' 7 OK

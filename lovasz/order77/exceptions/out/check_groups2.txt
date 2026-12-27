@@ -1,0 +1,2 @@
+2 groups enumerated, 3 qualifying marked groups; orders (number of marked groups): 2184(1) 2352(1) 15288(1)
+3 Hamilton cycles walked and correct, 0 not; the two lists of groups are equal
