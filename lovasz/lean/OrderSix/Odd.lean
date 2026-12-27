@@ -21,9 +21,6 @@ variable {G : Type u} [Group G] {a b c : G} {l m : ℕ} {χ : G →* ℤˣ}
 
 lemma ev_ew_swap (x : ℕ) : ev a b c (ew x) = ev b a c (dw x) := by rw [ev_ew, ev_dw]
 
-lemma swap_invs (I : Invs a b c) : Invs b a c :=
-  ⟨I.b2, I.a2, I.c2, I.b1, I.a1, I.c1, I.ab.symm, I.bc, I.ac⟩
-
 /-- Either `a` and `b` can be exchanged, or a relation of the list OV holds. -/
 lemma Ok.exchange (O : Ok a b c l m) (X : Odd3 χ a b c) (hl : 0 < l) {surv : List (List ℕ)} {cs : List Cert}
     (h : OrderSix.run l m surv (listO l) cs = true) : Ok b a c m l ∨ ∃ w ∈ surv, ev a b c w = 1 := by

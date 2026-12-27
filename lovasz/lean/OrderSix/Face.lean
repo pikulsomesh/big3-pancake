@@ -14,6 +14,9 @@ open FaceAny (Arc arcTr)
 
 variable {G : Type u} [Group G] {a b c : G} {l m : ℕ}
 
+lemma swap_invs (I : Invs a b c) : Invs b a c :=
+  ⟨I.b2, I.a2, I.c2, I.b1, I.a1, I.c1, I.ab.symm, I.bc, I.ac⟩
+
 /-- `a, b, c` are odd: the Cayley graph is bipartite. -/
 structure Odd3 (χ : G →* ℤˣ) (a b c : G) : Prop where
   xa : χ a = -1
@@ -134,7 +137,7 @@ theorem Ok.faceG [Finite G] (hgen : Subgroup.closure {a, b, c} = ⊤) (hm : 5 �
   · intro y hy e he h
     -- `e` may be replaced by a rotation
     obtain ⟨r, hr, hre⟩ : ∃ r ∈ Subgroup.zpowers (a * c), ∃ d ∈ Subgroup.closure {b, c}, e = r * d := by
-      have J : Invs b a c := ⟨I.b2, I.a2, I.c2, I.b1, I.a1, I.c1, I.ab.symm, I.bc, I.ac⟩
+      have J := swap_invs I
       rcases ((dihedral J).2.2 e).1 he with h1 | h1
       · exact ⟨e, h1, 1, Subgroup.one_mem _, (mul_one e).symm⟩
       · refine ⟨e * c, ?_, c, hcD, by rw [mul_assoc, I.c2, mul_one]⟩
