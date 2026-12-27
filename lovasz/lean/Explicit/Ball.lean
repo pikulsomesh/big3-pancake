@@ -61,7 +61,7 @@ lemma dn4 {w : W} : ∃ s : Finset W, s.card ≤ 4 ∧ ∀ d ∈ D cs,
     rcases h2 with h2 | h2
     exacts [⟨d, hd, h2⟩, ⟨_, mul_mem hd (bD cs), h2⟩]
 
-variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G}
+variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G} {R : ℕ}
 
 set_option quotPrecheck false in
 local notation "𝔻" => (Subgroup.closure {b, c} : Subgroup G)
@@ -99,7 +99,7 @@ lemma sum_flags {D : Subgroup G} (H : Pts a b c D) {Ω : Finset G} (h1 : ∀ g �
   ring
 
 namespace Sh
-variable (S : Sh cs a b c χ π)
+variable (S : Sh cs a b c χ π R)
 include S
 
 lemma liftT {d : G} (hd : d ∈ Subgroup.closure {a, b}) : ∃ d' ∈ T cs, π d' = d := by
@@ -161,13 +161,13 @@ noncomputable def Ht (cs : CoxeterSystem (triM l m hl hm) W) (b c : G) (π : W �
     ht cs h.choose else 0
 
 /-- The lift of a point of a small ball is unique. -/
-lemma lift_unique {r : ℕ} (hr : 2 * r ≤ l + 8) {w w' : W} (hw : Few cs r w) (hw' : Few cs r w')
+lemma lift_unique {r : ℕ} (hr : 2 * r ≤ R) {w w' : W} (hw : Few cs r w) (hw' : Few cs r w')
     (h : ((π w : G) : G ⧸ 𝔻) = (π w' : G)) : ∃ d ∈ D cs, w' = w * d := by
   obtain ⟨d, hd, hd'⟩ := S.liftD (QuotientGroup.eq.1 h)
   refine ⟨d, hd, S.inj' hw' (hw.mul (Few.ofD hd)) (by omega) ?_⟩
   rw [map_mul, hd']; group
 
-lemma Ht_eq {r : ℕ} (hr : 2 * r ≤ l + 8) {w : W} (hw : Few cs r w) :
+lemma Ht_eq {r : ℕ} (hr : 2 * r ≤ R) {w : W} (hw : Few cs r w) :
     Ht cs b c π r (π w : G) = ht cs w := by
   have h : ∃ w', Few cs r w' ∧ ((π w' : G) : G ⧸ 𝔻) = (π w : G) := ⟨w, hw, rfl⟩
   rw [Ht, dite_eq_left h]
@@ -193,7 +193,7 @@ noncomputable def bd (a b c : G) (p : G ⧸ (Subgroup.closure {b, c} : Subgroup 
   if p = ((1 : G) : G ⧸ _) then 0 else if p ∈ nbrs a (Subgroup.closure {b, c}) then 2 else 4
 
 /-- **The count that replaces Euler's formula.** -/
-theorem count (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ l + 8) {C : Finset (G ⧸ 𝔻)}
+theorem count (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ R) {C : Finset (G ⧸ 𝔻)}
     (hC : C ⊆ Ball cs b c π (r + 1)) {Ω : Finset G} (h1 : ∀ g ∈ Ω, g * a ∈ Ω) (h2 : ∀ g ∈ Ω, g * b ∈ Ω)
     (h3 : ∀ g ∈ Ω, ∃ p ∈ tri a b 𝔻 g, p ∈ Ball cs b c π r) :
     ∑ g ∈ Ω, (((tri a b 𝔻 g).filter fun p => p ∈ C).card - 1) ≤ 3 * ∑ p ∈ C, bd a b c p := by
@@ -310,7 +310,7 @@ lemma one_ball (r : ℕ) : ((1 : G) : G ⧸ 𝔻) ∈ Ball cs b c π r :=
   S.mem_ball.2 ⟨1, Few.one.mono (Nat.zero_le _), map_one _⟩
 
 /-- `|Ball (r+1)| ≥ (m - 2) |Ball r|` for small `r`. -/
-theorem growth (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ l + 8) :
+theorem growth (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ R) :
     Nat.card 𝔻 * (Ball cs b c π r).card ≤ 4 * (Ball cs b c π r).card + 2 * (Ball cs b c π (r + 1)).card := by
   set C := Ball cs b c π r with hC
   set C' := Ball cs b c π (r + 1) with hC'
@@ -359,6 +359,7 @@ theorem growth (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ l + 8) :
 
 /-- `|Ball 2| ≥ (|D| - 1)²` -/
 theorem ball_two (H : Pts a b c 𝔻) (h5 : 4 ≤ Nat.card 𝔻) : (Nat.card 𝔻 - 1) ^ 2 ≤ (Ball cs b c π 2).card := by
+  have hR := S.hR
   set N := Nat.card 𝔻 with hN
   have mb : b ∈ 𝔻 := Subgroup.subset_closure (by simp)
   have mc : c ∈ 𝔻 := Subgroup.subset_closure (by simp)

@@ -44,7 +44,7 @@ A flag is an element g of G. It stands for the point gD on the triple gD, gaD, g
 | `Tiling.lean` | the group Δ, heights, neighbours that are not higher |
 | `Loop.lean`, `Faces.lean` | the loop in Δ, and its triples and ⟨a, c⟩-cosets |
 | `Commute.lean` | Lemma 16 |
-| `Transfer.lean` | words with few letters a; the facts about the loop in G |
+| `Transfer.lean` | words with few letters a; the facts about the loop in G. The bound R on the letters a is l + 8 here and 4 in [`../OrderFive`](../OrderFive/README.md) |
 | `Ball.lean` | the count of step 3, growth of balls |
 | `Small.lean` | section 4 |
 | `Average.lean`, `Flags.lean`, `Cut.lean` | section 3 and the cut condition (Z2) |
