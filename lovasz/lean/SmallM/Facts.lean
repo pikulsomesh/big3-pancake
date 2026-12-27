@@ -43,6 +43,27 @@ def X (n : ℕ) : ℕ := Nat.sqrt (n * n * (n - 1) / 4)
 lemma le_X {x n : ℕ} (h : 4 * (x * x) ≤ n * n * (n - 1)) : x ≤ X n :=
   Nat.le_sqrt.2 ((Nat.le_div_iff_mul_le (by norm_num)).2 (by linarith))
 
+lemma X_mono {n k : ℕ} (h : n ≤ k) : X n ≤ X k :=
+  Nat.sqrt_le_sqrt (Nat.div_le_div_right (Nat.mul_le_mul (Nat.mul_le_mul h h) (by omega)))
+
+/-- The bound for `x(B)`, `|B| = n`. For `|bc| = 6` it is `2 n - 4` for small `n`. -/
+def Xs (m n : ℕ) : ℕ := if m ≤ 6 ∧ 3 ≤ n ∧ n ≤ 33 then min (X n) (2 * n - 4) else X n
+
+lemma Xs_le (m n : ℕ) : Xs m n ≤ X n := by unfold Xs; split_ifs <;> omega
+
+lemma Xs_mono {m n k : ℕ} (h : n ≤ k) : Xs m n ≤ Xs m k := by
+  have h1 := X_mono h
+  by_cases h2 : 3 ≤ n
+  · unfold Xs; split_ifs <;> omega
+  · have h3 : X n ≤ X 2 := X_mono (by omega)
+    have h4 : X 2 = 1 := by decide +kernel
+    unfold Xs; split_ifs <;> omega
+
+/-- A bag with one point has at most this many neighbours in pairs, plus twice the number of those on the curve. -/
+def lc (m : ℕ) : ℕ := if m ≤ 6 then 4 else 5
+/-- The same for a pair (neighbours on the curve counted once). -/
+def pc (m : ℕ) : ℕ := if m ≤ 6 then 2 else 4
+
 /-- The bags (vertices) and free hexagons (triples). `Z` are the special bags, `w x` is the number of points
 of a bag, `v` the number of all points. -/
 structure SysM {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (w : V → ℕ) (Z : Finset V)
@@ -55,9 +76,9 @@ structure SysM {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (w :
   bad2 : ∀ x, x ∉ Z → w x = 1 → dg τ x = m - 1 → cz τ Z x = 0
   cod : ∀ x y, x ∉ Z → y ∉ Z → x ≠ y → (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ 1
   cz2 : ∀ x, x ∉ Z → cz τ Z x ≤ 2
-  czf1 : ∀ x, x ∉ Z → w x = 1 → cz τ Z x + fp τ w Z x ≤ 5
-  czf2 : ∀ x, x ∉ Z → w x = 2 → cz τ Z x + fp τ w Z x ≤ 4
-  dens : ∀ B : Finset V, (∀ x ∈ B, x ∉ Z) → 4 * (xx τ B * xx τ B) ≤ ww w B * ww w B * (ww w B - 1)
+  czf1 : ∀ x, x ∉ Z → w x = 1 → 2 * cz τ Z x + fp τ w Z x ≤ lc m
+  czf2 : ∀ x, x ∉ Z → w x = 2 → cz τ Z x + fp τ w Z x ≤ pc m
+  dens : ∀ B : Finset V, (∀ x ∈ B, x ∉ Z) → xx τ B ≤ Xs m (ww w B)
   Z1 : ∀ t, ∀ z ∈ τ t, ∀ z' ∈ τ t, z ∈ Z → z' ∈ Z → z = z'
   Zpos : ∀ z ∈ Z, ∃ t, z ∈ τ t
   ZU : ∃ S : Finset T, S.card = m - 1 ∧ (∃ u ∈ Z, ∀ t ∈ S, u ∈ τ t) ∧
@@ -78,13 +99,13 @@ structure Facts (τ : T → Finset V) (w : V → ℕ) (Z : Finset V) (m : ℕ) (
   f1' : ∑ t, pg τ w A t = 2 * (m - 1) * d
   dg : ∑ x ∈ A, dg τ x = ∑ t, sg τ w A t + ∑ t, pg τ w A t
   f2 : ∑ t, sg τ w A t * zt τ Z t ≤ 2 * s
-  f3 : ∑ t, sg τ w A t * zt τ Z t + ∑ t, sg τ w A t * pg τ w A t ≤ 5 * s
+  f3 : 2 * ∑ t, sg τ w A t * zt τ Z t + ∑ t, sg τ w A t * pg τ w A t ≤ lc m * s
   f4 : ∑ t, pg τ w A t * zt τ Z t ≤ 2 * d
-  f4' : ∑ t, pg τ w A t * zt τ Z t + ∑ t, pg τ w A t * (pg τ w A t - 1) ≤ 4 * d
+  f4' : ∑ t, pg τ w A t * zt τ Z t + ∑ t, pg τ w A t * (pg τ w A t - 1) ≤ pc m * d
   f5 : ∑ t, sg τ w A t * pg τ w A t ≤ s * d
   f6 : ∑ t, pg τ w A t * (pg τ w A t - 1) ≤ d * (d - 1)
-  f7 : ∑ t, (sg τ w A t - 1) ≤ X s
-  f8 : ∑ t, (sg τ w A t + pg τ w A t - 1) ≤ X (s + 2 * d)
+  f7 : ∑ t, (sg τ w A t - 1) ≤ Xs m s
+  f8 : ∑ t, (sg τ w A t + pg τ w A t - 1) ≤ Xs m (s + 2 * d)
   three : ∀ t, sg τ w A t + pg τ w A t + zt τ Z t ≤ 3
 
 section
@@ -186,7 +207,7 @@ lemma facts (A : Finset V) (hA : ∀ x ∈ A, x ∉ Z) :
   · rw [sdg, ← sum_add_distrib]; exact sum_congr rfl fun t _ => sg_pg H A t
   · simp only [es]; rw [← scz]; exact bd S _ _ fun x hx => H.cz2 x (mS hx).1
   · refine (Nat.add_le_add_left sfpS _).trans ?_
-    simp only [es]; rw [← scz, ← sum_add_distrib]; exact bd S _ _ fun x hx => H.czf1 x (mS hx).1 (mS hx).2
+    simp only [es]; rw [← scz, mul_sum, ← sum_add_distrib]; exact bd S _ _ fun x hx => H.czf1 x (mS hx).1 (mS hx).2
   · simp only [ep]; rw [← scz]; exact bd P _ _ fun x hx => H.cz2 x (mP hx).1
   · refine (Nat.add_le_add_left sfpP _).trans ?_
     simp only [ep]; rw [← scz, ← sum_add_distrib]; exact bd P _ _ fun x hx => H.czf2 x (mP hx).1 (mP hx).2
@@ -203,10 +224,10 @@ lemma facts (A : Finset V) (hA : ∀ x ∈ A, x ∉ Z) :
       rw [ep, ← card_erase_of_mem hx, filter_erase]
     · rw [← smul_eq_mul]
       exact sum_le_card_nsmul _ _ _ fun x hx => (card_erase_of_mem hx).le
-  · have := le_X (H.dens S fun x hx => (mS hx).1)
+  · have := H.dens S fun x hx => (mS hx).1
     rw [wS, xx] at this
     simp only [es]; exact this
-  · have := le_X (H.dens A hA)
+  · have := H.dens A hA
     rw [wA, xx] at this
     simp only [← sg_pg H]; exact this
 

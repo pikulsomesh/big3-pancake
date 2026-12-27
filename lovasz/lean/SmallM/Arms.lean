@@ -1,4 +1,5 @@
 import SmallM.Line
+import SmallM.Five
 import Sparse.Bags
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
@@ -242,10 +243,99 @@ lemma two_arms (H : Pts a b c D) (hG : NoShort a b D) (g : Geo a b D y) (hL : 5 
       exact H.ne3 x (Sum.inl.inj e2)
   exact key W' hxx.symm w1' w2' w5' w6'
 
-/-- **Few arms.** -/
-theorem arms (H : Pts a b c D) (hG : NoShort a b D) (g : Geo a b D y) (hL : 5 ≤ L) (hw : Wind a b D y) {p : G ⧸ D}
+/-- Two arms that close a chain of five hexagons start next to each other. -/
+lemma two_arms_eq (H : Pts a b c D) (hG : NoShort a b D) (h5 : Five a b c D) (g : Geo a b D y) (hL : 5 ≤ L) {x x' : G} {s t : ℤ} {n n' : ℕ}
+    (hxx : (x : G ⧸ D) = x') (hne : x ≠ x') (h : Arm a b D y x s n) (h' : Arm a b D y x' t n') (hst : s ≤ t)
+    (he : n + n' + (t - s) = 10) : x = x' * c := by
+  obtain ⟨W, w1, w2, w3, w4, w5, w6, w7⟩ := h
+  obtain ⟨W', w1', w2', w3', w4', w5', w6', w7'⟩ := h'
+  obtain ⟨d, hd⟩ := Int.eq_ofNat_of_zero_le (sub_nonneg.2 hst)
+  obtain rfl : t = s + d := by omega
+  obtain ⟨A, a1, a2, a3⟩ := arc (a := a) (b := b) (D := D) H g s d (by omega)
+  have p1 : (W.append A).IsPath := by
+    rw [SimpleGraph.Walk.isPath_def, SimpleGraph.Walk.support_append]
+    refine List.nodup_append'.2 ⟨w1.support_nodup, a1.support_nodup.tail, ?_⟩
+    intro u hu hu'
+    obtain ⟨r, -, -, rfl⟩ := a3 _ (List.mem_of_mem_tail hu')
+    have := w7 r hu
+    rw [this] at hu'
+    have h2 := a1.support_nodup
+    rw [← SimpleGraph.Walk.cons_tail_support] at h2
+    exact (List.nodup_cons.1 h2).1 hu'
+  have pl : (W.append A).length = 10 - n' := by rw [SimpleGraph.Walk.length_append]; omega
+  have g1 : (W.append A).getVert 1 = Sum.inr (hx a b x) := by
+    rw [SimpleGraph.Walk.getVert_append, ite_eq_left (by omega), w5]
+  have g2 : (W.append A).getVert 2 = Sum.inl ((x * a : G) : G ⧸ D) := by
+    rw [SimpleGraph.Walk.getVert_append]
+    split_ifs with h
+    · exact w6
+    · have h2 : W.length = 2 := by omega
+      rw [h2, Nat.sub_self, SimpleGraph.Walk.getVert_zero, ← w6, ← h2, SimpleGraph.Walk.getVert_length]
+  have g3 : ∃ r, (W.append A).getVert (10 - n' - 1) = ndZ a b D y r := by
+    rw [SimpleGraph.Walk.getVert_append, ite_eq_right (by omega)]
+    obtain ⟨r, -, -, hr⟩ := a3 _ (A.getVert_mem_support (10 - n' - 1 - W.length))
+    exact ⟨r, hr⟩
+  have hh : hx a b x ≠ hx a b x' := fun e => by
+    rcases same H e hxx with h | h
+    · exact hne h.symm
+    · have key : ∀ {u u' v : Nd a b D} (P : (HG a b D).Walk u v) (Q : (HG a b D).Walk u' v), u = u' → P.IsPath → Q.IsPath →
+          P.length + Q.length < 10 → P.getVert 1 = Q.getVert 1 := by
+        rintro u _ v P Q rfl hP hQ hl; rw [path_uniq H hG hP hQ hl]
+      have := key (W.append A).tail W'.tail (by change (W.append A).getVert 1 = W'.getVert 1; rw [g1, w5', e]) p1.tail w1'.tail (by
+        rw [SimpleGraph.Walk.length_tail, SimpleGraph.Walk.length_tail]; omega)
+      rw [SimpleGraph.Walk.getVert_tail, SimpleGraph.Walk.getVert_tail, g2, w6', h] at this
+      exact H.ne3 x (Sum.inl.inj this)
+  have g0 := (W.append A).getVert_zero
+  have ge := (W.append A).getVert_length
+  have g0' := W'.getVert_zero
+  have ge' := W'.getVert_length
+  have ad := fun i (hi : i < (W.append A).length) => (W.append A).adj_getVert_succ hi
+  have ad' := fun i (hi : i < W'.length) => W'.adj_getVert_succ hi
+  have inj := fun i j (hi : i ≤ (W.append A).length) (hj : j ≤ (W.append A).length) (h : (W.append A).getVert i = (W.append A).getVert j) =>
+    p1.getVert_injOn hi hj h
+  have inj' := fun i j (hi : i ≤ W'.length) (hj : j ≤ W'.length) (h : W'.getVert i = W'.getVert j) => w1'.getVert_injOn hi hj h
+  have sup := fun i => W'.getVert_mem_support i
+  rw [pl] at ad inj ge
+  rw [w2'] at ad' inj' ge'
+  generalize (W.append A).getVert = P at *
+  generalize hQ : W'.getVert = Q at *
+  let q : ℕ → Nd a b D := fun i => if i ≤ 10 - n' then P i else Q (10 - i)
+  have qP : ∀ i ≤ 10 - n', q i = P i := fun i hi => ite_eq_left hi
+  have qQ : ∀ i, 10 - n' ≤ i → i ≤ 10 → q i = Q (10 - i) := fun i hi h10 => by
+    rcases hi.eq_or_lt with rfl | hi
+    · rw [qP _ le_rfl, ge, show 10 - (10 - n') = n' by omega, ge']
+    · exact ite_eq_right (by omega)
+  refine five_nodes H h5 (q := q) ?_ ?_ hxx ?_ ?_ ?_ ?_ ?_ hh
+  · intro i hi
+    by_cases h : i + 1 ≤ 10 - n'
+    · rw [qP _ (by omega), qP _ h]; exact ad i (by omega)
+    · rw [qQ _ (by omega) (by omega), qQ _ (by omega) (by omega)]
+      have := ad' (10 - (i + 1)) (by omega)
+      rw [show 10 - (i + 1) + 1 = 10 - i by omega] at this
+      exact this.symm
+  · intro i hi h
+    by_cases h1 : i + 2 ≤ 10 - n'
+    · rw [qP _ (by omega), qP _ h1] at h
+      have := inj _ _ (by omega) (by omega) h; omega
+    · by_cases h2 : 10 - n' ≤ i
+      · rw [qQ _ h2 (by omega), qQ _ (by omega) (by omega)] at h
+        have := inj' _ _ (by omega) (by omega) h; omega
+      · obtain rfl : i = 10 - n' - 1 := by omega
+        rw [qP _ (by omega), qQ _ (by omega) (by omega)] at h
+        obtain ⟨r, hr⟩ := g3
+        have h3 := w7' r (by rw [← hr, h]; exact sup _)
+        have := inj _ _ (by omega) le_rfl ((hr.trans h3).trans ge.symm)
+        omega
+  · rw [qP _ (by omega), g0]
+  · rw [qP _ (by omega), g1]
+  · rw [qP _ (by omega), g2]
+  · rw [qQ _ (by omega) (by omega), w5']
+  · rw [qQ _ (by omega) (by omega), w6']
+
+/-- **Few arms**, and one less if there are at least three and `Five` holds. -/
+theorem arms' (H : Pts a b c D) (hG : NoShort a b D) (g : Geo a b D y) (hL : 5 ≤ L) (hw : Wind a b D y) {p : G ⧸ D}
     {S : Finset G} {n : G → ℕ} (hS : ∀ x ∈ S, (x : G ⧸ D) = p ∧ ∃ t, Arm a b D y x t (n x)) :
-    ∑ x ∈ S, (5 - n x) ≤ 5 := by
+    ∑ x ∈ S, (5 - n x) ≤ 5 ∧ (Five a b c D → 3 ≤ S.card → ∑ x ∈ S, (5 - n x) ≤ 4) := by
   classical
   -- positions between 0 and 2 L
   have hS' : ∀ x, ∃ t : ℤ, x ∈ S → 0 ≤ t ∧ t < 2 * L ∧ Arm a b D y x t (n x) := fun x => by
@@ -307,10 +397,9 @@ theorem arms (H : Pts a b c D) (hG : NoShort a b D) (g : Geo a b D y) (hL : 5 �
   have gap : ∀ i < k, 1 < k → 10 ≤ (n (X i) + n (X (i + 1)) : ℤ) + (τ (i + 1) - τ i) := fun i hi h1 => by
     refine two_arms H hG g hL ((hS _ (XS i)).1.trans (hS _ (XS _)).1.symm) (fun h => ?_) (τA i) (τA _) (τm i hi)
     have := Fin.mk.inj_iff.1 (finj h)
-    rw [Nat.mod_eq_of_lt hi] at this
-    by_cases h2 : i + 1 < k
-    · rw [Nat.mod_eq_of_lt h2] at this; omega
-    · rw [show i + 1 = k by omega, Nat.mod_self] at this; omega
+    have h9 := (Nat.modEq_iff_dvd' (by omega)).1 (show i % k = (i + 1) % k from this)
+    have := Nat.le_of_dvd (by omega) h9
+    omega
   have tele : ∑ i ∈ range k, (τ (i + 1) - τ i) = 2 * L := by rw [sum_range_sub, τk]; ring
   -- one wide gap
   obtain ⟨j, hj, hjw⟩ : ∃ j < k, (2 * L : ℤ) ≤ n (X j) + n (X (j + 1)) + (τ (j + 1) - τ j) := by
@@ -339,8 +428,41 @@ theorem arms (H : Pts a b c D) (hG : NoShort a b D) (g : Geo a b D y) (hL : 5 �
     rw [Nat.cast_sum, sum_congr rfl fun x hx => Nat.cast_sub (show n x ≤ 5 by have := n4 x hx; omega), sum_sub_distrib, sum_const,
       nsmul_eq_mul]; push_cast; ring
   push_cast at s3
-  have : ((∑ x ∈ S, (5 - n x) : ℕ) : ℤ) ≤ 5 := by rw [s5]; linarith
-  exact_mod_cast this
+  have s6 : ((∑ x ∈ S, (5 - n x) : ℕ) : ℤ) ≤ 5 := by rw [s5]; linarith
+  refine ⟨by exact_mod_cast s6, fun h5 hk3 => ?_⟩
+  by_contra hc
+  have hc : ((∑ x ∈ S, (5 - n x) : ℕ) : ℤ) = 5 := by push Not at hc; omega
+  have e0 : ∑ i ∈ (range k).erase j, (10 : ℤ) = ∑ i ∈ (range k).erase j, ((n (X i) + n (X (i + 1)) : ℤ) + (τ (i + 1) - τ i)) := by
+    rw [sum_const, card_erase_of_mem (mem_range.2 hj), card_range, nsmul_eq_mul, Nat.cast_sub (by omega)]
+    push_cast; linarith
+  have e1 := (sum_eq_sum_iff_of_le fun i hi => gap i (mem_range.1 (mem_erase.1 hi).2) (by omega)).1 e0
+  have e2 : ∀ i < k, i ≠ j → X i = X (i + 1) * c := fun i hi hij => by
+    refine two_arms_eq H hG h5 g hL ((hS _ (XS i)).1.trans (hS _ (XS _)).1.symm) (fun h => ?_) (τA i) (τA _) (τm i hi)
+      (e1 i (mem_erase.2 ⟨hij, mem_range.2 hi⟩)).symm
+    have := Fin.mk.inj_iff.1 (finj h)
+    have h9 := (Nat.modEq_iff_dvd' (by omega)).1 (show i % k = (i + 1) % k from this)
+    have := Nat.le_of_dvd (by omega) h9
+    omega
+  have Xm : ∀ i, X (i % k) = X i := fun i => by simp only [X, Nat.mod_mod]
+  have Xm' : ∀ i, X (i % k + 1) = X (i + 1) := fun i => by simp only [X, Nat.mod_add_mod]
+  have e3 : ∀ i, 1 ≤ i → i < k → X (j + i) = X (j + i + 1) * c := fun i h1 h2 => by
+    have := e2 ((j + i) % k) (Nat.mod_lt _ k0) fun h => by
+      rcases lt_or_ge (j + i) k with h3 | h3
+      · rw [Nat.mod_eq_of_lt h3] at h; omega
+      · rw [Nat.mod_eq_sub_mod h3, Nat.mod_eq_of_lt (by omega)] at h; omega
+    rwa [Xm, Xm'] at this
+  have e4 := e3 1 le_rfl (by omega)
+  rw [show j + 1 + 1 = j + 2 by rfl, e3 2 (by omega) (by omega), mul_assoc, H.c2, mul_one] at e4
+  have := Fin.mk.inj_iff.1 (finj e4)
+  have h7 : (j + 1) % k = (j + 1 + 2) % k := this
+  have h8 := (Nat.modEq_iff_dvd' (by omega)).1 h7
+  have := Nat.le_of_dvd (by omega) h8
+  omega
+
+/-- **Few arms.** -/
+theorem arms (H : Pts a b c D) (hG : NoShort a b D) (g : Geo a b D y) (hL : 5 ≤ L) (hw : Wind a b D y) {p : G ⧸ D}
+    {S : Finset G} {n : G → ℕ} (hS : ∀ x ∈ S, (x : G ⧸ D) = p ∧ ∃ t, Arm a b D y x t (n x)) :
+    ∑ x ∈ S, (5 - n x) ≤ 5 := (arms' H hG g hL hw hS).1
 
 end
 

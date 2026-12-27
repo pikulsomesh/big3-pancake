@@ -97,11 +97,15 @@ lemma dg_six [Fintype (TF a b c g i neg)] [Fintype (HF a b c g i neg)] (x : Ver 
 theorem toSysM (hw : Wind a b D y) [Fintype Z] [Fintype (Ver a b c D g i neg Z)] [Fintype (HF a b c g i neg)]
     (hZ : Fintype.card Z ≤ 2) {k₀ : ZMod L} (hk₀ : neg k₀) {k₁ : ZMod L} (hk₁ : i k₁ + 3 ≤ orderOf (c * b))
     (hZp : ∀ z, ∃ e, Fr a b c g i neg e ∧ ∃ p ∈ tri a b D e, OnC a b c D g i neg p ∧ f p = z) {N : ℕ}
-    (hmany : ManyM a b c D g i neg N) :
+    (hmany : ManyM a b c D g i neg N) (h5 : orderOf (c * b) ≤ 6 → Five a b c D)
+    (hd : orderOf (c * b) ≤ 6 → ∀ A : Finset (G ⧸ D), 3 ≤ A.card → A.card ≤ 33 →
+      ∑ h : G ⧸ Subgroup.closure {a, b}, ((A.filter fun p => Inc p h).card - 1) ≤ 2 * A.card - 4) :
     SysM (th f : HF a b c g i neg → Finset (Ver a b c D g i neg Z)) wt Zs (orderOf (c * b)) (Nat.card (G ⧸ D)) N := by
   have : Fintype (TF a b c g i neg) := Fintype.ofFinite _
   have hm := K.hm
   set m := orderOf (c * b) with hmd
+  have lpm : (m ≤ 6 ∧ lc m = 4 ∧ pc m = 2) ∨ (¬ m ≤ 6 ∧ lc m = 5 ∧ pc m = 4) := by
+    unfold lc pc; split_ifs <;> simp_all
   have nz : ∀ {x : Ver a b c D g i neg Z}, x ∉ Zs → ¬ ∃ z, x = Sum.inl z := fun h h' => h (mem_Zs.2 h')
   have pr : ∀ {q : Σ k, Fin (i k)} {p}, p ∈ ps (Sum.inr (Sum.inl q) : Ver a b c D g i neg Z) →
       Inc p (hx a b (swe b c g i q)) := fun h => by
@@ -195,28 +199,45 @@ theorem toSysM (hw : Wind a b D y) [Fintype Z] [Fintype (Ver a b c D g i neg Z)]
     refine mem_image.2 ⟨e, mem_biUnion.2 ⟨p, h1, mem_filter.2 ⟨mem_univ _, e1, K.fr_hx (e2.trans (hx_rp t).symm) (fr1 t),
       e3 ▸ K.ps_off h7, r, e3 ▸ pr h7⟩⟩, ?_⟩
     rw [e2, e3, K.ps_lab f h7]
-  have t1 : ∀ x : Ver a b c D g i neg Z, x ∉ Zs → wt x = 1 → 2 * cz (th f) Zs x + fp (th f) wt Zs x ≤ 5 := by
+  have t1 : ∀ x : Ver a b c D g i neg Z, x ∉ Zs → wt x = 1 → 2 * cz (th f) Zs x + fp (th f) wt Zs x ≤ lc m := by
     intro x hx' h1
     rcases kd hx' with ⟨-, p, h⟩ | ⟨h, -⟩
     · have h2 := cz1 x hx'
       have h3 := fp1 x hx'
       rw [h, sum_singleton] at h2 h3
-      have := (table K hw (K.ps_off (h ▸ mem_singleton_self p : p ∈ ps x))).1
-      omega
+      have h4 := table5 K hw (K.ps_off (h ▸ mem_singleton_self p : p ∈ ps x))
+      rcases lpm with ⟨h6, h7, -⟩ | ⟨-, h7, -⟩
+      · have := (h4.2.2 (h5 h6)).1; omega
+      · have := h4.1; omega
     · omega
-  have t2 : ∀ x : Ver a b c D g i neg Z, x ∉ Zs → wt x = 2 → 2 * cz (th f) Zs x + fp (th f) wt Zs x ≤ 4 := by
+  have t2 : ∀ x : Ver a b c D g i neg Z, x ∉ Zs → wt x = 2 → cz (th f) Zs x + fp (th f) wt Zs x ≤ pc m := by
     intro x hx' h1
     rcases kd hx' with ⟨h, -⟩ | ⟨-, h2, q, rfl⟩
     · omega
-    · have h4 : ∑ p ∈ ps (Sum.inr (Sum.inl q) : Ver a b c D g i neg Z),
-          (2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card) ≤ 2 * 2 := by
+    · have h4 : ∀ n, (∀ p ∈ ps (Sum.inr (Sum.inl q) : Ver a b c D g i neg Z), (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ n) →
+          ∑ p ∈ ps (Sum.inr (Sum.inl q) : Ver a b c D g i neg Z),
+            ((iC a b c D g i neg p).card + (iM a b c D g i neg p).card) ≤ 2 * n := fun n hn => by
         have := sum_le_card_nsmul (ps (Sum.inr (Sum.inl q) : Ver a b c D g i neg Z)) (fun p =>
-          2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card) 2 fun p hp => (table K hw (K.ps_off hp)).2 ⟨q, pr hp⟩
+          (iC a b c D g i neg p).card + (iM a b c D g i neg p).card) n hn
         rwa [h2, smul_eq_mul] at this
-      rw [sum_add_distrib, ← mul_sum] at h4
-      have := cz1 _ hx'
-      have := fp1 _ hx'
-      omega
+      have h6 := cz1 _ hx'
+      have h7 := fp1 _ hx'
+      simp only [sum_add_distrib] at h4
+      rcases lpm with ⟨h8, -, h9⟩ | ⟨-, -, h9⟩
+      · have := h4 1 fun p hp => ((table5 K hw (K.ps_off hp)).2.2 (h5 h8)).2 ⟨q, pr hp⟩
+        omega
+      · have := h4 2 fun p hp => by have := (table K hw (K.ps_off hp)).2 ⟨q, pr hp⟩; omega
+        omega
+  have t1' : ∀ x : Ver a b c D g i neg Z, x ∉ Zs → wt x = 1 → cz (th f) Zs x ≤ 2 := fun x hx' h => by
+    have := t1 x hx' h
+    rcases lpm with ⟨-, h7, -⟩ | ⟨-, h7, -⟩ <;> omega
+  have t2' : ∀ x : Ver a b c D g i neg Z, x ∉ Zs → wt x = 2 → cz (th f) Zs x ≤ 2 := fun x hx' h => by
+    rcases kd hx' with ⟨h, -⟩ | ⟨-, h2, q, rfl⟩
+    · omega
+    refine (cz1 _ hx').trans ?_
+    have := sum_le_card_nsmul (ps (Sum.inr (Sum.inl q) : Ver a b c D g i neg Z)) (fun p => (iC a b c D g i neg p).card) 1
+      fun p hp => by have := (table K hw (K.ps_off hp)).2 ⟨q, pr hp⟩; omega
+    rwa [h2] at this
   refine ⟨fun t => K.tf_card f _, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rintro (z | q | p)
     exacts [Or.inl rfl, Or.inr rfl, Or.inl rfl]
@@ -261,21 +282,24 @@ theorem toSysM (hw : Wind a b D y) [Fintype Z] [Fintype (Ver a b c D g i neg Z)]
     rwa [hx_rp, hx_rp] at this
   · intro x hx'
     rcases kd hx' with ⟨h, -⟩ | ⟨h, -⟩
-    · have := t1 x hx' h; omega
-    · have := t2 x hx' h; omega
-  · intro x hx' h
-    have := t1 x hx' h; omega
-  · intro x hx' h
-    have := t2 x hx' h; omega
+    · exact t1' x hx' h
+    · exact t2' x hx' h
+  · exact t1
+  · exact t2
   · -- dens
     intro B hB
     have hB' : ∀ x ∈ B, ¬ ∃ z, x = Sum.inl z := fun x hx => nz (hB x hx)
     have h1 := dens K.H K.hG (pB B)
-    rw [K.card_pB hB' f] at h1
-    refine le_trans (Nat.mul_le_mul_left 4 ?_) h1
-    have h2 : xx (th f : HF a b c g i neg → Finset (Ver a b c D g i neg Z)) B ≤
-        ∑ h : G ⧸ Subgroup.closure {a, b}, (((pB B).filter fun p => Inc p h).card - 1) := by
-      unfold xx
+    have h1' := fun h6 => hd h6 (pB B)
+    rw [K.card_pB hB' f] at h1 h1'
+    have h1 := le_X h1
+    suffices h2 : xx (th f : HF a b c g i neg → Finset (Ver a b c D g i neg Z)) B ≤
+        ∑ h : G ⧸ Subgroup.closure {a, b}, (((pB B).filter fun p => Inc p h).card - 1) by
+      unfold Xs
+      split_ifs with h6
+      · exact h2.trans (le_min h1 (h1' h6.1 h6.2.1 h6.2.2))
+      · exact h2.trans h1
+    · unfold xx
       refine le_trans (sum_le_sum (g := fun t : HF a b c g i neg => ((pB B).filter fun p => Inc p t.1).card - 1) fun t _ => ?_) ?_
       · refine Nat.sub_le_sub_right ((card_le_card (t := ((pB B).filter fun p => Inc p t.1).image (lab f)) fun x hx' => ?_).trans card_image_le) 1
         obtain ⟨h1, h2⟩ := mem_filter.1 hx'
@@ -284,7 +308,6 @@ theorem toSysM (hw : Wind a b D y) [Fintype Z] [Fintype (Ver a b c D g i neg Z)]
       · rw [← sum_image (s := (univ : Finset (HF a b c g i neg))) (g := Subtype.val)
           (f := fun h => ((pB B).filter fun p => Inc p h).card - 1) fun _ _ _ _ h => Subtype.ext h]
         exact sum_le_sum_of_subset (subset_univ _)
-    exact Nat.mul_le_mul h2 h2
   · -- Z1
     intro t z hz z' hz' h1 h2
     obtain ⟨p, h3, h4, rfl⟩ := onZ hz h1

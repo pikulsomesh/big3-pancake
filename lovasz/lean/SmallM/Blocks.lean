@@ -105,7 +105,7 @@ lemma pay_split (B : Finset N.P) : ∑ Y ∈ B, pay N Z m B Y = CC N Z m B + ∑
   congr 1
   exact sum_congr rfl fun x hx => pay_pur N ((mem_AA N).1 hx).2
 
-lemma CC_ge (h7 : 7 ≤ m) (B : Finset N.P) : (co N Z B : ℚ) ≤ 2 * CC N Z m B := by
+lemma CC_ge (h7 : 6 ≤ m) (B : Finset N.P) : (co N Z B : ℚ) ≤ 2 * CC N Z m B := by
   rw [co, CC, mul_sum]; push_cast
   refine sum_le_sum fun x hx => ?_
   have h1 := dg_split N H B x
@@ -142,7 +142,7 @@ lemma cr_le {B : Finset N.P} : cr τ Z (AA N Z B) ≤ co N Z B + ∑ Y ∈ JJ N 
     exact mem_filter.2 ⟨h4, fun hp => hyA ((mem_AA N).2 ⟨h4, hp⟩)⟩
   · exact le_add_right (card_pos.2 ⟨x, mem_filter.2 ⟨hxA, hx, h3⟩⟩)
 
-variable (h7 : 7 ≤ m) (h20 : m ≤ 20)
+variable (h7 : 6 ≤ m) (h20 : m ≤ 20)
 include h7 h20
 
 lemma cQ_le {Y : N.P} (hs : ¬ Spc N Z Y) (h2 : sz N Y ≤ 2) : cQ N Y ≤ 1 ∧ TT N Z Y + 2 * cQ N Y ≤ 4 * (m - 1) := by
@@ -157,7 +157,7 @@ lemma cQ_le {Y : N.P} (hs : ¬ Spc N Z Y) (h2 : sz N Y ≤ 2) : cQ N Y ≤ 1 ∧
   have h3 : m * s + 2 * (m - 1) * d ≤ 4 * (m - 1) := by interval_cases m <;> omega
   omega
 
-lemma m1 : ((m - 1 : ℕ) : ℚ) = m - 1 ∧ (7 : ℚ) ≤ m :=
+lemma m1 : ((m - 1 : ℕ) : ℚ) = m - 1 ∧ (6 : ℚ) ≤ m :=
   ⟨by rw [Nat.cast_sub (by omega)]; simp, by exact_mod_cast h7⟩
 
 /-- Payments of parts with two bags. -/

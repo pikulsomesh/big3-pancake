@@ -200,7 +200,8 @@ variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G} {χ : G →* ℤˣ}
 /-- **Many hexagons leave a large set.** -/
 theorem Cu.manyM [Fintype G] (K : Cu a b c D χ L y g i neg) (hw : Wind a b D y) {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m}
     {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W} {π : W →* G} (S : Qi cs a b c π (L - 1)) (h5 : 5 ≤ l)
-    (hmc : m = orderOf (c * b)) (h7 : 7 ≤ m) (h20 : m ≤ 20) : ManyM a b c D g i neg (Nm m) := by
+    (hmc : m = orderOf (c * b)) (h7 : 6 ≤ m) (h20 : m ≤ 20) (h6 : m ≤ 6 → 23 ≤ L) :
+    ManyM a b c D g i neg (Nm m) := by
   obtain rfl := K.H.D_eq
   intro A hA hcl hN hv
   by_contra hc
@@ -208,7 +209,7 @@ theorem Cu.manyM [Fintype G] (K : Cu a b c D χ L y g i neg) (hw : Wind a b D y)
   have hL := K.hL
   have hD : Nat.card (Subgroup.closure {b, c} : Subgroup G) = 2 * m := by rw [hmc]; exact K.hD
   obtain ⟨J, hJ, hJ1, hJ2⟩ : ∃ J, 2 ≤ J ∧ 2 * J ≤ L - 1 ∧ L ≤ 2 * J + 2 := ⟨(L - 1) / 2, by omega, by omega, by omega⟩
-  obtain ⟨n1, n2, n3, n4⟩ := num h7 h20 hJ
+  obtain ⟨n1, n2, n3, n4⟩ := num h7 h20 hJ (fun h => by have := h6 h; omega)
   have hq : qq m ≤ A.card := hN
   have q0 : 0 < qq m := Nat.succ_pos _
   -- `A` has many points
@@ -226,7 +227,7 @@ theorem Cu.manyM [Fintype G] (K : Cu a b c D χ L y g i neg) (hw : Wind a b D y)
       have e2 : 4 * (8 * (m - 1) - 1) * qq m = qq m * (4 * (8 * (m - 1) - 1)) := by ring
       rw [mul_add] at h2
       omega)
-    have h2 := gr_le (R := J) h7 (by omega) k0 (fun j hj => k2 j (by omega)) (J - 1) (by omega)
+    have h2 := gr_le (R := J) (by omega) k0 (fun j hj => k2 j (by omega)) (J - 1) (by omega)
     exact h2.trans (k1 _)
   -- few edges leave `A` or `A ∪ C₀`
   have hcut := cut_small K hA hcl

@@ -195,10 +195,13 @@ lemma arm_cases {x : G} (hp : ¬ OnC a b c D g i neg (x : G ⧸ D)) (hx' : Fr a 
   · exact ⟨2, by omega, armP K hp (K.fr_not_cvx hx') h⟩
   · exact ⟨3, le_rfl, armU K hp (K.fr_not_cvx hx') h⟩
 
-/-- **The table of section 3**, both rows: `r = 0`, or `r = 3` if `p` is in a pair. -/
-lemma table (hw : Wind a b D y) {p : G ⧸ D} (hp : ¬ OnC a b c D g i neg p) :
+/-- **The table of section 3**, both rows: `r = 0`, or `r = 3` if `p` is in a pair. The second part: with `Five`
+there is one neighbour less. -/
+lemma table5 (hw : Wind a b D y) {p : G ⧸ D} (hp : ¬ OnC a b c D g i neg p) :
     2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 5 ∧
-      ((∃ q, Inc p (hx a b (swe b c g i q))) → 2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 2) := by
+      ((∃ q, Inc p (hx a b (swe b c g i q))) → 2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 2) ∧
+      (Five a b c D → 2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 4 ∧
+        ((∃ q, Inc p (hx a b (swe b c g i q))) → (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 1)) := by
   have hC : ∀ x, ∃ n, x ∈ iC a b c D g i neg p → n ≤ 3 ∧ ∃ t, Arm a b D y x t n := fun x => by
     by_cases h : x ∈ iC a b c D g i neg p
     · obtain ⟨-, h1, h2, h3⟩ := mem_filter.1 h
@@ -225,26 +228,38 @@ lemma table (hw : Wind a b D y) {p : G ⧸ D} (hp : ¬ OnC a b c D g i neg p) :
     ⟨(mem_filter.1 hx).2.1, by simp only [n, hx, ite_true]; exact (hn₁ x hx).2⟩
   have aM : ∀ x ∈ iM a b c D g i neg p, (x : G ⧸ D) = p ∧ ∃ t, Arm a b D y x t (n x) := fun x hx =>
     ⟨(mem_filter.1 hx).2.1, by simp only [n, hx, disjoint_right.1 hdis hx, ite_true, ite_false]; exact hM x hx⟩
-  constructor
-  · have := arms K.H K.hG K.geo K.hL hw (S := iC a b c D g i neg p ∪ iM a b c D g i neg p) (n := n) fun x hx =>
+  have t1 : 2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 5 ∧
+      (Five a b c D → 2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 4) := by
+    have := arms' K.H K.hG K.geo K.hL hw (S := iC a b c D g i neg p ∪ iM a b c D g i neg p) (n := n) fun x hx =>
       (mem_union.1 hx).elim (aC x) (aM x)
-    rw [sum_union hdis] at this
-    omega
-  · rintro ⟨q, hq⟩
+    rw [sum_union hdis, card_union_of_disjoint hdis] at this
+    refine ⟨by omega, fun h5 => ?_⟩
+    have := this.2 h5; omega
+  have t2 : (∃ q, Inc p (hx a b (swe b c g i q))) → 2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 2 ∧
+      (Five a b c D → (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 1) := by
+    rintro ⟨q, hq⟩
     -- the arm through the switched hexagon
     obtain ⟨x₀, e1, e2, e3⟩ := stp K.H hq (K.inc_sw q) (by rintro rfl; exact hp (K.on_y _))
     have nf : ¬ Fr a b c g i neg x₀ := fun h => K.fr_not_sw h ⟨q, e2⟩
     have h0 : x₀ ∉ iC a b c D g i neg p := fun h => nf (mem_filter.1 h).2.2.1
     have h0' : x₀ ∉ iM a b c D g i neg p := fun h => nf (mem_filter.1 h).2.2.1
-    have := arms K.H K.hG K.geo K.hL hw (S := insert x₀ (iC a b c D g i neg p ∪ iM a b c D g i neg p)) (n := n) fun x hx => by
+    have := arms' K.H K.hG K.geo K.hL hw (S := insert x₀ (iC a b c D g i neg p ∪ iM a b c D g i neg p)) (n := n) fun x hx => by
       rcases mem_insert.1 hx with rfl | hx
       · refine ⟨e1, ?_⟩
         simp only [n, h0, h0', ite_false]
         exact armP K (e1 ▸ hp) (fun ⟨k, hk⟩ => K.sw_not_cvx q ⟨k, e2.symm.trans hk⟩) e3
       · exact (mem_union.1 hx).elim (aC x) (aM x)
-    rw [sum_insert (by simp [h0, h0']), sum_union hdis] at this
+    rw [sum_insert (by simp [h0, h0']), sum_union hdis, card_insert_of_notMem (by simp [h0, h0']),
+      card_union_of_disjoint hdis] at this
     have h2 : n x₀ = 2 := by simp only [n, h0, h0', ite_false]
-    omega
+    refine ⟨by omega, fun h5 => ?_⟩
+    have := this.2 h5; omega
+  exact ⟨t1.1, fun h => (t2 h).1, fun h5 => ⟨t1.2 h5, fun h => (t2 h).2 h5⟩⟩
+
+lemma table (hw : Wind a b D y) {p : G ⧸ D} (hp : ¬ OnC a b c D g i neg p) :
+    2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 5 ∧
+      ((∃ q, Inc p (hx a b (swe b c g i q))) → 2 * (iC a b c D g i neg p).card + (iM a b c D g i neg p).card ≤ 2) :=
+  ⟨(table5 K hw hp).1, (table5 K hw hp).2.1⟩
 
 /-- A point off the curve cycle on a hexagon of the curve has no neighbours on the curve cycle in free hexagons. -/
 lemma table' (hw : Wind a b D y) {p : G ⧸ D} (hp : ¬ OnC a b c D g i neg p) {k : ZMod L} (h : Inc p (hx a b (y k))) :

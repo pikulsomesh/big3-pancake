@@ -107,12 +107,13 @@ theorem _root_.Sparse.Cov.wind {E : Type u} [Group E] {π : E →* G} {A B C : E
   have := hmin _ ⟨ν, _, hν, hν', hz.trans r.symm⟩
   omega
 
-/-- **The curve.** -/
+/-- **The curve.** Its length `L` is the least number of letters `a` in a relation that does not hold in the tiling. -/
 theorem exists_line [Finite G] (H : Pts a b c D) (hG : NoShort a b D) (xa : χ a = -1) (xb : χ b = -1)
     (xc : χ c = -1) (hl : 4 ≤ orderOf (a * c)) (hm : 5 ≤ orderOf (b * c)) {W : Type} [Group W]
     (cs : CoxeterSystem (triM (orderOf (a * c)) (orderOf (b * c)) hl hm) W) :
     ∃ (L : ℕ) (y : ZMod L → G) (π : W →* G), 5 ≤ L ∧ Geo a b D y ∧ (¬ ∀ k, y (k + 1) = y k * a * c) ∧
-      Wind a b D y ∧ (∀ i, π (cs.simple i) = ![a, b, c] i) ∧ ∀ g, Few cs (L - 1) g → π g = 1 → g = 1 := by
+      Wind a b D y ∧ (∀ i, π (cs.simple i) = ![a, b, c] i) ∧ (∀ g, Few cs (L - 1) g → π g = 1 → g = 1) ∧
+        ∃ g, Few cs L g ∧ π g = 1 ∧ g ≠ 1 := by
   have xbc : ∀ n : ℤ, χ ((b * c) ^ n) = 1 := fun n => by rw [map_zpow, map_mul, xb, xc]; simp
   have xab : ∀ n : ℤ, χ ((a * b) ^ n) = 1 := fun n => by rw [map_zpow, map_mul, xb, xa]; simp
   have ab3 : (a * b) ^ 3 = 1 := by
@@ -191,7 +192,67 @@ theorem exists_line [Finite G] (H : Pts a b c D) (hG : NoShort a b D) (xa : χ a
       obtain ⟨k, rfl⟩ := orderOf_dvd_of_pow_eq_one h
       rw [pow_mul, ACl, one_pow]
   obtain ⟨L, y, h1, h2, h3, h4, ν, Q, h5, h6, h7, h8, h9⟩ := V.geo_line H hG
-  refine ⟨L, y, π₀, h1, h2, h3, V.wind h4 h5 h6 h7 h8 h9, hπ₀, ?_⟩
+  refine ⟨L, y, π₀, h1, h2, h3, V.wind h4 h5 h6 h7 h8 h9, hπ₀, ?_, ?_⟩
+  rotate_left
+  · -- the word of the curve
+    have eD : ∀ x ∈ Dt B C, e.symm x ∈ Tiling.D cs := by
+      have : Dt B C ≤ (Tiling.D cs).map e.toMonoidHom := by
+        rw [Subgroup.closure_le]
+        rintro y (rfl | rfl)
+        exacts [⟨_, Tiling.bD cs, rfl⟩, ⟨_, Tiling.cD cs, rfl⟩]
+      intro x hx
+      obtain ⟨w, hw, rfl⟩ := this hx
+      simpa using hw
+    have eT : ∀ x ∈ Subgroup.closure {A, B}, e.symm x ∈ Tiling.T cs := by
+      have : Subgroup.closure {A, B} ≤ (Tiling.T cs).map e.toMonoidHom := by
+        rw [Subgroup.closure_le]
+        rintro y (rfl | rfl)
+        exacts [⟨_, Tiling.aT cs, rfl⟩, ⟨_, Tiling.bT cs, rfl⟩]
+      intro x hx
+      obtain ⟨w, hw, rfl⟩ := this hx
+      simpa using hw
+    obtain ⟨x, hx⟩ : ∃ x : ULift.{u} W, Q 0 = Sum.inl (x : ULift.{u} W ⧸ Dt B C) := by
+      rcases nd_cases (Q 0) with h | ⟨x, h⟩
+      · exact h
+      · have := h9 0
+        rw [h, V.pn_hx] at this
+        simp [ndZ, nod] at this
+    have st : ∀ n : ℕ, ∃ w, Few cs n w ∧ Q (2 * n) = Sum.inl ((x * e w : ULift.{u} W) : ULift.{u} W ⧸ Dt B C) := by
+      intro n
+      induction n with
+      | zero => exact ⟨1, Few.one, by rw [map_one, mul_one]; simpa using hx⟩
+      | succ n ih =>
+        obtain ⟨w, hw, hQ⟩ := ih
+        have e1 := h7 (2 * n)
+        have e2 := h7 (2 * n + 1)
+        rw [hQ] at e1
+        rcases hq1 : Q (2 * n + 1) with u | u
+        · rw [hq1] at e1; exact e1.elim
+        rcases hq2 : Q (2 * n + 1 + 1) with v | v
+        swap
+        · rw [hq1, hq2] at e2; exact e2.elim
+        rw [hq1] at e1 e2
+        rw [hq2] at e2
+        obtain ⟨X, hX, hXu⟩ := (e1 : Inc _ u)
+        obtain ⟨Y, hY, hYu⟩ := (e2 : Inc v u)
+        have d1 := eD _ (QuotientGroup.eq.1 hX.symm)
+        have d2 := eT _ (QuotientGroup.eq.1 (hXu.trans hYu.symm))
+        refine ⟨w * (e.symm ((x * e w)⁻¹ * X) * e.symm (X⁻¹ * Y)), hw.mul ((Few.ofD d1).mul (Few.ofT d2) |>.mono (by omega)), ?_⟩
+        rw [show (2 : ℤ) * ((n + 1 : ℕ) : ℤ) = 2 * n + 1 + 1 by push_cast; ring, hq2, ← hY]
+        congr 2
+        rw [map_mul, map_mul, e.apply_symm_apply, e.apply_symm_apply]; group
+    obtain ⟨w, hw, hQ⟩ := st L
+    have h10 := h8 0
+    rw [zero_add, hQ, hx, mv_pt] at h10
+    have h11 := QuotientGroup.eq.1 (Sum.inl.inj h10)
+    have d := eD _ h11
+    refine ⟨w * e.symm ((x * e w)⁻¹ * (ν * x)), (hw.mul (Few.ofD d)).mono (by omega), ?_, fun h => h5 ?_⟩
+    · rw [← πe, map_mul, e.apply_symm_apply, show e w * ((x * e w)⁻¹ * (ν * x)) = x⁻¹ * ν * x by group, map_mul, map_mul, h6,
+        mul_one, ← map_mul, inv_mul_cancel, map_one]
+    · have h12 := congrArg e h
+      rw [map_mul, e.apply_symm_apply, map_one, show e w * ((x * e w)⁻¹ * (ν * x)) = x⁻¹ * ν * x by group] at h12
+      calc ν = x * (x⁻¹ * ν * x) * x⁻¹ := by group
+        _ = 1 := by rw [h12]; group
   have walk : ∀ ω : List (Fin 3), ∀ x : ULift.{u} W, Rn (2 * ω.count 0)
       (Sum.inl (x : ULift.{u} W ⧸ Dt B C) : Nd A B (Dt B C)) (Sum.inl ((x * e (cs.wordProd ω) : ULift.{u} W) : ULift.{u} W ⧸ Dt B C)) := by
     intro ω
