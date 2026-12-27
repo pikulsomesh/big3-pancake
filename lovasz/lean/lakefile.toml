@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive"]
+defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive", "OddOrders"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -137,3 +137,6 @@ name = "VertexLink"
 
 [[lean_lib]]
 name = "OrderFive"
+
+[[lean_lib]]
+name = "OddOrders"

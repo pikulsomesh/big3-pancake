@@ -506,6 +506,10 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `Explode/` proves [`../EXPLODE.md`](../EXPLODE.md): a Hamilton cycle when |bc| is even and large and ⟨b, c⟩ ∩ a⟨b, c⟩a contains only powers of bc. Nothing published is assumed. The main statements are `Explode.hamilton_cycle_of_rotations` and `hamilton_cycle_of_free_even`. See [its page](Explode/README.md).
 
+## Large |bc| of either parity
+
+`OddOrders/` proves [`../ODD_ORDERS.md`](../ODD_ORDERS.md): a Hamilton cycle when no relation has at most 4 letters a and |bc| ≥ 20,000 (log v / log |bc| + 1), with v = |G|/(2|bc|). Nothing published is assumed. The main statement is `OddOrders.hamilton_cycle_of_noShort`. See [its page](OddOrders/README.md).
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
