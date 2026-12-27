@@ -5,6 +5,15 @@ import PancakeBounds.Copies
 import PancakeBounds.CopiesCheck
 import PancakeBounds.CopiesData
 import PancakeBounds.FourThirds
+import PancakeBounds.JoinBlocks
+import PancakeBounds.JoinClock
+import PancakeBounds.JoinCount
+import PancakeBounds.JoinEnds
+import PancakeBounds.JoinPairs
+import PancakeBounds.JoinPlan
+import PancakeBounds.JoinSide
+import PancakeBounds.JoinStacks
+import PancakeBounds.Joining
 import PancakeBounds.Lower
 import PancakeBounds.LowerBlock
 import PancakeBounds.LowerCheck
