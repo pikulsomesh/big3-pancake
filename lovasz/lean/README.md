@@ -528,7 +528,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## Short relations
 
-`Dense/` proves [`../DENSE.md`](../DENSE.md): ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, a closed chain of 3 or 4 hexagons, and |bc| ≥ 10⁸³⁶, with no other condition. Nothing published is assumed. The main statements are `Dense.hamilton_cycle_of_chain` and `Dense.hamilton_cycle_of_large`. See [its page](Dense/README.md).
+`Dense/` proves [`../DENSE.md`](../DENSE.md): ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, a closed chain of 3 or 4 hexagons, and |bc| ≥ 10⁸³⁶, with no other condition. Nothing published is assumed. The main statements are `Dense.hamilton_cycle_of_chain` and `Dense.hamilton_cycle_of_large`. See [its page](Dense/README.md). `DenseSharp/` ([its page](DenseSharp/README.md)) proves [`../DENSE_SHARP.md`](../DENSE_SHARP.md): if ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, then |bc| ≥ 10⁴² is enough, with or without a closed chain (`DenseSharp.hamilton_cycle_of_free_large`).
 
 ## Overlaps of odd order
 
@@ -538,7 +538,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## |bc| odd and large
 
-`OddDegree/` proves [`../ODD_DEGREE.md`](../ODD_DEGREE.md): (ab)³ = 1, |bc| odd and |bc| ≥ 10⁸⁸⁰ |K₀|, where K₀ consists of the powers of bc in a⟨b, c⟩a, with no other condition. The main statements are `OddDegree.hamilton_cycle_of_odd_large` and `OddDegree.hamilton_cycle_of_rotations`. It uses `NoChainLarge/` ([`../NO_CHAIN_LARGE.md`](../NO_CHAIN_LARGE.md)), `OverlapOrder3/` and `ReflDense/`. `EvenRefl/` proves [`../EVEN_REFLECTION.md`](../EVEN_REFLECTION.md) for |bc| even, and `EvenAll/` ([its page](EvenAll/README.md)) proves [`../EVEN_LARGE.md`](../EVEN_LARGE.md), also for |bc| even. Nothing published is assumed. See their pages: [1](OddDegree/README.md), [2](NoChainLarge/README.md), [3](EvenRefl/README.md).
+`OddDegree/` proves [`../ODD_DEGREE.md`](../ODD_DEGREE.md): (ab)³ = 1, |bc| odd and |bc| ≥ 10⁸⁸⁰ |K₀|, where K₀ consists of the powers of bc in a⟨b, c⟩a, with no other condition. The main statements are `OddDegree.hamilton_cycle_of_odd_large` and `OddDegree.hamilton_cycle_of_rotations`. It uses `NoChainLarge/` ([`../NO_CHAIN_LARGE.md`](../NO_CHAIN_LARGE.md)), `OverlapOrder3/` and `ReflDense/`. `EvenRefl/` proves [`../EVEN_REFLECTION.md`](../EVEN_REFLECTION.md) for |bc| even, and `EvenAll/` ([its page](EvenAll/README.md)) proves [`../EVEN_LARGE.md`](../EVEN_LARGE.md), also for |bc| even. `FewOuter/`, `CReflect/`, `ReflTree/` and `ReflEven/` prove [`../EVEN_CASES.md`](../EVEN_CASES.md), which removes conditions from both, together with `ReflEvenCore/` and `ReflDenseEven/` ([its page](ReflTree/README.md)). `OddSharp/` proves [`../ODD_SHARP.md`](../ODD_SHARP.md), the results of ODD_DEGREE.md with 10⁴² instead of 10⁸⁸⁰ ([its page](OddSharp/README.md)). Nothing published is assumed. See their pages: [1](OddDegree/README.md), [2](NoChainLarge/README.md), [3](EvenRefl/README.md).
 
 ## A face that is the set of all neighbours of a point
 

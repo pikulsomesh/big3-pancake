@@ -47,5 +47,5 @@ Here |K₀| may be even or odd.
 
 ## 4. What is left for m′ very large
 
-- |bc| odd: nothing, by [ODD_DEGREE.md](ODD_DEGREE.md).
-- |bc| even: see section 6 of [EVEN_LARGE.md](EVEN_LARGE.md). K inside ⟨bc⟩ is open only for |K| even, m′ odd and v at most 210 more than the number d of neighbours of a point. If K contains a reflection r, open cases are: r ≡ c modulo K₀ with |K₀| above m′/32 − 5 (part of them); and r not ≡ c, bcb with very many common neighbours, when neither Theorem 4 above, nor Theorem 5 (for which v ≥ d + 211 is enough by Theorem 2 of EVEN_LARGE.md), nor [EVEN_REFLECTION.md](EVEN_REFLECTION.md) applies.
+- |bc| odd: nothing, by [ODD_DEGREE.md](ODD_DEGREE.md). [ODD_SHARP.md](ODD_SHARP.md) has smaller constants: 10⁴² instead of 10⁸³⁶ in Theorem 1 and instead of 10¹⁴² in Theorem 4 (1), and m′ ≥ 10³⁰ with m′ ≥ 1.54 · 10¹⁰ L in Theorem 4 (2).
+- |bc| even: see section 8 of [EVEN_CASES.md](EVEN_CASES.md). K inside ⟨bc⟩ is settled for d ≥ 168,000. If K contains a reflection, the open cases have m′ < 32·10¹² (J + 1).

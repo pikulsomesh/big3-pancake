@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive", "OrderFiveSeven", "OddOrders", "BagTree", "ShortChains", "SmallTurns", "OddOverlap", "ManyNeighbours", "Reflection", "LargeOdd", "Dense", "OverlapDense", "ReflDense", "EvenOverlap", "OverlapOrder3", "NoChainLarge", "EvenRefl", "OddDegree", "Pgl2", "EvenAll", "Sparse"]
+defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive", "OrderFiveSeven", "OddOrders", "BagTree", "ShortChains", "SmallTurns", "OddOverlap", "ManyNeighbours", "Reflection", "LargeOdd", "Dense", "OverlapDense", "ReflDense", "EvenOverlap", "OverlapOrder3", "NoChainLarge", "EvenRefl", "OddDegree", "Pgl2", "EvenAll", "Sparse", "DenseSharp", "FewOuter", "CReflect", "ReflTree", "ReflEven", "ReflEvenCore", "ReflDenseEven", "OddSharp"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -197,3 +197,27 @@ name = "EvenAll"
 
 [[lean_lib]]
 name = "Sparse"
+
+[[lean_lib]]
+name = "DenseSharp"
+
+[[lean_lib]]
+name = "FewOuter"
+
+[[lean_lib]]
+name = "CReflect"
+
+[[lean_lib]]
+name = "ReflTree"
+
+[[lean_lib]]
+name = "ReflEven"
+
+[[lean_lib]]
+name = "ReflEvenCore"
+
+[[lean_lib]]
+name = "ReflDenseEven"
+
+[[lean_lib]]
+name = "OddSharp"

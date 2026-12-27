@@ -1,0 +1,10 @@
+m=5: fails for L = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]... ; R = 38
+     [('large', 38, 174, 200.0, 3, [('J=0 even', 38, 0, Fraction(19, 5)), ('J=1 par0', 38, 0, Fraction(-55, 1)), ('J=2 two pairs', 38, 0, Fraction(-55, 1))])]  L=5: [('rem', True, 2, 3, 20), ('rem', True, 1, 4, 20), ('rem', True, 0, 5, 20)]
+m=6: fails for L = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]... ; R = 23
+     [('large', 23, 92, 96.0, 2, [('J=2', 17, 3, Fraction(-35, 6)), ('J=2', 13, 5, Fraction(-6, 1)), ('J=2', 9, 7, Fraction(5, 6))])]  L=5: [('rem', True, 12, 6, 90), ('rem', True, 14, 5, 95), ('rem', True, 13, 6, 95)]
+m=15: fails for L = [] ; R = 4
+m=16: fails for L = [] ; R = 4
+m=17: fails for L = [] ; R = 4
+m=18: fails for L = [] ; R = 4
+m=19: fails for L = [] ; R = 4
+m=20: fails for L = [] ; R = 4
