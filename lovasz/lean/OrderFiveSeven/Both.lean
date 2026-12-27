@@ -26,14 +26,17 @@ def bad57 : List (List ℕ) := (List.range 7).map fun i => [i]
 /-- the bad words for |ac| = 7, |bc| = 5; the words 9 and 10 are bad if both hold -/
 def bad75 : List (List ℕ) := (List.range 8).map (fun i => [i]) ++ [[9, 10]]
 
+/-- all numbers of `words57` but one -/
+def others (i : ℕ) : List ℕ := (List.range 12).filter fun j => !Nat.beq j i
+
 /-- exchange `a` and `b` -/
 def swapW (w : List ℕ) : List ℕ := w.map fun g => bif Nat.beq g 0 then 1 else bif Nat.beq g 1 then 0 else g
 
-/-- the relations if the words `js` of `words57` and, for `b, a, c`, the words `is` of `words75` are powers of `abac` -/
-def crossR (js is : List ℕ) : List (List ℕ) :=
-  (wordsOf words57 js).flatMap tRel ++ ((wordsOf words75 is).flatMap (fun w => tRel (swapW w)) ++
-    (bif Nat.beq js.length 1 && Nat.beq is.length 1 then
-      [commW (words57.getD (js.getD 0 0) []) (swapW (words75.getD (is.getD 0 0) []))] else []))
+/-- the words `js` of `words57` and the words `is` of `words75`, the latter for `b, a, c` -/
+def allW (js is : List ℕ) : List (List ℕ) := wordsOf words57 js ++ (wordsOf words75 is).map swapW
+
+/-- the relations if all these words are powers of `abac` -/
+def crossR (js is : List ℕ) : List (List ℕ) := (allW js is).flatMap tRel ++ commsW (allW js is)
 
 section
 variable {G : Type u} [Group G] {a b c : G} {l m : ℕ}
@@ -45,10 +48,6 @@ lemma ev_swapW (w : List ℕ) : ev a b c (swapW w) = ev b a c w := by
     rw [swapW, List.map_cons, ev_cons, ev_cons, ← swapW, ih]
     congr 1
     rcases g with _ | _ | g <;> rfl
-
-lemma ev_commW (I : TheoremD.Invs a b c) (u v : List ℕ) :
-    ev a b c (commW u v) = ev a b c u * ev a b c v * (ev a b c u)⁻¹ * (ev a b c v)⁻¹ := by
-  rw [commW, ev_append, ev_append, ev_append, ev_rev I, ev_rev I]; simp only [mul_assoc]
 
 /-- several words hold -/
 def HoldsL (P : List (List ℕ)) (a b c : G) (js : List ℕ) : Prop := ∀ j ∈ js, Holds P a b c j
@@ -116,33 +115,28 @@ lemma turn_swap (I : TheoremD.Invs a b c) (h3 : (a * b) ^ 3 = 1) : turn b a c = 
   have := PathTheorem.braid_of_pow I h3
   simp only [turn, this]
 
-/-- the relations of two bad words -/
+lemma allW_spec (O : OkS a b c l m) {js is : List ℕ} (h : HoldsL words57 a b c js) (h' : HoldsL words75 b a c is) :
+    ∀ w ∈ allW js is, ev a b c w ∈ Subgroup.zpowers (turn a b c) := by
+  have e := turn_swap O.I O.h3
+  intro w hw
+  rcases List.mem_append.1 hw with hw | hw
+  · obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hw
+    obtain ⟨n, hn⟩ := h j hj
+    rw [hn]; exact Subgroup.zpow_mem_zpowers _ _
+  · obtain ⟨v, hv, rfl⟩ := List.mem_map.1 hw
+    obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hv
+    obtain ⟨n, hn⟩ := h' j hj
+    rw [ev_swapW, hn, e]; exact Subgroup.zpow_mem_zpowers _ _
+
+/-- the relations of the words hold -/
 lemma crossR_spec (O : OkS a b c l m) {js is : List ℕ} (h : HoldsL words57 a b c js) (h' : HoldsL words75 b a c is) :
     ∀ v ∈ crossR js is, ev a b c v = 1 := by
-  have I := O.I
-  have e := turn_swap I O.h3
-  have h1 : ∀ j ∈ is, ∃ n : ℤ, ev a b c (swapW (words75.getD j [])) = turn a b c ^ n := fun j hj => by
-    obtain ⟨n, hn⟩ := h' j hj
-    exact ⟨n, by rw [ev_swapW, hn, e]⟩
+  have hQ := allW_spec O h h'
   intro v hv
-  simp only [crossR, List.mem_append, List.mem_flatMap] at hv
-  have key : ∀ w, (∃ n : ℤ, ev a b c w = turn a b c ^ n) → ∀ v ∈ tRel w, ev a b c v = 1 := fun w ⟨n, hn⟩ =>
-    ev_mem_T I (Q := [w]) (fun u hu => by rw [List.mem_singleton.1 hu, hn]; exact Subgroup.zpow_mem_zpowers _ n) (by simp)
-  rcases hv with ⟨w, hw, hv⟩ | ⟨w, hw, hv⟩ | hv
-  · obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hw
-    exact key _ (h j hj) v hv
-  · obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hw
-    exact key _ (h1 j hj) v hv
-  · match js, is, hv with
-    | [j], [i], hv =>
-      simp only [List.length_singleton, Nat.beq_refl, Bool.and_self, _root_.cond_true, List.mem_singleton, List.getD_cons_zero] at hv
-      obtain ⟨n, hn⟩ := h j (by simp)
-      obtain ⟨n', hn'⟩ := h1 i (by simp)
-      rw [hv, ev_commW I, hn, hn', ← zpow_add, add_comm, zpow_add]; group
-    | [], _, hv => simp at hv
-    | _ :: _ :: _, _, hv => simp at hv
-    | [_], [], hv => simp at hv
-    | [_], _ :: _ :: _, hv => simp at hv
+  rcases List.mem_append.1 hv with hv | hv
+  · obtain ⟨w, hw, hv⟩ := List.mem_flatMap.1 hv
+    exact ev_mem_T O.I hQ hw v hv
+  · exact commsW_spec O.I hQ v hv
 end
 
 end OrderFiveSeven

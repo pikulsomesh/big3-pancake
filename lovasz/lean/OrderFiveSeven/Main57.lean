@@ -27,6 +27,17 @@ lemma noHex_spec {tg : ℕ → Bool → Bool → List ℕ} {Hs : List ℕ} (h : 
   rw [Bool.not_eq_true', List.any_eq_false] at h1
   exact h1 r hr (by simp)
 
+/-- pairs of words of a list -/
+def pairsL (P : List (List ℕ)) (ps : List (ℕ × ℕ)) : List (List (List ℕ)) :=
+  ps.map fun p => OrderFive.invRel (P.getD p.1 []) ++ OrderFive.invRel (P.getD p.2 [])
+/-- the pairs of good words that cannot both hold -/
+def goodP57 : List (ℕ × ℕ) := [(7, 8), (7, 9), (7, 10), (7, 11), (8, 9), (8, 10), (8, 11), (9, 10), (9, 11), (10, 11)]
+def goodP75 : List (ℕ × ℕ) := [(8, 9), (8, 10)]
+
+/-- the rest of the graph is connected, by steps and paths that pass the checks -/
+def Conn (l m : ℕ) (tg : ℕ → Bool → Bool → List ℕ) (Hs : List ℕ) (Q : List (List ℕ)) : Prop :=
+  ∃ Ls : List LinkD, (∀ K ∈ Ls, ∃ E cs, K.ok l m Q E cs = true) ∧ ∃ line S1 S2, stepsOk l m tg Hs Ls line S1 S2 = true
+
 variable {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {l m : ℕ} {χ : G →* ℤˣ}
 
 /-- **One side.** The numbers of the words of `P` that are powers of `abac` are in `Hs`. Either there is none, or the
@@ -36,8 +47,8 @@ theorem side (O : OkS a b c l m) (L : Loop a b c χ) (hgen : Subgroup.closure {a
     {P : List (List ℕ)} {tg : ℕ → Bool → Bool → List ℕ} (hP : TagsOk l m P tg)
     {T : Tab} {V E : ℕ} (hT : TabOk l m T V E) (hV : Bd m V E) (ho : ∃ cs, runL l m [] ordW cs = true)
     (hlt : TagsLt P.length tg) {Hs : List ℕ} (hH : ∀ r < P.length, Holds P a b c r → r ∈ Hs) (hx : noHex tg Hs = true)
-    (hc : Hs = [] ∨ ∃ Q : List (List ℕ), (∀ w ∈ Q, ev a b c w ∈ Subgroup.zpowers (turn a b c)) ∧ ∃ Ls : List LinkD,
-      (∀ K ∈ Ls, ∃ E cs, K.ok l m Q E cs = true) ∧ ∃ line S1 S2, stepsOk l m tg Hs Ls line S1 S2 = true) : HC a b c := by
+    (hc : Hs = [] ∨ ∃ Q : List (List ℕ), (∀ w ∈ Q, ev a b c w ∈ Subgroup.zpowers (turn a b c)) ∧
+      Conn l m tg Hs Q) : HC a b c := by
   classical
   by_contra hne
   replace hH : ∀ r, (∃ x u v, r + 2 ∈ tg x u v) → Holds P a b c r → r ∈ Hs := fun r ⟨x, u, v, h⟩ h1 =>

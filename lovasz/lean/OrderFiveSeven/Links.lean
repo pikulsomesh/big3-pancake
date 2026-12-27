@@ -101,6 +101,11 @@ def stepsOk (l m : ℕ) (tg : ℕ → Bool → Bool → List ℕ) (Hs : List ℕ
 /-- the relations for a word that is a power of `t` -/
 def tRel (w : List ℕ) : List (List ℕ) := invRel w ++ [commW w OrderFive.tw]
 
+/-- the commutators of the words of a list -/
+def commsW : List (List ℕ) → List (List ℕ)
+  | [] => []
+  | w :: ws => ws.map (commW w) ++ commsW ws
+
 /-- `v` for `v D` and `v a D` on the loop, the one with an even number of letters -/
 def evenW (w : List ℕ) : List ℕ := w ++ bif Nat.beq (Nat.mod w.length 2) 0 then [] else [0]
 /-- the points of a path between the exits -/
@@ -115,8 +120,8 @@ def zW (Q : List (List ℕ)) (z : List (ℕ × Bool × ℕ)) : List ℕ :=
   z.flatMap fun x : ℕ × Bool × ℕ => (List.replicate x.2.2 (bif x.2.1 then ((OrderFive.tw :: Q).getD x.1 []).reverse else (OrderFive.tw :: Q).getD x.1 [])).flatten
 
 noncomputable def LinkD.ok (l m : ℕ) (Q : List (List ℕ)) (L : LinkD) (E : ED) (cs : List CD) : Bool :=
-  E.ok l m (Q.flatMap tRel) (endW (midW L.s0 L.i0 1) L.ds ++ (dw L.e ++ ((midW L.s1 L.i1 1).reverse ++ (zW Q L.z).reverse))) &&
-    runL l m (Q.flatMap tRel) ((ptsW (midW L.s0 L.i0 1) L.ds).flatMap fun w => (List.range (2 * m)).map fun e => tRel (evenW (w ++ dw e))) cs
+  E.ok l m (Q.flatMap tRel ++ commsW Q) (endW (midW L.s0 L.i0 1) L.ds ++ (dw L.e ++ ((midW L.s1 L.i1 1).reverse ++ (zW Q L.z).reverse))) &&
+    runL l m (Q.flatMap tRel ++ commsW Q) ((ptsW (midW L.s0 L.i0 1) L.ds).flatMap fun w => (List.range (2 * m)).map fun e => tRel (evenW (w ++ dw e))) cs
 
 /-! ### The proof -/
 
@@ -148,6 +153,27 @@ lemma flat_spec (I : TheoremD.Invs a b c) {Q : List (List ℕ)} (hQ : ∀ w ∈ 
   intro v hv
   obtain ⟨w, hw, hv⟩ := List.mem_flatMap.1 hv
   exact ev_mem_T I hQ hw v hv
+
+lemma ev_commW (I : TheoremD.Invs a b c) (u v : List ℕ) :
+    ev a b c (commW u v) = ev a b c u * ev a b c v * (ev a b c u)⁻¹ * (ev a b c v)⁻¹ := by
+  rw [commW, ev_append, ev_append, ev_append, ev_rev I, ev_rev I]; simp only [mul_assoc]
+
+lemma commsW_spec (I : TheoremD.Invs a b c) {Q : List (List ℕ)} (hQ : ∀ w ∈ Q, ev a b c w ∈ T0) :
+    ∀ v ∈ commsW Q, ev a b c v = 1 := by
+  induction Q with
+  | nil => simp [commsW]
+  | cons w ws ih =>
+    intro v hv
+    rcases List.mem_append.1 hv with hv | hv
+    · obtain ⟨u, hu, rfl⟩ := List.mem_map.1 hv
+      obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.1 (hQ w (by simp))
+      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.1 (hQ u (by simp [hu]))
+      rw [ev_commW I, ← hn, ← hk, ← zpow_add, add_comm, zpow_add]; group
+    · exact ih (fun w hw => hQ w (by simp [hw])) v hv
+
+lemma link_rel (I : TheoremD.Invs a b c) {Q : List (List ℕ)} (hQ : ∀ w ∈ Q, ev a b c w ∈ T0) :
+    ∀ v ∈ Q.flatMap tRel ++ commsW Q, ev a b c v = 1 := fun v hv =>
+  (List.mem_append.1 hv).elim (flat_spec I hQ v) (commsW_spec I hQ v)
 
 lemma zW_mem (I : TheoremD.Invs a b c) {Q : List (List ℕ)} (hQ : ∀ w ∈ Q, ev a b c w ∈ T0) (z : List (ℕ × Bool × ℕ)) :
     ev a b c (zW Q z) ∈ T0 := by
@@ -547,7 +573,7 @@ lemma link_spec {Q : List (List ℕ)} (hQ : ∀ w ∈ Q, ev a b c w ∈ T0) (X :
   have I := O.I
   obtain ⟨E, cs, h⟩ := h
   rw [LinkD.ok, Bool.and_eq_true] at h
-  have hR := flat_spec I hQ
+  have hR := link_rel I hQ
   have h2 := elem_spec I.a2 I.b2 I.c2 (fun v hv => O.base hv) h.1 hR
   rw [ev_append, ev_append, ev_append, ev_rev I, ev_rev I, ← mul_assoc, ← mul_inv_rev, mul_inv_eq_one] at h2
   have hz := zW_mem I hQ L.z
