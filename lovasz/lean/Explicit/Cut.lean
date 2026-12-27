@@ -173,8 +173,8 @@ lemma translate {x : G} (hx : ∀ p : G ⧸ D, x • p ∈ Z ↔ p ∈ Z) {p : G
 
 end Mn
 
-namespace Sh
-variable (S : Sh cs a b c χ π R)
+namespace Ps
+variable (S : Ps cs a b c χ π)
 include S
 
 variable {Z B : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G))}
@@ -383,6 +383,17 @@ theorem cut_of (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m)
     rw [show C.card = 1 by omega] at this
     omega
   · exact hno C (by omega) e3 e2 (fun p hp => M.out hp) e1
+
+end Ps
+
+namespace Sh
+open Ps
+variable (S : Sh cs a b c χ π R)
+include S
+
+variable {Z B : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G))}
+  (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c (Subgroup.closure {b, c}))
+include hZ
 
 /-- **(Z2) holds** for every set that cuts a component. -/
 theorem cut (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))

@@ -62,6 +62,7 @@ lemma nb_mono {D : Subgroup G} {C C' : Finset (G ⧸ D)} (h : C ⊆ C') : nb a D
   card_le_card (filter_subset_filter _ h)
 
 namespace Sh
+open Ps
 variable (S : Sh cs a b c χ π R)
 include S
 

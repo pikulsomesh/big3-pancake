@@ -103,8 +103,8 @@ lemma six_dvd (T : Subgroup G) {Ω : Finset G} (h : ∀ g ∈ Ω, ∀ y ∈ T, g
   rw [this, card_pts]
   exact dvd_mul_right _ _
 
-namespace Sh
-variable (S : Sh cs a b c χ π R)
+namespace Ps
+variable (S : Ps cs a b c χ π)
 include S
 
 lemma cardT : Nat.card (Subgroup.closure {a, b} : Subgroup G) = 6 := by
@@ -121,7 +121,7 @@ lemma cardT : Nat.card (Subgroup.closure {a, b} : Subgroup G) = 6 := by
 /-- only the trivial power of `t` is in `⟨a, b⟩` -/
 lemma tT {n : ℤ} (h : turn a b c ^ n ∈ Subgroup.closure {a, b}) : turn a b c ^ n = 1 := by
   obtain ⟨y, hy, hy'⟩ := S.liftT h
-  obtain ⟨k, hk⟩ := S.pw 1 1 1 1 y n (Or.inl rfl) (Or.inl rfl) (one_mem _) (one_mem _) (Or.inl hy) (by simpa using hy')
+  obtain ⟨k, hk⟩ := S.pwT 1 1 1 1 y n (Or.inl rfl) (Or.inl rfl) (one_mem _) (one_mem _) hy (by simpa using hy')
   simp only [one_mul, inv_one, mul_one] at hk
   have h6 : y ^ 6 = 1 := by
     have ha : cs.simple 0 * cs.simple 0 = 1 := cs.simple_mul_simple_self 0
@@ -284,6 +284,6 @@ lemma E_ge : 2 * orderOf (turn a b c) ≤ Nat.card (loopGroup a b c) := by
     exact absurd this (by decide)
   · rw [hj, mul_comm 2]; exact Nat.mul_le_mul_left _ h
 
-end Sh
+end Ps
 
 end Tiling
