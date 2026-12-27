@@ -52,5 +52,8 @@ def cliques : List Nat := {[1 << 13 | sum(1 << i for i in c) for c in CL]}
 /-- 7 bits for each of the 91 paths with at most two steps: its colour, for each set of relations -/
 def colourTab : List Nat := [{", ".join(pack(colours(c), 7) for c in CL)}]
 
+/-- for each set and each `d < 10` the colours of the neighbour `d` and of the 8 paths through it, as bits -/
+def dMask : List (List Nat) := [{", ".join("[" + ", ".join(hex(sum(1 << i for i in {c[d], *c[11+8*d:19+8*d]})) for d in range(10)) + "]" for c in map(colours, CL))}]
+
 end OrderFive
 ''')
