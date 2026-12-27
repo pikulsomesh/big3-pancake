@@ -80,8 +80,9 @@ def regime(n,l,m,tmin,tmax,first,bad,tag):
         ok=g(n+(1-s)*n*k/2)
         B(ok,'L giant',k,float(s))
         for c in range(k0,k0+k):
-            loss=Fr(0)                       # delta(S+B+Y)>=r(2n+1-r), r=c-k<k0; same for B+Y if l+c-k<k0
-            for r in (c-k,l+c-k): loss+=max(0,ph-r*(2*n+1-r))*Fr(1,8) if 0<=r<k0 else 0
+            loss=Fr(0)                       # delta(S+B+Y)>=r(2n+1-r), r=c-k<k0; same for B+Y if r=l+c-k<k0
+            for r,w in ((c-k,1-tmin),(l+c-k,1+tmax)):   # weights (1-theta)(1-s)/8 and (1+theta)(1-s)/8
+                if 0<=r<k0: loss+=max(0,ph-r*(2*n+1-r))*w*(1-s)/8
             if c>=k: B(smallc(n,l,tmin,c,k,n,s) or g(n+(1-s)*n*k/2+loss),'L giant, c',k,c)
     B(g(n/(om/2)),'L giant k>n+1')
     for c in (k0,k0+1):
@@ -96,7 +97,7 @@ def regime(n,l,m,tmin,tmax,first,bad,tag):
                 if c>=4: B(smallc(n,l,tmin,c,4,2*om,Fr(0)),'PP c',c)
                 for k in range(3,c+1):
                     B(smallc(n,l,tmin,c,k,n,S[k]),'L c',c,k)
-                    if c>=k+2: B(smallc(n,l,tmin,c,k+2,om,Fr(0)),'PL c',c,k)
+                    if c>=k+2: B(smallc(n,l,tmin,c,k+2,om,Fr(0)),'PL c',c,k)   # share of Y2 not used
 def run(d,bad):
     n=Fr(d,2);ph,k0=phi(d)
     def B(ok,*w):

@@ -1,6 +1,6 @@
 # Merging a set of points: every degree d ≥ 8
 
-**Status.** Written proof with exact computer checks, by an AI session. Nobody has checked it yet, neither a second session nor a human. The conjecture for all groups remains open. Taken as given: the min-max formula
+**Status.** Written proof with exact computer checks, by an AI session. A second AI session re-derived sections 1 to 5 and recomputed the inequalities for d = 12 to 41 with its own program. It corrected one weight and one unclear case in section 3, and found no gap after that. No human has reviewed it. There is no Lean proof yet. The conjecture for all groups remains open. Taken as given: the min-max formula
 and normalisation of PROOF.md section 5; Lemma 1'' (EVEN.md); from FACE_SMALL.md: (1.1), (1.2), Lemma C with its consequence (C'), the partition form (2.1), and
 Theorem 1 (used only for 8 <= d < 12). Marks: **[P]** = finite inequality checked in exact fractions by `check_face_all.py` for d = 12..60. For d >= 40 one can also use Theorem 2.
 
@@ -94,11 +94,12 @@ inside, by 4nlm > (right side)². [P] below includes this. In all bounds with b 
   A + sx2 >= n(b−1) − (2ω−s)J and H + sx2 >= −n + nb − (1−θ)lb/2 − (2−s)J; or a mixture λA + (1−λ)(H with C replaced by κC), 0 <= λ, κ <= 1 [P, s = min s_k].
   b >= k0, c >= k0: (i) If x2 >= n/s then H + sx2 >= 0 (> 0 unless x2 = n/s, where the next line applies); otherwise [B], [SB] give G_X with X = n+(1−s)n/s = n/s. (ii) [B], [SB] with weight (1+s)/2 and [BY], [SBY] with
   (1−s)/2: x2 cancels, G_X with X = n + (1−s)nk/2. For every k (i) holds, or (ii) holds [P]. (ii) needs c−k >= k0. For c = k0..k0+k−1 either (5) suffices, H + sx2 >= −n + min(1−θ/2, s)·kD'/2 + (1−θ/2)(c−k)D'/2 + θlD'/2, or (ii) with
-  X increased by the sum of (φ−r(2n+1−r))/8 over r ∈ {c−k, l+c−k} with r < k0 [P]. c < k0: (5) [P]. (For k > n+2 s = ω/2 and (i) [P].)
+  X increased by (1−θ)(1−s)(φ−r(2n+1−r))/8 for r = c−k, and by (1+θ)(1−s)(φ−r(2n+1−r))/8 for r = l+c−k if this is < k0 [P: 1−θ at the least θ, 1+θ at θ = 1]. c < k0: (5) [P]. (For k > n+2 s = ω/2 and (i) [P].)
 - **j = 2, N even (b even >= 2), two pairs.** T <= J + 2b. b < k0 or b <= n−1: A − 2ω >= nb − ω(J+2b+2) > 0 [P]. Else c >= k0: half of [B] and [BP], P = both pairs (outside: l+c−4 >= k0 points): C+bl >= φ/2−2n, θ(φ/2−2n) − 2ω > 0 [P]. c < k0: (5) [P].
   (If only one of them is charged to Q, the value is larger.)
 - **j = 2, N even, a charged pair Y1 and a larger Y2.** t2 = t_Q(Y2) = x2(Y2)+x1. b < k0: mixture as above; prices per pair in B and per pair B–Y1 (x1 uses 1, x2(Y1) uses 2 of the 2b) [P]. b, c >= k0: [B]: C+bl+t2 >= φ/2−x2(Y1). Inner pairs of B∪Y1
-  (T + x2(Y1) − x2(Y2) of them at least): C+bl+t2 >= φ/2−2n+x2(Y1). Mean φ/2−n; H−ω+s t2 >= min(θ,s)(φ/2−n) − ω > 0 [P]. c < k0: (5) [P]. **No charged pair:** H + shares >= 0, > 0 as claimed. ∎
+  (T + x2(Y1) − x2(Y2) of them at least): C+bl+t2 >= φ/2−2n+x2(Y1). Mean φ/2−n; H−ω+s t2 >= min(θ,s)(φ/2−n) − ω > 0 [P]. c < k0: the units {w,w',y}, y ∈ Y1, lie in Q and are in neither C nor t2, so only the c−k−2 points outside Y1 and Y2 are used:
+  C >= (c−k−2)D'/2 and, by (5), θbl >= θ(lD'−C)/2, so H−ω >= −ω + (1−θ/2)(c−k−2)D'/2 + θlD'/2 > 0, without the share of Y2 [P]. **No charged pair:** H + shares >= 0, > 0 as claimed. ∎
 
 (Tested: `check_face_all_lp.py`, a separate program that treats each case as a linear program with floating numbers and takes the cuts for all four sets directly: 12,394 feasible random
 parameter sets in R0 and 7,126 in R1, smallest value 2.4. `check_face_all_account.py`: 371,788 blocks from real partitions, though few of them have θ < 1.)
