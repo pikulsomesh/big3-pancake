@@ -70,7 +70,7 @@ for (l, m, r, k), links in cases.items():
         K = f'⟨{lean(s0)}, {i0}, {ds}, {lean(s1)}, {i1}, {best[1]}, [' + ', '.join(f'({j}, {lean(e < 0)}, {abs(e)})' for j, e in enumerate(ex)) + ']⟩'
         th.append((K, f'⟨{A}, {n}, {S}⟩', cs))
     line, S1, S2 = steps(l, m, r, links)
-    s = f'''import OrderFiveSeven.Main57
+    s = f'''import OrderFiveSeven.OneSide
 import OrderFiveSeven.Both
 
 /-! The points outside the loop are connected, |ac| = {l}, |bc| = {m}, if the word number {r} holds{f' and the word number {k} of words75 for `b, a, c`' if k != '-' else ''}.

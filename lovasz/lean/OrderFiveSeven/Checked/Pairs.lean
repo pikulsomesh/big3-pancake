@@ -1,4 +1,4 @@
-import OrderFiveSeven.Main57
+import OrderFiveSeven.OneSide
 import OrderFiveSeven.Both
 
 /-! Two good words are not both powers of `abac`, and `|abac| > 2`. Written by `certificates/both.py`. -/

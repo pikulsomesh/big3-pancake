@@ -1,4 +1,4 @@
-import OrderFiveSeven.Main57
+import OrderFiveSeven.OneSide
 import OrderFiveSeven.Both
 
 /-! The points outside the loop are connected, |ac| = 7, |bc| = 5, if the word number 8 holds.

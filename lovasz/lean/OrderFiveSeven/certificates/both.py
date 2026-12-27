@@ -31,7 +31,7 @@ T = 'abac'
 out('Pairs', 'Two good words are not both powers of `abac`, and `|abac| > 2`.', [
     ('ord57_ok', 'runL 5 7 [] ordW', 5, 7, [[T], [T + T]]), ('ord75_ok', 'runL 7 5 [] ordW', 7, 5, [[T], [T + T]]),
     ('pairs57_ok', 'runL 5 7 [] (pairsL words57 goodP57)', 5, 7, [inv(W57[i]) + inv(W57[j]) for i, j in PAIRS57]),
-    ('pairs75_ok', 'runL 7 5 [] (pairsL words75 goodP75)', 7, 5, [inv(W75[i]) + inv(W75[j]) for i, j in PAIRS75])], 'Main57\nimport OrderFiveSeven.Both')
+    ('pairs75_ok', 'runL 7 5 [] (pairsL words75 goodP75)', 7, 5, [inv(W75[i]) + inv(W75[j]) for i, j in PAIRS75])], 'OneSide\nimport OrderFiveSeven.Both')
 out('Swap', '`a` and `b` can be exchanged if a bad word holds.',
     [(f'swap57_{i}', f'runL 5 7 ((wordsOf words57 [{i}]).flatMap OrderFive.invRel) ((listU 5).map fun w => [w])', 5, 7, [inv(W57[i]) + [w] for w in listU(5)])
      for i in range(7)] +

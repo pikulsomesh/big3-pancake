@@ -1,4 +1,4 @@
-import OrderFiveSeven.Main57
+import OrderFiveSeven.OneSide
 import OrderFiveSeven.Group29
 import OrderFiveSeven.Checked.Short57
 import OrderFiveSeven.Checked.Short75
