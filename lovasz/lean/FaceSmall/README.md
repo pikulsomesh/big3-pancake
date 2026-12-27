@@ -45,4 +45,4 @@ It follows section 3 of `FACE_SMALL.md`, with some changes.
 
 Lean 4.35.0, mathlib commit `56a005855`, compiled by calling `lean` directly, not with `lake`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the files.
 
-Not in Lean: the computer tests of the written pages, and the conjecture in section 7 of `FACE_SMALL.md`, which is unproved.
+Not in Lean: the computer tests of the written pages. The conjecture in section 7 of `FACE_SMALL.md` is proved for |Z| ≥ 4 in [`FaceAll`](../FaceAll/README.md), which uses this folder for d < 12.

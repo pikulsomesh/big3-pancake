@@ -1,8 +1,10 @@
-# Merging any even set of points, in Lean
+# Merging any set of points, in Lean
 
-This is Theorem 2 of [`FACE_SMALL.md`](../../FACE_SMALL.md) with its Hamilton cycle. It contains Theorem 1 and Corollaries 2 and 3 of [`FACE_ANY.md`](../../FACE_ANY.md) and Theorem M⁺ of [`FACE_DENSE.md`](../../FACE_DENSE.md), all with d ≥ 40. Nothing published is assumed. A second AI session rebuilt the files, checked the statements against the written theorems and found no gap. It re-derived the account of the parts and the end by hand, and read the block cases only in Lean. No human has reviewed the statements or the proof.
+This folder has the count behind Theorem A of [`FACE_ALL.md`](../../FACE_ALL.md) for every degree d ≥ 12, and Theorem 2 of [`FACE_SMALL.md`](../../FACE_SMALL.md) (d ≥ 40) with its Hamilton cycle. The latter contains Theorem 1 and Corollaries 2 and 3 of [`FACE_ANY.md`](../../FACE_ANY.md) and Theorem M⁺ of [`FACE_DENSE.md`](../../FACE_DENSE.md). Nothing published is assumed. The Hamilton cycles for all degrees are in [`FaceAll`](../FaceAll/README.md).
 
-Theorem 1 of `FACE_SMALL.md` (8 ≤ d < 40 with a condition) and Corollary 4 of `FACE_ANY.md` (a face that visits points several times) are in [`FaceSmall`](../FaceSmall/README.md).
+A second AI session rebuilt an earlier version, for d ≥ 40 only, checked its statements and found no gap. The statements for d ≥ 40 are unchanged. The count has since been replaced by the one below, which no second reader has checked. No human has reviewed the statements or the proof.
+
+Theorem 1 of `FACE_SMALL.md` (d ≥ 8 with a condition) and Corollary 4 of `FACE_ANY.md` (a face that visits points several times) are in [`FaceSmall`](../FaceSmall/README.md).
 
 ## The statements
 
@@ -25,37 +27,46 @@ The other theorems use the number d of neighbours of a point, that is, the numbe
 |---|---|
 | `hamilton_cycle_of_face` (`Main.lean`) | (ab)³ = 1, d ≥ 40, \|ac\| even and at most d/2, and only the power 1 of ac lies in D (so the face ⟨a, c⟩ visits \|ac\| different points): Hamilton cycle. D ∩ aDa may be large |
 | `hamilton_cycle_of_short_word` (`Main.lean`) | (ab)³ = 1, d ≥ 40, and a·x₁⋯a·x_r = 1 with xᵢ ∈ {b, c}, r even, 4 ≤ r ≤ d/2, that visits r different points: Hamilton cycle. This is the stronger form of part 2 of the Corollary of Theorem H in [`EVEN.md`](../../EVEN.md) that `FACE_ANY.md` names |
+| `forest_all` (`Group.lean`) | d ≥ 12, and any set Z with 4 ≤ \|Z\| ≤ d/2 whose size has the parity of the number v of points: some (v − \|Z\|)/2 triples join all points once Z is merged. For d ≥ 40 also \|Z\| = 2 and 3 |
 | `forest` (`Group.lean`) | d ≥ 40, an even number v of points, and any even set Z with 2 ≤ \|Z\| ≤ d/2: some (v − \|Z\|)/2 triples join all points once Z is merged. By their number they form a forest and none is blocked: a blocked triple would join at most two components |
 | `not_separated` (`Group.lean`) | Lemma B of `FACE_SMALL.md`, Proposition 5 of `FACE_ANY.md`: removing fewer than d points leaves the others connected. From `Tutte/Connectivity.lean` |
 
 ## The proof
 
-The count is different from both written ones. There is no separate treatment of large parts, and no computer check of inequalities is used.
+The count is different from the written ones. There is no separate treatment of large parts, no case distinction by d, and no computer check of inequalities.
 
-**Setting.** Put n = d/2, and give the triples a weight, so that every point has n and two points have at most 1 in common. Triples with two points in Z are *blocked*. For w outside Z let bl(w) be the weight of the blocked triples at w. Then bl(w) ≤ n/2, and Σ bl = p ≤ n(n − 1)/2. If the forest is missing, Lovász's formula gives a normal form ([`Order4/Forest.lean`](../Order4/Forest.lean)): a partition of the points in which Z lies in one part Y₀, and blocks (sets of parts), two of which share at most one part, such that every triple with two or more parts lies in a block and
+**Setting.** Put n = d/2 ≥ 6, l = |Z|, and give the triples a weight, so that every point has n and two points have at most 1 in common. Triples with two points in Z are *blocked*. For w outside Z let bl(w) be the weight of the blocked triples at w. Then bl(w) ≤ n/2, and Σ bl = p ≤ l(l − 1)/2. If the forest is missing, Lovász's formula gives a normal form ([`Order4/Forest.lean`](../Order4/Forest.lean)): a partition of the points in which Z lies in one part Y₀, and blocks (sets of parts), two of which share at most one part, such that every triple with two or more parts lies in a block and
 
 Σ_Y (|Y| − 2) + Σ_Q wt(Q) + 4 ≤ |Z|, where wt(Q) = N − 1 for an odd number N of parts and N − 2 for an even one.
 
-Only blocks with N ≥ 3 matter. *Singles* are the parts of one point other than Y₀.
+Only blocks with N ≥ 3 matter. *Singles* are the parts of one point other than Y₀. The one weight of the proof is
 
-**The parts** (`Parts.lean`, `Account.lean`). An unblocked triple with two points in one part and one in another is paid for by the first part: 1, and 2 if both points are in Y₀ and outside Z. A single w that is in no block needs bl(w) more. It gets it in equal shares from its triples that avoid Z. These weigh at least bl(w), because w has at most n neighbours in Z. But we let it lack the fraction η = 3/(n − 1) of this. Then:
+**θ = 15/(4(n − 1)).** It is small enough that θp ≤ 15n/8 < 2n, and large enough for all other steps.
+
+**The parts** (`Parts.lean`, `Account.lean`). An unblocked triple with two points in one part and one in another is paid for by the first part: 1, and 2 if both points are in Y₀ and outside Z. A single w that is in no block needs bl(w) more. It gets (1 − θ)·bl(w) in equal shares from its triples that avoid Z, which weigh at least bl(w), and Y₀ pays the rest. Then:
 
 - Y₀ keeps 2n and gives each block the weight τ_Q of its three-part triples with a point in Y₀ outside Z.
-- A part of two points lacks at most 2, and nothing if it is in no block.
-- A part of k ≥ 3 points can give s_k times its three-part triples to their blocks, s₃ = 1/4, s₄ = 2/5, s_k = 1/2 for k ≥ 5. For k ≥ 5 and k ≤ n this is the inequality (k − n)((n − 4)k − 4(n − 1)) ≤ 0. For k > n it uses instead that the free singles together ask for at most p ≤ n(n − 1)/2. This is where η is needed.
+- A part of two points lacks at most 2 − θ, and nothing if it is in no block.
+- A part of k ≥ 3 points can give s_k times its three-part triples to their blocks, with s₃ = 1/6, s₄ = 1/3, s₅ = 4/9 and s_k = 1/2 for k ≥ 6. For k > n this uses that the free singles together ask for at most p.
 - A single in β ≥ 1 blocks gives each of them the weight of its unblocked triples outside the block, and has (β − 1)·bl(w) left.
 
-The value of a block is val(Q) = n·wt(Q) + τ_Q + what its parts give it, minus n for each single and minus 2 for each part of two points.
+The value of a block is val(Q) = n·wt(Q) + τ_Q + what its parts give it, minus n for each single and minus 2 − θ for each part of two points. Y₀ may add θ·bl(B) to it, where B is the set of singles of Q. The result is `main_out`: if 𝓡 is a set of blocks and val(Q) + θ·bl(B_Q) ≥ 0 for all other blocks, then
 
-The result is `main_ineq`: 2n + Σ_Q val(Q) + Σ (β − 1)·bl(w) ≤ η·Σ bl(w), the last sum over the singles in no block.
+2n + Σ_{Q ∈ 𝓡} val(Q) ≤ θ·P, where P is the sum of bl(w) over the singles in no block of 𝓡.
 
-**The blocks** (`Blocks.lean`, `Rows.lean`, `Special.lean`). Let B be the set of singles of Q, b = |B|, and c the number of points outside B and Z.
+**The cut bounds** (`Low.lean`). If W and its complement have at least d/3 points, the triples that cross weigh at least (4n² + 3n)/9. This is a little more than the bound 4n²/9 of `EVEN.md` and has the same proof (`cut_more`). Let W be a large set outside Z, and x the weight of the unblocked triples that leave W. The bound for W gives a lower bound for x + bl(W), and the bound for W ∪ Z one for x − bl(W) + nl − p, where p ≥ bl(W). The mean of the two with weights (2 + θ)/3 and (1 − θ)/3 bounds x + θ·bl(W) from below (`low`). The number of points outside W ∪ Z may also be a little below d/3. Then the degree bound replaces the cut bound. `Low.t2` to `Low.t5` are the inequalities in n that are needed, for all rational n ≥ 6 (`t4'` also uses that 2n is an integer).
 
-- If Y₀ ∉ Q, then val(Q) ≥ 0, with two exceptions: Q is four singles, or b ≥ d/3 and c ≤ 4. For b < d/3 this comes from counting pairs, for b ≥ d/3 and c small from the neighbours of the c points, and otherwise from the bound for large cuts, used for W and for W ∪ Z, where W is B, or B with some of the larger parts of Q added (`cut_free`).
-- If Y₀ ∈ Q and val(Q) < 0, then b ≥ d/3 and F(B) ≤ 2n + 2, and either val(Q) ≥ −2, or val(Q) ≥ F(B) − n, where F(B) is the weight of the triples that join B to other points outside Z (`rowS`).
-- All blocks of four singles together, with what their singles have left, and the free singles lack at most η·p ≤ 3n/2 (`D_pp`). If each of these blocks with val(Q) < 0 has at least 3 (or 2) singles in a set R that contains the free singles, they lack at most 2|R| (or 3|R|) (`D_few`).
+**The blocks** (`Blocks.lean`, `Rows.lean`, `Special.lean`). Let b = |B|, and c the number of points outside B and Z.
 
-**The end** (`Count.lean`). If a block without Y₀ has b ≥ d/3 and c ≤ 4, everything else lacks at most 2c and the total is less than 2n (`no_large`). Otherwise only the blocks of four singles, which are counted as above, and blocks with Y₀ can have val(Q) < 0. For the blocks with Y₀ the sets B are disjoint, so the cut bound with F(B) ≤ 2n + 2 allows at most two of them. If at most one of the two lacks more than 2, there is a contradiction from the degrees of the remaining points if they are fewer than d/3, and else from the cut bounds for its B and for the remaining points, with ζ + 2p ≤ 2n², where ζ is the number of pairs of neighbours with one point in Z and one outside. If both do, F(B₁) + F(B₂) ≤ 3|R|, where R is the set of remaining points. This is impossible by the degrees or by the cut bound, unless R is empty. Then no triple joins B₁ and B₂, against `not_separated`.
+- If Y₀ ∉ Q, and b < d/3 or c ≥ d/3 − 1, then val(Q) + θ·bl(B) ≥ 0 (`row`). For b < d/3 this comes from counting pairs. The bounds are concave in b, so only b = 2, 3 or 4 and b = d/3 matter. For b ≥ d/3 it comes from the cut bounds for W = B, or B with the parts of 2, 3 or 4 points of Q added.
+- If Y₀ ∈ Q and val(Q) + θ·bl(B) < 0, then b ≥ d/3 (`rowS`), and either Q has only singles besides Y₀ and val(Q) ≥ F(B) − n, where F(B) is the weight of the triples that join B to other points outside Z, or Q also has one pair and val(Q) ≥ θ − 2. In both cases there is a cut bound.
+
+**The end** (`Count.lean`). First, no block without Y₀ has b ≥ d/3 and c < d/3 − 1 (`no_large`). Every other block would have few singles, so `main_out` for 𝓡 = {Q} leaves only the few singles outside Q to be paid, and the neighbours of the c points give a contradiction. So `main_out` applies to the set 𝓡 of blocks with Y₀ and val(Q) + θ·bl(B) < 0. Their points outside Y₀ are disjoint sets, and disjoint from the singles that count for P. Let ζ(A) be the number of pairs of neighbours with one point in A and one in Z. Then Σ ζ + 2p ≤ 2n² over disjoint sets, and 2P ≤ ζ of the singles that count for P.
+
+- No such block: 2n ≤ θP is false.
+- Three or more, or two of which one has a pair: the cut bounds and `main_out` contradict each other.
+- One: the same, or the degrees of the remaining points if they are fewer than d/3.
+- Two blocks of singles B₁, B₂: F(B₁) + F(B₂) ≤ θP. If some points remain, this contradicts the degrees or the cut bounds. If none remain, P = 0 and no triple joins B₁ and B₂, against `not_separated`.
 
 **The cycle** (`Group.lean`, `Main.lean`). Switching the face ⟨a, c⟩ joins the cycles around its points into one, as in [`PathTheorem/CyclesA.lean`](../PathTheorem/CyclesA.lean), and the forest adds the others. If the number of points is odd, `PathTheorem` gives the cycle.
 
