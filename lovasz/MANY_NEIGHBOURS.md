@@ -39,4 +39,4 @@ So the Theorem applies for p > 2·10¹⁸ + 1. In small cases (p = 11, 19, 23, 3
 ## 4. What is left for D ∩ aDa = 1 and |bc| odd and large
 
 - Groups with 3-chains in which two points on a common hexagon have many common neighbours: settled for |bc| ≥ 10⁸³⁶ in [DENSE.md](DENSE.md), open below that.
-- Groups without 3- and 4-chains whose size is enormous against |bc|: m < 20,000 (log v / log m + 1), see [ODD_ORDERS.md](ODD_ORDERS.md).
+- Groups without 3- and 4-chains: settled for |bc| ≥ 10⁶ in [NO_CHAIN_LARGE.md](NO_CHAIN_LARGE.md).

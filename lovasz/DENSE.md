@@ -12,7 +12,7 @@ There is no condition on common neighbours, on parity or on the size of G. Toget
 
 > **Corollary.** Let D ∩ aDa = 1, m ≥ 10⁸³⁶ and m ≥ 20,000 (log v / log m + 1). Then X has a Hamilton cycle.
 
-So for D ∩ aDa = 1 and m ≥ 10⁸³⁶ a counterexample would need |bc| odd, no 3- or 4-chain, and a group whose size is exponential in m.
+[NO_CHAIN_LARGE.md](NO_CHAIN_LARGE.md) removes the second condition, so for D ∩ aDa = 1 the bound m ≥ 10⁸³⁶ is enough.
 
 The first step has a much better constant. Let λ be the largest number of common neighbours of two points on a common hexagon.
 
@@ -38,7 +38,6 @@ At most one of the three points of the chain is in Z′, as they lie on common h
 
 ## 3. What is left for D ∩ aDa = 1
 
-- |bc| odd, no 3- or 4-chain, and m < 20,000 (log v / log m + 1).
 - |bc| below the bounds.
 
-For D ∩ aDa ≠ 1 see [ODD_OVERLAP.md](ODD_OVERLAP.md).
+For D ∩ aDa ≠ 1 see [ODD_DEGREE.md](ODD_DEGREE.md) and [OVERLAP_LARGE.md](OVERLAP_LARGE.md).
