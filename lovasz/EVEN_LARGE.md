@@ -55,7 +55,7 @@ Lean: `EvenAll.hamilton_cycle_of_bcb` (Theorem 3), `EvenAll.hamilton_cycle_of_c_
 
 The two numbers are equal (by hand, not in Lean). u is even, u = 2μ, since (bc)ⁿ ∈ ⟨(ac)²⟩, and λμ ≡ 1 mod κ. So λ − 2 ≡ λ(1 − u) mod κ with λ invertible, and g = gcd(κ, u − 1). Theorem 4 is the case g = 1 with a better bound.
 
-So for d ≥ 192 the case r ≡ c is open only when g > d/32 − 5; then |K₀| ≥ κ ≥ g > m′/32 − 5 (here d = m′). Switching r odd of the faces between D and aD gives gcd(κ, u − r) cycles (by hand, not in Lean), which may close part of this.
+Theorem 2 of [EVEN_CASES.md](EVEN_CASES.md) settles r ≡ c for d ≥ 40 without any condition on g. Switching r odd of the faces between D and aD gives gcd(κ, u − r) cycles (by hand, not in Lean).
 
 ## 5. Computed
 
