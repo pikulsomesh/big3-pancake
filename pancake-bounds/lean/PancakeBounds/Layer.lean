@@ -87,7 +87,7 @@ theorem starts_of_rest {G : Links α} {rw : ρ → Row α} {D : ρ → List (Sta
 
 open Classical in
 /-- **From one layer to an earlier one.** -/
-theorem layer {G : Links α} {rw : ρ → Row α} {D : ρ → List (Stack α)} (h : RowSys G rw D) (hG : Matching G)
+theorem layer {G : Links α} {rw : ρ → Row α} {D : ρ → List (Stack α)} (h : RowSys G rw D) (hG : LinkMatching G)
     {r t N a H : ℕ} {β : Fin r → List (Cut (Fin t))} (hβ : ∀ i, OfType β (rw i) (D i)) (F : Finset (Stack α))
     (e b : ℕ) (hea : e + a ≤ Fintype.card ρ)
     (Φ : Finset ρ → (Fin a → ρ) → List (Option (Fin a × Fin r)) → Stack α → Stack α)

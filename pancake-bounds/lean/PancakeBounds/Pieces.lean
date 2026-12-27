@@ -14,7 +14,7 @@ open Pancake.Rows
 
 variable {α π : Type}
 
-structure Blocks (G : Links α) (B : π → Stack α) : Prop where
+structure PieceSplit (G : Links α) (B : π → Stack α) : Prop where
   /-- every pancake lies in exactly one block, once -/
   nodup : ∀ p, ((B p).map Prod.fst).Nodup
   disj : ∀ p q a, a ∈ (B p).map Prod.fst → a ∈ (B q).map Prod.fst → p = q
@@ -26,11 +26,11 @@ structure Blocks (G : Links α) (B : π → Stack α) : Prop where
   bot : ∀ p, ∀ x ∈ (B p).getLast?, ∀ l ∈ G, lower x ∉ l
   inside : ∀ l ∈ G, ∃ p, l ∈ links (B p)
 
-theorem links_append_left {S : Stack α} (T : Stack α) {l : Sym2 (End α)} (h : l ∈ links S) :
+theorem b_links_append_left {S : Stack α} (T : Stack α) {l : Sym2 (End α)} (h : l ∈ links S) :
     l ∈ links (S ++ T) := by
   obtain ⟨e, f, rfl, A, x, y, B, rfl, h⟩ := h
   exact ⟨e, f, rfl, A, x, y, B ++ T, by simp, h⟩
-theorem links_append_right (S : Stack α) {T : Stack α} {l : Sym2 (End α)} (h : l ∈ links T) :
+theorem b_links_append_right (S : Stack α) {T : Stack α} {l : Sym2 (End α)} (h : l ∈ links T) :
     l ∈ links (S ++ T) := by
   obtain ⟨e, f, rfl, A, x, y, B, rfl, h⟩ := h
   exact ⟨e, f, rfl, S ++ A, x, y, B, by simp, h⟩
@@ -91,7 +91,7 @@ theorem bot_free {T S : Stack α} {y : End α} (hn : (T.map Prod.fst).Nodup) (h2
   refine top_free (T := rv T) (S := rv S) ?_ (by rw [h2]; simp [rv, lower]) (links_rv hl)
   rw [rv_fst]; exact List.nodup_reverse.2 hn
 
-theorem links_append {S T : Stack α} {l : Sym2 (End α)} (h : l ∈ links (S ++ T)) :
+theorem b_links_append {S T : Stack α} {l : Sym2 (End α)} (h : l ∈ links (S ++ T)) :
     l ∈ links S ∨ l ∈ links T ∨ ∃ x ∈ S.getLast?, ∃ y ∈ T.head?, l = s(lower x, y) := by
   obtain ⟨e, f, rfl, A, x, y, B, h1, h2⟩ := h
   rcases List.append_eq_append_iff.1 h1 with ⟨M, h3, h4⟩ | ⟨M, h3, h4⟩
@@ -108,10 +108,10 @@ theorem links_append {S T : Stack α} {l : Sym2 (End α)} (h : l ∈ links (S ++
       simp only [List.cons_append, List.cons.injEq] at h4
       exact Or.inl ⟨e, f, rfl, A, x, y, M, by rw [h3, h4.1, h4.2.1], h2⟩
 
-namespace Blocks
+namespace PieceSplit
 variable {G : Links α} {B : π → Stack α}
 
-theorem flat_nodup (h : Blocks G B) {W : Stack π} (hW : (W.map Prod.fst).Nodup) :
+theorem flat_nodup (h : PieceSplit G B) {W : Stack π} (hW : (W.map Prod.fst).Nodup) :
     ((flat B W).map Prod.fst).Nodup := by
   induction W with
   | nil => simp [flat]
@@ -124,21 +124,21 @@ theorem flat_nodup (h : Blocks G B) {W : Stack π} (hW : (W.map Prod.fst).Nodup)
     have := h.disj _ _ a ((sgn_fst _ _).mem_iff.1 h1) h3
     exact hW.1 (List.mem_map.2 ⟨v, hv, this.symm⟩)
 
-theorem flat_full (h : Blocks G B) {W : Stack π} (hW : Full W) : Full (flat B W) := by
+theorem flat_full (h : PieceSplit G B) {W : Stack π} (hW : Full W) : Full (flat B W) := by
   refine ⟨h.flat_nodup hW.1, fun a => ?_⟩
   obtain ⟨p, hp⟩ := h.cover a
   obtain ⟨w, hw, rfl⟩ := List.mem_map.1 (hW.2 p)
   exact mem_flat.2 ⟨w, hw, hp⟩
 
-theorem flat_realizes (h : Blocks G B) {W : Stack π} (hW : Full W) : Realizes (flat B W) G := by
+theorem flat_realizes (h : PieceSplit G B) {W : Stack π} (hW : Full W) : Realizes (flat B W) G := by
   intro l hl
   obtain ⟨p, hp⟩ := h.inside l hl
   obtain ⟨w, hw, rfl⟩ := List.mem_map.1 (hW.2 p)
   obtain ⟨U, V, rfl⟩ := List.append_of_mem hw
   rw [flat_append, flat_cons]
-  exact links_append_right _ (links_append_left _ (links_sgn hp _))
+  exact b_links_append_right _ (b_links_append_left _ (links_sgn hp _))
 
-theorem flat_inj (h : Blocks G B) : ∀ {V W : Stack π}, flat B V = flat B W → V = W
+theorem flat_inj (h : PieceSplit G B) : ∀ {V W : Stack π}, flat B V = flat B W → V = W
   | [], [], _ => rfl
   | [], w :: W, e => by
     have : sgn w.2 (B w.1) = [] := (List.append_eq_nil_iff.1 e.symm).1
@@ -186,7 +186,7 @@ theorem flat_inj (h : Blocks G B) : ∀ {V W : Stack π}, flat B V = flat B W �
     subst hst
     rw [h.flat_inj (List.append_cancel_left e)]
 
-theorem sgn_chain (h : Blocks G B) (p : π) (s : Bool) :
+theorem sgn_chain (h : PieceSplit G B) (p : π) (s : Bool) :
     (sgn s (B p)).IsChain fun x y => s(lower x, y) ∈ G := by
   cases s
   · have := h.chain p
@@ -243,7 +243,7 @@ theorem follow {T : Stack α} (hT : (T.map Prod.fst).Nodup) (hG : Realizes T G) 
       exact ⟨S', by rw [h3]; rfl⟩
 
 /-- an end that is in no link is an outer end of its block -/
-theorem free_end (h : Blocks G B) (y : End α) (hy : ∀ l ∈ G, y ∉ l) :
+theorem free_end (h : PieceSplit G B) (y : End α) (hy : ∀ l ∈ G, y ∉ l) :
     ∃ p s C, sgn s (B p) = y :: C := by
   obtain ⟨p, hp⟩ := h.cover y.1
   obtain ⟨x, hx, hxy⟩ := List.mem_map.1 hp
@@ -275,7 +275,7 @@ theorem free_end (h : Blocks G B) (y : End α) (hy : ∀ l ∈ G, y ∉ l) :
         exact this.1
       exact absurd (hs ▸ Sym2.mem_mk_left _ _) (hy _ this)
 
-theorem sgn_bot (h : Blocks G B) (p : π) (s : Bool) : ∀ x ∈ (sgn s (B p)).getLast?, ∀ l ∈ G, lower x ∉ l := by
+theorem sgn_bot (h : PieceSplit G B) (p : π) (s : Bool) : ∀ x ∈ (sgn s (B p)).getLast?, ∀ l ∈ G, lower x ∉ l := by
   cases s
   · intro x hx
     simp only [sgn, Bool.false_eq_true, ite_false, rv, List.getLast?_reverse, List.head?_map, Option.mem_def,
@@ -286,7 +286,7 @@ theorem sgn_bot (h : Blocks G B) (p : π) (s : Bool) : ∀ x ∈ (sgn s (B p)).g
   · exact h.bot p
 
 /-- **Every stack that realizes `G` is a signed order of the blocks.** -/
-theorem exists_order (h : Blocks G B) {T : Stack α} (hT : Full T) (hG : Realizes T G) :
+theorem exists_order (h : PieceSplit G B) {T : Stack α} (hT : Full T) (hG : Realizes T G) :
     ∃ W : Stack π, Full W ∧ T = flat B W := by
   have key : ∀ (m : ℕ) (W : Stack π) (S : Stack α), S.length ≤ m → T = flat B W ++ S → ∃ W', T = flat B W' := by
     intro m
@@ -352,11 +352,11 @@ theorem exists_order (h : Blocks G B) {T : Stack α} (hT : Full T) (hG : Realize
     obtain ⟨w, hw, h4⟩ := mem_flat.1 this
     exact List.mem_map.2 ⟨w, hw, h.disj _ _ _ h4 h3⟩
 
-end Blocks
+end PieceSplit
 
 /-- **Cutting a stack into blocks.** -/
-theorem exists_blocks {G : Links α} {T : Stack α} (hT : Full T) (hG : Realizes T G) :
-    ∃ (m : ℕ) (B : Fin m → Stack α), Blocks G B ∧ T = flat B ((List.finRange m).map fun i => (i, true)) := by
+theorem exists_pieceSplit {G : Links α} {T : Stack α} (hT : Full T) (hG : Realizes T G) :
+    ∃ (m : ℕ) (B : Fin m → Stack α), PieceSplit G B ∧ T = flat B ((List.finRange m).map fun i => (i, true)) := by
   classical
   let r : End α → End α → Bool := fun x y => decide (s(lower x, y) ∈ G)
   let L := T.splitBy r
@@ -468,7 +468,7 @@ theorem exists_blocks {G : Links α} {T : Stack α} (hT : Full T) (hG : Realizes
       | nil => rintro U _ ⟨e, f, _, A, x, y, B, h, _⟩; simp at h
       | cons C V ih =>
         intro U e h
-        rcases links_append (S := C) (T := V.flatten) (by simpa using h) with h | h | ⟨x, hx, y, _, rfl⟩
+        rcases b_links_append (S := C) (T := V.flatten) (by simpa using h) with h | h | ⟨x, hx, y, _, rfl⟩
         · exact ⟨C, by simp, h⟩
         · obtain ⟨D, hD, h⟩ := ih (U ++ [C]) (by rw [e]; simp) h
           exact ⟨D, by simp [hD], h⟩
@@ -499,9 +499,9 @@ theorem mem_lk {l : Sym2 (End α)} : ∀ {T : Stack α}, l ∈ lk T ↔ l ∈ li
     constructor
     · rintro (rfl | h)
       · exact ⟨_, _, rfl, [], x, y, T, rfl, Or.inl ⟨rfl, rfl⟩⟩
-      · exact links_append_right [x] h
+      · exact b_links_append_right [x] h
     · intro h
-      rcases links_append (S := [x]) (T := y :: T) h with h | h | ⟨u, hu, v, hv, rfl⟩
+      rcases b_links_append (S := [x]) (T := y :: T) h with h | h | ⟨u, hu, v, hv, rfl⟩
       · exact absurd h links_single
       · exact Or.inr h
       · simp at hu hv; left; rw [hu, hv]
@@ -524,7 +524,7 @@ theorem lk_nodup : ∀ {T : Stack α}, (T.map Prod.fst).Nodup → (lk T).Nodup
     rw [List.map_cons, List.nodup_cons] at h
     exact h.1 (by simpa [lower] using this)
 
-theorem Blocks.card [Fintype α] [Fintype π] {G : Links α} {B : π → Stack α} (h : Blocks G B) :
+theorem PieceSplit.card [Fintype α] [Fintype π] {G : Links α} {B : π → Stack α} (h : PieceSplit G B) :
     Fintype.card π + G.ncard = Fintype.card α := by
   classical
   have h1 : G = ((Finset.univ : Finset π).biUnion fun p => (lk (B p)).toFinset : Finset _) := by

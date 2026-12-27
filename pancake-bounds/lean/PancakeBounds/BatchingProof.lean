@@ -147,7 +147,7 @@ theorem patterns : ∀ (L : List Pat), (∀ p ∈ L, p.Ok) → ∀ (ε : ℚ), 0
     let E : Finset ρ := {i | HasPat p (rw i) (Dp i)}
     have hE : ∀ i, i ∈ E ↔ HasPat p (rw i) (Dp i) := fun i => by simp [E]
     choose τ hτ1 hτ2 using hpat
-    have hG : Matching G := by obtain ⟨T, hT, hTG⟩ := hreal; exact hTG.matching hT.1
+    have hG : LinkMatching G := by obtain ⟨T, hT, hTG⟩ := hreal; exact hTG.matching hT.1
     set G1 := after G rw E
     -- the rows of the other patterns come later
     let g2 : {i // i ∉ E} ↪ ρ := Function.Embedding.subtype _
@@ -223,13 +223,13 @@ theorem chain_same {G : Links α} : ∀ {C : Stack α}, C.IsChain (fun x y => s(
     · exact .trans _ _ _ (ih _ ha _ hy) (samePiece_symm hxy)
     · exact ih _ ha _ hb
 
-theorem performAll_eq : ∀ (c : List (Row α)) (G : Links α),
+theorem performAll_class : ∀ (c : List (Row α)) (G : Links α),
     c.Pairwise (fun r r' => ∀ l ∈ contacts r, l ∉ cuts r') →
     performAll G c = {l | (l ∈ G ∧ ∀ r ∈ c, l ∉ cuts r) ∨ ∃ r ∈ c, l ∈ contacts r}
   | [], G, _ => by ext l; simp [performAll]
   | r :: c, G, h => by
     rw [List.pairwise_cons] at h
-    have ih := performAll_eq c (perform G r) h.2
+    have ih := performAll_class c (perform G r) h.2
     change performAll (perform G r) c = _
     rw [ih]
     ext l
@@ -271,7 +271,7 @@ theorem class_sys {G : Links α} {c : List (Row α)} (hc : IsClass G c) (hne : �
     exact hmeet i i' hi ⟨v, hv, v', hv', .trans _ _ _ (chain_same (h5 i C hC).chain _ h8 _ ha)
       (chain_same (h5 i' C' hC').chain _ ha' _ h9)⟩
   refine ⟨Dp, fun i => ⟨c[i].length, r i, β i⟩, hS, fun i => ⟨⟨h1 i, h2 i, h3 i⟩, rfl, h4 i⟩, ?_⟩
-  rw [performAll_eq]
+  rw [performAll_class]
   · ext l
     constructor
     · rintro (⟨h8, h9⟩ | ⟨r', hr', h8⟩)
@@ -324,7 +324,7 @@ theorem classes (R : ℕ) : ∀ (M : ℕ) (ε : ℚ), 0 < ε → ∀ D : ℕ, �
       obtain ⟨hc, hC⟩ := hC
       rw [List.flatten_cons, List.flatten_append, List.map_append, List.nodup_append'] at hnd
       obtain ⟨Dp, τ, hS, hτ, hp⟩ := class_sys hc (fun r hr => (hR c List.mem_cons_self r hr).1) hnd.1
-      have hG : Matching G := by obtain ⟨T, hT, hTG⟩ := hreal; exact hTG.matching hT.1
+      have hG : LinkMatching G := by obtain ⟨T, hT, hTG⟩ := hreal; exact hTG.matching hT.1
       have hreal1 := real_after hS τ (fun i => ⟨(hτ i).1, (hτ i).2.2⟩) hreal univ
       have hj1 := hS.card_after hG univ
       rw [← hp] at hreal1 hj1
@@ -356,7 +356,7 @@ theorem batching : Batching := by
   obtain ⟨n0, h⟩ := classes R M ε hε 1
   refine ⟨n0 + 1, fun α _ _ hn G C hreal hM hR hnd _ hC => ?_⟩
   obtain ⟨T1, hT1, hT1G⟩ := hreal
-  obtain ⟨m, B, hB, -⟩ := exists_blocks hT1 hT1G
+  obtain ⟨m, B, hB, -⟩ := exists_pieceSplit hT1 hT1G
   have hj : m + G.ncard = Fintype.card α := by simpa using hB.card
   obtain ⟨b, hb, h1⟩ := h α (by omega) G C m hM hR hnd hC ⟨T1, hT1, hT1G⟩ hj
   -- fewer bad stacks than stacks

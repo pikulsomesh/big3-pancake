@@ -20,7 +20,7 @@ structure IsPiece (G : Links α) (C : Stack α) : Prop where
   top : ∀ x ∈ C.head?, ∀ l ∈ G, x ∉ l
   bot : ∀ x ∈ C.getLast?, ∀ l ∈ G, lower x ∉ l
 
-theorem Blocks.isPiece {G : Links α} {B : π → Stack α} (h : Blocks G B) (p : π) : IsPiece G (B p) :=
+theorem PieceSplit.isPiece {G : Links α} {B : π → Stack α} (h : PieceSplit G B) (p : π) : IsPiece G (B p) :=
   ⟨h.ne p, h.chain p, h.top p, h.bot p⟩
 
 theorem IsPiece.sgn {G : Links α} {C : Stack α} (h : IsPiece G C) (b : Bool) : IsPiece G (Rows.sgn b C) := by
@@ -76,7 +76,7 @@ theorem matching {G : Links α} {T : Stack α} (hT : (T.map Prod.fst).Nodup) (h 
     (h1 : s(e, f) ∈ G) (h2 : s(e, g) ∈ G) : f = g := links_unique hT (h h1) (h h2)
 
 /-- a piece is a block, up to turning it over -/
-theorem IsPiece.block {G : Links α} {B : π → Stack α} (hB : Blocks G B) {T : Stack α} (hT : Full T)
+theorem IsPiece.block {G : Links α} {B : π → Stack α} (hB : PieceSplit G B) {T : Stack α} (hT : Full T)
     (h : Realizes T G) {C : Stack α} (hC : IsPiece G C) : ∃ p s, Rows.sgn s (B p) = C := by
   obtain ⟨x, C, rfl⟩ := List.exists_cons_of_ne_nil hC.ne
   obtain ⟨p, s, C', h1⟩ := hB.free_end x (hC.top x (by simp))

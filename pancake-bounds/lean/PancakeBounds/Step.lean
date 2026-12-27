@@ -36,20 +36,20 @@ theorem flat_sreach (B : π → Stack α) {m : ℕ} {W W' : Stack π} (h : SReac
     rw [flat_rv] at ih
     exact .step _ _ ih
 
-theorem contacts_append_left : ∀ (r r' : Row α), ∀ l ∈ contacts r, l ∈ contacts (r ++ r')
+theorem b_contacts_append_left : ∀ (r r' : Row α), ∀ l ∈ contacts r, l ∈ contacts (r ++ r')
   | [], _, _, h => by simp [contacts] at h
   | [_], _, _, h => by simp [contacts] at h
   | v :: v' :: r, r', l, h => by
     simp only [List.cons_append, contacts, List.mem_cons] at h ⊢
-    exact h.imp id (contacts_append_left (v' :: r) r' l)
+    exact h.imp id (b_contacts_append_left (v' :: r) r' l)
 
-theorem contacts_append_right : ∀ (r r' : Row α), ∀ l ∈ contacts r', l ∈ contacts (r ++ r')
+theorem b_contacts_append_right : ∀ (r r' : Row α), ∀ l ∈ contacts r', l ∈ contacts (r ++ r')
   | [], _, _, h => h
   | [v], [], _, h => by simp [contacts] at h
   | [v], v' :: r', l, h => by simp only [List.cons_append, List.nil_append, contacts, List.mem_cons]; exact Or.inr h
   | v :: v' :: r, r', l, h => by
     simp only [List.cons_append, contacts, List.mem_cons]
-    exact Or.inr (contacts_append_right (v' :: r) r' l h)
+    exact Or.inr (b_contacts_append_right (v' :: r) r' l h)
 
 /-- the blocks with a landmark that is not a part of the stack -/
 def lmB (B : π → Stack α) : Option π → Stack α
@@ -135,7 +135,7 @@ structure Located {r t : ℕ} (β : Fin r → List (Cut (Fin t))) (rw : ρ → R
 
 theorem exists_located {r t : ℕ} {β : Fin r → List (Cut (Fin t))} {G : Links α} {rw : ρ → Row α}
     {D : ρ → List (Stack α)} (h : RowSys G rw D) (hβ : ∀ i, OfType β (rw i) (D i)) {B : π → Stack α}
-    (hB : Blocks G B) {T : Stack α} (hT : Full T) (hTG : Realizes T G) :
+    (hB : PieceSplit G B) {T : Stack α} (hT : Full T) (hTG : Realizes T G) :
     ∃ vis x ω, Located β rw B vis x ω := by
   choose vis f h1 h2 h3 h4 using hβ
   have h5 : ∀ i b, ∃ p s, Rows.sgn s (B p) = f i b := fun i b => (h.piece i _ (h2 i b)).block hB hT hTG
@@ -155,7 +155,7 @@ theorem exists_located {r t : ℕ} {β : Fin r → List (Cut (Fin t))} {G : Link
 
 theorem step_of_columns {r t N a : ℕ} (ha : 0 < a) {β : Fin r → List (Cut (Fin t))} {pos : (Fin r → Bool) → Fin r → List ℕ}
     (hN : BatchBound β N a pos) [DecidableEq π] {G : Links α} {rw : ρ → Row α} {D : ρ → List (Stack α)}
-    (h : RowSys G rw D) {B : π → Stack α} (hB : Blocks G B) {vis : ρ → Fin t → Visit α}
+    (h : RowSys G rw D) {B : π → Stack α} (hB : PieceSplit G B) {vis : ρ → Fin t → Visit α}
     {x : ρ → Fin r → π} {ω : ρ → Fin r → Bool} (hL : Located β rw B vis x ω) :
     ∃ Φ : (Fin a → ρ) → List (Option (Fin a × Fin r)) → Stack α → Stack α,
       ∀ (W : Stack π) (w : Fin a → ρ) (s : Fin r → Bool) (τ : Equiv.Perm (Fin r)), Full W → Function.Injective w →
@@ -197,7 +197,7 @@ theorem step_of_columns {r t N a : ℕ} (ha : 0 < a) {β : Fin r → List (Cut (
       exact hij
   obtain ⟨c, W0, T', h1, h2, h3⟩ := hN.2 (lmB B) (lm W) _ none _ _ s τ (fun c => vis (w (e c))) (lm_full hW) rfl hC
     fun c _ b => hL.fits (w (e c)) b
-  obtain ⟨V, hV, hWV⟩ := exists_lm (h2.full (lm_full hW))
+  obtain ⟨V, hV, hWV⟩ := exists_lm (h2.full_stack (lm_full hW))
   rw [hWV] at h2 h3
   rw [flat_lm] at h3
   -- the visits
@@ -233,13 +233,13 @@ theorem step_of_columns {r t N a : ℕ} (ha : 0 < a) {β : Fin r → List (Cut (
     obtain ⟨C, hC, h7⟩ := h.cover _ v hv v.1 (by simp [cut])
     obtain ⟨C', hC', h8⟩ := h.cover _ v' hv' v.1 (by rw [h6]; simp [cut])
     exact h.disj _ _ (fun h9 => hcc (hw h9)) C hC C' hC' _ h7 h8
-  refine ⟨T', code, flat B V, ?_, h3.full hTV, ?_, ?_, ?_, h3, ?_⟩
+  refine ⟨T', code, flat B V, ?_, h3.full_stack hTV, ?_, ?_, ?_, h3, ?_⟩
   · rw [hcode, List.length_map] at h1; exact h1
   · intro c l hl
     refine (run_links h3 hTV.1 hnd hcG).2 l ?_
     obtain ⟨U, V', h4⟩ := List.append_of_mem (List.mem_finRange c)
     rw [h4, List.flatMap_append, List.flatMap_cons]
-    exact contacts_append_right _ _ l (contacts_append_left _ _ l hl)
+    exact b_contacts_append_right _ _ l (b_contacts_append_left _ _ l hl)
   · intro l hl hlc
     refine (run_links h3 hTV.1 hnd hcG).1 l (hB.flat_realizes hV hl) ?_
     rintro ⟨v, hv, rfl⟩

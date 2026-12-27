@@ -19,7 +19,7 @@ theorem rows_le_pieces [Fintype α] [Fintype ρ] {G : Links α} {rw : ρ → Row
     (h : RowSys G rw D) {r t : ℕ} (hr : 0 < r) {β : Fin r → List (Cut (Fin t))} (hβ : ∀ i, OfType β (rw i) (D i))
     {T : Stack α} (hT : Full T) (hTG : Realizes T G) {j : ℕ} (hj : j + G.ncard = Fintype.card α) :
     Fintype.card ρ ≤ j := by
-  obtain ⟨m, B, hB, -⟩ := exists_blocks hT hTG
+  obtain ⟨m, B, hB, -⟩ := exists_pieceSplit hT hTG
   obtain ⟨vis, x, ω, hL⟩ := exists_located h hβ hB hT hTG
   have h1 := Fintype.card_le_of_injective (fun i => x i ⟨0, hr⟩) fun i i' e => (hL.inj _ _ _ _ e).1
   have := hB.card
@@ -51,7 +51,7 @@ theorem stage {r t : ℕ} (hr : 0 < r) (β : Fin r → List (Cut (Fin t))) (hne 
   intro α ρ _ _ hn G rw Dp j F hS hT hreal hj hF
   classical
   obtain ⟨T1, hT1, hT1G⟩ := hreal
-  have hG : Matching G := hT1G.matching hT1.1
+  have hG : LinkMatching G := hT1G.matching hT1.1
   have hqj := rows_le_pieces hS hr hT hT1 hT1G hj
   have hjn := rows_le hS hG hj
   set n := Fintype.card α with hnd

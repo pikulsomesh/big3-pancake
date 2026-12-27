@@ -138,7 +138,7 @@ theorem cl_cons {vis : ι → Visit α} {vs : List ι} {v : ι} : ∀ {T : Stack
   | [_], _ => rfl
   | x :: y :: S, h => by
     have h1 : cut (vis v) ≠ s(lower x, y) := fun e => h (mem_lk.1 (by rw [lk, e]; simp))
-    have h2 : cut (vis v) ∉ links (y :: S) := fun e => h (links_append_right [x] e)
+    have h2 : cut (vis v) ∉ links (y :: S) := fun e => h (b_links_append_right [x] e)
     rw [cl, cl, cl_cons h2]
     congr 1
     have h3 : vis v ≠ (y, lower x) := fun e => h1 (by rw [cut, e]; exact Sym2.eq_swap)
@@ -268,7 +268,7 @@ theorem exists_type {G : Links α} {R : Row α} (hw : Works G R) (hR : R ≠ [])
       ∀ C ∈ D, ∃ v ∈ R, v.1.1 ∈ C.map Prod.fst := by
   classical
   obtain ⟨hc, T, T', hT, hTG, hrun⟩ := hw
-  obtain ⟨m, B, hB, hTB⟩ := exists_blocks hT hTG
+  obtain ⟨m, B, hB, hTB⟩ := exists_pieceSplit hT hTG
   let vis : Fin R.length → Visit α := fun i => R[i]
   let vs := List.finRange R.length
   have hRv : R = vs.map vis := (List.ext_getElem (by simp [vs]) (by simp [vs, vis]))

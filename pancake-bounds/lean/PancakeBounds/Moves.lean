@@ -62,7 +62,7 @@ theorem KReach.perm {K : Set α} {c : List α} {T T' : Stack α} (h : KReach K c
     rw [List.map_append, List.map_append, rv_fst]
     exact (List.reverse_perm _).append_right _
 
-theorem KReach.full {K : Set α} {c : List α} {T T' : Stack α} (h : KReach K c T T') (hT : Full T) :
+theorem KReach.full_stack {K : Set α} {c : List α} {T T' : Stack α} (h : KReach K c T T') (hT : Full T) :
     Full T' :=
   ⟨h.perm.nodup_iff.2 hT.1, fun a => h.perm.mem_iff.2 (hT.2 a)⟩
 

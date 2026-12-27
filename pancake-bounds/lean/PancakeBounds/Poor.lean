@@ -138,7 +138,7 @@ end
 /-- there are at least `wt j` stacks -/
 theorem wt_le_St [Fintype α] {G : Links α} {T : Stack α} (hT : Full T) (hTG : Realizes T G) {j : ℕ}
     (hj : j + G.ncard = Fintype.card α) : wt j ≤ (St G).card := by
-  obtain ⟨m, B, hB, -⟩ := exists_blocks hT hTG
+  obtain ⟨m, B, hB, -⟩ := exists_pieceSplit hT hTG
   have h1 : Fintype.card (Fin m) = j := by have := hB.card; omega
   refine (wt_le_all h1).trans ?_
   refine Finset.card_le_card_of_injOn (flat B) (fun W hW => ?_) fun V _ W _ h => hB.flat_inj h
@@ -160,7 +160,7 @@ theorem single {r t N : ℕ} {β : Fin r → List (Cut (Fin t))} {pos : (Fin r �
   · exact ⟨fun _ _ T => T, fun T hT => absurd ⟨T, hT⟩ hne⟩
   obtain ⟨T1, hT1⟩ := hne
   obtain ⟨h1, h2⟩ := mem_St.1 hT1
-  obtain ⟨m, B, hB, -⟩ := exists_blocks h1 h2
+  obtain ⟨m, B, hB, -⟩ := exists_pieceSplit h1 h2
   obtain ⟨vis, x, ω, hL⟩ := exists_located h hβ hB h1 h2
   obtain ⟨Φ, hΦ⟩ := step_of_columns one_pos hN h hB hL
   refine ⟨Φ, fun T hT i => ?_⟩
@@ -195,7 +195,7 @@ theorem many {r t N a : ℕ} (ha : 0 < a) (hr : 0 < r) {β : Fin r → List (Cut
   · exact ⟨fun _ _ T => T, ∅, by simp, fun T hT => absurd ⟨T, hT⟩ hne⟩
   obtain ⟨T1, hT1⟩ := hne
   obtain ⟨h1, h2⟩ := mem_St.1 hT1
-  obtain ⟨m, B, hB, -⟩ := exists_blocks h1 h2
+  obtain ⟨m, B, hB, -⟩ := exists_pieceSplit h1 h2
   obtain ⟨vis, x, ω, hL⟩ := exists_located h hβ hB h1 h2
   obtain ⟨Φ, hΦ⟩ := step_of_columns ha hN h hB hL
   have hm : Fintype.card (Fin m) = j := by have := hB.card; omega

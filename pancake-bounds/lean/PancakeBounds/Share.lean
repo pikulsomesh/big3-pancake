@@ -37,13 +37,13 @@ variable {G : Links α} {rw : ρ → Row α} {D : ρ → List (Stack α)} {r t :
   {F : Finset (Stack α)} {j : ℕ}
 
 omit [DecidableEq ρ] in
-theorem rows_le (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = Fintype.card α) :
+theorem rows_le (h : RowSys G rw D) (hG : LinkMatching G) (hj : j + G.ncard = Fintype.card α) :
     j + Fintype.card ρ ≤ Fintype.card α := by
   have := h.card_after hG univ
   rw [card_univ] at this; omega
 
 /-- the general step, with `H` batches for every stack that is not poor -/
-theorem share_step (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = Fintype.card α)
+theorem share_step (h : RowSys G rw D) (hG : LinkMatching G) (hj : j + G.ncard = Fintype.card α)
     (hβ : ∀ i, OfType β (rw i) (D i)) {N a H e b P : ℕ} (hH : 0 < H) (hea : e + a ≤ Fintype.card ρ) (hα : 0 < Fintype.card α)
     (Φ : Finset ρ → (Fin a → ρ) → List (Option (Fin a × Fin r)) → Stack α → Stack α)
     (Poor : Finset ρ → Finset (Stack α)) (hP : ∀ E : Finset ρ, E.card = e → (Poor E).card * P ≤ wt (j + e)) (hP0 : 0 < P)
@@ -90,7 +90,7 @@ theorem share_step (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = Fin
   refine h2'.trans ((add_le_add h1' h3').trans (le_of_eq ?_))
   rw [pow_add]; field_simp; ring
 
-theorem share_single (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = Fintype.card α)
+theorem share_single (h : RowSys G rw D) (hG : LinkMatching G) (hj : j + G.ncard = Fintype.card α)
     (hβ : ∀ i, OfType β (rw i) (D i)) {N e b : ℕ} {pos : (Fin r → Bool) → Fin r → List ℕ}
     (hN : BatchBound β N 1 pos) (he : e < Fintype.card ρ) :
     share G rw t F j e (b + N) ≤ (codes N 1 r).card * (2 * Fintype.card α) / (Fintype.card ρ - e : ℕ) *
@@ -128,7 +128,7 @@ theorem share_single (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = F
   have : (2 : ℚ) ^ Fintype.card α / P < x - y := by rw [div_lt_iff₀ hP0]; linarith
   linarith
 
-theorem share_batch (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = Fintype.card α)
+theorem share_batch (h : RowSys G rw D) (hG : LinkMatching G) (hj : j + G.ncard = Fintype.card α)
     (hβ : ∀ i, OfType β (rw i) (D i)) {N a e b : ℕ} {pos : (Fin r → Bool) → Fin r → List ℕ} (ha : 0 < a) (hr : 0 < r)
     (hN : BatchBound β N a pos) (hea : e + a ≤ Fintype.card ρ) {W D' l u : ℕ} (hu : 0 < u)
     (hk : 0 < bins r (r * a) W D') (hkj : bins r (r * a) W D' ≤ j) (hkn : bins r (r * a) W D' ^ r ≤ Fintype.card α)
@@ -162,7 +162,7 @@ theorem share_batch (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = Fi
 
 omit [DecidableEq ρ] in
 /-- at the end only the stacks of `F` are bad -/
-theorem share_end (h : RowSys G rw D) (hG : Matching G) (hj : j + G.ncard = Fintype.card α) (hα : 0 < Fintype.card α) {P b : ℕ} (hP : 0 < P)
+theorem share_end (h : RowSys G rw D) (hG : LinkMatching G) (hj : j + G.ncard = Fintype.card α) (hα : 0 < Fintype.card α) {P b : ℕ} (hP : 0 < P)
     (hF : F.card * P ≤ wt (j + Fintype.card ρ)) : share G rw t F j (Fintype.card ρ) b ≤ 1 / P := by
   classical
   have hle := rows_le h hG hj

@@ -13,11 +13,11 @@ open Pancake.Rows
 variable {α ρ : Type}
 
 /-- every end is in at most one link, and no link joins an end to itself -/
-def Matching (G : Links α) : Prop :=
+def LinkMatching (G : Links α) : Prop :=
   (∀ e f g, s(e, f) ∈ G → s(e, g) ∈ G → f = g) ∧ ∀ e, s(e, e) ∉ G
 
 theorem Realizes.matching {G : Links α} {T : Stack α} (hT : (T.map Prod.fst).Nodup) (h : Realizes T G) :
-    Matching G := by
+    LinkMatching G := by
   refine ⟨fun e f g h1 h2 => links_unique hT (h h1) (h h2), fun e h1 => ?_⟩
   obtain ⟨a, b, h2, A, x, y, B, rfl, h3⟩ := h h1
   have h4 : x.1 = y.1 := by
@@ -33,7 +33,7 @@ structure Apart (r : Row α) : Prop where
   inp : ∀ u ∈ r, ∀ v ∈ r, u.1 = v.1 → u = v
   ne : ∀ u ∈ r, ∀ v ∈ r, u.1 ≠ v.2
 
-theorem apart {G : Links α} (hG : Matching G) {r : Row α} (hr : (r.map cut).Nodup) (hc : cuts r ⊆ G) :
+theorem apart {G : Links α} (hG : LinkMatching G) {r : Row α} (hr : (r.map cut).Nodup) (hc : cuts r ⊆ G) :
     Apart r := by
   have hi : ∀ u ∈ r, ∀ v ∈ r, cut u = cut v → u = v := fun u hu v hv h => List.inj_on_of_nodup_map hr hu hv h
   have hm : ∀ u ∈ r, s(u.1, u.2) ∈ G := fun u hu => hc ⟨u, hu, rfl⟩
@@ -65,7 +65,7 @@ theorem contacts_nodup : ∀ {r : Row α}, Apart r → (contacts r).Nodup ∧ (c
     · exact h.ne u' (List.mem_cons_of_mem _ hu') v (by simp) h6.symm
 
 /-- a contact shares no end with a link that is kept -/
-theorem contact_new {G : Links α} (hG : Matching G) {r : Row α} (hc : cuts r ⊆ G) {l : Sym2 (End α)}
+theorem contact_new {G : Links α} (hG : LinkMatching G) {r : Row α} (hc : cuts r ⊆ G) {l : Sym2 (End α)}
     (hl : l ∈ contacts r) {e : End α} (he : e ∈ l) {l' : Sym2 (End α)} (hl' : l' ∈ G) (he' : e ∈ l') :
     l' ∈ cuts r := by
   obtain ⟨U, v, v', V, h1, rfl⟩ := mem_contacts hl
@@ -83,7 +83,7 @@ namespace RowSys
 variable {G : Links α} {rw : ρ → Row α} {D : ρ → List (Stack α)}
 
 /-- **Every row lowers the number of links by one.** -/
-theorem card_after [Fintype α] (h : RowSys G rw D) (hG : Matching G) (E : Finset ρ) :
+theorem card_after [Fintype α] (h : RowSys G rw D) (hG : LinkMatching G) (E : Finset ρ) :
     (after G rw E).ncard + E.card = G.ncard := by
   classical
   let A : Finset (Sym2 (End α)) := E.biUnion fun i => ((rw i).map cut).toFinset
@@ -148,7 +148,7 @@ end RowSys
 
 /-! ### Undoing a run -/
 
-theorem RunS.full {r : Row α} {T T' : Stack α} (h : RunS r T T') (hT : Full T) : Full T' := by
+theorem RunS.full_stack {r : Row α} {T T' : Stack α} (h : RunS r T T') (hT : Full T) : Full T' := by
   induction h with
   | nil T => exact hT
   | cons A B x y _ ih =>
