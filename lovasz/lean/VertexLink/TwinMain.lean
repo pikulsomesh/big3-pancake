@@ -1,5 +1,4 @@
 import VertexLink.Twin
-import VertexLink.Theorems
 
 /-! Theorem D of `lovasz/VERTEX_LINK.md`: the Hamilton cycle when each point has exactly one twin. -/
 
@@ -125,12 +124,12 @@ lemma cross (χ : G →* ℤˣ) (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -
     · rintro s (rfl | rfl | rfl | rfl) <;> rw [md _ _ (by omega)] <;> omega
 
 /-- **Theorem D**, in the setting of `Cls`. -/
-theorem hamilton_twin [Fintype G] [DecidableEq G] {J₀ J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J₀ J₁)
+theorem plan_twin [Fintype G] {J₀ J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J₀ J₁)
     (hJ : ∀ x y, ¬ Twin a D x y → ¬ FaceAny.Arc a D x y →
       (nb (FaceAny.Arc a D) x ∩ nb (FaceAny.Arc a D) y).card ≤ J)
     (h1 : 4 * J ≤ m + 16) (h2 : 4 * J₁ ≤ m + 16) (χ : G →* ℤˣ) (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
     (hv : Even (Nat.card (G ⧸ D))) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+    ∃ Z F col, Plan a b c D m Z F col := by
   have hj := C.j2; have hjm := C.jm; have hj3 := C.j3
   have Q := C.pairs hm hn hT
   have H' : Surf G (FaceAny.Arc a (pairGroup a D)) n (J / 2) (J₁ / 2) :=
@@ -189,46 +188,27 @@ theorem hamilton_twin [Fintype G] [DecidableEq G] {J₀ J J₁ : ℕ} (H : Surf 
     rw [hcard, ← Nat.card_eq_fintype_card]
     have h1 : Even (2 * n + 2) := ⟨n + 1, by ring⟩
     rw [add_right_comm]; exact (hv.add h1).add_one)
-  exact C.hex.hamiltonian C.I C.hD ⟨w, wZ⟩ (L.good fun x => by rw [Finset.mem_coe]; exact hZ' x) hF1 hF2
+  -- there are more points: a neighbour of `w` would have too many neighbours in common with it
+  have hsmall : Z.card < Nat.card (G ⧸ D) := by
+    rw [Nat.card_eq_fintype_card]
+    refine lt_of_le_of_ne (card_le_univ _) fun h => ?_
+    have hall : ∀ x, x ∈ Z := fun x => by rw [(card_eq_iff_eq_univ Z).1 h]; exact mem_univ _
+    obtain ⟨f, R⟩ := H.rot w
+    have h1 : nb E (f 0) ⊆ insert w (insert w' (nb E w ∩ nb E (f 0))) := by
+      intro x hx
+      rcases (hZ x).1 (hall x) with h | rfl | rfl
+      · exact mem_insert_of_mem (mem_insert_of_mem (mem_inter.2 ⟨mem_nb.2 h, hx⟩))
+      · exact mem_insert_self _ _
+      · exact mem_insert_of_mem (mem_insert_self _ _)
+    have h2 := (card_le_card h1).trans ((card_insert_le _ _).trans (Nat.succ_le_succ (card_insert_le _ _)))
+    have h3 := H.cod₁ w (f 0) (R.at' 0)
+    rw [H.deg] at h2
+    omega
+  exact ⟨Z, F, _, L.good fun x => by rw [Finset.mem_coe]; exact hZ' x, ⟨w, wZ⟩, hF1, hF2, hsmall,
+    by rw [hcard]; exact ⟨n + 1, by ring⟩, L.toRim.toggle (fun _ => L.hexs_a) (fun _ => L.disj) fun _ => rfl, C.aD⟩
 
 end Cls
 
-/-- **Theorem D** of `lovasz/VERTEX_LINK.md`, with better numbers. Let `m = |bc| ≥ 16`. Each point has exactly one twin
-(another point with the same neighbours), and two points that are not twins have at most `m/4 + 4` common neighbours.
-Then the Cayley graph for `a, b, c` has a Hamilton cycle. -/
-theorem theoremD {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {j : ℕ} (S : Setup a b c j)
-    (hm : 16 ≤ orderOf (b * c))
-    (hT : ∃! y : G ⧸ Subgroup.closure {b, c}, y ≠ (1 : G) ∧ Twin a (Subgroup.closure {b, c}) (1 : G) y)
-    (h : ∀ x y : G ⧸ Subgroup.closure {b, c}, ¬ Twin a (Subgroup.closure {b, c}) x y →
-      4 * common a (Subgroup.closure {b, c}) x y ≤ orderOf (b * c) + 16) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  rcases S.cls (by omega) with h' | ⟨hv, s, i, C⟩
-  · exact h'
-  have I := PathTheorem.invs_of_order S.ha S.hb S.hc S.hab S.hac S.hbc
-  by_cases hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite
-  swap
-  · exact PathTheorem.hamilton_cycle_of_not_bipartite a b c S.ha S.hb S.hc S.hab S.hac S.hbc S.gen S.h3 hbip
-  obtain ⟨χ, xa, xb, xc⟩ := exists_parity I S.gen hbip
-  obtain ⟨n, hn⟩ := S.even
-  set D := Subgroup.closure {b, c} with hD
-  have H := C.surf' (J := orderOf (b * c)) fun x y _ _ => by
-    rw [← common_eq]
-    refine (card_le_card inter_subset_left).trans (le_of_eq ?_)
-    have := (FaceAny.arcTr C.pts).out x
-    rw [C.deg] at this; exact this
-  have hne : ¬ Twin a D ((1 : G) : G ⧸ D) (a : G) := fun ht =>
-    H.arc.irr _ ((ht _).1 ⟨1, rfl, by rw [one_mul]⟩)
-  obtain ⟨u, ⟨hu, hu'⟩, huniq⟩ := hT
-  refine C.hamilton_twin (n := n) (J := (orderOf (b * c) + 16) / 4) (by omega) (by omega) ⟨u, hu, fun y => ⟨fun hy => ?_, ?_⟩⟩ H
-    (fun x y h1 _ => ?_) (by omega) (h _ _ hne) χ xa xb xc hv
-  · by_cases hy1 : y = ((1 : G) : G ⧸ D)
-    · exact Or.inl hy1
-    · exact Or.inr (huniq y ⟨hy1, hy⟩)
-  · rintro (rfl | rfl)
-    · exact fun _ => Iff.rfl
-    · exact hu'
-  · rw [common_eq]; have := h x y h1; omega
-
 end VertexLink
 
-#print axioms VertexLink.theoremD
+#print axioms VertexLink.Cls.plan_twin
