@@ -1,6 +1,6 @@
 # When a face is the set of all neighbours of a point
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. Nobody has checked this page yet, neither a second session nor a human. The class is not closed, see section 9.
+**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page, and it has no Lean proof yet. The class is not closed, see section 9.
 
 This is the class left open in [FACE_OVERLAP.md](FACE_OVERLAP.md), section 5: (ab)^3 = 1 and r = (bc)^j c commutes with a, with 3j = 2 mod m, m = |bc|. Programs and inputs are in [vertex_link/](vertex_link).
 
@@ -9,7 +9,7 @@ Taken as given: SHORT_PROOF.md (sections 1 to 6), FACE_SMALL.md Lemma B, FACE_AL
 ## 0. Results in short
 **The class is not closed completely.** What is proved: a Hamilton cycle whenever two different points never have too many common neighbours. Exact form (setting in section 1):
 J1 = number of common neighbours of two adjacent points, J = largest number of common neighbours of two non-adjacent points.
-- **Theorem A.** No short extra closed paths, that is J1 = J = 2: Hamilton cycle for every m >= 8. More generally J1 = 2 and 3J <= m-5.
+- **Theorem A.** No short extra closed paths, that is J1 = J = 2: Hamilton cycle for every even m >= 8 prime to 3 (v even; for v odd PROOF.md has it). More generally J1 = 2 and 3J <= m-5.
 - **Theorem B.** max(J, J1) <= m/5, for m = 14 and all m >= 22.
 - **Theorem C.** The same for groups G with N = <bc> n a<bc>a != 1, under a condition on numbers (g = 1, or gcd(delta,g) = 1).
 - **Theorem D.** Twin pairs (two points with the same neighbours): J, J1 <= m/5 for the other pairs, m >= 20.
@@ -103,7 +103,7 @@ K contains Z, A = K - Z, alpha = |A|, C_1..C_h the components of Gamma - K, c_i 
    Needed: 2g(1-X) > 1-e+0.004 (then h = 2 is impossible, and each further component brings more than the m that alpha adds). On a grid of step 0.002 in g and e the smallest value of 2g(1-X)-(1-e) is 0.081 (`checks.py` part 2, floating);
    the derivatives in g and e are at most 4.5 in absolute value, so the true minimum is > 0.07. QED
  (For each m <= 130 `bound2` prints the largest bound that works, common to J and J1: ratio 0.18 at m = 22, 0.24 at m = 100.)
-**Not empty (PROVED):** [3,m] is infinite and residually finite for m >= 8, so for each even m >= 8 prime to 3 there are infinitely many G as in Theorem A with J1 = J = 2, bipartite. For these with v large <ac,a> n b<ac,a>b = 1 is typical, and then FACE_ALL is enough.
+**Not empty (PROVED):** [3,m] is infinite and residually finite for m >= 8, so for each even m >= 8 prime to 3 there are infinitely many G as in Theorem A with J1 = J = 2, bipartite. (v can be made even: the kernel of [3,m] -> G is a surface group for G large enough, so it has a subgroup of index 2, and the intersection of the images of that subgroup under [3,m] is normal in [3,m], with index a power of 2, at least 2, in the kernel.) For these with v large <ac,a> n b<ac,a>b = 1 is typical, and then FACE_ALL is enough.
  Groups with J = J1 = 2 where that intersection has order 2 exist (found): (|G|,m) = (672,8), (1440,10), (29760,16), (68880,20), (79464,22). Whether there are infinitely many was not examined.
 
 ## 5. Groups with N != 1 (PROVED under a condition on numbers)
@@ -121,7 +121,7 @@ Let now N = <bc> n a<bc>a be arbitrary, and suppose |D n aDa| = 2|N|, that is: s
  Left multiplication by (bc)^{m'} = (ac)^u in K preserves the toggled coset and all points, and raises the number by 1. So among the hexagons over {w,z_0,z_1} there are some joining cycles t and t+delta for every t. Take t = delta, 3delta, 5delta, ..., (g-2)delta: (g-1)/2 different hexagons; each joins two new cycles to that of w. Left: one big cycle on w and g-1 classes, and cycle 0.
  Every arc at z_0 contains all corner classes. Switch h1 at an arc of cycle 0: joins C(x_j), C(x_{j+1}). Switch h2 at an arc of another class: it meets the big cycle, cycle 0 (through x_{j+1}) and C(x_{j+2}). One cycle is left on Z. QED
 **Example (PROVED from the formula).** G inside Q x Dih_n, a,b -> the same reflection s, c -> s', n odd and prime to mb. Then N = K = Z_n, m' = mb, u = mb mod n, g = gcd(n, mb-1).
- In Dih_n, e = 2j-2 mod n. mb = 2 mod 3: j = (2mb+2)/3, 3*delta = 3e/mb = 2 mod g, and g is odd: **always gcd(delta,g) = 1.** mb = 1 mod 3: j = (mb+2)/3, 3*delta = 0 mod g, so delta = 0 if 3 does not divide g, and (ii) never applies for g > 1.
+ In Dih_n, e = 2j-2 mod n. mb = 2 mod 3: j = (2mb+2)/3, 3*delta = 3e/mb = 2 mod g, and g is odd: **always gcd(delta,g) = 1.** mb = 1 mod 3: j = (mb+2)/3, 3*delta = 0 mod g, so delta = 2(mb-1)/3 mod g. As g divides mb-1, gcd(delta,g) = 1 for g > 1 exactly when g = 3 and 9 does not divide mb-1. First case mb = 16, n = 3. The second session walked Hamilton cycles for (mb,n,g) = (16,3,3), (16,9,3), (22,3,3).
 **TESTED** (`ext.py`, whole cycle walked): (mb,n,g) = (8,3,1),(8,5,1),(8,7,7),(8,9,1),(8,13,1),(10,7,1),(10,13,1),(14,3,1),(14,5,1),(14,9,1),(14,13,13): Hamilton cycle, |G| = 2,016 to 56,784. (10,3,3),(10,9,9): the hexagons at w do not join the cycles, as the formula says.
 **Open:** g > 1 with gcd(delta,g) > 1; mb odd (N(w) odd, g even); groups where r commutes with a only modulo NN', not modulo N.
 
