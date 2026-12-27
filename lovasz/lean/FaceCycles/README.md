@@ -1,6 +1,6 @@
 # Faces that leave several cycles, and faces with more than d/2 points, in Lean
 
-This is [`FACE_CYCLES.md`](../../FACE_CYCLES.md). Nothing published is assumed. No human has reviewed the statements, and no second AI session has compared them with the page yet.
+This is [`FACE_CYCLES.md`](../../FACE_CYCLES.md). Nothing published is assumed. No human has reviewed the statements. The AI session that wrote the page has read them against the page and found that they match; it did not recompile them.
 
 **Not in Lean:** the example of order 36,288 in section 0, the tests, and Theorem B for forests F₀ other than the path with two edges. By Theorem E the path is the best choice: it needs the fewest points and the fewest cycles. Theorem B (1) is contained in Theorem E (1).
 
@@ -26,7 +26,7 @@ The system M_m has the points off the face and m special points. A triple with o
 | B (2), E (3) | `theoremB` | `All.lean` | different parity, d ≥ 12, l + 3 ≤ d/2, `HasPath` in G/N, g ≥ ν + 1, where the face has νl points in G |
 | E (3), last part | `hamilton_cycle_of_even_face` | `All.lean` | the face has an even number of points in G, from 4 to d/2; any g |
 | C' | `Bad.no_bad` | `Merged.lean` | Theorem C' for any system of triples with at most two umbrellas at a point, d ≥ 8, without a group: no partition of the points with S in one part has val ≤ −3 |
-| C' | `forest_of_fan`, `face_forest` | `Fan.lean`, `Reflection.lean` | Theorem C' for a group, for any set S and for the face |
+| C' | `forest_of_fan`, `face_forest` | `Fan.lean`, `Reflection.lean` | Theorem C' for a group, for any set S and for the face; only if \|U\| is even, the case with a forest that joins everything |
 | C (1) | `hamilton_cycle_of_reflection` | `Main.lean` | the case g = 1 of `hamilton_cycle_of_reflection_all`, proved before |
 | A, C (2) for g = 2 | `face_forest_two`, `face_forest_two_fan` | `TwoGroup.lean`, `TwoFan.lean` | the forests that make M₂ perfect |
 
