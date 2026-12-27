@@ -1,0 +1,4 @@
+T2: 16 relations, same list: True, trivial in the triangle group: 0
+T3: 60 relations, same list: True, trivial in the triangle group: 0
+T4: 314 relations, same list: True, trivial in the triangle group: 0
+W: 304 elements, 104 orbits; the list has one word for each orbit: True; bcbcbacacbcb and bcbacacabcbc in one orbit: True

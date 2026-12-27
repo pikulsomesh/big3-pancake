@@ -1,0 +1,18 @@
+W:bcbacabcbc & exchanged T2:abcabc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacbac	excluded: a=b
+W:bcbacabcbc & exchanged T2:abcbabcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacabaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcabcbc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacbacac	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbcabcbc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacbacac	excluded: a=b
+W:bcbacabcbc & exchanged T2:abcbabcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacabacaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbcbabcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacabacaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcabcbcbc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacbacacac	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbcabcbcbc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacbacacac	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbabcbcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacabacacaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbcbabcbcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacabacacaca	excluded: a=b
+W:bcbacabcbc & exchanged T2:abcbcbcbabcbcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacacabacacaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcabcbcbcbc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacbacacacac	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbabcbcbcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacabacacacaca	excluded: a=b
+W:bcbacabcbc & exchanged T2:abcbcbabcbcbcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacabacacacaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbcbcbabcbcbcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacacabacacacaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged T2:abcbcbcbcbabcbcbcbcb	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;bacacacacabacacacaca	excluded: (ac)^1=1
+W:bcbacabcbc & exchanged W:bcbacabcbc	cbcbacabcbccbcbacabcbc;ababcbacabcbcababcbacabcbc;cacabcbacaccacabcbacac;babacabcbacacbabacabcbacac	finite, order 7290
+# excl: 16 fini: 1
