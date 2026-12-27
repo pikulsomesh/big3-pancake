@@ -499,3 +499,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 ## Loops modulo a normal subgroup of ⟨bc⟩
 
 `CoreLoop/` proves [`../CORE_LOOPS.md`](../CORE_LOOPS.md), apart from its computed section. Nothing published is assumed. The main statements are `CoreLoop.hamilton_of_forest`, `hamilton_of_forest_two` and `hamilton_of_core_walk`. See [its page](CoreLoop/README.md).
+
+## Exploding one point
+
+`Explode/` proves [`../EXPLODE.md`](../EXPLODE.md): a Hamilton cycle when |bc| is even and large and ⟨b, c⟩ ∩ a⟨b, c⟩a contains only powers of bc. Nothing published is assumed. The main statements are `Explode.hamilton_cycle_of_rotations` and `hamilton_cycle_of_free_even`. See [its page](Explode/README.md).
