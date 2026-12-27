@@ -1,0 +1,52 @@
+75 classes met 374 = T3+T4 True
+b2 91 nmax [3, 8, 15, 22] cases 893 least (84, 6, 4, 4, 13) b2 agrees True least agrees True none
+b2 81 nmax [3, 8, 15, 22] cases 893 least (62, 6, 4, 4, 13) b2 agrees True least agrees True abcabcabcabc
+b2 71 nmax [3, 8, 15, 22] cases 893 least (62, 6, 4, 4, 13) b2 agrees True least agrees True abcabcbabcbcbcbcabcbcbcbcb
+b2 71 nmax [3, 8, 15, 22] cases 893 least (48, 6, 4, 4, 13) b2 agrees True least agrees True abcbabcbabcb
+b2 81 nmax [3, 8, 15, 22] cases 893 least (66, 6, 4, 4, 13) b2 agrees True least agrees True abcbabcbcbabcbabcbcb
+b2 81 nmax [3, 8, 15, 22] cases 893 least (66, 6, 4, 4, 13) b2 agrees True least agrees True abcbabcbcbcbabcbabcbcbcb
+b2 81 nmax [3, 8, 15, 22] cases 893 least (64, 6, 4, 4, 13) b2 agrees True least agrees True abcbabcbcbcbcbabcbabcbcbcbcb
+b2 81 nmax [3, 8, 15, 22] cases 893 least (62, 6, 4, 4, 13) b2 agrees True least agrees True abcbcabcbcabcbcabcbc
+b2 71 nmax [3, 8, 15, 22] cases 893 least (62, 6, 4, 4, 13) b2 agrees True least agrees True abcbcabcbcbabcbcbcabcbcbcb
+b2 81 nmax [3, 8, 15, 22] cases 893 least (62, 6, 4, 4, 13) b2 agrees True least agrees True abcbcabcbcbcabcbcabcbcbc
+b2 71 nmax [3, 8, 15, 22] cases 893 least (48, 6, 4, 4, 13) b2 agrees True least agrees True abcbcbabcbcbabcbcb
+b2 81 nmax [3, 8, 15, 22] cases 893 least (64, 6, 4, 4, 13) b2 agrees True least agrees True abcbcbabcbcbcbabcbcbabcbcbcb
+b2 71 nmax [3, 8, 15, 22] cases 893 least (48, 6, 4, 4, 13) b2 agrees True least agrees True abcbcbcbabcbcbcbabcbcbcb
+b2 76 nmax [3, 8, 15, 22] cases 893 least (58, 6, 4, 4, 13) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbabcbcbabc
+57 classes met 1643 = T3+T4 True
+b2 183 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (258, 8, 6, 6, 25) b2 agrees True least agrees True none
+b2 155 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (214, 8, 6, 6, 25) b2 agrees True least agrees True abcabcbabcbcbcbcbcbcabcbcbcbcbcbcb
+b2 155 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (190, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbcbcbcabcbcbcbcbabcbc
+b2 169 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (216, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbcbcbcbcbabcbabcbcbcbcbcbcb
+b2 155 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (186, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbabcbcbabcbcb
+b2 169 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (218, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcb
+b2 155 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (186, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbcbcbabcbcbcbcbabcbcbcbcb
+b2 169 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (218, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcb
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (176, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcb & abcbcbcbcbabcbcbcbcbabcbc
+b2 162 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (208, 8, 6, 6, 25) b2 agrees True least agrees True abcbcabcbcbcbcbcabcbcabcbcbcbcbc & abcbc
+b2 155 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (192, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbcabcbcbcbcabcbcbcabcbcbcbc & abcbc
+b2 162 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (200, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbcabcbcbcbcabcbcbcabcbcbcbc & abcbc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (176, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbcbabcbcbcbabcbcbcb & abcbcbcbcbcba
+b2 155 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcabcabcabc & abcbcbcbabcbcbcbabcbcbcba
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (170, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcabcbcabcbcabcbc 
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (174, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcabcbcabcbcabcbc 
+b2 134 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (164, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcabcbcbabcbcbcbcb
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (166, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbcbcbcbabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbcbcbcbabc
+b2 141 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (174, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbcabcbcbcbabcbcb
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (174, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbcbabcbabcbcbcb & abcbcabcbcabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (166, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbcbcbcbabcbabcbcbcbcbcb & abcbc
+b2 141 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (166, 8, 6, 6, 25) b2 agrees True least agrees True abcbcbabcbcbabcbcbabcbcb & abcbcbcbabcbc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (174, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcabcbcabcbcabcbc 
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (166, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbabcbcbabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbabcbcbabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbabcbcbabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbabcbcbabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbcbabcbcba
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbcbcbabcbc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbcbcbcbabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbabcbabcbcb & abcbcbcbabcbcbcba
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbcbabcbabcbcbcb & abcbcbabcbcba
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbcbcbabcbabcbcbcbcb & abcbcbabc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbcbcbcbcbabcbabcbcbcbcbcb & abcbc
+b2 148 nmax [3, 6, 15, 22, 30, 36] cases 6762 least (182, 8, 6, 6, 25) b2 agrees True least agrees True abcbabcbabcbabcb & abcbcbabcbcbabcbcbabc

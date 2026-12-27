@@ -1,0 +1,41 @@
+== Theorem M, blocks
+shares, k=3 least surplus 3/4
+shares, k=4 least surplus 0
+shares, k=5 least surplus 3
+shares, k=6+ least surplus 7/2
+j=1, n odd, pair least surplus 0
+j=1, n even, pair least surplus 0
+j=1, n even, size 3 least surplus 0
+j=1, n even, size 4+ least surplus 0
+j=2, n even, pair and pair least surplus 3/8
+j=2, n even, pair and 3 least surplus 3/8
+j=2, n even, pair and 4+ least surplus 3/8
+j=2, n odd / j=3: two or three burdens <= m least surplus 9/2
+== counts for M2, M3
+91 sets, least b(2) = 106 ; cases (A), (B): [562289, 0] ; least sum G - n^2: [12, 1000000000] ; largest n in (B): 6 ; not contradicted: 0
+== links
+      6 proved
+      6 proved
+== points of the links
+    266 excluded
+    266 excluded
+== partner points
+   1004 excluded
+      4 finite, order 15288
+   1004 excluded
+      3 finite, 1092 points
+      1 finite, even order 7644
+== states
+side abcbcacbca other side abcbcacbca : dropped triples per power of t 1 , groups (nodes, odd/even, full): [(14, 'odd', 'full'), (6, 'odd', '-')] usable
+side abcbcbabcbca other side abcbcbcacbcbca : dropped triples per power of t 1 , groups (nodes, odd/even, full): [(10, 'odd', 'full'), (10, 'odd', 'full')] usable
+side abcbcbcacbcbca other side abcbcbabcbca : not used (a circle has no arc: only dropped triples)
+side abcbcbcacbcbca other side abcbcbacacacabcbca : dropped triples per power of t 1 , groups (nodes, odd/even, full): [(20, 'even', 'full')] usable
+side abcbcbcacbcbca other side abcbcbcbabcbcbca : not used (a circle has no arc: only dropped triples)
+side abcbcbcbabcbcbca other side abcbcbcacbcbca : dropped triples per power of t 1 , groups (nodes, odd/even, full): [(10, 'odd', 'full'), (10, 'odd', '-')] usable
+pair 4 : [(10, 'odd', 'full'), (12, 'odd', 'full')] usable
+610 sets S, 564 not usable alone, 21 cannot be complete; 1862 states to check; states with no usable side: 0 , minimal: 0
+== two older computations
+bcbcbacacabcbcbc & 2:bcbcbacacacabcbcbc	2184 points (2637962 rows)
+bcbcbacacabcbcbc & 2:bcbcbacacabcbcbc	bcabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcabcabcbcbcbcbcbcbacbacacacabcbcbacacacacacabcbcbacacacacacabcbcbacacacaba	proved (60000001 rows)
+== groups modulo 13
+34

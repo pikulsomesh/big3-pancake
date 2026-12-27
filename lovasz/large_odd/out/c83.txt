@@ -1,0 +1,3 @@
+p=83 v=285852 m=41 l=123 k=861 v^(1/3)=65.9 distinct=1 n=8 h=1 classes=4 boundN=4 diam=5 avdist=3.491 b2/m=118.1 comps=1 cond1=0 good=-
+p=83 v=285852 m=41 l=41 k=287 v^(1/3)=65.9 distinct=1 n=4 h=1 classes=2 boundN=4 diam=5 avdist=3.197 b2/m=162.0 comps=1 cond1=1 good=-
+p=83 v=285852 m=41 l=41 k=41 v^(1/3)=65.9 distinct=1 n=4 h=1 classes=2 boundN=4 diam=5 avdist=3.512 b2/m=116.1 comps=1 cond1=1 good=-

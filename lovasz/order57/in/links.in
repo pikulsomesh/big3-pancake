@@ -1,0 +1,20 @@
+57|bcbcbacabcbcbc|bcbcbacabcbcbc|xbcbcbc|ybcbcbcbcbc|0,1,0|bcbcbcabcbcbcbcbabcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+57|bcbcbacabcbcbc|bcbcbacabcbcbc|xbcbc|ybcbcbcbcbcbc|0,0,0|bcbcabcbcbcbabcbcbcbcbcbcbabcbca|bcbcbcb|bcbcbcbcbcbcb
+57|bcbcbcbacacbcbcb|bcbcbcbacacbcbcb|xbcbc|ybcbcbcbc|0,-1,0|bcbcbabcbcabcbcbcbca|bcbcbcbcbcbcb|bcbcbcbcb
+57|bcbcbcbacacbcbcb|bcbcbcbacacbcbcb|xbcbcbc|ybc|-1,-1,0|bcbcbcabcbcabcbcbcbcbcbcbabcbcbca|bcbcbcbcb|bc
+57|abcbacabca|abcbacabca|xbc|ybcbcbcbcbcbc|-1,-1,0|bcbabcbcbcbcbcbcba|bcb|bcbcbcbcbcbcb
+57|abcbacabca|abcbacabca|ybc|ybcbcbcbcbc|2,1,0|abcabcbcbcbcbca|bcbcbcbcbcbcb|bcbcbcbcbc
+57|abcbcbacabcbca|abcbcbacabcbca|xbcbc|ybcbcbcbcbcbc|-1,-1,0|bcbcbabcbcbcbcbcbcba|bcbcb|bcbcbcbcbcbcb
+57|abcbcbacabcbca|abcbcbacabcbca|ybc|ybcbcbcbc|2,1,0|abcabcbcbcbca|bcbcbcbcbcbcb|bcbcbcbc
+57|abcbcbacacabcbca|abcbcbacacabcbca|xbcbc|ybc|0,-1,0|bcbcabcbcbcbcbcbcba|bcbcbcbcb|bc
+57|abcbcbacacabcbca|abcbcbacacabcbca|ybc|ybcbcbcbc|3,-2,0|abcabcbabcbca|bcbcbcbcbcbcb|bcbcbcbc
+57|bcbacacabcbc & 2:bcbacacabcbc|bcbacacabcbc;acabcbcbacac|xbc|xbcbcbcbc|0,2,0|bcbabcabcbcbabcbcbcbcbcbcba|bcbcbcbcbcbc|bcbcbcbc
+57|bcbacacabcbc & 2:bcbacacabcbc|bcbacacabcbc;acabcbcbacac|xbc|ybcbcbc|1,0,0|bcabcbcbcbcbcbcbabcbcbabcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbc
+57|bcbacacabcbc & 2:abcbacacacabca|bcbacacabcbc;bacabcbcbcbacb|xbc|ybcbcbcbcbcbc|1,-2,0|bcbabcbcbcbabca|bcbcbc|bcbcbcbcbcbcb
+57|bcbacacabcbc & 2:abcbacacacabca|bcbacacabcbc;bacabcbcbcbacb|xbc|xbcbcbcbc|0,-1,0|bcabcbcbcbcbcabcbcbcbcbcbcba|bcbcbcb|bcbcbcbc
+57|bcbacabcbc & 2:bcbacabcbc|bcbacabcbc;acabcbacac|xbc|ybc|-3,2,0|bca|bc|bcb
+57|bcbacabcbc & 2:bcbacabcbc|bcbacabcbc;acabcbacac|xbcbc|xbcbcbcbcbc|2,0,0|bcbcabcabcba|bcbcbcbcbcb|bcbcbcbcbc
+75|abcbacabca|abcbacabca|xbc|ybcbcbcbc|-1,-1,0|bcbabcbcbcbcba|bcb|bcbcbcbcb
+75|abcbacabca|abcbacabca|ybc|ybcbc|-1,-1,0|abcabcbcbcbcbabcba|bcbcbcbcb|bcbcb
+75|abcbcbacabcbca|abcbcbacabcbca|xbcbc|ybc|0,1,0|bcbcabcbcbcbcba|bcbcb|bc
+75|abcbcbacacabcbca|abcbcbacacabcbca|xbcbc|ybc|0,3,0|bcbcabcbcbcbcba|bcbcb|bc

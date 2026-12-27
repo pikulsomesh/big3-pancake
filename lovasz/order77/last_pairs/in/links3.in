@@ -1,0 +1,6 @@
+abcbcacbca & 2:abcbcacbca|abcbcacbca;bacacbcacb|y1|x5|0,1,0|abcbabcbcabcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+abcbcbabcbca & 2:abcbcbcacbcbca|abcbcbabcbca;bacacacbcacacb|y3|y1|0,0,0|abcbcbcbabcbcabcbcbcbcbcbcbabcbcbabcbca|bcbcbcbcbcbcb|bc
+abcbcbcacbcbca & 2:abcbcbabcbca|abcbcbcacbcbca;bacacabacacb|y1|x2|1,0,0|abcabcbcbcabcbcbcbcbabcbcbcbcbcbcba|bcbcbc|bcbc
+abcbcbcacbcbca & 2:abcbcbacacacabcbca|abcbcbcacbcbca;bacacabcbcbcbacacb|y1|x2|1,0,0|abcabcbcbcabcbcbcbcbabcbcbcbcbcbcba|bcbcbc|bcbc
+abcbcbacacabcbca & 2:abcbcbacacabcbca|abcbcbacacabcbca;bacacabcbcbacacb|y4|y5|0,1,0|abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcbabcbcbcbcbcabcbcbcbcbcbcbabcbcbcbcbcbcba|bcbcbc|bcbcbcbcbc
+abcbcbcacbcbca & 2:abcbcbacacacabcbca|abcbcbcacbcbca;bacacabcbcbcbacacb|y3|y1|-1,0,0|abcbcbcbabcbcbcbcbabcbcbcbcbcbcbabcbcbcabcbcbcbcbcabcbcbcbcbcbcba|bcbcbcbcbcbcb|bc

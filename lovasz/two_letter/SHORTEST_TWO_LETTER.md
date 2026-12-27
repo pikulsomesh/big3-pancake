@@ -28,7 +28,7 @@ A *two-letter loop* is a word a s₁ a s₂ … a s_λ = 1 with all sᵢ ∈ {b,
 
 **Small groups.** Overlap 1 gives every point 2m different neighbours, so v ≥ 2m + 1 and |G| ≥ 2m(2m + 1) ≥ 110. So groups like one of order 96, where another session found that a shortest loop fails, do not meet the conditions.
 
-**Settled pairs.** [ORDER6.md](../order6/ORDER6.md) proves a Hamilton cycle for |ac| = 6 and seven more pairs of orders, with overlap 1. [ORDER5.md](../order5/ORDER5.md) does the same for |ac| = |bc| = 5.
+**Settled pairs.** [ORDER6.md](../order6/ORDER6.md) proves a Hamilton cycle for |ac| = 6 and seven more pairs of orders, with overlap 1. [ORDER5.md](../order5/ORDER5.md) does the same for |ac| = |bc| = 5. [ORDER57.md](../order57/ORDER57.md) does it for the orders 5 and 7. [ORDER77.md](../order77/ORDER77.md) and [LAST_PAIRS.md](../order77/last_pairs/LAST_PAIRS.md) do it for |ac| = |bc| = 7.
 
 ## 3. What a proof has to exclude
 

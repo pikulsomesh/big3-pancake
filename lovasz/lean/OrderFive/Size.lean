@@ -42,10 +42,12 @@ lemma sum_blocks (N β : ℤ) (n : ℕ) :
   nlinarith [mul_nonneg h4 (sq_nonneg (2 * N - β - 2 * β * (I + 1))),
     mul_nonneg (sub_nonneg.2 h5) (sq_nonneg (2 * N - β - 2 * β * I))]
 
-lemma size_arith {β n' x T U : ℤ} (hx : 4 ≤ x) (h7 : β < 2 * n') (h8 : (2 * x + 1) ^ 2 ≤ β ∨ x = 4 ∧ 71 ≤ β)
+lemma size_arith {β n' x T U : ℤ} (hx : 4 ≤ x) (h7 : β < 2 * n') (h8 : 21 * x ^ 2 < (x + 1) * β)
     (h4 : 2 * (x + 1) * n' ^ 2 ≤ 4 * x ^ 2 * T) (h5 : T ≤ 4 * n' + U)
     (h6 : 8 * β * U ≤ 5 * (2 * (2 * n') - β) ^ 2) : False := by
-  have hβ0 : 0 < β := by rcases h8 with h8 | h8 <;> nlinarith
+  have hβ0 : 0 < β := by
+    by_contra h
+    nlinarith [mul_nonneg (show 0 ≤ x + 1 by linarith) (sub_nonneg.2 (not_lt.1 h)), sq_nonneg x]
   -- `2 (x + 1) β n² ≤ x² (16 β n + 5 (4 n - β)² / 2)`
   have h9 : 8 * β * T ≤ 32 * β * n' + 5 * (4 * n' - β) ^ 2 := by nlinarith
   have h10 : 8 * β * (2 * (x + 1) * n' ^ 2) ≤ 4 * x ^ 2 * (32 * β * n' + 5 * (4 * n' - β) ^ 2) := by
@@ -57,9 +59,7 @@ lemma size_arith {β n' x T U : ℤ} (hx : 4 ≤ x) (h7 : β < 2 * n') (h8 : (2 
   have h13 : 0 < n' ^ 2 := by nlinarith
   have h14 : 16 * β * (x + 1) ≤ 336 * x ^ 2 := by
     refine le_of_mul_le_mul_right ?_ h13; linarith
-  rcases h8 with h8 | ⟨rfl, h8⟩
-  · nlinarith [mul_le_mul_of_nonneg_right h8 (show 0 ≤ x + 1 by linarith), mul_nonneg (sq_nonneg x) (sub_nonneg.2 hx)]
-  · linarith
+  linarith
 
 variable {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m}
 variable {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W}
@@ -201,7 +201,8 @@ lemma ball_one (H : Pts a b c 𝔻) : Nat.card 𝔻 + 1 ≤ (Ball cs b c π 1).c
     exact S.mem_ball.2 ⟨x * cs.simple 0, ((Few.ofD hxD).mul Few.s0').mono (by omega), by simp [S.πa]⟩
 
 /-- **Inequality (5)**, if the ball of radius 2 is large. -/
-theorem few_points2 (H : Pts a b c 𝔻) (b2 : (2 * m - 1) ^ 2 ≤ (Ball cs b c π 2).card ∨ m = 5 ∧ 71 ≤ (Ball cs b c π 2).card) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
+theorem few_points2 (H : Pts a b c 𝔻) (b2 : 21 * (m - 1) ^ 2 < m * (Ball cs b c π 2).card)
+    (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
     (hB : 2 * B.card ≤ Fintype.card (G ⧸ 𝔻)) (hX : esc 𝔻 B a ≤ 4 * (m - 1) ^ 2) :
     B.card ≤ m ∨ (m * B.card ^ 2 : ℤ) ≤ 4 * (m - 1) ^ 2 * (2 * B.card - m - 1) := by
   by_cases hBm : B.card ≤ m
@@ -230,7 +231,7 @@ theorem few_points2 (H : Pts a b c 𝔻) (b2 : (2 * m - 1) ^ 2 ≤ (Ball cs b c 
   rw [hN] at b1
   obtain ⟨x, rfl⟩ : ∃ x, m = x + 1 := ⟨m - 1, by omega⟩
   rw [Nat.add_sub_cancel] at hX
-  rw [show 2 * (x + 1) - 1 = 2 * x + 1 by omega] at b2
+  rw [Nat.add_sub_cancel] at b2
   have hX' : (esc 𝔻 B a : ℤ) ≤ 4 * x ^ 2 := by exact_mod_cast hX
   have h4 := h3.trans (mul_le_mul_of_nonneg_right hX' T0)
   push_cast at h4 ⊢
@@ -257,10 +258,7 @@ theorem few_points2 (H : Pts a b c 𝔻) (b2 : (2 * m - 1) ^ 2 ≤ (Ball cs b c 
         linarith
     have h6 := sum_blocks (2 * B.card) β n
     have h7 : (β : ℤ) < 2 * B.card := by have := h2 2 (by omega); exact_mod_cast this
-    have h8 : ((2 * x + 1) ^ 2 : ℤ) ≤ β ∨ (x : ℤ) = 4 ∧ (71 : ℤ) ≤ β := by
-      rcases b2 with b2 | ⟨h9, b2⟩
-      · left; exact_mod_cast b2
-      · right; exact ⟨by omega, by exact_mod_cast b2⟩
+    have h8 : (21 * x ^ 2 : ℤ) < (x + 1) * β := by exact_mod_cast b2
     exact size_arith hx h7 h8 h4 h5 h6
 
 end Ps

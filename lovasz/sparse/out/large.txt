@@ -1,0 +1,9 @@
+kind=1 p=101 m=5: L=5:1 L=6:3 groups:4 one special:6 tree not tried:6 walk tests r=2:4 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
+kind=0 p=71 m=5: L=6:4 L=7:1 groups:5 one special:10 short chain:1 tree not tried:10 walk tests r=2:4 walk tests r=3:1 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
+kind=1 p=71 m=7: L=5:1 L=6:4 groups:5 one special:8 short chain:15 tree not tried:10 two specials:2 walk tests r=2:5 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
+kind=1 p=83 m=7: L=6:5 groups:5 one special:7 short chain:5 tree not tried:9 two specials:2 walk tests r=2:5 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0
+kind=1 p=71 m=9: L=5:2 L=6:2 groups:4 l<5:1 not whole:2 one special:7 short chain:14 tree not tried:7 walk tests r=2:4 | max nbrs on C 1, among U 2, free C0 1, M 2 | violations 0
+kind=0 p=89 m=9: L=5:2 L=6:2 groups:4 one special:4 short chain:8 tree not tried:7 two specials:3 walk tests r=2:4 | max nbrs on C 1, among U 2, free C0 1, M 2 | violations 0
+kind=1 p=89 m=11: L=5:3 groups:3 l<5:1 one special:2 short chain:5 tree not tried:5 two specials:3 walk tests r=2:3 | max nbrs on C 1, among U 2, free C0 1, M 2 | violations 0
+kind=0 p=101 m=5: L=6:2 L=8:2 groups:4 one special:5 tree not tried:7 two specials:2 walk tests r=2:2 walk tests r=3:2 | max nbrs on C 1, among U 1, free C0 1, M 1 | violations 0
+kind=1 p=79 m=13: L=5:3 groups:3 l<5:5 not whole:2 one special:2 short chain:66 tree not tried:6 two specials:4 walk tests r=2:3 | max nbrs on C 1, among U 1, free C0 1, M 2 | violations 0

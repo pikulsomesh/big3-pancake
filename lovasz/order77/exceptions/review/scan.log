@@ -1,0 +1,108 @@
+refl(1, 1) p7 th2 k 4 | v 24 loop points 8 of 8 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 24 12 16 4 | components of U: 1 x (size 16, T2 16) | 
+refl(1, 1) p7 th2~ k 4 | v 24 loop points 8 of 8 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 24 12 16 4 | components of U: 1 x (size 16, T2 16) | 
+refl(1, 1) p7 th2 x7 k 28 | v 168 loop points 56 of 56 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 168 84 112 28 | components of U: 1 x (size 112, T2 112) | 
+refl(1, 2) p7 th2 k 4 | v 24 loop points 8 of 8 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 24 12 16 4 | components of U: 1 x (size 16, T2 16) | 
+refl(1, 2) p7 th2~ k 4 | v 24 loop points 8 of 8 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 24 12 16 4 | components of U: 1 x (size 16, T2 16) | 
+refl(1, 2) p7 th2 x7 k 28 | v 168 loop points 56 of 56 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 168 84 112 28 | components of U: 1 x (size 112, T2 112) | 
+refl(1, 3) p7 th2 k 4 | v 24 loop points 8 of 8 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 24 12 16 4 | components of U: 1 x (size 16, T2 16) | 
+refl(1, 3) p7 th2~ k 4 | v 24 loop points 8 of 8 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 24 12 16 4 | components of U: 1 x (size 16, T2 16) | 
+refl(1, 3) p7 th2 x7 k 28 | v 168 loop points 56 of 56 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 168 84 112 28 | components of U: 1 x (size 112, T2 112) | 
+refl(-1, 1) p7 th2 x7 k 14 | v 168 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 252 98 28 14 | components of U: 1 x (size 140, T2 28) | 
+refl(-1, 2) p7 th2 x7 k 14 | v 168 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 252 98 28 14 | components of U: 1 x (size 140, T2 28) | 
+refl(-1, 3) p7 th2 x7 k 14 | v 168 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 252 98 28 14 | components of U: 1 x (size 140, T2 28) | 
+refl(1, 1) p13 th7 k 3 | v 156 loop points 6 of 6 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 328 33 0 3 | components of U: 1 x (size 150, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p13 th7~ k 3 | v 156 loop points 6 of 6 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 328 33 0 3 | components of U: 1 x (size 150, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p13 th7 x7 k 21 | v 1092 loop points 42 of 42 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2296 231 0 21 | components of U: 1 x (size 1050, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p13 th8 k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 301 35 21 7 | components of U: 1 x (size 1, T2 7) 1 x (size 141, T2 14) | odd component
+refl(1, 1) p13 th8~ k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 301 35 21 7 | components of U: 1 x (size 1, T2 7) 1 x (size 141, T2 14) | odd component
+refl(1, 1) p13 th8 x7 k 7 | v 1092 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2464 77 0 7 | components of U: 1 x (size 1078, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p13 th10 k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 287 63 7 7 | components of U: 1 x (size 142, T2 7) | 
+refl(1, 1) p13 th10~ k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 287 63 7 7 | components of U: 1 x (size 142, T2 7) | 
+refl(1, 1) p13 th10 x7 k 7 | v 1092 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2464 77 0 7 | components of U: 1 x (size 1078, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 2) p13 th7 k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 221 117 13 13 | components of U: 1 x (size 130, T2 13) | 
+refl(1, 2) p13 th7~ k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 247 65 39 13 | components of U: 1 x (size 130, T2 39) | 
+refl(1, 2) p13 th7 x7 k 91 | v 1092 loop points 182 of 182 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 1547 819 91 91 | components of U: 1 x (size 910, T2 91) | 
+refl(1, 2) p13 th8 k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 287 63 7 7 | components of U: 1 x (size 142, T2 7) | 
+refl(1, 2) p13 th8~ k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 301 35 21 7 | components of U: 1 x (size 142, T2 21) | 
+refl(1, 2) p13 th8 x7 k 7 | v 1092 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2464 77 0 7 | components of U: 1 x (size 1078, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 2) p13 th10 k 6 | v 156 loop points 12 of 12 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 298 54 6 6 | components of U: 1 x (size 144, T2 6) | 
+refl(1, 2) p13 th10~ k 6 | v 156 loop points 12 of 12 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 310 30 18 6 | components of U: 1 x (size 144, T2 18) | 
+refl(1, 2) p13 th10 x7 k 42 | v 1092 loop points 84 of 84 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2086 378 42 42 | components of U: 1 x (size 1008, T2 42) | 
+refl(1, 3) p13 th7 k 6 | v 156 loop points 12 of 12 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 310 30 18 6 | components of U: 1 x (size 144, T2 18) | 
+refl(1, 3) p13 th7~ k 6 | v 156 loop points 12 of 12 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 298 54 6 6 | components of U: 1 x (size 144, T2 6) | 
+refl(1, 3) p13 th7 x7 k 42 | v 1092 loop points 84 of 84 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2170 210 126 42 | components of U: 1 x (size 1008, T2 126) | 
+refl(1, 3) p13 th8 k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 247 65 39 13 | components of U: 1 x (size 130, T2 39) | 
+refl(1, 3) p13 th8~ k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 221 117 13 13 | components of U: 1 x (size 130, T2 13) | 
+refl(1, 3) p13 th8 x7 k 91 | v 1092 loop points 182 of 182 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 1729 455 273 91 | components of U: 1 x (size 910, T2 273) | 
+refl(1, 3) p13 th10 k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 301 35 21 7 | components of U: 1 x (size 142, T2 21) | 
+refl(1, 3) p13 th10~ k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 287 63 7 7 | components of U: 1 x (size 142, T2 7) | 
+refl(1, 3) p13 th10 x7 k 7 | v 1092 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2464 77 0 7 | components of U: 1 x (size 1078, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 1) p13 th7 x7 k 14 | v 1092 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2408 98 28 14 | components of U: 1 x (size 1064, T2 28) | 
+refl(-1, 1) p13 th8 x7 k 14 | v 1092 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2408 98 28 14 | components of U: 1 x (size 1064, T2 28) | 
+refl(-1, 1) p13 th10 x7 k 14 | v 1092 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2408 98 28 14 | components of U: 1 x (size 1064, T2 28) | 
+refl(-1, 2) p13 th7 k 3 | v 156 loop points 6 of 6 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 328 33 0 3 | components of U: 1 x (size 150, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p13 th7~ k 3 | v 156 loop points 6 of 6 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 336 18 6 4 | components of U: 1 x (size 150, T2 6) | 
+refl(-1, 2) p13 th7 x7 k 21 | v 1092 loop points 42 of 42 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2296 231 0 21 | components of U: 1 x (size 1050, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p13 th8 k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 221 117 13 13 | components of U: 1 x (size 130, T2 13) | 
+refl(-1, 2) p13 th8~ k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 221 117 13 13 | components of U: 1 x (size 130, T2 13) | 
+refl(-1, 2) p13 th8 x7 k 91 | v 1092 loop points 182 of 182 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 1547 819 91 91 | components of U: 1 x (size 910, T2 91) | 
+refl(-1, 2) p13 th10 k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 280 77 0 7 | components of U: 1 x (size 142, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p13 th10~ k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 280 77 0 7 | components of U: 1 x (size 142, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p13 th10 x7 k 7 | v 1092 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2464 77 0 7 | components of U: 1 x (size 1078, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p13 th7 k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 280 77 0 7 | components of U: 1 x (size 142, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p13 th7~ k 7 | v 156 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 280 77 0 7 | components of U: 1 x (size 142, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p13 th7 x7 k 7 | v 1092 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2464 77 0 7 | components of U: 1 x (size 1078, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p13 th8 k 3 | v 156 loop points 6 of 6 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 336 18 6 4 | components of U: 1 x (size 150, T2 6) | 
+refl(-1, 3) p13 th8~ k 3 | v 156 loop points 6 of 6 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 328 33 0 3 | components of U: 1 x (size 150, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p13 th8 x7 k 21 | v 1092 loop points 42 of 42 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 2352 126 42 28 | components of U: 1 x (size 1050, T2 42) | 
+refl(-1, 3) p13 th10 k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 221 117 13 13 | components of U: 1 x (size 130, T2 13) | 
+refl(-1, 3) p13 th10~ k 13 | v 156 loop points 26 of 26 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 221 117 13 13 | components of U: 1 x (size 130, T2 13) | 
+refl(-1, 3) p13 th10 x7 k 91 | v 1092 loop points 182 of 182 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 1547 819 91 91 | components of U: 1 x (size 910, T2 91) | 
+SL 13 7 7 k 3 | v 312 loop points 6 of 6 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 692 33 0 3 | components of U: 1 x (size 306, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 13 7 8 k 26 | v 312 loop points 52 of 52 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 494 130 78 26 | components of U: 1 x (size 260, T2 78) | 
+SL 13 7 10 k 12 | v 312 loop points 24 of 24 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 596 108 12 12 | components of U: 1 x (size 288, T2 12) | 
+SL 13 8 7 k 26 | v 312 loop points 52 of 52 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 442 234 26 26 | components of U: 1 x (size 260, T2 26) | 
+SL 13 8 8 k 7 | v 312 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 644 77 0 7 | components of U: 1 x (size 298, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 13 8 10 k 7 | v 312 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 644 77 0 7 | components of U: 1 x (size 298, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 13 10 7 k 12 | v 312 loop points 24 of 24 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 620 60 36 12 | components of U: 1 x (size 288, T2 36) | 
+SL 13 10 8 k 7 | v 312 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 644 77 0 7 | components of U: 1 x (size 298, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 13 10 10 k 14 | v 312 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 574 126 14 14 | components of U: 1 x (size 284, T2 14) | 
+refl(1, 1) p29 th3 k 5 | v 1740 loop points 10 of 10 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 4000 55 0 5 | components of U: 1 x (size 1730, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p29 th3~ k 5 | v 1740 loop points 10 of 10 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 4000 55 0 5 | components of U: 1 x (size 1730, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p29 th7 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p29 th7~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p29 th18 k 7 | v 1740 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3976 77 0 7 | components of U: 1 x (size 1726, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 1) p29 th18~ k 7 | v 1740 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3976 77 0 7 | components of U: 1 x (size 1726, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(1, 2) p29 th3 k 14 | v 1740 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3906 126 14 14 | components of U: 1 x (size 1712, T2 14) | 
+refl(1, 2) p29 th3~ k 14 | v 1740 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3934 70 42 14 | components of U: 1 x (size 1712, T2 42) | 
+refl(1, 2) p29 th7 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3895 135 15 15 | components of U: 1 x (size 1710, T2 15) | 
+refl(1, 2) p29 th7~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3925 75 45 15 | components of U: 1 x (size 1710, T2 45) | 
+refl(1, 2) p29 th18 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3895 135 15 15 | components of U: 1 x (size 1710, T2 15) | 
+refl(1, 2) p29 th18~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3925 75 45 15 | components of U: 1 x (size 1710, T2 45) | 
+refl(1, 3) p29 th3 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3925 75 45 15 | components of U: 1 x (size 1710, T2 45) | 
+refl(1, 3) p29 th3~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3895 135 15 15 | components of U: 1 x (size 1710, T2 15) | 
+refl(1, 3) p29 th7 k 14 | v 1740 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3934 70 42 14 | components of U: 1 x (size 1712, T2 42) | 
+refl(1, 3) p29 th7~ k 14 | v 1740 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3906 126 14 14 | components of U: 1 x (size 1712, T2 14) | 
+refl(1, 3) p29 th18 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3925 75 45 15 | components of U: 1 x (size 1710, T2 45) | 
+refl(1, 3) p29 th18~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3895 135 15 15 | components of U: 1 x (size 1710, T2 15) | 
+refl(-1, 2) p29 th3 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p29 th3~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p29 th7 k 7 | v 1740 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3976 77 0 7 | components of U: 1 x (size 1726, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p29 th7~ k 7 | v 1740 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3976 77 0 7 | components of U: 1 x (size 1726, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p29 th18 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 2) p29 th18~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p29 th3 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p29 th3~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p29 th7 k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p29 th7~ k 15 | v 1740 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3880 165 0 15 | components of U: 1 x (size 1710, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p29 th18 k 7 | v 1740 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3976 77 0 7 | components of U: 1 x (size 1726, T2 0) | parity (b): pieces consistent 1, components violating it 0
+refl(-1, 3) p29 th18~ k 7 | v 1740 loop points 14 of 14 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 3976 77 0 7 | components of U: 1 x (size 1726, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 29 3 3 k 5 | v 3480 loop points 10 of 10 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 8060 55 0 5 | components of U: 1 x (size 3470, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 29 3 7 k 28 | v 3480 loop points 56 of 56 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7868 140 84 28 | components of U: 1 x (size 3424, T2 84) | 
+SL 29 3 18 k 30 | v 3480 loop points 60 of 60 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7790 270 30 30 | components of U: 1 x (size 3420, T2 30) | 
+SL 29 7 3 k 28 | v 3480 loop points 56 of 56 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7812 252 28 28 | components of U: 1 x (size 3424, T2 28) | 
+SL 29 7 7 k 30 | v 3480 loop points 60 of 60 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7760 330 0 30 | components of U: 1 x (size 3420, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 29 7 18 k 15 | v 3480 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7940 165 0 15 | components of U: 1 x (size 3450, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 29 18 3 k 30 | v 3480 loop points 60 of 60 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7850 150 90 30 | components of U: 1 x (size 3420, T2 90) | 
+SL 29 18 7 k 15 | v 3480 loop points 30 of 30 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7940 165 0 15 | components of U: 1 x (size 3450, T2 0) | parity (b): pieces consistent 1, components violating it 0
+SL 29 18 18 k 14 | v 3480 loop points 28 of 28 distinct 1 degenerate 0 | triples with 0,1,2,3 points in Z: 7952 154 0 14 | components of U: 1 x (size 3452, T2 0) | parity (b): pieces consistent 1, components violating it 0

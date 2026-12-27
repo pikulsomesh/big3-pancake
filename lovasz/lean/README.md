@@ -348,6 +348,8 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `OrderFive/` proves both theorems of [`../order5/ORDER5.md`](../order5/ORDER5.md). Theorem F (`OrderFive.hamilton_cycle_of_orders_5_5`): if (ab)³ = 1, |ac| = |bc| = 5 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle. Theorem R″ (`Tiling.hamilton_cycle_of_no_short_relations`): if (ab)³ = 1, |bc| is odd, and |ac|, |bc| ≥ 5, the Cayley graph has a Hamilton cycle when no word with 3 or 4 letters a is an extra relation and no element of an explicit finite set becomes a power of abac. Nothing published is assumed. The lists and the finite groups are certificates that Lean checks in its kernel. See [its own page](OrderFive/README.md).
 
+`OrderFiveSeven/` proves Theorem F′ of [`../order57/ORDER57.md`](../order57/ORDER57.md) (`OrderFiveSeven.hamilton_cycle_of_orders_5_7`): if (ab)³ = 1, one of |ac|, |bc| is 5 and the other one 7, and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle. Nothing published is assumed. See [its own page](OrderFiveSeven/README.md).
+
 ## A ring that leaves the other hexagons connected
 
 `Tutte/` proves Lemmas 1 and 2, Theorem 6 and section 7 of [`../CONNECTED.md`](../CONNECTED.md). Theorem 6 says: for bipartite graphs with (ab)³ = 1, outside finitely many short relations, some ring of hexagons with a letter aba leaves the other hexagons connected, and its chords are described. Nothing published is assumed. This is one half of a plan and gives no new Hamilton cycle by itself. `Tutte/Connectivity.lean` has Hamidoune's theorem that a connected arc-transitive digraph has connectivity equal to its degree. The statements and the proof, which is shorter than the written one, are on [its own page](Tutte/README.md).
@@ -512,7 +514,31 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## Large |bc| of either parity, with short relations
 
-`ShortChains/` and `BagTree/` prove [`../SHORT_CHAINS.md`](../SHORT_CHAINS.md), sections 1 and 2: a Hamilton cycle when there is a closed chain of 3 or 4 hexagons, |bc| is large against the number of common neighbours of two points, and the turns of 3-chains are not small. Nothing published is assumed. The main statements are `ShortChains.hamilton_cycle_of_short_chain` and `hamilton_cycle_of_common`. See [its page](ShortChains/README.md).
+`SmallTurns/`, `ShortChains/` and `BagTree/` prove [`../SHORT_CHAINS.md`](../SHORT_CHAINS.md), sections 1 and 2: a Hamilton cycle when there is a closed chain of 3 or 4 hexagons and |bc| is large against the number of common neighbours of two points. Nothing published is assumed. The main statements are `SmallTurns.hamilton_cycle_of_short_chain` and `hamilton_cycle_of_common`. See [its page](SmallTurns/README.md).
+
+## Many common neighbours
+
+`ManyNeighbours/` proves [`../MANY_NEIGHBOURS.md`](../MANY_NEIGHBOURS.md): a closed chain of 4 hexagons but none of 3, and |bc| ≥ 10¹⁸, with no condition on common neighbours. Nothing published is assumed. The main statement is `ManyNeighbours.hamilton_cycle_of_four_chain`. See [its page](ManyNeighbours/README.md).
+
+`LargeOdd/` proves [`../large_odd/LARGE_ODD.md`](../large_odd/LARGE_ODD.md): the loop (abac)ᵏ gives a Hamilton cycle when ⟨b, c⟩ and a⟨b, c⟩a share only 1 and the average distance of two points is small compared with |bc|, or when balls of points grow and the points outside the loop are connected. Nothing published is assumed. The main statements are `LargeOdd.hamilton_cycle_of_average`, `LargeOdd.hamilton_cycle_of_growth`, `LargeOdd.hamilton_cycle_of_prime` and `LargeOdd.hamilton_cycle_of_odd_order`. See [its page](LargeOdd/README.md).
+
+`Pgl2/` proves [`../pgl2/PGL2.md`](../pgl2/PGL2.md): for groups inside PGL(2, q), q odd, with ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, there is a Hamilton cycle when |bc| ≥ 12 and |bc|⁴ ≥ 20q³. Nothing published is assumed. The main statement is `Pgl2.hamilton_cycle_of_pgl`. It also proves Theorem C, a Hamilton cycle for one family in which many points have many common neighbours, |bc| = (p − 1)/2 for every prime p ≡ 3 mod 4, p ≥ 7 (`Pgl2.theoremC`), by a shorter argument than the page and with the finite part checked by Lean's kernel. See [its page](Pgl2/README.md).
+
+`Sparse/` proves Theorem S of [`../sparse/SPARSE.md`](../sparse/SPARSE.md): (ab)³ = 1, |bc| ≥ 21 and no relation a x₁ ⋯ a x_r = 1 with r ≤ 4 and xᵢ ∈ ⟨b, c⟩∖{1, b}, with no condition on |ac| or on parities. Nothing published is assumed. The main statement is `Sparse.hamilton_cycle_of_noShort`. See [its page](Sparse/README.md).
+
+## Short relations
+
+`Dense/` proves [`../DENSE.md`](../DENSE.md): ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, a closed chain of 3 or 4 hexagons, and |bc| ≥ 10⁸³⁶, with no other condition. Nothing published is assumed. The main statements are `Dense.hamilton_cycle_of_chain` and `Dense.hamilton_cycle_of_large`. See [its page](Dense/README.md).
+
+## Overlaps of odd order
+
+`OddOverlap/` proves [`../ODD_OVERLAP.md`](../ODD_OVERLAP.md): the result for large |bc| without very short relations when ⟨b, c⟩ ∩ a⟨b, c⟩a consists of powers of bc and has odd order, and CORE_LOOPS.md without its condition on the gcd. Nothing published is assumed. The main statements are `OddOverlap.theoremA` and `hamilton_of_core_walk`. See [its page](OddOverlap/README.md). `Reflection/` proves Theorems 3 and 4 there: overlaps with short relations, and overlaps that contain a reflection (`OddShort.theoremB`, `Reflection.theoremC`). See [its page](Reflection/README.md).
+
+`OverlapDense/`, `ReflDense/`, `EvenOverlap/` and `OverlapOrder3/` prove [`../OVERLAP_LARGE.md`](../OVERLAP_LARGE.md): the same for very large |bc| without a condition on common neighbours, and partial results for the cases left out there. Nothing published is assumed. The main statements are `OverlapDense.hamilton_cycle_of_chain_mod`, `ReflDense.hamilton_cycle_of_reflection_odd`, `EvenOverlap.hamilton_cycle_of_central_reflection` and `OverlapOrder3.hamilton_of_abac`. See their pages: [1](OverlapDense/README.md), [2](ReflDense/README.md), [3](EvenOverlap/README.md), [4](OverlapOrder3/README.md).
+
+## |bc| odd and large
+
+`OddDegree/` proves [`../ODD_DEGREE.md`](../ODD_DEGREE.md): (ab)³ = 1, |bc| odd and |bc| ≥ 10⁸⁸⁰ |K₀|, where K₀ consists of the powers of bc in a⟨b, c⟩a, with no other condition. The main statements are `OddDegree.hamilton_cycle_of_odd_large` and `OddDegree.hamilton_cycle_of_rotations`. It uses `NoChainLarge/` ([`../NO_CHAIN_LARGE.md`](../NO_CHAIN_LARGE.md)), `OverlapOrder3/` and `ReflDense/`. `EvenRefl/` proves [`../EVEN_REFLECTION.md`](../EVEN_REFLECTION.md) for |bc| even, and `EvenAll/` ([its page](EvenAll/README.md)) proves [`../EVEN_LARGE.md`](../EVEN_LARGE.md), also for |bc| even. Nothing published is assumed. See their pages: [1](OddDegree/README.md), [2](NoChainLarge/README.md), [3](EvenRefl/README.md).
 
 ## A face that is the set of all neighbours of a point
 

@@ -1,0 +1,35 @@
+Syntax warning: Unbound global variable in f57b.g:69
+ GASMAN("collect"); f:=SmallerDegreePermutationRepresentation(K:cheap); S:=List(g,x->Image(f,x)); KK:=Group(S); cnt:=0;
+                                                                                           ^
+Syntax warning: Unbound global variable in f57b.g:71
+  h:=NaturalHomomorphismByNormalSubgroup(KK,N); q:=List(S,x->Image(h,x)); Q:=Group(q); if qual(q,Size(Q))=true then
+                                                                   ^
+Syntax warning: Unbound global variable in f57b.g:72
+   if Size(N)=1 then AddSet(C,canon(fail,g)); else rr:=RegularActionHomomorphism(Q); AddSet(C,canon(Q,List(q,x->Image(rr,x)))); rr:=0; fi; cnt:=cnt+1; fi; fi; od;
+                                                                                                                      ^^
+H 322560 deg 64 qualifying quotients 2 | T4:abcabcbcbcbcbcbabcbcbcbcbcbcabcbcbcb
+H 24360 deg 60 qualifying quotients 1 | T4:abcabcbcbcbcabcabcbcbcbc
+H 24360 deg 60 qualifying quotients 1 | T4:abcbcabcbcbcbcabcbcabcbcbcbc
+H 24360 deg 60 qualifying quotients 1 | T4:abcabcbcbcbcbcbcabcbcbcabcbcbcbc
+H 137760 deg 1680 qualifying quotients 2 | T4:abcbcabcbcbcbabcbcbcbcbcabcbcbcbcb
+H 48720 deg 840 qualifying quotients 2 | T4:abcabcbcbcbcabcbcbcabcbcbcbcbcbc
+H 24360 deg 60 qualifying quotients 1 | T4:abcbcbcbabcbcbcbcbcbcbabcbcbcbabcbcbcbcbcbcb
+H 48720 deg 840 qualifying quotients 2 | W:abcbcbcbabcbcbca
+H 48720 deg 840 qualifying quotients 2 | W:abcbcbcbacabcbcbca
+H 24360 deg 435 qualifying quotients 1 | T3:abcbabcbabcb & T4:abcbcbcabcbcbcabcbcbcabcbcbc
+H 5040 deg 120 qualifying quotients 1 | T3:abcbcbabcbcbabcbcb & T4:abcbcbcabcbcbcbabcbcbcbcabcbcbcbcb
+H 5040 deg 120 qualifying quotients 1 | T3:abcbcbabcbcbabcbcb & T4:abcbabcbcbcbcbcbcbabcbabcbcbcbcbcbcb
+H 24360 deg 435 qualifying quotients 1 | T3:abcbcbcbabcbcbcbabcbcbcb & T4:abcbcabcbcabcbcabcbc
+H 5040 deg 120 qualifying quotients 1 | T3:abcbcbcbcbabcbcbcbcbabcbcbcbcb & T4:abcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcb
+H 5040 deg 120 qualifying quotients 1 | T4:abcbcbabcbcbcbabcbcbabcbcbcb & T4:abcbabcbcbcbcbcbabcbabcbcbcbcbcb
+H 5040 deg 120 qualifying quotients 1 | T4:abcbcbabcbcbcbabcbcbabcbcbcb & T4:abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcbcbcbcbcb
+H 5040 deg 120 qualifying quotients 1 | T4:abcbcbcabcbcbcbabcbcbcbcabcbcbcbcb & T4:abcbabcbcbcbcbcbcbabcbabcbcbcbcbcbcb
+H 322560 deg 960 qualifying quotients 6 | T4:abcbcbcbcbabcbcbcbcbabcbcbcbcbabcbcbcbcb & T4:abcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcb
+H 24360 deg 435 qualifying quotients 1 | T4:abcbcabcbcbcbcbcabcbcabcbcbcbcbc & T4:abcbabcbcbcbcbcbabcbabcbcbcbcbcb
+H 24360 deg 435 qualifying quotients 1 | T4:abcbcabcbcbcbcbcabcbcabcbcbcbcbc & T4:abcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcb
+H 5040 deg 120 qualifying quotients 1 | T4:abcbabcbcbcbcbcbabcbabcbcbcbcbcb & T4:abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcbcbcbcbcb
+H 322560 deg 960 qualifying quotients 6 | T4:abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb & T4:abcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcb
+H 24360 deg 60 qualifying quotients 1 | W:abcbcacbca & exchanged W:bcbcacabcbcb
+H 24360 deg 60 qualifying quotients 1 | W:abcbcacbca on both sides, normaliser relation
+groups 24 qualifying marked groups 22 orders [ [ 5040, 3 ], [ 24360, 9 ], [ 40320, 1 ], [ 48720, 1 ], [ 68880, 1 ], [ 80640, 1 ], [ 137760, 1 ], [ 161280, 3 ], [ 322560, 2 ] ]
+cycles 22 ok 22 same set of marked groups true
