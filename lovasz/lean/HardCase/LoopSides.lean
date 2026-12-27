@@ -509,6 +509,33 @@ lemma cover {p : G ⧸ D} (hp : p ∉ Z) : ∃ g, Out a b c D Z g ∧ Rel a b D 
 /-- the point in the component of the `xᵢ` -/
 def ox (a b c : G) (D : Subgroup G) : G ⧸ D := ((1 * (b * c) * a : G) : G ⧸ D)
 
+lemma smul_mem {x : G} (hx : x ∈ T0) {p : G ⧸ D} : x • p ∈ Z ↔ p ∈ Z := by
+  have key : ∀ x ∈ T0, ∀ p : G ⧸ D, p ∈ Z → x • p ∈ Z := by
+    intro x hx p hp
+    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
+    obtain ⟨τ, hτ, h⟩ := (H.mz g).1 hp
+    refine (H.mz (x * g)).2 ⟨x * τ, Subgroup.mul_mem _ hx hτ, ?_⟩
+    rwa [show (x * τ)⁻¹ * (x * g) = τ⁻¹ * g by group]
+  refine ⟨fun h => ?_, key x hx p⟩
+  have := key x⁻¹ (Subgroup.inv_mem _ hx) _ h
+  rwa [inv_smul_smul] at this
+
+omit H in
+/-- A symmetry that keeps `Z` keeps the components outside `Z`. -/
+lemma rel_smul_of {x : G} (hx : ∀ p : G ⧸ D, x • p ∈ Z ↔ p ∈ Z) {p q : G ⧸ D} (h : Rel a b D Z p q) :
+    Rel a b D Z (x • p) (x • q) := by
+  obtain ⟨hp, hq, h⟩ := h
+  let f : outGraph a b D Z →g outGraph a b D Z :=
+    { toFun := fun p => ⟨x • p.1, fun h => p.2 ((hx _).1 h)⟩
+      map_rel' := by
+        rintro p q ⟨h1, g, h2, h3⟩
+        refine ⟨fun h => h1 (Subtype.ext (smul_left_cancel x (congrArg Subtype.val h))), x * g, ?_⟩
+        exact ⟨(Pts.mem_tri_smul x g p.1).2 h2, (Pts.mem_tri_smul x g q.1).2 h3⟩ }
+  exact ⟨_, _, h.map f⟩
+
+lemma rel_smul {x : G} (hx : x ∈ T0) {p q : G ⧸ D} (h : Rel a b D Z p q) :
+    Rel a b D Z (x • p) (x • q) := rel_smul_of (fun _ => H.smul_mem hx) h
+
 variable [Finite G]
 
 lemma from_x (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * c)) {τ g : G} (hτ : τ ∈ T0)
@@ -589,7 +616,7 @@ lemma step_y [Finite G] (hl : 4 ≤ orderOf (a * c)) {τ : G} (hτ : τ ∈ T0) 
 variable [Finite G]
 
 /-- a flag at one of the `yᵢ` outside the ring -/
-def OutY (a b c : G) (D : Subgroup G) (g : G) : Prop :=
+def _root_.HardCase.OutY (a b c : G) (D : Subgroup G) (g : G) : Prop :=
   ∃ τ ∈ Subgroup.zpowers (turn a b c), a * (τ⁻¹ * g) ∈ D ∧ ¬ Ring a b c g
 
 /-! ### Parity -/
@@ -676,30 +703,6 @@ lemma piece (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * c))
         rw [e2, H.pb]; exact H.onZ_y hs
 
 /-! ### Turning the loop -/
-
-omit [Finite G] in
-lemma smul_mem {x : G} (hx : x ∈ T0) {p : G ⧸ D} : x • p ∈ Z ↔ p ∈ Z := by
-  have key : ∀ x ∈ T0, ∀ p : G ⧸ D, p ∈ Z → x • p ∈ Z := by
-    intro x hx p hp
-    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
-    obtain ⟨τ, hτ, h⟩ := (H.mz g).1 hp
-    refine (H.mz (x * g)).2 ⟨x * τ, Subgroup.mul_mem _ hx hτ, ?_⟩
-    rwa [show (x * τ)⁻¹ * (x * g) = τ⁻¹ * g by group]
-  refine ⟨fun h => ?_, key x hx p⟩
-  have := key x⁻¹ (Subgroup.inv_mem _ hx) _ h
-  rwa [inv_smul_smul] at this
-
-omit [Finite G] in
-lemma rel_smul {x : G} (hx : x ∈ T0) {p q : G ⧸ D} (h : Rel a b D Z p q) :
-    Rel a b D Z (x • p) (x • q) := by
-  obtain ⟨hp, hq, h⟩ := h
-  let f : outGraph a b D Z →g outGraph a b D Z :=
-    { toFun := fun p => ⟨x • p.1, fun h => p.2 ((H.smul_mem hx).1 h)⟩
-      map_rel' := by
-        rintro p q ⟨h1, g, h2, h3⟩
-        refine ⟨fun h => h1 (Subtype.ext (smul_left_cancel x (congrArg Subtype.val h))), x * g, ?_⟩
-        exact ⟨(Pts.mem_tri_smul x g p.1).2 h2, (Pts.mem_tri_smul x g q.1).2 h3⟩ }
-  exact ⟨_, _, h.map f⟩
 
 /-- If one `yᵢ` is next to the component of the `xᵢ`, all are. -/
 lemma all_y (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * c)) {g g' : G}
@@ -1047,7 +1050,6 @@ theorem loop_hamiltonian_of_comps {G : Type u} [Group G] [Fintype G] [DecidableE
     (hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite)
     (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c})))
     (hd : 6 ≤ (nbrs a (Subgroup.closure {b, c})).ncard)
-    (hk : 3 ≤ orderOf (turn a b c))
     (h2k : (loopPoints a b c (Subgroup.closure {b, c})).ncard = 2 * orderOf (turn a b c))
     (hring : ∀ g, (∃ p ∈ tri a b (Subgroup.closure {b, c}) g,
         ∃ q ∈ tri a b (Subgroup.closure {b, c}) g, p ≠ q ∧
@@ -1105,7 +1107,7 @@ theorem loop_sides_hamiltonian {G : Type u} [Group G] [Fintype G] [DecidableEq G
       Z2 a b (Subgroup.closure {b, c}) Z B) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   obtain ⟨hn, heven⟩ := loop_sides a b c ha hb hc hab hac hbc hgen h3 hbip hv hk hm h2k hring hF Z hZ
-  exact loop_hamiltonian_of_comps a b c ha hb hc hab hac hbc hgen h3 hbip hv hd hk h2k hring Z hZ (by omega) heven h2
+  exact loop_hamiltonian_of_comps a b c ha hb hc hab hac hbc hgen h3 hbip hv hd h2k hring Z hZ (by omega) heven h2
 
 end HardCase
 
