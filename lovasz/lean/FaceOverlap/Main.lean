@@ -88,22 +88,26 @@ lemma cycle_of_reflection [Fintype G] [DecidableEq G]
 
 end
 
-/-- **Theorems 1 and 1'** of `lovasz/FACE_OVERLAP.md`, for any normal subgroup `N ≤ ⟨ac⟩` that contains
-`K = ⟨ac⟩ ∩ ⟨bc⟩`. -/
-theorem hamilton_cycle_of_normal {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
+/-- Let `N ≤ ⟨ac⟩` be a normal subgroup that contains `K = ⟨ac⟩ ∩ ⟨bc⟩`. A forest of triples in `G/N` that
+joins all points to the face, merged to one point, gives a Hamilton cycle of `G`, if the face leaves one
+cycle on its points in `G`. -/
+theorem hamilton_cycle_of_forest {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (N : Subgroup G) [N.Normal] (hN : N ≤ Subgroup.zpowers (a * c))
-    (hKN : Subgroup.zpowers (a * c) ⊓ Subgroup.zpowers (b * c) ≤ N) (u : ℤ) (k l d : ℕ)
+    (hKN : Subgroup.zpowers (a * c) ⊓ Subgroup.zpowers (b * c) ≤ N) (u : ℤ) (k l : ℕ)
     (hk : Nat.card (Subgroup.zpowers (a * c) ⊓ Subgroup.zpowers (b * c) : Subgroup G) = k)
     (hu : (b * c) ^ (orderOf (b * c) / k) = (a * c) ^ u) (hcop : IsCoprime (k : ℤ) (u - 1))
     (hl : orderOf ((a * c : G) : G ⧸ N) = l)
-    (hd : {p : (G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)} |
-      ∃ x ∈ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}, p = (x * (a : G ⧸ N) : G ⧸ N)}.ncard = d)
-    (hv : Even (Nat.card ((G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}) + l))
-    (hl2 : 2 ≤ l) (hld : 2 * l ≤ d)
-    (h : 40 ≤ d ∨ 4 ≤ l ∧ (12 ≤ d ∨ Even l)) :
+    (haD : (a : G ⧸ N) ∉ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)})
+    (hF : ∀ Z : Finset ((G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}),
+      (∀ p, p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({(a : G ⧸ N), (c : G ⧸ N)} : Set (G ⧸ N)),
+        ((e : G ⧸ N) : (G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}) = p) → Z.card = l →
+      Pts (a : G ⧸ N) (b : G ⧸ N) (c : G ⧸ N) (Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}) →
+      ∃ S : Finset (G ⧸ N), JoinsAll (a : G ⧸ N) (b : G ⧸ N)
+          (Z : Set ((G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)})) S ∧
+        2 * S.card + Z.card = Nat.card ((G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)})) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have I := invs_of_order ha hb hc hab hac hbc
   by_cases hrefl : ∀ i j : ℤ, (a * c) ^ i ≠ (b * c) ^ j * c
@@ -133,9 +137,7 @@ theorem hamilton_cycle_of_normal {G : Type u} [Group G] [Fintype G] [DecidableEq
       obtain ⟨n, hn⟩ := h1.2
       exact (mem_dihedral I.b2 I.c2).2 ⟨n, Or.inl hn.symm⟩
     · exact absurd (hi.trans h) (hrefl i j)
-  rw [← hDi] at hd hv
-  have hd : (nbrs (a : G ⧸ N) (im N D)).ncard = d := hd
-  have haD : (a : G ⧸ N) ∉ im N D := notMem_of_degree (by omega)
+  rw [← hDi] at haD hF
   have sq : ∀ x : G, x * x = 1 → (x : G ⧸ N) * (x : G ⧸ N) = 1 := fun x hx => by
     rw [← QuotientGroup.mk_mul, hx]; rfl
   have hbD' : (b : G ⧸ N) ∈ im N D := ⟨b, Subgroup.subset_closure (by simp), rfl⟩
@@ -192,10 +194,14 @@ theorem hamilton_cycle_of_normal {G : Type u} [Group G] [Fintype G] [DecidableEq
   obtain ⟨S, hS, hSc⟩ : ∃ S : Finset (G ⧸ N),
       JoinsAll (a : G ⧸ N) (b : G ⧸ N) (Z : Set ((G ⧸ N) ⧸ im N D)) S ∧
         2 * S.card + Z.card = Nat.card ((G ⧸ N) ⧸ im N D) := by
-    rcases h with h | ⟨h4, h | h⟩
-    · exact FaceAny.forest_all HQ (by omega) (hZc ▸ hv) (by omega) (Or.inr (by omega)) (by omega)
-    · exact FaceAny.forest_all HQ (by omega) (hZc ▸ hv) (by omega) (Or.inl (by omega)) (by omega)
-    · exact FaceAll.forest HQ ((Nat.even_add.1 hv).2 h) (hZc ▸ h) (by omega) (by omega)
+    refine hF Z (fun p => ?_) hZc HQ
+    have e : Subgroup.closure ({(a : G ⧸ N), (c : G ⧸ N)} : Set (G ⧸ N)) =
+        (Subgroup.closure ({a, c} : Set G)).map (QuotientGroup.mk' N) := by
+      rw [MonoidHom.map_closure, Set.image_pair]; rfl
+    rw [hZm, e]
+    constructor
+    · rintro ⟨x, hx, rfl⟩; exact ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩; exact ⟨x, hx, rfl⟩
   obtain ⟨T, hT, hTc⟩ := lift (a := a) (b := b) N hK hZ0 hS hSc
   have hZG : ∀ p : G ⧸ D, below N p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G),
       ((e : G) : G ⧸ D) = p := by
@@ -214,6 +220,31 @@ theorem hamilton_cycle_of_normal {G : Type u} [Group G] [Fintype G] [DecidableEq
     ⟨((1 : G) : G ⧸ D), mem_filter.2 ⟨mem_univ _, (hZG _).2 ⟨1, Subgroup.one_mem _, rfl⟩⟩⟩
     (R.good fun p => by
       rw [Finset.mem_coe, mem_filter]; exact (and_iff_right (mem_univ _)).trans (hZG p)) hT hTc
+
+/-- **Theorems 1 and 1'** of `lovasz/FACE_OVERLAP.md`, for any normal subgroup `N ≤ ⟨ac⟩` that contains
+`K = ⟨ac⟩ ∩ ⟨bc⟩`. -/
+theorem hamilton_cycle_of_normal {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (N : Subgroup G) [N.Normal] (hN : N ≤ Subgroup.zpowers (a * c))
+    (hKN : Subgroup.zpowers (a * c) ⊓ Subgroup.zpowers (b * c) ≤ N) (u : ℤ) (k l d : ℕ)
+    (hk : Nat.card (Subgroup.zpowers (a * c) ⊓ Subgroup.zpowers (b * c) : Subgroup G) = k)
+    (hu : (b * c) ^ (orderOf (b * c) / k) = (a * c) ^ u) (hcop : IsCoprime (k : ℤ) (u - 1))
+    (hl : orderOf ((a * c : G) : G ⧸ N) = l)
+    (hd : {p : (G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)} |
+      ∃ x ∈ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}, p = (x * (a : G ⧸ N) : G ⧸ N)}.ncard = d)
+    (hv : Even (Nat.card ((G ⧸ N) ⧸ Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)}) + l))
+    (hl2 : 2 ≤ l) (hld : 2 * l ≤ d)
+    (h : 40 ≤ d ∨ 4 ≤ l ∧ (12 ≤ d ∨ Even l)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  have hdeg : (nbrs (a : G ⧸ N) (Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)})).ncard = d := hd
+  refine hamilton_cycle_of_forest a b c ha hb hc hab hac hbc hgen h3 N hN hKN u k l hk hu hcop hl
+    (notMem_of_degree (by omega)) fun Z hZ hZc HQ => ?_
+  rcases h with h | ⟨h4, h | h⟩
+  · exact FaceAny.forest_all HQ (by omega) (hZc ▸ hv) (by omega) (Or.inr (by omega)) (by omega)
+  · exact FaceAny.forest_all HQ (by omega) (hZc ▸ hv) (by omega) (Or.inl (by omega)) (by omega)
+  · exact FaceAll.forest HQ ((Nat.even_add.1 hv).2 h) (hZc ▸ h) (by omega) (by omega)
 
 /-- **Theorems 1 and 1'** of `lovasz/FACE_OVERLAP.md`. A finite group `G` is generated by distinct
 involutions `a, b, c` with `(ab)³ = 1`. `K = ⟨ac⟩ ∩ ⟨bc⟩` has `k` elements, `(bc)^(|bc|/k) = (ac)^u` and

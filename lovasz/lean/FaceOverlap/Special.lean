@@ -173,11 +173,63 @@ lemma FF_le {Y₀ : N.P} {S : Finset N.P} : K τ w (AA N P B) (AA N P B ∪ UP N
       omega
   · simp only [h5, ite_false]; omega
 
-/-- **Blocks with the special part**, when all points of `P` are in it. -/
-lemma rowS {Y₀ : N.P} (hS : Sp N P = {Y₀}) (hB : B ∈ big N) (h0 : Y₀ ∈ B)
+/-- the cut condition for a block with one pair -/
+lemma pair_cut {Y₀ Y : N.P} (hS : Sp N P = {Y₀}) (h0 : Y₀ ∈ B)
     (cut : ∀ W : Finset V, Disjoint W P → 2 * n ≤ 3 * W.card → 2 * n ≤ 3 * (W ∪ P)ᶜ.card →
-      11 / 5 * n ≤ K τ w W (W ∪ P)ᶜ) :
-    0 ≤ val N w n 1 P B ∨ (RR N P B).card ≤ 4 ∧ -(2 * n) < val N w n 1 P B := by
+      11 / 5 * n ≤ K τ w W (W ∪ P)ᶜ) (hY : (od N P B).erase Y₀ = {Y}) (hk : sz N Y = 2)
+    (hs : 2 * n ≤ 3 * ((sg N P B).card : ℚ)) (h : 2 * n + 12 ≤ 3 * ((RR N P B).card : ℚ)) :
+    2 ≤ CC N w P B + uu N w P B Y₀ := by
+  have hn := H.hn
+  have hsp : Y₀ ∈ Sp N P := by rw [hS]; exact mem_singleton_self _
+  have hod : Y₀ ∈ od N P B := mem_filter.2 ⟨h0, fun h => h.1 hsp⟩
+  have hYe : Y ∈ (od N P B).erase Y₀ := by rw [hY]; exact mem_singleton_self Y
+  have hYB := mem_of_mem_erase hYe
+  have hYs : Y ∉ Sp N P := fun h => by rw [hS, mem_singleton] at h; exact (mem_erase.1 hYe).1 h
+  have hS1 : ∀ X ∈ ({Y} : Finset N.P), X ∉ Sp N P := by simpa using hYs
+  have hS2 : ({Y} : Finset N.P) ⊆ od N P B := singleton_subset_iff.2 hYB
+  have f1 := FF_le H (N := N) (B := B) (Y₀ := Y₀) (S := {Y})
+  rw [hY, sdiff_self, bot_eq_empty, sum_empty, add_zero] at f1
+  have hd : Disjoint (AA N P B) (UP N {Y}) := disjoint_left.2 fun x hx hx' =>
+    disjoint_left.1 sg_od_disj ((mem_UP N).1 hx) (hS2 ((mem_UP N).1 hx'))
+  have hW : Disjoint (AA N P B ∪ UP N {Y}) P := disjoint_union_left.2 ⟨AA_P, UP_P hS1⟩
+  have hWc : (AA N P B ∪ UP N {Y}).card = (sg N P B).card + 2 := by
+    rw [card_union_of_disjoint hd, card_AA, card_UP, sum_singleton, hk]
+  obtain ⟨r1, r2⟩ := RR_card hS2 hS1
+  rw [sum_singleton, hk] at r2
+  push_cast at r2
+  have e1 : (AA N P B ∪ UP N {Y} ∪ P)ᶜ = RR N P B \ UP N {Y} := by
+    ext x; simp only [RR, mem_compl, mem_union, mem_sdiff]; tauto
+  have c1 := cut _ (AA_P (N := N) (B := B)) (by rw [card_AA]; exact hs) (by
+    change _ ≤ 3 * ((RR N P B).card : ℚ); linarith)
+  have c2 := cut _ hW (by rw [hWc]; push_cast; linarith) (by rw [e1, r2]; linarith)
+  have f0 := FF_le H (N := N) (B := B) (Y₀ := Y₀) (S := ∅)
+  have hU0 : UP N (∅ : Finset N.P) = ∅ := by ext x; simp [mem_UP]
+  rw [hU0, union_empty, sdiff_empty, hY, sum_singleton] at f0
+  have o1 := out_le H (B := B) hYs
+  rw [hk] at o1
+  push_cast at o1
+  have c4 : K τ w (AA N P B ∪ UP N {Y}) (AA N P B ∪ UP N {Y} ∪ P)ᶜ ≤
+      K τ w (AA N P B) (AA N P B ∪ UP N {Y} ∪ P)ᶜ + μ w (fun t => if In3 N B t then 0 else ct N Y t) := by
+    rw [K, K, ← μ_add]
+    refine μ_le H.wpos fun t => ?_
+    rw [np_add hd, np_UP, sum_singleton]
+    by_cases h5 : In3 N B t
+    · have a1 := In3_sum (P := P) H.card3 h5
+      rw [← sum_erase_add _ _ hod, hY, sum_singleton] at a1
+      have a2 := In3_le H.card3 h5 Y
+      have a3 := In3_le H.card3 h5 Y₀
+      split_ifs <;> omega
+    · rw [ite_eq_right h5]; split_ifs <;> omega
+  linarith
+
+/-- **Blocks with the special part**, when all points of `P` are in it. In the last case the singles and
+the other points are many, and there are no other parts. -/
+lemma rowS_gen {Y₀ : N.P} (hS : Sp N P = {Y₀}) (hB : B ∈ big N) (h0 : Y₀ ∈ B)
+    (pair : ∀ Y, (od N P B).erase Y₀ = {Y} → sz N Y = 2 → 2 * n ≤ 3 * ((sg N P B).card : ℚ) →
+      2 * n + 12 ≤ 3 * ((RR N P B).card : ℚ) → 2 ≤ CC N w P B + uu N w P B Y₀) :
+    0 ≤ val N w n 1 P B ∨ ((RR N P B).card ≤ 4 ∧ -(2 * n) < val N w n 1 P B) ∨
+      (2 * n ≤ 3 * ((AA N P B).card : ℚ) ∧ 2 * n + 12 ≤ 3 * ((RR N P B).card : ℚ) ∧
+        K τ w (AA N P B) (AA N P B ∪ P)ᶜ - n ≤ val N w n 1 P B) := by
   have hn := H.hn
   have hsp : Y₀ ∈ Sp N P := by rw [hS]; exact mem_singleton_self _
   have hod : Y₀ ∈ od N P B := mem_filter.2 ⟨h0, fun h => h.1 hsp⟩
@@ -218,8 +270,7 @@ lemma rowS {Y₀ : N.P} (hS : Sp N P = {Y₀}) (hB : B ∈ big N) (h0 : Y₀ ∈
     push_cast at hNq
     have hv : CC N w P B + uu N w P B Y₀ - n ≤ val N w n 1 P B := by nlinarith
     rcases hc with hc | hc
-    · exact Or.inr ⟨hc, by linarith⟩
-    left
+    · exact Or.inr (Or.inl ⟨hc, by linarith⟩)
     have hb3 : (3 : ℚ) ≤ (sg N P B).card := by exact_mod_cast (by omega : 3 ≤ (sg N P B).card)
     have k1 := H.K_ge (subset_refl (AA N P B)) AA_P
     rw [card_AA] at k1
@@ -231,14 +282,14 @@ lemma rowS {Y₀ : N.P} (hS : Sp N P = {Y₀}) (hB : B ∈ big N) (h0 : Y₀ ∈
       by_contra h
       exact hx.2 (hx.1 h)
     rcases lt_or_ge (3 * ((sg N P B).card : ℚ)) (2 * n) with hs | hs
-    · have : 2 * n ≤ (sg N P B).card * (n + 5 - (sg N P B).card) := by
+    · left
+      have : 2 * n ≤ (sg N P B).card * (n + 5 - (sg N P B).card) := by
         nlinarith [mul_nonneg (sub_nonneg.2 hb3) (sub_nonneg.2 hs.le)]
       linarith
     · rcases le_total (3 * ((RR N P B).card : ℚ)) (2 * n + 12) with h | h
-      · have := (deg_c hn hc h).1; linarith
-      · have := cut _ (AA_P (N := N) (B := B)) (by rw [card_AA]; exact hs) (by
-          change _ ≤ 3 * ((RR N P B).card : ℚ); linarith)
-        linarith
+      · left
+        have := (deg_c hn hc h).1; linarith
+      · exact Or.inr (Or.inr ⟨by rw [card_AA]; exact hs, h, by linarith⟩)
   · obtain ⟨Y, hY⟩ := card_eq_one.1 h
     have hYe : Y ∈ (od N P B).erase Y₀ := by rw [hY]; exact mem_singleton_self Y
     have hYB := mem_of_mem_erase hYe
@@ -255,7 +306,7 @@ lemma rowS {Y₀ : N.P} (hS : Sp N P = {Y₀}) (hB : B ∈ big N) (h0 : Y₀ ∈
       linarith
     rw [hx] at hv
     rcases hc with hc | hc
-    · exact Or.inr ⟨hc, by linarith⟩
+    · exact Or.inr (Or.inl ⟨hc, by linarith⟩)
     left
     suffices 2 ≤ CC N w P B + uu N w P B Y₀ by linarith
     have hS1 : ∀ X ∈ ({Y} : Finset N.P), X ∉ Sp N P := by simpa using hYs
@@ -290,31 +341,21 @@ lemma rowS {Y₀ : N.P} (hS : Sp N P = {Y₀}) (hB : B ∈ big N) (h0 : Y₀ ∈
         by_contra h
         exact hx.2 (hx.1 h)
       have := (deg_c hn hc h).2.1; linarith
-    · have c1 := cut _ (AA_P (N := N) (B := B)) (by rw [card_AA]; exact hs) (by
-        change _ ≤ 3 * ((RR N P B).card : ℚ); linarith)
-      have c2 := cut _ hW (by rw [hWc]; push_cast; linarith) (by rw [e1, r2]; linarith)
-      have f0 := FF_le H (N := N) (B := B) (Y₀ := Y₀) (S := ∅)
-      have hU0 : UP N (∅ : Finset N.P) = ∅ := by ext x; simp [mem_UP]
-      rw [hU0, union_empty, sdiff_empty, hY, sum_singleton] at f0
-      have o1 := out_le H (B := B) hYs
-      rw [hk] at o1
-      push_cast at o1
-      have c4 : K τ w (AA N P B ∪ UP N {Y}) (AA N P B ∪ UP N {Y} ∪ P)ᶜ ≤
-          K τ w (AA N P B) (AA N P B ∪ UP N {Y} ∪ P)ᶜ + μ w (fun t => if In3 N B t then 0 else ct N Y t) := by
-        rw [K, K, ← μ_add]
-        refine μ_le H.wpos fun t => ?_
-        rw [np_add hd, np_UP, sum_singleton]
-        by_cases h5 : In3 N B t
-        · have a1 := In3_sum (P := P) H.card3 h5
-          rw [← sum_erase_add _ _ hod, hY, sum_singleton] at a1
-          have a2 := In3_le H.card3 h5 Y
-          have a3 := In3_le H.card3 h5 Y₀
-          split_ifs <;> omega
-        · rw [ite_eq_right h5]; split_ifs <;> omega
-      linarith
+    · exact pair Y hY hk hs h
   · left
     have h' : (2 : ℚ) ≤ ((od N P B).erase Y₀).card := by exact_mod_cast h
     nlinarith
+
+/-- The same, if the cuts are large. -/
+lemma rowS {Y₀ : N.P} (hS : Sp N P = {Y₀}) (hB : B ∈ big N) (h0 : Y₀ ∈ B)
+    (cut : ∀ W : Finset V, Disjoint W P → 2 * n ≤ 3 * W.card → 2 * n ≤ 3 * (W ∪ P)ᶜ.card →
+      11 / 5 * n ≤ K τ w W (W ∪ P)ᶜ) :
+    0 ≤ val N w n 1 P B ∨ (RR N P B).card ≤ 4 ∧ -(2 * n) < val N w n 1 P B := by
+  rcases rowS_gen H hS hB h0 (fun Y hY hk => pair_cut H hS h0 cut hY hk) with h | h | ⟨h1, h2, h3⟩
+  · exact Or.inl h
+  · exact Or.inr h
+  · have := cut _ (AA_P (N := N) (B := B)) h1 (by change _ ≤ 3 * ((RR N P B).card : ℚ); linarith)
+    exact Or.inl (by linarith [H.hn])
 
 /-- **No normal form with all points of `P` in one part** (the count of Theorem 3). -/
 theorem no_normal_one {Y₀ : N.P} (hS : Sp N P = {Y₀})
