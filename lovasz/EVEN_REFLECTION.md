@@ -39,5 +39,5 @@ PGL(2, p), p ≤ 31, |K₀| = 1, 23 cases with |bc| from 8 to 16, five of them w
 
 ## 3. What is left for m′ very large
 
-- |K₀| even and r ≡ c or bcb modulo K₀ (n = 1 or m′ − 1). Then no free place exists on the short interval. A change that is the same on all translates by K₀ seems to have the wrong parity or to leave this cycle isolated; this is a heuristic remark, not a proof. For |K₀| odd this case is covered by [ODD_OVERLAP.md](ODD_OVERLAP.md), Theorem 4, if m′ ≥ 150,000 J.
+- |K₀| even and r ≡ c or bcb modulo K₀ (n = 1 or m′ − 1). Then no free place exists on the short interval. [EVEN_LARGE.md](EVEN_LARGE.md) settles r ≡ bcb completely and r ≡ c in most cases.
 - J above about (m′/10¹⁹)^(1/3) if n or m′ − n is below 10⁹ J. For |K₀| odd see also [ODD_OVERLAP.md](ODD_OVERLAP.md), Theorem 4, and [OVERLAP_LARGE.md](OVERLAP_LARGE.md), Theorem 4.
