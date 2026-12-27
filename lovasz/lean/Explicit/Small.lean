@@ -18,7 +18,7 @@ universe u
 
 variable {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m}
 variable {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W}
-variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G}
+variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G} {R : ℕ}
 
 set_option quotPrecheck false in
 local notation "𝔻" => (Subgroup.closure {b, c} : Subgroup G)
@@ -62,7 +62,7 @@ lemma nb_mono {D : Subgroup G} {C C' : Finset (G ⧸ D)} (h : C ⊆ C') : nb a D
   card_le_card (filter_subset_filter _ h)
 
 namespace Sh
-variable (S : Sh cs a b c χ π)
+variable (S : Sh cs a b c χ π R)
 include S
 
 lemma sum_bd {C : Finset (G ⧸ 𝔻)} (ho : ((1 : G) : G ⧸ 𝔻) ∈ C) :
@@ -82,7 +82,7 @@ lemma sum_bd {C : Finset (G ⧸ 𝔻)} (ho : ((1 : G) : G ⧸ 𝔻) ∈ C) :
   rwa [sum_add_distrib, sum_add_distrib, h1, h2, ← h3] at h4
 
 /-- the triples that meet `C` -/
-lemma meet (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ l + 8) {B C : Finset (G ⧸ 𝔻)} (hC : C ⊆ Ball cs b c π r)
+lemma meet (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ R) {B C : Finset (G ⧸ 𝔻)} (hC : C ⊆ Ball cs b c π r)
     (hCB : C ⊆ B) (ho : ((1 : G) : G ⧸ 𝔻) ∈ C) :
     ∑ g ∈ univ.filter (fun g => ∃ q ∈ tri a b 𝔻 g, q ∈ C), (((tri a b 𝔻 g).filter fun p => p ∈ B).card - 1)
       + 12 + 6 * nb a 𝔻 (nxt a b 𝔻 B C) ≤ 12 * (nxt a b 𝔻 B C).card := by
@@ -110,7 +110,7 @@ lemma meet (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ l + 8) {B C : Fi
   rw [k3]
   omega
 
-theorem small (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (C : Finset (G ⧸ 𝔻)) (hC : 2 ≤ C.card)
+theorem small (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (C : Finset (G ⧸ 𝔻)) (hC : 2 ≤ C.card)
     (hX : 3 * m * C.card ≤ X a b 𝔻 C + 4 * (m - 1)) : 8 * (m - 1) ^ 2 < m * C.card := by
   -- a smallest such set, moved to the point `D`
   obtain ⟨B₀, hB₀, hmin⟩ := exists_min_image
@@ -146,7 +146,7 @@ theorem small (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (C : Finset (G �
       rw [mem_sdiff]
       exact ⟨fun h' => ⟨h', fun h'' => h ⟨p, hp, h''⟩⟩, fun h => h.1⟩
   -- one step
-  have step : ∀ r (C : Finset (G ⧸ 𝔻)), 2 * (r + 1) ≤ l + 8 → C ⊆ Ball cs b c π r → C ⊆ B →
+  have step : ∀ r (C : Finset (G ⧸ 𝔻)), 2 * (r + 1) ≤ R → C ⊆ Ball cs b c π r → C ⊆ B →
       ((1 : G) : G ⧸ 𝔻) ∈ C →
       m * C.card + 4 + 2 * nb a 𝔻 (nxt a b 𝔻 B C) < 4 * (nxt a b 𝔻 B C).card := by
     intro r C hr h1 h2 h3

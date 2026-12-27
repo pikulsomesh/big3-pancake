@@ -18,7 +18,7 @@ universe u
 
 variable {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m}
 variable {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W}
-variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G}
+variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G} {R : ℕ}
 
 set_option quotPrecheck false in
 local notation "𝔻" => (Subgroup.closure {b, c} : Subgroup G)
@@ -51,7 +51,7 @@ lemma card_pts {D : Subgroup G} (B : Finset (G ⧸ D)) :
   rintro rfl; exact hp
 
 namespace Sh
-variable (S : Sh cs a b c χ π)
+variable (S : Sh cs a b c χ π R)
 include S
 
 lemma esc_few (B : Finset (G ⧸ 𝔻)) {r : ℕ} {w : W} (hw : Few cs r w) : esc 𝔻 B (π w) ≤ r * esc 𝔻 B a := by
@@ -164,7 +164,7 @@ lemma ball_far (H : Pts a b c 𝔻) (j : ℕ) (h : Ball cs b c π (4 + 9 * j) �
     omega
 
 /-- **Inequality (4)**: at most `8(m - 1)²/m` points. -/
-theorem few_points (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
+theorem few_points (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
     (hB : 2 * B.card ≤ Fintype.card (G ⧸ 𝔻)) (hX : esc 𝔻 B a ≤ 4 * (m - 1) ^ 2) :
     m * B.card ≤ 8 * (m - 1) ^ 2 := by
   have hex : ∃ r, 2 * B.card ≤ (Ball cs b c π r).card := by

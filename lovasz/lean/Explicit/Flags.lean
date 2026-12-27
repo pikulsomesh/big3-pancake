@@ -18,7 +18,7 @@ universe u
 
 variable {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m}
 variable {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W}
-variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G}
+variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G} {R : ℕ}
 
 set_option quotPrecheck false in
 local notation "𝔻" => (Subgroup.closure {b, c} : Subgroup G)
@@ -104,7 +104,7 @@ lemma six_dvd (T : Subgroup G) {Ω : Finset G} (h : ∀ g ∈ Ω, ∀ y ∈ T, g
   exact dvd_mul_right _ _
 
 namespace Sh
-variable (S : Sh cs a b c χ π)
+variable (S : Sh cs a b c χ π R)
 include S
 
 lemma cardT : Nat.card (Subgroup.closure {a, b} : Subgroup G) = 6 := by
@@ -121,7 +121,8 @@ lemma cardT : Nat.card (Subgroup.closure {a, b} : Subgroup G) = 6 := by
 /-- only the trivial power of `t` is in `⟨a, b⟩` -/
 lemma tT {n : ℤ} (h : turn a b c ^ n ∈ Subgroup.closure {a, b}) : turn a b c ^ n = 1 := by
   obtain ⟨y, hy, hy'⟩ := S.liftT h
-  obtain ⟨k, hk⟩ := S.pow_of_pow (Few.ofT hy) (by omega) hy'
+  obtain ⟨k, hk⟩ := S.pw 1 1 1 1 y n (Or.inl rfl) (Or.inl rfl) (one_mem _) (one_mem _) (Or.inl hy) (by simpa using hy')
+  simp only [one_mul, inv_one, mul_one] at hk
   have h6 : y ^ 6 = 1 := by
     have ha : cs.simple 0 * cs.simple 0 = 1 := cs.simple_mul_simple_self 0
     have hb : cs.simple 1 * cs.simple 1 = 1 := cs.simple_mul_simple_self 1

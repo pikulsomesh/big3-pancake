@@ -20,7 +20,7 @@ universe u
 
 variable {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m}
 variable {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W}
-variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G}
+variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π : W →* G} {R : ℕ}
 
 set_option quotPrecheck false in
 local notation "𝔻" => (Subgroup.closure {b, c} : Subgroup G)
@@ -174,7 +174,7 @@ lemma translate {x : G} (hx : ∀ p : G ⧸ D, x • p ∈ Z ↔ p ∈ Z) {p : G
 end Mn
 
 namespace Sh
-variable (S : Sh cs a b c χ π)
+variable (S : Sh cs a b c χ π R)
 include S
 
 variable {Z B : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G))}
@@ -349,8 +349,11 @@ lemma count_cut (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (hB : ∀ p �
     have := key g
     by_cases h : i g = 0 <;> omega
 
-/-- **(Z2) holds** for every set that cuts a component. -/
-theorem cut (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
+/-- (Z2) holds for every set that cuts a component, if there is no small violating set. -/
+theorem cut_of (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m)
+    (hno : ∀ C : Finset (G ⧸ 𝔻), 2 ≤ C.card → 2 * C.card ≤ Fintype.card (G ⧸ 𝔻) →
+      esc 𝔻 C a ≤ 4 * (m - 1) ^ 2 → (∀ p ∈ C, p ∉ Z) → (flS a b 𝔻 Z C).card + 6 ≤ 6 * m → False)
+    (B : Finset (G ⧸ 𝔻))
     (h : ∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧ (outGraph a b 𝔻 Z).Reachable x y) : Z2 a b 𝔻 Z B := by
   obtain ⟨x, y, hx, hy, hxy⟩ := h
   have hr : HardCase.Rel a b 𝔻 Z x.1 y.1 := ⟨x.2, y.2, hxy⟩
@@ -373,15 +376,22 @@ theorem cut (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸
   obtain ⟨e1, e2⟩ := S.esc_small hZ H hN M (by omega)
   obtain ⟨p, hp, -⟩ := M.cut
   have e3 : 2 * C.card ≤ Fintype.card (G ⧸ 𝔻) := (M.comp hp).trans (card_le_univ _)
-  have e4 := S.few_points H hN C e3 e2
-  obtain ⟨e5, e6⟩ := S.count_cut hZ H hN (B := C) fun p hp => M.out hp
+  obtain ⟨-, e6⟩ := S.count_cut hZ H hN (B := C) fun p hp => M.out hp
   have e7 : 0 < C.card := card_pos.2 ⟨p, hp⟩
   by_cases h1 : C.card ≤ 1
   · have := e6 h1
     rw [show C.card = 1 by omega] at this
     omega
-  · have e8 : 12 * m * C.card = 4 * (3 * m * C.card) := by ring
-    exact absurd e4 (not_le.2 (S.small H hN C (by omega) (by omega)))
+  · exact hno C (by omega) e3 e2 (fun p hp => M.out hp) e1
+
+/-- **(Z2) holds** for every set that cuts a component. -/
+theorem cut (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
+    (h : ∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧ (outGraph a b 𝔻 Z).Reachable x y) : Z2 a b 𝔻 Z B := by
+  refine S.cut_of hZ H hN (fun C h2 e3 e2 hC e1 => ?_) B h
+  have e4 := S.few_points hR8 H hN C e3 e2
+  obtain ⟨e5, -⟩ := S.count_cut hZ H hN (B := C) hC
+  have e8 : 12 * m * C.card = 4 * (3 * m * C.card) := by ring
+  exact absurd e4 (not_le.2 (S.small hR8 H hN C h2 (by omega)))
 
 end Sh
 

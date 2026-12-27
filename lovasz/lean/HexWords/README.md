@@ -12,6 +12,9 @@
 | Closed words made of rings | `HexWords.Family.Rep.hamilton_of_rings` | `FamilyMain.lean` |
 | Theorem A | `HexWords.Family.Rep.hamilton_odd` | `FamilyMain.lean` |
 | Theorem A′ | `HexWords.Family.Rep.hamilton_twice_odd` | `FamilyMain.lean` |
+| RING_WORDS.md, Theorem C | `HexWords.Family.Rep.hamilton_norm`, `HexWords.Family.C.RepC.hamilton`, `hamilton_FC` | `FamilyC.lean` |
+| its order 144n² | `HexWords.Family.C.RepC.card` | `FamilyC.lean` |
+| lines and gadgets | | `FamilyCModel.lean` |
 
 `Rep n w a b c` says that a, b, c generate G and that an injective homomorphism sends them to the three pairs of maps in RING_WORDS.md. `repF` shows that such groups exist for all n and w. The last `example` is the group of order 3600.
 

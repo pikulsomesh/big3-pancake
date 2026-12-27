@@ -55,14 +55,22 @@ lemma map_word {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m} {W : Type} [Group W]
   | nil => simp
   | cons i ω ih => rw [cs.wordProd_cons, map_mul, h, ih, List.map_cons, List.prod_cons]
 
-/-- **Theorem R′**: a Hamilton cycle if every extra relation has more than `|ac| + 8` letters `a`. -/
-theorem hamilton_cycle_of_long_relations [Fintype G] [DecidableEq G] (a b c : G)
+/-- The common end of the proofs: it is enough to check the conditions of `Sh` and the cut condition. -/
+theorem hamilton_cycle_of_sh [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (hodd : Odd (orderOf (b * c))) (hm : 5 ≤ orderOf (b * c)) (hl : 4 ≤ orderOf (a * c))
-    (hrel : ∀ ω : List (Fin 3), ω.count 0 ≤ orderOf (a * c) + 8 → (ω.map ![a, b, c]).prod = 1 →
-      (triM (orderOf (a * c)) (orderOf (b * c)) hl hm).toCoxeterSystem.wordProd ω = 1) :
+    (hS : ∀ (χ : G →* ℤˣ) (π : (triM (orderOf (a * c)) (orderOf (b * c)) hl hm).Group →* G), Loop a b c χ →
+      (∀ i, π ((triM (orderOf (a * c)) (orderOf (b * c)) hl hm).toCoxeterSystem.simple i) = ![a, b, c] i) →
+      ∃ R, Sh (triM (orderOf (a * c)) (orderOf (b * c)) hl hm).toCoxeterSystem a b c χ π R ∧
+        ∀ Z : Finset (G ⧸ Subgroup.closure {b, c}),
+          (∀ p, p ∈ Z ↔ p ∈ loopPoints a b c (Subgroup.closure {b, c})) → Pts a b c (Subgroup.closure {b, c}) →
+          Nat.card (Subgroup.closure {b, c} : Subgroup G) = 2 * orderOf (b * c) →
+          ∀ B : Finset (G ⧸ Subgroup.closure {b, c}),
+            (∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧
+              (outGraph a b (Subgroup.closure {b, c}) Z).Reachable x y) →
+              Z2 a b (Subgroup.closure {b, c}) Z B) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   classical
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
@@ -77,12 +85,8 @@ theorem hamilton_cycle_of_long_relations [Fintype G] [DecidableEq G] (a b c : G)
     rw [hN] at h1
     rwa [h1, Nat.mul_div_cancel _ (Nat.mul_pos two_pos (orderOf_pos _))]
   obtain ⟨χ, L⟩ := exists_loop ha hb hc hab hac hbc hgen h3 hbip hv
-  set cs := (triM (orderOf (a * c)) (orderOf (b * c)) hl hm).toCoxeterSystem with hcs
-  obtain ⟨π, hπ⟩ := exists_map hl hm cs I.a2 I.b2 I.c2 h3 (pow_orderOf_eq_one _) (pow_orderOf_eq_one _)
-  have S : Sh cs a b c χ π := by
-    refine ⟨L, hπ 0, hπ 1, hπ 2, ?_⟩
-    rintro g ⟨ω, h1, rfl⟩ h2
-    exact hrel ω h1 (by rw [← map_word hπ]; exact h2)
+  obtain ⟨π, hπ⟩ := exists_map hl hm (triM (orderOf (a * c)) (orderOf (b * c)) hl hm).toCoxeterSystem I.a2 I.b2 I.c2 h3 (pow_orderOf_eq_one _) (pow_orderOf_eq_one _)
+  obtain ⟨R, S, hcut⟩ := hS χ π L hπ
   have haD : a ∉ Subgroup.closure {b, c} := by
     have := L.l1 (e := 1) (d := a) (one_mem _)
     exact fun h => this h (by rw [one_mul, I.a2]; exact one_mem _)
@@ -92,7 +96,32 @@ theorem hamilton_cycle_of_long_relations [Fintype G] [DecidableEq G] (a b c : G)
     Finset.univ.filter fun p => p ∈ loopPoints a b c (Subgroup.closure {b, c})
   have hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c (Subgroup.closure {b, c}) := fun p => by simp [Z]
   exact loop_sides_hamiltonian a b c ha hb hc hab hac hbc hgen h3 hbip hv (S.hd hm) S.hk hodd S.h2k
-    S.hring S.loopF Z hZ fun B _ h => S.cut hZ H hN B h
+    S.hring S.loopF Z hZ fun B _ h => hcut Z hZ H hN B h
+
+/-- **Theorem R′**: a Hamilton cycle if every extra relation has more than `|ac| + 8` letters `a`. -/
+theorem hamilton_cycle_of_long_relations [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (hodd : Odd (orderOf (b * c))) (hm : 5 ≤ orderOf (b * c)) (hl : 4 ≤ orderOf (a * c))
+    (hrel : ∀ ω : List (Fin 3), ω.count 0 ≤ orderOf (a * c) + 8 → (ω.map ![a, b, c]).prod = 1 →
+      (triM (orderOf (a * c)) (orderOf (b * c)) hl hm).toCoxeterSystem.wordProd ω = 1) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  classical
+  refine hamilton_cycle_of_sh a b c ha hb hc hab hac hbc hgen h3 hodd hm hl fun χ π L hπ => ?_
+  set cs := (triM (orderOf (a * c)) (orderOf (b * c)) hl hm).toCoxeterSystem with hcs
+  have hinj : ∀ g, Few cs (orderOf (a * c) + 8) g → π g = 1 → g = 1 := by
+    rintro g ⟨ω, h1, rfl⟩ h2
+    exact hrel ω h1 (by rw [← map_word hπ]; exact h2)
+  have S : Sh cs a b c χ π (orderOf (a * c) + 8) := by
+    refine ⟨L, hπ 0, hπ 1, hπ 2, by omega, hinj, fun u u' d d' x n hu hu' hd hd' hx h => ?_⟩
+    have fU : ∀ v, (v = 1 ∨ v = cs.simple 0) → Few cs 1 v := by
+      rintro v (rfl | rfl)
+      exacts [Few.one.mono (by omega), Few.s0']
+    have fx : Few cs (orderOf (a * c) / 2) x := hx.elim (fun h => (Few.ofT h).mono (by omega)) Few.ofF
+    exact pow_of_pow L (hπ 0) (hπ 1) (hπ 2) hinj
+      ((((fU _ hu).mul (Few.ofD hd)).mul fx).mul ((fU _ hu').mul (Few.ofD hd')).inv) (by omega) h
+  exact ⟨_, S, fun Z hZ H hN B h => S.cut hZ le_rfl H hN B h⟩
 
 /-- The same with `a` and `b` exchanged: `|ac|` is odd, and every extra relation has more than
 `|bc| + 8` letters `b`. -/
