@@ -532,6 +532,10 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `OverlapDense/`, `ReflDense/`, `EvenOverlap/` and `OverlapOrder3/` prove [`../OVERLAP_LARGE.md`](../OVERLAP_LARGE.md): the same for very large |bc| without a condition on common neighbours, and partial results for the cases left out there. Nothing published is assumed. The main statements are `OverlapDense.hamilton_cycle_of_chain_mod`, `ReflDense.hamilton_cycle_of_reflection_odd`, `EvenOverlap.hamilton_cycle_of_central_reflection` and `OverlapOrder3.hamilton_of_abac`. See their pages: [1](OverlapDense/README.md), [2](ReflDense/README.md), [3](EvenOverlap/README.md), [4](OverlapOrder3/README.md).
 
+## |bc| odd and large
+
+`OddDegree/` proves [`../ODD_DEGREE.md`](../ODD_DEGREE.md): (ab)³ = 1, |bc| odd and |bc| ≥ 10⁸⁸⁰ |K₀|, where K₀ consists of the powers of bc in a⟨b, c⟩a, with no other condition. The main statements are `OddDegree.hamilton_cycle_of_odd_large` and `OddDegree.hamilton_cycle_of_rotations`. It uses `NoChainLarge/` ([`../NO_CHAIN_LARGE.md`](../NO_CHAIN_LARGE.md)), `OverlapOrder3/` and `ReflDense/`. `EvenRefl/` proves [`../EVEN_REFLECTION.md`](../EVEN_REFLECTION.md) for |bc| even. Nothing published is assumed. See their pages: [1](OddDegree/README.md), [2](NoChainLarge/README.md), [3](EvenRefl/README.md).
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).

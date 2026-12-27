@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive", "OrderFiveSeven", "OddOrders", "BagTree", "ShortChains", "SmallTurns", "OddOverlap", "ManyNeighbours", "Reflection", "LargeOdd", "Dense", "OverlapDense", "ReflDense", "EvenOverlap", "OverlapOrder3"]
+defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive", "OrderFiveSeven", "OddOrders", "BagTree", "ShortChains", "SmallTurns", "OddOverlap", "ManyNeighbours", "Reflection", "LargeOdd", "Dense", "OverlapDense", "ReflDense", "EvenOverlap", "OverlapOrder3", "NoChainLarge", "EvenRefl", "OddDegree"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -179,3 +179,12 @@ name = "EvenOverlap"
 
 [[lean_lib]]
 name = "OverlapOrder3"
+
+[[lean_lib]]
+name = "NoChainLarge"
+
+[[lean_lib]]
+name = "EvenRefl"
+
+[[lean_lib]]
+name = "OddDegree"
