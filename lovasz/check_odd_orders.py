@@ -1,4 +1,4 @@
-"""ODD_ORDERS.md, section 4: one explicit group that satisfies all hypotheses of the Theorem,
+"""ODD_ORDERS.md, section 3: one explicit group that satisfies all hypotheses of the Theorem,
 with |ac| and |bc| both odd.  Python only, about half a minute.
 
 The group is PGL(2, p) with b = (0 1; 1 0), c = (0 g; 1 0), g of prime order m, and

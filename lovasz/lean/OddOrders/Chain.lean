@@ -17,7 +17,7 @@ variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G}
 
 /-- **Condition (G).** No relation `a x₁ a x₂ ⋯ a x_r = 1` with `1 ≤ r ≤ 4` and all
 `xᵢ ∈ D \ {1, b}`. (A letter `1` or `b` stays in the same hexagon, since `a b a = b a b`.) So there
-is no closed chain of at most 4 hexagons; the case `r = 2` says `D ∩ aDa = 1`. -/
+is no closed chain of at most 4 hexagons; the cases `r = 1, 2` say `a ∉ D` and `D ∩ aDa = 1`. -/
 def NoShort (a b : G) (D : Subgroup G) : Prop :=
   ∀ l : List G, l ≠ [] → l.length ≤ 4 → (∀ x ∈ l, x ∈ D ∧ x ≠ 1 ∧ x ≠ b) →
     (l.map fun x => a * x).prod ≠ 1
