@@ -43,6 +43,6 @@ The tree exists by the min-max formula of [PROOF.md](PROOF.md), section 5. A fai
 
 ## 4. What is left
 
-- |ac| and |bc| both odd. The explosion does not change the parity there.
+- |ac| and |bc| both odd. The explosion does not change the parity there. [ODD_ORDERS.md](ODD_ORDERS.md) settles large |bc| without very short relations.
 - K contains a reflection. Then the explosion joins long chains of points, and the tree often does not exist.
 - Small d.
