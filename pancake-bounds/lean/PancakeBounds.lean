@@ -25,6 +25,8 @@ import PancakeBounds.CopiesData
 import PancakeBounds.Drop
 import PancakeBounds.FourThirds
 import PancakeBounds.FourThirdsProof
+import PancakeBounds.Game
+import PancakeBounds.GameSigns
 import PancakeBounds.JoinBlocks
 import PancakeBounds.JoinClock
 import PancakeBounds.JoinCount
