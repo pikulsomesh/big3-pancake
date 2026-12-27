@@ -1,4 +1,11 @@
 import PancakeBounds.PlanBasic
+/-!
+# Stacks from places, and renaming the ends
+
+Towards Theorem 1 of Qin, Sun and Wang (arXiv 2612.29200). `lineStack` is the stack with given places and given upper ends.
+`IsPlan.tw` and `Flexible.tw`: a plan stays a plan when the two ends of some pancakes are exchanged in the notation.
+-/
+
 namespace Pancake.FT
 open Pancake.Rows
 variable {α : Type}

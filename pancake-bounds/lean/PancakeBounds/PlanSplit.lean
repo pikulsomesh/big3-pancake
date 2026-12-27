@@ -1,4 +1,11 @@
 import Mathlib.Tactic
+/-!
+# Chopping a functional graph
+
+Towards Theorem 1 of Qin, Sun and Wang (arXiv 2612.29200), Section 4.3. `chop`: if every point has at most one arrow out and
+at most `d` arrows in, then deleting few arrows leaves only small components.
+-/
+
 namespace Pancake.FT
 open Relation Finset
 

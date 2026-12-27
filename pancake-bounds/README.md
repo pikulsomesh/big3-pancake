@@ -9,13 +9,14 @@
 | Lean theorem | Statement | Source |
 |---|---|---|
 | `P_upper` | 3 P(n) ≤ 5n + 5, every n | W. H. Gates and C. H. Papadimitriou, *Bounds for sorting by prefix reversal*, 1979 |
+| `four_thirds` | for every ε > 0 there is a C with P(n) ≤ (4/3 + ε) n + C, every n | Qin, Sun and Wang, *A Four-Thirds Upper Bound for Pancake Sorting*, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200) |
 | `P_lower` | P(n) ≥ 13 ⌊(n − 2)/12⌋, every n | Daniil Shapko, *A 13/12 Lower Bound for Pancake Sorting*, [hexagon 2612.01895](https://hexagonmath.org/2612.01895v1) |
 | `P_lower_linear` | 13n ≤ 12 P(n) + 169, every n | the same |
 | `le_P_self` | P(n) ≥ n, n ≥ 4 | folklore |
 | `P_le_two_mul_sub` | P(n) ≤ 2n − 3, n ≥ 2 | folklore |
 | `P_mono` | P(n) ≤ P(k) when n ≤ k | folklore |
 
-`P_bounds` puts the first and third together:
+`P_bounds` puts the bounds 5/3 and 13/12 together:
 
 ```lean
 theorem P_bounds (n : ℕ) : 13 * n ≤ 12 * P n + 169 ∧ 3 * P n ≤ 5 * n + 5
@@ -25,7 +26,7 @@ Nothing published is assumed.
 
 ## What is not proved here
 
-- **The best upper bound.** Qin, Sun and Wang ([arXiv 2612.29200](https://arxiv.org/abs/2612.29200)) report P(n) ≤ (4/3 + o(1)) n. Earlier: 18/11 (Chitturi and others) and 8/5 (Amano). None of these is in Lean here. Our upper bound has 5/3.
+- **An explicit constant for 4/3.** `four_thirds` gives no value for C, which grows as ε gets small. For an explicit bound use `P_upper`.
 - **Shapko's exact constant.** His abstract states P(n) ≥ n + ⌊(n + 17)/12⌋ for n ≥ 11, and one more for n = 30. Ours has the same 13/12 but a weaker constant.
 
 ## What to read to trust it
@@ -54,20 +55,26 @@ Step 3 needs a finite check of one block. With everything outside the block writ
 
 The way steps 1 to 3 are organised was worked out from the abstract of Shapko's paper and from the description of his method in [long-mathematics/sorting-theory](https://github.com/long-mathematics/sorting-theory/tree/main/pancake), because his full text could not be opened from our environment. The details may differ from his. A separate Lean proof of the weaker 14/13 bound is in [somethingnew179/pancake-sorting](https://github.com/somethingnew179/pancake-sorting). No code from either repository is used.
 
-## Steps towards 4/3
+## The upper bound 4/3
 
-These files do **not** prove the 4/3 bound. They cover some pieces that a proof along the lines of Qin, Sun and Wang needs, and one step of a variant of our own. `Rows`, `Copies` and `Plans` were written before we had read the paper in full, so their proofs are our own.
+`four_thirds` (in `FourThirdsProof.lean`) is Theorem 1 of Qin, Sun and Wang. The theorem and the plan of the proof are theirs. It has three parts: `batching` (their Section 6), `joining` (Section 5) and `fourThirds_of_joining` (Sections 3 and 4). The Lean proof was written from our notes on the paper, so details differ from theirs.
+
+`Copies` and `Plans` are not used in it; they belong to a variant of our own. `Rows`, `Copies` and `Plans` were written before we had read the paper in full, so their proofs are our own.
 
 - **Rows** (`Rows.lean`). A row visits places to be cut, one flip each, and every flip puts the pancake just freed onto the next one it should touch. `row_works`: take a row with at most one link between its cuts, where a link says that two cuts are the two ends of one uncut piece. The cuts can be arranged in the stack so that the link is respected and the row works in at least one direction, unless the link joins two pancakes that the row itself should put together. This is their Lemma 5, with a proof of our own. `run_real`: on a real stack whose cuts lie as in such an arrangement, the row takes at most one flip per cut, makes all its contacts, and leaves the uncut pieces between the cuts intact. The contacts include the first one, made by whatever pancake was on top before the row.
 - **Copies** (`Copies.lean`). `copies`: take any sequence of rows with at most three cuts each, each able to run alone. The pieces of M copies can then be placed so that all copies run one after another with no extra flip, that is, with at most one flip per cut, for every M. Here a piece is a block of cuts that lie next to each other, not an uncut run of pancakes as above. The proof adds one row at a time and uses a table of 30 cases, written by [`gen_copies.py`](gen_copies.py) and checked by Lean.
-- **Plans** (`Plans.lean`). A plan fixes which cuts are made together in rows. `plan_good`: in one family of plans, with rows of one to three cuts, every next row can be carried out at any time, in a direction fixed in advance, and it is a row as in the copies lemma. None of the contacts it is to make is there already (`plan_contact`). The only condition is that within an interval some rows are performed from left to right. This is about the pattern of links on a line of letters, as defined at the top of the file; the step from there to real stacks is not in Lean yet. The family and the idea of the proof come from the project's own notes, not from the paper. It is not shown that plans of this family reach 4/3 or anything better.
+- **Plans** (`Plans.lean`). A plan fixes which cuts are made together in rows. `plan_good`: in one family of plans, with rows of one to three cuts, every next row can be carried out at any time, in a direction fixed in advance, and it is a row as in the copies lemma. None of the contacts it is to make is there already (`plan_contact`). The only condition is that within an interval some rows are performed from left to right. This is about the pattern of links on a line of letters, as defined at the top of the file; the step from there to real stacks is not in Lean. The family and the idea of the proof come from the project's own notes, not from the paper. It is not shown that plans of this family reach 4/3 or anything better.
 - **Batches** (`Tiles.lean`, `Batch.lean`). `exists_ends` and `batch` are Lemmas 11 and 12 of the paper, without its explicit bounds and without the flips that prepare the placement. `batch`: for every row that works, with any number of cuts, there is a number N such that any number of copies of it can be placed in at most N segments, each made of copies of one block of cuts, so that all copies run one after another with no extra flip. The proof follows the paper, except that the place to add tiles in Lemma 11 is found by linear algebra instead of a cycle in a graph. N depends on the row; since there are finitely many patterns with at most R cuts, one N serves all of them, which is not stated in Lean yet.
 - **Counting orders** (`Box.lean`, `Orders.lean`). The counting half of Lemma 13 of the paper, for orders without signs. `Box.sparse`: a set of r-tuples that contains no full grid is small. `Orders.rich`: for all but a share 2^(-Dn) of the orders of the pieces, and for every colouring of the rows (later: which pieces are turned over), many rows of one colour fill a grid. `Orders.batches`: such a grid gives many batches of rows whose pieces stand in separate columns, in some order of the columns, and each column in a prescribed order. `BatchingProof.lean` uses this.
-- **Statements** (`FourThirds.lean`). Definitions of signed stacks, links, rows and plans, and the three statements into which the rest of the proof is split: `Batching` (Proposition 9 of the paper), `Joining` (Lemma 3) and `FourThirds` (Theorem 1). `Batching` and `Joining` are now proved (next two items). `FourThirds` is stated, **not proved**. Proved there: `run_realizes`, what a row does to the links of a stack.
+- **Statements** (`FourThirds.lean`). Definitions of signed stacks, links, rows and plans, and the three statements into which the rest of the proof is split: `Batching` (Proposition 9 of the paper), `Joining` (Lemma 3) and `FourThirds` (Theorem 1). All three are proved, in the files named in the next items. Proved in this file: `run_realizes`, what a row does to the links of a stack.
 - **Proposition 9** (`Moves` to `BatchingProof`). `batching : Batching` is Proposition 9 of the paper, with nothing assumed. Take a plan with at most M classes of rows, each row with at most R cuts, where all cuts are different links that are there at the start, every row works when its class begins, and the rows of one class use different pieces. For every ε > 0 and every large enough n, some stack with the starting links reaches a stack with the final links in at most (number of cuts) + εn flips. Like the paper, the proof counts stacks and carries out many rows at once. In our version the count runs backwards: if few stacks are bad after a batch of rows, then few are bad before it, because a stack before the batch can be recovered from the stack after it and a short code.
 - **Lemma 3** (`JoinStacks` to `Joining`, `JoiningProof`). `joining : Joining` is Lemma 3 of the paper (Section 5), with nothing assumed. It gets from one given stack to another, when each of them comes with a plan. `batching_joining : Batching → Joining` derives it from Proposition 9, and `joining` puts the two together. The theorem is due to Qin, Sun and Wang. The proof follows their outline: rows on a clock, joins that lie on no short cycle, blocks of joined rows, and a few discarded blocks. It was written from our notes on the paper, so details may differ from theirs. One difference is known: where the paper chooses at random, start times and discarded blocks are chosen one at a time, always at least as good as the average.
 
-Still missing for 4/3: `FourThirds` (how to choose the plans, and the final count).
+- **The two plans and the count** (`PlanBasic` to `PlanMain`). `fourThirds_of_joining : Joining → FourThirds`. The target is read as triples x y z. The middle stack keeps the pairs y z of the target and the pair of every x with the pancake after it in the input. All but a small share of the triples keep both, so a stack of n pancakes needs about 2n − 2n/3 flips.
+  - `works_of_arrangement`, `works_direction`: a row works on a real stack if its cuts have at most one link and its contacts are not linked.
+  - `input_plan` (Lemma 4): one row of two cuts for each pair y z, and one of four cuts where two pairs are exchanged.
+  - `target_plan` (Lemmas 5 to 8): `core_rows` orders the rows on the cycles of the map from each x to the triple it is joined to, `insert_leaf` adds the trees one x at a time without making a second link, and `target_plan` shows that different operations do not disturb each other. How cycles that are blocked on both sides are handled was worked out here from our outline of the paper and may differ from its Lemma 7.
+  - `chop`: deleting few arrows leaves only small components.
 
 ## Files in `lean/PancakeBounds/`
 
@@ -86,6 +93,12 @@ Still missing for 4/3: `FourThirds` (how to choose the plans, and the final coun
 | `Tiles`, `Batch` | many copies of one row with any number of cuts |
 | `Box`, `Orders` | most orders contain many batches of rows in separate columns |
 | `FourThirds` | statements of the three parts, and basic facts |
+| `PlanBasic`, `PlanWorks`, `PlanLine` | when a row works on a real stack, renaming the ends |
+| `PlanInput` | the input plan |
+| `PlanGood`, `PlanCore1` to `4`, `PlanCore` | the target plan on roots and cycles |
+| `PlanInsert`, `PlanTarget` | adding the trees, and the whole target plan |
+| `PlanSplit` | cutting a functional graph into small parts |
+| `PlanData`, `PlanMain`, `FourThirdsProof` | both plans for given stacks, the count, and the theorem |
 | `Moves`, `Pieces` | flips of whole pieces, and undoing them |
 | `BatchRun`, `System`, `Drop`, `Step` | carrying out one batch of rows on a real stack |
 | `Poor`, `Layer`, `Share` | counting stacks backwards through one batch |
