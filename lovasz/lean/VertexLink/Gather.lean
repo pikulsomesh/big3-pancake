@@ -1,6 +1,6 @@
 import VertexLink.Cycle
 
-/-! Joining an odd number of cycles with copies of one hexagon (`lovasz/VERTEX_LINK.md`, Lemma 6).
+/-! Joining an odd number of cycles with copies of one hexagon (`lovasz/VERTEX_LINK.md`, Lemma 7).
 
 `ν = (bc)ᴹ` commutes with rotations. A 2-factor is invariant under `ν`, and `ν` permutes `q` cycles on a set `Z` of
 points cyclically. At the points `x`, `y` off `Z` the 2-factor goes round the point. We switch the `q` hexagons of

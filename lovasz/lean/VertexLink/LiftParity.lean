@@ -1,6 +1,6 @@
 import VertexLink.Gather
 
-/-! Why the number of lifted cycles is odd (`lovasz/VERTEX_LINK.md`, Lemma 7).
+/-! Why the number of lifted cycles is odd (`lovasz/VERTEX_LINK.md`, Lemma 6).
 
 `φ : G → Q` has the kernel `⟨ν⟩`, `ν = (bc)ᴹ`. In `Q` a 2-factor comes from the hexagon-free one by toggling the face
 `⟨a, c⟩` and switching hexagons. If the cycles above `Z` could be numbered modulo 2 so that `ν` changes the number, then
