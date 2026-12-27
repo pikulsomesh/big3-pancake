@@ -1,6 +1,6 @@
 # One face that leaves several cycles, and faces with more than d/2 points
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. A second AI session re-derived sections 1 to 4, taking the files listed as given. It repaired one missed case in 3.3 (included here) and found no other gap. It did not check the numbers in section 5. No human has reviewed this page. The theorems are not in Lean yet, but the second session compiled the strong form of `no_normal` in 3.1, on which Theorem A rests ([patch](face_cycles/no_normal_slack.patch), not merged into the Lean folder).
+**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. A second AI session re-derived sections 1 to 4, taking the files listed as given. It repaired one missed case in 3.3 (included here) and found no other gap. It did not check the numbers in section 5. No human has reviewed this page. Theorem C' and Theorem C (1) are proved in Lean ([lean/FaceCycles](lean/FaceCycles/README.md)); Theorems A, B and C (2) are not yet. The second session compiled the strong form of `no_normal` in 3.1, on which Theorem A rests ([patch](face_cycles/no_normal_slack.patch), not merged into the Lean folder).
 
 This continues [FACE_OVERLAP.md](FACE_OVERLAP.md). It also shows that the guess in section 6 there is false if hexagons with two points on the face are not allowed.
 
