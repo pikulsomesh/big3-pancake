@@ -1,0 +1,13 @@
+E1	bacabacababcbabc = 1	proved, table of 100000 rows
+E1	aabacabacaabacabac = 1	proved, table of 100000 rows
+E1	babacabacbabacabac = 1	proved, table of 100000 rows
+E1	cabacabaccabacabac = 1	proved, table of 100000 rows
+E1	bcbcbcbcbcabcaabacabacabac = 1	proved, table of 100000 rows
+E1 from abcbabcb	abcbabcbabacabac = 1	proved, table of 100000 rows
+E1 from bcbcbcbcbcabca	abcbabcbabacabac = 1	proved, table of 100000 rows
+E2	abcbcabcbcbcabcbcbcbcbabcbcbcbcbcbcb = 1	proved, table of 100000 rows
+E2	abcbcabcbcbcbcbcabcbcbcbcb = 1	proved, table of 100000 rows
+E2	abcbcbabcbcbcbcbcbabcbcbabcbcbcbcbcbcb = 1	proved, table of 100000 rows
+E2 from abcbcabcbcbcabcbcbcbcbabcbcbcbcbcbcb	abcbabcbcbabcbcbcbabcbcb = 1	proved, table of 100000 rows
+E2 from abcbcabcbcbcbcbcabcbcbcbcb	abcbabcbcbabcbcbcbabcbcb = 1	proved, table of 100000 rows
+E2 from abcbcbabcbcbcbcbcbabcbcbabcbcbcbcbcbcb	abcbabcbcbabcbcbcbabcbcb = 1	proved, table of 100000 rows

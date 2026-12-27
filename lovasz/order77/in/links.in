@@ -1,0 +1,60 @@
+abcbcbcacacabcbcbc|abcbcbcacacabcbcbc|x1|x3|3,-2,0|bca|bcbcbcbcbc|bcbcbc
+abcbcbcacacabcbcbc|abcbcbcacacabcbcbc|x1|x5|2,-2,0|bcba|bcbcbcb|bcbcbcbcbc
+abcbcbcacacabcbcbc|abcbcbcacacabcbcbc|x1|y2|3,-2,0|bcba|bcbcbcbcb|bcbcb
+bcbcbacacacbcbca|bcbcbacacacbcbca|x1|x3|1,-2,0|bca|bcbcbcbcbc|bcbcbc
+bcbcbacacacbcbca|bcbcbacacacbcbca|x1|x5|0,-2,0|bcba|bcbcbcb|bcbcbcbcbc
+abcbacacabcbcbcb|abcbacacabcbcbcb|y6|x3|1,-1,0|abcbcbcbcbcbcabcbcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbc
+abcbacacabcbcbcb|abcbacacabcbcbcb|x1|y5|0,1,0|bcbabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcba|bcbcbcbcbcb|bcbcbcbcbcb
+bcbcbcacacabca|bcbcbcacacabca|x1|y5|1,1,0|bcbabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcba|bcbcbcbcbcb|bcbcbcbcbcb
+bcbcbcacabcbcbcb|bcbcbcacabcbcbcb|x1|x3|1,-1,0|bcabcbcbcabcbcbcbcbabcbcbcbcbcbcba|bcbcb|bcbcbc
+bcbcacacbcbc|bcbcacacbcbc|x1|x3|1,0,0|bcabcbcbcbcbcbabcbcbcabcbcbcbcbcbcba|bcbcbcbcbcb|bcbcbc
+bcbacabcbc|bcbacabcbc|y5|x5|2,0,0|abcbcbcbcbcabcbcbcbcbcbcbabca|bcbcb|bcbcbcbcbcb
+bcbacabcbc|bcbacabcbc|x2|y6|0,0,0|bcbcbabcbcbcbcbcbcabcbcbcbcbcbcbabcbcba|bcbcbcbcbcbc|bcbcbcbcbcbcb
+abcbacabca|abcbacabca|y1|y2|-1,-1,0|abcabcbcbcbcbcbcbabcba|bcbcbcbcbcbcb|bcbcb
+abcbcbacabcbca|abcbcbacabcbca|y1|y3|-1,-1,0|abcabcbcbcbcbcbcbabcbcba|bcbcbcbcbcbcb|bcbcbcb
+abcbcbcacacbcbca|abcbcbcacacbcbca|y1|y4|1,-1,0|abcbabcbcbcbcbcbcbabcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbc
+abcbcbcbacabcbcbca|abcbcbcbacabcbcbca|x3|y1|0,1,0|bcbcbcabcbcbcbcbcbcba|bcbcbcb|bc
+abcbcbcbacacabcbcbca|abcbcbcbacacabcbcbca|y3|y4|0,-2,0|abcbcbca|b|bcbcbcbcb
+abcbcbcbacacabcbcbca|abcbcbcbacacabcbcbca|y3|y4|0,3,0|abcbcbcba|bcbcbcbcbcbcb|bcbcbcbc
+abcbacacabca & 2:abcbacacabca|abcbacacabca;bacabcbcbacb|x1|y5|-1,0,0|bcbabcbcbcbcbcbcbabcbcbabcbcbcbcbca|bcbcbcbcbcbcb|bcbcbcbcbc
+abcbacacabca & 2:abcbacacabca|abcbacacabca;bacabcbcbacb|y1|x4|1,0,0|abcabcbcabcbcbabcbcbcbcbcbcba|bcbc|bcbcbcbc
+bcbcbacabcbcbc & 2:abcbacacacabca|bcbcbacabcbcbc;bacabcbcbcbacb|x1|x3|0,0,0|bcbabcbcbcbabcbcbcbcbcbcbabcbcabcbcbcba|bcbcbcbcbcbcb|bcbcbcb
+abcbcbacacabcbca & 2:bcbcbacacacabcbcbc|abcbcbacacabcbca;acacabcbcbcbacacac|y1|y4|1,0,1|abcabcbabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcba|bcbcbcbcbcbcb|bcbcbcbcb
+bcbcbacacacabcbcbc & 2:abcbcbabcbca|bcbcbacacacabcbcbc;bacacabacacb|x3|y6|0,0,0|bcbcbcabcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcabcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbcbcb
+bcbcbacacacabcbcbc & 2:abcbcbabcbca|bcbcbacacacabcbcbc;bacacabacacb|x4|y4|0,0,0|bcbcbcbcabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcbcbcabcbcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbcb
+bcbacacabcbc & 2:abcbcbabcbca|bcbacacabcbc;bacacabacacb|x2|y1|-3,0,0|bcbcbabcbcbcbcbcbcbabcbcbcbcbcbcabcba|bcbcbcb|bc
+bcbacacabcbc & 2:abcbcbabcbca|bcbacacabcbc;bacacabacacb|x1|y6|0,1,0|bcabcbcbcbcbcbcbabcbcbcbcbcabcbcbcbcbcbcba|bcbcbcbcbcbc|bcbcbcbcbcbc
+bcbacacacabcbc & 2:bcbacacacabcbc|bcbacacacabcbc;acabcbcbcbacac|x1|x4|-1,1,0|bcbabcbcbcabcbcbcbcbcbcabcbcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbc
+abcbcbacacacabcbca & 2:abcbcbabcbca|abcbcbacacacabcbca;bacacabacacb|y2|y3|0,-1,0|abcbcbabcbcbcbcbcbcabcabcbcbcbcbcbcbabcbca|bcbcbcbcbcbcb|bcbcbcb
+abcbacacabca & 2:abcbacacacabca|abcbacacabca;bacabcbcbcbacb|y2|y6|0,0,0|abcbcbabcbcbcbcbcbcbabcbcabcbcbcbabcbcbcbcbcbcba|bcbc|bcbcbcbcbcbc
+bcbcbacacabcbcbc & 2:abcbcacbca|bcbcbacacabcbcbc;bacacbcacb|x1|y2|-1,0,0|bcabcbcbcbcbcbcbabcbcabcbcbcbcbcba|bcbcbcbcbcbcb|bcbcb
+bcbcbacacabcbcbc & 2:abcbcacbca|bcbcbacacabcbcbc;bacacbcacb|x3|y5|0,1,0|bcbcbcabcbcbcbcbabcbcbcbabcbcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+abcbacacacabca & 2:abcbacacacabca|abcbacacacabca;bacabcbcbcbacb|y6|y3|0,0,0|abcbcbcbcbcbcbabcbcbcbcbcbcbabcbcabcbcbcbabcbcbcbcbcbcba|bcbc|bcbcbc
+bcbcbacacabcbcbc & 2:bcbacacabcbc|bcbcbacacabcbcbc;acabcbcbacac|x3|x5|2,1,0|bcbcbcabcbcbcbcbabcbcbabcbcba|bcbcbcbcbcbcb|bcbcbcbcbcb
+bcbcbacabcbcbc & 2:abcbcbacacacabcbca|bcbcbacabcbcbc;bacacabcbcbcbacacb|x3|y5|0,0,0|bcbcbcbabcbcbcbcbcbcbabcbcabcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+bcbcbacabcbcbc & 2:abcbcbacacacabcbca|bcbcbacabcbcbc;bacacabcbcbcbacacb|x1|y4|-1,0,0|bcbabcbcbcbcbcbcbabcbcbcbabcbcbcbcbca|bcbcbcbcbcbcb|bcbcbcbc
+bcbcbacabcbcbc & 2:bcbcbacabcbcbc|bcbcbacabcbcbc;acacabcbacacac|x1|y1|0,-2,0|bcabcbcbcbcbcbcbabcbca|bcbcbcbcbc|bc
+bcbcbacabcbcbc & 2:bcbcbacabcbcbc|bcbcbacabcbcbc;acacabcbacacac|x3|y2|-1,0,0|bcbcbcabcbcbcbcbcbcbabcbcabcbcbcba|bcbcbcbcbcbcb|bcbcb
+bcbcbacacacabcbcbc & 2:abcbacacabca|bcbcbacacacabcbcbc;bacabcbcbacb|x1|x3|0,-1,0|bcabcbcbcbcbcabcbcbcbcbcbcbabcbcba|bcbcbcbcb|bcbcbc
+bcbcbacabcbcbc & 2:abcbcbabcbca|bcbcbacabcbcbc;bacacabacacb|x1|x3|1,-1,0|bcbabcabcbcbcbcbcbcbabcbca|bcbcbcbcbcbc|bcbcbcb
+bcbcbacabcbcbc & 2:abcbcbacacabcbca|bcbcbacabcbcbc;bacacabcbcbacacb|x3|y5|0,0,0|bcbcbcbabcbcbcbcbcbcbabcbcabcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+bcbcbacabcbcbc & 2:abcbcbacacabcbca|bcbcbacabcbcbc;bacacabcbcbacacb|x1|y4|-1,0,0|bcbabcbcbcbcbcbcbabcbcbcbabcbcbcbcbca|bcbcbcbcbcbcb|bcbcbcbc
+abcbcbacacacabcbca & 2:abcbacacacabca|abcbcbacacacabcbca;bacabcbcbcbacb|y3|y5|-1,0,0|abcbcbcbabcbcbcbcbcabcbcbcbcbcbcba|bcbcbcb|bcbcbcbcbcb
+bcbacacabcbc & 2:abcbacacacabca|bcbacacabcbc;bacabcbcbcbacb|x1|x2|1,0,0|bcabcbcabcbcbcbabcbcbcbcbcbcba|bcbc|bcbcb
+bcbcbacacabcbcbc & 2:abcbcbabcbca|bcbcbacacabcbcbc;bacacabacacb|x3|y5|0,1,0|bcbcbcabcbcbcbcbabcbcbcbabcbcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+bcbcbacacabcbcbc & 2:abcbcbabcbca|bcbcbacacabcbcbc;bacacabacacb|x5|y6|0,0,0|bcbcbcbcbcabcbcbcbcbcbcbabcbcbcbcbcbcabcabcbcbcbcbcabcbcbcbcbcbcba|bcbcbcbcbcbc|bcbcbcbcbcbc
+bcbcbacacacabcbcbc & 2:abcbcacbca|bcbcbacacacabcbcbc;bacacbcacb|x1|x3|0,-1,0|bcbabcbcbcbcbcbabcbcbcbcbcbcbabcbca|bcbcbcbcbcbc|bcbcbc
+abcbcbacacabcbca & 2:abcbacacacabca|abcbcbacacabcbca;bacabcbcbcbacb|y3|y5|-1,0,0|abcbcbcbabcbcbcbcbcabcbcbcbcbcbcba|bcbcbcb|bcbcbcbcbcb
+bcbcbacacabcbcbc & 2:bcbcbacacabcbcbc|bcbcbacacabcbcbc;acacabcbcbacacac|x3|y5|0,1,0|bcbcbcabcbcbcbcbabcbcbcbabcbcbcbcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+bcbcbacacabcbcbc & 2:bcbcbacacabcbcbc|bcbcbacacabcbcbc;acacabcbcbacacac|x1|y1|1,0,3|bcabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcabca|bcbcbcbcbcbcb|bc
+bcbacacacabcbc & 2:abcbacacabca|bcbacacacabcbc;bacabcbcbacb|x1|x2|-1,0,0|bcbabcbcbcbcbcbcbabcbcabcbcba|bcbcbcbcbcbcb|bcbcb
+bcbcbacacacabcbcbc & 2:bcbcbacabcbcbc|bcbcbacacacabcbcbc;acacabcbacacac|x3|x5|1,0,0|bcbcbcabcbcbcbcabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbabcbcbcbca|bcbcbcbcbcbcb|bcbcbcbcbcb
+bcbcbacabcbcbc & 2:bcbacacabcbc|bcbcbacabcbcbc;acabcbcbacac|x3|y5|0,0,0|bcbcbcbabcbcbcbcbcbcbabcbcabcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+bcbcbacabcbcbc & 2:bcbacacabcbc|bcbcbacabcbcbc;acabcbcbacac|x1|y4|-1,0,0|bcbabcbcbcbcbcbcbabcbcbcbabcbcbcbcbca|bcbcbcbcbcbcb|bcbcbcbc
+bcbacacabcbc & 2:abcbcbacacacabcbca|bcbacacabcbc;bacacabcbcbcbacacb|x2|y5|-2,2,0|bcbcbabcbcbcbcbcbcbabcbcbcbcbcbcbabcba|bc|bcbcbcbcbc
+bcbacacabcbc & 2:abcbcbacacacabcbca|bcbacacabcbc;bacacabcbcbcbacacb|y1|x5|1,2,0|abcabcbcbcbabcbcbcbcbcbcbabcbcbcbcbcbcba|bcb|bcbcbcbcbc
+bcbcbacacacabcbcbc & 2:abcbabca|bcbcbacacacabcbcbc;bacabacb|x1|x3|-2,0,1|bca|bcbcb|bcbcbcb
+bcbcbacacabcbcbc & 2:abcbacacabca|bcbcbacacabcbcbc;bacabcbcbacb|x3|x4|0,2,0|bcbcbcabcbcbcbcbabcbcbcbabcbcbcbca|bcbcbcbcb|bcbcbcbc
+bcbcbacacabcbcbc & 2:bcbcacacbcbc|bcbcbacacabcbcbc;acacbcbcacac|x1|x2|-1,0,0|bcbabcbcbcbcabcbcbcbcbcbabcbcba|bcbcbcbc|bcbc
+bcbcbacabcbcbc & 2:bcbcbacacacabcbcbc|bcbcbacabcbcbc;acacabcbcbcbacacac|x3|y5|0,0,0|bcbcbcbabcbcbcbcbcbcbabcbcabcbcbcba|bcbcbcbcbcbcb|bcbcbcbcbc
+bcbcbacabcbcbc & 2:bcbcacacbcbc|bcbcbacabcbcbc;acacbcbcacac|x1|y4|-1,0,0|bcbabcbcbcbcbcbcbabcbcbcbabcbcbcbcbca|bcbcbcbcbcbcb|bcbcbcbc

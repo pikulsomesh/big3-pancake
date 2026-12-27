@@ -1,0 +1,14 @@
+abcbcacbca abcbcacbca
+abcbcbabcbca abcbcbcacbcbca
+abcbcbabcbcb abcbabca
+abcbcbacacabcbca abcbcbacacabcbca
+abcbcbacacacabcbca abcbcbacacacabcbca
+abcbcbcacbcbca abcbcbacacacabcbca
+abcbcbcacbcbca abcbcbcbabcbcbca
+bcbabcbc abcbabca
+bcbacacabcbc bcbacacabcbc
+bcbacacacabcbc abcbcbabcbca
+bcbcbacacabcbcbc abcbcbcacbcbca
+bcbcbacacacabcbcbc abcbcbacacacabcbca
+bcbcbacacacabcbcbc bcbcbacacacabcbcbc
+bcbcbcbcabcbca abcbabca

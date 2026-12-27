@@ -1,0 +1,465 @@
+abcbcbcacacabcbcbc & bcbcbacacacbcbca	open
+abcbcbcacacabcbcbc & abcbacacabcbcbcb	excluded
+abcbcbcacacabcbcbc & bcbcbcacacabca	excluded
+abcbcbcacacabcbcbc & bcbcbcbcabcbca	open
+abcbcbcacacabcbcbc & abcbcbabcbcb	open
+abcbcbcacacabcbcbc & bcbcbacacabcbcbc	excluded
+abcbcbcacacabcbcbc & bcbcbacacacabcbcbc	open
+abcbcbcacacabcbcbc & bcbacacacabcbc	excluded
+abcbcbcacacabcbcbc & bcbcbcbcbcabca	excluded
+abcbcbcacacabcbcbc & bcbacacabcbc	excluded
+abcbcbcacacabcbcbc & bcbcbcacabcbcbcb	excluded
+abcbcbcacacabcbcbc & abcbabcb	excluded
+abcbcbcacacabcbcbc & bcbcbacabcbcbc	excluded
+abcbcbcacacabcbcbc & bcbcacacbcbc	excluded
+abcbcbcacacabcbcbc & bcbacabcbc	excluded
+abcbcbcacacabcbcbc & bcbabcbc	open
+abcbcbcacacabcbcbc & abcbabca	finite, order 4704
+abcbcbcacacabcbcbc & abcbcacbca	excluded
+abcbcbcacacabcbcbc & abcbacabca	excluded
+abcbcbcacacabcbcbc & abcbcbabcbca	excluded
+abcbcbcacacabcbcbc & abcbacacabca	finite, order 30576
+abcbcbcacacabcbcbc & abcbacacacabca	finite, order 7056
+abcbcbcacacabcbcbc & abcbcbcacbcbca	excluded
+abcbcbcacacabcbcbc & abcbcbcbabcbcbca	excluded
+abcbcbcacacabcbcbc & abcbcbacabcbca	excluded
+abcbcbcacacabcbcbc & abcbcbcacacbcbca	open
+abcbcbcacacabcbcbc & abcbcbacacabcbca	excluded
+abcbcbcacacabcbcbc & abcbcbcbacabcbcbca	excluded
+abcbcbcacacabcbcbc & abcbcbacacacabcbca	excluded
+abcbcbcacacabcbcbc & abcbcbcbacacabcbcbca	excluded
+bcbcbacacacbcbca & abcbacacabcbcbcb	excluded
+bcbcbacacacbcbca & bcbcbcacacabca	excluded
+bcbcbacacacbcbca & bcbcbcbcabcbca	open
+bcbcbacacacbcbca & abcbcbabcbcb	open
+bcbcbacacacbcbca & bcbcbacacabcbcbc	excluded
+bcbcbacacacbcbca & bcbcbacacacabcbcbc	open
+bcbcbacacacbcbca & bcbacacacabcbc	excluded
+bcbcbacacacbcbca & bcbcbcbcbcabca	excluded
+bcbcbacacacbcbca & bcbacacabcbc	excluded
+bcbcbacacacbcbca & bcbcbcacabcbcbcb	excluded
+bcbcbacacacbcbca & abcbabcb	excluded
+bcbcbacacacbcbca & bcbcbacabcbcbc	excluded
+bcbcbacacacbcbca & bcbcacacbcbc	excluded
+bcbcbacacacbcbca & bcbacabcbc	excluded
+bcbcbacacacbcbca & bcbabcbc	open
+bcbcbacacacbcbca & abcbabca	finite, order 4704
+bcbcbacacacbcbca & abcbcacbca	excluded
+bcbcbacacacbcbca & abcbacabca	excluded
+bcbcbacacacbcbca & abcbcbabcbca	excluded
+bcbcbacacacbcbca & abcbacacabca	finite, order 30576
+bcbcbacacacbcbca & abcbacacacabca	finite, order 7056
+bcbcbacacacbcbca & abcbcbcacbcbca	excluded
+bcbcbacacacbcbca & abcbcbcbabcbcbca	excluded
+bcbcbacacacbcbca & abcbcbacabcbca	excluded
+bcbcbacacacbcbca & abcbcbcacacbcbca	open
+bcbcbacacacbcbca & abcbcbacacabcbca	excluded
+bcbcbacacacbcbca & abcbcbcbacabcbcbca	excluded
+bcbcbacacacbcbca & abcbcbacacacabcbca	excluded
+bcbcbacacacbcbca & abcbcbcbacacabcbcbca	excluded
+abcbacacabcbcbcb & bcbcbcacacabca	excluded
+abcbacacabcbcbcb & bcbcbcbcabcbca	excluded
+abcbacacabcbcbcb & abcbcbabcbcb	excluded
+abcbacacabcbcbcb & bcbcbacacabcbcbc	excluded
+abcbacacabcbcbcb & bcbcbacacacabcbcbc	excluded
+abcbacacabcbcbcb & bcbacacacabcbc	excluded
+abcbacacabcbcbcb & bcbcbcbcbcabca	excluded
+abcbacacabcbcbcb & bcbacacabcbc	excluded
+abcbacacabcbcbcb & bcbcbcacabcbcbcb	excluded
+abcbacacabcbcbcb & abcbabcb	excluded
+abcbacacabcbcbcb & bcbcbacabcbcbc	excluded
+abcbacacabcbcbcb & bcbcacacbcbc	excluded
+abcbacacabcbcbcb & bcbacabcbc	excluded
+abcbacacabcbcbcb & bcbabcbc	excluded
+abcbacacabcbcbcb & abcbabca	excluded
+abcbacacabcbcbcb & abcbcacbca	excluded
+abcbacacabcbcbcb & abcbacabca	excluded
+abcbacacabcbcbcb & abcbcbabcbca	excluded
+abcbacacabcbcbcb & abcbacacabca	excluded
+abcbacacabcbcbcb & abcbacacacabca	excluded
+abcbacacabcbcbcb & abcbcbcacbcbca	excluded
+abcbacacabcbcbcb & abcbcbcbabcbcbca	excluded
+abcbacacabcbcbcb & abcbcbacabcbca	excluded
+abcbacacabcbcbcb & abcbcbcacacbcbca	excluded
+abcbacacabcbcbcb & abcbcbacacabcbca	excluded
+abcbacacabcbcbcb & abcbcbcbacabcbcbca	excluded
+abcbacacabcbcbcb & abcbcbacacacabcbca	excluded
+abcbacacabcbcbcb & abcbcbcbacacabcbcbca	excluded
+bcbcbcacacabca & bcbcbcbcabcbca	excluded
+bcbcbcacacabca & abcbcbabcbcb	excluded
+bcbcbcacacabca & bcbcbacacabcbcbc	excluded
+bcbcbcacacabca & bcbcbacacacabcbcbc	excluded
+bcbcbcacacabca & bcbacacacabcbc	excluded
+bcbcbcacacabca & bcbcbcbcbcabca	excluded
+bcbcbcacacabca & bcbacacabcbc	excluded
+bcbcbcacacabca & bcbcbcacabcbcbcb	excluded
+bcbcbcacacabca & abcbabcb	excluded
+bcbcbcacacabca & bcbcbacabcbcbc	excluded
+bcbcbcacacabca & bcbcacacbcbc	excluded
+bcbcbcacacabca & bcbacabcbc	excluded
+bcbcbcacacabca & bcbabcbc	excluded
+bcbcbcacacabca & abcbabca	excluded
+bcbcbcacacabca & abcbcacbca	excluded
+bcbcbcacacabca & abcbacabca	excluded
+bcbcbcacacabca & abcbcbabcbca	excluded
+bcbcbcacacabca & abcbacacabca	excluded
+bcbcbcacacabca & abcbacacacabca	excluded
+bcbcbcacacabca & abcbcbcacbcbca	excluded
+bcbcbcacacabca & abcbcbcbabcbcbca	excluded
+bcbcbcacacabca & abcbcbacabcbca	excluded
+bcbcbcacacabca & abcbcbcacacbcbca	excluded
+bcbcbcacacabca & abcbcbacacabcbca	excluded
+bcbcbcacacabca & abcbcbcbacabcbcbca	excluded
+bcbcbcacacabca & abcbcbacacacabcbca	excluded
+bcbcbcacacabca & abcbcbcbacacabcbcbca	excluded
+bcbcbcbcabcbca & abcbcbabcbcb	open
+bcbcbcbcabcbca & bcbcbacacabcbcbc	excluded
+bcbcbcbcabcbca & bcbcbacacacabcbcbc	open
+bcbcbcbcabcbca & bcbacacacabcbc	excluded
+bcbcbcbcabcbca & bcbcbcbcbcabca	excluded
+bcbcbcbcabcbca & bcbacacabcbc	excluded
+bcbcbcbcabcbca & bcbcbcacabcbcbcb	excluded
+bcbcbcbcabcbca & abcbabcb	excluded
+bcbcbcbcabcbca & bcbcbacabcbcbc	excluded
+bcbcbcbcabcbca & bcbcacacbcbc	excluded
+bcbcbcbcabcbca & bcbacabcbc	excluded
+bcbcbcbcabcbca & bcbabcbc	open
+bcbcbcbcabcbca & abcbabca	finite, order 4704
+bcbcbcbcabcbca & abcbcacbca	excluded
+bcbcbcbcabcbca & abcbacabca	excluded
+bcbcbcbcabcbca & abcbcbabcbca	excluded
+bcbcbcbcabcbca & abcbacacabca	finite, order 30576
+bcbcbcbcabcbca & abcbacacacabca	finite, order 7056
+bcbcbcbcabcbca & abcbcbcacbcbca	excluded
+bcbcbcbcabcbca & abcbcbcbabcbcbca	excluded
+bcbcbcbcabcbca & abcbcbacabcbca	excluded
+bcbcbcbcabcbca & abcbcbcacacbcbca	open
+bcbcbcbcabcbca & abcbcbacacabcbca	excluded
+bcbcbcbcabcbca & abcbcbcbacabcbcbca	excluded
+bcbcbcbcabcbca & abcbcbacacacabcbca	excluded
+bcbcbcbcabcbca & abcbcbcbacacabcbcbca	excluded
+abcbcbabcbcb & bcbcbacacabcbcbc	excluded
+abcbcbabcbcb & bcbcbacacacabcbcbc	open
+abcbcbabcbcb & bcbacacacabcbc	excluded
+abcbcbabcbcb & bcbcbcbcbcabca	excluded
+abcbcbabcbcb & bcbacacabcbc	excluded
+abcbcbabcbcb & bcbcbcacabcbcbcb	excluded
+abcbcbabcbcb & abcbabcb	excluded
+abcbcbabcbcb & bcbcbacabcbcbc	excluded
+abcbcbabcbcb & bcbcacacbcbc	excluded
+abcbcbabcbcb & bcbacabcbc	excluded
+abcbcbabcbcb & bcbabcbc	open
+abcbcbabcbcb & abcbabca	finite, order 4704
+abcbcbabcbcb & abcbcacbca	excluded
+abcbcbabcbcb & abcbacabca	excluded
+abcbcbabcbcb & abcbcbabcbca	excluded
+abcbcbabcbcb & abcbacacabca	finite, order 30576
+abcbcbabcbcb & abcbacacacabca	finite, order 7056
+abcbcbabcbcb & abcbcbcacbcbca	excluded
+abcbcbabcbcb & abcbcbcbabcbcbca	excluded
+abcbcbabcbcb & abcbcbacabcbca	excluded
+abcbcbabcbcb & abcbcbcacacbcbca	open
+abcbcbabcbcb & abcbcbacacabcbca	excluded
+abcbcbabcbcb & abcbcbcbacabcbcbca	excluded
+abcbcbabcbcb & abcbcbacacacabcbca	excluded
+abcbcbabcbcb & abcbcbcbacacabcbcbca	excluded
+bcbcbacacabcbcbc & bcbcbacacacabcbcbc	excluded
+bcbcbacacabcbcbc & bcbacacacabcbc	finite, order 30576
+bcbcbacacabcbcbc & bcbcbcbcbcabca	excluded
+bcbcbacacabcbcbc & bcbacacabcbc	excluded
+bcbcbacacabcbcbc & bcbcbcacabcbcbcb	excluded
+bcbcbacacabcbcbc & abcbabcb	excluded
+bcbcbacacabcbcbc & bcbcbacabcbcbc	excluded
+bcbcbacacabcbcbc & bcbcacacbcbc	open
+bcbcbacacabcbcbc & bcbacabcbc	open
+bcbcbacacabcbcbc & bcbabcbc	excluded
+bcbcbacacabcbcbc & abcbabca	finite, order 30576
+bcbcbacacabcbcbc & abcbcacbca	open
+bcbcbacacabcbcbc & abcbacabca	excluded
+bcbcbacacabcbcbc & abcbcbabcbca	open
+bcbcbacacabcbcbc & abcbacacabca	open
+bcbcbacacabcbcbc & abcbacacacabca	open
+bcbcbacacabcbcbc & abcbcbcacbcbca	excluded
+bcbcbacacabcbcbc & abcbcbcbabcbcbca	excluded
+bcbcbacacabcbcbc & abcbcbacabcbca	excluded
+bcbcbacacabcbcbc & abcbcbcacacbcbca	finite, 2184 points
+bcbcbacacabcbcbc & abcbcbacacabcbca	excluded
+bcbcbacacabcbcbc & abcbcbcbacabcbcbca	excluded
+bcbcbacacabcbcbc & abcbcbacacacabcbca	excluded
+bcbcbacacabcbcbc & abcbcbcbacacabcbcbca	excluded
+bcbcbacacacabcbcbc & bcbacacacabcbc	excluded
+bcbcbacacacabcbcbc & bcbcbcbcbcabca	finite, order 15288
+bcbcbacacacabcbcbc & bcbacacabcbc	excluded
+bcbcbacacacabcbcbc & bcbcbcacabcbcbcb	excluded
+bcbcbacacacabcbcbc & abcbabcb	finite, order 15288
+bcbcbacacacabcbcbc & bcbcbacabcbcbc	excluded
+bcbcbacacacabcbcbc & bcbcacacbcbc	open
+bcbcbacacacabcbcbc & bcbacabcbc	open
+bcbcbacacacabcbcbc & bcbabcbc	open
+bcbcbacacacabcbcbc & abcbabca	finite, order 4704
+bcbcbacacacabcbcbc & abcbcacbca	open
+bcbcbacacacabcbcbc & abcbacabca	excluded
+bcbcbacacacabcbcbc & abcbcbabcbca	excluded
+bcbcbacacacabcbcbc & abcbacacabca	open
+bcbcbacacacabcbcbc & abcbacacacabca	open
+bcbcbacacacabcbcbc & abcbcbcacbcbca	excluded
+bcbcbacacacabcbcbc & abcbcbcbabcbcbca	excluded
+bcbcbacacacabcbcbc & abcbcbacabcbca	excluded
+bcbcbacacacabcbcbc & abcbcbcacacbcbca	open
+bcbcbacacacabcbcbc & abcbcbacacabcbca	open
+bcbcbacacacabcbcbc & abcbcbcbacabcbcbca	excluded
+bcbcbacacacabcbcbc & abcbcbacacacabcbca	excluded
+bcbcbacacacabcbcbc & abcbcbcbacacabcbcbca	excluded
+bcbacacacabcbc & bcbcbcbcbcabca	excluded
+bcbacacacabcbc & bcbacacabcbc	excluded
+bcbacacacabcbc & bcbcbcacabcbcbcb	open
+bcbacacacabcbc & abcbabcb	excluded
+bcbacacacabcbc & bcbcbacabcbcbc	excluded
+bcbacacacabcbc & bcbcacacbcbc	excluded
+bcbacacacabcbc & bcbacabcbc	excluded
+bcbacacacabcbc & bcbabcbc	excluded
+bcbacacacabcbc & abcbabca	finite, order 30576
+bcbacacacabcbc & abcbcacbca	open
+bcbacacacabcbc & abcbacabca	finite, 24360 points
+bcbacacacabcbc & abcbcbabcbca	open
+bcbacacacabcbc & abcbacacabca	open
+bcbacacacabcbc & abcbacacacabca	excluded
+bcbacacacabcbc & abcbcbcacbcbca	open
+bcbacacacabcbc & abcbcbcbabcbcbca	excluded
+bcbacacacabcbc & abcbcbacabcbca	excluded
+bcbacacacabcbc & abcbcbcacacbcbca	finite, 2184 points
+bcbacacacabcbc & abcbcbacacabcbca	open
+bcbacacacabcbc & abcbcbcbacabcbcbca	excluded
+bcbacacacabcbc & abcbcbacacacabcbca	excluded
+bcbacacacabcbc & abcbcbcbacacabcbcbca	excluded
+bcbcbcbcbcabca & bcbacacabcbc	excluded
+bcbcbcbcbcabca & bcbcbcacabcbcbcb	finite, order 7056
+bcbcbcbcbcabca & abcbabcb	open
+bcbcbcbcbcabca & bcbcbacabcbcbc	finite, order 2352
+bcbcbcbcbcabca & bcbcacacbcbc	finite, order 2352
+bcbcbcbcbcabca & bcbacabcbc	excluded
+bcbcbcbcbcabca & bcbabcbc	excluded
+bcbcbcbcbcabca & abcbabca	excluded
+bcbcbcbcbcabca & abcbcacbca	excluded
+bcbcbcbcbcabca & abcbacabca	excluded
+bcbcbcbcbcabca & abcbcbabcbca	excluded
+bcbcbcbcbcabca & abcbacacabca	excluded
+bcbcbcbcbcabca & abcbacacacabca	finite, order 2352
+bcbcbcbcbcabca & abcbcbcacbcbca	finite, order 7056
+bcbcbcbcbcabca & abcbcbcbabcbcbca	excluded
+bcbcbcbcbcabca & abcbcbacabcbca	excluded
+bcbcbcbcbcabca & abcbcbcacacbcbca	excluded
+bcbcbcbcbcabca & abcbcbacacabcbca	finite, order 15288
+bcbcbcbcbcabca & abcbcbcbacabcbcbca	excluded
+bcbcbcbcbcabca & abcbcbacacacabcbca	finite, order 2352
+bcbcbcbcbcabca & abcbcbcbacacabcbcbca	excluded
+bcbacacabcbc & bcbcbcacabcbcbcb	open
+bcbacacabcbc & abcbabcb	excluded
+bcbacacabcbc & bcbcbacabcbcbc	open
+bcbacacabcbc & bcbcacacbcbc	excluded
+bcbacacabcbc & bcbacabcbc	excluded
+bcbacacabcbc & bcbabcbc	excluded
+bcbacacabcbc & abcbabca	excluded
+bcbacacabcbc & abcbcacbca	excluded
+bcbacacabcbc & abcbacabca	excluded
+bcbacacabcbc & abcbcbabcbca	finite, 1092 points
+bcbacacabcbc & abcbacacabca	finite, 1092 points
+bcbacacabcbc & abcbacacacabca	open
+bcbacacabcbc & abcbcbcacbcbca	open
+bcbacacabcbc & abcbcbcbabcbcbca	excluded
+bcbacacabcbc & abcbcbacabcbca	excluded
+bcbacacabcbc & abcbcbcacacbcbca	open
+bcbacacabcbc & abcbcbacacabcbca	excluded
+bcbacacabcbc & abcbcbcbacabcbcbca	excluded
+bcbacacabcbc & abcbcbacacacabcbca	open
+bcbacacabcbc & abcbcbcbacacabcbcbca	excluded
+bcbcbcacabcbcbcb & abcbabcb	finite, order 7056
+bcbcbcacabcbcbcb & bcbcbacabcbcbc	excluded
+bcbcbcacabcbcbcb & bcbcacacbcbc	excluded
+bcbcbcacabcbcbcb & bcbacabcbc	excluded
+bcbcbcacabcbcbcb & bcbabcbc	excluded
+bcbcbcacabcbcbcb & abcbabca	excluded
+bcbcbcacabcbcbcb & abcbcacbca	excluded
+bcbcbcacabcbcbcb & abcbacabca	excluded
+bcbcbcacabcbcbcb & abcbcbabcbca	excluded
+bcbcbcacabcbcbcb & abcbacacabca	open
+bcbcbcacabcbcbcb & abcbacacacabca	open
+bcbcbcacabcbcbcb & abcbcbcacbcbca	open
+bcbcbcacabcbcbcb & abcbcbcbabcbcbca	excluded
+bcbcbcacabcbcbcb & abcbcbacabcbca	excluded
+bcbcbcacabcbcbcb & abcbcbcacacbcbca	excluded
+bcbcbcacabcbcbcb & abcbcbacacabcbca	excluded
+bcbcbcacabcbcbcb & abcbcbcbacabcbcbca	excluded
+bcbcbcacabcbcbcb & abcbcbacacacabcbca	excluded
+bcbcbcacabcbcbcb & abcbcbcbacacabcbcbca	excluded
+abcbabcb & bcbcbacabcbcbc	finite, order 2352
+abcbabcb & bcbcacacbcbc	finite, order 2352
+abcbabcb & bcbacabcbc	excluded
+abcbabcb & bcbabcbc	excluded
+abcbabcb & abcbabca	excluded
+abcbabcb & abcbcacbca	excluded
+abcbabcb & abcbacabca	excluded
+abcbabcb & abcbcbabcbca	excluded
+abcbabcb & abcbacacabca	excluded
+abcbabcb & abcbacacacabca	finite, order 2352
+abcbabcb & abcbcbcacbcbca	finite, order 7056
+abcbabcb & abcbcbcbabcbcbca	excluded
+abcbabcb & abcbcbacabcbca	excluded
+abcbabcb & abcbcbcacacbcbca	excluded
+abcbabcb & abcbcbacacabcbca	finite, order 15288
+abcbabcb & abcbcbcbacabcbcbca	excluded
+abcbabcb & abcbcbacacacabcbca	finite, order 2352
+abcbabcb & abcbcbcbacacabcbcbca	excluded
+bcbcbacabcbcbc & bcbcacacbcbc	finite, order 2352
+bcbcbacabcbcbc & bcbacabcbc	finite, order 7056
+bcbcbacabcbcbc & bcbabcbc	excluded
+bcbcbacabcbcbc & abcbabca	finite, order 7056
+bcbcbacabcbcbc & abcbcacbca	excluded
+bcbcbacabcbcbc & abcbacabca	excluded
+bcbcbacabcbcbc & abcbcbabcbca	finite, 1092 points
+bcbcbacabcbcbc & abcbacacabca	open
+bcbcbacabcbcbc & abcbacacacabca	open
+bcbcbacabcbcbc & abcbcbcacbcbca	excluded
+bcbcbacabcbcbc & abcbcbcbabcbcbca	excluded
+bcbcbacabcbcbc & abcbcbacabcbca	excluded
+bcbcbacabcbcbc & abcbcbcacacbcbca	finite, 504 points
+bcbcbacabcbcbc & abcbcbacacabcbca	open
+bcbcbacabcbcbc & abcbcbcbacabcbcbca	excluded
+bcbcbacabcbcbc & abcbcbacacacabcbca	finite, 168 points
+bcbcbacabcbcbc & abcbcbcbacacabcbcbca	excluded
+bcbcacacbcbc & bcbacabcbc	excluded
+bcbcacacbcbc & bcbabcbc	excluded
+bcbcacacbcbc & abcbabca	excluded
+bcbcacacbcbc & abcbcacbca	excluded
+bcbcacacbcbc & abcbacabca	excluded
+bcbcacacbcbc & abcbcbabcbca	excluded
+bcbcacacbcbc & abcbacacabca	open
+bcbcacacbcbc & abcbacacacabca	open
+bcbcacacbcbc & abcbcbcacbcbca	excluded
+bcbcacacbcbc & abcbcbcbabcbcbca	excluded
+bcbcacacbcbc & abcbcbacabcbca	finite, order 30576
+bcbcacacbcbc & abcbcbcacacbcbca	excluded
+bcbcacacbcbc & abcbcbacacabcbca	excluded
+bcbcacacbcbc & abcbcbcbacabcbcbca	excluded
+bcbcacacbcbc & abcbcbacacacabcbca	finite, 168 points
+bcbcacacbcbc & abcbcbcbacacabcbcbca	excluded
+bcbacabcbc & bcbabcbc	excluded
+bcbacabcbc & abcbabca	finite, order 7056
+bcbacabcbc & abcbcacbca	excluded
+bcbacabcbc & abcbacabca	excluded
+bcbacabcbc & abcbcbabcbca	excluded
+bcbacabcbc & abcbacacabca	open
+bcbacabcbc & abcbacacacabca	open
+bcbacabcbc & abcbcbcacbcbca	open
+bcbacabcbc & abcbcbcbabcbcbca	excluded
+bcbacabcbc & abcbcbacabcbca	excluded
+bcbacabcbc & abcbcbcacacbcbca	finite, order 7056
+bcbacabcbc & abcbcbacacabcbca	open
+bcbacabcbc & abcbcbcbacabcbcbca	excluded
+bcbacabcbc & abcbcbacacacabcbca	open
+bcbacabcbc & abcbcbcbacacabcbcbca	excluded
+bcbabcbc & abcbabca	finite, order 4704
+bcbabcbc & abcbcacbca	excluded
+bcbabcbc & abcbacabca	excluded
+bcbabcbc & abcbcbabcbca	excluded
+bcbabcbc & abcbacacabca	finite, order 30576
+bcbabcbc & abcbacacacabca	finite, order 7056
+bcbabcbc & abcbcbcacbcbca	excluded
+bcbabcbc & abcbcbcbabcbcbca	excluded
+bcbabcbc & abcbcbacabcbca	excluded
+bcbabcbc & abcbcbcacacbcbca	open
+bcbabcbc & abcbcbacacabcbca	excluded
+bcbabcbc & abcbcbcbacabcbcbca	excluded
+bcbabcbc & abcbcbacacacabcbca	excluded
+bcbabcbc & abcbcbcbacacabcbcbca	excluded
+abcbabca & abcbcacbca	excluded
+abcbabca & abcbacabca	excluded
+abcbabca & abcbcbabcbca	excluded
+abcbabca & abcbacacabca	excluded
+abcbabca & abcbacacacabca	excluded
+abcbabca & abcbcbcacbcbca	excluded
+abcbabca & abcbcbcbabcbcbca	excluded
+abcbabca & abcbcbacabcbca	excluded
+abcbabca & abcbcbcacacbcbca	open
+abcbabca & abcbcbacacabcbca	excluded
+abcbabca & abcbcbcbacabcbcbca	excluded
+abcbabca & abcbcbacacacabcbca	excluded
+abcbabca & abcbcbcbacacabcbcbca	excluded
+abcbcacbca & abcbacabca	excluded
+abcbcacbca & abcbcbabcbca	excluded
+abcbcacbca & abcbacacabca	excluded
+abcbcacbca & abcbacacacabca	excluded
+abcbcacbca & abcbcbcacbcbca	excluded
+abcbcacbca & abcbcbcbabcbcbca	excluded
+abcbcacbca & abcbcbacabcbca	excluded
+abcbcacbca & abcbcbcacacbcbca	excluded
+abcbcacbca & abcbcbacacabcbca	excluded
+abcbcacbca & abcbcbcbacabcbcbca	excluded
+abcbcacbca & abcbcbacacacabcbca	excluded
+abcbcacbca & abcbcbcbacacabcbcbca	excluded
+abcbacabca & abcbcbabcbca	excluded
+abcbacabca & abcbacacabca	excluded
+abcbacabca & abcbacacacabca	excluded
+abcbacabca & abcbcbcacbcbca	excluded
+abcbacabca & abcbcbcbabcbcbca	excluded
+abcbacabca & abcbcbacabcbca	excluded
+abcbacabca & abcbcbcacacbcbca	excluded
+abcbacabca & abcbcbacacabcbca	excluded
+abcbacabca & abcbcbcbacabcbcbca	excluded
+abcbacabca & abcbcbacacacabcbca	excluded
+abcbacabca & abcbcbcbacacabcbcbca	excluded
+abcbcbabcbca & abcbacacabca	open
+abcbcbabcbca & abcbacacacabca	excluded
+abcbcbabcbca & abcbcbcacbcbca	excluded
+abcbcbabcbca & abcbcbcbabcbcbca	excluded
+abcbcbabcbca & abcbcbacabcbca	excluded
+abcbcbabcbca & abcbcbcacacbcbca	excluded
+abcbcbabcbca & abcbcbacacabcbca	excluded
+abcbcbabcbca & abcbcbcbacabcbcbca	excluded
+abcbcbabcbca & abcbcbacacacabcbca	excluded
+abcbcbabcbca & abcbcbcbacacabcbcbca	excluded
+abcbacacabca & abcbacacacabca	excluded
+abcbacacabca & abcbcbcacbcbca	open
+abcbacacabca & abcbcbcbabcbcbca	finite, 2184 points
+abcbacacabca & abcbcbacabcbca	excluded
+abcbacacabca & abcbcbcacacbcbca	finite, 2184 points
+abcbacacabca & abcbcbacacabcbca	excluded
+abcbacacabca & abcbcbcbacabcbcbca	finite, 2184 points
+abcbacacabca & abcbcbacacacabcbca	excluded
+abcbacacabca & abcbcbcbacacabcbcbca	finite, 2184 points
+abcbacacacabca & abcbcbcacbcbca	open
+abcbacacacabca & abcbcbcbabcbcbca	excluded
+abcbacacacabca & abcbcbacabcbca	finite, order 15288
+abcbacacacabca & abcbcbcacacbcbca	finite, order 7056
+abcbacacacabca & abcbcbacacabcbca	excluded
+abcbacacacabca & abcbcbcbacabcbcbca	excluded
+abcbacacacabca & abcbcbacacacabcbca	finite, 168 points
+abcbacacacabca & abcbcbcbacacabcbcbca	excluded
+abcbcbcacbcbca & abcbcbcbabcbcbca	excluded
+abcbcbcacbcbca & abcbcbacabcbca	excluded
+abcbcbcacbcbca & abcbcbcacacbcbca	excluded
+abcbcbcacbcbca & abcbcbacacabcbca	excluded
+abcbcbcacbcbca & abcbcbcbacabcbcbca	excluded
+abcbcbcacbcbca & abcbcbacacacabcbca	excluded
+abcbcbcacbcbca & abcbcbcbacacabcbcbca	excluded
+abcbcbcbabcbcbca & abcbcbacabcbca	excluded
+abcbcbcbabcbcbca & abcbcbcacacbcbca	excluded
+abcbcbcbabcbcbca & abcbcbacacabcbca	excluded
+abcbcbcbabcbcbca & abcbcbcbacabcbcbca	open
+abcbcbcbabcbcbca & abcbcbacacacabcbca	excluded
+abcbcbcbabcbcbca & abcbcbcbacacabcbcbca	open
+abcbcbacabcbca & abcbcbcacacbcbca	excluded
+abcbcbacabcbca & abcbcbacacabcbca	excluded
+abcbcbacabcbca & abcbcbcbacabcbcbca	excluded
+abcbcbacabcbca & abcbcbacacacabcbca	excluded
+abcbcbacabcbca & abcbcbcbacacabcbcbca	excluded
+abcbcbcacacbcbca & abcbcbacacabcbca	excluded
+abcbcbcacacbcbca & abcbcbcbacabcbcbca	excluded
+abcbcbcacacbcbca & abcbcbacacacabcbca	excluded
+abcbcbcacacbcbca & abcbcbcbacacabcbcbca	excluded
+abcbcbacacabcbca & abcbcbcbacabcbcbca	excluded
+abcbcbacacabcbca & abcbcbacacacabcbca	excluded
+abcbcbacacabcbca & abcbcbcbacacabcbcbca	excluded
+abcbcbcbacabcbcbca & abcbcbacacacabcbca	excluded
+abcbcbcbacabcbcbca & abcbcbcbacacabcbcbca	open
+abcbcbacacacabcbca & abcbcbcbacacabcbcbca	excluded

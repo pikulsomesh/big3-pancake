@@ -1,0 +1,6 @@
+bcbacacabcbc & 2:abcbcbcacbcbca	finite, 1092 points
+bcbcbacabcbcbc & 2:abcbcbcacbcbca	finite, 1092 points
+abcbcbcacbcbca & 2:abcbcbcacbcbca	finite, 504 points
+abcbcacbca & 2:abcbcbacacacabcbca	excluded
+abcbcacbca & 2:abcbcbcacbcbca	excluded
+bcbcbacacacabcbcbc & 2:bcbacacabcbc	excluded
