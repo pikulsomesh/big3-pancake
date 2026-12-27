@@ -483,4 +483,12 @@ theorem plan_good (hX : p.Stage X) {r : PRow} (hr : r ∈ p.rows) (hrX : r ∉ X
       · exact Or.inl ⟨q, a, b⟩
       · exact Or.inr ⟨q, a, b⟩
 
+/-- none of the contacts that the row is to make is there already -/
+theorem plan_contact (hX : p.Stage X) {r : PRow} (hr : r ∈ p.rows) (hrX : r ∉ X) (i : ℕ)
+    (hi : i + 1 < r.length) : ¬ Linked p X (cutsOf r) (sl r (i, true)) (sl r (i + 1, false)) := by
+  intro h
+  have := links_may hX hr hrX (s := (i, true)) (t := (i + 1, false)) (by simp only; omega) hi h
+  simp [may] at this
+  omega
+
 end Pancake.Plans
