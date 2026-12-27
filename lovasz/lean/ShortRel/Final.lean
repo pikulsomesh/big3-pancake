@@ -1,5 +1,5 @@
 import ShortRel.Odd
-import ShortRel.SixCount
+import ShortRel.SixSmall
 
 /-! The two families of `lovasz/SHORT_RELATIONS.md`: `aba` inverts `c(ab)c`, or commutes with it. -/
 
@@ -370,8 +370,7 @@ theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
 
 /-- `aba` commutes with `c(ab)c`, for a parity and an even number of points. -/
 theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
-    (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2)
-    (hd : 8 ≤ degree a b c 4) :
+    (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have P := L.toPar
   have hq : Commute (turn a b c ^ 4) (a * b) := by
@@ -454,9 +453,8 @@ theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
         _ = φ b * (φ a * φ b * φ a * t ^ 2) := by
             rw [P'.braid]; simp only [← mul_assoc, P'.I.b2, one_mul]
   have : Fintype H := Fintype.ofFinite H
-  have hn : (nbrs (φ a) D').ncard = degree a b c 4 := by rw [hD', ← map_D, degree_eq F]
-  obtain ⟨S, hS, hSc⟩ := forest_eight P' R haD hev' (by rw [hn]; exact hd)
-  have X := six_pts P' R haD (by rw [hn]; omega)
+  obtain ⟨hd, S, hS, hSc⟩ := forest_all P' R haD hev'
+  have X := six_pts P' R haD hd
   have h6 := ncard_six X
   rw [← map_D] at hS hSc
   rw [← map_D] at h6
@@ -507,14 +505,13 @@ theorem hamilton_of_inverting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b =
   rw [h4, mul_assoc, h2, ← mul_assoc, h1, mul_assoc]
 
 /-- **Family 2.** `a, b, c` are distinct involutions that generate a finite group, `(ab)³ = 1`, and
-`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 8, the Cayley graph has a Hamilton cycle. -/
+`aba` commutes with `c(ab)c`. Then the Cayley graph has a Hamilton cycle. -/
 theorem hamilton_of_commuting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
-    (hrel : Commute (a * b * a) (c * (a * b) * c))
-    (hd : 8 ≤ degree a b c 4) :
+    (hrel : Commute (a * b * a) (c * (a * b) * c)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_ hd
+  refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_
   have P := L.toPar
   have h2 : (c * (a * b * a) * c) * (a * b) = a * b * (c * (a * b * a) * c) := by
     have h := congrArg (fun x => c * x * c) hrel.eq
