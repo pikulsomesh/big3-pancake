@@ -8,6 +8,16 @@ import PancakeBounds.CopiesCheck
 import PancakeBounds.CopiesData
 import PancakeBounds.Drop
 import PancakeBounds.FourThirds
+import PancakeBounds.JoinBlocks
+import PancakeBounds.JoinClock
+import PancakeBounds.JoinCount
+import PancakeBounds.JoinEnds
+import PancakeBounds.JoinPairs
+import PancakeBounds.JoinPlan
+import PancakeBounds.JoinSide
+import PancakeBounds.JoinStacks
+import PancakeBounds.Joining
+import PancakeBounds.JoiningProof
 import PancakeBounds.Layer
 import PancakeBounds.Lower
 import PancakeBounds.LowerBlock
