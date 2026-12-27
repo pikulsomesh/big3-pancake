@@ -510,6 +510,10 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `OddOrders/` proves [`../ODD_ORDERS.md`](../ODD_ORDERS.md): a Hamilton cycle when no relation has at most 4 letters a and |bc| ≥ 20,000 (log v / log |bc| + 1), with v = |G|/(2|bc|). Nothing published is assumed. The main statement is `OddOrders.hamilton_cycle_of_noShort`. See [its page](OddOrders/README.md).
 
+## Large |bc| of either parity, with short relations
+
+`ShortChains/` and `BagTree/` prove [`../SHORT_CHAINS.md`](../SHORT_CHAINS.md), sections 1 and 2: a Hamilton cycle when there is a closed chain of 3 or 4 hexagons, |bc| is large against the number of common neighbours of two points, and the turns of 3-chains are not small. Nothing published is assumed. The main statements are `ShortChains.hamilton_cycle_of_short_chain` and `hamilton_cycle_of_common`. See [its page](ShortChains/README.md).
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
