@@ -1,6 +1,6 @@
-import VertexLink.Main
+import VertexLink.TwinMain
 
-/-! Theorems A and B of `lovasz/VERTEX_LINK.md` as statements about groups. -/
+/-! Theorems A, B and D of `lovasz/VERTEX_LINK.md` as statements about groups. -/
 
 namespace VertexLink
 
@@ -38,25 +38,14 @@ structure Setup (a b c : G) (j : ℕ) : Prop where
 
 variable {a b c : G} {j : ℕ}
 
-/-- Either a Hamilton cycle is known, or the group is in the class of `Cls` with an even number of points. -/
-lemma Setup.cls [Fintype G] [DecidableEq G] (S : Setup a b c j) (hm : 8 ≤ orderOf (b * c)) :
-    (∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle) ∨
-      Even (Nat.card (G ⧸ Subgroup.closure {b, c})) ∧
-        ∃ s i, Cls a b c s (Subgroup.closure {b, c}) (orderOf (b * c)) i := by
+/-- With a parity character, and `a ∉ ⟨b, c⟩`, the group is in the class of `Cls`. -/
+lemma Setup.cls_of_parity [Finite G] (S : Setup a b c j) (hm : 8 ≤ orderOf (b * c))
+    (haD : a ∉ Subgroup.closure {b, c}) {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1) :
+    ∃ s i, Cls a b c s (Subgroup.closure {b, c}) (orderOf (b * c)) i := by
   obtain ⟨ha, hb, hc, hab, hac, hbc, hgen, h3, hev, hj, hcomm, hfree⟩ := S
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
   have braid := PathTheorem.braid_of_pow I h3
-  by_cases hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite
-  swap
-  · exact Or.inl (PathTheorem.hamilton_cycle_of_not_bipartite a b c ha hb hc hab hac hbc hgen h3 hbip)
-  by_cases hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c}))
-  swap
-  · exact Or.inl (cycle_of_odd I ha hb hc hgen h3 hv)
-  by_cases haD : a ∈ Subgroup.closure {b, c}
-  · exact Or.inl (PathTheorem.cycle_of_mem I hgen haD)
-  refine Or.inr ⟨hv, ?_⟩
   set m := orderOf (b * c) with hmdef
-  obtain ⟨χ, xa, xb, xc⟩ := exists_parity I hgen hbip
   have hlt := Nat.mod_lt j (by omega : m > 0)
   have hj' : 3 * (j % m) = m + 2 ∨ 3 * (j % m) = 2 * m + 2 := by
     have h1 : (3 * (j % m)) % m = 2 % m := by rw [Nat.mul_mod_mod]; exact hj
@@ -93,6 +82,23 @@ lemma Setup.cls [Fintype G] [DecidableEq G] (S : Setup a b c j) (hm : 8 ≤ orde
         rw [mul_assoc, mul_assoc x, B.comm]; simp only [mul_assoc]
       rw [this]; exact mul_mem hx' hsD) (by rw [map_mul, h, xs]; norm_num)
     exact mul_right_cancel (h1.trans B.r2.symm)
+
+/-- Either a Hamilton cycle is known, or there is a parity character, the number of points is even and `a ∉ ⟨b, c⟩`. -/
+lemma parity_or [Fintype G] [DecidableEq G] (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1) :
+    (∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle) ∨
+      Even (Nat.card (G ⧸ Subgroup.closure {b, c})) ∧ a ∉ Subgroup.closure {b, c} ∧
+        ∃ χ : G →* ℤˣ, χ a = -1 ∧ χ b = -1 ∧ χ c = -1 := by
+  have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
+  by_cases hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite
+  swap
+  · exact Or.inl (PathTheorem.hamilton_cycle_of_not_bipartite a b c ha hb hc hab hac hbc hgen h3 hbip)
+  by_cases hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c}))
+  swap
+  · exact Or.inl (cycle_of_odd I ha hb hc hgen h3 hv)
+  by_cases haD : a ∈ Subgroup.closure {b, c}
+  · exact Or.inl (PathTheorem.cycle_of_mem I hgen haD)
+  exact Or.inr ⟨hv, haD, exists_parity I hgen hbip⟩
 
 /-- The number of common neighbours in terms of `nb`. -/
 lemma common_eq [Fintype G] {D : Subgroup G} (x y : G ⧸ D) :
@@ -131,6 +137,81 @@ lemma Surf.two_le {V : Type*} [Fintype V] [MulAction G V] {E : V → V → Prop}
   refine le_trans (le_of_eq ?_) (card_le_card this)
   rw [card_pair fun h => absurd (R.inj 0 (by omega) 2 (by omega) h) (by norm_num)]
 
+/-- The numbers in Theorem A. Let `m = |bc| ≥ 8`. Two adjacent points have exactly two common neighbours, and two others
+at most two, or at most `(m - 5)/3`. -/
+def NumbersA (a b c : G) : Prop :=
+  8 ≤ orderOf (b * c) ∧ common a (Subgroup.closure {b, c}) (1 : G) (a : G) = 2 ∧
+    ∀ x y : G ⧸ Subgroup.closure {b, c}, x ≠ y → ¬ FaceAny.Arc a (Subgroup.closure {b, c}) x y →
+      common a (Subgroup.closure {b, c}) x y ≤ 2 ∨ 3 * common a (Subgroup.closure {b, c}) x y + 5 ≤ orderOf (b * c)
+
+/-- The numbers in Theorem B. Two different points never have more than `m/5` common neighbours, and `m = 14` or
+`m ≥ 22`. -/
+def NumbersB (a b c : G) : Prop :=
+  (orderOf (b * c) = 14 ∨ 22 ≤ orderOf (b * c)) ∧
+    ∀ x y : G ⧸ Subgroup.closure {b, c}, x ≠ y → 5 * common a (Subgroup.closure {b, c}) x y ≤ orderOf (b * c)
+
+/-- The numbers in Theorem D. Let `m ≥ 16`. Each point has exactly one twin (another point with the same neighbours), and
+two points that are not twins have at most `m/4 + 4` common neighbours. -/
+def NumbersD (a b c : G) : Prop :=
+  16 ≤ orderOf (b * c) ∧
+    (∃! y : G ⧸ Subgroup.closure {b, c}, y ≠ (1 : G) ∧ Twin a (Subgroup.closure {b, c}) (1 : G) y) ∧
+    ∀ x y : G ⧸ Subgroup.closure {b, c}, ¬ Twin a (Subgroup.closure {b, c}) x y →
+      4 * common a (Subgroup.closure {b, c}) x y ≤ orderOf (b * c) + 16
+
+/-- With these numbers there are a set `Z` with one cycle and a forest. -/
+theorem Setup.plan [Finite G] (S : Setup a b c j) (h : NumbersA a b c ∨ NumbersB a b c ∨ NumbersD a b c)
+    (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c}))) (haD : a ∉ Subgroup.closure {b, c})
+    {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1) :
+    ∃ Z F col, Plan a b c (Subgroup.closure {b, c}) (orderOf (b * c)) Z F col := by
+  have := Fintype.ofFinite G
+  have he := Nat.even_iff.1 S.even
+  rcases h with ⟨hm, h₁, h₂⟩ | ⟨hm, h⟩ | ⟨hm, hT, h⟩
+  · obtain ⟨s, i, C⟩ := S.cls_of_parity hm haD xa xb xc
+    by_cases hs : orderOf (b * c) = 8 ∨ orderOf (b * c) = 10
+    · have H := C.surf' (J := 2) fun x y h h' => by have := h₂ x y h h'; omega
+      rw [h₁] at H
+      exact C.plan_small H hs hv
+    · have H := C.surf' (J := (orderOf (b * c) - 5) / 3) fun x y h h' => by have := h₂ x y h h'; omega
+      exact C.plan_of_few H (Or.inl ⟨h₁, by omega, by omega⟩) S.even hv
+  · obtain ⟨s, i, C⟩ := S.cls_of_parity (by omega) haD xa xb xc
+    have H := C.surf' (J := orderOf (b * c) / 5) fun x y h1 _ => by have := h x y h1; omega
+    have h1 := h (1 : G) (a : G) (by have := C.pts.ne1 1; rwa [one_mul] at this)
+    refine C.plan_of_few H ?_ S.even hv
+    rcases hm with hm | hm
+    · have := H.two_le (by omega) ((1 : G) : G ⧸ Subgroup.closure {b, c})
+      exact Or.inl ⟨by omega, by omega, by omega⟩
+    · exact Or.inr ⟨by omega, h1, hm, Nat.even_iff.1 S.even⟩
+  · obtain ⟨s, i, C⟩ := S.cls_of_parity (by omega) haD xa xb xc
+    obtain ⟨n, hn⟩ := S.even
+    set D := Subgroup.closure {b, c} with hD
+    have H := C.surf' (J := orderOf (b * c)) fun x y _ _ => by
+      rw [← common_eq]
+      refine (card_le_card inter_subset_left).trans (le_of_eq ?_)
+      have := (FaceAny.arcTr C.pts).out x
+      rw [C.deg] at this; exact this
+    have hne : ¬ Twin a D ((1 : G) : G ⧸ D) (a : G) := fun ht =>
+      H.arc.irr _ ((ht _).1 ⟨1, rfl, by rw [one_mul]⟩)
+    obtain ⟨u, ⟨hu, hu'⟩, huniq⟩ := hT
+    refine C.plan_twin (n := n) (J := (orderOf (b * c) + 16) / 4) (by omega) (by omega) ⟨u, hu, fun y => ⟨fun hy => ?_, ?_⟩⟩ H
+      (fun x y h1 _ => ?_) (by omega) (h _ _ hne) χ xa xb xc hv
+    · by_cases hy1 : y = ((1 : G) : G ⧸ D)
+      · exact Or.inl hy1
+      · exact Or.inr (huniq y ⟨hy1, hy⟩)
+    · rintro (rfl | rfl)
+      · exact fun _ => Iff.rfl
+      · exact hu'
+    · rw [common_eq]; have := h x y h1; omega
+
+/-- Theorems A, B and D together. -/
+theorem Setup.hamilton [Fintype G] [DecidableEq G] (S : Setup a b c j)
+    (h : NumbersA a b c ∨ NumbersB a b c ∨ NumbersD a b c) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  rcases parity_or S.ha S.hb S.hc S.hab S.hac S.hbc S.gen S.h3 with h' | ⟨hv, haD, χ, xa, xb, xc⟩
+  · exact h'
+  have I := PathTheorem.invs_of_order S.ha S.hb S.hc S.hab S.hac S.hbc
+  obtain ⟨Z, F, col, P⟩ := S.plan h hv haD xa xb xc
+  exact P.hamilton ⟨I.a2, I.b2, PathTheorem.braid_of_pow I S.h3, Subgroup.subset_closure (by simp)⟩ I rfl
+
 /-- **Theorem A** of `lovasz/VERTEX_LINK.md`. Let `m = |bc| ≥ 8`. Two adjacent points have exactly two common
 neighbours, and two others at most two, or at most `(m - 5)/3`. Then the Cayley graph for `a, b, c` has a Hamilton
 cycle. -/
@@ -139,16 +220,8 @@ theorem theoremA {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} 
     (h₂ : ∀ x y : G ⧸ Subgroup.closure {b, c}, x ≠ y → ¬ FaceAny.Arc a (Subgroup.closure {b, c}) x y →
       common a (Subgroup.closure {b, c}) x y ≤ 2 ∨
         3 * common a (Subgroup.closure {b, c}) x y + 5 ≤ orderOf (b * c)) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  rcases S.cls hm with h | ⟨hv, s, i, C⟩
-  · exact h
-  have he := Nat.even_iff.1 S.even
-  by_cases hs : orderOf (b * c) = 8 ∨ orderOf (b * c) = 10
-  · have H := C.surf' (J := 2) fun x y h h' => by have := h₂ x y h h'; omega
-    rw [h₁] at H
-    exact C.hamilton_small H hs hv
-  · have H := C.surf' (J := (orderOf (b * c) - 5) / 3) fun x y h h' => by have := h₂ x y h h'; omega
-    exact C.hamilton_of_few H (Or.inl ⟨h₁, by omega, by omega⟩) S.even hv
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  S.hamilton (Or.inl ⟨hm, h₁, h₂⟩)
 
 /-- **Theorem B** of `lovasz/VERTEX_LINK.md`. Two different points never have more than `m/5` common neighbours, and
 `m = 14` or `m ≥ 22`. Then the Cayley graph for `a, b, c` has a Hamilton cycle. -/
@@ -156,18 +229,22 @@ theorem theoremB {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} 
     (hm : orderOf (b * c) = 14 ∨ 22 ≤ orderOf (b * c))
     (h : ∀ x y : G ⧸ Subgroup.closure {b, c}, x ≠ y →
       5 * common a (Subgroup.closure {b, c}) x y ≤ orderOf (b * c)) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  rcases S.cls (by omega) with h' | ⟨hv, s, i, C⟩
-  · exact h'
-  have H := C.surf' (J := orderOf (b * c) / 5) fun x y h1 _ => by have := h x y h1; omega
-  have h1 := h (1 : G) (a : G) (by have := C.pts.ne1 1; rwa [one_mul] at this)
-  refine C.hamilton_of_few H ?_ S.even hv
-  rcases hm with hm | hm
-  · have := H.two_le (by omega) ((1 : G) : G ⧸ Subgroup.closure {b, c})
-    exact Or.inl ⟨by omega, by omega, by omega⟩
-  · exact Or.inr ⟨by omega, h1, hm, Nat.even_iff.1 S.even⟩
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  S.hamilton (Or.inr (Or.inl ⟨hm, h⟩))
+
+/-- **Theorem D** of `lovasz/VERTEX_LINK.md`, with better numbers. Let `m = |bc| ≥ 16`. Each point has exactly one twin
+(another point with the same neighbours), and two points that are not twins have at most `m/4 + 4` common neighbours.
+Then the Cayley graph for `a, b, c` has a Hamilton cycle. -/
+theorem theoremD {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {j : ℕ} (S : Setup a b c j)
+    (hm : 16 ≤ orderOf (b * c))
+    (hT : ∃! y : G ⧸ Subgroup.closure {b, c}, y ≠ (1 : G) ∧ Twin a (Subgroup.closure {b, c}) (1 : G) y)
+    (h : ∀ x y : G ⧸ Subgroup.closure {b, c}, ¬ Twin a (Subgroup.closure {b, c}) x y →
+      4 * common a (Subgroup.closure {b, c}) x y ≤ orderOf (b * c) + 16) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  S.hamilton (Or.inr (Or.inr ⟨hm, hT, h⟩))
 
 end VertexLink
 
 #print axioms VertexLink.theoremA
 #print axioms VertexLink.theoremB
+#print axioms VertexLink.theoremD

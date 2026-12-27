@@ -1,5 +1,6 @@
 import VertexLink.Points
 import VertexLink.Small
+import VertexLink.Lift
 import FaceSmall.Main
 
 /-! Theorems 0, A and B of `lovasz/VERTEX_LINK.md`. -/
@@ -15,6 +16,39 @@ attribute [-instance] QuotientGroup.instDecidableEqQuotientSubgroupOfDecidablePr
 universe u
 
 variable {G : Type u} [Group G]
+
+/-- The 2-factor of `Link` as a `Toggle`. -/
+lemma Rim.toggle {a b c : G} {D : Subgroup G} {m j l : ℕ} (L : Rim a b c D m j l) {X : G → Prop}
+    (ha : ∀ g, X g → X (g * a)) (hX : ∀ g, X g → ¬ Rim.Face a c g) {col : G → G}
+    (hcol : ∀ g, col g = if Rim.Face a c g then c else if X g then b else a) : Toggle a b c l col where
+  hexs g h := by
+    have I := L.I
+    rw [hcol] at h ⊢
+    split_ifs at h with h1 h2
+    · exact absurd h.symm I.bc
+    · rw [ite_eq_right (hX _ (ha g h2)), ite_eq_left (ha g h2)]
+    · exact absurd h I.ab
+  face g := by
+    have I := L.I
+    rw [hcol]
+    constructor
+    · intro h
+      split_ifs at h with h1 h2
+      · exact h1
+      · exact absurd h I.bc
+      · exact absurd h I.ac
+    · intro h; exact ite_eq_left h
+  pow := L.pow
+  l0 := by have := L.l3; omega
+  inj i hi k hk h := by
+    have := (L.face_inj (i := i) (i' := k) D.one_mem D.one_mem (by rw [h])).1
+    rwa [Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hk] at this
+
+/-- A plan gives a Hamilton cycle. -/
+lemma Plan.hamilton [Fintype G] [DecidableEq G] {a b c : G} {D : Subgroup G} {l : ℕ} {Z : Finset (G ⧸ D)} {F : Finset G}
+    {col : G → G} (P : Plan a b c D l Z F col) (H : Hex a b D) (I : Invs a b c) (hD : D = Subgroup.closure {b, c}) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  H.hamiltonian I hD P.ne P.good P.joins P.card
 
 namespace Cls
 variable {a b c s : G} {D : Subgroup G} {m j : ℕ} (C : Cls a b c s D m j)
@@ -183,13 +217,13 @@ lemma setting : Setting a b s D := {
     · rw [C.c_word]; exact mul_mem hs (mul_mem hb (mul_mem hs (mul_mem hb hs))) }
 
 /-- **Lemma 2 and Theorem 0.** The forest exists when there are not too many parts outside every `K ⊇ Z`. -/
-theorem hamilton_of_parts [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hm8 : 8 ≤ m)
-    (hJ₁ : 3 * J₁ + 2 ≤ m)
+theorem plan_of_parts {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hm8 : 8 ≤ m)
+    (hJ₁ : 3 * J₁ + 2 ≤ m) (hJ : J + 2 < m)
     (few : ∀ (w z₀ : G ⧸ D) (g : ℕ → G ⧸ D) (K : Finset (G ⧸ D)) (P : Finset (Finset (G ⧸ D))),
       Pocket (FaceAny.Arc a D) m w z₀ g → w ∈ K → nb (FaceAny.Arc a D) w ⊆ K → (∀ k < 3, g k ∈ K) →
       Parts (FaceAny.Arc a D) K P → 2 * P.card + 3 ≤ K.card → P.card + (m + 4) ≤ K.card + 1)
     (hm : Even m) (hv : Even (Nat.card (G ⧸ D))) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+    ∃ Z F col, Plan a b c D m Z F col := by
   have hj := C.j2; have hjm := C.jm; have hj3 := C.j3
   obtain ⟨p, hp0, hpj, hpm, hoff⟩ := C.choose H hJ₁
   set q := p + (j - 1) with hq
@@ -324,14 +358,35 @@ theorem hamilton_of_parts [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Ar
     rw [hcard, ← Nat.card_eq_fintype_card]
     have h1 : Even (m + 4) := hm.add (by decide)
     rw [add_right_comm]; exact (hv.add h1).add_one)
-  exact C.hex.hamiltonian C.I C.hD ⟨w, wZ⟩ (L.good fun x => by rw [Finset.mem_coe]; exact hZ x) hF1 hF2
+  -- there are more points: `f 0` would have too many neighbours in common with `w`
+  have hsmall : Z.card < Nat.card (G ⧸ D) := by
+    rw [Nat.card_eq_fintype_card]
+    refine lt_of_le_of_ne (card_le_univ _) fun h => ?_
+    have hall : ∀ x, x ∈ Z := fun x => by rw [(card_eq_iff_eq_univ Z).1 h]; exact mem_univ _
+    have h1 : nb E (f 0) ⊆ insert (f 1) (insert (f 2) (nb E w ∩ nb E (f 0))) := by
+      intro x hx
+      have hx' := mem_nb.1 hx
+      rcases (hZ x).1 (hall x) with h | h | h | h | h
+      · exact mem_insert_of_mem (mem_insert_of_mem (mem_inter.2 ⟨mem_nb.2 ((C.nb_w H x).2 h), hx⟩))
+      · rw [← C.hs, hyw] at h
+        rw [h] at hx'
+        exact absurd (H.symm _ _ hx') (Q.off 0 (by omega)).2
+      · rw [h, ← f0] at hx'; exact absurd hx' (H.arc.irr _)
+      · rw [h, ← f1]; exact mem_insert_self _ _
+      · rw [h, ← f2]; exact mem_insert_of_mem (mem_insert_self _ _)
+    have h2 := (card_le_card h1).trans ((card_insert_le _ _).trans (Nat.succ_le_succ (card_insert_le _ _)))
+    have h3 := H.cod w (f 0) (Q.off 0 (by omega)).1.symm (Q.off 0 (by omega)).2
+    rw [H.deg] at h2
+    omega
+  exact ⟨Z, F, _, L.good fun x => by rw [Finset.mem_coe]; exact hZ x, ⟨w, wZ⟩, hF1, hF2, hsmall,
+    by rw [hcard]; exact hm.add (by decide), L.toRim.toggle (fun _ => L.hexs_a) (fun _ => L.disj) fun _ => rfl, C.aD⟩
 
 /-- The degrees and numbers of common neighbours in `Few`. -/
-theorem hamilton_of_few [DecidableEq G] {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hF : Few m J J₁)
+theorem plan_of_few {J J₁ : ℕ} (H : Surf G (FaceAny.Arc a D) m J J₁) (hF : Few m J J₁)
     (hm : Even m) (hv : Even (Nat.card (G ⧸ D))) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+    ∃ Z F col, Plan a b c D m Z F col := by
   have hm8 : 8 ≤ m := by rcases hF with h | h <;> omega
-  exact C.hamilton_of_parts H hm8 (by rcases hF with h | h <;> omega)
+  exact C.plan_of_parts H hm8 (by rcases hF with h | h <;> omega) (by rcases hF with h | h <;> omega)
     (fun _ _ _ _ _ Q hw hN hg hP h => H.parts_le hF hm8 Q hw hN hg hP h) hm hv
 
 omit [Fintype G] in
@@ -379,15 +434,15 @@ lemma swap (hm8 : 8 ≤ m) : Swap G (FaceAny.Arc a D) := by
   · rw [mul_smul, inv_smul_smul, mul_smul]
 
 /-- Degrees 8 and 10, two common neighbours at most. -/
-theorem hamilton_small [DecidableEq G] (H : Surf G (FaceAny.Arc a D) m 2 2) (hm : m = 8 ∨ m = 10)
+theorem plan_small (H : Surf G (FaceAny.Arc a D) m 2 2) (hm : m = 8 ∨ m = 10)
     (hv : Even (Nat.card (G ⧸ D))) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
-  C.hamilton_of_parts H (by omega) (by omega)
+    ∃ Z F col, Plan a b c D m Z F col :=
+  C.plan_of_parts H (by omega) (by omega) (by omega)
     (fun _ _ _ _ _ Q hw hN hg hP h => H.parts_small (C.swap (by omega)) hm Q hw hN hg hP h)
     (by rcases hm with rfl | rfl <;> decide) hv
 
 end Cls
 end VertexLink
 
-#print axioms VertexLink.Cls.hamilton_of_few
-#print axioms VertexLink.Cls.hamilton_small
+#print axioms VertexLink.Cls.plan_of_few
+#print axioms VertexLink.Cls.plan_small
