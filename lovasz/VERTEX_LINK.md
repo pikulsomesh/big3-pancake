@@ -1,6 +1,6 @@
 # When a face is the set of all neighbours of a point
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page. **In Lean, with nothing assumed** ([lean/VertexLink](lean/VertexLink/README.md)): Theorem 0 with a free choice of the hexagons (1'), Theorem A and Theorem B. **Not in Lean yet:** Theorems C and D. The proofs of Theorems A and B below were shortened with the Lean proof, and the second session has not seen the new versions. The class is not closed, see section 9.
+**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page. **In Lean, with nothing assumed** ([lean/VertexLink](lean/VertexLink/README.md)): Theorem 0 with a free choice of the hexagons (1'), Theorem A and Theorem B. **Not in Lean yet:** Theorems C and D. The proofs of Theorems A and B below are the new, shorter ones that came with the Lean proof; the second session re-derived these too and found no gap. The class is not closed, see section 9.
 
 This is the class left open in [FACE_OVERLAP.md](FACE_OVERLAP.md), section 5: (ab)^3 = 1 and r = (bc)^j c commutes with a, with 3j = 2 mod m, m = |bc|. Programs and inputs are in [vertex_link/](vertex_link).
 
@@ -50,7 +50,7 @@ r = (bc)^j c, ar = ra, 3j = 2 mod m, m = |bc|. Then (rb)^3 = (bc)^-1, D = <b,r>,
  - m = 1 mod 3, i = m-1: the arc contains the corners of z_0 with pos < pos(0) = (m-1)/3 >= 3. pos(4) = 1 is smaller, pos(3) = 1+(m-1)/3 is not. QED
 **1'.** The same proof works for x_j, x_{j+1}, x_{j+2} with corners j, j+1, if j = 0 or 1 mod 3 and 3 <= j <= m-4 (one of j, j+1 is = 1 mod 3 and has pos <= (m-4)/3; the other is, for m = 1: j or j+1 = 0 or 2 mod 3, pos >= (m-1)/3;
  for m = 2: pos >= (m+1)/3). Check by program: `local.py` lists all j for m <= 32, `checks.py` j = 3 for all m <= 130.
- If q = J1-2 is the number of extra neighbours of z_0 in N(w), each spoils at most two such j. There are at least 2 floor((m-6)/3) of them, so a good j exists if floor((m-6)/3) > q. This holds for J1 <= m/5.
+ If q = J1-2 is the number of extra neighbours of z_0 in N(w), each spoils at most two such j. There are at least 2 floor((m-6)/3) of them, so a good j exists if floor((m-6)/3) > q. This holds for J1 <= m/5. For q = 0 Lemma 1 itself gives j = 3, also for m = 8.
 
 ## 3. A criterion for the forest (PROVED)
 **Lemma 2.** Let Z be a set of points, |Z| >= 2 even, v even, each point of Z having a neighbour in Z. Suppose
@@ -94,7 +94,7 @@ K contains Z, A = K - Z, alpha = |A|, C_1..C_h the components of Gamma - K, c_i 
  Going around u: all neighbours of u are in F. So F together with its neighbours is closed under taking neighbours and is V, but A u N(A) is not V.
  (4) Let D <= m/2-1 be the average number of neighbours in A of the points of A. Count pairs of points of A with a common neighbour: the sum of deg_A(u)^2 over all u is at most sm + 2s(s-1). The points of A give at least sD^2, those of N(A) at least s^2(m-D)^2/(m+1). So
  s(m-D)^2 <= (m+1)(m+2s-2-D^2). As (m-D)^2 > 2(m+1), the worst case is s = 2. There it says 11D^2-32D+38 <= 0 for m = 8 and 13D^2-40D+68 <= 0 for m = 10. Both are false. QED
- *End.* Put t = alpha+3 and h = t-1 again; t <= m by (A). (B) says c_i >= m-1-t, (C) says c_i+c_k >= 2m-4-t, and (D) says that the sum of the delta(C_i) is at most m(m+t-3)-10.
+ *End.* Put t = alpha+3 and h = t-1 again; t <= m by (A) (in fact t <= m-1, so the last case for each m below is empty; it is kept because Lean uses the weaker bound). (B) says c_i >= m-1-t, (C) says c_i+c_k >= 2m-4-t, and (D) says that the sum of the delta(C_i) is at most m(m+t-3)-10.
  In (G) the numbers |N(C_i)| may stay in place of m: their sum is at most m+t(t+1)-2.
  - m = 8, t = 3, 4, 5: all c_i >= 2 by (B), so by Lemma 3 the sum is at least 10(t-1) = 20, 30, 40. The bound is 18, 26, 36.
  - m = 8, t = 6, 7: all c_i but one are >= 3 by (C), so by the simple cut bound the sum of the delta(C_i) is at least 8+18(t-2) = 80, 98. The bound is 78, 86.
