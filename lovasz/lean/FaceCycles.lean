@@ -4,3 +4,11 @@ import FaceCycles.Merged
 import FaceCycles.Fan
 import FaceCycles.Reflection
 import FaceCycles.Main
+import FaceCycles.Even
+import FaceCycles.Two
+import FaceCycles.TwoGroup
+import FaceCycles.Half
+import FaceCycles.TwoFan
+import FaceCycles.Join
+import FaceCycles.Perfect
+import FaceCycles.All
