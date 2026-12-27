@@ -1,6 +1,6 @@
 # When a face is the set of all neighbours of a point
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page. **In Lean, with nothing assumed** ([lean/VertexLink](lean/VertexLink/README.md)): Theorem 0 with a free choice of the hexagons (1'), Theorem A and Theorem B. **Not in Lean yet:** Theorems C and D. The proofs of Theorems A and B below are the new, shorter ones that came with the Lean proof; the second session re-derived these too and found no gap. The class is not closed, see section 9.
+**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page. **In Lean, with nothing assumed** ([lean/VertexLink](lean/VertexLink/README.md)): Theorem 0 with a free choice of the hexagons (1'), Theorems A, B and D, and Lemma 4 in a general form. **Not in Lean yet:** Theorem C. The proofs of Theorems A and B below are the new, shorter ones that came with the Lean proof; the second session re-derived these too and found no gap. Theorem D has better numbers and a new proof (section 6); a second session re-derived it and found no gap. The class is not closed, see section 9.
 
 This is the class left open in [FACE_OVERLAP.md](FACE_OVERLAP.md), section 5: (ab)^3 = 1 and r = (bc)^j c commutes with a, with 3j = 2 mod m, m = |bc|. Programs and inputs are in [vertex_link/](vertex_link).
 
@@ -12,7 +12,7 @@ J1 = number of common neighbours of two adjacent points, J = largest number of c
 - **Theorem A.** No short extra closed paths, that is J1 = J = 2: Hamilton cycle for every even m >= 8 prime to 3 (v even; for v odd PROOF.md has it). More generally J1 = 2 and 3J <= m-5.
 - **Theorem B.** max(J, J1) <= m/5, for m = 14 and all m >= 22.
 - **Theorem C.** The same for groups G with N = <bc> n a<bc>a != 1, under a condition on numbers (g = 1, or gcd(delta,g) = 1).
-- **Theorem D.** Twin pairs (two points with the same neighbours): J, J1 <= m/5 for the other pairs, m >= 20.
+- **Theorem D.** Each point has exactly one twin (another point with the same neighbours), any two points that are not twins have at most m/4+4 common neighbours, m >= 16.
 - TESTED: the construction of A works in every group of the class we found, for any J, unless points have twins. All groups found have a Hamilton cycle by one of the ways here.
 - Remark (from existing files): if also <ac,a> n b<ac,a>b = 1, FACE_ALL.md, Corollary C with a and b exchanged already settles G. So new are the groups where this intersection has order 2.
 The new idea: the face around w is still used, although all hexagons at w are blocked. One *blocked* hexagon at w is switched all the same, together with two hexagons that share an edge.
@@ -110,7 +110,7 @@ K contains Z, A = K - Z, alpha = |A|, C_1..C_h the components of Gamma - K, c_i 
  - *t = 3, 4, 5.* Put r = t-1, the number of components. All c_i are >= k = m - floor(m/5) - r. It is enough that r*delta(C) > m(m+r-J1) - 10 for all C with at least k points inside and outside, and by Lemma 1'' only c = k, ..., 2k-2 have to be looked at (r k m is large enough). If it fails for C, the number S = cm - delta(C) of arcs inside C is >= X/r with X = rcm - m(m+r-J1) + 10,
  while (E) says S^2 <= c S (1+J1-J) + c^2(c-1)J. So it is enough that X^2 > r c X (1+J1-J) + r^2 c^2(c-1)J, as the difference of the two sides grows from there on.
  For m >= 50 put J = m/5 (the worst case), J1 = w, m = 5w+u, c = 4m/5 - r + y with 0 <= y <= 4m/5 + r. The difference is a polynomial A + By + C'y^2 + Ky^2(4m/5+r-y), where A, B, C', K are polynomials in u, w >= 0 whose leading terms have positive coefficients and outweigh the others for 5w+u >= 50. For m = 22, 24, ..., 48 all cases are computed, inside Lean. QED
- (`bound2.cpp` belongs to an earlier proof with a check up to m = 500. For each m <= 130 it prints the largest bound that works, common to J and J1: ratio 0.18 at m = 22, 0.24 at m = 100.)
+ (`bound2.cpp` belongs to earlier proofs of Theorems B and D, with a check up to m = 500. For each m <= 130 it prints the largest bound that works, common to J and J1: ratio 0.18 at m = 22, 0.24 at m = 100.)
 **Not empty (PROVED):** [3,m] is infinite and residually finite for m >= 8, so for each even m >= 8 prime to 3 there are infinitely many G as in Theorem A with J1 = J = 2, bipartite. (v can be made even: the kernel of [3,m] -> G is a surface group for G large enough, so it has a subgroup of index 2, and the intersection of the images of that subgroup under [3,m] is normal in [3,m], with index a power of 2, at least 2, in the kernel.) For these with v large <ac,a> n b<ac,a>b = 1 is typical, and then FACE_ALL is enough.
  Groups with J = J1 = 2 where that intersection has order 2 exist (found): (|G|,m) = (672,8), (1440,10), (29760,16), (68880,20), (79464,22). Whether there are infinitely many was not examined.
 
@@ -138,12 +138,27 @@ Two points are twins if they have the same neighbours. If w has a twin, the twin
 **Lemma 4 (PROVED).** Let w have exactly one twin u. Then u is at e_{m/2} of every z_i, and N(w) + {w,u} is left as one cycle after: face around w, h0 = {w,z_0,z_1}, and the hexagon h of u whose corner m/2 is at z_0 (m = 1 mod 3) or z_1 (m = 2 mod 3).
 *Proof.* The rotation about w fixes u, so u's link is z_0,z_k,z_2k,..., k prime to m, k != 1,-1 (else z_i has degree 4). h = (u,z_a,z_{a'}), a' - a = k or -k; at z_a its corner is m/2-1, at z_{a'} corner m/2 =: Q. U,V as in Lemma 1 with i = 0. h contains no outer triangle's a-edge as a' != a+1,a-1.
  As in Lemma 1, one cycle is left if exactly one of the corners of h lies in the arc from U to V, which consists of corners of z_0 after corner m-1 and of z_1 before corner 0. Take a' = 0 (m = 1) or 1 (m = 2); then a is not 0, 1.
- m = 1 mod 3: m/2 = 2 mod 3, pos(m/2) = (5m-2)/6 > pos(m-1) = (2m-2)/3. m = 2 mod 3: m/2 = 1 mod 3, pos(m/2) = (m-2)/6 < pos(0) = (2m-1)/3. QED (All k, m <= 130: `checks.py` part 1.)
-**Theorem D (PROVED, finite part by program).** N = 1, exactly one twin for each point, m >= 20, J1 <= m/5 and any two non-adjacent points that are not twins have <= m/5 common neighbours. Then X has a Hamilton cycle. (v is even. The same for N != 1 if N' = 1.)
-*Proof.* Lemma 2 with Z = N(w)+{w,u}, |Z| = m+2. Inequalities, J now for pairs that are not twins (J1 >= 4: z_{i+-1}, z_{i+-k}): (A) 2h+6 <= m+2+alpha. (B) c_i >= m-J-alpha. (C) c_i+c_k >= 2m-3J+2-alpha unless both are single points and twins [twins in different components are single points];
- so all but at most two are >= s = ceil((2m-3J+2-alpha)/2). (D) sum delta <= m(m+alpha-2-J1). (E) with m-J added to the right side of the quadratic (one twin for each x). (G) hm <= m(J1-2) + alpha(J+h).
- `bound2 2`: no solution for 20 <= m <= 500. For m > 500 as in Theorem B: alpha >= 7: (h-2)*0.16m^2 with h-2 >= alpha is > m(m+alpha); alpha <= 6: all c_i >= 0.788m, same grid, right side smaller. N' = 1: K = 1, each point is visited once; take V, Q, U in the first round. QED
-**TESTED** `twin.cpp`: works (Hamilton cycle walked) for (|G|,m,v) = (1536,16,48), (2880,20,72), (8064,28,144), where J = m/2, outside Theorem D.
+ m = 1 mod 3: m/2 = 2 mod 3, pos(m/2) = (5m-2)/6 > pos(m-1) = (2m-2)/3. m = 2 mod 3: m/2 = 1 mod 3, pos(m/2) = (m-2)/6 < pos(0) = (2m-1)/3. QED (All k, m <= 130: `checks.py` part 1.) In Lean (`VertexLink.Cross.good`) this is stated for any two hexagons that each have two corners on the face and the third one off it: if the four corners alternate on the face, one cycle is left.
+**Lemma 5 (PROVED).** N = 1, m = 2n, exactly one twin for each point. Then the twin of gD is ga(bc)^n aD, and the pairs of twins are the points of a graph Gamma' of degree n: two pairs are adjacent if their points are. G acts transitively on its arcs, the links are again cycles, and x, y in Gamma have twice as many common neighbours as their pairs have in Gamma'.
+ *Proof.* u, the twin of w = D, is a neighbour of aD, so the rotation about aD that takes w to u is R^k for the generator R and some 0 < k < m. It takes u to the twin of u, which is w. So R^2k fixes w, 2k = m, and R^n = a(bc)^n a. The link of a pair is the link of a point, run through once in n steps instead of m. QED
+**Theorem D (PROVED, small finite part checked inside Lean).** N = 1, m >= 16, exactly one twin for each point, and two points that are not twins have at most m/4+4 common neighbours. Then X has a Hamilton cycle.
+*Proof.* v is even, or PROOF.md has the cycle. Lemma 4 leaves one cycle on Z = N(w)+{w,u}, |Z| = m+2. By Lemma 2 and the proof of Theorem 0 it is enough that (*) holds for this Z. Let K contain Z.
+ *To the graph of pairs.* Let K' be the set of pairs with both points in K, |K'| = n+1+t, where t counts the pairs in K' other than that of w and its neighbours. A component of Gamma-K with at least two points contains with a point x also the twin of x, if that is outside K, as they have a common neighbour in the component. So these components give disjoint components of Gamma'-K'.
+ A component with one point x gives a single pair, all of whose neighbours are in K'. A single pair comes from two such points, or from one, and then its other point is in K and not counted by K'. So (*) for Gamma follows from
+ (*2) h' + sigma <= 2t+1, where h' is the number of components of Gamma'-K' and sigma is the number of those with one pair.
+ *Proof of (\*2).* Suppose h' + sigma >= 2t+2. J, J1 are now the numbers for Gamma', so J, J1 <= (n+8)/4, J1 >= 2, n >= 8, and 3 does not divide n. As in (A), t <= n-3. As in (B), (C), (D) of section 4, without the three points x:
+ c_i >= n+1-J-t; c_i+c_k >= 2n+2-3J-t; the sum of the delta(C_i) is at most n(n+t-1-J1).
+ - *sigma >= 2.* By (C) 2n <= 3J+t, so n = 8, J = 4 and t = 4 or 5. As 8 sigma + 14(h'-sigma) <= 8(t+5), sigma >= t. Take t single pairs. Their neighbours are among the 8+t pairs of K' other than w, 8 for each, and two of them have at most 4 in common.
+ If e(y) of them are neighbours of y, the sum of e(y)^2 is at most 8t+4t(t-1), that is 80 or 120. But e^2 >= 5e-6 gives at least 88 for t = 4, and e^2 >= 7e-12 gives at least 124 for t = 5.
+ - *t = 0.* All c_i >= n+1-J >= 2, so sigma = 0 and h' >= 2. By (E) and Lemma 1'', 2 delta(C) > n(n-1-J1) for all C with at least n+1-J points inside and outside. So two components break the bound for the sum.
+ - *t = 1.* In the same way sigma = 0, h' >= 4, c_i >= n-J, and 4 delta(C) > n(n-J1).
+ (Both estimates are the inequality of Theorem B with J = (n+8)/4. For n >= 64 it is a polynomial with positive terms outweighing the others; n = 8, ..., 63 are computed inside Lean.)
+ - *t >= 2.* The simple cut bound is enough. If n+1-J-t >= 2, then sigma = 0 and there are 2t+2 components with at least k = min(n+1-J-t, floor((n+2)/3)) pairs; or, in any case, there are 2t+1 components, and all but one have at least k2 = min(max(2, ceil((2n+2-3J-t)/2)), floor((n+2)/3)) pairs. One of
+ (2t+2)k(n+1-k) > n(n+t-3) and n+2t*k2(n+1-k2) > n(n+t-3) always holds: by hand for n >= 64, inside Lean for n < 64. QED
+**There are infinitely many such groups (PROVED).** Let Q be a group as in Theorem A (v even or odd) with J = J1 = 2, degree n = 2 mod 4, n >= 10, that has a homomorphism to S_3 with a, b going to two transpositions and r to 1. In S_4 take a = (12), b = (13), r = (12)(34); then bc has order 4, and S_4 modulo its normal four-group V is that S_3.
+ Let G be the subgroup of Q x S_4 generated by the three pairs. G has the normal subgroup V with G/V = Q, |bc| = 2n, and (bc)^n lies in V. So the points of G come in pairs over the points of Q, two points of a pair have the same neighbours, and other points have at most 4 common neighbours; N = 1 as it is trivial in Q and (bc)^n does not commute with a.
+ Infinitely many Q exist: [3,n] maps to S_3 in this way as n is even, and is residually finite. *Computed example:* |Q| = 1500, n = 10, v = 75 gives |G| = 6000, m = 20, v = 150.
+**TESTED** `twin.cpp`: works (Hamilton cycle walked) for (|G|,m,v) = (1536,16,48), (2880,20,72), (8064,28,144), where J = m/2. The first is inside Theorem D now, the other two are not.
 **Many twins.** The only other examples found have Gamma = K(n,n,n), m = 2n, |G| = 12n^2, n = 4, 8, 10. There x = (ac)^2 and y = (bc)^2 commute (checked) and HEXAGON_WORDS.md, Corollary 2, gives a Hamilton cycle. Not proved here: that they commute for every n.
 
 ## 7. Tests of the construction of section 2
@@ -169,7 +184,7 @@ So 17 different (|G|,m,v,mu') walked and 3 by rank only; 3 with twin pairs walke
 
 ## 9. What stays open
  1. N = 1, no twins, J or J1 between the bounds of A, B and m/2 (all 3 groups of this kind that we found, (384,8), (720,10), (2016,14), are settled by computer only); m = 16, 20 with J1 > 2.
- 2. Twin pairs with J > m/5 (3 found, computer only); three or more twins (only K(n,n,n) seen).
+ 2. Twin pairs with more than m/4+4 common neighbours for other points (2 found, computer only); three or more twins (only K(n,n,n) seen).
  3. The cases listed at the end of section 5.
  A proof of (*) for all groups without twins would close 1.
 
