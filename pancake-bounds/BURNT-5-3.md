@@ -15,7 +15,8 @@ of classes, carried out one after another, where the rows of one class work and 
 can go in phases, and every phase can look at the pieces that the phases before it have left.
 
 The first plan cuts all of G and makes a set E of links of H. The second plan only has single cuts. The direction of a single cut is free,
-and this freedom balances the signs of the ends that the joining step pairs up. The cost is 2N - |E| + o(N)
+and this freedom balances the signs of the ends that the joining step pairs up (of the single cuts whose two ends
+belong to the same pair of classes, half are turned over). The cost is 2N - |E| + o(N)
 (`joining_phases` in `BurntPhase.lean`). It remains to show |E| >= (1/3 - eps) N (`phase_plan`).
 
 ## 2. The moves
@@ -26,7 +27,7 @@ The other ends of these two links and the partners of those die as well, so at m
 In a piece with an end that is alive (turned over if needed) let x be the last alive end that is the upper end of a
 pancake. So piece = A | B, where x is the top of B, and B has no other upper end that is alive.
  - y in another piece U | V (turned over so that y is the bottom of U): the result is A, U B, V.
- - y in A, a lower end, A = U | N: the result is U B, N. If y is an upper end, it is U, rv(N) B.
+ - y in A, a lower end, A = U | N: the result is U B, N. Here N is not empty, since P and Q have no common link. If y is an upper end, it is U, rv(N) B.
  - y in B: then y is a lower end, B = M | C with y at the bottom of M. The contact would close M to a ring. M has a link in X, since otherwise
    its links and {x, y} would be a ring of links of Q. First cut this link: M = M1 | M2. Then the contact gives
    A, M2 M1, C. The upper ends of M2 and C at the cuts are dead already, so again at most 6 ends die.
@@ -37,12 +38,12 @@ pancake. So piece = A | B, where x is the top of B, and B has no other upper end
 The pieces must keep a bounded number of alive ends, or else few pieces could move at the same time. Two single cuts help; each kills at most 4 ends.
  - *Long tail.* If B has at least s alive ends, cut B after its first alive lower end. The part cut off has alive
    lower ends only: it is *mono*. All moves keep mono pieces mono, except for the at most 6 ends that die.
- - *Long piece.* If a piece has more than B0 alive ends, cut it so that both parts have at least c.
+ - *Long piece.* If a piece has more than B0 alive ends, where B0 >= 2c + 3, cut it so that both parts have at least c.
 
 Potential: a |alive| + d |E| + b |alive ends in mono pieces| - sum over pieces of (alive ends - c)^+, with d = 6a + 6b + s + 1.
 A contact and a tail cut raise it by at least 1 if b(s - 6) > 4a + 4b, and a cut of a long piece does not lower it if
 c >= 4a + 4b (`pot_step`, `Game.step`, `cap_one`). With b = 8t, s = 64t + 22, a = t(8b + s + 1) all terms except a |alive| + 6a |E| are at
-most a 2N/t in total.
+most a N/t in total at the end. Also c >= 2K, so at the start, when the pieces have at most K pancakes, the last sum is 0.
 
 ## 4. Rounds
 In a round choose moves one after another, each on pieces that the round has not used. The extra cuts for rings and the
@@ -56,7 +57,7 @@ Comparing the potential at both ends gives 6 |E| >= 2N - 2N/t.
 
 ## Remarks
  - 1/3 is best possible for a first plan with a second plan of single cuts only: for blocks -1 -2 3 the links of P and Q form
-   cycles of three and three, and one cycle allows one contact. (By hand, not in Lean.)
+   cycles of three and three, and one cycle allows one contact, if the first plan cuts each link once and makes only links of Q. (By hand, not in Lean.)
  - A computer game with the moves of section 2, without section 3, made 0.42 to 0.44 of the links on random stacks of 600 pancakes, and
    one third for the blocks -1 -2 3 and for -1 -2 ... -n.
  - Not done: links made by both plans, which is needed for anything below 5/3 on this way; an explicit C; a literature check for this constant.
