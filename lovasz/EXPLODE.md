@@ -45,4 +45,5 @@ The tree exists by the min-max formula of [PROOF.md](PROOF.md), section 5. A fai
 
 - |bc| odd. The explosion does not change the parity there. [ODD_DEGREE.md](ODD_DEGREE.md) settles very large |bc|/|K₀| in another way, K₀ = K ∩ ⟨bc⟩.
 - K contains a reflection. Then the explosion joins long chains of points, and the tree often does not exist. See [EVEN_REFLECTION.md](EVEN_REFLECTION.md) for a different choice of hexagons.
+- |K| even and v < 1.02 d: [EVEN_LARGE.md](EVEN_LARGE.md) settles this for d ≥ 168,000 if |bc|/|K| is even or v ≥ d + 211.
 - Small d.
