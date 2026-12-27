@@ -2,7 +2,7 @@ import CoreLoop.Cycles
 import CoreLoop.Weights
 
 /-! Hamilton cycles from a walk that closes up modulo `K ≤ ⟨bc⟩` and leaves `g` cycles, for large
-degree (`w11/REDUCTION.md`, Theorem 5). -/
+degree (CORE_LOOPS.md, Theorem 3). -/
 
 namespace CoreLoop
 

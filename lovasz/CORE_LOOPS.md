@@ -62,7 +62,7 @@ These groups come from random searches. This is not a classification.
 
 **Theorem 3.** *Let the walk end in K, let its r ≥ 1 points be different, and let g = gcd(κ + β − γ, q). Let r − g be odd or let both letters occur. If 32(r + g + 3) ≤ d, then X has a Hamilton cycle.*
 
-So for large degree d any walk that closes up in G/K will do, except for those with one letter only and r − g even. In that exception, switching untouched hexagons alone cannot finish, by a parity argument (written only, not in Lean).
+So any walk with different points that closes up in G/K will do if d is large against r + g, except for those with one letter only and r − g even. In that exception, switching untouched hexagons alone cannot finish, by a parity argument (written only, not in Lean).
 
 *Proof.* We may assume that X is bipartite and v is even. Toggling leaves g cycles C₁, …, C_g through the points of the walk, and one cycle at each of the v − r other points, the outer points.
 
@@ -70,6 +70,6 @@ So for large degree d any walk that closes up in G/K will do, except for those w
 
 *r − g odd.* Fix one point P of the walk. Take the outer points and g new vertices z₁, …, z_g as vertices, which is an odd number. As triples take the outer triples and, for each i, the triples {z_i, R, S} with {P, R, S} a triple and R, S outer. A weighted form of the argument in EVEN.md, section 3, gives a tree of such triples. Replace each {z_i, R, S} by a hexagon that meets C_i. Switching the hexagons of the tree one after another joins three cycles each time and ends with one.
 
-*r − g even.* Let C₁ stand for two vertices, one at a point P with letter b and one at a point P′ with letter c. All other new vertices are at P. Now the number of vertices is odd again, and there is a tree as before. Switching all its hexagons but one leaves two cycles, and the last switch joins them, for the same reason of direction as in Theorem 1 of TWO_POINTS.md. ∎
+*r − g even.* Let C₁ stand for two vertices, one at a point P with letter b and one at a point P′ with letter c. All other new vertices are at P. Now the number of vertices is odd again, and there is a tree as before. Switching all its hexagons but a suitably chosen one leaves two cycles, and the last switch joins them, for the same reason of direction as in Theorem 1 of TWO_POINTS.md. ∎
 
 Theorem 3 does not say that such a walk exists.

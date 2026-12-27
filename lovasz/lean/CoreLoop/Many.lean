@@ -1,7 +1,7 @@
 import CoreLoop.Main
 
-/-! Switching hexagons when several cycles pass through the same points (`w11/REDUCTION.md`,
-Proposition 1). The cycles of a 2-factor `col₀` are the vertices of a graph, given by a map `v` on
+/-! Switching hexagons when several cycles pass through the same points (used for
+Theorem 3 of CORE_LOOPS.md). The cycles of a 2-factor `col₀` are the vertices of a graph, given by a map `v` on
 the group; the points `gD` play no role. -/
 
 namespace CoreLoop

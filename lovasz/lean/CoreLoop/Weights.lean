@@ -1,6 +1,6 @@
 import HardCase.TheoremH
 
-/-! Existence of the tree for many cycles (`w11/REDUCTION.md`, Theorem 5), by weights. The vertices
+/-! Existence of the tree for many cycles (CORE_LOOPS.md, Theorem 3), by weights. The vertices
 are the points outside `Z` and a finite set `J` of new vertices, each with a point `pt j ∈ Z`. The
 new vertex `j` may use the triples whose only point in `Z` is `pt j`. All new vertices may sit at the
 same point of `Z`. -/
