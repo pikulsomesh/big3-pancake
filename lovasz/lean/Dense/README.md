@@ -16,4 +16,4 @@
 | `Alg*.lean` | counting pure and mixed values (`even_pure_of_not_colCommon`, `pure_one_of_many`) |
 | `Ring*.lean` | a small even pure value (`hamilton_cycle_of_short_ring`) |
 
-Checks: compiled by calling `lean` directly, not through `lake`. No `sorry`; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` accepts all files.
+Checks: compiled by calling `lean` directly, not through `lake`. No `sorry`; `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`; `leanchecker` accepts all 30 modules, one by one.
