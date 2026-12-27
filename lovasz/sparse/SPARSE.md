@@ -1,6 +1,6 @@
 # (ab)³ = 1, |bc| ≥ 21, and no relation with at most four letters a
 
-**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived every step by hand and found no gap, taking the results of section 2 as given. With its own programs it walked Hamilton cycles for 11 curves in groups PGL(2, p) with m = 21, 25, 27. Lemmas 4 to 7 are checked by hand only. No human review, not in Lean yet. The literature was not searched. The Lovász conjecture remains open; section 10 says what is missing here. Marks: PROVED = complete proof below, on top of the results quoted in section 2; COMPUTED = section 9.
+**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived every step by hand and found no gap, taking the results of section 2 as given. With its own programs it walked Hamilton cycles for 11 curves in groups PGL(2, p) with m = 21, 25, 27. Theorem S is proved in Lean with nothing assumed ([`../lean/Sparse`](../lean/Sparse/README.md)); some steps differ there. No human review. The literature was not searched. The Lovász conjecture remains open; section 10 says what is missing here. Marks: PROVED = complete proof below, on top of the results quoted in section 2; COMPUTED = section 9.
 
 ## 1. Result
 
