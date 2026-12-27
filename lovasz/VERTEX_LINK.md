@@ -1,6 +1,6 @@
 # When a face is the set of all neighbours of a point
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page, and it has no Lean proof yet. The class is not closed, see section 9.
+**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here (finite inequalities by exact program where said); TESTED = computed only; GUESSED. A second AI session re-derived the proofs in sections 1 to 6, taking the files listed as given, and found no gap in Lemmas 1 to 4 and Theorems A to D. It corrected the Example in section 5. It did not rerun the tests in section 7. No human has reviewed this page. **In Lean, with nothing assumed** ([lean/VertexLink](lean/VertexLink/README.md)): Theorem 0 with a free choice of the hexagons (1'), Theorem A except J = J1 = 2 with m = 8, 10, and Theorem B. **Not in Lean yet:** Theorem A for m = 8, 10, Lemma 3, and Theorems C and D. The proofs of Theorems A and B below were shortened with the Lean proof, and the second session has not seen the new versions. The class is not closed, see section 9.
 
 This is the class left open in [FACE_OVERLAP.md](FACE_OVERLAP.md), section 5: (ab)^3 = 1 and r = (bc)^j c commutes with a, with 3j = 2 mod m, m = |bc|. Programs and inputs are in [vertex_link/](vertex_link).
 
@@ -78,10 +78,11 @@ K contains Z, A = K - Z, alpha = |A|, C_1..C_h the components of Gamma - K, c_i 
  A point of X3+A has at most h components. QED
 
 **Theorem A (PROVED).** N = 1, m even >= 8, v even, J1 = 2 and (J = 2 or 3J <= m-5). Then X has a Hamilton cycle.
-*Proof for 3J <= m-5* (so m >= 14, as J >= 2 always: w and the outer point across z_i z_{i+1}). J1 = 2, so no x is in N(w). Here q = 0; use J = (m-5)/3 as the bound.
- (G) with h = alpha+2 (the case h larger is worse, as m-alpha-3 > 0) is false if (alpha+2)(m-alpha-3) - m - (alpha+3)J + 2 > 0. With J = (m-5)/3 this expression is alpha(2(m-5)/3 - alpha) + 1. So alpha > 2(m-5)/3.
- Then s >= (2m-(m-5)-(m-4)-1)/2 = 4. A component with 4 <= c < m/3 has delta >= c(m+1-c) >= 4(m-3); larger ones have delta >= 2m^2/9 >= 4(m-3) for m >= 16 (Lemma 1''; K has more than m/3 points), and for m = 14, k_0 = 5, delta >= min_{5<=i<=8} i(15-i) = 50 >= 44.
- So (D) gives (alpha+1)*4(m-3) + m <= m(m+alpha) - 10, alpha(3m-12) <= m^2-5m+2. But alpha > 2(m-5)/3 gives alpha(3m-12) > 2(m-5)(m-4), and 2(m-5)(m-4) - (m^2-5m+2) = m^2-13m+38 > 0. Contradiction. QED (`checks.py` part 4 repeats this for all m <= 3000.)
+*Proof for 3J <= m-5* (so m >= 14, as J >= 2 always: w and the outer point across z_i z_{i+1}). J1 = 2, so no x is in N(w). Put t = alpha+3, the number of points of K other than w and its neighbours. We may forget components until h = alpha+2 = t-1.
+ (G) with h = t-1 says t(m+1-J-t) + 2 <= 2m. The left side is a concave function of t with equal values at t = 3 and t = m-J-2, and there it is 3(m-J-2)+2 > 2m. So t >= m-J-1 >= (2m+2)/3. By (A), t <= m.
+ By (C) then c_i+c_k >= 2m+2-3J-t >= 7, so all but at most one c_i are >= 4.
+ *Simple cut bound:* if 3k <= m+3 and C and its complement have at least k points, delta(C) >= k(m+1-k). [For k <= c <= 2k-2, delta(C) >= c(m+1-c) >= k(m+1-k); then Lemma 1''.]
+ With k = 4: delta(C_i) >= 4(m-3) for all but one i, and delta >= m for that one. So (D) gives m + 4(t-2)(m-3) <= m(m+t-3) - 10, that is 3t(m-4) <= m^2+4m-34. But 3t(m-4) >= 2(m+1)(m-4), and 2(m+1)(m-4) - (m^2+4m-34) = m^2-10m+26 > 0. Contradiction. QED
 *Proof for J = 2, m = 8, 10* uses
 **Lemma 3.** J1 = J = 2, m = 8 or 10. If |A|, |V-A-N(A)| >= 2 then |N(A)| >= 2m-4.
  *Proof.* Let kappa be the least |N(A)| for such sets, assume kappa <= 2m-5, and let A be a set with |N(A)| = kappa of least size s. As in Lemma B: v - kappa >= 2s, and two different translates of A share at most one point
@@ -95,14 +96,14 @@ K contains Z, A = K - Z, alpha = |A|, C_1..C_h the components of Gamma - K, c_i 
  alpha >= 1: by (C) c_i+c_k >= 2m-7-alpha >= 3, so at most one component is a single point. The count of (G) gives m + (h-1)(2m-4) <= m + 4 + 2alpha + h(alpha+3). This fails for all alpha >= 1, h >= alpha+2 allowed by (A) (alpha <= 4 for m = 8, <= 6 for m = 10; `checks.py` part 3;
  h = alpha+2 by hand, m = 8: 24>18, 28>20, 30>22, 30>24; m = 10: 36>22, 44>24, 50>26, 54>28, 56>30, 56>32; larger h is worse). QED
 
-**Theorem B (PROVED, finite part by program).** N = 1, v even, m = 14 or m >= 22 even, J <= m/5 and J1 <= m/5. Then X has a Hamilton cycle.
-*Proof.* A good j exists (1'). (A), (F), (G) have no solution with h >= alpha+2: for m <= 500 by `bound2.cpp` (integers; roots rounded up), for every J1 from 2 to m/5 with J = floor(m/5) as upper bound. (m = 16 and 20 fail there; m <= 10: nothing.)
- For m > 500 put J = m/5, J1 = em, 0 < e <= 1/5.
- - alpha >= 6: s >= (2m-0.6m-(m-4)-1)/2 > 0.2m. For 0.2m <= c <= m/3 delta >= c(m+1-c) >= 0.16m^2, larger ones >= 2m^2/9. So 0.16(alpha+1)m^2 <= m(m+alpha), alpha(0.16m-1) <= 0.84m, false for alpha >= 6.
- - alpha <= 5: all c_i >= 0.8m-7 >= 0.786m. With g = c/m and X = d/m: X^2 <= X(e-0.2+0.002)+0.2g+0.002. By (E') with k = ceil(0.786m) every delta(C_i) >= m^2 * min(0.786, g(1-X(g)) for 0.786 <= g <= 1.573).
-   Needed: 2g(1-X) > 1-e+0.004 (then h = 2 is impossible, and each further component brings more than the m that alpha adds). On a grid of step 0.002 in g and e the smallest value of 2g(1-X)-(1-e) is 0.081 (`checks.py` part 2, floating);
-   the derivatives in g and e are at most 4.5 in absolute value, so the true minimum is > 0.07. QED
- (For each m <= 130 `bound2` prints the largest bound that works, common to J and J1: ratio 0.18 at m = 22, 0.24 at m = 100.)
+**Theorem B (PROVED, small finite part checked inside Lean).** N = 1, v even, m = 14 or m >= 22 even, J <= m/5 and J1 <= m/5. Then X has a Hamilton cycle.
+*Proof.* A good j exists (1'). If J1 = 2, then 3J <= 3m/5 <= m-5 and Theorem A applies; this covers m = 14. So let J1 >= 3, m >= 22. As in Theorem A put t = alpha+3 and h = t-1. By (A), t <= m, and (D) says sum delta(C_i) <= m(m+t-1-J1) - 10 <= m(m+t-4) - 10.
+ - *t >= 6 and 3(J+t) <= 2m+3.* By (B), c_i >= m+1-J-t >= m/3 for all i. The simple cut bound with k = ceil(m/3) gives delta(C_i) >= m(2m+3)/9. So (t-1)(2m+3)/9 < m+t-4. For t = 6 this says m < 3, and for each further t the left side grows by more than 1. False.
+ - *t >= 6 and 3(J+t) > 2m+3.* Then 15t > 7m+15, so t >= 12. By (C) all but one c_i are >= (2m+2-3J-t)/2 >= m/5+1. The simple cut bound gives delta(C_i) >= 4m(m+5)/25 for them, and delta >= m for the last one. So 1 + 4(t-2)(m+5)/25 < m+t-4, false.
+ - *t = 3, 4, 5.* Put r = t-1, the number of components. All c_i are >= k = m - floor(m/5) - r. It is enough that r*delta(C) > m(m+r-J1) - 10 for all C with at least k points inside and outside, and by Lemma 1'' only c = k, ..., 2k-2 have to be looked at (r k m is large enough). If it fails for C, the number S = cm - delta(C) of arcs inside C is >= X/r with X = rcm - m(m+r-J1) + 10,
+ while (E) says S^2 <= c S (1+J1-J) + c^2(c-1)J. So it is enough that X^2 > r c X (1+J1-J) + r^2 c^2(c-1)J, as the difference of the two sides grows from there on.
+ For m >= 50 put J = m/5 (the worst case), J1 = w, m = 5w+u, c = 4m/5 - r + y with 0 <= y <= 4m/5 + r. The difference is a polynomial A + By + C'y^2 + Ky^2(4m/5+r-y), where A, B, C', K are polynomials in u, w >= 0 whose leading terms have positive coefficients and outweigh the others for 5w+u >= 50. For m = 22, 24, ..., 48 all cases are computed, inside Lean. QED
+ (`bound2.cpp` belongs to an earlier proof with a check up to m = 500. For each m <= 130 it prints the largest bound that works, common to J and J1: ratio 0.18 at m = 22, 0.24 at m = 100.)
 **Not empty (PROVED):** [3,m] is infinite and residually finite for m >= 8, so for each even m >= 8 prime to 3 there are infinitely many G as in Theorem A with J1 = J = 2, bipartite. (v can be made even: the kernel of [3,m] -> G is a surface group for G large enough, so it has a subgroup of index 2, and the intersection of the images of that subgroup under [3,m] is normal in [3,m], with index a power of 2, at least 2, in the kernel.) For these with v large <ac,a> n b<ac,a>b = 1 is typical, and then FACE_ALL is enough.
  Groups with J = J1 = 2 where that intersection has order 2 exist (found): (|G|,m) = (672,8), (1440,10), (29760,16), (68880,20), (79464,22). Whether there are infinitely many was not examined.
 

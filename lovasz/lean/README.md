@@ -495,3 +495,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 ## Loops modulo a normal subgroup of ⟨bc⟩
 
 `CoreLoop/` proves [`../CORE_LOOPS.md`](../CORE_LOOPS.md), apart from its computed section. Nothing published is assumed. The main statements are `CoreLoop.hamilton_of_forest`, `hamilton_of_forest_two` and `hamilton_of_core_walk`. See [its page](CoreLoop/README.md).
+
+## A face that is the set of all neighbours of a point
+
+`VertexLink/` proves Theorems A (for |bc| ≥ 10) and B of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`). Nothing published is assumed. Theorems C and D are not in Lean yet. See [its page](VertexLink/README.md).
