@@ -260,10 +260,9 @@ lemma card_fib (p : G ⧸ D) : (univ.filter fun x : G => (x : G ⧸ D) = p).card
   rw [← this]; congr 1; ext x; simp
 
 /-- **Lemma 7.** -/
-theorem many (S : Spr a b c D L) : Many a b c D g i neg := by
+theorem many (S : Spr a b c D L) (hm : 21 ≤ orderOf (c * b)) : Many a b c D g i neg := by
   intro A hA h1 hv
   by_contra hF
-  have hm := K.hm
   set m := orderOf (c * b) with hmd
   set F := fi a D (cur a b c D g i neg) A with hFd
   have hdis : Disjoint A (cur a b c D g i neg) := disjoint_left.2 fun p hp h => hA p hp (K.mem_cur.1 h)

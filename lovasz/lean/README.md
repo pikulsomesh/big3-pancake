@@ -543,3 +543,5 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
+
+`SmallM/` proves Theorem A of [`../small_m/SMALL_M.md`](../small_m/SMALL_M.md) for |bc| ≥ 7: the statement of `Sparse/` with |bc| ≥ 7 instead of 21. Nothing published is assumed. The main statement is `SmallM.hamilton_cycle_of_noShort`. The cases |bc| = 5 and 6 and Theorem B of the page are not in Lean. See [its page](SmallM/README.md).

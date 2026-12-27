@@ -122,9 +122,8 @@ lemma phi_eq [Fintype Z] [Fintype (Ver a b c D g i neg Z)] [Fintype (TF a b c g 
 theorem toSys [Fintype Z] [Fintype (Ver a b c D g i neg Z)] [Fintype (TF a b c g i neg)]
     (hZ : Fintype.card Z ≤ 2) {k₀ : ZMod L} (hk₀ : neg k₀)
     (hZp : ∀ z, ∃ e, Fr a b c g i neg e ∧ ∃ p ∈ tri a b D e, OnC a b c D g i neg p ∧ f p = z)
-    (hmany : Many a b c D g i neg) :
+    (hmany : Many a b c D g i neg) (hm : 21 ≤ orderOf (c * b)) :
     SysS (tf f : TF a b c g i neg → Finset (Ver a b c D g i neg Z)) wt Zs (orderOf (c * b)) (Nat.card (G ⧸ D)) := by
-  have hm := K.hm
   set m := orderOf (c * b) with hmd
   have nz : ∀ {x : Ver a b c D g i neg Z}, x ∉ Zs → ¬ ∃ z, x = Sum.inl z := fun h h' => h (mem_Zs.2 h')
   -- the two kinds
@@ -267,9 +266,11 @@ theorem toSys [Fintype Z] [Fintype (Ver a b c D g i neg Z)] [Fintype (TF a b c g
     have hB' : ∀ x ∈ B, ¬ ∃ z, x = Sum.inl z := fun x hx => nz (hB x hx)
     obtain ⟨e, he, h1, h2⟩ := K.free_at_U hk₀ (pB B) (fun p hp => by
       obtain ⟨x, -, hx⟩ := mem_biUnion.1 hp; exact K.ps_off hx) (by
-        rw [K.card_pB hB' f]
-        refine (sum_le_card_nsmul _ _ 2 fun x hx => ?_).trans (by rw [smul_eq_mul]; omega)
-        rcases kd (hB x hx) with ⟨h, -⟩ | ⟨h, -⟩ <;> omega)
+        have h5 : (pB B).card ≤ B.card * 2 := by
+          rw [K.card_pB hB' f, ← smul_eq_mul]
+          refine sum_le_card_nsmul _ _ 2 fun x hx => ?_
+          rcases kd (hB x hx) with ⟨h, -⟩ | ⟨h, -⟩ <;> omega
+        omega)
     refine ⟨⟨e, he⟩, mem_tf_inl f h1 (Or.inr ⟨_, hk₀, rfl⟩) rfl, fun x hx hxB => ?_⟩
     obtain ⟨p, hp, rfl⟩ := mem_image.1 hx
     exact h2 p hp ((K.mem_pB f hB').2 hxB)

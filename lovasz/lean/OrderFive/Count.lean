@@ -416,7 +416,7 @@ theorem no_small (h5 : 5 ≤ l) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m
   have h7' : ∑ p ∈ C, (1 + ((ex a 𝔻 C p.out).card : ℤ) ^ 2 - (β p).card) ≤ (C.card : ℤ) ^ 2 := h7
   refine count_arith hm' (by exact_mod_cast h2) ?_ (n := C.card) (by linarith)
   have h11 : 21 * (m - 1) ^ 2 < m * (Ball cs b c π 2).card := by
-    have h := S.ball_two H (by omega)
+    have h := S.ball_two H S.hR (by omega)
     rw [hN] at h
     obtain ⟨x, rfl⟩ : ∃ x, m = x + 1 := ⟨m - 1, by omega⟩
     rw [show 2 * (x + 1) - 1 = 2 * x + 1 by omega] at h

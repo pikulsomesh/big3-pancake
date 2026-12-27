@@ -98,8 +98,9 @@ lemma sum_flags {D : Subgroup G} (H : Pts a b c D) {Ω : Finset G} (h1 : ∀ g �
   rw [sum_congr rfl fun g _ => e g, sum_add_distrib, sum_add_distrib, t2, t3, card_filter]
   ring
 
-namespace Ps
-variable (S : Ps cs a b c χ π)
+namespace Qu
+open Ps
+variable (S : Qu cs a b c π)
 include S
 
 lemma liftT {d : G} (hd : d ∈ Subgroup.closure {a, b}) : ∃ d' ∈ T cs, π d' = d := by
@@ -109,7 +110,7 @@ lemma liftT {d : G} (hd : d ∈ Subgroup.closure {a, b}) : ∃ d' ∈ T cs, π d
 
 omit S in
 /-- the points at distance at most `r` from `D` -/
-noncomputable def Ball (cs : CoxeterSystem (triM l m hl hm) W) (b c : G) (π : W →* G) (r : ℕ) :
+noncomputable def _root_.Tiling.Ps.Ball (cs : CoxeterSystem (triM l m hl hm) W) (b c : G) (π : W →* G) (r : ℕ) :
     Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G)) :=
   univ.filter fun p => ∃ w, Few cs r w ∧ ((π w : G) : G ⧸ (Subgroup.closure {b, c} : Subgroup G)) = p
 
@@ -155,7 +156,7 @@ lemma tri_ball (H : Pts a b c 𝔻) {g : G} {r : ℕ} (h : ∃ p ∈ tri a b �
 
 omit S in
 /-- height of a point of a small ball -/
-noncomputable def Ht (cs : CoxeterSystem (triM l m hl hm) W) (b c : G) (π : W →* G) (r : ℕ)
+noncomputable def _root_.Tiling.Ps.Ht (cs : CoxeterSystem (triM l m hl hm) W) (b c : G) (π : W →* G) (r : ℕ)
     (p : G ⧸ (Subgroup.closure {b, c} : Subgroup G)) : ℝ :=
   if h : ∃ w, Few cs r w ∧ ((π w : G) : G ⧸ (Subgroup.closure {b, c} : Subgroup G)) = p then
     ht cs h.choose else 0
@@ -163,11 +164,11 @@ noncomputable def Ht (cs : CoxeterSystem (triM l m hl hm) W) (b c : G) (π : W �
 lemma one_ball (r : ℕ) : ((1 : G) : G ⧸ 𝔻) ∈ Ball cs b c π r :=
   S.mem_ball.2 ⟨1, Few.one.mono (Nat.zero_le _), map_one _⟩
 
-end Ps
+end Qu
 
-namespace Sh
+namespace Qi
 open Ps
-variable (S : Sh cs a b c χ π R)
+variable (S : Qi cs a b c π R)
 include S
 
 /-- The lift of a point of a small ball is unique. -/
@@ -187,7 +188,7 @@ lemma Ht_eq {r : ℕ} (hr : 2 * r ≤ R) {w : W} (hw : Few cs r w) :
 
 omit S in
 /-- the lowest point of a set -/
-noncomputable def low (f : G ⧸ (Subgroup.closure {b, c} : Subgroup G) → ℝ)
+noncomputable def _root_.Tiling.low (f : G ⧸ (Subgroup.closure {b, c} : Subgroup G) → ℝ)
     (s : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G))) : G ⧸ (Subgroup.closure {b, c} : Subgroup G) :=
   if h : s.Nonempty then (s.exists_min_image f h).choose else ((1 : G) : G ⧸ _)
 
@@ -199,7 +200,7 @@ lemma low_spec (f : G ⧸ 𝔻 → ℝ) {s : Finset (G ⧸ 𝔻)} (h : s.Nonempt
 
 omit S in
 /-- how many flags at a point may have a lower point on their triple -/
-noncomputable def bd (a b c : G) (p : G ⧸ (Subgroup.closure {b, c} : Subgroup G)) : ℕ :=
+noncomputable def _root_.Tiling.bd (a b c : G) (p : G ⧸ (Subgroup.closure {b, c} : Subgroup G)) : ℕ :=
   if p = ((1 : G) : G ⧸ _) then 0 else if p ∈ nbrs a (Subgroup.closure {b, c}) then 2 else 4
 
 /-- **The count that replaces Euler's formula.** -/
@@ -364,41 +365,48 @@ theorem growth (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ R) :
   rw [mul_comm (Nat.card 𝔻)]
   omega
 
-/-- `|Ball 2| ≥ (|D| - 1)²` -/
-theorem ball_two (H : Pts a b c 𝔻) (h5 : 4 ≤ Nat.card 𝔻) : (Nat.card 𝔻 - 1) ^ 2 ≤ (Ball cs b c π 2).card := by
-  have hR := S.hR
+/-- The points `daD`, `d ∈ D`, are different. -/
+lemma nb_inj (hR : 2 ≤ R) {d d' : G} (hd : d ∈ 𝔻) (hd' : d' ∈ 𝔻) (h : ((d * a : G) : G ⧸ 𝔻) = (d' * a : G)) :
+    d = d' := by
+  obtain ⟨x, hx, rfl⟩ := S.liftD hd
+  obtain ⟨x', hx', rfl⟩ := S.liftD hd'
+  obtain ⟨δ, hδ, h1⟩ := S.lift_unique (r := 1) (by omega) ((Few.ofD hx).mul Few.s0') ((Few.ofD hx').mul Few.s0')
+    (by simpa [S.πa] using h)
+  have h2 := fix_aD cs (mul_mem (inv_mem hx) hx') (by
+    rw [show s0 * (x⁻¹ * x') * s0 = (x * s0)⁻¹ * (x' * s0) by simp [mul_assoc], h1, inv_mul_cancel_left]; exact hδ)
+  rw [inv_mul_eq_one.1 h2]
+
+/-- The points at distance at most 2, if all second steps outside of a small set `X` lead to different
+points. -/
+theorem ball_two_of (H : Pts a b c 𝔻) (hR : 4 ≤ R) {X : Finset G}
+    (hX : ∀ y ∈ D cs, π y ∉ X → 1 / 2 < val cs y ∧ ∀ {d d' δ' : W}, d ∈ D cs → d' ∈ D cs → δ' ∈ D cs →
+      (d * s0 * y * s0)⁻¹ * (d' * s0 * δ' * s0) ∈ D cs → d' = d ∧ δ' = y) :
+    1 + Nat.card 𝔻 + Nat.card 𝔻 * (Nat.card 𝔻 - X.card) ≤ (Ball cs b c π 2).card := by
   set N := Nat.card 𝔻 with hN
   have mb : b ∈ 𝔻 := Subgroup.subset_closure (by simp)
   have mc : c ∈ 𝔻 := Subgroup.subset_closure (by simp)
   set DD : Finset G := univ.filter fun g => g ∈ 𝔻 with hDD
   have cD' : DD.card = N := by
     rw [hN, Nat.card_eq_fintype_card, Fintype.card_subtype]
-  set E := DD \ {1, b, c} with hE
-  have cE : N - 3 ≤ E.card := by
-    have h3 : ({1, b, c} : Finset G).card ≤ 3 := card_le_three
+  set E := DD \ X with hE
+  have cE : N - X.card ≤ E.card := by
     rw [hE]; refine le_trans ?_ (le_card_sdiff _ _); omega
   let f : G × G → G ⧸ 𝔻 := fun x => ((x.1 * a * x.2 * a : G) : G ⧸ 𝔻)
   let g : G → G ⧸ 𝔻 := fun x => ((x * a : G) : G ⧸ 𝔻)
   -- lifts
-  have lE : ∀ x ∈ E, ∃ y ∈ D cs, π y = x ∧ 2 ≤ val cs y := by
+  have lE : ∀ x ∈ E, ∃ y ∈ D cs, π y = x ∧ π y ∉ X := by
     intro x hx
     obtain ⟨hx1, hx2⟩ := mem_sdiff.1 hx
     obtain ⟨y, hy, rfl⟩ := S.liftD (mem_filter.1 hx1).2
-    refine ⟨y, hy, rfl, ?_⟩
-    simp only [mem_insert, mem_singleton, not_or] at hx2
-    rcases val_cases cs hy with rfl | rfl | rfl | h
-    · exact absurd (map_one π) hx2.1
-    · exact absurd S.πb hx2.2.1
-    · exact absurd S.πc hx2.2.2
-    · exact h
+    exact ⟨y, hy, rfl, hx2⟩
   have fw : ∀ {x y : W}, x ∈ D cs → y ∈ D cs → Few cs 2 (x * s0 * y * s0) := fun hx hy =>
     (((Few.ofD hx).mul Few.s0').mul (Few.ofD hy)).mul Few.s0'
   have hk := kap_pos hl hm
-  have hh : ∀ {x y : W}, x ∈ D cs → y ∈ D cs → 2 ≤ val cs y → 1 + 2 * kap l m < ht cs (x * s0 * y * s0) := by
+  have hh : ∀ {x y : W}, x ∈ D cs → y ∈ D cs → π y ∉ X → 1 + 2 * kap l m < ht cs (x * s0 * y * s0) := by
     intro x y hx hy hv
     have : ht cs (x * s0 * y * s0) = ht cs (s0 * y * s0) := by
       rw [show x * s0 * y * s0 = x * (s0 * y * s0) by group]; unfold ht; rw [ρ_mul, D0 cs hx]
-    rw [this, ht_ada cs y hy]; nlinarith
+    rw [this, ht_ada cs y hy]; nlinarith [(hX y hy hv).1]
   have hta : ∀ x ∈ D cs, ht cs (x * s0) = 1 + 2 * kap l m := fun x hx => by
     unfold ht; rw [ρ_mul, D0 cs hx, aq]; simp [q, e]
   have inj1 : Set.InjOn f (DD ×ˢ E : Finset (G × G)) := by
@@ -416,10 +424,10 @@ theorem ball_two (H : Pts a b c 𝔻) (h5 : 4 ≤ Nat.card 𝔻) : (Nat.card �
     have hy' := hy'D
     obtain ⟨d, hd, hd'⟩ := S.lift_unique (r := 2) (by omega) (fw hx hy) (fw hx' hy') (by
       simpa [f, S.πa] using h)
-    obtain ⟨e1, e2⟩ := two_steps cs hx hx' hy hy' hv (by rw [hd', inv_mul_cancel_left]; exact hd)
+    obtain ⟨e1, e2⟩ := (hX y hy hv).2 hx hx' hy' (by rw [hd', inv_mul_cancel_left]; exact hd)
     rw [e1, e2]
   have inj2 : Set.InjOn g DD := fun x hx y hy h =>
-    S.nb_inj (mem_filter.1 (mem_coe.1 hx)).2 (mem_filter.1 (mem_coe.1 hy)).2 h
+    S.nb_inj (by omega) (mem_filter.1 (mem_coe.1 hx)).2 (mem_filter.1 (mem_coe.1 hy)).2 h
   have dis1 : Disjoint ((DD ×ˢ E).image f) (DD.image g) := by
     rw [disjoint_left]
     intro p h1 h2
@@ -477,14 +485,44 @@ theorem ball_two (H : Pts a b c 𝔻) (h5 : 4 ≤ Nat.card 𝔻) : (Nat.card �
   have := card_le_card sub
   rw [card_insert_of_notMem dis2, card_union_of_disjoint dis1, card_image_of_injOn inj1,
     card_image_of_injOn inj2, card_product, cD'] at this
-  refine le_trans ?_ this
   have h6 := Nat.mul_le_mul_left N cE
-  clear_value N
-  obtain ⟨n, rfl⟩ : ∃ n, N = n + 3 := ⟨N - 3, by omega⟩
-  simp only [Nat.add_sub_cancel] at h6
-  rw [show n + 3 - 1 = n + 2 by omega]
-  nlinarith
+  omega
 
-end Sh
+/-- `|Ball 2| ≥ (|D| - 1)²` -/
+theorem ball_two (H : Pts a b c 𝔻) (hR : 4 ≤ R) (h5 : 4 ≤ Nat.card 𝔻) :
+    (Nat.card 𝔻 - 1) ^ 2 ≤ (Ball cs b c π 2).card := by
+  refine le_trans ?_ (S.ball_two_of H hR (X := {1, b, c}) fun y hy hy' => ?_)
+  · have h3 : ({1, b, c} : Finset G).card ≤ 3 := card_le_three
+    obtain ⟨n, hn⟩ : ∃ n, Nat.card 𝔻 = n + 3 := ⟨Nat.card 𝔻 - 3, by omega⟩
+    rw [hn]
+    have h6 : (n + 3) * n ≤ (n + 3) * (n + 3 - ({1, b, c} : Finset G).card) := Nat.mul_le_mul_left _ (by omega)
+    rw [show n + 3 - 1 = n + 2 by omega]
+    nlinarith
+  · simp only [mem_insert, mem_singleton, not_or] at hy'
+    have h2 : 2 ≤ val cs y := by
+      rcases val_cases cs hy with rfl | rfl | rfl | h
+      · exact absurd (map_one π) hy'.1
+      · exact absurd S.πb hy'.2.1
+      · exact absurd S.πc hy'.2.2
+      · exact h
+    exact ⟨by linarith, fun hd hd' hδ' h => two_steps cs hd hd' hy hδ' h2 h⟩
+
+/-- The exact number, if `|ac| ≥ 5`. -/
+theorem ball_two' (H : Pts a b c 𝔻) (hR : 4 ≤ R) (h5 : 5 ≤ l) :
+    1 + Nat.card 𝔻 + Nat.card 𝔻 * (Nat.card 𝔻 - 2) ≤ (Ball cs b c π 2).card := by
+  refine le_trans ?_ (S.ball_two_of H hR (X := {1, b}) fun y hy hy' => ?_)
+  · have h3 : ({1, b} : Finset G).card ≤ 2 := card_le_two
+    exact Nat.add_le_add_left (Nat.mul_le_mul_left _ (by omega)) _
+  · simp only [mem_insert, mem_singleton, not_or] at hy'
+    have n1 : y ≠ 1 := fun h => hy'.1 (by rw [h, map_one])
+    have n2 : y ≠ s1 := fun h => hy'.2 (by rw [h, S.πb])
+    refine ⟨?_, fun hd hd' hδ' h => two_steps' cs h5 hd hd' hy hδ' n1 n2 h⟩
+    rcases val_cases cs hy with h | h | h | h
+    · exact absurd h n1
+    · exact absurd h n2
+    · rw [h, val_c]; linarith [(lam_ge hl).2]
+    · linarith
+
+end Qi
 
 end Tiling
