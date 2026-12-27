@@ -43,7 +43,6 @@ def red : ℕ → List ℕ → Bool × List ℕ
       else red n (r ++ [y])
 
 def enc (l : List ℕ) : ℕ := l.foldl (fun n y => Nat.add (Nat.mul 10 n) y) 0
-def dig (n : ℕ) : List ℕ := (Nat.digits 10 n).reverse
 
 /-- the rotation with the smallest number, among `n` -/
 def small : ℕ → List ℕ → List ℕ → List ℕ
@@ -158,7 +157,7 @@ lemma red_spec (n : ℕ) : ∀ {l : List ℕ}, (∀ y ∈ l, y < 10) → ev a b 
   | zero => intro l hl h; exact ⟨h, hl⟩
   | succ n ih =>
     intro l hl h
-    rw [red]
+    unfold red
     cases hs : l.all fun y => Nat.blt 1 y with
     | true => exact ⟨h, hl⟩
     | false =>
@@ -169,7 +168,7 @@ lemma red_spec (n : ℕ) : ∀ {l : List ℕ}, (∀ y ∈ l, y < 10) → ev a b 
         simp only
         cases h0 : Nat.beq y 0 with
         | true =>
-          rw [cond_true]
+          rw [_root_.cond_true]
           obtain rfl := Nat.eq_of_beq_eq_true h0
           rw [cyc_cons, ev_dw0, mul_one] at h
           cases r with
@@ -186,7 +185,7 @@ lemma red_spec (n : ℕ) : ∀ {l : List ℕ}, (∀ y ∈ l, y < 10) → ev a b 
           rw [cond_false]
           cases h1 : Nat.beq y 1 with
           | true =>
-            rw [cond_true]
+            rw [_root_.cond_true]
             obtain rfl := Nat.eq_of_beq_eq_true h1
             rw [cyc_cons, ev_dw1] at h
             cases r with
