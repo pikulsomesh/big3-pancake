@@ -1,0 +1,179 @@
+diff --git a/root/chk/wM/lovasz/lean/FaceAny/Account.lean b/FaceAny/Account.lean
+index 381d6e7..73b0991 100644
+--- a/root/chk/wM/lovasz/lean/FaceAny/Account.lean
++++ b/FaceAny/Account.lean
+@@ -336,13 +336,13 @@ lemma LL_big {Y : N.P} (hY : Y ≠ N.π s) (hk : 2 ≤ sz N Y) :
+ end
+ 
+ section
+-variable (H : Sys τ s w n Z) (N : Normal τ 4 Z.card) (hZ : ∀ z ∈ Z, N.π z = N.π s)
+-include H hZ
++variable (H : Sys τ s w n Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s) {Δ : ℚ} (hc : Slack N w n Z s Δ)
++include H hZ hc
+ 
+ /-- **The main inequality.** -/
+ lemma main_ineq : 2 * n + ∑ B ∈ big N, val N w n Z s B + ∑ Y ∈ Sg N s, (be N Y - 1) * bP N w Z Y ≤
+-    eta n * ∑ S ∈ Fr N s, bP N w Z S := by
+-  have h1 := base H N hZ
++    eta n * ∑ S ∈ Fr N s, bP N w Z S + Δ := by
++  have h1 := base H N hZ hc
+   have h2 : ∑ B ∈ big N, val N w n Z s B = n * ∑ B ∈ big N, (wt B.card : ℚ) +
+       ∑ Y ∈ univ.erase (N.π s), ∑ B ∈ (big N).filter (fun B => Y ∈ B), xx N w n Z B Y +
+         ∑ B ∈ big N, ta N w Z s B := by
+@@ -420,8 +420,8 @@ noncomputable def out (N : Normal τ e o) (s : V) (𝓡 : Finset (Finset N.P)) :
+ lacks at most `θ·bl` of its singles, then only the singles outside `𝓡` are paid by the special part. -/
+ lemma main_out (𝓡 : Finset (Finset N.P)) (h𝓡 : 𝓡 ⊆ big N) (h : ∀ B ∈ big N, B ∉ 𝓡 →
+     0 ≤ val N w n Z s B + eta n * ∑ Y ∈ B.filter (fun Y => sz N Y = 1 ∧ Y ≠ N.π s), bP N w Z Y) :
+-    2 * n + ∑ B ∈ 𝓡, val N w n Z s B ≤ eta n * ∑ Y ∈ out N s 𝓡, bP N w Z Y := by
+-  have M := main_ineq H N hZ
++    2 * n + ∑ B ∈ 𝓡, val N w n Z s B ≤ eta n * ∑ Y ∈ out N s 𝓡, bP N w Z Y + Δ := by
++  have M := main_ineq H N hZ hc
+   have e2 := eta_pos H
+   have e3 := eta_le H
+   rw [← sum_sdiff h𝓡] at M
+diff --git a/root/chk/wM/lovasz/lean/FaceAny/Count.lean b/FaceAny/Count.lean
+index d505a29..cdd104f 100644
+--- a/root/chk/wM/lovasz/lean/FaceAny/Count.lean
++++ b/FaceAny/Count.lean
+@@ -113,8 +113,8 @@ lemma out_card {e o : ℕ} (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π
+ end
+ 
+ section
+-variable (H : Sys τ s w n Z) {N : Normal τ 4 Z.card} (hZ : ∀ z ∈ Z, N.π z = N.π s)
+-include H hZ
++variable (H : Sys τ s w n Z) {e o : ℕ} {N : Normal τ e o} (hZ : ∀ z ∈ Z, N.π z = N.π s) (hS : Slack N w n Z s 0)
++include H hZ hS
+ 
+ /-- **No block without the special part contains nearly all points.** -/
+ lemma no_large {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∉ Q) : 2 * n ≤ 3 * ((RR N Z s Q).card : ℚ) + 3 := by
+@@ -141,7 +141,7 @@ lemma no_large {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∉ Q) : 2 * n 
+       · exact hx.2 ((mem_UP N).1 h)
+       · exact sg_sp (hZ x h ▸ hx.1)
+     omega
+-  have M := main_out H N hZ {Q} (singleton_subset_iff.2 hQ) fun B hB hne => by
++  have M := main_out H N hZ hS {Q} (singleton_subset_iff.2 hQ) fun B hB hne => by
+     rw [mem_singleton] at hne
+     have h1 : ((sg N s B).card : ℚ) ≤ (RR N Z s Q).card + 1 := by exact_mod_cast hsm B hB hne
+     by_contra hv
+@@ -151,7 +151,7 @@ lemma no_large {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∉ Q) : 2 * n 
+       rw [Lg, card_AA] at this
+       linarith
+     · exact absurd (row H hZ hsB hB (Or.inl (by linarith))) (not_le.2 hv)
+-  rw [sum_singleton] at M
++  rw [sum_singleton, add_zero] at M
+   have P := out_card H N hZ {Q}
+   -- the singles outside the block
+   have hW : ((Wo N s {Q}).card : ℚ) ≤ (RR N Z s Q).card - (∑ Y ∈ od N s Q, sz N Y : ℕ) := by
+@@ -216,12 +216,13 @@ theorem no_normal : False := by
+   have e5 : eta n * n = 15 / 4 + eta n := by linarith
+   have hpp := pp_le H
+   let 𝓡 := (big N).filter fun B => N.π s ∈ B ∧ val N w n Z s B + eta n * ∑ Y ∈ sg N s B, bP N w Z Y < 0
+-  have M := main_out H N hZ 𝓡 (filter_subset _ _) fun B hB hne => by
++  have M := main_out H N hZ hS 𝓡 (filter_subset _ _) fun B hB hne => by
+     by_contra hv
+     push Not at hv
+     by_cases hsB : N.π s ∈ B
+     · exact hne (mem_filter.2 ⟨hB, hsB, hv⟩)
+-    · exact absurd (row H hZ hsB hB (Or.inr (no_large H hZ hB hsB))) (not_le.2 hv)
++    · exact absurd (row H hZ hsB hB (Or.inr (no_large H hZ hS hB hsB))) (not_le.2 hv)
++  rw [add_zero] at M
+   have hsO : N.π s ∉ out N s 𝓡 := fun h => (mem_filter.1 h).2.2.1 rfl
+   have hWZ : Disjoint (Wo N s 𝓡) Z := UP_Z N hZ hsO
+   have P1 : ∑ Y ∈ out N s 𝓡, bP N w Z Y ≤ pp τ w Z := by
+@@ -421,3 +422,7 @@ theorem no_normal : False := by
+ end
+ 
+ end FaceAny
++
++#print axioms FaceAny.no_normal
++#check @FaceAny.no_normal
++#check @FaceAny.main_out
+diff --git a/root/chk/wM/lovasz/lean/FaceAny/Parts.lean b/FaceAny/Parts.lean
+index dfe961f..d53cf33 100644
+--- a/root/chk/wM/lovasz/lean/FaceAny/Parts.lean
++++ b/FaceAny/Parts.lean
+@@ -343,28 +343,71 @@ noncomputable def LL (N : Normal τ e o) (w n : ℚ) (Z : Finset V) (s : V) (Y :
+ end
+ 
+ section
+-variable (H : Sys τ s w n Z) (N : Normal τ 4 Z.card) (hZ : ∀ z ∈ Z, N.π z = N.π s)
+-include H hZ
++/-- unblocked triples inside the special part with a point of `Z` -/
++noncomputable def iS (N : Normal τ e o) (w : ℚ) (Z : Finset V) (s : V) : ℚ :=
++  μ w fun t => if nZ τ Z t = 1 ∧ ct N (N.π s) t = 3 then 1 else 0
++
++/-- `n (val₁ + 3) ≤ Δ + G* + 2 I*` -/
++def Slack (N : Normal τ e o) (w n : ℚ) (Z : Finset V) (s : V) (Δ : ℚ) : Prop :=
++  n * ((Fintype.card V : ℕ) + 4 + ∑ B ∈ big N, (wt B.card : ℚ) - 2 * (Fintype.card N.P : ℕ) - Z.card) ≤
++    Δ + gg N w Z (N.π s) + 2 * iS N w Z s
++
++lemma special' (H : Sys τ s w n Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s) :
++    qq N w Z (N.π s) + q0 N w Z s + ∑ B ∈ big N, ta N w Z s B + 2 * iS N w Z s ≤ (sz N (N.π s) - Z.card) * n := by
++  rw [sub_mul, ← inc_all H Z, ← card_PY, ← inc_all H, le_sub_iff_add_le]
++  simp only [ta]
++  rw [← μ_sum, qq, q0, iS, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_add, ← μ_add, ← μ_add, ← μ_add]
++  refine μ_le H.wpos fun t => ?_
++  rw [sum_In3 H N (fun t => ct N (N.π s) t - nZ τ Z t), ← ct_eq, np_Z]
++  have h1 := shape H N (N.π s) t
++  have h2 := nZ_le N hZ t
++  split_ifs <;> omega
++
++lemma guests' (H : Sys τ s w n Z) (N : Normal τ e o) : ∑ Y, gg N w Z Y ≤ ∑ Y, qq N w Z Y := by
++  simp only [gg, qq]
++  rw [← μ_sum, ← μ_sum]
++  refine μ_le H.wpos fun t => ?_
++  rw [← card_filter, ← card_filter]
++  by_cases h : ∃ Y, nZ τ Z t ≤ 1 ∧ ct N Y t = 1 ∧ (im N t).card = 2
++  swap
++  · rw [filter_eq_empty_iff.2 fun Y _ h' => h ⟨Y, h'⟩]; exact Nat.zero_le _
++  obtain ⟨A, h0, h1, h2⟩ := h
++  have hA : A ∈ im N t := (ct_pos N).1 (by omega)
++  obtain ⟨B, hB, hne⟩ := exists_mem_ne (by omega : 1 < (im N t).card) A
++  have he : im N t = {A, B} := by
++    refine (eq_of_subset_of_card_le ?_ ?_).symm
++    · intro x hx; rw [mem_insert, mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption
++    · rw [h2, card_pair hne.symm]
++  have h3 := sum_ct H.card3 N t
++  rw [he, sum_pair hne.symm, h1] at h3
++  calc _ ≤ ({A} : Finset N.P).card := card_le_card fun Y hY => by
++        obtain ⟨-, -, hY, -⟩ := mem_filter.1 hY
++        have := (ct_pos N).1 (by omega : 0 < ct N Y t)
++        rw [he, mem_insert, mem_singleton] at this
++        rcases this with rfl | rfl
++        · exact mem_singleton_self _
++        · omega
++    _ = ({B} : Finset N.P).card := by simp
++    _ ≤ _ := card_le_card fun Y hY => by
++        rw [mem_singleton] at hY; subst hY
++        exact mem_filter.2 ⟨mem_univ _, h0, by omega⟩
++
++variable (H : Sys τ s w n Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s) {Δ : ℚ} (hc : Slack N w n Z s Δ)
++include H hZ hc
+ 
+ lemma base : 2 * n + ∑ B ∈ big N, ta N w Z s B + ∑ Y ∈ univ.erase (N.π s), LL N w n Z s Y +
+-    n * ∑ B ∈ big N, (wt B.card : ℚ) ≤ 0 := by
+-  have h1 := guests H N
++    n * ∑ B ∈ big N, (wt B.card : ℚ) ≤ Δ := by
++  have h1 := guests' H N
+   have h2 := guests0 H N
+-  have h3 := special H N hZ
+-  rw [← sum_erase_add _ _ (mem_univ (N.π s))] at h1
+-  have h4 : ((Fintype.card V : ℕ) : ℚ) + 4 + ∑ B ∈ big N, (wt B.card : ℚ) ≤ 2 * (Fintype.card N.P : ℕ) + Z.card := by
+-    have a1 := N.count
+-    have a2 : ∑ B ∈ big N, wt B.card ≤ ∑ B ∈ N.𝓑, wt B.card :=
+-      sum_le_sum_of_subset (filter_subset _ _)
+-    exact_mod_cast (Nat.add_le_add_left a2 _).trans a1
++  have h3 := special' H N hZ
++  rw [← sum_erase_add _ _ (mem_univ (N.π s)), ← sum_erase_add _ _ (mem_univ (N.π s))] at h1
++  unfold Slack at hc
+   have h5 : ∑ Y ∈ univ.erase (N.π s), ((sz N Y : ℚ) - 2) + (sz N (N.π s) - 2) =
+       (Fintype.card V : ℕ) - 2 * (Fintype.card N.P : ℕ) := by
+     rw [sum_erase_add _ _ (mem_univ (N.π s)), sum_sub_distrib, ← sum_sz N]
+     simp; ring
+   simp only [LL]
+   rw [sum_sub_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum]
+-  have h6 : (0 : ℚ) ≤ n := by linarith [H.hn]
+-  have h7 := mul_le_mul_of_nonneg_left h4 h6
+   have h8 : n * ∑ Y ∈ univ.erase (N.π s), ((sz N Y : ℚ) - 2) + n * (sz N (N.π s) - 2) =
+       n * ((Fintype.card V : ℕ) - 2 * (Fintype.card N.P : ℕ)) := by rw [← mul_add, h5]
+   linarith

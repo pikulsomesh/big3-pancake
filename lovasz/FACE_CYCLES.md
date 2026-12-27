@@ -1,6 +1,6 @@
 # One face that leaves several cycles, and faces with more than d/2 points
 
-**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. Nobody has checked this page yet, neither a second session nor a human, and it has no Lean proof. Theorem A rests on a reading of the Lean proof of `no_normal` (3.1), not on a compiled statement.
+**Status.** Partial results, written by an AI session. Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. A second AI session re-derived sections 1 to 4, taking the files listed as given. It repaired one missed case in 3.3 (included here) and found no other gap. It did not check the numbers in section 5. No human has reviewed this page. The theorems are not in Lean yet, but the second session compiled the strong form of `no_normal` in 3.1, on which Theorem A rests ([patch](face_cycles/no_normal_slack.patch), not merged into the Lean folder).
 
 This continues [FACE_OVERLAP.md](FACE_OVERLAP.md). It also shows that the guess in section 6 there is false if hexagons with two points on the face are not allowed.
 
@@ -65,7 +65,7 @@ How such g arise: G in Q x Dih_n with a,b -> a reflection, c -> another; if L = 
  `base` says 2n + sum ta + sum LL + n sum wt <= 0. Its proof adds `guests` (all payments of hosts = all receipts of guests, where the receipt gg(Y*) >= 0 of the special part is dropped) and `special`
  (incidences of Y*-S; a triple inside Y* with one point in S has two incidences there that are dropped). Keeping both, `base` follows from the weaker assumption n(val_1+3) <= G*+2I*. The rest of the proof is unchanged and gives the contradiction. QED
  *With slack:* put Delta = n(val_1(P')+3). Then every use of `base`, so also `main_out`, holds with Delta added on the right side.
-**3.2 Lemma.** d >= 18, 4 <= |S| <= n, every point of S has <= J neighbours in S, J < 8(n-1)/15. Let P' be as in 3.1, with a block Q' containing Y*, N_{Q'} odd >= 3, such that every single w on an unblocked triple {s,w,x} is in Q'. Then val_1(P') >= -1.
+**3.2 Lemma.** d >= 18, 4 <= |S| <= n, every point of S has <= J neighbours in S, J < 8(n-1)/15. Let P' be as in 3.1, with a block Q' containing Y*, N_{Q'} odd (N_{Q'} = 1, that is Q' = {Y*}, is allowed), such that every single w on an unblocked triple {s,w,x} is in Q'. Then val_1(P') >= -1.
  *Proof.* Write beta(s) = blocked units at s; each contains an edge from s inside S, so beta(s) <= J. s has at least 2(n-J) neighbours x outside S that lie on an unblocked triple {s,x,x'}. Call them good. A block Q != Q' shares at most one part with Q', and only Y* if both contain Y*.
  (a) Q without Y*: at most one good point is a single of Q. So at least 2n-2J-1 points are outside S and the singles of Q; 3(2n-2J-1)+3 >= 2n as J <= 2n/3. So Q satisfies the conclusion of `no_large`, and `row` gives val(Q)+theta*bl(B_Q) >= 0 (row does not use count).
  (b) Q with Y* and val(Q)+theta*bl(B_Q) < 0. Q != Q', because for N odd val >= n*j - 2j >= 0 (j = number of other parts with >= 2 points). By `rowS`: |B_Q| >= 2n/3, and with B+ = B_Q or B_Q with one pair: if the complement of B+ has >= 2n/3 points, then 8n^2+6n <= 9(zeta(B+)+2E), E <= n+2.
@@ -74,8 +74,8 @@ How such g arise: G in Q x Dih_n with a,b -> a reflection, c -> another; if L = 
  (c) So `main_out` with the empty family and slack: 2n <= theta*sum bl + Delta <= theta*p + Delta, theta = 15/(4(n-1)). theta*p <= 15nJ/(8(n-1)) < n. So Delta > n, val_1 > -2. QED
 **3.3 Proof of Theorem A.** nu = 1: the points of G and R are the same, |S| = lb. Suppose val_g(P) <= -3 (g >= 2). val_1(P') >= -2, and >= -1 if |U| is even, that is g odd (1.2).
  - sigma = 1: val_g >= -2+1. No.
- - Q0: val_g >= val_1(P')-1 >= -2 for g odd. For g even val_g = -3 needs val_1(P') = -2, g = sigma, and a drop of exactly sigma-2 for Q0, so N_{Q0} even and Q' = image of Q0 has an odd number of parts, >= 3
-   [if N_{Q0} = sigma+1 then N is odd, the drop is sigma]. Q0 stays a block of its own: another block shares only one part with Q0, and after merging it shares at most Y* with Q'. So 3.2 applies: val_1(P') >= -1. No.
+ - Q0: val_g >= val_1(P')-1 >= -2 for g odd. For g even val_g = -3 needs val_1(P') = -2, g = sigma, and a drop of exactly sigma-2 for Q0, so N_{Q0} even and Q' = image of Q0 has an odd number of parts
+   [if N_{Q0} = sigma+1 then N is odd, the drop is sigma; if N_{Q0} = sigma, Q' = {Y*} has one part, and no single lies on an unblocked triple with S]. Q0 stays a block of its own: another block shares only one part with Q0, and after merging it shares at most Y* with Q'. So 3.2 applies: val_1(P') >= -1. No.
  - No Q0: all unblocked triples at S are inside Y* or have two points in one other part, for P'. So G*+2I* >= Z0 and by 3.1 val_1(P') > -3+Z0/n. If sigma >= 3: val_g > -2-g+Z0/n >= -3 (sigma <= g). No. If sigma = 2: val_g >= val_1(P')+g-3; g >= 4: >= -1;
    g = 3: >= -1 as val_1 >= -1; g = 2: Z0 >= n, so val_1(P') > -2, val_g >= -2. No. QED
 **3.4 Proof of Theorem B.** *Perfect systems.* Let F be a forest in H as described, Zb = face + W in R, |Zb| = vb mod 2, 4 <= |Zb| <= db/2. forest_all in R gives a forest joining everything to Zb; as in FACE_OVERLAP Theorem 1 it lifts to G: every other point of G is joined
@@ -93,7 +93,7 @@ For a face and f = 2, lb >= 3: a face point D has the neighbours aD and caD on t
 **Theorem C'.** Let d >= 8, f <= 2, S a set of points with (i) every umbrella at a point of S contains a point of S, (ii) sum over s in S of deg_S(s) < 2d. Then val_1(P) >= -2 for all P, that is: after merging S there are at least (|U|-1)/2 unblocked triples that form a forest;
  if |U| is even there are |U|/2, joining everything.
 *Proof.* Let Y* contain S, A = Y*-S, alpha = |A|. *Singles* = parts {w}, w in U, except Y*. NS = all points in other parts, incl. Y*. *Ordinary* = parts != Y* with >= 2 points. Blocks of 2 parts have c = 0, forget them.
- **(4.1)** All three-part triples in one umbrella at a single w are in one block. [Two consecutive ones are separated by a run of neighbours in one part X, and share the parts w, X.] So w is in beta_w <= f blocks. If a whole umbrella lies in one part it has no three-part triple: *flat*. An umbrella that is not flat touches one block.
+ **(4.1)** All three-part triples in one umbrella at a single w are in one block. [Two consecutive ones are separated by a run of neighbours in one part X, and share the parts w, X.] So w is in beta_w <= f blocks, once every single that has no three-part triple in a block Q is removed from Q (c does not rise). If a whole umbrella lies in one part it has no three-part triple: *flat*. An umbrella that is not flat touches one block.
    Let b_Q, j_Q be the numbers of singles and other parts of Q. c(N_Q) >= b_Q+j_Q-2, one more if N_Q is odd. So
    val_1(P) >= (alpha-1) + sum_ord(|Y|-2) - #{beta_w = 0} + sum_{beta_w >= 1}(beta_w-1) - cost of blocks, cost(Q) = 0 if j_Q >= 2; for j_Q = 1: 1 (b odd >= 3) or 0; for j_Q = 0: 2 (b even >= 4) or 1 (b odd >= 3).
    With W_Q = singles of Q with beta = 2, sum(beta_w-1) >= (1/2) sum |W_Q|. *Items*: singles with beta = 0, net cost 1; blocks with net(Q) = cost(Q)-|W_Q|/2 > 0. So val_1(P) >= alpha-1+sum_ord(|Y|-2)-(total net cost).
