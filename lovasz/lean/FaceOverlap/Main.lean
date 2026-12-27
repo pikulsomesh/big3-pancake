@@ -86,6 +86,104 @@ lemma cycle_of_reflection [Fintype G] [DecidableEq G]
     rw [List.length_append, List.length_append, e, e, List.length_singleton]
     exact ⟨m + n, by ring⟩
 
+/-- The face of `G/N`, where `N ≤ ⟨ac⟩` is normal and contains `K`: `K` fixes all points, the face has as
+many points in `G/N` as the order of `ac` there, and the points above it are the points of the face of `G`. -/
+lemma quot_face [Fintype G] (I : Invs a b c) (hgen : Subgroup.closure {a, b, c} = ⊤)
+    (HX : Hex a b (Subgroup.closure {b, c})) (N : Subgroup G) [N.Normal] (hN : N ≤ Subgroup.zpowers (a * c))
+    (hKN : Subgroup.zpowers (a * c) ⊓ Subgroup.zpowers (b * c) ≤ N)
+    (hrefl : ∀ i j : ℤ, (a * c) ^ i ≠ (b * c) ^ j * c) (D : Subgroup G) (hD : D = Subgroup.closure ({b, c} : Set G))
+    (haD : (a : G ⧸ N) ∉ im N D) :
+    Fixes N D ∧ Pts (a : G ⧸ N) (b : G ⧸ N) (c : G ⧸ N) (im N D) ∧ ∃ Z : Finset ((G ⧸ N) ⧸ im N D),
+      (∀ p, p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G), (((e : G) : G ⧸ N) : (G ⧸ N) ⧸ im N D) = p) ∧
+      Z.card = orderOf ((a * c : G) : G ⧸ N) ∧
+      ∀ p : G ⧸ D, below N p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G), ((e : G) : G ⧸ D) = p := by
+  have hDi : im N D = Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)} := by
+    rw [hD, im, MonoidHom.map_closure, Set.image_pair]; rfl
+  subst hD
+  set D := Subgroup.closure ({b, c} : Set G) with hD
+  have hEr : ∀ x ∈ Subgroup.zpowers (a * c), x ∈ D → x ∈ N := by
+    rintro x ⟨i, rfl⟩ hx
+    obtain ⟨j, h | h⟩ := (mem_dihedral I.b2 I.c2).1 hx
+    · exact hKN ⟨⟨i, rfl⟩, ⟨j, h.symm⟩⟩
+    · exact absurd h (hrefl i j)
+  have hK : Fixes N D := by
+    intro x hxN hxD g
+    obtain ⟨i, hi⟩ := hN hxN
+    have hi : (a * c) ^ i = x := hi
+    obtain ⟨j, h | h⟩ := (mem_dihedral I.b2 I.c2).1 hxD
+    · have h1 := (normal_K hgen I).conj_mem x ⟨hN hxN, ⟨j, h.symm⟩⟩ g⁻¹
+      rw [inv_inv] at h1
+      obtain ⟨n, hn⟩ := h1.2
+      exact (mem_dihedral I.b2 I.c2).2 ⟨n, Or.inl hn.symm⟩
+    · exact absurd (hi.trans h) (hrefl i j)
+  have sq : ∀ x : G, x * x = 1 → (x : G ⧸ N) * (x : G ⧸ N) = 1 := fun x hx => by
+    rw [← QuotientGroup.mk_mul, hx]; rfl
+  have hbD' : (b : G ⧸ N) ∈ im N D := ⟨b, Subgroup.subset_closure (by simp), rfl⟩
+  have hcD' : (c : G ⧸ N) ∈ im N D := ⟨c, Subgroup.subset_closure (by simp), rfl⟩
+  -- the setting in `G/N`
+  have HQ : Pts (a : G ⧸ N) (b : G ⧸ N) (c : G ⧸ N) (im N D) := by
+    refine ⟨⟨sq a I.a2, sq b I.b2, ?_, hbD'⟩, sq c I.c2, hDi, ?_, haD⟩
+    · simp only [← QuotientGroup.mk_mul]; rw [HX.braid]
+    · have : Subgroup.map (QuotientGroup.mk' N) (Subgroup.closure {a, b, c}) =
+          Subgroup.closure {(a : G ⧸ N), (b : G ⧸ N), (c : G ⧸ N)} := by
+        rw [MonoidHom.map_closure, Set.image_insert_eq, Set.image_pair]; rfl
+      rw [← this, hgen]
+      exact Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective N)
+  let Z : Finset ((G ⧸ N) ⧸ im N D) := Finset.univ.filter fun p =>
+    ∃ e ∈ Subgroup.closure ({a, c} : Set G), (((e : G) : G ⧸ N) : (G ⧸ N) ⧸ im N D) = p
+  have hZm : ∀ p, p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G),
+    (((e : G) : G ⧸ N) : (G ⧸ N) ⧸ im N D) = p := fun p => by simp [Z]
+  have hZ0 : Z.Nonempty := ⟨_, (hZm _).2 ⟨1, Subgroup.one_mem _, rfl⟩⟩
+  -- the face has `l` points in `G/N`
+  have hface : ∀ x ∈ Subgroup.zpowers (a * c), ((x : G) : G ⧸ N) ∈ im N D → x ∈ N := by
+    rintro x hx ⟨y, hy, e⟩
+    have e : y⁻¹ * x ∈ N := QuotientGroup.eq.1 e
+    have h1 : y ∈ Subgroup.zpowers (a * c) := by
+      have := Subgroup.mul_mem _ hx (Subgroup.inv_mem _ (hN e))
+      simpa using this
+    have := N.mul_mem (hEr y h1 hy) e
+    simpa using this
+  have hZc : Z.card = orderOf ((a * c : G) : G ⧸ N) := by
+    rw [← Nat.card_zpowers, Nat.card_eq_fintype_card, ← Finset.card_univ]
+    symm
+    refine card_bij (fun (r : Subgroup.zpowers ((a * c : G) : G ⧸ N)) _ =>
+      ((r.1 : G ⧸ N) : (G ⧸ N) ⧸ im N D)) ?_ ?_ ?_
+    · rintro ⟨_, i, rfl⟩ -
+      refine (hZm _).2 ⟨(a * c) ^ i, (mem_dihedral I.a2 I.c2).2 ⟨i, Or.inl rfl⟩, ?_⟩
+      rw [QuotientGroup.mk_zpow]
+    · rintro ⟨_, i, rfl⟩ - ⟨_, j, rfl⟩ - e
+      have h1 := QuotientGroup.eq.1 e
+      have h2 : (((a * c) ^ (-i + j) : G) : G ⧸ N) ∈ im N D := by
+        rw [QuotientGroup.mk_zpow, zpow_add, zpow_neg]; exact h1
+      have h3 := (QuotientGroup.eq_one_iff _).2 (hface _ ⟨_, rfl⟩ h2)
+      have h3 : (((a * c) ^ (-i + j) : G) : G ⧸ N) = 1 := h3
+      rw [QuotientGroup.mk_zpow, zpow_add, zpow_neg] at h3
+      exact Subtype.ext (inv_mul_eq_one.1 h3)
+    · intro p hp
+      obtain ⟨e, he, rfl⟩ := (hZm p).1 hp
+      obtain ⟨i, rfl | rfl⟩ := (mem_dihedral I.a2 I.c2).1 he
+      · exact ⟨⟨_, i, rfl⟩, mem_univ _, by
+          change ((((a * c : G) : G ⧸ N) ^ i : G ⧸ N) : (G ⧸ N) ⧸ im N D) = _
+          rw [← QuotientGroup.mk_zpow N]⟩
+      · refine ⟨⟨_, i, rfl⟩, mem_univ _, ?_⟩
+        change ((((a * c : G) : G ⧸ N) ^ i : G ⧸ N) : (G ⧸ N) ⧸ im N D) = _
+        rw [← QuotientGroup.mk_zpow N]
+        exact (QuotientGroup.mk_mul_of_mem (((a * c) ^ i : G) : G ⧸ N) hcD').symm
+  have hZG : ∀ p : G ⧸ D, below N p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G),
+      ((e : G) : G ⧸ D) = p := by
+    intro p
+    rw [hZm]
+    constructor
+    · rintro ⟨e, he, h⟩
+      obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
+      obtain ⟨n, hn, e'⟩ := below_eq N ((below_mk N e).trans h)
+      refine ⟨n * e, Subgroup.mul_mem _ ?_ he, e'.symm⟩
+      obtain ⟨i, hi⟩ := hN hn
+      exact (mem_dihedral I.a2 I.c2).2 ⟨i, Or.inl hi.symm⟩
+    · rintro ⟨e, he, rfl⟩
+      exact ⟨e, he, (below_mk N e).symm⟩
+  exact ⟨hK, HQ, Z, hZm, hZc, hZG⟩
+
 end
 
 /-- Let `N ≤ ⟨ac⟩` be a normal subgroup that contains `K = ⟨ac⟩ ∩ ⟨bc⟩`. A forest of triples in `G/N` that
@@ -122,79 +220,13 @@ theorem hamilton_cycle_of_forest {G : Type u} [Group G] [Fintype G] [DecidableEq
   set D := Subgroup.closure ({b, c} : Set G) with hD
   have hDi : im N D = Subgroup.closure {(b : G ⧸ N), (c : G ⧸ N)} := by
     rw [hD, im, MonoidHom.map_closure, Set.image_pair]; rfl
-  have hEr : ∀ x ∈ Subgroup.zpowers (a * c), x ∈ D → x ∈ N := by
-    rintro x ⟨i, rfl⟩ hx
-    obtain ⟨j, h | h⟩ := (mem_dihedral I.b2 I.c2).1 hx
-    · exact hKN ⟨⟨i, rfl⟩, ⟨j, h.symm⟩⟩
-    · exact absurd h (hrefl i j)
-  have hK : Fixes N D := by
-    intro x hxN hxD g
-    obtain ⟨i, hi⟩ := hN hxN
-    have hi : (a * c) ^ i = x := hi
-    obtain ⟨j, h | h⟩ := (mem_dihedral I.b2 I.c2).1 hxD
-    · have h1 := (normal_K hgen I).conj_mem x ⟨hN hxN, ⟨j, h.symm⟩⟩ g⁻¹
-      rw [inv_inv] at h1
-      obtain ⟨n, hn⟩ := h1.2
-      exact (mem_dihedral I.b2 I.c2).2 ⟨n, Or.inl hn.symm⟩
-    · exact absurd (hi.trans h) (hrefl i j)
   rw [← hDi] at haD hF
-  have sq : ∀ x : G, x * x = 1 → (x : G ⧸ N) * (x : G ⧸ N) = 1 := fun x hx => by
-    rw [← QuotientGroup.mk_mul, hx]; rfl
-  have hbD' : (b : G ⧸ N) ∈ im N D := ⟨b, Subgroup.subset_closure (by simp), rfl⟩
-  have hcD' : (c : G ⧸ N) ∈ im N D := ⟨c, Subgroup.subset_closure (by simp), rfl⟩
-  -- the setting in `G/N`
-  have HQ : Pts (a : G ⧸ N) (b : G ⧸ N) (c : G ⧸ N) (im N D) := by
-    refine ⟨⟨sq a I.a2, sq b I.b2, ?_, hbD'⟩, sq c I.c2, hDi, ?_, haD⟩
-    · simp only [← QuotientGroup.mk_mul]; rw [HX.braid]
-    · have : Subgroup.map (QuotientGroup.mk' N) (Subgroup.closure {a, b, c}) =
-          Subgroup.closure {(a : G ⧸ N), (b : G ⧸ N), (c : G ⧸ N)} := by
-        rw [MonoidHom.map_closure, Set.image_insert_eq, Set.image_pair]; rfl
-      rw [← this, hgen]
-      exact Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective N)
-  let Z : Finset ((G ⧸ N) ⧸ im N D) := Finset.univ.filter fun p =>
-    ∃ e ∈ Subgroup.closure ({a, c} : Set G), (((e : G) : G ⧸ N) : (G ⧸ N) ⧸ im N D) = p
-  have hZm : ∀ p, p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G),
-    (((e : G) : G ⧸ N) : (G ⧸ N) ⧸ im N D) = p := fun p => by simp [Z]
+  obtain ⟨hK, HQ, Z, hZm, hZc, hZG⟩ := quot_face I hgen HX N hN hKN hrefl D hD haD
   have hZ0 : Z.Nonempty := ⟨_, (hZm _).2 ⟨1, Subgroup.one_mem _, rfl⟩⟩
-  -- the face has `l` points in `G/N`
-  have hface : ∀ x ∈ Subgroup.zpowers (a * c), ((x : G) : G ⧸ N) ∈ im N D → x ∈ N := by
-    rintro x hx ⟨y, hy, e⟩
-    have e : y⁻¹ * x ∈ N := QuotientGroup.eq.1 e
-    have h1 : y ∈ Subgroup.zpowers (a * c) := by
-      have := Subgroup.mul_mem _ hx (Subgroup.inv_mem _ (hN e))
-      simpa using this
-    have := N.mul_mem (hEr y h1 hy) e
-    simpa using this
-  have hZc : Z.card = l := by
-    rw [← hl, ← Nat.card_zpowers, Nat.card_eq_fintype_card, ← Finset.card_univ]
-    symm
-    refine card_bij (fun (r : Subgroup.zpowers ((a * c : G) : G ⧸ N)) _ =>
-      ((r.1 : G ⧸ N) : (G ⧸ N) ⧸ im N D)) ?_ ?_ ?_
-    · rintro ⟨_, i, rfl⟩ -
-      refine (hZm _).2 ⟨(a * c) ^ i, (mem_dihedral I.a2 I.c2).2 ⟨i, Or.inl rfl⟩, ?_⟩
-      rw [QuotientGroup.mk_zpow]
-    · rintro ⟨_, i, rfl⟩ - ⟨_, j, rfl⟩ - e
-      have h1 := QuotientGroup.eq.1 e
-      have h2 : (((a * c) ^ (-i + j) : G) : G ⧸ N) ∈ im N D := by
-        rw [QuotientGroup.mk_zpow, zpow_add, zpow_neg]; exact h1
-      have h3 := (QuotientGroup.eq_one_iff _).2 (hface _ ⟨_, rfl⟩ h2)
-      have h3 : (((a * c) ^ (-i + j) : G) : G ⧸ N) = 1 := h3
-      rw [QuotientGroup.mk_zpow, zpow_add, zpow_neg] at h3
-      exact Subtype.ext (inv_mul_eq_one.1 h3)
-    · intro p hp
-      obtain ⟨e, he, rfl⟩ := (hZm p).1 hp
-      obtain ⟨i, rfl | rfl⟩ := (mem_dihedral I.a2 I.c2).1 he
-      · exact ⟨⟨_, i, rfl⟩, mem_univ _, by
-          change ((((a * c : G) : G ⧸ N) ^ i : G ⧸ N) : (G ⧸ N) ⧸ im N D) = _
-          rw [← QuotientGroup.mk_zpow N]⟩
-      · refine ⟨⟨_, i, rfl⟩, mem_univ _, ?_⟩
-        change ((((a * c : G) : G ⧸ N) ^ i : G ⧸ N) : (G ⧸ N) ⧸ im N D) = _
-        rw [← QuotientGroup.mk_zpow N]
-        exact (QuotientGroup.mk_mul_of_mem (((a * c) ^ i : G) : G ⧸ N) hcD').symm
   obtain ⟨S, hS, hSc⟩ : ∃ S : Finset (G ⧸ N),
       JoinsAll (a : G ⧸ N) (b : G ⧸ N) (Z : Set ((G ⧸ N) ⧸ im N D)) S ∧
         2 * S.card + Z.card = Nat.card ((G ⧸ N) ⧸ im N D) := by
-    refine hF Z (fun p => ?_) hZc HQ
+    refine hF Z (fun p => ?_) (hZc.trans hl) HQ
     have e : Subgroup.closure ({(a : G ⧸ N), (c : G ⧸ N)} : Set (G ⧸ N)) =
         (Subgroup.closure ({a, c} : Set G)).map (QuotientGroup.mk' N) := by
       rw [MonoidHom.map_closure, Set.image_pair]; rfl
@@ -203,19 +235,6 @@ theorem hamilton_cycle_of_forest {G : Type u} [Group G] [Fintype G] [DecidableEq
     · rintro ⟨x, hx, rfl⟩; exact ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩; exact ⟨x, hx, rfl⟩
   obtain ⟨T, hT, hTc⟩ := lift (a := a) (b := b) N hK hZ0 hS hSc
-  have hZG : ∀ p : G ⧸ D, below N p ∈ Z ↔ ∃ e ∈ Subgroup.closure ({a, c} : Set G),
-      ((e : G) : G ⧸ D) = p := by
-    intro p
-    rw [hZm]
-    constructor
-    · rintro ⟨e, he, h⟩
-      obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
-      obtain ⟨n, hn, e'⟩ := below_eq N ((below_mk N e).trans h)
-      refine ⟨n * e, Subgroup.mul_mem _ ?_ he, e'.symm⟩
-      obtain ⟨i, hi⟩ := hN hn
-      exact (mem_dihedral I.a2 I.c2).2 ⟨i, Or.inl hi.symm⟩
-    · rintro ⟨e, he, rfl⟩
-      exact ⟨e, he, (below_mk N e).symm⟩
   exact HX.hamiltonian I rfl
     ⟨((1 : G) : G ⧸ D), mem_filter.2 ⟨mem_univ _, (hZG _).2 ⟨1, Subgroup.one_mem _, rfl⟩⟩⟩
     (R.good fun p => by
