@@ -276,41 +276,50 @@ lemma Fc {S : Finset N.P} (hS : S ⊆ od N s B) :
     omega
 
 include hZ in
-/-- the cut bound around the singles and some parts -/
-lemma Ft {S : Finset N.P} (hS : S ⊆ od N s B) (hB' : B ∈ big N) (h1 : 2 * n ≤ 3 * (sg N s B).card)
-    (h2 : 2 * n ≤ 3 * ((RR N Z s B).card - (∑ Y ∈ S, sz N Y : ℕ) : ℚ)) :
-    n ^ 2 ≤ 9 * (CC N w Z s B + ∑ Y ∈ S, (sz N Y * n - tt N w B Y) + ∑ Y ∈ od N s B \ S, tt N w B Y) := by
+/-- the cut bounds around the singles and some parts, with the weight `θ` for blocked triples -/
+lemma Fw {S : Finset N.P} (hS : S ⊆ od N s B) (hB' : B ∈ big N) (h1 : 2 * n ≤ 3 * (sg N s B).card)
+    {h : ℚ} (h0 : 0 ≤ h) (h4 : h ≤ 4) (h2 : 2 * n ≤ 3 * ((RR N Z s B).card - (∑ Y ∈ S, sz N Y : ℕ) : ℚ) + 3 + 3 * h) :
+    Low n Z.card h (CC N w Z s B + eta n * ∑ Y ∈ sg N s B, bP N w Z Y + ∑ Y ∈ S, (sz N Y * n - tt N w B Y) +
+      ∑ Y ∈ od N s B \ S, tt N w B Y) := by
   obtain ⟨a1, a2⟩ := RR_card H hZ hS
   have hd : Disjoint (AA N s B) (UP N S) := disjoint_left.2 fun x hx hx' =>
     disjoint_left.1 sg_od_disj ((mem_UP N).1 hx) (hS ((mem_UP N).1 hx'))
   have hW : Disjoint (AA N s B ∪ UP N S) Z := disjoint_union_left.2 ⟨AA_Z hZ, UP_Z N hZ fun h => od_sp (hS h)⟩
   have e1 : (AA N s B ∪ UP N S ∪ Z)ᶜ = RR N Z s B \ UP N S := by
     ext x; simp only [RR, mem_compl, mem_union, mem_sdiff]; tauto
-  have h3 := cut_free H hW (by
+  have h3 := low H hW (by
     rw [Lg, card_union_of_disjoint hd, card_AA]; push_cast
     have : (0 : ℚ) ≤ (UP N S).card := Nat.cast_nonneg _
-    linarith) (by rw [Lg, e1, a2]; exact h2)
-  refine h3.trans (mul_le_mul_of_nonneg_left ?_ (by norm_num))
-  have e2 : ∑ Y ∈ S, (sz N Y * n - tt N w B Y) = μ w fun t => if In3 N B t then 0 else ∑ Y ∈ S, ct N Y t := by
-    rw [sum_sub_distrib, tt_sum, sub_eq_iff_eq_add, ← μ_add, ← sum_mul]
-    rw [show (∑ Y ∈ S, (sz N Y : ℚ)) = ((UP N S).card : ℕ) by rw [card_UP]; push_cast; rfl, ← inc_all H]
-    refine μ_congr fun t => ?_
-    rw [np_UP]; split_ifs <;> omega
-  rw [e2, CC_eq, tt_sum, xW, ← μ_add, ← μ_add]
-  refine μ_le H.wpos fun t => ?_
-  split_ifs with h h4 h5 h5 <;> try omega
-  · exact absurd h5 h4.2
-  · rw [np_add hd, np_UP] at h; omega
-  · -- a triple of the block that leaves the set
-    obtain ⟨x, hx, hx'⟩ := np_pos.1 h.2.2
-    have hxB := h5.2 ((mem_im N).2 ⟨x, hx, rfl⟩)
-    have hx1 : N.π x ∈ sg N s B ∪ od N s B := by rw [sg_od, erase_eq_of_notMem hB]; exact hxB
-    have hx3 := mem_compl.1 hx'
-    rw [mem_union, not_or] at hx3
-    have hx2 : N.π x ∈ od N s B := (mem_union.1 hx1).resolve_left fun h => hx3.1 ((mem_UP N).2 h)
-    have := one_le_sum N hx (mem_sdiff.2 ⟨hx2, fun h => hx3.2 ((mem_UP N).2 h)⟩)
-    omega
-  · exact absurd ⟨h.1, h5⟩ h4
+    linarith) h0 h4 (by rw [e1, a2]; exact h2)
+  refine h3.mono ?_
+  have e2 : xW τ w Z (AA N s B ∪ UP N S) ≤ CC N w Z s B + ∑ Y ∈ S, cc N w Z B Y +
+      ∑ Y ∈ od N s B \ S, tt N w B Y := by
+    have e3 : ∑ Y ∈ S, cc N w Z B Y = μ w fun t => if nZ τ Z t ≤ 1 ∧ ¬ In3 N B t then ∑ Y ∈ S, ct N Y t else 0 :=
+      sum_mu _ _
+    rw [e3, CC_eq, tt_sum, xW, ← μ_add, ← μ_add]
+    refine μ_le H.wpos fun t => ?_
+    split_ifs with h h4 h5 h5 <;> try omega
+    · exact absurd h5 h4.2
+    · rw [np_add hd, np_UP] at h; omega
+    · -- a triple of the block that leaves the set
+      obtain ⟨x, hx, hx'⟩ := np_pos.1 h.2.2
+      have hxB := h5.2 ((mem_im N).2 ⟨x, hx, rfl⟩)
+      have hx1 : N.π x ∈ sg N s B ∪ od N s B := by rw [sg_od, erase_eq_of_notMem hB]; exact hxB
+      have hx3 := mem_compl.1 hx'
+      rw [mem_union, not_or] at hx3
+      have hx2 : N.π x ∈ od N s B := (mem_union.1 hx1).resolve_left fun h => hx3.1 ((mem_UP N).2 h)
+      have := one_le_sum N hx (mem_sdiff.2 ⟨hx2, fun h => hx3.2 ((mem_UP N).2 h)⟩)
+      omega
+    · exact absurd ⟨h.1, h5⟩ h4
+  have e4 : ∑ x ∈ AA N s B ∪ UP N S, bl τ w Z x = ∑ Y ∈ sg N s B, bP N w Z Y + ∑ Y ∈ S, bP N w Z Y := by
+    rw [sum_union hd, AA, ← sum_bP_UP N H, ← sum_bP_UP N H]
+  have e5 : ∑ Y ∈ S, cc N w Z B Y + ∑ Y ∈ S, bP N w Z Y = ∑ Y ∈ S, (sz N Y * n - tt N w B Y) := by
+    rw [← sum_add_distrib]
+    exact sum_congr rfl fun Y _ => by rw [cc_eq H N hZ]; ring
+  have e6 : 0 ≤ ∑ Y ∈ S, bP N w Z Y := sum_nonneg fun Y _ => bP_nonneg H N Y
+  have := eta_le H
+  rw [e4]
+  nlinarith
 
 include hZ in
 /-- a block that contains all points outside `Z` -/

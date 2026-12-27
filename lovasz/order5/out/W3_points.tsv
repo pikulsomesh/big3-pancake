@@ -1,0 +1,21 @@
+W3 & u2 in Z: abcbcacbcbcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbcabcbcacbcbcb;abaabcbcacbcbcbabaabcbcacbcbcb	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbab in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcabcbcacbcbcbab;abaabcbcacbcbcbababaabcbcacbcbcbab	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcacabcbcacbcbcbabca;abaabcbcacbcbcbabcaabaabcbcacbcbcbabca	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcbcabcbcacbcbcbabcb;abaabcbcacbcbcbabcbabaabcbcacbcbcbabcb	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabcbca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcbcacabcbcacbcbcbabcbca;abaabcbcacbcbcbabcbcaabaabcbcacbcbcbabcbca	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabcbcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcbcbcabcbcacbcbcbabcbcb;abaabcbcacbcbcbabcbcbabaabcbcacbcbcbabcbcb	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabcbcbca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcbcbcacabcbcacbcbcbabcbcbca;abaabcbcacbcbcbabcbcbcaabaabcbcacbcbcbabcbcbca	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabcbcbcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcbcbcbcabcbcacbcbcbabcbcbcb;abaabcbcacbcbcbabcbcbcbabaabcbcacbcbcbabcbcbcb	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabcbcbcbca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcbcbcbcacabcbcacbcbcbabcbcbcbca;abaabcbcacbcbcbabcbcbcbcaabaabcbcacbcbcbabcbcbcbca	excluded: a=b
+W3 & u2 in Z: abcbcacbcbcbabcbcbcbcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbabcbcbcbcbcabcbcacbcbcbabcbcbcbcb;abaabcbcacbcbcbabcbcbcbcbabaabcbcacbcbcbabcbcbcbcb	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbc in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbccabcbcacbcbcbacbcbc;abaabcbcacbcbcbacbcbcabaabcbcacbcbcbacbcbc	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcab in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcabcbcacbcbcbacbcbcab;abaabcbcacbcbcbacbcbcababaabcbcacbcbcbacbcbcab	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcacabcbcacbcbcbacbcbcabca;abaabcbcacbcbcbacbcbcabcaabaabcbcacbcbcbacbcbcabca	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcbcabcbcacbcbcbacbcbcabcb;abaabcbcacbcbcbacbcbcabcbabaabcbcacbcbcbacbcbcabcb	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabcbca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcbcacabcbcacbcbcbacbcbcabcbca;abaabcbcacbcbcbacbcbcabcbcaabaabcbcacbcbcbacbcbcabcbca	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabcbcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcbcbcabcbcacbcbcbacbcbcabcbcb;abaabcbcacbcbcbacbcbcabcbcbabaabcbcacbcbcbacbcbcabcbcb	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabcbcbca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcbcbcacabcbcacbcbcbacbcbcabcbcbca;abaabcbcacbcbcbacbcbcabcbcbcaabaabcbcacbcbcbacbcbcabcbcbca	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabcbcbcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcbcbcbcabcbcacbcbcbacbcbcabcbcbcb;abaabcbcacbcbcbacbcbcabcbcbcbabaabcbcacbcbcbacbcbcabcbcbcb	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabcbcbcbca in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcbcbcbcacabcbcacbcbcbacbcbcabcbcbcbca;abaabcbcacbcbcbacbcbcabcbcbcbcaabaabcbcacbcbcbacbcbcabcbcbcbca	excluded: a=b
+W3 & u3 in Z: abcbcacbcbcbacbcbcabcbcbcbcb in <t>	cabcbacabcacabcbacabca;abaabcbacabcaabaabcbacabca;cabcbcacbcbcbacbcbcabcbcbcbcbcabcbcacbcbcbacbcbcabcbcbcbcb;abaabcbcacbcbcbacbcbcabcbcbcbcbabaabcbcacbcbcbacbcbcabcbcbcbcb	excluded: a=b
+# excl: 20

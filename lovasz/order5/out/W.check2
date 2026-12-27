@@ -1,0 +1,105 @@
+W:abcbcbacabcbca	finite, order 13200
+W:abcbacacabcbca	excluded
+W:abcbacabcbca	excluded
+W:abcbacacbcba	excluded
+W:abcbacacabca	excluded
+W:abcbcabcbcba	excluded
+W:abcbcbabcbca	finite, order 13200
+W:abcbacabca	open
+W:abcbcacbca	open
+W:abcbacbcba	excluded
+W:acacabcbca	excluded
+W:abcbabcbca	excluded
+W:acacabca	excluded
+W:acabcbca	excluded
+W:abcbcbac	excluded
+W:aacacbca	excluded
+W:abcbacac	excluded
+W:acabca	excluded
+W:abcacbca	excluded
+W:abcbabca	excluded
+W:bcbcbacabcbcba	excluded
+W:bcbacabcbcba	excluded
+W:abcbcbacacbc	finite, order 600
+W:bcabcbca	excluded
+W:bcbcacabcbca	excluded
+W:bcbcbcacabcbca	excluded
+W:bcacabcbca	finite, order 600
+W:abcbcbcacabc	excluded
+W:abcbac	excluded
+W:bcbacacabcba	excluded
+W:abcbcacabcbc	finite, order 600
+W:bcacabca	excluded
+W:abcbcacabc	finite, order 1200
+W:bcbcbacabcba	excluded
+W:bcbacabcba	excluded
+W:abcbacacbc	excluded
+W:bcabca	excluded
+W:bcbcbacacbca	excluded
+W:bcbacacbca	finite, order 600
+W:bcbcbcbacacbca	excluded
+W:bacacbca	finite, order 1200
+W:bcbcacabca	excluded
+W:bcbcbcacabca	excluded
+W:bcbcbcbcacabca	excluded
+W:acac	excluded
+W:bcbcbabcbcba	excluded
+W:bcbabcbcba	excluded
+W:abcbcbacbc	excluded
+W:bcac	excluded
+W:bcbcacbcba	excluded
+W:abcbcabcbc	excluded
+W:abcbcabc	excluded
+W:acbcba	excluded
+W:bcbcabcbca	excluded
+W:bcbcbcabcbca	excluded
+W:abcbcbcabc	excluded
+W:bcbcbacbca	excluded
+W:bcbacbca	excluded
+W:bcbcbcbacbca	finite, order 1200
+W:bacbca	excluded
+W:bcbcbabcba	excluded
+W:bcbabcba	finite, order 600
+W:abcbacbc	excluded
+W:ac	excluded
+W:abcacabcbc	excluded
+W:bcbacacaba	excluded
+W:abcacabc	excluded
+W:acacba	excluded
+W:bcbcacba	excluded
+W:abcabcbc	excluded
+W:bcacba	excluded
+W:abcabc	excluded
+W:acba	excluded
+W:bcbcabca	excluded
+W:bcbcbcabca	finite, order 600
+W:abacac	excluded
+W:bcbcbacaba	excluded
+W:bcbacaba	excluded
+W:abacacbc	excluded
+W:bc	excluded
+W:bcba	excluded
+W:ba	excluded
+W:bcbcbaca	excluded
+W:bcbaca	excluded
+W:bcbabc	excluded
+W:bcbcab	excluded
+W:bcab	excluded
+W:bcbc	excluded
+W:bacabc	excluded
+W:bcacab	excluded
+W:bcbacabc	excluded
+W:bcbcacab	excluded
+W:bcacbc	excluded
+W:bcbacb	excluded
+W:bcbcbacb	excluded
+W:bacacabc	excluded
+W:bcbcbacacb	excluded
+W:bcbacacb	excluded
+W:bcbabcbc	excluded
+W:bcbcabcb	excluded
+W:bcbcbacbcb	finite, order 1200
+W:bcbacabcbc	open
+W:bcbcacabcb	excluded
+W:bcbacacabcbc	open
+# excl: 88 fini: 12 open: 4

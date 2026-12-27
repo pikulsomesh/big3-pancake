@@ -1,8 +1,10 @@
 import PancakeBounds.Basic
 import PancakeBounds.Batch
+import PancakeBounds.Box
 import PancakeBounds.Copies
 import PancakeBounds.CopiesCheck
 import PancakeBounds.CopiesData
+import PancakeBounds.FourThirds
 import PancakeBounds.Lower
 import PancakeBounds.LowerBlock
 import PancakeBounds.LowerCheck
@@ -16,6 +18,7 @@ import PancakeBounds.LowerGraph
 import PancakeBounds.LowerStart
 import PancakeBounds.LowerWords
 import PancakeBounds.Main
+import PancakeBounds.Orders
 import PancakeBounds.Plans
 import PancakeBounds.Rows
 import PancakeBounds.Tiles

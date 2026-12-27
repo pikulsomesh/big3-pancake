@@ -1,7 +1,6 @@
-import FaceAny.Basic
+import FaceAny.Low
 
-/-! The account of the parts (`lovasz/FACE_SMALL.md`, section 4, with a shorter treatment of large
-parts). A two-part triple is paid by the part with two of its points. -/
+/-! The account of the parts (`lovasz/FACE_ALL.md`, with one weight for all degrees). A two-part triple is paid by the part with two of its points. -/
 
 namespace FaceAny
 
@@ -77,11 +76,11 @@ noncomputable def be (Y : N.P) : ℕ := ((big N).filter fun B => Y ∈ B).card
 end
 
 /-- shares of a part with `k ≥ 3` points -/
-def sh (k : ℕ) : ℚ := if k = 3 then 1 / 4 else if k = 4 then 2 / 5 else 1 / 2
+def sh (k : ℕ) : ℚ := if k = 3 then 1 / 6 else if k = 4 then 1 / 3 else if k = 5 then 4 / 9 else 1 / 2
 
 /-- what the part `Y` gives to the block `B` -/
 noncomputable def xx (N : Normal τ e o) (w n : ℚ) (Z : Finset V) (B : Finset N.P) (Y : N.P) : ℚ :=
-  if sz N Y = 1 then cc N w Z B Y - n else if sz N Y = 2 then -2 else sh (sz N Y) * tt N w B Y
+  if sz N Y = 1 then cc N w Z B Y - n else if sz N Y = 2 then eta n - 2 else sh (sz N Y) * tt N w B Y
 
 /-- the value of a block -/
 noncomputable def val (N : Normal τ e o) (w n : ℚ) (Z : Finset V) (s : V) (B : Finset N.P) : ℚ :=

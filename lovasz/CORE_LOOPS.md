@@ -52,8 +52,8 @@ In Lean, `Data` collects the hypotheses on the walk. The condition on the gcd is
   - With the largest K, a search limited to 8 seconds for each side and at most 40 letters found one in 87 groups. For 43 of these, all of order at most 800, the Hamilton cycle was completed and walked. A longer search by the second session found 90.
   - With all choices of K, the second session found one in **107 groups**. It completed and walked the Hamilton cycle in all 17 groups that need a smaller K. For nine of these we confirmed the count and the rank with separate code: for example (|G|, |bc|, |ac|, |abac|) = (720, 30, 30, 6) with the letters bcbcbc and |K| = 2.
 - Of the other 11, ten are covered by the theorem in [HEXAGON_WORDS.md](HEXAGON_WORDS.md): the eight of kind (B), (576, 24, 24, 4) and (576, 24, 24, 12).
-- The last one, of order 3600 with |bc| = |ac| = 30, has an explicit Hamilton cycle that takes the hexagons one after another: section 4 of HEXAGON_WORDS.md. This is a computed fact about one group, not a theorem about a family.
+- The last one, of order 3600 with |bc| = |ac| = 30, has an explicit Hamilton cycle that takes the hexagons one after another: Theorem A of [RING_WORDS.md](RING_WORDS.md), for a family of groups of order 144n².
 
-So each of the 118 groups is covered by a theorem or by an explicit cycle. For 107 of them the theorem is Theorem 1 here, and that its forest exists was found by a rank computation, not proved in general.
+So each of the 118 groups is covered by a theorem. For 107 of them the theorem is Theorem 1 here, and that its forest exists was found by a rank computation, not proved in general.
 
 These groups come from random searches. This is not a classification.
