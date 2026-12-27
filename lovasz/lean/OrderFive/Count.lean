@@ -275,6 +275,12 @@ lemma path_count (h5 : 5 ≤ l) (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) :
   rw [← sum_add_distrib, ← sum_add_distrib]
   exact sum_congr rfl fun p _ => by ring
 
+end Sh
+
+namespace Ps
+variable (S : Ps cs a b c χ π)
+include S
+
 variable {Z : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G))}
   (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c (Subgroup.closure {b, c}))
 include hZ
@@ -316,6 +322,17 @@ lemma lonely (H : Pts a b c 𝔻) {C : Finset (G ⧸ 𝔻)} (hC : ∀ p ∈ C, p
   · simp only [tri, mem_insert, mem_singleton] at hq
     rcases hq with rfl | rfl | rfl
     exacts [rfl, absurd hq' k2, absurd hq' k3]
+
+end Ps
+
+namespace Sh
+open Ps
+variable (S : Sh cs a b c χ π R)
+include S
+
+variable {Z : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G))}
+  (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c (Subgroup.closure {b, c}))
+include hZ
 
 /-- **Lemma 2 (a)** -/
 theorem no_small (h5 : 5 ≤ l) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
@@ -398,7 +415,7 @@ theorem no_small (h5 : 5 ≤ l) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m
   have h10 := mul_le_mul_of_nonneg_left h9 (show (0 : ℤ) ≤ 2 * m - 1 by linarith)
   have h7' : ∑ p ∈ C, (1 + ((ex a 𝔻 C p.out).card : ℤ) ^ 2 - (β p).card) ≤ (C.card : ℤ) ^ 2 := h7
   refine count_arith hm' (by exact_mod_cast h2) ?_ (n := C.card) (by linarith)
-  exact (S.few_points2 H hN C h3 he).imp (fun h => by exact_mod_cast h) id
+  exact (S.few_points2 H (Or.inl (by have := S.ball_two H (by omega); rwa [hN] at this)) hN C h3 he).imp (fun h => by exact_mod_cast h) id
 
 end Sh
 

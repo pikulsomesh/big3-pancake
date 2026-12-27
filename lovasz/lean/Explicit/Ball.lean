@@ -98,8 +98,8 @@ lemma sum_flags {D : Subgroup G} (H : Pts a b c D) {Ω : Finset G} (h1 : ∀ g �
   rw [sum_congr rfl fun g _ => e g, sum_add_distrib, sum_add_distrib, t2, t3, card_filter]
   ring
 
-namespace Sh
-variable (S : Sh cs a b c χ π R)
+namespace Ps
+variable (S : Ps cs a b c χ π)
 include S
 
 lemma liftT {d : G} (hd : d ∈ Subgroup.closure {a, b}) : ∃ d' ∈ T cs, π d' = d := by
@@ -159,6 +159,16 @@ noncomputable def Ht (cs : CoxeterSystem (triM l m hl hm) W) (b c : G) (π : W �
     (p : G ⧸ (Subgroup.closure {b, c} : Subgroup G)) : ℝ :=
   if h : ∃ w, Few cs r w ∧ ((π w : G) : G ⧸ (Subgroup.closure {b, c} : Subgroup G)) = p then
     ht cs h.choose else 0
+
+lemma one_ball (r : ℕ) : ((1 : G) : G ⧸ 𝔻) ∈ Ball cs b c π r :=
+  S.mem_ball.2 ⟨1, Few.one.mono (Nat.zero_le _), map_one _⟩
+
+end Ps
+
+namespace Sh
+open Ps
+variable (S : Sh cs a b c χ π R)
+include S
 
 /-- The lift of a point of a small ball is unique. -/
 lemma lift_unique {r : ℕ} (hr : 2 * r ≤ R) {w w' : W} (hw : Few cs r w) (hw' : Few cs r w')
@@ -305,9 +315,6 @@ theorem count (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ R) {C : Finse
 lemma bd_le (p : G ⧸ 𝔻) : bd a b c p ≤ 4 := by unfold bd; split_ifs <;> omega
 
 /-! ### Growth of the balls -/
-
-lemma one_ball (r : ℕ) : ((1 : G) : G ⧸ 𝔻) ∈ Ball cs b c π r :=
-  S.mem_ball.2 ⟨1, Few.one.mono (Nat.zero_le _), map_one _⟩
 
 /-- `|Ball (r+1)| ≥ (m - 2) |Ball r|` for small `r`. -/
 theorem growth (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ R) :

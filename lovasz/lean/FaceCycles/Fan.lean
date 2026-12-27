@@ -275,18 +275,11 @@ noncomputable def toBad (F : Fan a b D r) (hd : 5 ≤ (nbrs a D).ncard) {Z : Fin
       have := N.inter B hB C hC h
       exact absurd (one_lt_card.2 ⟨X, mem_inter.2 ⟨h1, h3⟩, Y, mem_inter.2 ⟨h2, h4⟩, hne⟩) (by convert not_lt.2 this) }
 
-/-- **Theorem C'** of `lovasz/FACE_CYCLES.md`. Let `d ≥ 8`, let `D ∩ aDa` contain a reflection `r`, and let there be
-at most two umbrellas at a point. Let `Z` be a set of points, with the parity of the number of all points, so that
-every umbrella at a point of `Z` contains a point of `Z`, and the points of `Z` have together less than `2d`
-neighbours in `Z`. Then there is a forest of triples that joins all points to `Z`, when `Z` is merged. `Z` may have
-more than `d` points. -/
-theorem forest_of_fan (F : Fan a b D r) (hd : 8 ≤ (nbrs a D).ncard) {Z : Finset (G ⧸ D)} (hZ : Z.Nonempty)
-    (hv : Even (Nat.card (G ⧸ D) + Z.card))
+/-- With the conditions of Theorem C' there is no normal form with the points of `Z` in one part. -/
+lemma no_normal_of_fan (F : Fan a b D r) (hd : 8 ≤ (nbrs a D).ncard) {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z)
     (h1 : ∀ g : G, (g : G ⧸ D) ∈ Z → ∃ x ∈ turn a b D, ((g * x * a : G) : G ⧸ D) ∈ Z)
-    (h2 : ∑ z ∈ Z, FaceOverlap.zeta a Z z < 2 * (nbrs a D).ncard) :
-    ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + Z.card = Nat.card (G ⧸ D) := by
-  obtain ⟨s, hs⟩ := hZ
-  refine (Order4.forest_or_part' H (by convert hv) hs).resolve_right fun ⟨N, hN⟩ => ?_
+    (h2 : ∑ z ∈ Z, FaceOverlap.zeta a Z z < 2 * (nbrs a D).ncard) (N : Normal (tri a b D) 4 Z.card)
+    (hN : ∀ z ∈ Z, N.π z = N.π s) : False := by
   let _ := N.fin
   refine Bad.no_bad (N := toBad H F (by omega) N hN) hd ⟨s, hs⟩ (fun z hz y hy => ?_) ?_ (by
     have := N.count; unfold Bad.Cnt; convert this; rfl)
@@ -304,6 +297,44 @@ theorem forest_of_fan (F : Fan a b D r) (hd : 8 ≤ (nbrs a D).ncard) {Z : Finse
     obtain ⟨h3, h4⟩ := mem_inter.1 hy
     exact mem_filter.2 ⟨h4, (lk_arc).1 (Umb.mem_nb.1 h3)⟩
 
+/-- **Theorem C'** of `lovasz/FACE_CYCLES.md`. Let `d ≥ 8`, let `D ∩ aDa` contain a reflection `r`, and let there be
+at most two umbrellas at a point. Let `Z` be a set of points, with the parity of the number of all points, so that
+every umbrella at a point of `Z` contains a point of `Z`, and the points of `Z` have together less than `2d`
+neighbours in `Z`. Then there is a forest of triples that joins all points to `Z`, when `Z` is merged. `Z` may have
+more than `d` points. -/
+theorem forest_of_fan (F : Fan a b D r) (hd : 8 ≤ (nbrs a D).ncard) {Z : Finset (G ⧸ D)} (hZ : Z.Nonempty)
+    (hv : Even (Nat.card (G ⧸ D) + Z.card))
+    (h1 : ∀ g : G, (g : G ⧸ D) ∈ Z → ∃ x ∈ turn a b D, ((g * x * a : G) : G ⧸ D) ∈ Z)
+    (h2 : ∑ z ∈ Z, FaceOverlap.zeta a Z z < 2 * (nbrs a D).ncard) :
+    ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + Z.card = Nat.card (G ⧸ D) := by
+  obtain ⟨s, hs⟩ := hZ
+  exact (Order4.forest_or_part' H (by convert hv) hs).resolve_right fun ⟨N, hN⟩ => no_normal_of_fan H F hd hs h1 h2 N hN
+
+omit [Group G] [Fintype G] H in
+/-- a normal form that misses more also misses less -/
+lemma normal_le {V T : Type u} [Fintype V] {τ : T → Finset V} {e e' o : ℕ} (h : e' ≤ e) (N : Normal τ e o) :
+    ∃ N' : Normal τ e' o, ∀ x y, N.π x = N.π y → N'.π x = N'.π y := by
+  refine ⟨{ N with count := ?_ }, fun x y h => h⟩
+  have := N.count
+  omega
+
+/-- **Theorem C'** of `lovasz/FACE_CYCLES.md` for the other parity: `|U|`, the number of points outside `Z`, is odd. Then
+`(|U| - 1)/2` triples with at most one point in `Z` form a forest, when `Z` is merged. Two components are left. -/
+theorem forest_of_fan_odd (F : Fan a b D r) (hd : 8 ≤ (nbrs a D).ncard) {Z : Finset (G ⧸ D)} (hZ : Z.Nonempty)
+    (hv : Odd (Nat.card (G ⧸ D) + Z.card))
+    (h1 : ∀ g : G, (g : G ⧸ D) ∈ Z → ∃ x ∈ turn a b D, ((g * x * a : G) : G ⧸ D) ∈ Z)
+    (h2 : ∑ z ∈ Z, FaceOverlap.zeta a Z z < 2 * (nbrs a D).ncard) :
+    ∃ S : Finset {g : G // Pts.Kept a b D Z g}, IsForest (Pts.ctri a b D Z) S ∧
+      2 * S.card + Z.card + 1 = Nat.card (G ⧸ D) := by
+  obtain ⟨s, hs⟩ := hZ
+  obtain ⟨S, e, hS, h0, hc, N, hN⟩ := Order4.forest_and_part H hs
+  refine ⟨S, hS, ?_⟩
+  by_contra hne
+  rw [Nat.odd_iff] at hv
+  obtain ⟨M, hM⟩ := normal_le (e' := 4) (by omega) N
+  exact no_normal_of_fan H F hd hs h1 h2 M fun z hz => hM z s (hN z hz)
+
 end
 end FaceCycles
 #print axioms FaceCycles.forest_of_fan
+#print axioms FaceCycles.forest_of_fan_odd

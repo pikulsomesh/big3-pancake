@@ -136,26 +136,23 @@ lemma sum_biUnion_le' {ι α : Type*} [DecidableEq α] (s : Finset ι) (t : ι �
     omega
 
 open Classical in
-/-- The parity formula gives a spanning forest or the normal form, if `|V|` is odd. -/
-theorem forest_or_normal (hP : GraphicParity.{u}) {V T : Type u} [Fintype V] [Finite T]
-    (τ : T → Finset V) (h3 : ∀ t, (τ t).card = 3) (hodd : Odd (Fintype.card V)) :
-    (∃ S : Finset T, IsForest τ S ∧ 2 * S.card + 1 = Fintype.card V) ∨ Nonempty (Normal τ) := by
+/-- The parity formula gives a forest and a normal form that shows how many components are missing: with `S` the
+forest, `|V| - 2|S|` components are left. -/
+theorem forest_and_normal (hP : GraphicParity.{u}) {V T : Type u} [Fintype V] [Finite T]
+    (τ : T → Finset V) (h3 : ∀ t, (τ t).card = 3) (hpos : 0 < Fintype.card V) :
+    ∃ S : Finset T, IsForest τ S ∧ 2 * S.card < Fintype.card V ∧
+      Nonempty (Normal τ (Fintype.card V - 2 * S.card)) := by
   have := Fintype.ofFinite T
   obtain ⟨S, hS, P, q, hv⟩ := hP V T τ h3
-  by_cases hfull : 2 * S.card + 1 = Fintype.card V
-  · exact Or.inl ⟨S, hS, hfull⟩
-  right
-  have hpos : 0 < classes (joinS τ (S : Set T)) := by
-    have : Nonempty V := by
-      rw [← Fintype.card_pos_iff]; exact hodd.pos
+  have hcl : 0 < classes (joinS τ (S : Set T)) := by
+    have : Nonempty V := Fintype.card_pos_iff.1 hpos
     have : Nonempty (Quotient (joinS τ (S : Set T))) := this.map (Quotient.mk _)
     exact Nat.card_pos
   have hS' := hS
   unfold IsForest at hS'
   rw [Nat.card_eq_fintype_card] at hS' hv
-  have hdef : 2 * S.card + 3 ≤ Fintype.card V := by
-    obtain ⟨k, hk⟩ := hodd
-    omega
+  have hdef : 2 * S.card < Fintype.card V := by omega
+  refine ⟨S, hS, hdef, ?_⟩
   let R : T → Setoid V := fun i => P ⊔ joinS τ {t | q t = i}
   let Q := Quotient P
   let _ : DecidableEq Q := fun a b => Classical.propDecidable _
@@ -214,5 +211,18 @@ theorem forest_or_normal (hP : GraphicParity.{u}) {V T : Type u} [Fintype V] [Fi
   rw [← hc]
   change _ + ∑ i, (classes P - classes (R i)) / 2 = _ at hv
   omega
+
+open Classical in
+/-- The parity formula gives a spanning forest or the normal form, if `|V|` is odd. -/
+theorem forest_or_normal (hP : GraphicParity.{u}) {V T : Type u} [Fintype V] [Finite T]
+    (τ : T → Finset V) (h3 : ∀ t, (τ t).card = 3) (hodd : Odd (Fintype.card V)) :
+    (∃ S : Finset T, IsForest τ S ∧ 2 * S.card + 1 = Fintype.card V) ∨ Nonempty (Normal τ) := by
+  obtain ⟨S, hS, hlt, ⟨N⟩⟩ := forest_and_normal hP τ h3 hodd.pos
+  by_cases hfull : 2 * S.card + 1 = Fintype.card V
+  · exact Or.inl ⟨S, hS, hfull⟩
+  · refine Or.inr ⟨{ N with count := ?_ }⟩
+    have := N.count
+    obtain ⟨k, hk⟩ := hodd
+    omega
 
 end HardCase

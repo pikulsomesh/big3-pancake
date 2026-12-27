@@ -114,7 +114,7 @@ theorem hamilton_cycle_of_long_relations [Fintype G] [DecidableEq G] (a b c : G)
     rintro g ⟨ω, h1, rfl⟩ h2
     exact hrel ω h1 (by rw [← map_word hπ]; exact h2)
   have S : Sh cs a b c χ π (orderOf (a * c) + 8) := by
-    refine ⟨L, hπ 0, hπ 1, hπ 2, by omega, hinj, fun u u' d d' x n hu hu' hd hd' hx h => ?_⟩
+    refine Sh.of L (hπ 0) (hπ 1) (hπ 2) (by omega) hinj fun u u' d d' x n hu hu' hd hd' hx h => ?_
     have fU : ∀ v, (v = 1 ∨ v = cs.simple 0) → Few cs 1 v := by
       rintro v (rfl | rfl)
       exacts [Few.one.mono (by omega), Few.s0']

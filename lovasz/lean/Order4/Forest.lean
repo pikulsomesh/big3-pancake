@@ -24,37 +24,18 @@ lemma ctri_card (H : Pts a b c D) (t : {g : G // Pts.Kept a b D Z g}) :
     one_lt_card.2 ⟨p, mem_filter.2 ⟨hp, hp'⟩, q, mem_filter.2 ⟨hq, hq'⟩, hne⟩
   exact absurd t.2 (by unfold Pts.Kept; omega)
 
-/-- A forest that joins everything to the points of `Z`, or a normal form for all triples in which
-`Z` lies in one part. The points of `Z` are not merged, so they count with weight one. The number of
-points of `Z` has the parity of the number of all points. -/
-theorem forest_or_part' (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D) + Z.card))
-    {s : G ⧸ D} (hs : s ∈ Z) :
-    (∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
-      2 * S.card + Z.card = Nat.card (G ⧸ D)) ∨
-    ∃ N : Normal (tri a b D) 4 Z.card, ∀ z ∈ Z, N.π z = N.π s := by
+lemma card_opt : Fintype.card (Option {p // p ∉ Z}) + Z.card = Nat.card (G ⧸ D) + 1 := by
+  rw [Fintype.card_option, Fintype.card_subtype_compl, Fintype.card_coe,
+    Nat.card_eq_fintype_card]
+  have := card_le_univ Z
+  omega
+
+/-- A normal form for the triples with the points of `Z` merged gives one for all triples, in which `Z` lies in one
+part. The points of `Z` are not merged, so they count with weight one. -/
+theorem normal_all (H : Pts a b c D) {s : G ⧸ D} (hs : s ∈ Z) {e : ℕ} (N : Normal (Pts.ctri a b D Z) e) :
+    ∃ N : Normal (tri a b D) (e + 1) Z.card, ∀ z ∈ Z, N.π z = N.π s := by
   have hZ0 : Z.Nonempty := ⟨s, hs⟩
-  have hV : Fintype.card (Option {p // p ∉ Z}) + Z.card = Nat.card (G ⧸ D) + 1 := by
-    rw [Fintype.card_option, Fintype.card_subtype_compl, Fintype.card_coe,
-      Nat.card_eq_fintype_card]
-    have := card_le_univ Z
-    omega
-  have hodd : Odd (Fintype.card (Option {p // p ∉ Z})) := by
-    obtain ⟨x, hx⟩ := hv
-    by_contra h
-    rw [Nat.not_odd_iff_even] at h
-    obtain ⟨z, hz⟩ := h
-    omega
-  rcases forest_or_normal Graphic.graphicParity (Pts.ctri a b D Z) (ctri_card H) hodd with
-    ⟨S, hS, hcard⟩ | ⟨⟨N⟩⟩
-  · left
-    refine ⟨S.image Subtype.val, Pts.joinsAll hZ0 ?_, ?_⟩
-    · rw [IsForest, Nat.card_eq_fintype_card] at hS
-      have h3 : classes (joinS (Pts.ctri a b D Z) (S : Set _)) = 1 := by omega
-      have := (Nat.card_eq_one_iff_unique.1 h3).1
-      exact fun x y => Quotient.exact (Subsingleton.elim (Quotient.mk _ x) (Quotient.mk _ y))
-    · rw [card_image_of_injective _ Subtype.val_injective]
-      omega
-  right
+  have hV := card_opt (Z := Z)
   have := N.fin
   let o := N.π none
   let π : G ⧸ D → N.P := fun p => N.π (proj Z p)
@@ -104,7 +85,7 @@ theorem forest_or_part' (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D) + Z.car
       rw [card_pair (ne_of_mem_erase hY).symm]; rfl
     change ∑ B ∈ N.𝓑 ∪ _, wt B.card ≤ _
     omega
-  let M : Normal (tri a b D) 4 Z.card :=
+  let M : Normal (tri a b D) (e + 1) Z.card :=
     { P := N.P
       fin := N.fin
       π := π
@@ -121,6 +102,45 @@ theorem forest_or_part' (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D) + Z.car
         rw [← Nat.card_eq_fintype_card (α := G ⧸ D)]
         omega }
   exact ⟨M, fun z hz => (hπ z hz).trans (hπ s hs).symm⟩
+
+/-- A forest of triples with at most one point in `Z`, when `Z` is merged, that leaves `e` components, and a normal form
+that shows that no forest leaves fewer. For either parity. -/
+theorem forest_and_part (H : Pts a b c D) {s : G ⧸ D} (hs : s ∈ Z) :
+    ∃ (S : Finset {g : G // Pts.Kept a b D Z g}) (e : ℕ), IsForest (Pts.ctri a b D Z) S ∧ 0 < e ∧
+      2 * S.card + Z.card + e = Nat.card (G ⧸ D) + 1 ∧
+      ∃ N : Normal (tri a b D) (e + 1) Z.card, ∀ z ∈ Z, N.π z = N.π s := by
+  obtain ⟨S, hS, hlt, ⟨N⟩⟩ := forest_and_normal Graphic.graphicParity (Pts.ctri a b D Z) (ctri_card H) Fintype.card_pos
+  have hV := card_opt (Z := Z)
+  exact ⟨S, _, hS, by omega, by omega, normal_all H hs N⟩
+
+/-- A forest that joins everything to the points of `Z`, or a normal form for all triples in which
+`Z` lies in one part. The points of `Z` are not merged, so they count with weight one. The number of
+points of `Z` has the parity of the number of all points. -/
+theorem forest_or_part' (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D) + Z.card))
+    {s : G ⧸ D} (hs : s ∈ Z) :
+    (∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
+      2 * S.card + Z.card = Nat.card (G ⧸ D)) ∨
+    ∃ N : Normal (tri a b D) 4 Z.card, ∀ z ∈ Z, N.π z = N.π s := by
+  have hZ0 : Z.Nonempty := ⟨s, hs⟩
+  have hV := card_opt (Z := Z)
+  have hodd : Odd (Fintype.card (Option {p // p ∉ Z})) := by
+    obtain ⟨x, hx⟩ := hv
+    by_contra h
+    rw [Nat.not_odd_iff_even] at h
+    obtain ⟨z, hz⟩ := h
+    omega
+  rcases forest_or_normal Graphic.graphicParity (Pts.ctri a b D Z) (ctri_card H) hodd with
+    ⟨S, hS, hcard⟩ | ⟨⟨N⟩⟩
+  · left
+    refine ⟨S.image Subtype.val, Pts.joinsAll hZ0 ?_, ?_⟩
+    · rw [IsForest, Nat.card_eq_fintype_card] at hS
+      have h3 : classes (joinS (Pts.ctri a b D Z) (S : Set _)) = 1 := by omega
+      have := (Nat.card_eq_one_iff_unique.1 h3).1
+      exact fun x y => Quotient.exact (Subsingleton.elim (Quotient.mk _ x) (Quotient.mk _ y))
+    · rw [card_image_of_injective _ Subtype.val_injective]
+      omega
+  right
+  exact normal_all H hs N
 
 theorem forest_or_part (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D))) (hZe : Even Z.card)
     {s : G ⧸ D} (hs : s ∈ Z) :

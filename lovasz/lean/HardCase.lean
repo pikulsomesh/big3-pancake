@@ -11,3 +11,4 @@ import HardCase.ThreeByThree
 import HardCase.OneLarge
 import HardCase.TheoremE
 import HardCase.AlmostAll
+import HardCase.LoopConnected
