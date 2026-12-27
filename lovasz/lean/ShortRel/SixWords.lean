@@ -1,6 +1,5 @@
 import ShortRel.Many
-import ShortRel.Final
-import CoreLoop.Gadget
+import ShortRel.Odd
 
 /-! The words of `lovasz/SIX_POINTS.md`, sections 1 to 3: the walk `(cabaca)²` passes six different points. -/
 
