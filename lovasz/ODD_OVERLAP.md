@@ -52,7 +52,7 @@ If (ac)³ ∈ K and (ac)³ ≠ 1, the group G/K has |ac| = 3 and a Hamilton cycl
 
 Now let K contain an element r of D outside ⟨bc⟩, and let K₀ = K ∩ ⟨bc⟩. Again K₀ is normal in G. Let |K₀| be odd; this holds by itself if |bc| is odd.
 
-> **Theorem 4.** Let D ∩ aDa contain an element r outside ⟨bc⟩, let |K₀| be odd and (rb)² ∉ K₀, and let |bc|/|K₀| ≥ 150,000 J. Then X has a Hamilton cycle.
+> **Theorem 4.** Let D ∩ aDa contain an element r outside ⟨bc⟩, let |K₀| be odd and (rb)² ∉ K₀, and let |bc|/|K₀| ≥ 150,000 J, where J is the largest number of common neighbours of two points. Then X has a Hamilton cycle.
 
 For |bc| odd the condition (rb)² ∉ K₀ holds by itself, so only the last one is left. There is no condition on relations and none on the size of G.
 
