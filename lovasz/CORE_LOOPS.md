@@ -74,4 +74,4 @@ So any walk with different points that closes up in G/K will do if d is large ag
 
 Theorem 3 does not say that such a walk exists.
 
-If |K| is odd, Theorems 1 and 2 hold without the condition on the gcd, and no bound on g is needed ([ODD_OVERLAP.md](ODD_OVERLAP.md)).
+If |K| is odd, Theorems 1 and 2 hold without the condition on the gcd (in the first case of Theorem 1 for r < v), and no bound on g is needed ([ODD_OVERLAP.md](ODD_OVERLAP.md)).
