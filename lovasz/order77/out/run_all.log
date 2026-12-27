@@ -1,0 +1,37 @@
+T2: 33 lines, {'excluded': 33}; second program: confirms all
+T3: 182 lines, {'excluded': 175, 'open': 6, 'finite': 1}; second program: confirms all
+T4: 1461 lines, {'open': 49, 'excluded': 1384, 'finite': 28}; second program: confirms all
+W: 349 lines, {'excluded': 297, 'open': 31, 'finite': 21}; second program: confirms all
+overlap: 1023 lines, {'excluded': 1016, 'finite': 5, 'open': 2}; second program: confirms all
+WW: 465 lines, {'open': 66, 'excluded': 342, 'finite': 57}; second program: confirms all
+cross: 496 lines, {'finite': 93, 'excluded': 321, 'open': 82}; second program: confirms all except ['bcbcbacacabcbcbc & 2:bcbcbacacacabcbcbc'], finite, which check_groups.cpp confirms; 1 open lines are decided by the second only
+TT: 1540 lines, {'excluded': 1314, 'finite': 91, 'open': 135}; second program: confirms all
+link_points: 1498 lines, {'excluded': 1498}; second program: confirms all
+norm_final: 6 lines, {'finite': 3, 'excluded': 3}; second program: confirms all
+E_prove: 13 and 13 of 13 proved
+norm_prove: 16 and 16 of 16 proved
+link_prove: 60 and 60 of 60 proved
+56 relations T3, T4 and 148 pairs treated as open, 90 maximal sets, largest 5 ; 163 finite groups
+31 W relations not excluded, 21 of them with l-gon coincidences only; 29 without E1; 104 pairs on one side, 120 pairs across; 610 sets S, largest 8 ; 578 of them do not make a side usable alone
+S does not make side 1 usable and the overlap condition of side 2 is not proved: [(('abcbabca',), ('abcbcbabcbcb',)), (('abcbabca', 'abcbcbcacacbcbca'), ('abcbcbabcbcb',))]
+1208 states with no usable side, minimal ones:
+   abcbcacbca / abcbcacbca
+   abcbcbabcbca / abcbcbcacbcbca
+   abcbcbabcbcb / abcbabca
+   abcbcbacacabcbca / abcbcbacacabcbca
+   abcbcbacacacabcbca / abcbcbacacacabcbca
+   abcbcbcacbcbca / abcbcbacacacabcbca
+   abcbcbcacbcbca / abcbcbcbabcbcbca
+   bcbabcbc / abcbabca
+   bcbacacabcbc / bcbacacabcbc
+   bcbacacacabcbc / abcbcbabcbca
+   bcbcbacacabcbcbc / abcbcbcacbcbca
+   bcbcbacacacabcbcbc / abcbcbacacacabcbca
+   bcbcbacacacabcbcbc / bcbcbacacacabcbcbc
+   bcbcbcbcabcbca / abcbabca
+equal to in/exceptions.txt: True
+l=7 m=7: classes of closed words with 3, 4 letters a from the pairs of points at distance <=2: [182, 1461] ; the same as the lists T3, T4: [True, True]
+step3: 91 of 91 sets of T relations: no violating set; least b(2): b(2)=106
+163 groups enumerated, 59 qualifying marked groups; orders (number of marked groups): 672(1) 1008(1) 2184(10) 2352(2) 4368(5) 4704(1) 5040(7) 7056(3) 10206(1) 12096(1) 15288(9) 19656(1) 21504(1) 24360(3) 30576(5) 30618(3) 79464(1) 84672(1) 158928(1) 556248(1) 1112496(1)
+59 Hamilton cycles walked and correct, 0 not; the two lists of groups are equal
+ALL DONE
