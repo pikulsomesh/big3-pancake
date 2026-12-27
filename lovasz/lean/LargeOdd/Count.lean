@@ -18,8 +18,8 @@ open Classical
 variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {w n ν : ℚ}
   {Z : Finset V}
 
-/-- The conditions of the theorem. The degree is `2n`. -/
-structure SysE (τ : T → Finset V) (s : V) (w n ν : ℚ) (Z : Finset V) : Prop where
+/-- The conditions without the edges that leave sets. The degree is `2n`. -/
+structure SysB (τ : T → Finset V) (s : V) (w n ν : ℚ) (Z : Finset V) : Prop where
   card3 : ∀ t, (τ t).card = 3
   wpos : 0 < w
   hn : 8 ≤ n
@@ -31,6 +31,9 @@ structure SysE (τ : T → Finset V) (s : V) (w n ν : ℚ) (Z : Finset V) : Pro
   even : Even (Fintype.card V)
   /-- every point has at most `ν` neighbours in `Z` -/
   nb : ∀ x, μ w (fun t => if x ∈ τ t then np τ (Z.erase x) t else 0) ≤ ν
+
+/-- The conditions of the theorem. -/
+structure SysE (τ : T → Finset V) (s : V) (w n ν : ℚ) (Z : Finset V) : Prop extends SysB τ s w n ν Z where
   /-- sets of at most half of the points have many leaving edges -/
   ex : ∀ A : Finset V, A.Nonempty → 2 * A.card ≤ Fintype.card V →
     (ν + 4) * A.card ≤ μ w fun t => np τ A t * np τ Aᶜ t
@@ -40,7 +43,7 @@ noncomputable def eU (τ : T → Finset V) (w : ℚ) (Z A : Finset V) : ℚ :=
   μ w fun t => np τ A t * (3 - np τ A t - nZ τ Z t)
 
 section
-variable (H : SysE τ s w n ν Z)
+variable (H : SysB τ s w n ν Z)
 include H
 
 lemma np_le (A : Finset V) (t : T) : np τ A t ≤ 3 := (card_filter_le _ _).trans (H.card3 t).le
@@ -132,13 +135,6 @@ lemma cut_eq {A : Finset V} (hA : Disjoint A Z) :
   rw [show np τ Aᶜ t = nZ τ Z t + r by omega, show 3 - np τ A t - nZ τ Z t = r by omega]
   ring
 
-lemma eU_ex {A : Finset V} (hA : Disjoint A Z) (h0 : A.Nonempty) (h : 2 * A.card ≤ Fintype.card V) :
-    4 * A.card ≤ eU τ w Z A := by
-  have h1 := H.ex A h0 h
-  rw [cut_eq H hA] at h1
-  have h2 := zeta_le H hA
-  linarith
-
 lemma eU_deg {A : Finset V} (hA : Disjoint A Z) : A.card * (2 * n + 1 - ν - A.card) ≤ eU τ w Z A := by
   have h1 := zeta_le H hA
   have h2 := pairs_self H A
@@ -185,7 +181,7 @@ noncomputable def valE (w n : ℚ) (Z : Finset V) (s : V) (B : Finset N.P) : ℚ
 end
 
 section
-variable {e o : ℕ} (H : SysE τ s w n ν Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s)
+variable {e o : ℕ} (H : SysB τ s w n ν Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s)
 include H
 
 lemma ct_sum_le (S : Finset N.P) (t : T) : ∑ Y ∈ S, ct N Y t ≤ 3 := by

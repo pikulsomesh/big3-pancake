@@ -22,18 +22,22 @@ lemma esc_eq [Fintype G] (B : Finset (G ⧸ D)) (h : G) : esc D B h =
   rw [esc, card_filter]
   exact sum_congr rfl fun g _ => by congr
 
+/-- the number of edges from the points of `A` to the points of `B` -/
+noncomputable def out [Fintype G] (a : G) (D : Subgroup G) (A B : Finset (G ⧸ D)) : ℕ :=
+  (univ.filter fun g : G => (g : G ⧸ D) ∈ A ∧ ((g * a : G) : G ⧸ D) ∈ B).card
+
 section
 variable [Fintype G] (H : Free2 a b c D m)
 include H
 
-/-- the edges that leave a set, counted at the elements of the group and at the triples -/
-lemma cross (A : Finset (G ⧸ D)) :
-    ∑ g, np (tri a b D) A g * np (tri a b D) Aᶜ g = 6 * esc D A a := by
-  let f : G → ℕ := fun h => if (h : G ⧸ D) ∈ A ∧ ((h * a : G) : G ⧸ D) ∉ A then 1 else 0
-  have hf : esc D A a = ∑ g, f g := esc_eq A a
-  have hr : ∀ r : G, ∑ g, f (g * r) = esc D A a := fun r => by
+/-- the edges between two disjoint sets, counted at the elements of the group and at the triples -/
+lemma cross₂ {A A' : Finset (G ⧸ D)} (hd : Disjoint A A') :
+    ∑ g, np (tri a b D) A g * np (tri a b D) A' g = 6 * out a D A A' := by
+  let f : G → ℕ := fun h => if (h : G ⧸ D) ∈ A ∧ ((h * a : G) : G ⧸ D) ∈ A' then 1 else 0
+  have hf : out a D A A' = ∑ g, f g := card_filter _ _
+  have hr : ∀ r : G, ∑ g, f (g * r) = out a D A A' := fun r => by
     rw [hf]; exact Fintype.sum_equiv (Equiv.mulRight r) _ _ fun g => rfl
-  have key : ∀ g, np (tri a b D) A g * np (tri a b D) Aᶜ g =
+  have key : ∀ g, np (tri a b D) A g * np (tri a b D) A' g =
       f (g * 1) + f (g * a) + f (g * b) + f (g * (b * a)) + f (g * (a * b)) + f (g * (a * b * a)) := by
     intro g
     have n1 := H.ne1 g
@@ -52,18 +56,27 @@ lemma cross (A : Finset (G ⧸ D)) :
         ext p; simp [tri]
       rw [np, card_filter, this, sum_insert (by simp [n1, n2]), sum_pair n3, add_assoc]
     rw [hn, hn]
-    simp only [f, ← mul_assoc, mul_one, e4, e5, e6, e1, e2, e3, mem_compl]
+    simp only [f, ← mul_assoc, e4, e5, e6, e1, e2, e3, mul_one]
+    have d : ∀ p, p ∈ A → p ∉ A' := fun p hp => disjoint_left.1 hd hp
+    have d1 := d (g : G ⧸ D)
+    have d2 := d ((g * a : G) : G ⧸ D)
+    have d3 := d ((g * b * a : G) : G ⧸ D)
     by_cases h1 : (g : G ⧸ D) ∈ A <;> by_cases h2 : ((g * a : G) : G ⧸ D) ∈ A <;>
-      by_cases h3 : ((g * b * a : G) : G ⧸ D) ∈ A <;> simp [h1, h2, h3]
+      by_cases h3 : ((g * b * a : G) : G ⧸ D) ∈ A <;> simp_all <;> split_ifs <;> rfl
   rw [sum_congr rfl fun g _ => key g]
   simp only [sum_add_distrib, hr]
   ring
 
+/-- the edges that leave a set, counted at the elements of the group and at the triples -/
+lemma cross (A : Finset (G ⧸ D)) :
+    ∑ g, np (tri a b D) A g * np (tri a b D) Aᶜ g = 6 * esc D A a := by
+  rw [cross₂ H disjoint_compl_right, out, esc_eq, card_filter]
+  simp only [mem_compl]
+
 /-- The conditions of the count. -/
-lemma toSysE {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hm : 8 ≤ m) (hν : 3 * ν ≤ m) (h2 : 2 ≤ Z.card)
-    (hv : Even (Nat.card (G ⧸ D))) (hn : ∀ p, (Z.filter fun q => Arc a D p q).card ≤ ν)
-    (hE : ∀ B : Finset (G ⧸ D), B.Nonempty → 2 * B.card ≤ Nat.card (G ⧸ D) → (ν + 4) * B.card ≤ esc D B a) :
-    SysE (tri a b D) s (1 / 6 : ℚ) m ν Z := by
+lemma toSysB {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hm : 8 ≤ m) (hν : 3 * ν ≤ m) (h2 : 2 ≤ Z.card)
+    (hv : Even (Nat.card (G ⧸ D))) (hn : ∀ p, (Z.filter fun q => Arc a D p q).card ≤ ν) :
+    SysB (tri a b D) s (1 / 6 : ℚ) m ν Z := by
   have hmq : (0 : ℚ) < m := by exact_mod_cast (by omega : 0 < m)
   have hcod : ∀ x y, x ≠ y → (1 / 6 : ℚ) * (univ.filter fun g => x ∈ tri a b D g ∧ y ∈ tri a b D g).card ≤ 1 := by
     intro x y h
@@ -120,12 +133,18 @@ lemma toSysE {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hm : 8 ≤ m) 
         refine (sum_le_card_nsmul _ _ 1 fun z hz =>
           hcod x z (ne_of_mem_erase (mem_filter.1 hz).1).symm).trans ?_
         rw [nsmul_one]
-        exact_mod_cast (card_le_card (filter_subset_filter _ (erase_subset x Z))).trans (hn x)
-      ex := fun A h0 h => by
-        rw [μ, cross H A]
-        have := hE A h0 (by rwa [Nat.card_eq_fintype_card])
-        have : ((ν + 4) * A.card : ℚ) ≤ esc D A a := by exact_mod_cast this
-        push_cast; linarith }
+        exact_mod_cast (card_le_card (filter_subset_filter _ (erase_subset x Z))).trans (hn x) }
+
+lemma toSysE {Z : Finset (G ⧸ D)} {s : G ⧸ D} (hs : s ∈ Z) (hm : 8 ≤ m) (hν : 3 * ν ≤ m) (h2 : 2 ≤ Z.card)
+    (hv : Even (Nat.card (G ⧸ D))) (hn : ∀ p, (Z.filter fun q => Arc a D p q).card ≤ ν)
+    (hE : ∀ B : Finset (G ⧸ D), B.Nonempty → 2 * B.card ≤ Nat.card (G ⧸ D) → (ν + 4) * B.card ≤ esc D B a) :
+    SysE (tri a b D) s (1 / 6 : ℚ) m ν Z :=
+  { toSysB H hs hm hν h2 hv hn with
+    ex := fun A h0 h => by
+      rw [μ, cross H A]
+      have := hE A h0 (by rwa [Nat.card_eq_fintype_card])
+      have : ((ν + 4) * A.card : ℚ) ≤ esc D A a := by exact_mod_cast this
+      push_cast; linarith }
 
 /-- **Theorem A′** of `lovasz/two_letter/EXPANSION.md`: if every point has at most `ν ≤ m/3` neighbours in
 the even set `Z`, and at least `(ν + 4)|B|` edges leave every set `B` of at most half of the points, then

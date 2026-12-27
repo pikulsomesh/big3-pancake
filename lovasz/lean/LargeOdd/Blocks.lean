@@ -139,8 +139,15 @@ lemma arith {n ν O A T4 : ℚ} {k p₂ p₃ p₄ y : ℕ} (hn : 8 ≤ n) (hν :
       linarith
     · omega
 
+lemma eU_ex (H : SysE τ s w n ν Z) {A : Finset V} (hA : Disjoint A Z) (h0 : A.Nonempty)
+    (h : 2 * A.card ≤ Fintype.card V) : 4 * A.card ≤ eU τ w Z A := by
+  have h1 := H.ex A h0 h
+  rw [cut_eq H.toSysB hA] at h1
+  have h2 := zeta_le H.toSysB hA
+  linarith
+
 section
-variable {e o : ℕ} (H : SysE τ s w n ν Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s)
+variable {e o : ℕ} (H : SysB τ s w n ν Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s)
 
 /-- the parts of a block with `i` points, without the special one -/
 noncomputable def Pi (s : V) (B : Finset N.P) (i : ℕ) : Finset N.P := (B.erase (N.π s)).filter fun Y => sz N Y = i
@@ -316,9 +323,54 @@ lemma val_eq (B : Finset N.P) : valE N w n Z s B = n * wt B.card + (oo N w Z s B
     rw [xE, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   rw [e1, e2, e3, e4]; ring
 
+omit H hZ in
+lemma inter_A2 {B C : Finset N.P} (hB : B ∈ big N) (hC : C ∈ big N) (hne : B ≠ C) :
+    (A2 N s B ∩ A2 N s C).card ≤ 3 := by
+  have h3 := N.inter B (mem_filter.1 hB).1 C (mem_filter.1 hC).1 hne
+  have hsub : A2 N s B ∩ A2 N s C ⊆ UP N ((B ∩ C).filter fun Y => sz N Y ≤ 3) := by
+    intro x hx
+    simp only [A2, U23, mem_inter, mem_union, mem_UP, mem_Pi] at hx
+    rw [mem_UP, mem_filter, mem_inter]
+    have := hx.1; have := hx.2
+    refine ⟨⟨by tauto, by tauto⟩, by omega⟩
+  refine (card_le_card hsub).trans ?_
+  rw [card_UP]
+  refine (sum_le_card_nsmul _ _ 3 fun Y hY => (mem_filter.1 hY).2).trans ?_
+  have := (card_filter_le (B ∩ C) fun Y => sz N Y ≤ 3).trans h3
+  rw [smul_eq_mul]; omega
+
+/-- a block with one larger part: its triples there use two single points -/
+lemma one_large {B : Finset N.P} {Y : N.P} (e2 : (Pi N s B 2).card = 0) (e3 : (Pi N s B 3).card = 0)
+    (hs0 : N.π s ∉ B) (hY : P4 N s B = {Y}) : 2 * tt N w B Y ≤ (Pi N s B 1).card * ((Pi N s B 1).card - 1) := by
+  have h5 := pairs_self H (UP N (Pi N s B 1))
+  rw [card_Pi, mul_one] at h5
+  refine le_trans ?_ h5
+  rw [tt, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul]
+  refine μ_le H.wpos fun t => ?_
+  split_ifs with h
+  swap
+  · exact Nat.zero_le _
+  have h1 : ∑ Y ∈ B, ct N Y t = 3 := by
+    rw [← sum_ct H.card3 N t]
+    exact (sum_subset h.2 fun Y _ hY => ct_zero N hY).symm
+  have h2 := sum_split (s := s) N B fun Y => (ct N Y t : ℚ)
+  rw [erase_eq_of_notMem hs0, card_eq_zero.1 e2, card_eq_zero.1 e3, hY] at h2
+  simp only [sum_empty, sum_singleton, add_zero] at h2
+  have h2 : ∑ Y ∈ B, ct N Y t = ∑ Y ∈ Pi N s B 1, ct N Y t + ct N Y t := by exact_mod_cast h2
+  have h6 := shape H N Y t
+  have h7 := h.1
+  rw [np_UP]
+  have h8 : ct N Y t ≤ 1 := by omega
+  generalize ∑ Y ∈ Pi N s B 1, ct N Y t = x at *
+  rcases (by omega : ct N Y t = 0 ∨ ct N Y t = 1) with h9 | h9
+  · rw [h9]; exact Nat.zero_le _
+  · rw [h9, show x = 2 by omega]
+
+omit H in
 /-- A block with a negative value has more than half of the points. -/
-lemma small {B : Finset N.P} (hB : B ∈ big N) (hs : 2 * (A2 N s B).card ≤ Fintype.card V) :
+lemma small (E : SysE τ s w n ν Z) {B : Finset N.P} (hB : B ∈ big N) (hs : 2 * (A2 N s B).card ≤ Fintype.card V) :
     0 ≤ valE N w n Z s B := by
+  have H := E.toSysB
   have hcard := card_split (s := s) N B
   have h3 : 3 ≤ B.card := (mem_filter.1 hB).2
   have d1 := dZ H N hZ (nPi H N hZ B 1)
@@ -333,8 +385,8 @@ lemma small {B : Finset N.P} (hB : B ∈ big N) (hs : 2 * (A2 N s B).card ≤ Fi
   · have hne : (UP N (Pi N s B 1)).Nonempty := card_pos.1 (by rw [card_Pi]; omega)
     have hne2 : (A2 N s B).Nonempty := hne.mono subset_union_left
     have hle : (UP N (Pi N s B 1)).card ≤ (A2 N s B).card := card_le_card subset_union_left
-    have x1 := eU_ex H d1 hne (by omega)
-    have x2 := eU_ex H (dA2 H N hZ B) hne2 hs
+    have x1 := eU_ex E d1 hne (by omega)
+    have x2 := eU_ex E (dA2 H N hZ B) hne2 hs
     rw [card_Pi, mul_one] at x1
     rw [card_A2] at x2
     push_cast at x2
@@ -342,29 +394,7 @@ lemma small {B : Finset N.P} (hB : B ∈ big N) (hs : 2 * (A2 N s B).card ≤ Fi
   · have hs0 : N.π s ∉ B := fun h => by simp [h] at hy
     obtain ⟨Y, hY⟩ := card_eq_one.1 e4
     rw [hY, sum_singleton]
-    have h5 := pairs_self H (UP N (Pi N s B 1))
-    rw [card_Pi, mul_one] at h5
-    refine le_trans ?_ h5
-    rw [tt, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul]
-    refine μ_le H.wpos fun t => ?_
-    split_ifs with h
-    swap
-    · exact Nat.zero_le _
-    have h1 : ∑ Y ∈ B, ct N Y t = 3 := by
-      rw [← sum_ct H.card3 N t]
-      exact (sum_subset h.2 fun Y _ hY => ct_zero N hY).symm
-    have h2 := sum_split (s := s) N B fun Y => (ct N Y t : ℚ)
-    rw [erase_eq_of_notMem hs0, card_eq_zero.1 e2, card_eq_zero.1 e3, hY] at h2
-    simp only [sum_empty, sum_singleton, add_zero] at h2
-    have h2 : ∑ Y ∈ B, ct N Y t = ∑ Y ∈ Pi N s B 1, ct N Y t + ct N Y t := by exact_mod_cast h2
-    have h6 := shape H N Y t
-    have h7 := h.1
-    rw [np_UP]
-    have h8 : ct N Y t ≤ 1 := by omega
-    generalize ∑ Y ∈ Pi N s B 1, ct N Y t = x at *
-    rcases (by omega : ct N Y t = 0 ∨ ct N Y t = 1) with h9 | h9
-    · rw [h9]; exact Nat.zero_le _
-    · rw [h9, show x = 2 by omega]
+    exact one_large H N hZ e2 e3 hs0 hY
 
 /-- The value `-2n`: the block has only singles, and no triple leaves it except to two points of `Z`. -/
 lemma tight {B : Finset N.P} (hB : B ∈ big N) (hv : valE N w n Z s B ≤ -(2 * n)) :
@@ -408,9 +438,11 @@ lemma tight {B : Finset N.P} (hB : B ∈ big N) (hv : valE N w n Z s B ≤ -(2 *
   have z3' : (Pi N s B 3).card = 0 := by exact_mod_cast z3
   exact ⟨z2', z3', hs0, hO, hA, hT⟩
 
-lemma last {B : Finset N.P} (z2' : (Pi N s B 2).card = 0) (z3' : (Pi N s B 3).card = 0) (hs0 : N.π s ∉ B)
+omit H in
+lemma last (E : SysE τ s w n ν Z) {B : Finset N.P} (z2' : (Pi N s B 2).card = 0) (z3' : (Pi N s B 3).card = 0) (hs0 : N.π s ∉ B)
     (hO : oo N w Z s B = 0) (hA : ta N w Z s B = 0) (hT : ∑ Y ∈ P4 N s B, tt N w B Y = 0)
     (hBb : Fintype.card V < 2 * (A2 N s B).card) : False := by
+  have H := E.toSysB
   have hAA : A2 N s B = UP N (Pi N s B 1) := by
     rw [A2, card_eq_zero.1 (by rw [card_U23, z2', z3'] : (U23 N s B).card = 0), union_empty]
   set A := UP N (Pi N s B 1) with hAdef
@@ -419,7 +451,7 @@ lemma last {B : Finset N.P} (z2' : (Pi N s B 2).card = 0) (z3' : (Pi N s B 3).ca
   -- the complement
   have hz : Z ⊆ Aᶜ := fun z hz => mem_compl.2 fun h => disjoint_left.1 dA h hz
   have hcc := card_add_card_compl A
-  have h6 := H.ex Aᶜ (⟨s, hz H.mem⟩) (by omega)
+  have h6 := E.ex Aᶜ (⟨s, hz H.mem⟩) (by omega)
   have h7 : μ w (fun t => np τ Aᶜ t * np τ Aᶜᶜ t) ≤ μ w (fun t => nZ τ Z t * (nZ τ Z t - 1)) +
       4 * (oo N w Z s B + ta N w Z s B + ∑ Y ∈ P4 N s B, tt N w B Y) := by
     rw [sum_eq H N hZ, show (4 : ℚ) = ((4 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_add]
@@ -460,28 +492,16 @@ end
 
 /-- **If sets of points expand, there is no normal form of a failure**, so the forest exists. -/
 theorem no_normal (H : SysE τ s w n ν Z) (N : Normal τ 4 Z.card) (hZ : ∀ z ∈ Z, N.π z = N.π s) : False := by
-  have M := main H N hZ rfl rfl
+  have M := main H.toSysB N hZ rfl rfl
   have hn := H.hn
   -- two bad blocks do not fit
   have two : ∀ B ∈ big N, ∀ C ∈ big N, B ≠ C → Fintype.card V < 2 * (A2 N s B).card →
       Fintype.card V < 2 * (A2 N s C).card → False := by
     intro B hB C hC hne h1 h2
-    have h3 := N.inter B (mem_filter.1 hB).1 C (mem_filter.1 hC).1 hne
-    have h4 : (A2 N s B ∩ A2 N s C).card ≤ 3 := by
-      have hsub : A2 N s B ∩ A2 N s C ⊆ UP N ((B ∩ C).filter fun Y => sz N Y ≤ 3) := by
-        intro x hx
-        simp only [A2, U23, mem_inter, mem_union, mem_UP, mem_Pi] at hx
-        rw [mem_UP, mem_filter, mem_inter]
-        have := hx.1; have := hx.2
-        refine ⟨⟨by tauto, by tauto⟩, by omega⟩
-      refine (card_le_card hsub).trans ?_
-      rw [card_UP]
-      refine (sum_le_card_nsmul _ _ 3 fun Y hY => (mem_filter.1 hY).2).trans ?_
-      have := (card_filter_le (B ∩ C) fun Y => sz N Y ≤ 3).trans h3
-      rw [smul_eq_mul]; omega
+    have h4 := inter_A2 (s := s) N hB hC hne
     have h5 := card_union_add_card_inter (A2 N s B) (A2 N s C)
     have h6 : (A2 N s B ∪ A2 N s C).card + Z.card ≤ Fintype.card V := by
-      rw [← card_union_of_disjoint (disjoint_union_left.2 ⟨dA2 H N hZ B, dA2 H N hZ C⟩)]
+      rw [← card_union_of_disjoint (disjoint_union_left.2 ⟨dA2 H.toSysB N hZ B, dA2 H.toSysB N hZ C⟩)]
       exact card_le_univ _
     have h7 := H.two
     obtain ⟨x, hx⟩ := H.even
@@ -494,7 +514,7 @@ theorem no_normal (H : SysE τ s w n ν Z) (N : Normal τ 4 Z.card) (hZ : ∀ z 
     linarith
   have hbig : ∀ B ∈ big N, valE N w n Z s B < 0 → Fintype.card V < 2 * (A2 N s B).card := fun B hB h => by
     by_contra h'
-    exact absurd (small H N hZ hB (by omega)) (by linarith)
+    exact absurd (small N hZ H hB (by omega)) (by linarith)
   have hBb := hbig B hB hneg
   have hrest : 0 ≤ ∑ C ∈ (big N).erase B, valE N w n Z s C := sum_nonneg fun C hC => by
     by_contra h
@@ -502,7 +522,7 @@ theorem no_normal (H : SysE τ s w n ν Z) (N : Normal τ 4 Z.card) (hZ : ∀ z 
     exact two B hB C (mem_of_mem_erase hC) (ne_of_mem_erase hC).symm hBb (hbig C (mem_of_mem_erase hC) h)
   rw [← add_sum_erase _ _ hB] at M
   have hv : valE N w n Z s B ≤ -(2 * n) := by linarith
-  obtain ⟨z2, z3, hs0, hO, hA, hT⟩ := tight H N hZ hB hv
-  exact last H N hZ z2 z3 hs0 hO hA hT hBb
+  obtain ⟨z2, z3, hs0, hO, hA, hT⟩ := tight H.toSysB N hZ hB hv
+  exact last N hZ H z2 z3 hs0 hO hA hT hBb
 
 end LargeOdd

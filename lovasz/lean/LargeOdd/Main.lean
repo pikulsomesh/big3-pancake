@@ -162,7 +162,7 @@ lemma omega_le {m : ℕ} (hm : 36 ≤ m) (h2 : Odd m) : 12 * (m.primeFactors.car
     rw [← prod_union (disjoint_sdiff_inter s {3, 5}), sdiff_union_inter]
   have e2 := card_sdiff_add_card_inter s {3, 5}
   have e3 : 7 ^ (s \ {3, 5}).card ≤ ∏ p ∈ s \ {3, 5}, p := by
-    rw [← prod_const]; exact prod_le_prod' h7
+    rw [← prod_const]; exact prod_le_prod (fun _ _ => Nat.zero_le _) h7
   have e4 : 15 * 7 ^ s.card ≤ 49 * ∏ p ∈ s, p := by
     have hsub : s ∩ {3, 5} ∈ ({3, 5} : Finset ℕ).powerset := mem_powerset.2 inter_subset_right
     have hall : ∀ t ∈ ({3, 5} : Finset ℕ).powerset, 15 * 7 ^ t.card ≤ 49 * ∏ p ∈ t, p := by decide
