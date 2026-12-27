@@ -502,6 +502,10 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `CoreLoop/` proves [`../CORE_LOOPS.md`](../CORE_LOOPS.md), apart from its computed section. Nothing published is assumed. The main statements are `CoreLoop.hamilton_of_forest`, `hamilton_of_forest_two` and `hamilton_of_core_walk`. See [its page](CoreLoop/README.md).
 
+## Exploding one point
+
+`Explode/` proves [`../EXPLODE.md`](../EXPLODE.md): a Hamilton cycle when |bc| is even and large and ⟨b, c⟩ ∩ a⟨b, c⟩a contains only powers of bc. Nothing published is assumed. The main statements are `Explode.hamilton_cycle_of_rotations` and `hamilton_cycle_of_free_even`. See [its page](Explode/README.md).
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
