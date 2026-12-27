@@ -54,6 +54,6 @@ In Lean, `Data` collects the hypotheses on the walk. The condition on the gcd is
 - Of the other 11, ten are covered by the theorem in [HEXAGON_WORDS.md](HEXAGON_WORDS.md): the eight of kind (B), (576, 24, 24, 4) and (576, 24, 24, 12).
 - The last one, of order 3600 with |bc| = |ac| = 30, has an explicit Hamilton cycle that takes the hexagons one after another: section 4 of HEXAGON_WORDS.md. This is a computed fact about one group, not a theorem about a family.
 
-So each of the 118 groups is covered by a theorem or by an explicit cycle.
+So each of the 118 groups is covered by a theorem or by an explicit cycle. For 107 of them the theorem is Theorem 1 here, and that its forest exists was found by a rank computation, not proved in general.
 
 These groups come from random searches. This is not a classification.
