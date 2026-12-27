@@ -48,6 +48,7 @@ Z0 = units of triples with exactly one point in S; p = units with exactly two.
  So for eta=eta'=1 case (i) is only a question of parity.
 
 **Theorem 1' .** If lb is even and at least 4, Theorem 1 holds for db >= 8 instead of db >= 40. *Proof.* The same, with FACE_ALL.md, Theorem A, in R. QED
+ If lb is odd and at least 5, it holds for db >= 12. *Proof.* The same, with `forest_all` of [lean/FaceAny](lean/FaceAny/README.md) in R, which allows odd sets when the number of points is odd. QED
 
 ## 3. A criterion for sets of any size (PROVED)
 **Theorem 3.** Let n >= 20, S any set of points, |S| = v mod 2, such that
