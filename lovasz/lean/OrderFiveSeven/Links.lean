@@ -207,7 +207,7 @@ lemma ev_midW (s : Bool) (i x : ℕ) : ev a b c (midW s i x) = (bif s then a els
 
 /-- the points of the arcs that the tags allow -/
 lemma off_mid (X : Odd3 χ a b c) {P : List (List ℕ)} {tg : ℕ → Bool → Bool → List ℕ} (hP : TagsOk l m P tg) {Hs : List ℕ}
-    (hH : ∀ r, Holds P a b c r → r ∈ Hs) {s : Bool} {i x : ℕ} (hi : i < 2 * m) (hx0 : x ≠ 0) (hx : x < (l + 1) / 2)
+    (hH : ∀ r, (∃ x u v, r + 2 ∈ tg x u v) → Holds P a b c r → r ∈ Hs) {s : Bool} {i x : ℕ} (hi : i < 2 * m) (hx0 : x ≠ 0) (hx : x < (l + 1) / 2)
     (h : okPt m tg Hs s i x = true) : ((ev a b c (midW s i x) : G) : G ⧸ 𝔻) ∉ Z := by
   have I := O.I
   have key : ∀ e < 2 * m, ∀ v, ∀ n : ℤ, ev a b c (placeW x s v i e) ≠ turn a b c ^ n := by
@@ -220,7 +220,11 @@ lemma off_mid (X : Odd3 χ a b c) {P : List (List ℕ)} {tg : ℕ → Bool → B
     rcases h2 with ⟨h2, -⟩ | ⟨r, h2, h4⟩
     · rw [h2] at h3; exact absurd h3.1 (by decide)
     · have h5 : (Hs.any fun r' => Nat.beq ((tg x s v).getD (pos m x i e) 0) (r' + 2)) = true :=
-        List.any_eq_true.2 ⟨r, hH r h4, by rw [h2]; exact Nat.beq_refl _⟩
+        List.any_eq_true.2 ⟨r, hH r ⟨x, s, v, by
+          rw [← h2, List.getD_eq_getElem?_getD]
+          cases h3 : (tg x s v)[pos m x i e]? with
+          | none => rw [List.getD_eq_getElem?_getD, h3] at h2; simp at h2
+          | some t => exact List.mem_of_getElem? h3⟩ h4, by rw [h2]; exact Nat.beq_refl _⟩
       rw [h5] at h3; exact absurd h3.2 (by decide)
   refine offZ H O fun e he n => ⟨fun h1 => key e he false n ?_, fun h1 => key e he true n ?_⟩
   · rw [← h1]; simp [placeW, midW, ev_append, aif, mul_assoc]
@@ -351,7 +355,7 @@ lemma acl : (a * c) ^ l = 1 := by rw [← O.hl]; exact pow_orderOf_eq_one _
 
 section
 variable (X : Odd3 χ a b c) {P : List (List ℕ)} {tg : ℕ → Bool → Bool → List ℕ} (hP : TagsOk l m P tg) {Hs : List ℕ}
-    (hH : ∀ r, Holds P a b c r → r ∈ Hs) {Ls : List LinkD}
+    (hH : ∀ r, (∃ x u v, r + 2 ∈ tg x u v) → Holds P a b c r → r ∈ Hs) {Ls : List LinkD}
 include X hP hH
 
 /-- the steps along `⟨a, c⟩`-cosets and in one hexagon -/
@@ -593,7 +597,7 @@ lemma ex_of_out {g : G} (hg : (g : G ⧸ 𝔻) ∈ Z) (hr : ¬ LoopX.Ring a b c 
 
 /-- **The points outside the loop are connected**, if the list of steps passes the check. -/
 theorem connected [Finite G] (X : Odd3 χ a b c) {P : List (List ℕ)} {tg : ℕ → Bool → Bool → List ℕ} (hP : TagsOk l m P tg) {Hs : List ℕ}
-    (hH : ∀ r, Holds P a b c r → r ∈ Hs) {Ls : List LinkD} {Q : List (List ℕ)} (hQ : ∀ w ∈ Q, ev a b c w ∈ T0)
+    (hH : ∀ r, (∃ x u v, r + 2 ∈ tg x u v) → Holds P a b c r → r ∈ Hs) {Ls : List LinkD} {Q : List (List ℕ)} (hQ : ∀ w ∈ Q, ev a b c w ∈ T0)
     (hL : ∀ L ∈ Ls, ∃ E cs, L.ok l m Q E cs = true) {line : Bool} {S1 S2 : List Stp} (hS : stepsOk l m tg Hs Ls line S1 S2 = true)
     {p : G ⧸ 𝔻} (hp : p ∉ Z) : HardCase.Rel a b 𝔻 Z (ex a b c (line, 2)) p := by
   simp only [stepsOk, Bool.and_eq_true] at hS
