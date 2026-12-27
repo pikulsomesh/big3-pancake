@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Large tables for the words of the loop that are left over. Usage: python3 power.py BIN OUT, as groups.py.
-Writes OUT/Data/Power{A,B,C,D}.lean and OUT/Checked/Power{A,B,C,D}.lean. The words are those of Power.lean."""
+"""Large tables for the words of the loop that are left over. Usage: python3 power.py BIN OUT [files], as groups.py.
+Writes OUT/Data/Power{A..F}.lean and OUT/Checked/Power{A..F}.lean, or only the given ones of these. The words are those of Power.lean."""
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 BIN, OUT = sys.argv[1:3]; H = os.path.dirname(os.path.abspath(__file__))
@@ -36,17 +36,24 @@ for r in (12, 13):
           (f'fourth{r}', 'd', rel1(r), f'rel1 {r}', z(r) * 2, f'zW {r} ++ zW {r}'),
           (f'second{r}', 'd', rel2(r), f'rel2 {r}', z(r), f'zW {r}'),
           (f'last{r}', 'd', rel3(r), f'rel3 {r}', None, None)]
+# the outside stays connected if W3 is a power of t
+E, F = [], []
+W3 = 'invRel (places.getD 14 [])'
+for i, q in enumerate(('abcacbcbcbcacabcbc' + PL[14], 'abcbcacbcbcbacbcbcacbacbcbcbcbabcb' + t)): E.append((f'q{i+1}', 'e', inv2(PL[14]), W3, q, f'q{i+1}W'))
+for i, (l, w) in enumerate(((E, 'abcbcacbcbcba'), (F, 'abcbcacbcbcbacbcbca'))):
+    for e in range(10): l.append((f'far{i}_{e}', 'd', inv2(PL[14]) + inv2(w + 'bc' * (e // 2) + 'ba'[1 - e % 2]), f'relW {i} {e}', None, None))
 def gen(j):
     for lim in ('4000', '60000'):
         r = subprocess.run([BIN + '/gen', lim, j[1]], input=' , '.join(j[2]) + (f' > {j[4]}' if j[4] else '') + '\n', capture_output=True, text=True, check=True).stdout.strip()
         if r != 'FAIL': return r
     raise SystemExit(j[0])
-for f, jobs in {'A': A, 'B': powers(10, (-1, 4)), 'C': powers(11, (2, -3)), 'D': D}.items():
+for f, jobs in {'A': A, 'B': powers(10, (-1, 4)), 'C': powers(11, (2, -3)), 'D': D, 'E': E, 'F': F}.items():
+    if sys.argv[3:] and f not in sys.argv[3:]: continue
     with ThreadPoolExecutor(4) as ex: cs = list(ex.map(gen, jobs))
     open(f'{OUT}/Data/Power{f}.lean', 'w').write(subprocess.run(['python3', H + '/big.py', 'words', f'pow{f}'], input='\n'.join(cs) + '\n', capture_output=True, text=True, check=True).stdout)
     out = f'''import OrderFive.Data.Power{f}
 import OrderFive.Power
-{"import OrderFive.Checked.G2" + chr(10) + "import OrderFive.Checked.G5" + chr(10) if f == "A" else "import OrderFive.Checked.G9" + chr(10) if f in "BC" else ""}
+{"import OrderFive.Checked.G2" + chr(10) + "import OrderFive.Checked.G5" + chr(10) if f == "A" else "import OrderFive.Checked.G9" + chr(10) if f in "BC" else "import OrderFive.Far" + chr(10) if f in "EF" else ""}
 /-! Large tables for the words of the loop that are left over. Written by `certificates/make.sh`. -/
 
 set_option maxRecDepth 100000
