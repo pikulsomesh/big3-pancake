@@ -9,6 +9,8 @@ open HardCase OddOrders Sparse Finset
 open NoChainLarge hiding cs
 open Classical
 
+attribute [-instance] QuotientGroup.instDecidableEqQuotientSubgroupOfDecidablePredMem
+
 universe u
 
 variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G} {χ : G →* ℤˣ} {L : ℕ}
