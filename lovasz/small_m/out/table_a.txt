@@ -1,0 +1,8 @@
+m=7: fails for L = [] ; R = 4
+m=8: fails for L = [] ; R = 4
+m=9: fails for L = [] ; R = 4
+m=10: fails for L = [] ; R = 4
+m=11: fails for L = [] ; R = 4
+m=12: fails for L = [] ; R = 4
+m=13: fails for L = [] ; R = 4
+m=14: fails for L = [] ; R = 4
