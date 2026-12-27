@@ -38,6 +38,82 @@ lemma cSum_le (hm : 0 < orderOf (b * c)) (hC : ¬ CondC a b c) :
   rw [cSum, card_eq_sum_ones]
   exact sum_le_sum fun p hp => cp_eq_one hm hC hp
 
+/-- The powers of `bc` that commute with `a (bc)^(m/p) a` are those with exponents divisible by some `i`. -/
+lemma cp_mul_le (hm : 0 < orderOf (b * c)) (p : ℕ) : ∃ i, 0 < i ∧ i ∣ orderOf (b * c) ∧
+    cp a b c p * i ≤ orderOf (b * c) ∧ Commute ((b * c) ^ i) (a * (b * c) ^ (orderOf (b * c) / p) * a) := by
+  set m := orderOf (b * c) with hmd
+  set w := a * (b * c) ^ (m / p) * a with hw
+  have hex : ∃ i, 0 < i ∧ Commute ((b * c) ^ i) w := ⟨m, hm, by rw [hmd, pow_orderOf_eq_one]; exact Commute.one_left _⟩
+  set i := Nat.find hex with hi
+  obtain ⟨h0, h1⟩ : 0 < i ∧ Commute ((b * c) ^ i) w := Nat.find_spec hex
+  have hsub : ∀ x y : ℕ, x ≤ y → Commute ((b * c) ^ x) w → Commute ((b * c) ^ y) w → Commute ((b * c) ^ (y - x)) w := by
+    intro x y hxy hx hy
+    rw [pow_sub _ hxy]
+    exact hy.mul_left hx.inv_left
+  have hmin : ∀ x, x < i → Commute ((b * c) ^ x) w → x = 0 := fun x hx h => by
+    by_contra h'
+    exact Nat.find_min hex hx ⟨Nat.pos_of_ne_zero h', h⟩
+  have hd : i ∣ m := by
+    refine Nat.dvd_of_mod_eq_zero (hmin _ (Nat.mod_lt _ h0) ?_)
+    have h2 := hsub (i * (m / i)) m (Nat.mul_div_le _ _) (by rw [pow_mul]; exact h1.pow_left _)
+      (by rw [hmd, pow_orderOf_eq_one]; exact Commute.one_left _)
+    have h3 := Nat.div_add_mod m i
+    rwa [show m - i * (m / i) = m % i by omega] at h2
+  refine ⟨i, h0, hd, ?_, h1⟩
+  have hc : cp a b c p ≤ (range (m / i)).card := by
+    refine card_le_card_of_injOn (fun x => x / i) (fun x hx => ?_) fun x hx y hy h => ?_
+    · exact mem_coe.2 (mem_range.2 (Nat.div_lt_div_of_lt_of_dvd hd (mem_range.1 (mem_filter.1 (mem_coe.1 hx)).1)))
+    · have hx := (mem_filter.1 (mem_coe.1 hx)).2
+      have hy := (mem_filter.1 (mem_coe.1 hy)).2
+      have h : x / i = y / i := h
+      have h2 := Nat.div_add_mod x i
+      have h3 := Nat.div_add_mod y i
+      have h4 := Nat.mod_lt x h0
+      have h5 := Nat.mod_lt y h0
+      rw [h] at h2
+      rcases le_total x y with h6 | h6
+      · have := hmin _ (by omega) (hsub x y h6 hx hy); omega
+      · have := hmin _ (by omega) (hsub y x h6 hy hx); omega
+  rw [card_range] at hc
+  exact (Nat.mul_le_mul_right _ hc).trans (Nat.div_mul_le_self _ _)
+
+/-- **Lemma C** of `LARGE_ODD.md`: if `m > 12(ω + 1)` and more than `m/12 - 1` is the sum of the `c_p`, then
+(C) holds with a small exponent `i ≤ mω/(m/12 - 1)`. -/
+theorem condC_of_cSum (hm : 12 * ((orderOf (b * c)).primeFactors.card + 1) < orderOf (b * c))
+    (h : orderOf (b * c) < 12 * (1 + cSum a b c)) :
+    ∃ p ∈ (orderOf (b * c)).primeFactors, ∃ i, 0 < i ∧ i < orderOf (b * c) ∧
+      i * (orderOf (b * c) - 12) ≤ 12 * (orderOf (b * c) * (orderOf (b * c)).primeFactors.card) ∧
+      Commute ((b * c) ^ i) (a * (b * c) ^ (orderOf (b * c) / p) * a) := by
+  set m := orderOf (b * c) with hmd
+  set ω := m.primeFactors.card with hω
+  obtain ⟨p, hp, h1⟩ : ∃ p ∈ m.primeFactors, m - 12 < 12 * (ω * cp a b c p) := by
+    by_contra hcon
+    push Not at hcon
+    have h2 : ω * (12 * cSum a b c) ≤ ω * (m - 12) := by
+      calc _ = ∑ p ∈ m.primeFactors, 12 * (ω * cp a b c p) := by
+            rw [cSum, ← hmd, mul_sum, mul_sum]; exact sum_congr rfl fun p _ => by ring
+        _ ≤ m.primeFactors.card • (m - 12) := sum_le_card_nsmul _ _ _ hcon
+        _ = _ := by rw [smul_eq_mul]
+    have hω0 : 0 < ω := by
+      rcases Nat.eq_zero_or_pos ω with h0 | h0
+      · exfalso
+        have : cSum a b c = 0 := by rw [cSum, ← hmd, card_eq_zero.1 h0, sum_empty]
+        omega
+      · exact h0
+    have := Nat.le_of_mul_le_mul_left h2 hω0
+    omega
+  obtain ⟨i, h0, hd, h2, h3⟩ := cp_mul_le (a := a) (b := b) (c := c) (by omega) p
+  refine ⟨p, hp, i, h0, ?_, ?_, h3⟩
+  · have h4 : 1 < cp a b c p := by
+      by_contra h4
+      have : ω * cp a b c p ≤ ω * 1 := Nat.mul_le_mul_left _ (by omega)
+      omega
+    have h5 : 2 * i ≤ cp a b c p * i := Nat.mul_le_mul_right _ h4
+    omega
+  · calc i * (m - 12) ≤ i * (12 * (ω * cp a b c p)) := Nat.mul_le_mul_left _ h1.le
+      _ = 12 * (cp a b c p * i * ω) := by ring
+      _ ≤ 12 * (m * ω) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ h2)
+
 lemma inv3 {f : G} (x : G) (hf : f * f = 1) : (f * x * f)⁻¹ = f * x⁻¹ * f := by
   rw [mul_inv_rev, mul_inv_rev, inv_eq_of_mul_eq_one_left hf, mul_assoc]
 
