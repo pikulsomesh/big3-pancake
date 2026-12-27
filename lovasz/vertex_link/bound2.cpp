@@ -1,4 +1,4 @@
-// exact integer check that inequalities (A)-(G) of NOTES exclude h>=alpha+2.  usage: bound2 mode lo hi ; mode 1 no twins, 2 twin pairs
+// exact integer check that inequalities (A)-(G) of VERTEX_LINK.md exclude h>=alpha+2.  usage: bound2 mode lo hi ; mode 1 no twins, 2 twin pairs
 // prints for each m the largest d such that all (J1,J) with J1<=d' work, J:=d' for every d'<=d  (J = upper bound for nonadjacent non-twin pairs), and check of J=floor(m/5)
 #include <bits/stdc++.h>
 using namespace std; typedef long long ll; typedef __int128 LL;

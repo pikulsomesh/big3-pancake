@@ -1,4 +1,4 @@
-# central extensions G in Q x Dih_n (n odd, prime to mbar): Theorem C of NOTES, followed literally, final cycle walked.
+# central extensions G in Q x Dih_n (n odd, prime to mbar): Theorem C of VERTEX_LINK.md, followed literally, final cycle walked.
 import sys, random
 from math import gcd
 random.seed(1); P=2**31-1
