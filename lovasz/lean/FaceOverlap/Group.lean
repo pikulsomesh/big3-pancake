@@ -96,19 +96,18 @@ lemma zeta_cast (h1 : ∀ p ∉ Z, 2 * zeta a Z p + 8 ≤ (nbrs a D).ncard) (p :
   linarith
 
 /-- **No normal form** under (H1), (H2), (H3), if `Z` is merged to one point or to equal points. -/
-lemma no_normal3 {V : Type u} [Fintype V] {ρ : G → V} (M : Merge Z ρ) (hd : 40 ≤ (nbrs a D).ncard)
-    (h1 : ∀ p ∉ Z, 2 * zeta a Z p + 8 ≤ (nbrs a D).ncard)
+lemma no_normal3 {V : Type u} [Fintype V] {ρ : G → V} (M : Merge Z ρ) {m : ℚ}
+    (hd : 40 ≤ (nbrs a D).ncard) (hm0 : 0 ≤ m) (hm : m ≤ (nbrs a D).ncard / 2 - 4)
+    (h1 : ∀ p ∉ Z, (zeta a Z p : ℚ) ≤ m)
     (h2 : ∀ W : Finset (G ⧸ D), Disjoint W Z → (nbrs a D).ncard ≤ 3 * W.card →
       (nbrs a D).ncard ≤ 3 * (W ∪ Z)ᶜ.card →
       11 * (nbrs a D).ncard * unit a D ≤ 10 * meets a b D W (W ∪ Z)ᶜ)
     (h3 : ∃ g, Kept a b D Z g ∧ ∃ q ∈ tri a b D g, q ∈ Z)
     (hP : (new Z ρ).card = 1 ∨
-      Equal (trip a b D Z ρ) (1 / unit a D) ((nbrs a D).ncard / 2) ((nbrs a D).ncard / 2 - 4) (new Z ρ))
+      Equal (trip a b D Z ρ) (1 / unit a D) ((nbrs a D).ncard / 2) m (new Z ρ))
     (N : Normal (trip a b D Z ρ)) : False := by
-  have hdq : (40 : ℚ) ≤ (nbrs a D).ncard := by exact_mod_cast hd
   have cut := strong_cut H M h2
-  refine no_normal (toSys H M (m := (nbrs a D).ncard / 2 - 4) hd (by linarith)
-    le_rfl (zeta_cast h1) (fun W hW k1 k2 => (cut W hW k1 k2).trans ?_) h3) hP cut N
+  refine no_normal (toSys H M hd hm0 hm h1 (fun W hW k1 k2 => (cut W hW k1 k2).trans ?_) h3) hP cut N
   refine K_mono ?_ subset_rfl (compl_subset_compl.2 subset_union_left)
   have : (0 : ℚ) < unit a D := by exact_mod_cast unit_pos (a := a) (D := D)
   positivity
@@ -129,7 +128,9 @@ theorem theorem3 (hd : 40 ≤ (nbrs a D).ncard) (hv : Even (Nat.card (G ⧸ D) +
     ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧ 2 * S.card + Z.card = Nat.card (G ⧸ D) := by
   have hZ := Z_nonempty h3
   have M := merge_proj (D := D) hZ
-  refine forest_one H hZ hv fun N => no_normal3 H M hd h1 h2 h3 (Or.inl ?_) N
+  have hdq : (40 : ℚ) ≤ (nbrs a D).ncard := by exact_mod_cast hd
+  refine forest_one H hZ hv fun N => no_normal3 H M (m := (nbrs a D).ncard / 2 - 4) hd (by linarith)
+    le_rfl (zeta_cast h1) h2 h3 (Or.inl ?_) N
   rw [new_proj hZ, card_singleton]
 
 /-! ### The weak cut condition -/

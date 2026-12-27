@@ -116,7 +116,7 @@ theorem hamilton_cycle_of_forest {G : Type u} [Group G] [Fintype G] [DecidableEq
     obtain ⟨i, j, h⟩ := hrefl
     exact cycle_of_reflection ha hb hc hab hac hbc hgen h3 h
   subst hk
-  have R : Face.Rep a b c u := ⟨I, hu, hrefl, hcop⟩
+  have R : Face.Rep a b c u := ⟨⟨I, hu, hrefl⟩, hcop⟩
   have HX : Hex a b (Subgroup.closure {b, c}) :=
     ⟨I.a2, I.b2, braid_of_pow I h3, Subgroup.subset_closure (by simp)⟩
   set D := Subgroup.closure ({b, c} : Set G) with hD
