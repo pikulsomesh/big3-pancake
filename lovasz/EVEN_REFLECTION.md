@@ -39,5 +39,4 @@ PGL(2, p), p ≤ 31, |K₀| = 1, 23 cases with |bc| from 8 to 16, five of them w
 
 ## 3. What is left for m′ very large
 
-- r ≡ c or bcb modulo K₀ (n = 1 or m′ − 1), |K₀| even or odd. Then no free place exists on the short interval. [EVEN_LARGE.md](EVEN_LARGE.md), section 4, settles r ≡ bcb completely and r ≡ c except when a certain divisor g of |K₀| is above m′/32 − 5.
-- Other r: J above about (m′/10¹⁹)^(1/3) if n or m′ − n is below 10⁹ J, unless Theorem 2 of [EVEN_LARGE.md](EVEN_LARGE.md) applies. For |K₀| odd see also [ODD_OVERLAP.md](ODD_OVERLAP.md), Theorem 4, and [OVERLAP_LARGE.md](OVERLAP_LARGE.md), Theorem 4.
+[EVEN_CASES.md](EVEN_CASES.md) settles r ≡ c and bcb modulo K₀ and replaces m′ ≥ 10¹⁹ J³ in Theorem 1 by m′ ≥ 32·10¹² (J + 1). Its section 7 lists what is left.
