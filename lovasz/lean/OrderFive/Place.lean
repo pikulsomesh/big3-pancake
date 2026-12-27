@@ -38,10 +38,10 @@ def tpow (neg : Bool) (k : ℕ) : List ℕ := (List.replicate k (bif neg then [2
 def cs (g : List Bool) : List ℕ := g.flatMap fun x => bif x then [2] else [0, 1, 0]
 
 /-- the two relations that hold if `w` is a power of `t` -/
-def inv2 (w : List ℕ) : List (List ℕ) := [2 :: (w ++ 2 :: w), 0 :: 1 :: 0 :: (w ++ 0 :: 1 :: 0 :: w)]
+def invRel (w : List ℕ) : List (List ℕ) := [2 :: (w ++ 2 :: w), 0 :: 1 :: 0 :: (w ++ 0 :: 1 :: 0 :: w)]
 
 def Kind.ok (m : ℕ) (w : List ℕ) : Kind → Bool
-  | .ex C => bad 5 5 C.t && check (base 5 5 ++ inv2 w) (target C.t) C
+  | .ex C => bad 5 5 C.t && check (base 5 5 ++ invRel w) (target C.t) C
   | .pw s k C => check (base 5 5) (w ++ tpow s k) C
   | .rp r g s C => Nat.blt r m && check (base 5 5) (w ++ (cs g ++ ((bif s then (places.getD r []).reverse else places.getD r []) ++ (cs g).reverse))) C
   | .odd => Nat.beq (Nat.mod w.length 2) 1
@@ -79,10 +79,10 @@ lemma ss_t (I : TheoremD.Invs a b c) (n : ℤ) : (a * b * a) * turn a b c ^ n * 
   calc _ = (a * b * a) * turn a b c ^ n * (a * b * a)⁻¹ := by rw [is]
     _ = _ := by rw [← conj_zpow, h, inv_zpow, zpow_neg]
 
-lemma inv2_spec (I : TheoremD.Invs a b c) {w : List ℕ} {n : ℤ} (h : ev a b c w = turn a b c ^ n) :
-    ∀ v ∈ inv2 w, ev a b c v = 1 := by
+lemma invRel_spec (I : TheoremD.Invs a b c) {w : List ℕ} {n : ℤ} (h : ev a b c w = turn a b c ^ n) :
+    ∀ v ∈ invRel w, ev a b c v = 1 := by
   intro v hv
-  simp only [inv2, List.mem_cons, List.not_mem_nil, or_false] at hv
+  simp only [invRel, List.mem_cons, List.not_mem_nil, or_false] at hv
   rcases hv with rfl | rfl
   · simp only [ev_cons, ev_append, let2, h]
     rw [← mul_assoc, ← mul_assoc, cc_t I, zpow_neg, inv_mul_cancel]
@@ -164,7 +164,7 @@ theorem kinds_spec {W : Type} [Group W] {x y z : W} (hx : x * x = 1) (hy : y * y
       rcases List.mem_cons.1 hw with rfl | hw
       · obtain ⟨h, -⟩ := h
         cases k with
-        | ex C => exact (excluded O (inv2_spec I h1) h).elim
+        | ex C => exact (excluded O (invRel_spec I h1) h).elim
         | pw s k C =>
           left
           have h2 := check_spec hx hy hz hW (show check (base 5 5) (w ++ tpow s k) C = true from h)
