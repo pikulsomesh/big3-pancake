@@ -1,8 +1,10 @@
 import Explicit.Commute
 import HardCase.LoopSides
 
-/-! From the group `Δ` to a finite quotient `G` in which every relation with at most `l + 8` letters
-`a` already holds in `Δ`: the loop `(abac)ᵏ` of `G` is placed as in the tiling. -/
+/-! From the group `Δ` to a finite quotient `G` in which every relation with at most `R ≥ 4` letters
+`a` already holds in `Δ`, and in which no new power of `t = abac` appears in a certain finite set:
+the loop `(abac)ᵏ` of `G` is placed as in the tiling. For `R = l + 8` the second condition follows from
+the first (`pow_of_pow`). -/
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
@@ -104,22 +106,45 @@ lemma loop_inj {z z' d : W} {i j : ℤ} (hz : OnLoop cs z i) (hz' : OnLoop cs z'
 
 variable {G : Type u} [Group G] {a b c : G} {χ : G →* ℤˣ}
 
-/-- `G` is a quotient of `Δ` without extra relations with at most `l + 8` letters `a`. -/
-structure Sh (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (χ : G →* ℤˣ) (π : W →* G) :
+/-- **Lemma 17′.** -/
+lemma pow_of_pow {cs : CoxeterSystem (triM l m hl hm) W} {π : W →* G} (L : Loop a b c χ)
+    (πa : π (cs.simple 0) = a) (πb : π (cs.simple 1) = b) (πc : π (cs.simple 2) = c)
+    (inj : ∀ g, Few cs (l + 8) g → π g = 1 → g = 1) {g : W} {s : ℕ} (hg : Few cs s g)
+    (hs : 2 * s + 4 ≤ l + 8) {n : ℤ} (h : π g = turn a b c ^ n) : ∃ k : ℤ, g = tau cs ^ k := by
+  have πτ : π (tau cs) = turn a b c := by simp [tau, turn, πa, πb, πc]
+  have hχ : ∀ i, (χ.comp π) (cs.simple i) = -1 := by
+    intro i; fin_cases i
+    · exact (congrArg χ πa).trans L.xa
+    · exact (congrArg χ πb).trans L.xb
+    · exact (congrArg χ πc).trans L.xc
+  refine commute_tau cs (χ.comp π) hχ ?_ ?_
+  · change χ (π g) = 1
+    rw [h, map_zpow, L.toPar.xt, one_zpow]
+  · refine mul_inv_eq_one.1 (inj _ (((hg.mul Few.tau).mul (Few.tau.mul hg).inv).mono (by omega)) ?_)
+    rw [map_mul, map_inv, mul_inv_eq_one, map_mul, map_mul, πτ, h, ← zpow_add_one, ← zpow_one_add, add_comm]
+
+/-- `G` is a quotient of `Δ` without extra relations with at most `R` letters `a`, and an element
+`u d x (u' d')⁻¹`, with `u, u'` in `{1, a}`, `d, d'` in `⟨b, c⟩`, and `x` in `⟨a, b⟩` or `⟨a, c⟩`, is a
+power of `t` in `G` only if it is a power of `τ` in `Δ`. -/
+structure Sh (cs : CoxeterSystem (triM l m hl hm) W) (a b c : G) (χ : G →* ℤˣ) (π : W →* G) (R : ℕ) :
     Prop where
   L : Loop a b c χ
   πa : π (cs.simple 0) = a
   πb : π (cs.simple 1) = b
   πc : π (cs.simple 2) = c
-  inj : ∀ g, Few cs (l + 8) g → π g = 1 → g = 1
+  hR : 4 ≤ R
+  inj : ∀ g, Few cs R g → π g = 1 → g = 1
+  pw : ∀ u u' d d' x : W, ∀ n : ℤ, (u = 1 ∨ u = cs.simple 0) → (u' = 1 ∨ u' = cs.simple 0) → d ∈ D cs → d' ∈ D cs →
+    (x ∈ T cs ∨ x ∈ F cs) → π (u * d * x * (u' * d')⁻¹) = turn a b c ^ n →
+      ∃ k : ℤ, u * d * x * (u' * d')⁻¹ = tau cs ^ k
 
 namespace Sh
-variable {cs} {π : W →* G} (S : Sh cs a b c χ π)
+variable {cs} {π : W →* G} {R : ℕ} (S : Sh cs a b c χ π R)
 include S
 
 lemma πτ : π (tau cs) = turn a b c := by simp [tau, turn, S.πa, S.πb, S.πc]
 
-lemma inj' {g h : W} {n k : ℕ} (hg : Few cs n g) (hh : Few cs k h) (hn : n + k ≤ l + 8)
+lemma inj' {g h : W} {n k : ℕ} (hg : Few cs n g) (hh : Few cs k h) (hn : n + k ≤ R)
     (e : π g = π h) : g = h := by
   have := S.inj (g * h⁻¹) ((hg.mul hh.inv).mono hn) (by rw [map_mul, map_inv, e, mul_inv_cancel])
   exact mul_inv_eq_one.1 this
@@ -144,20 +169,6 @@ lemma mapT {d : W} (hd : d ∈ T cs) : π d ∈ Subgroup.closure {a, b} := by
   have : Subgroup.closure {a, b} = (T cs).map π := by
     rw [T, MonoidHom.map_closure, Set.image_pair, S.πa, S.πb]
   rw [this]; exact Subgroup.mem_map_of_mem _ hd
-
-/-- **Lemma 17′.** -/
-lemma pow_of_pow {g : W} {s : ℕ} (hg : Few cs s g) (hs : 2 * s + 4 ≤ l + 8) {n : ℤ}
-    (h : π g = turn a b c ^ n) : ∃ k : ℤ, g = tau cs ^ k := by
-  have hχ : ∀ i, (χ.comp π) (cs.simple i) = -1 := by
-    intro i; fin_cases i
-    · exact (congrArg χ S.πa).trans S.L.xa
-    · exact (congrArg χ S.πb).trans S.L.xb
-    · exact (congrArg χ S.πc).trans S.L.xc
-  refine commute_tau cs (χ.comp π) hχ ?_ ?_
-  · change χ (π g) = 1
-    rw [h, map_zpow, S.L.toPar.xt, one_zpow]
-  · refine S.inj' (hg.mul Few.tau) (Few.tau.mul hg) (by omega) ?_
-    rw [map_mul, map_mul, S.πτ, h, ← zpow_add_one, ← zpow_one_add, add_comm]
 
 /-- the elements of the points of the loop -/
 lemma mem_loop [Finite G] {g : G} : (g : G ⧸ Subgroup.closure {b, c}) ∈ loopPoints a b c (Subgroup.closure {b, c}) ↔
@@ -194,17 +205,15 @@ lemma lpow {u : W} (hu : u = 1 ∨ u = s0) (k : ℤ) : Lp cs (tau cs ^ k * u) :=
   exacts [⟨k, Or.inl (mul_one _)⟩, ⟨k, Or.inr rfl⟩]
 
 /-- Two points of the loop joined by a short word: the same holds in `Δ`. -/
-lemma up_word {u u' d d' x : W} {n n' : ℤ} {s : ℕ} (hu : u = 1 ∨ u = s0) (hu' : u' = 1 ∨ u' = s0)
-    (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hx : Few cs s x) (hs : 2 * s ≤ l)
+lemma up_word {u u' d d' x : W} {n n' : ℤ} (hu : u = 1 ∨ u = s0) (hu' : u' = 1 ∨ u' = s0)
+    (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hx : x ∈ T cs ∨ x ∈ F cs)
     (h : turn a b c ^ n * π (u * d) * π x = turn a b c ^ n' * π (u' * d')) :
     ∃ k : ℤ, u * d * x = tau cs ^ k * u' * d' ∧ turn a b c ^ (n + k) = turn a b c ^ n' := by
-  have f : Few cs (s + 2) (u * d * x * (u' * d')⁻¹) :=
-    ((((S.fewU hu).mul (Few.ofD hd)).mul hx).mul ((S.fewU hu').mul (Few.ofD hd')).inv).mono (by omega)
   have e : π (u * d * x * (u' * d')⁻¹) = turn a b c ^ (n' - n) := by
     rw [map_mul, map_inv, map_mul π (u * d) x, mul_inv_eq_iff_eq_mul, sub_eq_neg_add, zpow_add, mul_assoc, ← h,
       zpow_neg]
     group
-  obtain ⟨k, hk⟩ := S.pow_of_pow f (by omega) e
+  obtain ⟨k, hk⟩ := S.pw u u' d d' x _ hu hu' hd hd' hx e
   refine ⟨k, ?_, ?_⟩
   · rw [mul_assoc (tau cs ^ k), ← hk]; group
   · rw [zpow_add, ← S.πτ, ← map_zpow π _ k, ← hk, e, S.πτ, ← zpow_add]; congr 1; ring
@@ -245,7 +254,7 @@ theorem hring [Finite G] : ∀ g, (∃ p ∈ tri a b (Subgroup.closure {b, c}) g
   obtain ⟨y, hy, rfl, rfl⟩ := S.flags hp hq hpq
   obtain ⟨n, u, hu, d, hd, e1⟩ := S.mem_loop.1 h1
   obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h2
-  obtain ⟨k, k1, -⟩ := S.up_word hu hu' hd hd' Few.s0' (by omega) (by rw [← e1, S.πa, e2])
+  obtain ⟨k, k1, -⟩ := S.up_word hu hu' hd hd' (Or.inl (aT cs)) (by rw [← e1, S.πa, e2])
   obtain ⟨j, hj⟩ := loop_triple cs hu (S.lpow hu' k) hd hd' k1
   have h3 := S.mapT hj
   obtain ⟨i, hi⟩ := S.pow_nat (n + j)
@@ -260,21 +269,21 @@ theorem loopF [Finite G] : LoopF a b c (Subgroup.closure {b, c}) where
     obtain ⟨x, hx', rfl⟩ := S.liftF hx
     obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h
     obtain ⟨k, k1, -⟩ := S.up_word (u := 1) (d := 1) (n := i) (Or.inl rfl) hu' (one_mem _) hd'
-      (Few.ofF hx') (by omega) (by rw [← e2]; simp)
+      (Or.inr hx') (by rw [← e2]; simp)
     have := loop_F cs (S.lpow hu' k) hd' hx' (by simpa using k1)
     rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [S.πa, S.πc]
   edge i x hx h := by
     obtain ⟨x, hx', rfl⟩ := S.liftF hx
     obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h
     obtain ⟨k, k1, -⟩ := S.up_word (u := 1) (d := s1) (n := i) (Or.inl rfl) hu' (bD cs) hd'
-      (Few.ofF hx') (by omega) (by rw [← e2]; simp [S.πb])
+      (Or.inr hx') (by rw [← e2]; simp [S.πb])
     have := loop_bF cs (S.lpow hu' k) hd' hx' (by simpa using k1)
     rcases this with rfl | rfl | rfl | rfl <;> simp [S.πa, S.πc]
   other g h1 h2 x hx h3 h4 := by
     obtain ⟨x, hx', rfl⟩ := S.liftF hx
     obtain ⟨n, u, hu, d, hd, e1⟩ := S.mem_loop.1 h3
     obtain ⟨n', u', hu', d', hd', e2⟩ := S.mem_loop.1 h4
-    obtain ⟨k, k1, -⟩ := S.up_word hu hu' hd hd' (Few.ofF hx') (by omega) (by rw [← e1, e2])
+    obtain ⟨k, k1, -⟩ := S.up_word hu hu' hd hd' (Or.inr hx') (by rw [← e1, e2])
     rcases loop_face cs hu (S.lpow hu' k) hd hd' hx' k1 with (rfl | rfl) | ⟨j, hj⟩ | ⟨j, hj⟩
     · left; simp
     · right; exact S.πc
@@ -299,7 +308,7 @@ lemma pt_inj [Finite G] : Function.Injective (Loop.pt a b c (Subgroup.closure {b
     · exact Or.inl ⟨k, by simp, by simp⟩
     · exact Or.inr ⟨k, by simp, by simp⟩
   obtain ⟨k, k1, k2⟩ := S.up_word (n := (i : ℕ)) (n' := (j : ℕ)) (x := 1) (d' := 1) (hs s) (hs s') hd (one_mem _)
-    Few.one (by omega) (by
+    (Or.inl (one_mem _)) (by
       rw [map_one, mul_one, mul_one, map_mul, hd', hp, hp, zpow_natCast, zpow_natCast]; group)
   have h1 := loop_inj cs (hon s 0) (hon s' k) hd (by simpa using k1)
   have h2 : k = 0 ∧ s = s' := by cases s <;> cases s' <;> simp at h1 ⊢ <;> omega
@@ -318,6 +327,7 @@ lemma hk [Finite G] : 3 ≤ orderOf (turn a b c) := by
   by_contra h
   have h0 := orderOf_pos (turn a b c)
   set k := orderOf (turn a b c) with hk
+  have hR := S.hR
   have h1 := S.inj (tau cs ^ k) ((Few.tau.pow k).mono (by omega)) (by
     rw [map_pow, S.πτ, hk, pow_orderOf_eq_one])
   have := loop_inj cs (z := 1) (z' := tau cs ^ (k : ℤ)) (d := 1) (lp1 cs) (Or.inl ⟨k, rfl, rfl⟩) (one_mem _) (by
@@ -330,6 +340,7 @@ lemma nb_inj {d d' : G} (hd : d ∈ Subgroup.closure {b, c}) (hd' : d' ∈ Subgr
   obtain ⟨x, hx, rfl⟩ := S.liftD hd
   obtain ⟨y, hy, rfl⟩ := S.liftD hd'
   obtain ⟨z, hz, hz'⟩ := S.liftD (QuotientGroup.eq.1 h)
+  have hR := S.hR
   have e : s0 * (x⁻¹ * y) * s0 = z := by
     refine S.inj' (n := 2) ((Few.s0'.mul ((Few.ofD hx).inv.mul (Few.ofD hy))).mul Few.s0') (Few.ofD hz) (by omega) ?_
     rw [hz', map_mul, map_mul, S.πa, map_mul, map_inv, mul_inv_rev, S.L.toPar.ia]; group

@@ -467,56 +467,53 @@ lemma fix_aD {d : W} (hd : d ∈ D cs) (h : a * d * a ∈ D cs) : d = 1 := by
   rw [show a * d * a = 1 * (a * d * a) by simp, ht_mul_D cs 1 h, ht_one] at h2
   nlinarith [kap_pos hl hm]
 
-/-- **No two short ways to a point at distance 2**, except around a face. -/
-theorem two_steps {d d' δ δ' : W} (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hδ : δ ∈ D cs) (hδ' : δ' ∈ D cs)
-    (h2 : 2 ≤ val cs δ) (h : (d * a * δ * a)⁻¹ * (d' * a * δ' * a) ∈ D cs) : d' = d ∧ δ' = δ := by
+/-- Two ways with two steps to the same point: the two angles cannot both be large. -/
+lemma steps_le {d d' δ δ' : W} (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hδ : δ ∈ D cs) (hδ' : δ' ∈ D cs)
+    (h0 : 0 ≤ val cs δ) (h : (d * a * δ * a)⁻¹ * (d' * a * δ' * a) ∈ D cs) :
+    (1 + 2 * kap l m * val cs δ) * (1 + 2 * kap l m * val cs (d⁻¹ * d')) ≤ (1 + 2 * kap l m) ^ 2 := by
   have hk := kap_pos hl hm
   have hw : d⁻¹ * d' ∈ D cs := mul_mem (inv_mem hd) hd'
-  have key : d⁻¹ * d' = 1 := by
-    by_contra h1
-    have v1 := val_ge cs hw h1
-    set w := d⁻¹ * d' with hwdef
-    set u := ρ cs (a * δ * a) (q l m) with hu
-    have hu' : u = ρ cs (w * a * δ' * a) (q l m) := by
-      have : w * a * δ' * a = a * δ * a * ((d * a * δ * a)⁻¹ * (d' * a * δ' * a)) := by
-        rw [hwdef]; simp only [mul_inv_rev]; group
-      rw [this, ρ_mul cs (a * δ * a), D_fix cs h]
-    have hq : BB hl hm (q l m) (q l m) = -kap l m := by rw [Bq]; simp [q]
-    -- a neighbour
-    have nb : ∀ x ∈ D cs, BB hl hm (q l m) (ρ cs (x * a) (q l m)) = -kap l m * (1 + 2 * kap l m) := by
-      intro x hx
-      rw [Bq, ρ_mul, D0 cs hx, aq]; simp [q, e]
-    have g1 : BB hl hm u (ρ cs a (q l m)) = -kap l m * (1 + 2 * kap l m) := by
-      rw [hu, BB, ρ_mul, ρ_mul, B_ρ, ← ρ_mul, B_symm]; exact nb δ hδ
-    have g2 : BB hl hm u (ρ cs (w * a) (q l m)) = -kap l m * (1 + 2 * kap l m) := by
-      rw [hu', BB, show w * a * δ' * a = (w * a) * (δ' * a) by group, ρ_mul cs (w * a), B_ρ, B_symm]
-      exact nb δ' hδ'
-    have g3 : BB hl hm (q l m) (ρ cs a (q l m)) = -kap l m * (1 + 2 * kap l m) := by
-      have := nb 1 (one_mem _); rwa [one_mul] at this
-    have g4 := nb w hw
-    have g5 : BB hl hm (q l m) u = -kap l m * (1 + 4 * kap l m * val cs δ) := by
-      rw [← ht_ada cs δ hδ, Bq]; rfl
-    have g6 : BB hl hm (ρ cs a (q l m)) (ρ cs (w * a) (q l m)) = -kap l m * (1 + 4 * kap l m * val cs w) := by
-      rw [← ht_ada cs w hw, BB, B_ρ_left, ← ρ_mul, cs.inv_simple, ← mul_assoc,
-        show B _ _ _ = _ from Bq _]; rfl
-    have uu : BB hl hm u u = -kap l m := by rw [hu, BB, B_ρ]; exact hq
-    have pp : ∀ x, BB hl hm (ρ cs x (q l m)) (ρ cs x (q l m)) = -kap l m := fun x => by
-      rw [BB, B_ρ]; exact hq
-    have p1 := pp a
-    have p2 := pp (w * a)
-    have cs' := rev_cs (hl := hl) (hm := hm) (X := q l m + u) (Y := ρ cs a (q l m) + ρ cs (w * a) (q l m))
-    simp only [BB] at *
-    simp only [B_add, B_add', hq, uu, p1, p2, g1, g2, g3, g4, g5, g6, B_symm u (q l m),
-      B_symm (ρ cs (w * a) (q l m)) (ρ cs a (q l m))] at cs'
-    have := cs' (by nlinarith [mul_pos hk hk])
-    have hk2 := mul_pos hk hk
-    have : (1 + 2 * kap l m * val cs δ) * (1 + 2 * kap l m * val cs w) ≤ (1 + 2 * kap l m) ^ 2 := by
-      refine le_of_mul_le_mul_left ?_ (show 0 < 4 * (kap l m * kap l m) by positivity)
-      nlinarith
-    have t1 : 1 + 4 * kap l m ≤ 1 + 2 * kap l m * val cs δ := by nlinarith
-    have t2 : 1 + kap l m ≤ 1 + 2 * kap l m * val cs w := by nlinarith
-    have := mul_le_mul t1 t2 (by positivity) (by linarith)
-    nlinarith
+  set w := d⁻¹ * d' with hwdef
+  set u := ρ cs (a * δ * a) (q l m) with hu
+  have hu' : u = ρ cs (w * a * δ' * a) (q l m) := by
+    have : w * a * δ' * a = a * δ * a * ((d * a * δ * a)⁻¹ * (d' * a * δ' * a)) := by
+      rw [hwdef]; simp only [mul_inv_rev]; group
+    rw [this, ρ_mul cs (a * δ * a), D_fix cs h]
+  have hq : BB hl hm (q l m) (q l m) = -kap l m := by rw [Bq]; simp [q]
+  -- a neighbour
+  have nb : ∀ x ∈ D cs, BB hl hm (q l m) (ρ cs (x * a) (q l m)) = -kap l m * (1 + 2 * kap l m) := by
+    intro x hx
+    rw [Bq, ρ_mul, D0 cs hx, aq]; simp [q, e]
+  have g1 : BB hl hm u (ρ cs a (q l m)) = -kap l m * (1 + 2 * kap l m) := by
+    rw [hu, BB, ρ_mul, ρ_mul, B_ρ, ← ρ_mul, B_symm]; exact nb δ hδ
+  have g2 : BB hl hm u (ρ cs (w * a) (q l m)) = -kap l m * (1 + 2 * kap l m) := by
+    rw [hu', BB, show w * a * δ' * a = (w * a) * (δ' * a) by group, ρ_mul cs (w * a), B_ρ, B_symm]
+    exact nb δ' hδ'
+  have g3 : BB hl hm (q l m) (ρ cs a (q l m)) = -kap l m * (1 + 2 * kap l m) := by
+    have := nb 1 (one_mem _); rwa [one_mul] at this
+  have g4 := nb w hw
+  have g5 : BB hl hm (q l m) u = -kap l m * (1 + 4 * kap l m * val cs δ) := by
+    rw [← ht_ada cs δ hδ, Bq]; rfl
+  have g6 : BB hl hm (ρ cs a (q l m)) (ρ cs (w * a) (q l m)) = -kap l m * (1 + 4 * kap l m * val cs w) := by
+    rw [← ht_ada cs w hw, BB, B_ρ_left, ← ρ_mul, cs.inv_simple, ← mul_assoc,
+      show B _ _ _ = _ from Bq _]; rfl
+  have uu : BB hl hm u u = -kap l m := by rw [hu, BB, B_ρ]; exact hq
+  have pp : ∀ x, BB hl hm (ρ cs x (q l m)) (ρ cs x (q l m)) = -kap l m := fun x => by
+    rw [BB, B_ρ]; exact hq
+  have p1 := pp a
+  have p2 := pp (w * a)
+  have cs' := rev_cs (hl := hl) (hm := hm) (X := q l m + u) (Y := ρ cs a (q l m) + ρ cs (w * a) (q l m))
+  simp only [BB] at *
+  simp only [B_add, B_add', hq, uu, p1, p2, g1, g2, g3, g4, g5, g6, B_symm u (q l m),
+    B_symm (ρ cs (w * a) (q l m)) (ρ cs a (q l m))] at cs'
+  have := cs' (by nlinarith [mul_pos hk hk, mul_nonneg (mul_pos hk hk).le h0])
+  have hk2 := mul_pos hk hk
+  refine le_of_mul_le_mul_left ?_ (show 0 < 4 * (kap l m * kap l m) by positivity)
+  nlinarith
+
+/-- two ways with the same first step -/
+lemma steps_tail {d d' δ δ' : W} (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hδ : δ ∈ D cs) (hδ' : δ' ∈ D cs)
+    (h : (d * a * δ * a)⁻¹ * (d' * a * δ' * a) ∈ D cs) (key : d⁻¹ * d' = 1) : d' = d ∧ δ' = δ := by
   have hdd : d' = d := (inv_mul_eq_one.1 key).symm
   refine ⟨hdd, ?_⟩
   subst hdd
@@ -525,5 +522,100 @@ theorem two_steps {d d' δ δ' : W} (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hδ :
     simp only [mul_inv_rev, cs.inv_simple, mul_assoc, inv_mul_cancel_left,
       cs.simple_mul_simple_cancel_left]
   exact (inv_mul_eq_one.1 (fix_aD cs (mul_mem (inv_mem hδ) hδ') this)).symm
+
+/-- **No two short ways to a point at distance 2**, except around a face. -/
+theorem two_steps {d d' δ δ' : W} (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hδ : δ ∈ D cs) (hδ' : δ' ∈ D cs)
+    (h2 : 2 ≤ val cs δ) (h : (d * a * δ * a)⁻¹ * (d' * a * δ' * a) ∈ D cs) : d' = d ∧ δ' = δ := by
+  have hk := kap_pos hl hm
+  have hw : d⁻¹ * d' ∈ D cs := mul_mem (inv_mem hd) hd'
+  have key : d⁻¹ * d' = 1 := by
+    by_contra h1
+    have v1 := val_ge cs hw h1
+    have := steps_le cs hd hd' hδ hδ' (by linarith) h
+    set w := d⁻¹ * d'
+    have t1 : 1 + 4 * kap l m ≤ 1 + 2 * kap l m * val cs δ := by nlinarith
+    have t2 : 1 + kap l m ≤ 1 + 2 * kap l m * val cs w := by nlinarith
+    have := mul_le_mul t1 t2 (by positivity) (by linarith)
+    nlinarith
+  exact steps_tail cs hd hd' hδ hδ' h key
+
+/-- The same with `5 ≤ l`: only the ways around a triple are left out. -/
+theorem two_steps' (h5 : 5 ≤ l) {d d' δ δ' : W} (hd : d ∈ D cs) (hd' : d' ∈ D cs) (hδ : δ ∈ D cs) (hδ' : δ' ∈ D cs)
+    (h1 : δ ≠ 1) (h2 : δ ≠ b) (h : (d * a * δ * a)⁻¹ * (d' * a * δ' * a) ∈ D cs) :
+    d' = d ∧ δ' = δ := by
+  rcases val_cases cs hδ with h' | h' | h' | h'
+  · exact absurd h' h1
+  · exact absurd h' h2
+  swap
+  · exact two_steps cs hd hd' hδ hδ' h' h
+  subst h'
+  have hk := kap_pos hl hm
+  have hL := lam_ge hl
+  have hG := gam_ge hm
+  have hw : d⁻¹ * d' ∈ D cs := mul_mem (inv_mem hd) hd'
+  have h8 : 4 / 5 ≤ lam l := gam_ge h5
+  have vc := val_c cs
+  have vc' : 32 / 25 ≤ val cs c := by rw [vc]; nlinarith
+  refine steps_tail cs hd hd' hδ hδ' h ?_
+  have hle := steps_le cs hd hd' hδ hδ' (by linarith) h
+  have t1 : 1 + 64 / 25 * kap l m ≤ 1 + 2 * kap l m * val cs c := by nlinarith
+  have big : ∀ v : ℝ, 32 / 25 ≤ v → (1 + 2 * kap l m * val cs c) * (1 + 2 * kap l m * v) ≤ (1 + 2 * kap l m) ^ 2 → False := by
+    intro v hv hle
+    have t2 : 1 + 64 / 25 * kap l m ≤ 1 + 2 * kap l m * v := by nlinarith
+    have := mul_le_mul t1 t2 (by positivity) (by linarith)
+    nlinarith
+  rcases val_cases cs hw with h' | h' | h' | h'
+  · exact h'
+  · exfalso
+    -- the heights of the two ends agree, so `δ' = c`
+    have e1 : ht cs (a * c * a) = ht cs (a * δ' * a) := by
+      have e2 : d' * a * δ' * a = d * a * c * a * ((d * a * c * a)⁻¹ * (d' * a * δ' * a)) := by group
+      have e3 : ∀ x ∈ D cs, ∀ y, ht cs (x * a * y * a) = ht cs (a * y * a) := fun x hx y => by
+        rw [show x * a * y * a = x * (a * y * a) by group]; unfold ht; rw [ρ_mul, D0 cs hx]
+      rw [← e3 d hd, ← e3 d' hd', e2, ht_mul_D cs _ h]
+    rw [ht_ada cs c hδ, ht_ada cs δ' hδ'] at e1
+    have e4 : val cs c = val cs δ' := by
+      refine mul_left_cancel₀ (mul_pos (by norm_num : (0 : ℝ) < 4) hk).ne' ?_; linarith
+    have e5 : δ' = c := by
+      rcases val_cases cs hδ' with h'' | h'' | h'' | h''
+      · rw [h'', val_one] at e4; linarith
+      · rw [h'', val_b] at e4; linarith
+      · exact h''
+      · have := lam_lt hl; rw [← e4, vc] at h''; nlinarith
+    rw [e5] at h
+    have e6 : (d * a * c * a)⁻¹ * (d' * a * c * a) = a * c * a * b * a * c * a := by
+      rw [show (d * a * c * a)⁻¹ * (d' * a * c * a) = a⁻¹ * c⁻¹ * a⁻¹ * (d⁻¹ * d') * a * c * a by group, h']
+      simp only [cs.inv_simple]
+    rw [e6] at h
+    have e7 : ht cs (a * c * a * b * a * c * a) = 1 := by
+      have := ht_mul_D cs 1 h; rwa [one_mul, ht_one] at this
+    have m1 := mu_eq (l := l) hm
+    have m2 := nu_eq (l := l) hm
+    have m3 := kap_eq (l := l) hm
+    have e8 : ht cs (a * c * a * b * a * c * a) = 1 + 32 * kap l m * (lam l ^ 2 + gam m * lam l) ^ 2 := by
+      set s := lam l ^ 2 + gam m * lam l with hs
+      set k := kap l m
+      have stA : ∀ x y z : ℝ, ρ cs a ![1 + k * x, mu l m + k * y, nu l m + k * z] =
+          ![1 + k * (-x + y + 2 * lam l * z + 2), mu l m + k * y, nu l m + k * z] := fun x y z => by
+        rw [ρa]; ext i; fin_cases i <;> simp
+        linear_combination (-2) * m3
+      have stB : ∀ x y z : ℝ, ρ cs b ![1 + k * x, mu l m + k * y, nu l m + k * z] =
+          ![1 + k * x, mu l m + k * (-y + x + 2 * gam m * z), nu l m + k * z] := fun x y z => by
+        rw [ρb]; ext i; fin_cases i <;> simp
+        linear_combination (-2) * m1
+      have stC : ∀ x y z : ℝ, ρ cs c ![1 + k * x, mu l m + k * y, nu l m + k * z] =
+          ![1 + k * x, mu l m + k * y, nu l m + k * (-z + 2 * lam l * x + 2 * gam m * y)] := fun x y z => by
+        rw [ρc]; ext i; fin_cases i <;> simp
+        linear_combination (-2) * m2
+      have a0 : q l m = ![1 + k * 0, mu l m + k * 0, nu l m + k * 0] := by ext i; fin_cases i <;> simp [q]
+      unfold ht
+      simp only [ρ_mul]
+      rw [a0, stA, stC, stA, stB, stA, stC, stA]
+      simp only [Matrix.cons_val_zero, hs]; ring
+    have s1 : 1 ≤ lam l ^ 2 + gam m * lam l := by nlinarith
+    rw [e8] at e7
+    nlinarith [mul_pos hk (show (0 : ℝ) < (lam l ^ 2 + gam m * lam l) ^ 2 by positivity)]
+  · exfalso; rw [h'] at hle; exact big _ vc' hle
+  · exfalso; exact big _ (by linarith) hle
 
 end Tiling

@@ -3,14 +3,14 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.Data.Set.Card
 
 /-!
-# The 4/3 upper bound of Qin, Sun and Wang: statements to be proved
+# The 4/3 upper bound of Qin, Sun and Wang: the statements
 
-THIS FILE PROVES NO BOUND. It fixes the definitions and splits the proof of the theorem of Qin, Sun and
-Wang (arXiv 2612.29200) into three parts that can be proved separately:
+This file proves no bound. It fixes the definitions and splits the proof of the theorem of Qin, Sun and
+Wang (arXiv 2612.29200) into three parts, which are proved in other files; `FourThirdsProof.lean` puts them together:
 
-* `Batching` is their Proposition 9 (Section 6);
-* `Joining` is their Lemma 3 (Section 5), to be derived from `Batching`;
-* `FourThirds` is their Theorem 1, to be derived from `Joining` (Sections 3 and 4).
+* `Batching` is their Proposition 9 (Section 6), proved in `BatchingProof.lean`;
+* `Joining` is their Lemma 3 (Section 5), proved in `JoiningProof.lean`;
+* `FourThirds` is their Theorem 1, derived from `Joining` in `PlanMain.lean` (Sections 3 and 4).
 
 These are definitions of propositions, not theorems and not axioms.
 
