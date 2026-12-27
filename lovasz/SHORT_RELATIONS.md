@@ -77,7 +77,7 @@ If q does not divide i, some power of Tⁱ is T². So the loop has 8 different p
 
 *The families are not empty at large degree.* For family 2 take U = (⟨u⟩ ∗ ⟨v⟩) ⋊ ⟨t, c⟩ with T⁴ = 1. There (bc)⁴ is a commutator of u^{±1} and v^{±1}, so bc has infinite order. U is virtually free, so its finitely generated subgroups can be separated by finite quotients, and these reach every degree. This remark is not in Lean.
 
-**All other degrees (by hand and computer, not in Lean).** [SIX_POINTS.md](SIX_POINTS.md) uses a loop through six points instead of eight. It settles family 2 completely: every such G has a Hamilton cycle. That page has not been checked by a second session.
+**All other degrees (by hand and computer, not in Lean).** [SIX_POINTS.md](SIX_POINTS.md) uses a loop through six points instead of eight. It settles family 2 completely: every such G has a Hamilton cycle. A second session checked that page; one step was repaired.
 
 ## 5. Family 3, open
 
