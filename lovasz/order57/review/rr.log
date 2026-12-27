@@ -1,0 +1,16 @@
+FIN finite T4:abcbcabcbcbcbcabcbcabcbcbcbc true 24360
+FIN finite W:abcbcbcbabcbcbca true 48720
+FIN finite W:abcbcbcbacabcbcbca true 48720
+EXC excluded WW:bcbacabcbc&abcbcbcacbcbca ac 2
+FAIL excluded TT:abcbcbabcbcbabcbcb&abcbcbcbabcbcbcbabcbcbcbabcbcbcb
+FAIL excluded TT:abcbabcbabcbabcb&abcbcbcabcbcbcbcabcbcbcabcbcbcbc
+EXC excluded TT:abcbabcbcbcbabcbabcbcbcb&abcbcbabcbcbcbcbcbabcbcbabcbcbcbcbcb ac 2
+EXC excluded TT:abcbabcbcbcbcbabcbabcbcbcbcb&abcbcbabcbcbcbcbcbabcbcbabcbcbcbcbcb ac 2
+EXC excluded TT:abcbcabcbcabcbcabcbc&abcbcbcabcbcbcbcabcbcbcabcbcbcbc ac 2
+EXC excluded TT:abcbcabcbcbabcbcbcbcbcabcbcbcbcbcb&abcbcbcbabcbcbcbabcbcbcbabcbcbcb ac 2
+EXC excluded TT:abcbcabcbcbcbcbcabcbcabcbcbcbcbc&abcbcbcabcbcbcbcabcbcbcabcbcbcbc ac 2
+FIN finite X:abcbcacbca~bcbcacabcbcb true 24360
+EXC excluded LP:bcbcbacabcbcbc:bcbcabcbcbcba:bcbcbcbcb ac 2
+EXC excluded LP:bcbcbcbacacbcbcb:bcbcbcabcbcabcbcbcbcbcbcba:bcb ac 2
+EXC excluded LP:bcbacacabcbc & 2:bcbacacabcbc:bcbabcabcbcba:bcbcbc ac 2
+FAIL excluded TT:abcbcbabcbcbabcbcb&abcbcbcbabcbcbcbabcbcbcbabcbcbcb

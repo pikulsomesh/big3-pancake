@@ -1,0 +1,14 @@
+l=5 m=7: P has 648 elements, 229 orbits, the orbits of the list W are disjoint and fill P: True
+   bcbcbacabcbcbc: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbcbcbacacbcbcb: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   abcbacabca: coincidences [('L', 'yy')]; 22 l-gon links, 2 other links: all arcs in one component
+   abcbcbacabcbca: coincidences [('L', 'yy')]; 22 l-gon links, 2 other links: all arcs in one component
+   abcbcbacacabcbca: coincidences [('L', 'yy')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbacacabcbc & 2:bcbacacabcbc: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbacacabcbc & 2:abcbacacacabca: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+   bcbacabcbc & 2:bcbacabcbc: coincidences [('L', 'xx')]; 22 l-gon links, 2 other links: all arcs in one component
+l=7 m=5: P has 466 elements, 160 orbits, the orbits of the list W are disjoint and fill P: True
+   abcbacabca: coincidences [('L', 'yy')]; 14 l-gon links, 2 other links: all arcs in one component
+   abcbcbacabcbca: coincidences [('L', 'yy')]; 14 l-gon links, 1 other links: all arcs in one component
+   abcbcbacacabcbca: coincidences [('L', 'yy')]; 14 l-gon links, 1 other links: all arcs in one component
+ALL OK

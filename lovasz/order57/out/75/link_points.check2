@@ -1,0 +1,11 @@
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcba	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbaba	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabc	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabcba	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabcbc	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabcbcba	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabcbcbc	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabcbcbcba	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabcbcbcbc	excluded
+abcbacabca: abcabcbcbcbcba D in Z, abcabcbcbcbcbabcbcbcbcba	excluded
+# excl: 10

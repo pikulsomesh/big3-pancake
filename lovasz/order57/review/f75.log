@@ -1,0 +1,13 @@
+Syntax warning: Unbound global variable in f75.g:28
+ f:=SmallerDegreePermutationRepresentation(K:cheap); S:=List(g,x->Image(f,x)); KK:=Group(S); cnt:=0;
+                                                                        ^
+Syntax warning: Unbound global variable in f75.g:30
+  h:=NaturalHomomorphismByNormalSubgroup(KK,N); q:=List(S,x->Image(h,x)); Q:=Group(q); if qual(q,Size(Q))=true then
+                                                                   ^
+Syntax warning: Unbound global variable in f75.g:31
+   rr:=RegularActionHomomorphism(Q); AddSet(C,canon(Q,List(q,x->Image(rr,x)))); cnt:=cnt+1; fi; fi; od;
+                                                                      ^^
+H 322560 deg 7680 qualifying quotients 2 | T4:abcbcbabcbcbcbcbabcbcbabcbcbcbcb
+H 5040 deg 120 qualifying quotients 1 | T4:abcbcbabcbcbcbabcbcbabcbcbcb & T4:abcbabcbcbcbcbabcbabcbcbcbcb
+groups 2 qualifying marked groups 3 orders [ [ 5040, 2 ], [ 322560, 1 ] ]
+cycles 3 ok 3 same set of marked groups true
