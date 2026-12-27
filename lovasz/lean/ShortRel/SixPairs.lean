@@ -1,5 +1,5 @@
 import ShortRel.Six
-import ShortRel.Few
+import FaceSmall.Group
 
 /-! Triples and pairs of points on the walk through six points: the two inner triples save three pairs
 (`lovasz/SIX_POINTS.md`, section 4). -/

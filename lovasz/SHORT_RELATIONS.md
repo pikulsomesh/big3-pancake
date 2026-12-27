@@ -1,6 +1,6 @@
 # Groups with (ab)³ = 1 and a very short extra relation
 
-**Status.** Written by an AI session, 26 December 2026. Theorems 1 to 3 are checked in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived the table, the twins argument, Lemma E and Theorems 1 to 3 and found no gap; it did not rerun the computer tests. It later checked the case of odd order in Theorem 3 in the same way. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
+**Status.** Written by an AI session, 26 and 27 December 2026. Theorems 1 to 3 are proved in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived the table, the twins argument, Lemma E and Theorems 1 and 2 and found no gap; it did not rerun the computer tests. It also checked an earlier proof of Theorem 3. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
 
 ## 1. The question
 
@@ -56,7 +56,7 @@ The *degree* below is the number of points next to a given point in the quotient
 
 **Theorem 2 (family 1).** *Let t invert v, that is, (abac)² commutes with ab. Then X has a Hamilton cycle.*
 
-**Theorem 3 (family 2).** *Let t commute with v. Then (abac)⁴ commutes with ab. X has a Hamilton cycle if G/⟨(abac)⁴⟩ has degree at least 30, or if bc has odd order there and the degree is at least 13.*
+**Theorem 3 (family 2).** *Let t commute with v. Then (abac)⁴ commutes with ab, and X has a Hamilton cycle.*
 
 **Lemma E.** *Let q be even and let T^q commute with ab. If G has an even number of points, so has G/⟨T^q⟩.*
 
@@ -66,18 +66,9 @@ The *degree* below is the number of points next to a given point in the quotient
 
 *Family 1, q = 2.* Both t and s invert u, so T² commutes with u. In G/Z we have T² = 1, which is the setting of Theorem D. The loop has 4 different points, and the proof of Theorem D gives the forest for every degree.
 
-*Family 2, q = 4.* Here t inverts u and s commutes with it. So T² inverts u, and T⁴ commutes with u. In G/Z, T² commutes with t and c, and it exchanges a and b.
-
-- T² ∉ ⟨b, c⟩: otherwise a = T²bT⁻² is there too.
-- aT²a ∉ ⟨b, c⟩: we have aT²a = abT², which conjugates c to abcba. So otherwise abcba ∈ ⟨b, c⟩, and T² = b·(abcba)·b·c as well.
-
-If q does not divide i, some power of Tⁱ is T². So the loop has 8 different points. For degree ≥ 30 the forest exists by Theorem 1 of [FACE_SMALL.md](FACE_SMALL.md): 8 points have at most 28 pairs, so at most 28 < d − 1 units of triples have exactly two points among them.
-
-*Family 2, odd order.* In G/Z, s = ctc commutes with a and b, because it commutes with u and with t. Conjugating "s commutes with b" by c and then by b shows that r = bcbcb commutes with a. If bc has odd order, c lies in ⟨b, r⟩. So a, b, r are as in [SHORT_PROOF.md](SHORT_PROOF.md), with the same points and triples. That proof carries over to the set Z₀ of the 8 loop points, if the following replaces its last count: for a set K ⊇ Z₀ of points and h disjoint nonempty sets C outside K, each with all its neighbours in C ∪ K, we need h ≤ |K| − 7. For h ≤ 1 this is clear. For h ≥ 2 the set K separates two points, so |K| ≥ d ≥ 13, because the connectivity of the neighbour graph is d (it is transitive on arcs). SHORT_PROOF.md gives 2h < |K|, and this is enough. ∎
+*Family 2, q = 4.* Here t inverts u and s commutes with it. So T² inverts u, and T⁴ commutes with u. The loop Tᵏ = 1 has eight points in G/Z, and the forest for them is known only for large degree. [SIX_POINTS.md](SIX_POINTS.md) uses the loop (cabaca)² = 1 of G/Z instead. It has six points, and the forest exists for every degree. ∎
 
 *The families are not empty at large degree.* For family 2 take U = (⟨u⟩ ∗ ⟨v⟩) ⋊ ⟨t, c⟩ with T⁴ = 1. There (bc)⁴ is a commutator of u^{±1} and v^{±1}, so bc has infinite order. U is virtually free, so its finitely generated subgroups can be separated by finite quotients, and these reach every degree. This remark is not in Lean.
-
-**All other degrees (by hand and computer, not in Lean).** [SIX_POINTS.md](SIX_POINTS.md) uses a loop through six points instead of eight. It settles family 2 completely: every such G has a Hamilton cycle. A second session checked that page; one step was repaired.
 
 ## 5. Family 3, open
 

@@ -1,5 +1,5 @@
 import ShortRel.Many
-import ShortRel.Odd
+import ShortRel.Main
 
 /-! The words of `lovasz/SIX_POINTS.md`, sections 1 to 3: the walk `(cabaca)²` passes six different points. -/
 
@@ -10,8 +10,19 @@ open TheoremD hiding Good Good.const Good.connected
 
 universe u
 
-
 variable {H : Type u} [Group H] {a b c : H}
+
+/-- If `c(aba)c` commutes with `b`, then `bcbcb` commutes with `a`. -/
+lemma comm_r (I : Invs a b c) (braid : a * b * a = b * a * b)
+    (h : c * (a * b * a) * c * b = b * (c * (a * b * a) * c)) :
+    b * c * b * c * b * a = a * (b * c * b * c * b) := by
+  have aa : ∀ x, a * (a * x) = x := fun x => by rw [← mul_assoc, I.a2, one_mul]
+  have bb : ∀ x, b * (b * x) = x := fun x => by rw [← mul_assoc, I.b2, one_mul]
+  have cc : ∀ x, c * (c * x) = x := fun x => by rw [← mul_assoc, I.c2, one_mul]
+  rw [braid] at h
+  have h1 := congrArg (fun x => b * c * x * (c * b)) h
+  simp only [mul_assoc, bb, cc, I.b2, mul_one] at h1 ⊢
+  exact h1.symm
 
 /-- The letters `c, b, c, c, b, c` of the walk. -/
 def six (b c : H) (k : ℕ) : H := if k = 1 ∨ k = 4 then b else c

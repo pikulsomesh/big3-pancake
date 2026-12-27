@@ -1,5 +1,4 @@
-import ShortRel.SixLarge
-import ShortRel.Odd
+import ShortRel.SixPairs
 
 /-! The rotations that fix two neighbours. They form a normal subgroup without effect on the points; we
 divide by it (`lovasz/SIX_POINTS.md`, section 2). -/

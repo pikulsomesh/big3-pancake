@@ -1,4 +1,4 @@
-import ShortRel.SixOdd
+import ShortRel.SixRots
 
 /-! The six points of the walk, and the reduction of the forest to groups where `(bc)ᵈ = 1`, `d` the number
 of neighbours of a point (`lovasz/SIX_POINTS.md`, sections 2 and 4). -/

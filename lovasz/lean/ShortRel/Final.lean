@@ -1,4 +1,3 @@
-import ShortRel.Odd
 import ShortRel.SixSmall
 
 /-! The two families of `lovasz/SHORT_RELATIONS.md`: `aba` inverts `c(ab)c`, or commutes with it. -/
