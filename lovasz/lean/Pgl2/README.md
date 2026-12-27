@@ -30,7 +30,7 @@ This folder proves Lemmas 1 to 3, Theorems A to C and Propositions D and E of [`
 8. Proposition D on the page adds that G is then in the family of its section 5. That is Lemma 3, which is a theorem of its own in Lean; Proposition D itself gives only the common eigenvector.
 9. Theorem A on the page says that the maximum is equal to 4. Lean proves "at most 4", which is what is used.
 
-10. Lemma 3. The page takes for granted that b does not fix the common line. If it did, bc would be a translation (a matrix (1 0; * 1)) and a(bc)a = (bc)⁻¹, against D ∩ aDa = 1. The condition m ≥ 3 is not needed.
+10. Lemma 3. The page takes from case 2 of Lemma 2 that b does not fix the common line. Lean proves it directly: if b did, bc would be a translation (a matrix (1 0; * 1)) and a(bc)a = (bc)⁻¹, against D ∩ aDa = 1. The condition m ≥ 3 is not needed.
 11. Theorem C has a shorter proof, see below. It needs no Theorem B, and a computation only for the eight primes p < 67.
 
 ## Theorem C
