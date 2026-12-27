@@ -502,4 +502,4 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## A face that is the set of all neighbours of a point
 
-`VertexLink/` proves Theorems A and B of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`). Nothing published is assumed. Theorems C and D are not in Lean yet. See [its page](VertexLink/README.md).
+`VertexLink/` proves Theorems A, B and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`). Nothing published is assumed. Theorem C is not in Lean yet. See [its page](VertexLink/README.md).
