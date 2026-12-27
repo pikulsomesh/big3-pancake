@@ -1,6 +1,6 @@
 #!/bin/bash
 # Writes OrderFive/Data/*.lean and OrderFive/Checked/*.lean, or the same files in the folder $1.
-# Needs g++ and python3. Takes about 3 minutes on 4 cores.
+# Needs g++ and python3. Takes one to two minutes on 4 cores.
 set -e; H="$(cd "$(dirname "$0")" && pwd)"; O="${1:-$H/..}"; mkdir -p "$O/Data" "$O/Checked"; T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 g++ -O2 -std=c++17 -o "$T/gen" "$H/gen.cpp"
 g++ -O2 -std=c++17 -o "$T/table" "$H/table.cpp"
