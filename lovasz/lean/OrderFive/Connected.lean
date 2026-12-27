@@ -75,7 +75,7 @@ variable [Finite G]
 
 /-- **The points outside the loop are connected.** -/
 theorem connected {Z : Finset (G ⧸ 𝔻)} (H : FlatX a b c χ 𝔻 Z) (X : Odd3 χ a b c) {p : G ⧸ 𝔻} (h : p ∉ Z) :
-    HardCase.Rel a b 𝔻 Z (FlatX.ox a b c 𝔻) p := by
+    HardCase.Rel a b 𝔻 Z (LoopX.ox a b c 𝔻) p := by
   classical
   have I := O.I
   have ia : a⁻¹ = a := inv_eq_of_mul_eq_one_left I.a2
@@ -92,7 +92,7 @@ theorem connected {Z : Finset (G ⧸ 𝔻)} (H : FlatX a b c χ 𝔻 Z) (X : Odd
     refine ⟨D_ne O h0 hi, fun h => h1 (D_inj O hi (by norm_num) (h.trans ?_))⟩
     simp [dw, ev_cons]
   -- exits of `y₀`
-  have nr : ∀ {i}, i < 10 → i ≠ 0 → i ≠ 1 → ¬ FlatX.Ring a b c (a * ev a b c (dw i)) := by
+  have nr : ∀ {i}, i < 10 → i ≠ 0 → i ≠ 1 → ¬ LoopX.Ring a b c (a * ev a b c (dw i)) := by
     intro i hi h0 h1 h
     have := H.ring_y (Subgroup.one_mem _) (dw_mem O i) (by rwa [one_mul])
     exact this.elim (hD hi h0 h1).1 (hD hi h0 h1).2
@@ -103,7 +103,7 @@ theorem connected {Z : Finset (G ⧸ 𝔻)} (H : FlatX a b c χ 𝔻 Z) (X : Odd
     fun hi h0 h1 => H.off (on _) (nr hi h0 h1)
   -- exits of the `xᵢ`
   have fx : ∀ {τ : G}, τ ∈ T0 → ∀ {i}, i < 10 → 2 ≤ i → i ≠ 8 → i ≠ 9 →
-      HardCase.Rel a b 𝔻 Z (FlatX.ox a b c 𝔻) (τ * ev a b c (dw i) * a : G) := by
+      HardCase.Rel a b 𝔻 Z (LoopX.ox a b c 𝔻) (τ * ev a b c (dw i) * a : G) := by
     intro τ hτ i hi h2 h8 h9
     refine H.from_x hl hm hτ (by rw [inv_mul_cancel_left]; exact dw_mem O i) fun h => ?_
     have e9 : ev a b c (dw 9) = c := by
@@ -147,7 +147,7 @@ theorem connected {Z : Finset (G ⧸ 𝔻)} (H : FlatX a b c χ 𝔻 Z) (X : Odd
       rcases hw g (by simp) with rfl | rfl
       exacts [mb, mc]
   -- the exit `bc`
-  have r2 : HardCase.Rel a b 𝔻 Z (FlatX.ox a b c 𝔻) (a * ev a b c (dw 2) * a : G) := by
+  have r2 : HardCase.Rel a b 𝔻 Z (LoopX.ox a b c 𝔻) (a * ev a b c (dw 2) * a : G) := by
     have hq := q1 O hR
     have hτ : ev a b c [0, 1, 2, 0, 2, 1, 2, 1, 2, 1, 2, 0, 2, 0, 1, 2, 1, 2] ∈ T0 := by
       obtain ⟨n, hn⟩ := hp
@@ -160,7 +160,7 @@ theorem connected {Z : Finset (G ⧸ 𝔻)} (H : FlatX a b c χ 𝔻 Z) (X : Odd
     congr 1
     simp [ev_dw, ev_cons, pow_succ, mul_assoc, h5, I.a2]
   -- the exit `bcbc`
-  have r4 : HardCase.Rel a b 𝔻 Z (FlatX.ox a b c 𝔻) (a * ev a b c (dw 4) * a : G) := by
+  have r4 : HardCase.Rel a b 𝔻 Z (LoopX.ox a b c 𝔻) (a * ev a b c (dw 4) * a : G) := by
     have hq := q2 O hR
     rw [q2W, ev_append, ev_tw] at hq
     have hτ := eq_inv_of_mul_eq_one_left hq ▸ inv_mem (Subgroup.mem_zpowers (turn a b c))
@@ -176,12 +176,12 @@ theorem connected {Z : Finset (G ⧸ 𝔻)} (H : FlatX a b c χ 𝔻 Z) (X : Odd
     congr 1
     simp [uW, ev_dw, ev_cons, pow_succ, mul_assoc, I.a2, a2, b2, c2]
   -- the symmetry `aba`
-  have sym : ∀ {i j}, b * ev a b c (dw i) = ev a b c (dw j) → HardCase.Rel a b 𝔻 Z (FlatX.ox a b c 𝔻) (a * ev a b c (dw i) * a : G) →
-      HardCase.Rel a b 𝔻 Z (FlatX.ox a b c 𝔻) (a * ev a b c (dw j) * a : G) := by
+  have sym : ∀ {i j}, b * ev a b c (dw i) = ev a b c (dw j) → HardCase.Rel a b 𝔻 Z (LoopX.ox a b c 𝔻) (a * ev a b c (dw i) * a : G) →
+      HardCase.Rel a b 𝔻 Z (LoopX.ox a b c 𝔻) (a * ev a b c (dw j) * a : G) := by
     intro i j e h
-    have h2 := FlatX.rel_smul_of (x := a * b * a) (fun _ => H.s_mem) h
-    rw [FlatX.ox, HardCase.Pts.smul_mk, HardCase.Pts.smul_mk] at h2
-    have h3 := fx (FlatX.tT (a := a) (b := b) (c := c)) (i := 7) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    have h2 := LoopX.rel_smul_of (x := a * b * a) (fun _ => H.s_mem) h
+    rw [LoopX.ox, HardCase.Pts.smul_mk, HardCase.Pts.smul_mk] at h2
+    have h3 := fx (LoopX.tT (a := a) (b := b) (c := c)) (i := 7) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     have e1 : turn a b c * ev a b c (dw 7) * a = a * b * a * (1 * (b * c) * a) := by
       have := congrArg (b * ·) (h5 (c * a))
       simp only [c2, b2] at this
