@@ -77,10 +77,11 @@ lemma Bp_Z : Disjoint (Bp N s B) Z := UP_Z N hZ (notMem_erase _ _)
 
 include hZ in
 /-- **Blocks with the special part.** If the value is negative, the block has many singles, and
-either it lacks at most `n - F`, or it lacks at most `2 - θ`. In both cases there is a cut bound. -/
-lemma rowS (hB : N.π s ∈ B) (hB' : B ∈ big N)
+either it lacks at most `n - F`, or it lacks at most `2 - θ`. In both cases there is a cut bound. The other parts
+have at most two points together. -/
+lemma rowS_od (hB : N.π s ∈ B) (hB' : B ∈ big N)
     (hv : val N w n Z s B + eta n * ∑ Y ∈ sg N s B, bP N w Z Y < 0) :
-    Lg n (AA N s B) ∧ ∃ E : ℚ, ((od N s B = ∅ ∧ E = FF N w Z s B ∧ E < n ∧ E - n ≤ val N w n Z s B) ∨
+    (UP N (od N s B)).card ≤ 2 ∧ Lg n (AA N s B) ∧ ∃ E : ℚ, ((od N s B = ∅ ∧ E = FF N w Z s B ∧ E < n ∧ E - n ≤ val N w n Z s B) ∨
         (E = n + (2 - eta n) ∧ eta n - 2 ≤ val N w n Z s B)) ∧
       (Lg n (Bp N s B)ᶜ → 8 * n ^ 2 + 6 * n ≤ 9 * (ζ τ w Z (Bp N s B) + 2 * E)) := by
   have hn := H.hn
@@ -127,7 +128,7 @@ lemma rowS (hB : N.π s ∈ B) (hB' : B ∈ big N)
       have := conc (n := n) (b := (sg N s B).card) (p := 3) (α := -1)
         (by exact_mod_cast (by omega : 3 ≤ (sg N s B).card)) (by linarith)
       linarith
-    refine ⟨hL, _, Or.inl ⟨h', rfl, hFn, hF⟩, fun hc => ?_⟩
+    refine ⟨by rw [h', hU]; simp, hL, _, Or.inl ⟨h', rfl, hFn, hF⟩, fun hc => ?_⟩
     rw [Bp_eq, h', hU, union_empty] at hc ⊢
     linarith [cutA hL hc]
   · obtain ⟨Y, hY⟩ := card_eq_one.1 h
@@ -166,7 +167,7 @@ lemma rowS (hB : N.π s ∈ B) (hB' : B ∈ big N)
       push Not at hL
       have hb : (2 : ℚ) ≤ (sg N s B).card := by exact_mod_cast (by omega : 2 ≤ (sg N s B).card)
       nlinarith [mul_nonneg (sub_nonneg.2 hb) (sub_nonneg.2 hL.le)]
-    refine ⟨hL, _, Or.inr ⟨rfl, by linarith⟩, fun hc => ?_⟩
+    refine ⟨by rw [hY, card_UP, sum_singleton, hk], hL, _, Or.inr ⟨rfl, by linarith⟩, fun hc => ?_⟩
     have hBp : Bp N s B = AA N s B ∪ UP N {Y} := by rw [Bp_eq, hY]
     have hLg : ∀ A A' : Finset V, A ⊆ A' → Lg n A → Lg n A' := fun A A' h h' => by
       have : (A.card : ℚ) ≤ A'.card := by exact_mod_cast card_le_card h
@@ -190,6 +191,14 @@ lemma rowS (hB : N.π s ∈ B) (hB' : B ∈ big N)
     linarith
   · have h' : (2 : ℚ) ≤ (od N s B).card := by exact_mod_cast h
     nlinarith
+
+include hZ in
+/-- the same without the bound for the other parts -/
+lemma rowS (hB : N.π s ∈ B) (hB' : B ∈ big N)
+    (hv : val N w n Z s B + eta n * ∑ Y ∈ sg N s B, bP N w Z Y < 0) :
+    Lg n (AA N s B) ∧ ∃ E : ℚ, ((od N s B = ∅ ∧ E = FF N w Z s B ∧ E < n ∧ E - n ≤ val N w n Z s B) ∨
+        (E = n + (2 - eta n) ∧ eta n - 2 ≤ val N w n Z s B)) ∧
+      (Lg n (Bp N s B)ᶜ → 8 * n ^ 2 + 6 * n ≤ 9 * (ζ τ w Z (Bp N s B) + 2 * E)) := (rowS_od H hZ hB hB' hv).2
 
 end
 

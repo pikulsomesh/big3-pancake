@@ -113,8 +113,8 @@ lemma out_card {e o : ℕ} (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π 
 end
 
 section
-variable (H : Sys τ s w n Z) {N : Normal τ 4 Z.card} (hZ : ∀ z ∈ Z, N.π z = N.π s)
-include H hZ
+variable (H : Sys τ s w n Z) {e o : ℕ} {N : Normal τ e o} (hZ : ∀ z ∈ Z, N.π z = N.π s) (hS : Slack N w n Z s 0)
+include H hZ hS
 
 /-- **No block without the special part contains nearly all points.** -/
 lemma no_large {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∉ Q) : 2 * n ≤ 3 * ((RR N Z s Q).card : ℚ) + 3 := by
@@ -141,7 +141,7 @@ lemma no_large {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∉ Q) : 2 * n �
       · exact hx.2 ((mem_UP N).1 h)
       · exact sg_sp (hZ x h ▸ hx.1)
     omega
-  have M := main_out H N hZ {Q} (singleton_subset_iff.2 hQ) fun B hB hne => by
+  have M := main_out H N hZ hS {Q} (singleton_subset_iff.2 hQ) fun B hB hne => by
     rw [mem_singleton] at hne
     have h1 : ((sg N s B).card : ℚ) ≤ (RR N Z s Q).card + 1 := by exact_mod_cast hsm B hB hne
     by_contra hv
@@ -151,7 +151,7 @@ lemma no_large {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∉ Q) : 2 * n �
       rw [Lg, card_AA] at this
       linarith
     · exact absurd (row H hZ hsB hB (Or.inl (by linarith))) (not_le.2 hv)
-  rw [sum_singleton] at M
+  rw [sum_singleton, add_zero] at M
   have P := out_card H N hZ {Q}
   -- the singles outside the block
   have hW : ((Wo N s {Q}).card : ℚ) ≤ (RR N Z s Q).card - (∑ Y ∈ od N s Q, sz N Y : ℕ) := by
@@ -206,8 +206,9 @@ lemma no_large {Q : Finset N.P} (hQ : Q ∈ big N) (hs : N.π s ∉ Q) : 2 * n �
         linarith
     · nlinarith [mul_lt_mul_of_pos_left hu h5]
 
-/-- **There is no normal form.** -/
-theorem no_normal : False := by
+/-- **There is no normal form**, if `n (val + 3)` is at most the weight of the unblocked triples at the special
+part that the count can spare. -/
+theorem no_normal_slack : False := by
   have hn := H.hn
   have e1 := eta_mul H
   have e2 := eta_pos H
@@ -216,12 +217,13 @@ theorem no_normal : False := by
   have e5 : eta n * n = 15 / 4 + eta n := by linarith
   have hpp := pp_le H
   let 𝓡 := (big N).filter fun B => N.π s ∈ B ∧ val N w n Z s B + eta n * ∑ Y ∈ sg N s B, bP N w Z Y < 0
-  have M := main_out H N hZ 𝓡 (filter_subset _ _) fun B hB hne => by
+  have M := main_out H N hZ hS 𝓡 (filter_subset _ _) fun B hB hne => by
     by_contra hv
     push Not at hv
     by_cases hsB : N.π s ∈ B
     · exact hne (mem_filter.2 ⟨hB, hsB, hv⟩)
-    · exact absurd (row H hZ hsB hB (Or.inr (no_large H hZ hB hsB))) (not_le.2 hv)
+    · exact absurd (row H hZ hsB hB (Or.inr (no_large H hZ hS hB hsB))) (not_le.2 hv)
+  rw [add_zero] at M
   have hsO : N.π s ∉ out N s 𝓡 := fun h => (mem_filter.1 h).2.2.1 rfl
   have hWZ : Disjoint (Wo N s 𝓡) Z := UP_Z N hZ hsO
   have P1 : ∑ Y ∈ out N s 𝓡, bP N w Z Y ≤ pp τ w Z := by
@@ -419,5 +421,9 @@ theorem no_normal : False := by
     nlinarith
 
 end
+
+/-- **There is no normal form.** -/
+theorem no_normal (H : Sys τ s w n Z) {N : Normal τ 4 Z.card} (hZ : ∀ z ∈ Z, N.π z = N.π s) : False :=
+  no_normal_slack H hZ (slack_zero H N)
 
 end FaceAny

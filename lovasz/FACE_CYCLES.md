@@ -1,6 +1,6 @@
 # One face that leaves several cycles, and faces with more than d/2 points
 
-**Status.** Partial results, written by an AI session. Theorem E and section 1a were added later. The second session checked them too and corrected consequence (3) and the list in section 6 (included here). Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. A second AI session re-derived sections 1 to 4, taking the files listed as given. It repaired one missed case in 3.3 (included here) and found no other gap. It did not check the numbers in section 5. No human has reviewed this page. Theorem C' and Theorem C (1) are proved in Lean ([lean/FaceCycles](lean/FaceCycles/README.md)); Theorems A, B and C (2) are not yet. The second session compiled the strong form of `no_normal` in 3.1, on which Theorem A rests ([patch](face_cycles/no_normal_slack.patch), not merged into the Lean folder).
+**Status.** Partial results, written by an AI session. Theorem E and section 1a were added later. The second session checked them too and corrected consequence (3) and the list in section 6 (included here). Marks: PROVED = proof written here; TESTED = rank of a random skew matrix mod 2^31-1; GUESSED. A second AI session re-derived sections 1 to 4, taking the files listed as given. It repaired one missed case in 3.3 (included here) and found no other gap. It did not check the numbers in section 5. No human has reviewed this page. Everything marked PROVED is in Lean ([lean/FaceCycles](lean/FaceCycles/README.md)), with nothing assumed, except the example at the start of section 0 and the forests of Theorem B other than the path with two edges, which Theorem E makes superfluous. The session that wrote this page has read the Lean statements of these theorems against it (statements and definitions only, it did not recompile them) and found that they match. One part of Theorem C' is not stated for a group: for |U| odd, the forest with (|U|-1)/2 triples. The Lean versions of Theorems A and C (2) need less: Z0 >= n is not needed in A, and d >= 8 is enough in C (2).
 
 This continues [FACE_OVERLAP.md](FACE_OVERLAP.md). It also shows that the guess in section 6 there is false if hexagons with two points on the face are not allowed.
 
@@ -166,10 +166,10 @@ Not tested: the inequality chain of 3.2 and the accounts (4.1)-(4.5) as such (on
  Here Theorem E is used.
  1. Any eta, lb <= db/2:
     - lb odd >= 5 with db < 12; lb = 2, 3 with db < 40, or with vb-lb odd;
-    - vb-lb odd, nu = 1 (g even): d < 18, or J >= 8(n-1)/15, or Z0 < n;
+    - vb-lb odd, nu = 1 (g even): d < 18, or J >= 8(n-1)/15 (the condition Z0 >= n is not needed, see the Lean version);
     - vb-lb odd, nu >= 2: g <= nu-1, or lb > db/2-3, or H has no point of degree >= 2, unless l' is even and at most d/2.
     With vb-lb even nothing else is left.
- 2. eta = 2, lb < db: f >= 3; db < 8; lb*J >= 2db (never seen; that J = 2 always is not proved); vb-lb odd with nu >= 2, or with nu = 1 and (d < 11 or J > 2).
+ 2. eta = 2, lb < db: f >= 3; db < 8; lb*J >= 2db (never seen; that J = 2 always is not proved); vb-lb odd with nu >= 2, or with nu = 1 and J > 2 (d >= 8 is enough in the Lean version).
  3. eta = 3, 6 (never seen): lb > db/2.
  4. lb = db: the class S = N(w) as far as it is left in VERTEX_LINK.md, section 9; and eta = 2 with S not of the form N(w), where nothing is proved.
  Why f >= 3 resists: a face point then has f-2 umbrellas without a face neighbour, each can be one run of the same item, and (4.4) for S fails.

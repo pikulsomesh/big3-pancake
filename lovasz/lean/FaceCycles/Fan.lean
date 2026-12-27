@@ -252,9 +252,10 @@ noncomputable def umb (F : Fan a b D r) (hd : 5 ≤ (nbrs a D).ncard) : Umb (G �
       obtain ⟨-, -, t, ht, h4⟩ := mem_filter.1 h; exact hp' t ht h4⟩
     exact h3 (mem_filter.2 ⟨mem_univ _, h2, _, h1, g, rfl, rfl⟩)
 
-/-- a normal form with the points of `Z` in one part is a failure -/
+/-- a normal form with the points of `Z` in one part as a normal form over the umbrellas -/
 noncomputable def toBad (F : Fan a b D r) (hd : 5 ≤ (nbrs a D).ncard) {Z : Finset (G ⧸ D)} {s : G ⧸ D}
-    (N : Normal (tri a b D) 4 Z.card) (hN : ∀ z ∈ Z, N.π z = N.π s) : letI := N.fin; Bad (umb H F hd) Z N.P := by
+    {e k : ℕ}
+    (N : Normal (tri a b D) e k) (hN : ∀ z ∈ Z, N.π z = N.π s) : letI := N.fin; Bad (umb H F hd) Z N.P := by
   letI := N.fin
   exact
   { π := N.π
@@ -272,8 +273,7 @@ noncomputable def toBad (F : Fan a b D r) (hd : 5 ≤ (nbrs a D).ncard) {Z : Fin
     inter := fun {B C} hB hC X Y hne h1 h2 h3 h4 => by
       by_contra h
       have := N.inter B hB C hC h
-      exact absurd (one_lt_card.2 ⟨X, mem_inter.2 ⟨h1, h3⟩, Y, mem_inter.2 ⟨h2, h4⟩, hne⟩) (by convert not_lt.2 this)
-    count := by convert N.count }
+      exact absurd (one_lt_card.2 ⟨X, mem_inter.2 ⟨h1, h3⟩, Y, mem_inter.2 ⟨h2, h4⟩, hne⟩) (by convert not_lt.2 this) }
 
 /-- **Theorem C'** of `lovasz/FACE_CYCLES.md`. Let `d ≥ 8`, let `D ∩ aDa` contain a reflection `r`, and let there be
 at most two umbrellas at a point. Let `Z` be a set of points, with the parity of the number of all points, so that
@@ -288,7 +288,8 @@ theorem forest_of_fan (F : Fan a b D r) (hd : 8 ≤ (nbrs a D).ncard) {Z : Finse
   obtain ⟨s, hs⟩ := hZ
   refine (Order4.forest_or_part' H (by convert hv) hs).resolve_right fun ⟨N, hN⟩ => ?_
   let _ := N.fin
-  refine Bad.no_bad (N := toBad H F (by omega) N hN) hd ⟨s, hs⟩ (fun z hz y hy => ?_) ?_
+  refine Bad.no_bad (N := toBad H F (by omega) N hN) hd ⟨s, hs⟩ (fun z hz y hy => ?_) ?_ (by
+    have := N.count; unfold Bad.Cnt; convert this; rfl)
   · have hy' : Arc a D z y := (lk_arc).1 (Umb.mem_nb.1 hy)
     obtain ⟨g, rfl, rfl⟩ := hy'
     obtain ⟨x, hx, h⟩ := h1 g hz
