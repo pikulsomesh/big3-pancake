@@ -1,7 +1,7 @@
 import ManyNeighbours.Choice
 
 /-! The choice of the closed chain of 4 hexagons if two points have many common neighbours
-(`CHAINS.md`, section 7, "Choice of the chain"), with 8 intervals. -/
+(`CHAINS.md`, section 2, "Choice of the chain"), with 8 intervals. -/
 
 namespace ChainsQ
 

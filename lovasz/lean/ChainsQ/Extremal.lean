@@ -1,7 +1,7 @@
 import ManyNeighbours.Extremal
 
 /-! The extremal structure of `ManyNeighbours.Extremal` is impossible, with larger tolerances
-(`CHAINS.md`, section 7, (a) to (f)). -/
+(`CHAINS.md`, section 2, (a) to (f)). -/
 
 namespace ChainsQ
 

@@ -2,7 +2,7 @@ import ManyNeighbours.Combine
 import ChainsQ.Extremal
 import ChainsQ.Arith
 
-/-! From the account to the extremal structure (`CHAINS.md`, section 7), as in
+/-! From the account to the extremal structure (`CHAINS.md`, section 2), as in
 `ManyNeighbours.Combine`, with more bags of 3 points and a smaller `m`. -/
 
 namespace ChainsQ

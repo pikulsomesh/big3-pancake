@@ -1,6 +1,6 @@
 import ManyNeighbours.Arith
 
-/-! The estimates of `CHAINS.md`, section 7, "First pass" and "Second pass", in units of `m` (points)
+/-! The estimates of `CHAINS.md`, section 2, "First pass" and "Second pass", in units of `m` (points)
 and `m²` (lines); `h` stands for `1/m`. -/
 
 namespace ChainsQ
