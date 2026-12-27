@@ -1,6 +1,6 @@
 # Groups with (ab)³ = 1 and a very short extra relation
 
-**Status.** Written by an AI session, 26 and 27 December 2026. Theorems 1 to 3 are proved in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived the table, the twins argument, Lemma E and Theorems 1 and 2 and found no gap; it did not rerun the computer tests. It also checked an earlier proof of Theorem 3. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
+**Status.** Written by an AI session, 26 and 27 December 2026. Theorems 1 to 3 are proved in Lean with no published theorem assumed ([lean/ShortRel](lean/ShortRel/README.md)). A second AI session re-derived the table, the twins argument, Lemma E and Theorems 1 and 2 and found no gap; it did not rerun the computer tests. It also checked the proof of Theorem 3 and its tables, with no gap found. No human has reviewed this page, and we have not searched for earlier proofs. Family 3 (section 5) is **open**; we only have computer results. Notation is from [CONNECTED.md](CONNECTED.md).
 
 ## 1. The question
 
