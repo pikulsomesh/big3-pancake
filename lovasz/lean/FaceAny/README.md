@@ -68,6 +68,8 @@ The value of a block is val(Q) = n·wt(Q) + τ_Q + what its parts give it, minus
 - One: the same, or the degrees of the remaining points if they are fewer than d/3.
 - Two blocks of singles B₁, B₂: F(B₁) + F(B₂) ≤ θP. If some points remain, this contradicts the degrees or the cut bounds. If none remain, P = 0 and no triple joins B₁ and B₂, against `not_separated`.
 
+**With slack** (`Slack` in `Parts.lean`). The account is written for a normal form that may miss the bound by an amount Δ, and `no_normal_slack` in `Count.lean` is the case Δ = 0. This is the strong form 3.1 of [`FACE_CYCLES.md`](../../FACE_CYCLES.md), and [`FaceCycles`](../FaceCycles/README.md) uses it for two special points.
+
 **The cycle** (`Group.lean`, `Main.lean`). Switching the face ⟨a, c⟩ joins the cycles around its points into one, as in [`PathTheorem/CyclesA.lean`](../PathTheorem/CyclesA.lean), and the forest adds the others. If the number of points is odd, `PathTheorem` gives the cycle.
 
 ## Checks

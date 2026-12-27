@@ -359,27 +359,32 @@ lemma pay_o (hd : 8 ≤ d) (h1 : ∀ s ∈ S, ∀ y ∈ U.nb s, ∃ y' ∈ S, y'
   rw [← e1]
   nlinarith
 
-/-- **Theorem C'** of `lovasz/FACE_CYCLES.md`, without a group. Each point has `d ≥ 8` neighbours on at most two
-umbrellas. If every umbrella at a point of `S` contains a point of `S`, and the points of `S` have less than `2d`
-neighbours in `S` together, then no failure has `S` in one part. -/
-theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.nb s, ∃ y' ∈ S, y' ∈ U.um s (U.u s y))
-    (h2 : ∑ s ∈ S, (U.nb s ∩ S).card < 2 * d) (N : Bad U S P) : False := by
-  obtain ⟨s, hs⟩ := hne
-  have ho : 2 ≤ N.sz N.o := by
-    have : (U.nb s).Nonempty := card_pos.1 (by rw [show (U.nb s).card = d from U.deg s]; omega)
-    obtain ⟨y, hy⟩ := this
-    obtain ⟨y', hy', h⟩ := h1 s hs y hy
-    refine le_trans (le_of_eq (card_pair (nb_ne (mem_um.1 h).1)).symm) (card_le_card fun v hv => ?_)
-    simp only [mem_insert, mem_singleton] at hv
-    rcases hv with rfl | rfl
-    · simp [N.hS _ hs]
-    · simp [N.hS _ hy']
-  have hos : ¬ N.Sg s := by unfold Sg; rw [N.hS s hs]; omega
-  set Z0 := univ.filter fun w => N.Sg w ∧ N.β w = 0 with hZ0
-  set I := N.𝓑.filter fun B => 0 < N.net B with hI
+variable (N) in
+/-- the single points that are not active -/
+noncomputable def Z0 : Finset V := univ.filter fun w => N.Sg w ∧ N.β w = 0
+variable (N) in
+/-- the blocks with a positive cost -/
+noncomputable def It : Finset (Finset P) := N.𝓑.filter fun B => 0 < N.net B
+variable (N) in
+/-- the charges at a point for all items -/
+noncomputable def C (x : V) : ℕ := ∑ B ∈ N.It, N.ch B x + ∑ w ∈ N.Z0, N.ch0 w x
+
+lemma C_le (x : V) : N.C x ≤ (N.pr x).card + 2 * (N.en x).card := by
+  refine le_trans (add_le_add (sum_le_sum_of_subset (filter_subset _ _)) (sum_le_sum_of_subset fun w hw => ?_)) (ch_sum x)
+  exact mem_filter.2 ⟨mem_univ _, (mem_filter.1 hw).2.2⟩
+
+/-- **The account.** The count with `e`, and a credit `δ` from blocks that cost less than nothing. If the special part
+pays less than `2d (|Y*| - |S| + e + δ - 2)`, this is impossible. -/
+lemma core (hd : 8 ≤ d) (ho : 2 ≤ N.sz N.o) {e : ℕ} (hcnt : N.Cnt e) {δ : ℚ}
+    (hδ : ∑ B ∈ N.𝓑, N.net B + δ ≤ ∑ B ∈ N.It, N.net B)
+    (hex : 3 < e + δ ∨ ∀ B ∈ N.It, ¬ ∀ p, p ∉ N.I0 B → ∃ t ∈ N.I0 B, p ∈ U.nb t)
+    (hpay : ((∑ x ∈ univ.filter (fun x => N.π x = N.o), N.C x : ℕ) : ℚ) < 2 * d * (N.sz N.o - S.card + e + δ - 2)) :
+    False := by
+  obtain ⟨s, hs⟩ : ∃ s, N.π s = N.o := N.surj _
+  have hos : ¬ N.Sg s := by unfold Sg; rw [hs]; omega
   have hdq : (8 : ℚ) ≤ d := by exact_mod_cast hd
   -- the count
-  have c1 : ((univ.filter fun w => N.Sg w).card : ℚ) = Z0.card + ∑ B ∈ N.𝓑, ((N.I0 B).card + (N.W B).card / 2 : ℚ) := by
+  have c1 : ((univ.filter fun w => N.Sg w).card : ℚ) = N.Z0.card + ∑ B ∈ N.𝓑, ((N.I0 B).card + (N.W B).card / 2 : ℚ) := by
     have e1 : ∀ w, N.Sg w → (1 : ℚ) = (if N.β w = 0 then 1 else 0) +
         ∑ B ∈ N.𝓑, ((if w ∈ N.I0 B then 1 else 0) + (if w ∈ N.W B then 1 else 0) / 2) := fun w hw => by
       have e2 : ∀ B, w ∈ N.I0 B ↔ N.β w = 1 ∧ w ∈ N.act B := fun B => by simp [I0, and_comm]
@@ -398,7 +403,7 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
     simp only [Nat.cast_one]
     rw [sum_congr rfl fun w hw => e1 w (mem_filter.1 hw).2, sum_add_distrib, sum_comm (s := univ.filter fun w => N.Sg w)]
     congr 1
-    · rw [hZ0, ← filter_filter, card_filter]; push_cast; rfl
+    · rw [Z0, ← filter_filter, card_filter]; push_cast; rfl
     · refine sum_congr rfl fun B _ => ?_
       rw [sum_add_distrib, ← sum_div]
       congr 1
@@ -418,8 +423,8 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
       (fun v _ w hw h => sg_eq (mem_filter.1 hw).2 h) fun X hX => by
         obtain ⟨w, rfl⟩ := N.surj X
         exact ⟨w, mem_filter.2 ⟨mem_univ _, (mem_filter.1 hX).2⟩, rfl⟩
-  have c4 : (Fintype.card V + 4 + ∑ B ∈ N.𝓑, (wt B.card : ℚ) : ℚ) ≤ 2 * Fintype.card P + S.card := by
-    exact_mod_cast N.count
+  have c4 : (Fintype.card V + e + ∑ B ∈ N.𝓑, (wt B.card : ℚ) : ℚ) ≤ 2 * Fintype.card P + S.card := by
+    exact_mod_cast hcnt
   -- the parts, without the special one
   set R : ℚ := ∑ X ∈ univ.erase N.o, ((N.sz X : ℚ) - 2 + if N.sz X = 1 then 1 else 0) with hR
   have hsz : ∀ X, 1 ≤ N.sz X := fun X => by
@@ -435,10 +440,8 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
       rw [hR, ← sum_erase_add _ _ (mem_univ N.o), ite_eq_right (by omega : ¬ N.sz N.o = 1), add_zero]
     rw [← this, c3, c2, sum_add_distrib, sum_sub_distrib, card_filter]
     simp; ring
-  have c6 : R + N.sz N.o + 2 - S.card ≤ Z0.card + ∑ B ∈ I, N.net B := by
-    have : ∑ B ∈ N.𝓑, N.net B ≤ ∑ B ∈ I, N.net B := by
-      rw [hI, sum_filter]
-      exact sum_le_sum fun B _ => by split_ifs <;> linarith
+  have c6 : R + N.sz N.o + e + δ - 2 - S.card ≤ N.Z0.card + ∑ B ∈ N.It, N.net B := by
+    have := hδ
     have e : ∑ B ∈ N.𝓑, N.net B = ∑ B ∈ N.𝓑, ((N.I0 B).card + (N.W B).card / 2 : ℚ) - ∑ B ∈ N.𝓑, (wt B.card : ℚ) := by
       rw [← sum_sub_distrib]; rfl
     rw [e] at this
@@ -446,9 +449,12 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
   have hSo : (S.card : ℚ) ≤ N.sz N.o := by
     exact_mod_cast card_le_card fun s hs => mem_filter.2 ⟨mem_univ _, N.hS s hs⟩
   -- every item receives its cost
-  have key : ∀ B ∈ I, 2 * d * N.net B ≤ N.KK B := fun B hB => by
+  have key : ∀ B ∈ N.It, 2 * d * N.net B ≤ N.KK B := fun B hB => by
     obtain ⟨hB, hn⟩ := mem_filter.1 hB
     refine (net_le hd hos hB hn).2.resolve_right fun ⟨h3, h4⟩ => ?_
+    rcases hex with hex | hex
+    swap
+    · exact hex B (mem_filter.2 ⟨hB, hn⟩) h4
     -- a point of another item is not a neighbour
     have h5 : ∀ w, N.Sg w → N.β w = 0 ∨ (∃ C ∈ N.𝓑, C ≠ B ∧ w ∈ N.I0 C) → False := by
       intro w hw h
@@ -459,12 +465,12 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
       obtain ⟨t, ht, h7⟩ := h4 w fun h => h6 (I0_act h)
       obtain ⟨D, hD, a1, a2⟩ := act_both (act_sg (I0_act ht)) hw h7
       exact h6 (beta_one (I0_one ht) hB hD (I0_act ht) a1 ▸ a2)
-    have h6 : Z0.card = 0 := by
+    have h6 : N.Z0.card = 0 := by
       rw [card_eq_zero, eq_empty_iff_forall_notMem]
       intro w hw
       obtain ⟨-, a1, a2⟩ := mem_filter.1 hw
       exact h5 w a1 (Or.inl a2)
-    have h7 : I = {B} := eq_singleton_iff_unique_mem.2 ⟨mem_filter.2 ⟨hB, hn⟩, fun C hC => by
+    have h7 : N.It = {B} := eq_singleton_iff_unique_mem.2 ⟨mem_filter.2 ⟨hB, hn⟩, fun C hC => by
       by_contra hne
       obtain ⟨hC, hn'⟩ := mem_filter.1 hC
       obtain ⟨w, hw⟩ := (net_le hd hos hC hn').1
@@ -472,7 +478,7 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
     rw [h6, h7, sum_singleton] at c6
     push_cast at c6
     linarith
-  have key0 : ∀ w ∈ Z0, 2 * d ≤ ∑ x ∈ univ.filter N.Pay, N.ch0 w x := fun w hw => by
+  have key0 : ∀ w ∈ N.Z0, 2 * d ≤ ∑ x ∈ univ.filter N.Pay, N.ch0 w x := fun w hw => by
     obtain ⟨-, a1, a2⟩ := mem_filter.1 hw
     have a3 : ∀ x ∈ U.nb w, N.Flat w x := fun x hx => by
       by_contra h
@@ -483,17 +489,12 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
       _ ≤ _ := (sum_le_sum fun x hx => flat_two a1 hx (a3 x hx)).trans
           (sum_le_sum_of_subset fun x hx => mem_filter.2 ⟨mem_univ _, flat_pay hd hx (a3 x hx)⟩)
   -- all charges together
-  have t1 : ∑ B ∈ I, N.KK B + ∑ w ∈ Z0, ∑ x ∈ univ.filter N.Pay, N.ch0 w x ≤
-      ∑ x ∈ univ.filter N.Pay, ((N.pr x).card + 2 * (N.en x).card) := by
-    simp only [KK]
-    rw [sum_comm, sum_comm (s := Z0), ← sum_add_distrib]
-    refine sum_le_sum fun x _ => le_trans (add_le_add (sum_le_sum_of_subset (filter_subset _ _))
-      (sum_le_sum_of_subset fun w hw => ?_)) (ch_sum x)
-    exact mem_filter.2 ⟨mem_univ _, (mem_filter.1 hw).2.2⟩
-  have t2 : (∑ x ∈ univ.filter N.Pay, ((N.pr x).card + 2 * (N.en x).card) : ℕ) ≤
-      (∑ x ∈ univ.filter (fun x => N.π x = N.o), ((N.pr x).card + 2 * (N.en x).card) : ℕ) + 2 * d * R := by
-    have e1 : ∑ x ∈ univ.filter N.Pay, ((N.pr x).card + 2 * (N.en x).card) =
-        ∑ X, ∑ x ∈ (univ.filter N.Pay).filter (fun x => N.π x = X), ((N.pr x).card + 2 * (N.en x).card) :=
+  have t1 : ∑ B ∈ N.It, N.KK B + ∑ w ∈ N.Z0, ∑ x ∈ univ.filter N.Pay, N.ch0 w x = ∑ x ∈ univ.filter N.Pay, N.C x := by
+    simp only [KK, C]
+    rw [sum_comm, sum_comm (s := N.Z0), ← sum_add_distrib]
+  have t2 : (∑ x ∈ univ.filter N.Pay, N.C x : ℕ) ≤
+      (∑ x ∈ univ.filter (fun x => N.π x = N.o), N.C x : ℕ) + 2 * d * R := by
+    have e1 : ∑ x ∈ univ.filter N.Pay, N.C x = ∑ X, ∑ x ∈ (univ.filter N.Pay).filter (fun x => N.π x = X), N.C x :=
       (sum_fiberwise _ _ _).symm
     rw [e1, ← sum_erase_add _ _ (mem_univ N.o), Nat.cast_add, add_comm]
     refine add_le_add ?_ ?_
@@ -502,13 +503,13 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
       refine sum_le_sum fun X hX => ?_
       have hX := ne_of_mem_erase hX
       by_cases h : 4 ≤ N.sz X
-      · have e2 : ∑ x ∈ (univ.filter N.Pay).filter (fun x => N.π x = X), ((N.pr x).card + 2 * (N.en x).card) ≤
+      · have e2 : ∑ x ∈ (univ.filter N.Pay).filter (fun x => N.π x = X), N.C x ≤
             N.sz X * d := by
           rw [sz, ← smul_eq_mul, ← sum_const]
-          refine (sum_le_sum fun x hx => pay_le hd ?_).trans (sum_le_sum_of_subset fun x hx =>
+          refine (sum_le_sum fun x hx => (C_le x).trans (pay_le hd ?_)).trans (sum_le_sum_of_subset fun x hx =>
             mem_filter.2 ⟨mem_univ _, (mem_filter.1 hx).2⟩)
           unfold Sg; rw [(mem_filter.1 hx).2]; omega
-        have e2 : ((∑ x ∈ (univ.filter N.Pay).filter (fun x => N.π x = X), ((N.pr x).card + 2 * (N.en x).card) : ℕ) : ℚ) ≤
+        have e2 : ((∑ x ∈ (univ.filter N.Pay).filter (fun x => N.π x = X), N.C x : ℕ) : ℚ) ≤
             N.sz X * d := by exact_mod_cast e2
         have h' : (4 : ℚ) ≤ N.sz X := by exact_mod_cast h
         rw [ite_eq_right (by omega)]
@@ -525,19 +526,51 @@ theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.
           unfold Pay at a3
           rw [a2] at a3
           exact absurd a3 (not_or.2 ⟨hX, h⟩)
-  have t3 := pay_o hd h1 h2 ho
-  have t3 : ((∑ x ∈ univ.filter (fun x => N.π x = N.o), ((N.pr x).card + 2 * (N.en x).card) : ℕ) + 2 * d * S.card : ℚ) <
-      2 * d * (N.sz N.o + 2) := by exact_mod_cast t3
-  have t4 : (∑ B ∈ I, N.KK B + ∑ w ∈ Z0, ∑ x ∈ univ.filter N.Pay, N.ch0 w x : ℚ) ≤
-      (∑ x ∈ univ.filter N.Pay, ((N.pr x).card + 2 * (N.en x).card) : ℕ) := by exact_mod_cast t1
+  have t4 : (∑ B ∈ N.It, N.KK B + ∑ w ∈ N.Z0, ∑ x ∈ univ.filter N.Pay, N.ch0 w x : ℚ) =
+      (∑ x ∈ univ.filter N.Pay, N.C x : ℕ) := by exact_mod_cast t1
   have t5 := sum_le_sum key
   rw [← mul_sum] at t5
   have t6 := card_nsmul_le_sum _ _ _ key0
   rw [smul_eq_mul] at t6
-  have t6 : (Z0.card * (2 * d) : ℚ) ≤ ∑ w ∈ Z0, ∑ x ∈ univ.filter N.Pay, N.ch0 w x := by exact_mod_cast t6
+  have t6 : (N.Z0.card * (2 * d) : ℚ) ≤ ∑ w ∈ N.Z0, ∑ x ∈ univ.filter N.Pay, N.ch0 w x := by exact_mod_cast t6
   have t7 := mul_le_mul_of_nonneg_left c6 (by positivity : (0 : ℚ) ≤ 2 * d)
-  push_cast at t2 t3 t4 t5 t6 t7
+  push_cast at t2 t4 t5 t6 t7 hpay
   linarith
+
+lemma net_It : ∑ B ∈ N.𝓑, N.net B ≤ ∑ B ∈ N.It, N.net B := by
+  rw [It, sum_filter]
+  exact sum_le_sum fun B _ => by split_ifs <;> linarith
+
+lemma two_o (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.nb s, ∃ y' ∈ S, y' ∈ U.um s (U.u s y)) :
+    2 ≤ N.sz N.o := by
+  obtain ⟨s, hs⟩ := hne
+  have : (U.nb s).Nonempty := card_pos.1 (by rw [show (U.nb s).card = d from U.deg s]; omega)
+  obtain ⟨y, hy⟩ := this
+  obtain ⟨y', hy', h⟩ := h1 s hs y hy
+  refine le_trans (le_of_eq (card_pair (nb_ne (mem_um.1 h).1)).symm) (card_le_card fun v hv => ?_)
+  simp only [mem_insert, mem_singleton] at hv
+  rcases hv with rfl | rfl
+  · simp [N.hS _ hs]
+  · simp [N.hS _ hy']
+
+/-- **Theorem C'** of `lovasz/FACE_CYCLES.md`, without a group. Each point has `d ≥ 8` neighbours on at most two
+umbrellas. If every umbrella at a point of `S` contains a point of `S`, and the points of `S` have less than `2d`
+neighbours in `S` together, then no failure has `S` in one part: `e + δ ≥ 4`, where `δ` is a credit from blocks that
+cost less than nothing. -/
+theorem no_bad' (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.nb s, ∃ y' ∈ S, y' ∈ U.um s (U.u s y))
+    (h2 : ∑ s ∈ S, (U.nb s ∩ S).card < 2 * d) {e : ℕ} (hcnt : N.Cnt e) {δ : ℚ}
+    (hδ : ∑ B ∈ N.𝓑, N.net B + δ ≤ ∑ B ∈ N.It, N.net B) (he : 4 ≤ e + δ) : False := by
+  refine core hd (two_o hd hne h1) hcnt hδ (Or.inl (by linarith)) ?_
+  have t := pay_o hd h1 h2 (two_o (N := N) hd hne h1)
+  have t0 : ∑ x ∈ univ.filter (fun x => N.π x = N.o), N.C x ≤ _ := sum_le_sum fun x _ => C_le x
+  have t : (((∑ x ∈ univ.filter (fun x => N.π x = N.o), N.C x : ℕ) : ℚ) + 2 * d * S.card : ℚ) <
+      2 * d * (N.sz N.o + 2) := by exact_mod_cast lt_of_le_of_lt (Nat.add_le_add_right t0 _) t
+  have : (0 : ℚ) ≤ 2 * d * (e + δ - 4) := mul_nonneg (by positivity) (by linarith)
+  linarith
+
+theorem no_bad (hd : 8 ≤ d) (hne : S.Nonempty) (h1 : ∀ s ∈ S, ∀ y ∈ U.nb s, ∃ y' ∈ S, y' ∈ U.um s (U.u s y))
+    (h2 : ∑ s ∈ S, (U.nb s ∩ S).card < 2 * d) (N : Bad U S P) (hcnt : N.Cnt 4) : False :=
+  no_bad' hd hne h1 h2 hcnt (δ := 0) (by rw [add_zero]; exact net_It) (by norm_num)
 
 end Bad
 end FaceCycles

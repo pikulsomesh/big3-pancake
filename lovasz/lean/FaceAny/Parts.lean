@@ -278,8 +278,78 @@ lemma qq_le (Y : N.P) : 2 * qq N w Z Y ≤ sz N Y * (sz N Y - 1) := by
 
 /-! ### The guests and hosts -/
 
-/-- Every two-part triple has a host. -/
-lemma guests : ∑ Y ∈ univ.erase (N.π s), gg N w Z Y ≤ ∑ Y, qq N w Z Y := by
+/-- triples with two points in the special part, none in `Z` -/
+noncomputable def q0 (N : Normal τ e o) (w : ℚ) (Z : Finset V) (s : V) : ℚ :=
+  μ w fun t => if nZ τ Z t = 0 ∧ ct N (N.π s) t = 2 then 1 else 0
+
+lemma guests0 : ∑ Y ∈ univ.erase (N.π s), g0 N w Z s Y ≤ q0 N w Z s := by
+  simp only [g0, q0]
+  rw [← μ_sum]
+  refine μ_le H.wpos fun t => ?_
+  split_ifs with h
+  swap
+  · exact (sum_eq_zero fun Y _ => ite_eq_right fun h' => h ⟨h'.1, h'.2.2⟩).le
+  have h1 := ct_sum_le H N univ t
+  rw [← sum_erase_add _ _ (mem_univ (N.π s)), h.2] at h1
+  refine le_trans (sum_le_sum fun Y _ => ?_) (by omega : ∑ Y ∈ univ.erase (N.π s), ct N Y t ≤ 1)
+  split_ifs <;> omega
+
+/-- what a part has after the first payments -/
+noncomputable def LL (N : Normal τ e o) (w n : ℚ) (Z : Finset V) (s : V) (Y : N.P) : ℚ :=
+  n * (sz N Y - 2) + gg N w Z Y + g0 N w Z s Y - qq N w Z Y
+
+end
+
+section
+/-- unblocked triples inside the special part with a point of `Z` -/
+noncomputable def iS (N : Normal τ e o) (w : ℚ) (Z : Finset V) (s : V) : ℚ :=
+  μ w fun t => if nZ τ Z t = 1 ∧ ct N (N.π s) t = 3 then 1 else 0
+
+/-- `n (val₁ + 3) ≤ Δ + G* + 2 I*` -/
+def Slack (N : Normal τ e o) (w n : ℚ) (Z : Finset V) (s : V) (Δ : ℚ) : Prop :=
+  n * ((Fintype.card V : ℕ) + 4 + ∑ B ∈ big N, (wt B.card : ℚ) - 2 * (Fintype.card N.P : ℕ) - Z.card) ≤
+    Δ + gg N w Z (N.π s) + 2 * iS N w Z s
+
+lemma slack_count (H : Sys τ s w n Z) (N : Normal τ e o) : n * ((Fintype.card V : ℕ) + e +
+    ∑ B ∈ big N, (wt B.card : ℚ) - 2 * (Fintype.card N.P : ℕ) - o) ≤ 0 := by
+  have h4 : ((Fintype.card V : ℕ) : ℚ) + e + ∑ B ∈ big N, (wt B.card : ℚ) ≤ 2 * (Fintype.card N.P : ℕ) + o := by
+    have a1 := N.count
+    have a2 : ∑ B ∈ big N, wt B.card ≤ ∑ B ∈ N.𝓑, wt B.card :=
+      sum_le_sum_of_subset (filter_subset _ _)
+    exact_mod_cast (Nat.add_le_add_left a2 _).trans a1
+  exact mul_nonpos_of_nonneg_of_nonpos (by linarith [H.hn]) (by linarith)
+
+/-- without any spare weight, for a failure -/
+lemma slack_zero (H : Sys τ s w n Z) (N : Normal τ 4 Z.card) : Slack N w n Z s 0 := by
+  have h1 := slack_count H N
+  have h2 : 0 ≤ gg N w Z (N.π s) := μ_nonneg H.wpos
+  have h3 : 0 ≤ iS N w Z s := μ_nonneg H.wpos
+  unfold Slack
+  push_cast at h1
+  linarith
+
+/-- if the formula misses a failure by one, `n` is missing -/
+lemma slack_one (H : Sys τ s w n Z) (N : Normal τ 3 Z.card) {Δ : ℚ}
+    (h : n ≤ Δ + gg N w Z (N.π s) + 2 * iS N w Z s) : Slack N w n Z s Δ := by
+  have h1 := slack_count H N
+  unfold Slack
+  push_cast at h1
+  linarith
+
+/-- incidences of the special part outside `Z`, with the triples inside the part that have a point in `Z` -/
+lemma special' (H : Sys τ s w n Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s) :
+    qq N w Z (N.π s) + q0 N w Z s + ∑ B ∈ big N, ta N w Z s B + 2 * iS N w Z s ≤ (sz N (N.π s) - Z.card) * n := by
+  rw [sub_mul, ← inc_all H Z, ← card_PY, ← inc_all H, le_sub_iff_add_le]
+  simp only [ta]
+  rw [← μ_sum, qq, q0, iS, show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, ← μ_mul, ← μ_add, ← μ_add, ← μ_add, ← μ_add]
+  refine μ_le H.wpos fun t => ?_
+  rw [sum_In3 H N (fun t => ct N (N.π s) t - nZ τ Z t), ← ct_eq, np_Z]
+  have h1 := shape H N (N.π s) t
+  have h2 := nZ_le N hZ t
+  split_ifs <;> omega
+
+/-- each guest triple is paid by a host, also in the special part -/
+lemma guests' (H : Sys τ s w n Z) (N : Normal τ e o) : ∑ Y, gg N w Z Y ≤ ∑ Y, qq N w Z Y := by
   simp only [gg, qq]
   rw [← μ_sum, ← μ_sum]
   refine μ_le H.wpos fun t => ?_
@@ -308,63 +378,22 @@ lemma guests : ∑ Y ∈ univ.erase (N.π s), gg N w Z Y ≤ ∑ Y, qq N w Z Y :
         rw [mem_singleton] at hY; subst hY
         exact mem_filter.2 ⟨mem_univ _, h0, by omega⟩
 
-/-- triples with two points in the special part, none in `Z` -/
-noncomputable def q0 (N : Normal τ e o) (w : ℚ) (Z : Finset V) (s : V) : ℚ :=
-  μ w fun t => if nZ τ Z t = 0 ∧ ct N (N.π s) t = 2 then 1 else 0
-
-lemma guests0 : ∑ Y ∈ univ.erase (N.π s), g0 N w Z s Y ≤ q0 N w Z s := by
-  simp only [g0, q0]
-  rw [← μ_sum]
-  refine μ_le H.wpos fun t => ?_
-  split_ifs with h
-  swap
-  · exact (sum_eq_zero fun Y _ => ite_eq_right fun h' => h ⟨h'.1, h'.2.2⟩).le
-  have h1 := ct_sum_le H N univ t
-  rw [← sum_erase_add _ _ (mem_univ (N.π s)), h.2] at h1
-  refine le_trans (sum_le_sum fun Y _ => ?_) (by omega : ∑ Y ∈ univ.erase (N.π s), ct N Y t ≤ 1)
-  split_ifs <;> omega
-
-include hZ in
-/-- the special part -/
-lemma special : qq N w Z (N.π s) + q0 N w Z s + ∑ B ∈ big N, ta N w Z s B ≤ (sz N (N.π s) - Z.card) * n := by
-  rw [sub_mul, ← inc_all H Z, ← card_PY, ← inc_all H, le_sub_iff_add_le]
-  simp only [ta]
-  rw [← μ_sum, qq, q0, ← μ_add, ← μ_add, ← μ_add]
-  refine μ_le H.wpos fun t => ?_
-  rw [sum_In3 H N (fun t => ct N (N.π s) t - nZ τ Z t), ← ct_eq, np_Z]
-  have h1 := shape H N (N.π s) t
-  have h2 := nZ_le N hZ t
-  split_ifs <;> omega
-
-/-- what a part has after the first payments -/
-noncomputable def LL (N : Normal τ e o) (w n : ℚ) (Z : Finset V) (s : V) (Y : N.P) : ℚ :=
-  n * (sz N Y - 2) + gg N w Z Y + g0 N w Z s Y - qq N w Z Y
-
-end
-
-section
-variable (H : Sys τ s w n Z) (N : Normal τ 4 Z.card) (hZ : ∀ z ∈ Z, N.π z = N.π s)
-include H hZ
+variable (H : Sys τ s w n Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s) {Δ : ℚ} (hc : Slack N w n Z s Δ)
+include H hZ hc
 
 lemma base : 2 * n + ∑ B ∈ big N, ta N w Z s B + ∑ Y ∈ univ.erase (N.π s), LL N w n Z s Y +
-    n * ∑ B ∈ big N, (wt B.card : ℚ) ≤ 0 := by
-  have h1 := guests H N
+    n * ∑ B ∈ big N, (wt B.card : ℚ) ≤ Δ := by
+  have h1 := guests' H N
   have h2 := guests0 H N
-  have h3 := special H N hZ
-  rw [← sum_erase_add _ _ (mem_univ (N.π s))] at h1
-  have h4 : ((Fintype.card V : ℕ) : ℚ) + 4 + ∑ B ∈ big N, (wt B.card : ℚ) ≤ 2 * (Fintype.card N.P : ℕ) + Z.card := by
-    have a1 := N.count
-    have a2 : ∑ B ∈ big N, wt B.card ≤ ∑ B ∈ N.𝓑, wt B.card :=
-      sum_le_sum_of_subset (filter_subset _ _)
-    exact_mod_cast (Nat.add_le_add_left a2 _).trans a1
+  have h3 := special' H N hZ
+  rw [← sum_erase_add _ _ (mem_univ (N.π s)), ← sum_erase_add _ _ (mem_univ (N.π s))] at h1
+  unfold Slack at hc
   have h5 : ∑ Y ∈ univ.erase (N.π s), ((sz N Y : ℚ) - 2) + (sz N (N.π s) - 2) =
       (Fintype.card V : ℕ) - 2 * (Fintype.card N.P : ℕ) := by
     rw [sum_erase_add _ _ (mem_univ (N.π s)), sum_sub_distrib, ← sum_sz N]
     simp; ring
   simp only [LL]
   rw [sum_sub_distrib, sum_add_distrib, sum_add_distrib, ← mul_sum]
-  have h6 : (0 : ℚ) ≤ n := by linarith [H.hn]
-  have h7 := mul_le_mul_of_nonneg_left h4 h6
   have h8 : n * ∑ Y ∈ univ.erase (N.π s), ((sz N Y : ℚ) - 2) + n * (sz N (N.π s) - 2) =
       n * ((Fintype.card V : ℕ) - 2 * (Fintype.card N.P : ℕ)) := by rw [← mul_add, h5]
   linarith
