@@ -1,5 +1,4 @@
-import ShortRel.Odd
-import ShortRel.Few
+import ShortRel.SixSmall
 
 /-! The two families of `lovasz/SHORT_RELATIONS.md`: `aba` inverts `c(ab)c`, or commutes with it. -/
 
@@ -370,9 +369,7 @@ theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
 
 /-- `aba` commutes with `c(ab)c`, for a parity and an even number of points. -/
 theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
-    (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2)
-    (hd : 30 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
-      ∃ k : ℕ, Odd k ∧ (b * c) ^ k ∈ Subgroup.zpowers ((a * b * a * c) ^ 4)) :
+    (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have P := L.toPar
   have hq : Commute (turn a b c ^ 4) (a * b) := by
@@ -433,46 +430,6 @@ theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     rw [h2] at h1
     calc t ^ 2 * φ c = φ c * (φ c * t ^ 2 * φ c) := by simp only [mul_assoc, P'.cc]
       _ = φ c * t ^ 2 := by rw [h1]
-  have tA : t ^ 2 ∉ D' := fun h => haD (by
-    have h1 : φ a = t ^ 2 * φ b * (t ^ 2)⁻¹ := by rw [k1, mul_inv_cancel_right]
-    rw [h1]; exact Subgroup.mul_mem _ (Subgroup.mul_mem _ h hbD) (Subgroup.inv_mem _ h))
-  have tB : φ a * t ^ 2 * φ a ∉ D' := by
-    intro h
-    -- then `D'` contains `a b c b a`, and with it `t²`
-    have h1 : φ a * φ b * φ c * φ b * φ a ∈ D' := by
-      have e : φ a * φ b * φ c * φ b * φ a =
-          (φ a * t ^ 2 * φ a) * φ c * (φ a * t ^ 2 * φ a)⁻¹ := by
-        have e1 : φ a * t ^ 2 * φ a = φ a * φ b * t ^ 2 := by
-          rw [mul_assoc, k2, mul_assoc]
-        rw [e1, eq_mul_inv_iff_mul_eq]
-        calc φ a * φ b * φ c * φ b * φ a * (φ a * φ b * t ^ 2)
-            = φ a * φ b * (φ c * t ^ 2) := by simp only [mul_assoc, P'.aa, P'.bb]
-          _ = φ a * φ b * t ^ 2 * φ c := by rw [← k3]; simp only [mul_assoc]
-      rw [e]; exact Subgroup.mul_mem _ (Subgroup.mul_mem _ h hcD) (Subgroup.inv_mem _ h)
-    apply tA
-    have e : t ^ 2 = φ b * (φ a * φ b * φ c * φ b * φ a) * φ b * φ c := by
-      rw [htd, pow_two, turn]
-      calc φ a * φ b * φ a * φ c * (φ a * φ b * φ a * φ c)
-          = (φ b * φ a * φ b) * φ c * (φ b * φ a * φ b) * φ c := by
-            rw [← P'.braid]; simp only [mul_assoc]
-        _ = _ := by simp only [mul_assoc]
-    rw [e]
-    exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ hbD h1) hbD) hcD
-  have ht' : t ^ (2 * 2) = 1 := ht
-  have hA : ∀ i : ℕ, t ^ i ∈ D' → 4 ∣ i := by
-    intro i hi
-    by_contra h
-    obtain ⟨k, m, hk⟩ := exponent (Or.inl rfl) (i := i) h
-    exact tA (by rw [← pow_exponent ht' hk]; exact Subgroup.pow_mem _ hi k)
-  have hB : ∀ i : ℕ, φ a * t ^ i * φ a ∈ D' → 4 ∣ i := by
-    intro i hi
-    by_contra h
-    obtain ⟨k, m, hk⟩ := exponent (Or.inl rfl) (i := i) h
-    have h1 := Subgroup.pow_mem _ hi k
-    rw [conj_pow P'.I.a2, pow_exponent ht' hk] at h1
-    exact tB h1
-  rcases hd with hd | ⟨hd, k, hk, hbc⟩
-  · exact hamilton_few L (by decide) hq F P' (by omega) (by omega) hev hA hB
   -- `c(aba)c = aba t²` commutes with `b`
   have e : φ c * (φ a * φ b * φ a) * φ c = φ a * φ b * φ a * t ^ 2 := by
     rw [htd, pow_two, turn]
@@ -480,13 +437,27 @@ theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
         = (φ a * φ b * φ a) * (φ a * φ b * φ a) * (φ c * (φ a * φ b * φ a) * φ c) := by
           rw [P'.s2, one_mul]
       _ = _ := by simp only [mul_assoc]
-  refine hamilton_odd L hq F P' hd hev' ?_ hk hbc hA hB
-  rw [e]
-  calc φ a * φ b * φ a * t ^ 2 * φ b = φ a * φ b * (φ a * φ a) * t ^ 2 := by
-        rw [mul_assoc _ (t ^ 2), k1]; simp only [mul_assoc]
-    _ = φ a * φ b * t ^ 2 := by rw [P'.I.a2, mul_one]
-    _ = φ b * (φ a * φ b * φ a * t ^ 2) := by
-        rw [P'.braid]; simp only [← mul_assoc, P'.I.b2, one_mul]
+  have R : Rel (φ a) (φ b) (φ c) := by
+    refine ⟨P'.I.a2, P'.I.b2, P'.I.c2, P'.braid, ?_, ?_⟩
+    · rw [e]
+      calc φ a * φ b * φ a * t ^ 2 * φ a = φ a * φ b * φ a * φ b * t ^ 2 := by
+            rw [mul_assoc _ (t ^ 2), k2, ← mul_assoc]
+        _ = φ b * φ a * t ^ 2 := by
+            rw [P'.braid]; simp only [mul_assoc, P'.bb]
+        _ = φ a * (φ a * φ b * φ a * t ^ 2) := by simp only [mul_assoc, P'.aa]
+    · rw [e]
+      calc φ a * φ b * φ a * t ^ 2 * φ b = φ a * φ b * (φ a * φ a) * t ^ 2 := by
+            rw [mul_assoc _ (t ^ 2), k1]; simp only [mul_assoc]
+        _ = φ a * φ b * t ^ 2 := by rw [P'.I.a2, mul_one]
+        _ = φ b * (φ a * φ b * φ a * t ^ 2) := by
+            rw [P'.braid]; simp only [← mul_assoc, P'.I.b2, one_mul]
+  have : Fintype H := Fintype.ofFinite H
+  obtain ⟨hd, S, hS, hSc⟩ := forest_all P' R haD hev'
+  have X := six_pts P' R haD hd
+  have h6 := ncard_six X
+  rw [← map_D] at hS hSc
+  rw [← map_D] at h6
+  exact hamilton_six L hs hq F X haD hS (by rw [h6]; exact hSc)
 
 /-! ### The statements -/
 
@@ -533,16 +504,13 @@ theorem hamilton_of_inverting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b =
   rw [h4, mul_assoc, h2, ← mul_assoc, h1, mul_assoc]
 
 /-- **Family 2.** `a, b, c` are distinct involutions that generate a finite group, `(ab)³ = 1`, and
-`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 30, or degree at
-least 13 and there an odd power of `bc` is trivial, the Cayley graph has a Hamilton cycle. -/
+`aba` commutes with `c(ab)c`. Then the Cayley graph has a Hamilton cycle. -/
 theorem hamilton_of_commuting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
-    (hrel : Commute (a * b * a) (c * (a * b) * c))
-    (hd : 30 ≤ degree a b c 4 ∨ 13 ≤ degree a b c 4 ∧
-      ∃ k : ℕ, Odd k ∧ (b * c) ^ k ∈ Subgroup.zpowers ((a * b * a * c) ^ 4)) :
+    (hrel : Commute (a * b * a) (c * (a * b) * c)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_ hd
+  refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_
   have P := L.toPar
   have h2 : (c * (a * b * a) * c) * (a * b) = a * b * (c * (a * b * a) * c) := by
     have h := congrArg (fun x => c * x * c) hrel.eq
