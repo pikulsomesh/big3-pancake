@@ -14,9 +14,9 @@ For odd |K| it is enough that d ≥ 42,000. The most important case is K = 1, wh
 
 > **Corollary.** If ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 and |bc| is even and at least 21,000, X has a Hamilton cycle.
 
-There is no condition on |ac| and none on relations. The same holds with a and b exchanged.
+There is no condition on |ac| and none on relations. The same holds with a and b exchanged; d, v and K are then those of ⟨a, c⟩.
 
-For K = 1, [FACE_ALL.md](FACE_ALL.md) has no such large bound, but it needs |ac| even and 4 ≤ |ac| ≤ |bc|. What this file adds for K = 1 is the case where |ac| is odd.
+For K = 1, [FACE_ALL.md](FACE_ALL.md) has no such large bound, but it needs |ac| even and 4 ≤ |ac| ≤ |bc|. What this file adds for K = 1 is the case where |ac| is odd, and the case where |ac| is even and larger than |bc| while ⟨a, c⟩ ∩ b⟨a, c⟩b is not known to be 1.
 
 ## 2. The proof
 
@@ -31,13 +31,13 @@ If X is not bipartite or v is odd, a Hamilton cycle is known ([NONBIPARTITE.md](
 
 The reason for one or two: a inverts K, as b does, because (ab)³ = 1. Going once along the cycle shifts by the square of a generator of K, which has one orbit on K if q is odd and two if q is even.
 
-**The tree.** The hexagons that do not meet P are untouched. Each of them meets three different cycles. If some of them form a spanning tree on the cycles, switching these one after another joins three cycles into one each time, and one cycle is left. An odd number of vertices is necessary for such a tree, and this is the only point where |bc| even is used.
+**The tree.** The hexagons that do not meet P are untouched. Each of them meets three different cycles. If some of them form a spanning tree on the cycles, switching these one after another joins three cycles into one each time, and one cycle is left. An odd number of vertices is necessary for such a tree, and for odd q this is the only point where |bc| even is used. For even q, |bc| is even anyway.
 
 The tree exists by the min-max formula of [PROOF.md](PROOF.md), section 5. A failure gives a partition of the cycles into parts and blocks that are almost closed under triples, with a total below a bound. The weight at each cycle is almost the same as before the explosion, so the account of [EVEN.md](EVEN.md) works for large d, with one new case for odd q: up to two parts can be large sets that consist mostly of the cycles for j = 1, …, n. Two such parts would split the neighbours of P into two sets that are almost complete and hardly joined to each other. By symmetry every point would have such neighbours, and comparing P with a point in one of the two sets gives a contradiction. For even q the account is transferred from the odd case, since the cycles cover those vertices twice; the condition v ≥ 1.02 d is used only there. The full count is in Lean. ∎
 
 ## 3. Computed
 
-- `check_explode.py` explodes a point in random bipartite groups of order at most 3,000 and counts the cycles. The number was as stated in 52 of 52 groups. In the 34 groups of order at most 1,000 it then completed a Hamilton cycle by switching hexagons away from P, and walked it. In all of these d is tiny.
+- `check_explode.py` explodes a point in random bipartite groups of order at most 3,000 and counts the cycles. It stops after 40 seconds, so the counts vary. In one run the number was as stated in 52 of 52 groups. In the 34 of them with order at most 1,000 it then completed a Hamilton cycle by switching hexagons away from P, and walked it. In all of these d is tiny.
 - In another test the tree existed in all 1,622 groups with K = 1 that were tried, for any d (random groups, some may repeat). So the large bound may not be needed for K = 1. This is not proved.
 - For |K| even there are failures with small d: for d = 6, v = 8 and |K| = 2, 4, 8, 10 (orders 96, 192, 384, 480) the tree does not exist.
 
