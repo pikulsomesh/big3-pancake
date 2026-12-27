@@ -52,13 +52,12 @@ lemma Ok.num (hm : 0 < m) {y : G} (hy : y ∈ Subgroup.closure {b, c}) :
 include X
 
 /-- a relation `(ac)^i y a d = 1` -/
-lemma Ok.relJ (hm : 0 < m)
-    (hJ : ∀ i x y, 2 ≤ i → i ≤ l / 2 → x < 2 * m → y < 2 * m → (x + y) % 2 = 1 → ev a b c (jw i x y) ≠ 1)
-    {i : ℕ} (h2 : 2 ≤ i) (hi : i ≤ l / 2) {y d : G} (hy : y ∈ Subgroup.closure {b, c})
+lemma Ok.relJ (hm : 0 < m) {i : ℕ}
+    (hJ : ∀ x y, x < 2 * m → y < 2 * m → (x + y) % 2 = 1 → ev a b c (jw i x y) ≠ 1) {y d : G} (hy : y ∈ Subgroup.closure {b, c})
     (hd : d ∈ Subgroup.closure {b, c}) (h : (a * c) ^ i * y * a * d = 1) : False := by
   obtain ⟨s, hs, rfl⟩ := O.num hm hy
   obtain ⟨t, ht, rfl⟩ := O.num hm hd
-  refine hJ i s t h2 hi hs ht ?_ ?_
+  refine hJ s t hs ht ?_ ?_
   · have := congrArg χ h
     rw [map_mul, map_mul, map_mul, map_pow, map_mul, X.xa, X.xc, X.dw, X.dw, map_one] at this
     apply neg_pow_odd
@@ -98,7 +97,7 @@ theorem Ok.faceG [Finite G] (hgen : Subgroup.closure {a, b, c} = ⊤) (hm : 5 �
           rw [eq_inv_iff_mul_eq_one, ← h, pow_one]; simp only [mul_assoc]
         have := O.free (c * y) (Subgroup.mul_mem _ hcD hy) (h1 ▸ Subgroup.inv_mem _ hd)
         rw [eq_inv_of_mul_eq_one_right this, ic]
-      · exact (O.relJ X (by omega) hJ h2 hj hy hd h).elim
+      · exact (O.relJ X (by omega) (fun x y => hJ j x y h2 hj) hy hd h).elim
     intro j hj y hy d hd h
     rcases Nat.lt_or_ge (l / 2) j with h2 | h2
     swap

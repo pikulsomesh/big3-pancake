@@ -51,6 +51,9 @@ def jw (i x y : ℕ) : List ℕ := (List.replicate i [0, 2]).flatten ++ dw x ++ 
 def listJ (l m : ℕ) : List (List ℕ) :=
   (List.range' 2 (l / 2 - 1)).flatMap fun i => (List.range (2 * m)).flatMap fun x =>
     ((List.range (2 * m)).filter fun y => (x + y) % 2 == 1).map fun y => jw i x y
+/-- the part of `listJ` with `i = 3` -/
+def listJ3 (m : ℕ) : List (List ℕ) := (List.range (2 * m)).flatMap fun x =>
+  ((List.range (2 * m)).filter fun y => (x + y) % 2 == 1).map fun y => jw 3 x y
 /-- `a b (ac)^i b a y = 1` -/
 def bw (i k : ℕ) : List ℕ := 0 :: 1 :: ((List.replicate i [0, 2]).flatten ++ 1 :: 0 :: dw (2 * k))
 def listB (l m : ℕ) : List (List ℕ) :=
@@ -70,6 +73,10 @@ lemma mem_listJ {l m i x y : ℕ} (h1 : 2 ≤ i) (h2 : i ≤ l / 2) (hx : x < 2 
     (h : (x + y) % 2 = 1) : jw i x y ∈ listJ l m := by
   simp only [listJ, List.mem_flatMap, List.mem_map, List.mem_filter, List.mem_range, List.mem_range'_1]
   exact ⟨i, by omega, x, hx, y, ⟨hy, by simpa using h⟩, rfl⟩
+lemma mem_listJ3 {m x y : ℕ} (hx : x < 2 * m) (hy : y < 2 * m) (h : (x + y) % 2 = 1) :
+    jw 3 x y ∈ listJ3 m := by
+  simp only [listJ3, List.mem_flatMap, List.mem_map, List.mem_filter, List.mem_range]
+  exact ⟨x, hx, y, ⟨hy, by simpa using h⟩, rfl⟩
 lemma mem_listB {l m i k : ℕ} (h1 : 1 ≤ i) (h2 : i < l) (hk : k < m) : bw i k ∈ listB l m := by
   simp only [listB, List.mem_flatMap, List.mem_map, List.mem_range, List.mem_range'_1]
   exact ⟨i, by omega, k, hk, rfl⟩
