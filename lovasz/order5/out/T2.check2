@@ -1,0 +1,17 @@
+T2:abcabc	excluded
+T2:abcbabcb	excluded
+T2:abcabcbc	excluded
+T2:abcbcabcbc	excluded
+T2:abcbabcbcb	excluded
+T2:abcbcbabcbcb	excluded
+T2:abcabcbcbc	excluded
+T2:abcbcabcbcbc	excluded
+T2:abcbabcbcbcb	excluded
+T2:abcbcbabcbcbcb	excluded
+T2:abcbcbcbabcbcbcb	excluded
+T2:abcabcbcbcbc	excluded
+T2:abcbabcbcbcbcb	excluded
+T2:abcbcbabcbcbcbcb	excluded
+T2:abcbcbcbabcbcbcbcb	excluded
+T2:abcbcbcbcbabcbcbcbcb	excluded
+# excl: 16
