@@ -1,8 +1,8 @@
 import ShortRel.Six
 import ShortRel.Few
 
-/-! The forest for the six points of the quotient, if a point has at least 14 neighbours
-(`lovasz/SIX_POINTS.md`, section 4). The two inner triples save three pairs of points. -/
+/-! Triples and pairs of points on the walk through six points: the two inner triples save three pairs
+(`lovasz/SIX_POINTS.md`, section 4). -/
 
 namespace ShortRel
 
@@ -241,32 +241,6 @@ lemma inside_ge {χ : G →* ℤˣ} (P : Par a b c χ) (H : Pts a b c (Subgroup.
   have h5 := card_le_card h4
   rw [card_union_of_disjoint hdis] at h5
   unfold inside
-  omega
-
-/-- **A forest for six points** with two inner triples, if a point has at least 14 neighbours. -/
-theorem forest_six {χ : G →* ℤˣ} (P : Par a b c χ) (H : Pts a b c (Subgroup.closure {b, c}))
-    {Z : Finset (G ⧸ Subgroup.closure {b, c})} {g g' : G} (hZ : Z.card = 6)
-    (h : tri a b (Subgroup.closure {b, c}) g ⊆ Z) (h' : tri a b (Subgroup.closure {b, c}) g' ⊆ Z)
-    (hne : tri a b (Subgroup.closure {b, c}) g ≠ tri a b (Subgroup.closure {b, c}) g')
-    (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c})))
-    (hd : 14 ≤ (nbrs a (Subgroup.closure {b, c})).ncard) :
-    ∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ Subgroup.closure {b, c})) S ∧
-      2 * S.card + Z.card = Nat.card (G ⧸ Subgroup.closure {b, c}) := by
-  refine FaceSmall.forest H (by omega) hv (by rw [hZ]; decide) (by omega) (by omega) ?_
-  have h1 := inside_ge P H h h' hne
-  have h2 := blocked_inside H Z
-  have h3 : ∑ pq ∈ Z.offDiag, cod a b (Subgroup.closure {b, c}) pq.1 pq.2 ≤ Z.offDiag.card • FaceSmall.unit a (Subgroup.closure {b, c}) := by
-    refine sum_le_card_nsmul _ _ _ fun pq hpq => ?_
-    have h := H.codeg_le pq.1 pq.2 (mem_offDiag.1 hpq).2.2
-    have h3 := FaceSmall.unit_mul (a := a) (D := Subgroup.closure {b, c})
-    exact Nat.le_of_mul_le_mul_left (by rw [← h3]; exact h) (by omega)
-  rw [offDiag_card, smul_eq_mul, hZ] at h3
-  have hu : 0 < FaceSmall.unit a (Subgroup.closure {b, c}) := by
-    have := FaceSmall.unit_mul (a := a) (D := Subgroup.closure {b, c})
-    have h1 : 0 < Nat.card (Subgroup.closure {b, c}) := Nat.card_pos
-    by_contra h
-    rw [Nat.eq_zero_of_not_pos h] at this; omega
-  have h4 := Nat.mul_le_mul_right (FaceSmall.unit a (Subgroup.closure {b, c})) hd
   omega
 
 end Count

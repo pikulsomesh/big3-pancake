@@ -1,6 +1,5 @@
 import ShortRel.Odd
-import ShortRel.Few
-import ShortRel.SixForest
+import ShortRel.SixCount
 
 /-! The two families of `lovasz/SHORT_RELATIONS.md`: `aba` inverts `c(ab)c`, or commutes with it. -/
 
@@ -372,7 +371,7 @@ theorem inverting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
 /-- `aba` commutes with `c(ab)c`, for a parity and an even number of points. -/
 theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
     (hs : turn a b c ^ 2 * (a * b) = b * a * turn a b c ^ 2)
-    (hd : 14 ≤ degree a b c 4 ∨ 9 ≤ degree a b c 4 ∧ Odd (degree a b c 4)) :
+    (hd : 8 ≤ degree a b c 4) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have P := L.toPar
   have hq : Commute (turn a b c ^ 4) (a * b) := by
@@ -456,15 +455,10 @@ theorem commuting_aux [Fintype G] [DecidableEq G] (L : Loop a b c χ)
             rw [P'.braid]; simp only [← mul_assoc, P'.I.b2, one_mul]
   have : Fintype H := Fintype.ofFinite H
   have hn : (nbrs (φ a) D').ncard = degree a b c 4 := by rw [hD', ← map_D, degree_eq F]
-  have hS : ∃ S : Finset H, JoinsAll (φ a) (φ b) (sixPoints (φ a) (φ b) (φ c) D') S ∧
-      2 * S.card + 6 = Nat.card (H ⧸ D') := by
-    rcases hd with hd | ⟨hd, ho⟩
-    · exact six_forest_large P' R haD hev' (by rw [hn]; exact hd)
-    · exact six_forest_odd P' R haD hev' (by rw [hn]; omega) (by rw [hn]; exact ho)
-  obtain ⟨S, hS, hSc⟩ := hS
+  obtain ⟨S, hS, hSc⟩ := forest_eight P' R haD hev' (by rw [hn]; exact hd)
   have X := six_pts P' R haD (by rw [hn]; omega)
   have h6 := ncard_six X
-  rw [hD', ← map_D] at hS hSc
+  rw [← map_D] at hS hSc
   rw [← map_D] at h6
   exact hamilton_six L hs hq F X haD hS (by rw [h6]; exact hSc)
 
@@ -513,13 +507,12 @@ theorem hamilton_of_inverting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b =
   rw [h4, mul_assoc, h2, ← mul_assoc, h1, mul_assoc]
 
 /-- **Family 2.** `a, b, c` are distinct involutions that generate a finite group, `(ab)³ = 1`, and
-`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 14, or odd degree at
-least 9, the Cayley graph has a Hamilton cycle. -/
+`aba` commutes with `c(ab)c`. If the quotient by `(abac)⁴` has degree at least 8, the Cayley graph has a Hamilton cycle. -/
 theorem hamilton_of_commuting (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (hrel : Commute (a * b * a) (c * (a * b) * c))
-    (hd : 14 ≤ degree a b c 4 ∨ 9 ≤ degree a b c 4 ∧ Odd (degree a b c 4)) :
+    (hd : 8 ≤ degree a b c 4) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   refine reduce a b c ha hb hc hab hac hbc hgen h3 fun χ L => commuting_aux L ?_ hd
   have P := L.toPar

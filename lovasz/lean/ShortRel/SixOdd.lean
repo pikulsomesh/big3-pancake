@@ -1,9 +1,8 @@
 import ShortRel.SixLarge
 import ShortRel.Odd
 
-/-! The forest for the six points of the quotient, if a point has an odd number of neighbours, at least
-eight. We divide by the rotations that fix two neighbours. After that `bc` has odd order, and the proof
-of Theorem D works (`lovasz/SIX_POINTS.md`, sections 2 and 4). -/
+/-! The rotations that fix two neighbours. They form a normal subgroup without effect on the points; we
+divide by it (`lovasz/SIX_POINTS.md`, section 2). -/
 
 namespace ShortRel
 
@@ -126,35 +125,5 @@ lemma pow_nbrs [Finite G] (R : Rel a b c) :
   exact ⟨hbc e, by rw [P.ia]; exact h1, hχ e⟩
 
 end
-
-/-- The hypotheses about the triples and the points of the walk. -/
-lemma tight_six [Fintype G] {r : G} {D : Subgroup G} (S : Setting a b r D)
-    (hd : 8 ≤ (nbrs a D).ncard)
-    {Z : Finset (G ⧸ D)} (h6 : Z.card = 6) (hin : (inner a b D Z).Nonempty)
-    (hn : ∀ x ∈ Z, ∃ h : G, (h : G ⧸ D) = x ∧ ((h * a : G) : G ⧸ D) ∈ Z) : Tight a b D Z := by
-  obtain ⟨g, hg⟩ := hin
-  refine ⟨Finset.card_pos.1 (by omega), hn, fun K P hK hne hdis hdj hcl hc => ?_⟩
-  have h1 : 0 < (inner a b D K).card := Finset.card_pos.2 ⟨g, by
-    rw [mem_inner] at hg ⊢; exact ⟨hK hg.1, hK hg.2.1, hK hg.2.2⟩⟩
-  have h2 := Finset.card_le_card hK
-  have h3 : 2 * P.card < K.card := Nat.lt_of_mul_lt_mul_left (a := Nat.card D) (by nlinarith)
-  by_cases hP : P.card ≤ 1
-  · omega
-  push Not at hP
-  obtain ⟨C, hC, C', hC', hCC⟩ := Finset.one_lt_card.1 hP
-  have hbd : Tutte.bdry (Nb a D) C ⊆ K := by
-    intro y hy
-    obtain ⟨h4, _, hx, h, rfl, rfl⟩ := Tutte.mem_bdry.1 hy
-    exact (hcl C hC h hx).resolve_left h4
-  obtain ⟨y, hy⟩ := hne C' hC'
-  have hfar : (Tutte.far (Nb a D) C).Nonempty := by
-    refine ⟨y, Tutte.mem_far.2 ⟨fun h => hCC (hdj C hC C' hC' y h hy), ?_⟩⟩
-    rintro _ hx ⟨h, rfl, h5⟩
-    rcases hcl C hC h hx with h6 | h6
-    · exact hCC (hdj C hC C' hC' y (h5 ▸ h6) hy)
-    · exact hdis C' hC' y hy (h5 ▸ h6)
-  have h4 := (arcTr S).connectivity C (hne C hC) hfar
-  have h5 := Finset.card_le_card hbd
-  omega
 
 end ShortRel

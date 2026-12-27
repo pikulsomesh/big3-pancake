@@ -1,7 +1,7 @@
 import ShortRel.SixOdd
 
-/-! The forest for the six points in the quotient by `(abac)⁴`, for an odd number of neighbours from 9 on,
-and for every number from 14 on (`lovasz/SIX_POINTS.md`, section 4). -/
+/-! The six points of the walk, and the reduction of the forest to groups where `(bc)ᵈ = 1`, `d` the number
+of neighbours of a point (`lovasz/SIX_POINTS.md`, sections 2 and 4). -/
 
 namespace ShortRel
 
@@ -70,77 +70,19 @@ lemma pts_of [Fintype G] (P : Par a b c χ) (haD : a ∉ Subgroup.closure {b, c}
     Pts a b c (Subgroup.closure {b, c}) :=
   ⟨⟨P.I.a2, P.I.b2, P.braid, Subgroup.subset_closure (by simp)⟩, P.I.c2, rfl, P.gen, haD⟩
 
-/-- At least 14 neighbours. -/
-theorem six_forest_large [Fintype G] (P : Par a b c χ) (R : Rel a b c)
-    (haD : a ∉ Subgroup.closure {b, c}) (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c})))
-    (hd : 14 ≤ (nbrs a (Subgroup.closure {b, c})).ncard) :
-    ∃ S : Finset G, JoinsAll a b (sixPoints a b c (Subgroup.closure {b, c})) S ∧
-      2 * S.card + 6 = Nat.card (G ⧸ Subgroup.closure {b, c}) := by
-  have X := six_pts P R haD (by omega)
-  have hn := ncard_six X
-  let Z := (Set.toFinite (sixPoints a b c (Subgroup.closure {b, c}))).toFinset
-  have hZ : (Z : Set _) = sixPoints a b c (Subgroup.closure {b, c}) := by simp only [Z, Set.Finite.coe_toFinset]
-  have hZm : ∀ k < 6, ((start a (six b c) k : G) : G ⧸ Subgroup.closure {b, c}) ∈ Z := fun k hk => by
-    rw [← Finset.mem_coe, hZ]; exact ⟨k, hk, rfl⟩
-  have hZc : Z.card = 6 := by rw [← hn, ← Set.ncard_coe_finset, hZ]
-  have sub : ∀ k, k = 0 ∨ k = 3 →
-      tri a b (Subgroup.closure {b, c}) (start a (six b c) k * c) ⊆ Z := by
-    intro k hk x hx
-    rw [six_tri R hk] at hx
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-    rcases hx with rfl | rfl | rfl <;> exact hZm _ (by omega)
-  obtain ⟨S, hS, hSc⟩ := forest_six P (pts_of P haD) hZc (sub 0 (Or.inl rfl)) (sub 3 (Or.inr rfl))
-    (by
-      intro h
-      rw [six_tri R (Or.inl rfl), six_tri R (Or.inr rfl)] at h
-      have := (Finset.ext_iff.1 h (start a (six b c) 0 : G)).1 (by simp)
-      simp only [Finset.mem_insert, Finset.mem_singleton] at this
-      rcases this with h | h | h
-      · exact absurd (X.dist 0 (by omega) 3 (by omega) (QuotientGroup.eq.1 h)) (by omega)
-      · exact absurd (X.dist 0 (by omega) (3 + 1) (by omega) (QuotientGroup.eq.1 h)) (by omega)
-      · exact absurd (X.dist 0 (by omega) (3 + 2) (by omega) (QuotientGroup.eq.1 h)) (by omega))
-    hv hd
-  exact ⟨S, hZ ▸ hS, by rw [← hSc, hZc]⟩
+/-- The forest for the six points of the walk. -/
+def HasForest (a b c : G) : Prop :=
+  ∃ S : Finset G, JoinsAll a b (sixPoints a b c (Subgroup.closure {b, c})) S ∧
+    2 * S.card + 6 = Nat.card (G ⧸ Subgroup.closure {b, c})
 
-/-- `bc` of odd order. -/
-theorem six_forest_pow [Fintype G] (P : Par a b c χ) (R : Rel a b c)
+/-- Divide by the rotations that fix two neighbours: it is enough to find the forest if `(bc)ᵈ = 1`. -/
+theorem forest_of_quot [Fintype G] (P : Par a b c χ) (R : Rel a b c)
     (haD : a ∉ Subgroup.closure {b, c}) (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c})))
-    (hd : 8 ≤ (nbrs a (Subgroup.closure {b, c})).ncard) {k : ℕ} (hk : Odd k) (hbc : (b * c) ^ k = 1) :
-    ∃ S : Finset G, JoinsAll a b (sixPoints a b c (Subgroup.closure {b, c})) S ∧
-      2 * S.card + 6 = Nat.card (G ⧸ Subgroup.closure {b, c}) := by
-  have X := six_pts P R haD (by omega)
-  have hn := ncard_six X
-  let Z := (Set.toFinite (sixPoints a b c (Subgroup.closure {b, c}))).toFinset
-  have hZ : (Z : Set _) = sixPoints a b c (Subgroup.closure {b, c}) := by simp only [Z, Set.Finite.coe_toFinset]
-  have hZm : ∀ x, x ∈ Z ↔ x ∈ sixPoints a b c (Subgroup.closure {b, c}) := fun x => by
-    rw [← hZ, Finset.mem_coe]
-  have hZc : Z.card = 6 := by rw [← hn, ← Set.ncard_coe_finset, hZ]
-  have S := setting_odd P.I P.braid P.gen haD R.sb hk hbc
-  have hin : (inner a b (Subgroup.closure {b, c}) Z).Nonempty := by
-    refine ⟨start a (six b c) 0 * c, ?_⟩
-    have h := six_tri R (Or.inl rfl : (0 : ℕ) = 0 ∨ (0 : ℕ) = 3)
-    have sub : ∀ x ∈ tri a b (Subgroup.closure {b, c}) (start a (six b c) 0 * c), x ∈ Z := by
-      intro x hx
-      rw [h] at hx
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-      rw [hZm]
-      rcases hx with rfl | rfl | rfl
-      exacts [⟨0, by omega, rfl⟩, ⟨1, by omega, rfl⟩, ⟨2, by omega, rfl⟩]
-    rw [mem_inner]
-    exact ⟨sub _ (by simp [tri]), sub _ (by simp [tri]), sub _ (by simp [tri])⟩
-  obtain ⟨T, hT, hTc⟩ := diamond_forest S Z (Or.inr (tight_six S hd hZc hin fun x hx => by
-    obtain ⟨h, h1, h2⟩ := six_nb R ((hZm x).1 hx)
-    exact ⟨h, h1, (hZm _).2 h2⟩)) (by
-      rw [hZc, ← Nat.card_eq_fintype_card, add_assoc]; exact hv.add_odd (by decide))
-  exact ⟨T, hZ ▸ hT, by rw [← hTc, hZc]⟩
-
-/-- An odd number of neighbours: divide by the rotations that fix two neighbours. -/
-theorem six_forest_odd [Fintype G] (P : Par a b c χ) (R : Rel a b c)
-    (haD : a ∉ Subgroup.closure {b, c}) (hv : Even (Nat.card (G ⧸ Subgroup.closure {b, c})))
-    (hd : 8 ≤ (nbrs a (Subgroup.closure {b, c})).ncard)
-    (ho : Odd (nbrs a (Subgroup.closure {b, c})).ncard) :
-    ∃ S : Finset G, JoinsAll a b (sixPoints a b c (Subgroup.closure {b, c})) S ∧
-      2 * S.card + 6 = Nat.card (G ⧸ Subgroup.closure {b, c}) := by
+    {d : ℕ} (hdn : (nbrs a (Subgroup.closure {b, c})).ncard = d) (hd : 6 ≤ d)
+    (hf : ∀ (H : Type u) [Group H] [Fintype H] (a b c : H) (χ : H →* ℤˣ), Par a b c χ → Rel a b c →
+      a ∉ Subgroup.closure {b, c} → Even (Nat.card (H ⧸ Subgroup.closure {b, c})) →
+      (nbrs a (Subgroup.closure {b, c})).ncard = d → (b * c) ^ d = 1 → HasForest a b c) :
+    HasForest a b c := by
   have X := six_pts P R haD (by omega)
   have hn := ncard_six X
   have hpow := pow_nbrs P R
@@ -218,8 +160,8 @@ theorem six_forest_odd [Fintype G] (P : Par a b c χ) (R : Rel a b c)
   have hbc : (π b * π c) ^ (nbrs a (Subgroup.closure {b, c})).ncard = 1 := by
     rw [← map_mul, ← map_pow]
     exact (QuotientGroup.eq_one_iff _).2 hpow
-  obtain ⟨S, hS, hSc⟩ := six_forest_pow P' R' (fun h => haD (hmem a h))
-    (by rw [← hmD, ← hcard]; exact hv) (by rw [← hmD, ← hnb]; exact hd) ho hbc
+  obtain ⟨S, hS, hSc⟩ := hf (G ⧸ K) (π a) (π b) (π c) χ' P' R' (fun h => haD (hmem a h))
+    (by rw [← hmD, ← hcard]; exact hv) (by rw [← hmD, ← hnb]; exact hdn) (by rw [← hdn]; exact hbc)
   have X' := six_pts P' R' (fun h => haD (hmem a h)) (by rw [← hmD, ← hnb]; omega)
   have hn' := ncard_six X'
   rw [← hmD] at hS hSc hn'
