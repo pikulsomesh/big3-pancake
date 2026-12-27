@@ -518,6 +518,10 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `ManyNeighbours/` proves [`../MANY_NEIGHBOURS.md`](../MANY_NEIGHBOURS.md): a closed chain of 4 hexagons but none of 3, and |bc| ≥ 10¹⁸, with no condition on common neighbours. Nothing published is assumed. The main statement is `ManyNeighbours.hamilton_cycle_of_four_chain`. See [its page](ManyNeighbours/README.md).
 
+## Short relations
+
+`Dense/` proves [`../DENSE.md`](../DENSE.md): ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, a closed chain of 3 or 4 hexagons, and |bc| ≥ 10⁸³⁶, with no other condition. Nothing published is assumed. The main statements are `Dense.hamilton_cycle_of_chain` and `Dense.hamilton_cycle_of_large`. See [its page](Dense/README.md).
+
 ## Overlaps of odd order
 
 `OddOverlap/` proves [`../ODD_OVERLAP.md`](../ODD_OVERLAP.md): the result for large |bc| without very short relations when ⟨b, c⟩ ∩ a⟨b, c⟩a consists of powers of bc and has odd order, and CORE_LOOPS.md without its condition on the gcd. Nothing published is assumed. The main statements are `OddOverlap.theoremA` and `hamilton_of_core_walk`. See [its page](OddOverlap/README.md). `Reflection/` proves Theorems 3 and 4 there: overlaps with short relations, and overlaps that contain a reflection (`OddShort.theoremB`, `Reflection.theoremC`). See [its page](Reflection/README.md).
