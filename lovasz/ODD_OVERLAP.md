@@ -67,6 +67,6 @@ For K₀ ≠ 1 do this in G/K₀ and lift the tree as in section 2. ∎
 ## 5. What is left
 
 - The exception (ac)³ ∈ K, (ac)³ ≠ 1 in Theorem 3.
-- Two points with many common neighbours, compare [MANY_NEIGHBOURS.md](MANY_NEIGHBOURS.md) for D ∩ aDa = 1.
+- Two points with many common neighbours: settled for very large |bc| in most cases, see [OVERLAP_LARGE.md](OVERLAP_LARGE.md).
 - |K₀| even, and (rb)² ∈ K₀. For |bc| even, [EXPLODE.md](EXPLODE.md) covers K inside ⟨bc⟩ when d is at least 84,000.
 - |bc| below the bounds.
