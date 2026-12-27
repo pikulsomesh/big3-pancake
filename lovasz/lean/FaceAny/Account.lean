@@ -336,13 +336,13 @@ lemma LL_big {Y : N.P} (hY : Y ≠ N.π s) (hk : 2 ≤ sz N Y) :
 end
 
 section
-variable (H : Sys τ s w n Z) (N : Normal τ 4 Z.card) (hZ : ∀ z ∈ Z, N.π z = N.π s)
-include H hZ
+variable (H : Sys τ s w n Z) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s) {Δ : ℚ} (hc : Slack N w n Z s Δ)
+include H hZ hc
 
 /-- **The main inequality.** -/
 lemma main_ineq : 2 * n + ∑ B ∈ big N, val N w n Z s B + ∑ Y ∈ Sg N s, (be N Y - 1) * bP N w Z Y ≤
-    eta n * ∑ S ∈ Fr N s, bP N w Z S := by
-  have h1 := base H N hZ
+    eta n * ∑ S ∈ Fr N s, bP N w Z S + Δ := by
+  have h1 := base H N hZ hc
   have h2 : ∑ B ∈ big N, val N w n Z s B = n * ∑ B ∈ big N, (wt B.card : ℚ) +
       ∑ Y ∈ univ.erase (N.π s), ∑ B ∈ (big N).filter (fun B => Y ∈ B), xx N w n Z B Y +
         ∑ B ∈ big N, ta N w Z s B := by
@@ -420,8 +420,8 @@ noncomputable def out (N : Normal τ e o) (s : V) (𝓡 : Finset (Finset N.P)) :
 lacks at most `θ·bl` of its singles, then only the singles outside `𝓡` are paid by the special part. -/
 lemma main_out (𝓡 : Finset (Finset N.P)) (h𝓡 : 𝓡 ⊆ big N) (h : ∀ B ∈ big N, B ∉ 𝓡 →
     0 ≤ val N w n Z s B + eta n * ∑ Y ∈ B.filter (fun Y => sz N Y = 1 ∧ Y ≠ N.π s), bP N w Z Y) :
-    2 * n + ∑ B ∈ 𝓡, val N w n Z s B ≤ eta n * ∑ Y ∈ out N s 𝓡, bP N w Z Y := by
-  have M := main_ineq H N hZ
+    2 * n + ∑ B ∈ 𝓡, val N w n Z s B ≤ eta n * ∑ Y ∈ out N s 𝓡, bP N w Z Y + Δ := by
+  have M := main_ineq H N hZ hc
   have e2 := eta_pos H
   have e3 := eta_le H
   rw [← sum_sdiff h𝓡] at M
