@@ -12,7 +12,7 @@ Theorems A, B, C and D of [`../../VERTEX_LINK.md`](../../VERTEX_LINK.md). Nothin
 | Lemma 4, for any two hexagons that cross on the face | `VertexLink.Cross.good` | `Cross.lean` |
 | Lemma 5 (the graph of twin pairs) | `VertexLink.Cls.twin_one`, `Cls.pairs`, `Pairs.surf` | `Twin.lean`, `TwinGraph.lean` |
 | Lemma 6 (the number of lifted cycles is odd) | `VertexLink.Over.odd_card` | `LiftParity.lean` |
-| Lemma 7 (joining an odd number of cycles) | `VertexLink.Gather.good` | `Gather.lean` |
+| Lemma 7 (joining an odd number of cycles) | `VertexLink.Gather.good`; `Copies.reach_copies` if Z has more cycles than there are copies | `Gather.lean` |
 | the lift of a 2-factor and forest from G/N to G | `VertexLink.Over.hamilton_of_plan` | `Lift.lean` |
 | Lemma 2 and Theorem 0, when the counting allows it | `VertexLink.Cls.plan_of_parts` | `Main.lean` |
 | Lemma 3 (sets with few neighbours, \|bc\| = 8, 10) | `VertexLink.Surf.many_nb` | `Atom.lean` |
