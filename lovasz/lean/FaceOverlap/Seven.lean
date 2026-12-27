@@ -136,7 +136,8 @@ lemma away_ge {G : Type u} [Group G] [Fintype G] {a c : G} {D : Subgroup G} (N :
 `(bc)^(|bc|/k) = (ac)^u`. Let `N` be the largest normal subgroup of `G` in `⟨ac⟩`. In `G/N` let `l` be the
 order of `ac`, let the points be the cosets of `⟨b, c⟩` and let `d ≥ 40` be the number of neighbours of a
 point. Let `l ≤ 4d/9 - 40/9`. If `N` is larger than `K`, let `l ≥ 4` and let there be at least `l² + 2.2 l`
-points in `G/N`, or at least `2.2 |bc|` faces of `G/N` that are disjoint from the face `⟨a, c⟩`.
+points in `G/N`, or at least `2.2 m` faces of `G/N` that are disjoint from the face `⟨a, c⟩`, where `m` is the
+order of `bc` in `G/N`.
 
 In `G` let `Z` be the set of points of the face `⟨a, c⟩`, let `2n` be the number of neighbours of a point, let
 every point outside `Z` have at most `zmax` neighbours in `Z`, and let `z` be the number of units of triples
