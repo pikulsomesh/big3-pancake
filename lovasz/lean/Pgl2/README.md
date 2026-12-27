@@ -23,7 +23,9 @@ This folder proves Lemmas 1 and 2, Theorems A and B and Propositions D and E of 
 4. Lemma 2. The two cases are told apart by the commutator of J and aJa: if its square is 0, then a and bc fix a common line, which is the page's case 2. There the page counts 2m² paths, at most two to each point. Here only the m² paths through a rotation and then a reflection are counted, and they all have different ends.
 5. Theorem B. The bound of LARGE_ODD.md for the distance has no exception for small diameters in Lean, so m ≥ 12 is enough.
 6. Proposition E follows from Theorem 3 of LARGE_ODD.md, which is in Lean. The condition |ac| ≥ 5 is not needed.
-7. Theorem A on the page says that the maximum is equal to 4. Lean proves "at most 4", which is what is used.
+7. Lemma 1 (v) has no lemma of its own. It is part of the proof of Lemma 2 (`Sys.bad` in `Ball.lean`).
+8. Proposition D on the page adds that G is then in the family of its section 5. That is Lemma 3, so Lean proves only the common eigenvector.
+9. Theorem A on the page says that the maximum is equal to 4. Lean proves "at most 4", which is what is used.
 
 **Not included:** Lemma 3 (the normal form of the dense family) and Theorem C (a Hamilton cycle for m = (p − 1)/2 and every prime p ≡ 3 mod 4, p ≥ 7), which needs a computation for p < 331.
 
