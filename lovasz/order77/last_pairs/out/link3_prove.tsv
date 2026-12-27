@@ -1,0 +1,6 @@
+abcbcacbca & 2:abcbcacbca	abcbabcbcabcbcbcbcbcbabcbcbcbcbcbcbacbcbcbcbcbacbcacbcba = 1	proved, table of 100000 rows
+abcbcbabcbca & 2:abcbcbcacbcbca	abcbcbcbabcbcabcbcbcbcbcbcbabcbcbabcbcabcbcbcbcbcbcbacba = 1	proved, table of 100000 rows
+abcbcbcacbcbca & 2:abcbcbabcbca	abcabcbcbcabcbcbcbcbabcbcbcbcbcbcbabcbcbcacbcbcaba = 1	proved, table of 100000 rows
+abcbcbcacbcbca & 2:abcbcbacacacabcbca	abcabcbcbcabcbcbcbcbabcbcbcbcbcbcbabcbcbcacbcbcaba = 1	proved, table of 100000 rows
+abcbcbacacabcbca & 2:abcbcbacacabcbca	abcbcbcbcbabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbabcbcbcbcbcbcbabcbcbcbcbcabcbcbcbcbcbcbabcbcbcbcbcbcbabcbcbcacbcbcbcbcbcbcbacacabcbcba = 1	proved, table of 100000 rows
+abcbcbcacbcbca & 2:abcbcbacacacabcbca	abcbcbcbabcbcbcbcbabcbcbcbcbcbcbabcbcbcabcbcbcbcbcabcbcbcbcbcbcbabcbcbcbcbcbcbacac = 1	proved, table of 100000 rows
