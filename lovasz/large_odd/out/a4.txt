@@ -1,0 +1,28 @@
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=19 k=9 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=7 by=10 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=22 k=21 v=1892 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=15 by=14 b2/m=44.0 kap=2 diam=3 av=2.49 comps=1 odd=0 good=1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=5 k=4 v=1640 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=42.0 kap=2 diam=4 av=2.44 comps=1 odd=0 good=1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=7 k=22 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=7 by=6 b2/m=44.0 kap=2 diam=3 av=2.49 comps=1 odd=0 good=1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=21 k=10 v=1640 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=6 b2/m=42.0 kap=2 diam=4 av=2.44 comps=1 odd=0 good=1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=18 k=18 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=9 by=10 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=9 k=9 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=4 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=19 k=19 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=2 bx=13 by=10 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=11 k=11 v=1892 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=3 by=2 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=18 k=9 v=1332 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=7 by=7 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:1
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=19 k=18 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=9 by=12 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=18 k=19 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=12 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=9 k=18 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=5 by=10 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=9 k=19 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=7 by=10 b2/m=38.1 kap=2 diam=4 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+R0!
+C2=0 om=1 clX=2 clY=2 h=1 N=50616 m=19 l=6 k=18 v=1332 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=3 by=4 b2/m=38.1 kap=2 diam=3 av=2.43 comps=1 odd=0 good=-1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=22 k=11 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=9 by=6 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=68880 m=21 l=7 k=7 v=1640 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=3 by=3 b2/m=42.0 kap=2 diam=3 av=2.43 comps=1 odd=0 good=1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=43 k=7 v=1892 dist=1 n_in=4 n_out=2 xx=2 xy=2 yx=2 yy=0 bx=9 by=10 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=1 2k<=m:1
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=7 k=11 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=0 bx=5 by=2 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=1 2k<=m:0
+C2=0 om=2 clX=2 clY=2 h=1 N=79464 m=21 l=7 k=43 v=1892 dist=1 n_in=4 n_out=4 xx=2 xy=2 yx=2 yy=2 bx=7 by=6 b2/m=44.0 kap=2 diam=4 av=2.49 comps=1 odd=0 good=1 2k<=m:0
+# C2 fails bound ok 20
+# CorB applies: forest exists 10
+# general bound ok 20
+# growth ok 12
+# m prime h=1 R=0 10
+# overlap>1 56
+# vodd C2=1 omega=2 1

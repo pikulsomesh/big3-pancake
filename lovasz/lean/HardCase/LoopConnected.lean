@@ -13,7 +13,49 @@ open Classical
 
 variable {G : Type u} [Group G] {a b c : G} {χ : G →* ℤˣ} {D : Subgroup G} {Z : Finset (G ⧸ D)}
 
+namespace LoopX
+variable (H : LoopX a b c χ D Z)
+include H
+
+local notation "T0" => Subgroup.zpowers (turn a b c)
+
+/-- `aba` keeps the points of the loop. -/
+lemma s_mem {p : G ⧸ D} : (a * b * a) • p ∈ Z ↔ p ∈ Z := by
+  have a2 := H.P.I.a2
+  have hs : (a * b * a) * (a * b * a) = 1 := by
+    simp only [mul_assoc]; rw [← mul_assoc a a, a2, one_mul, ← mul_assoc b b, H.P.I.b2, one_mul, a2]
+  have ht : ∀ τ ∈ T0, a * b * a * τ = τ⁻¹ * (a * b * a) := by
+    intro τ hτ
+    obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.1 hτ
+    have is : (a * b * a)⁻¹ = a * b * a := inv_eq_of_mul_eq_one_left hs
+    have h : (a * b * a) * turn a b c * (a * b * a)⁻¹ = (turn a b c)⁻¹ := by
+      rw [is, show turn a b c = (a * b * a) * c by simp only [turn, mul_assoc], mul_inv_rev, is, H.P.ic,
+        ← mul_assoc (a * b * a), hs, one_mul]
+    rw [← mul_inv_eq_iff_eq_mul, ← conj_zpow, h, inv_zpow]
+  have key : ∀ p : G ⧸ D, p ∈ Z → (a * b * a) • p ∈ Z := by
+    intro p hp
+    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
+    obtain ⟨τ, hτ, h⟩ := (H.mz g).1 hp
+    have e : a * b * a * g = τ⁻¹ * (a * b * a) * (τ⁻¹ * g) := by rw [← ht τ hτ]; group
+    rcases h with h | h
+    · refine (H.mz _).2 ⟨τ⁻¹ * turn a b c, Subgroup.mul_mem _ (Subgroup.inv_mem _ hτ) tT, Or.inl ?_⟩
+      have : (τ⁻¹ * turn a b c)⁻¹ * (a * b * a * g) = c * (τ⁻¹ * g) := by
+        rw [e, ← H.t_c]; group
+      exact this ▸ D.mul_mem H.cD h
+    · refine (H.mz _).2 ⟨τ⁻¹, Subgroup.inv_mem _ hτ, Or.inr ?_⟩
+      have : a * ((τ⁻¹)⁻¹ * (a * b * a * g)) = b * (a * (τ⁻¹ * g)) := by
+        rw [e, inv_inv]
+        calc _ = a * a * b * a * (τ⁻¹ * g) := by group
+          _ = _ := by rw [a2]; simp only [mul_assoc, one_mul]
+      exact this ▸ D.mul_mem H.bD h
+  refine ⟨fun h => ?_, key p⟩
+  have := key _ h
+  rwa [smul_smul, hs, one_smul] at this
+
+end LoopX
+
 namespace FlatX
+open LoopX
 variable (H : FlatX a b c χ D Z)
 include H
 
@@ -51,39 +93,6 @@ lemma one_comp [Finite G] (hl : 3 ≤ orderOf (a * c)) (hm : 3 ≤ orderOf (b * 
   obtain ⟨τ, hτ, h4 | h4⟩ := (H.mz g).1 h1
   · exact (H.from_x hl hm hτ h4 h2).trans h3
   · exact (H.of_y0 hl hm h ⟨τ, hτ, h4, h2⟩).trans h3
-
-/-- `aba` keeps the points of the loop. -/
-lemma s_mem {p : G ⧸ D} : (a * b * a) • p ∈ Z ↔ p ∈ Z := by
-  have a2 := H.P.I.a2
-  have hs : (a * b * a) * (a * b * a) = 1 := by
-    simp only [mul_assoc]; rw [← mul_assoc a a, a2, one_mul, ← mul_assoc b b, H.P.I.b2, one_mul, a2]
-  have ht : ∀ τ ∈ T0, a * b * a * τ = τ⁻¹ * (a * b * a) := by
-    intro τ hτ
-    obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.1 hτ
-    have is : (a * b * a)⁻¹ = a * b * a := inv_eq_of_mul_eq_one_left hs
-    have h : (a * b * a) * turn a b c * (a * b * a)⁻¹ = (turn a b c)⁻¹ := by
-      rw [is, show turn a b c = (a * b * a) * c by simp only [turn, mul_assoc], mul_inv_rev, is, H.P.ic,
-        ← mul_assoc (a * b * a), hs, one_mul]
-    rw [← mul_inv_eq_iff_eq_mul, ← conj_zpow, h, inv_zpow]
-  have key : ∀ p : G ⧸ D, p ∈ Z → (a * b * a) • p ∈ Z := by
-    intro p hp
-    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
-    obtain ⟨τ, hτ, h⟩ := (H.mz g).1 hp
-    have e : a * b * a * g = τ⁻¹ * (a * b * a) * (τ⁻¹ * g) := by rw [← ht τ hτ]; group
-    rcases h with h | h
-    · refine (H.mz _).2 ⟨τ⁻¹ * turn a b c, Subgroup.mul_mem _ (Subgroup.inv_mem _ hτ) tT, Or.inl ?_⟩
-      have : (τ⁻¹ * turn a b c)⁻¹ * (a * b * a * g) = c * (τ⁻¹ * g) := by
-        rw [e, ← H.t_c]; group
-      exact this ▸ D.mul_mem H.cD h
-    · refine (H.mz _).2 ⟨τ⁻¹, Subgroup.inv_mem _ hτ, Or.inr ?_⟩
-      have : a * ((τ⁻¹)⁻¹ * (a * b * a * g)) = b * (a * (τ⁻¹ * g)) := by
-        rw [e, inv_inv]
-        calc _ = a * a * b * a * (τ⁻¹ * g) := by group
-          _ = _ := by rw [a2]; simp only [mul_assoc, one_mul]
-      exact this ▸ D.mul_mem H.bD h
-  refine ⟨fun h => ?_, key p⟩
-  have := key _ h
-  rwa [smul_smul, hs, one_smul] at this
 
 end FlatX
 

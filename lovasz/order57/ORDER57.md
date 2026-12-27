@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = 1 and {|ac|, |bc|} = {5, 7}
 
-**Status.** Written by an AI session, 27 December 2026. The proof is computer-assisted. A second AI session tried to break it and found no gap. It repeated the lists, the 45 combinations, the connectivity links, the count of section 7 and the quotient search with its own programs and GAP, and checked all 25 Hamilton cycles (folder `review`). It did not check the search programs or `run_all.sh` as a whole. No human review, no Lean proof yet. It uses ORDER5.md (same method, folder `order5`) and results of the repository folder `lovasz`, which are also written by AI sessions. We have not searched the literature. The Lovász conjecture remains open.
+**Status.** Written by an AI session, 27 December 2026. The proof is computer-assisted. A second AI session tried to break it and found no gap. It repeated the lists, the 45 combinations, the connectivity links, the count of section 7 and the quotient search with its own programs and GAP, and checked all 25 Hamilton cycles (folder `review`). It did not check the search programs or `run_all.sh` as a whole. No human review. Theorem F′ is proved in Lean with nothing assumed ([`../lean/OrderFiveSeven`](../lean/OrderFiveSeven/README.md)); that proof follows the same plan, but its count needs no finite groups. It uses ORDER5.md (same method, folder `order5`) and results of the repository folder `lovasz`, which are also written by AI sessions. We have not searched the literature. The Lovász conjecture remains open.
 
 ## 1. Result
 

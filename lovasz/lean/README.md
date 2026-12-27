@@ -348,6 +348,8 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `OrderFive/` proves both theorems of [`../order5/ORDER5.md`](../order5/ORDER5.md). Theorem F (`OrderFive.hamilton_cycle_of_orders_5_5`): if (ab)³ = 1, |ac| = |bc| = 5 and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle. Theorem R″ (`Tiling.hamilton_cycle_of_no_short_relations`): if (ab)³ = 1, |bc| is odd, and |ac|, |bc| ≥ 5, the Cayley graph has a Hamilton cycle when no word with 3 or 4 letters a is an extra relation and no element of an explicit finite set becomes a power of abac. Nothing published is assumed. The lists and the finite groups are certificates that Lean checks in its kernel. See [its own page](OrderFive/README.md).
 
+`OrderFiveSeven/` proves Theorem F′ of [`../order57/ORDER57.md`](../order57/ORDER57.md) (`OrderFiveSeven.hamilton_cycle_of_orders_5_7`): if (ab)³ = 1, one of |ac|, |bc| is 5 and the other one 7, and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle. Nothing published is assumed. See [its own page](OrderFiveSeven/README.md).
+
 ## A ring that leaves the other hexagons connected
 
 `Tutte/` proves Lemmas 1 and 2, Theorem 6 and section 7 of [`../CONNECTED.md`](../CONNECTED.md). Theorem 6 says: for bipartite graphs with (ab)³ = 1, outside finitely many short relations, some ring of hexagons with a letter aba leaves the other hexagons connected, and its chords are described. Nothing published is assumed. This is one half of a plan and gives no new Hamilton cycle by itself. `Tutte/Connectivity.lean` has Hamidoune's theorem that a connected arc-transitive digraph has connectivity equal to its degree. The statements and the proof, which is shorter than the written one, are on [its own page](Tutte/README.md).
@@ -517,6 +519,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 ## Many common neighbours
 
 `ManyNeighbours/` proves [`../MANY_NEIGHBOURS.md`](../MANY_NEIGHBOURS.md): a closed chain of 4 hexagons but none of 3, and |bc| ≥ 10¹⁸, with no condition on common neighbours. Nothing published is assumed. The main statement is `ManyNeighbours.hamilton_cycle_of_four_chain`. See [its page](ManyNeighbours/README.md).
+
+`LargeOdd/` proves [`../large_odd/LARGE_ODD.md`](../large_odd/LARGE_ODD.md): the loop (abac)ᵏ gives a Hamilton cycle when ⟨b, c⟩ and a⟨b, c⟩a share only 1 and the average distance of two points is small compared with |bc|, or when balls of points grow and the points outside the loop are connected. Nothing published is assumed. The main statements are `LargeOdd.hamilton_cycle_of_average`, `LargeOdd.hamilton_cycle_of_growth`, `LargeOdd.hamilton_cycle_of_prime` and `LargeOdd.hamilton_cycle_of_odd_order`. See [its page](LargeOdd/README.md).
 
 ## Short relations
 

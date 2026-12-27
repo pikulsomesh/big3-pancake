@@ -37,7 +37,7 @@ theorem cut5 (S : Ps cs a b c χ π) (O : Ok a b c 5 5) (X : Odd3 χ a b c) (hge
       exact S.mem_ball.2 ⟨d' * cs.simple 0 * f * cs.simple 0,
         ((((Few.ofD k).mul Few.s0').mul (Few.ofD k')).mul Few.s0').mono (by omega), by simp [S.πa]⟩
   have h22 : C.card ≤ 22 := by
-    rcases S.few_points2 H (Or.inr ⟨rfl, h71⟩) hN C h3 he with h4 | h4
+    rcases S.few_points2 H (by omega) hN C h3 he with h4 | h4
     · omega
     · by_contra h5
       push Not at h5
