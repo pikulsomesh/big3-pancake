@@ -1,6 +1,6 @@
 # Groups inside PGL(2, q), with and without many common neighbours
 
-**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived the lemmas, Theorems A to C and Propositions D and E by hand, taking LARGE_ODD.md and EXPANSION.md as given, and found no gap. It repeated the computation for p < 331 with its own programs (`review/`) and walked a Hamilton cycle for every s with p ≤ 47. No human review. Lemmas 1 and 2, Theorems A and B (with m ≥ 12 instead of 40) and Propositions D and E are proved in Lean, with nothing assumed ([`../lean/Pgl2`](../lean/Pgl2/README.md)); Lemma 3 and Theorem C are not. The proofs use ../large_odd/LARGE_ODD.md and results of the repository folder `lovasz`. We have not searched the literature. The Lovász conjecture remains open.
+**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived the lemmas, Theorems A to C and Propositions D and E by hand, taking LARGE_ODD.md and EXPANSION.md as given, and found no gap. It repeated the computation for p < 331 with its own programs (`review/`) and walked a Hamilton cycle for every s with p ≤ 47. No human review. All lemmas, theorems and propositions of this page are proved in Lean, with nothing assumed ([`../lean/Pgl2`](../lean/Pgl2/README.md)). Theorem B holds there for m ≥ 12 instead of 40, and Theorem C has a shorter proof (all distances are at most 4) with a computation, checked by Lean, only for p < 67. The proofs use ../large_odd/LARGE_ODD.md and results of the repository folder `lovasz`. We have not searched the literature. The Lovász conjecture remains open.
 
 **Main points**
 
@@ -139,7 +139,7 @@ The forest test certifies a yes, up to errors in the program. It does not write 
 1. **m between constants and 2.12·q^{3/4}** inside PGL(2, q). Theorem A still gives n = 4, so by item 2 it is enough to show δ̄ ≤ m/8. In all computed cases δ̄ is far below this once m ≥ 41. We need a bound for the diameter of Γ that uses three or more steps.
 2. **General groups with Com ≥ εm.** No proof that Theorem 1 applies. An obstacle for the simple approach: many common neighbours make b(2) smaller, so they weaken the diameter bound through v/b(2).
 3. **κ = 0 in Proposition D.** Theorem B covers it, but we did not describe these groups.
-4. For p < 331 Theorem C rests on one program.
+4. The proof of Theorem C above rests on a program for p < 331. The Lean proof ([`../lean/Pgl2`](../lean/Pgl2/README.md)) does not use it.
 
 ## 9. For a checker
 
