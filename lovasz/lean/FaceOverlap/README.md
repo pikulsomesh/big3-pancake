@@ -1,6 +1,6 @@
 # One face when ⟨b, c⟩ and a⟨b, c⟩a overlap, in Lean
 
-This is the main part of [`FACE_OVERLAP.md`](../../FACE_OVERLAP.md): Theorems 1, 1', 3, 4, 5, 7 and 8, Lemma 6, and facts 1.6 and 1.7. Nothing published is assumed. No second reader has checked these statements yet, neither a person nor another AI session.
+This is [`FACE_OVERLAP.md`](../../FACE_OVERLAP.md): Theorems 1, 1', 3, 4, 5, 7 and 8, Corollary 2, Lemma 6, facts 1.1 to 1.7 and 5.1 to 5.3. Nothing published is assumed. No second reader has checked these statements yet, neither a person nor another AI session.
 
 ## The setting
 
@@ -26,7 +26,24 @@ The bound l ≤ 4d/9 − 40/9 is the bound 4d/9 − 4.4 of the page, since l and
 
 Words used in the statements: `nbrs a D` is the set of neighbours of the point D. `zeta a Z p` is the number of neighbours of p in Z. `unit a D` is the number of flags (elements of G) in one unit of triples, so that `d * unit a D = 6 |D|`. `blocked` and `single` count the flags of triples with exactly two points and with exactly one point in Z. `Kept` says that a triple has at most one point in Z. `im N D` is the image of D in G/N.
 
-Corollary 2 of the page is Theorem 1 with d = 2|bc| in the quotient. It is not stated separately.
+### The facts of sections 1 and 5
+
+Here `core a b c` is N, the largest normal subgroup in ⟨bc⟩, and `core b a c` is N', the one in ⟨ac⟩ (the N of the table above). χ is a parity: a homomorphism to ±1 that sends a, b, c to −1.
+
+| fact | name | statement |
+|---|---|---|
+| 1.1 | `Tri.mem_core`, `Tri.inv_core`, `Tri.conj_core`, `Tri.inf_core` | N = ⟨bc⟩ ∩ a⟨bc⟩a, a, b, c invert N, even elements centralise it, N ∩ N' = K |
+| 1.2 | `Tri.core_fix`, `Tri.core_free` | N fixes every point, and an element of N' that fixes a point is in K |
+| 1.3 | `Tri.card_lap`, `Tri.card_lap_two` | D ∩ aDa has \|N\| or 2\|N\| elements; for N = 1 it has two exactly if a commutes with some (bc)^j c |
+| 1.4 | `Tri.no_reflection` | (ac)^i is never (bc)^j c |
+| 1.5 | `Tri.degree` | η · d · \|N\| = 2\|bc\| with η ∈ {1, 2, 3, 6}, where d is the degree in G/N' |
+| Corollary 2 | `corollary2` | η = 1, g = 1, m = \|bc\|/\|N\| ≥ 20, l ≤ m, and l has the parity of the number of points: Hamilton cycle. Only this side has to satisfy the conditions |
+| 5.1 | `Tri.coxeter` | the relations for r = (bc)^j c with ara = r, and when a, b, r generate G. The words about triangulations are not formalised |
+| 5.2 | `fixed_neighbour` | if the face fixes a neighbour w of D, its points are neighbours of w, and if there are d of them no triple at w is available. The remark about g > 1 is not formalised |
+| 5.3 | `Tri.fix_first`, `Tri.fix_second` | for N = 1: c fixes baD exactly if (abac)² = 1, that is (bc)^(j − 2) = 1, and fixes rbaD exactly if (bc)^(3j − 2) = 1 |
+| first class settled | `hamilton_cycle_of_first_class` | if (abac)² = 1 in G/NN', there is a Hamilton cycle (from `ShortRel`) |
+
+`Guess.lean` defines `FaceGuess`, the statement marked GUESSED in section 6. **It is not proved**, and nothing uses it.
 
 ## The proof
 
@@ -36,10 +53,11 @@ Corollary 2 of the page is Theorem 1 with d = 2|bc| in the quotient. It is not s
 - `Cycles.lean`: the number of cycles is gcd(|ac|, u − 1) = gcd(k, u − 1), and it has the other parity than |ac|/k (fact 1.6). The proof of the parity is arithmetic, without surfaces.
 - `Same.lean`: the cycles look alike (fact 1.7): left multiplication by K permutes them and fixes all points.
 - `Ample.lean`, `Fibre.lean`, `Split.lean`, `Six.lean`: Lemma 6. A crossing triple of G/N lifts to |N ∩ D| crossing flags, and a face with points on both sides has at least 4k crossing flags.
+- `Facts.lean`, `Degree.lean`, `Reflect.lean`: the facts of sections 1 and 5 and Corollary 2.
 - `Seven.lean`: Theorem 7, and the bound l² + 2.2 l for the number of points.
 
 ## Checks
 
 Lean 4.35.0, mathlib commit `56a005855`, compiled by calling `lean` directly, not with `lake`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts the files.
 
-Not in Lean: facts 1.1 to 1.5 and 5.1 to 5.3 of the page as separate statements (that K is normal is `normal_K` in `Main.lean`), the statement 5.4 and the one marked GUESSED in section 6, which are unproved, and the computer tests.
+Not in Lean: statement 5.4, which is a guess and has no precise form yet, and the computer tests.

@@ -1,6 +1,6 @@
 # One face when ⟨b, c⟩ and a⟨b, c⟩a overlap, or the face visits points several times
 
-**Status.** Partial results, written by an AI session. PROVED = proof written here, with inequalities checked by program where said. A second AI session re-derived sections 1 to 4, 5.1 and 5.3. It repaired one count in Theorem 4 (included here) and found no other gap. It did not check the tests in section 6, the remark on g > 1 in 5.2, or 5.4. No human has reviewed this page. Theorems 1, 1', 3, 4, 5, 7, 8, Lemma 6 and facts 1.6 and 1.7 are proved in Lean, partly by other counts ([lean/FaceOverlap](lean/FaceOverlap/README.md)). Facts 1.1 to 1.5, Corollary 2, and 5.1 to 5.3 have no Lean proof as separate statements. The conjecture remains open for the groups in section 7.
+**Status.** Partial results, written by an AI session. PROVED = proof written here, with inequalities checked by program where said. A second AI session re-derived sections 1 to 4, 5.1 and 5.3. It repaired one count in Theorem 4 (included here) and found no other gap. It did not check the tests in section 6, the remark on g > 1 in 5.2, or 5.4. No human has reviewed this page. Every statement marked PROVED is proved in Lean, partly by other counts ([lean/FaceOverlap](lean/FaceOverlap/README.md), which also says which remarks are not formalised). The conjecture remains open for the groups in section 7.
 
 This continues [FACE_ANY.md](FACE_ANY.md) and [FACE_ALL.md](FACE_ALL.md), which treat a face that visits an even number l' <= d/2 of points and leaves one cycle on them.
 
