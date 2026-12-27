@@ -305,7 +305,8 @@ theorem Game.step [Fintype α] {U' F' T' W' D' I O Z : List (Stack α)} {c₁' c
     exact this.trans (Nat.mul_le_mul_right _ hI2)
   refine ⟨R', g.hXG, g.hEH, ?_, ?_, ?_, fun p hp => g.bT p (hT p hp), ?_⟩
   · have := g.len; omega
-  · have := pot_step (a := P.a) (b := P.b) (c := P.c) (d := P.d) (E := E) (E' := E') g.R.full₂ h1 h2 hn hA S hS hk hg ht
+  · have := pot_step (a := P.a) (b := P.b) (c := P.c) (d := P.d) (E := E) (E' := E') g.R.full₂ h1 h2 hn hA S hS hk hg
+      (t := t) (by exact_mod_cast ht)
     have := g.gain
     push_cast
     linarith

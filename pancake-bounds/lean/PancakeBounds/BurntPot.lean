@@ -131,10 +131,10 @@ noncomputable def pot (a b c d : ℕ) (L : List (Stack α)) (A : Set (End α)) (
   a * (Sm (al A) L : ℤ) + d * (E.ncard : ℤ) + b * (Sm (mo A) L : ℤ) - Sm (big c A) L
 
 /-- **One move.** The pieces `I` are replaced by `O`, at most `k` ends die. -/
-theorem pot_step [Fintype α] {a b c d k g t : ℕ} {L L' I O R : List (Stack α)} {E E' : Links α} (hL : FullS L)
+theorem pot_step [Fintype α] {a b c d k g : ℕ} {t : ℤ} {L L' I O R : List (Stack α)} {E E' : Links α} (hL : FullS L)
     (h1 : L.Perm (I ++ R)) (h2 : L'.Perm (O ++ R)) (hn : (nm O).Perm (nm I)) (hA : A' ⊆ A) (S : Finset (End α))
     (hS : ∀ e ∈ A, e ∉ A' → e ∈ S) (hk : S.card ≤ k) (hg : Sm (mu A A') I + g ≤ Sm (mo A') O)
-    (ht : Sm (big c A') O ≤ Sm (big c A) I + t) :
+    (ht : (Sm (big c A') O : ℤ) ≤ Sm (big c A) I + t) :
     pot a b c d L A E - (a + b) * k + b * g - t + d * ((E'.ncard : ℤ) - E.ncard) ≤ pot a b c d L' A' E' := by
   have e1 : Sm (al A') L' = Sm (al A') L := by
     rw [Sm_al, Sm_al]
@@ -165,7 +165,10 @@ theorem pot_step [Fintype α] {a b c d k g t : ℕ} {L L' I O R : List (Stack α
     mul_le_mul_of_nonneg_left (by rw [e1]; exact_mod_cast e2) (by positivity)
   have g2 : (b : ℤ) * (Sm (mo A) L + g) ≤ b * (Sm (mo A') L' + k) :=
     mul_le_mul_of_nonneg_left (by norm_cast; omega) (by positivity)
-  have g3 : (Sm (big c A') L' : ℤ) ≤ Sm (big c A) L + t := by norm_cast; omega
+  have g3 : (Sm (big c A') L' : ℤ) ≤ Sm (big c A) L + t := by
+    rw [f3, f4]; push_cast
+    have : (Sm (big c A') R : ℤ) ≤ Sm (big c A) R := by exact_mod_cast e5
+    linarith
   unfold pot
   linarith
 
