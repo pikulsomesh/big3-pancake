@@ -39,7 +39,7 @@ With ε = 1/(2.8 · 10⁶) and at least εm common neighbours this gives, for m 
 
 ## 2. What is left
 
-[CHAINS.md](CHAINS.md) has a bound of a few million for most groups with 3-chains.
+[CHAINS.md](CHAINS.md) has a bound of a few million for most groups with 3-chains, and 3 · 10³⁰ for all groups with D ∩ aDa = 1.
 
 - D ∩ aDa = 1 and m < 10⁴², m odd, with 3-chains and λ > m/(2.8 · 10⁶), or with 4-chains only and m below the bound of [MANY_NEIGHBOURS.md](MANY_NEIGHBOURS.md).
 - Groups without 3- and 4-chains and m ≤ 20; [sparse/SPARSE.md](sparse/SPARSE.md) settles m ≥ 21.
