@@ -58,7 +58,7 @@ The script `check_short_chains.py` tests these facts on all pairs (w, z) for p =
 
 For |bc| odd and D ∩ aDa = 1:
 
-- Two points with very many common neighbours, if there are 3-chains. Without 3-chains [MANY_NEIGHBOURS.md](MANY_NEIGHBOURS.md) settles m ≥ 10¹⁸, and [DENSE.md](DENSE.md) settles m ≥ 10⁸³⁶ in all cases.
+- Two points with very many common neighbours, if there are 3-chains. Without 3-chains [MANY_NEIGHBOURS.md](MANY_NEIGHBOURS.md) settles m ≥ 10¹⁸, and [DENSE_SHARP.md](DENSE_SHARP.md) settles m ≥ 10⁴² in all cases.
 - Very large v without 3- and 4-chains: settled for m ≥ 10⁶ in [NO_CHAIN_LARGE.md](NO_CHAIN_LARGE.md).
 
 Exploding whole points, as in EXPLODE.md, cannot replace the chain. If this is done at any set E of points, the number of cycles is v − |E|(1 + m) modulo 2 (written argument, checked by a second AI session, not in Lean), so for m odd and v even it stays even.

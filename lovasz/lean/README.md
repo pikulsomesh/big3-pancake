@@ -528,7 +528,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## Short relations
 
-`Dense/` proves [`../DENSE.md`](../DENSE.md): ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, a closed chain of 3 or 4 hexagons, and |bc| ≥ 10⁸³⁶, with no other condition. Nothing published is assumed. The main statements are `Dense.hamilton_cycle_of_chain` and `Dense.hamilton_cycle_of_large`. See [its page](Dense/README.md).
+`Dense/` proves [`../DENSE.md`](../DENSE.md): ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, a closed chain of 3 or 4 hexagons, and |bc| ≥ 10⁸³⁶, with no other condition. Nothing published is assumed. The main statements are `Dense.hamilton_cycle_of_chain` and `Dense.hamilton_cycle_of_large`. See [its page](Dense/README.md). `DenseSharp/` ([its page](DenseSharp/README.md)) proves [`../DENSE_SHARP.md`](../DENSE_SHARP.md): |bc| ≥ 10⁴² is enough, with or without a closed chain (`DenseSharp.hamilton_cycle_of_free_large`).
 
 ## Overlaps of odd order
 

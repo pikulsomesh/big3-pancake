@@ -126,7 +126,7 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/MANY_NEIGHBOURS.md`](lovasz/MANY_NEIGHBOURS.md) removes the condition on common neighbours when ⟨b, c⟩ and a⟨b, c⟩a share only 1, some relation has 4 letters a but none has 3, and |bc| ≥ 10¹⁸. Proved in Lean with nothing assumed ([`lovasz/lean/ManyNeighbours`](lovasz/lean/ManyNeighbours/README.md)).
 
-[`lovasz/DENSE.md`](lovasz/DENSE.md) removes the condition on common neighbours completely for very large |bc|: if ⟨b, c⟩ and a⟨b, c⟩a share only 1, some relation has 3 or 4 letters a, and |bc| ≥ 10⁸³⁶, there is a Hamilton cycle. Proved in Lean with nothing assumed ([`lovasz/lean/Dense`](lovasz/lean/Dense/README.md)).
+[`lovasz/DENSE.md`](lovasz/DENSE.md) removes the condition on common neighbours completely for very large |bc|: if ⟨b, c⟩ and a⟨b, c⟩a share only 1, some relation has 3 or 4 letters a, and |bc| ≥ 10⁸³⁶, there is a Hamilton cycle. Proved in Lean with nothing assumed ([`lovasz/lean/Dense`](lovasz/lean/Dense/README.md)). [`lovasz/DENSE_SHARP.md`](lovasz/DENSE_SHARP.md) lowers the bound to 10⁴², and there no relation is needed ([`lovasz/lean/DenseSharp`](lovasz/lean/DenseSharp/README.md)).
 
 [`lovasz/ODD_OVERLAP.md`](lovasz/ODD_OVERLAP.md) treats groups in which ⟨b, c⟩ and a⟨b, c⟩a overlap: the results of ODD_ORDERS.md and SHORT_CHAINS.md when the overlap consists of powers of bc and has odd order, and a result for overlaps that contain a reflection. It also removes a condition from CORE_LOOPS.md. Proved in Lean with nothing assumed ([`lovasz/lean/OddOverlap`](lovasz/lean/OddOverlap/README.md), [`lovasz/lean/Reflection`](lovasz/lean/Reflection/README.md)).
 
