@@ -25,8 +25,9 @@ lemma ctri_card (H : Pts a b c D) (t : {g : G // Pts.Kept a b D Z g}) :
   exact absurd t.2 (by unfold Pts.Kept; omega)
 
 /-- A forest that joins everything to the points of `Z`, or a normal form for all triples in which
-`Z` lies in one part. The points of `Z` are not merged, so they count with weight one. -/
-theorem forest_or_part (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D))) (hZe : Even Z.card)
+`Z` lies in one part. The points of `Z` are not merged, so they count with weight one. The number of
+points of `Z` has the parity of the number of all points. -/
+theorem forest_or_part' (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D) + Z.card))
     {s : G ⧸ D} (hs : s ∈ Z) :
     (∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
       2 * S.card + Z.card = Nat.card (G ⧸ D)) ∨
@@ -39,7 +40,6 @@ theorem forest_or_part (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D))) (hZe :
     omega
   have hodd : Odd (Fintype.card (Option {p // p ∉ Z})) := by
     obtain ⟨x, hx⟩ := hv
-    obtain ⟨y, hy⟩ := hZe
     by_contra h
     rw [Nat.not_odd_iff_even] at h
     obtain ⟨z, hz⟩ := h
@@ -121,6 +121,13 @@ theorem forest_or_part (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D))) (hZe :
         rw [← Nat.card_eq_fintype_card (α := G ⧸ D)]
         omega }
   exact ⟨M, fun z hz => (hπ z hz).trans (hπ s hs).symm⟩
+
+theorem forest_or_part (H : Pts a b c D) (hv : Even (Nat.card (G ⧸ D))) (hZe : Even Z.card)
+    {s : G ⧸ D} (hs : s ∈ Z) :
+    (∃ S : Finset G, JoinsAll a b (Z : Set (G ⧸ D)) S ∧
+      2 * S.card + Z.card = Nat.card (G ⧸ D)) ∨
+    ∃ N : Normal (tri a b D) 4 Z.card, ∀ z ∈ Z, N.π z = N.π s :=
+  forest_or_part' H (hv.add hZe) hs
 
 /-- A forest that joins everything to the four points, or a normal form for all triples. -/
 theorem forest_or_four (H : Pts a b c D) (hd : 6 ≤ (nbrs a D).ncard)

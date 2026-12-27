@@ -116,7 +116,7 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/FACE_ANY.md`](lovasz/FACE_ANY.md) and [`lovasz/FACE_SMALL.md`](lovasz/FACE_SMALL.md) remove that condition: when |ac| is even, at most |bc|, and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is a Hamilton cycle for |bc| ≥ 36, and for |bc| ≥ 20 by a second proof. The result for |bc| ≥ 20 is proved in Lean with nothing assumed ([`lovasz/lean/FaceAny`](lovasz/lean/FaceAny/README.md)). Smaller cases with a condition on one face, and faces that visit points several times, are in Lean too ([`lovasz/lean/FaceSmall`](lovasz/lean/FaceSmall/README.md)).
 
-[`lovasz/FACE_ALL.md`](lovasz/FACE_ALL.md) removes the bound on |bc|: when |ac| is even, 4 ≤ |ac| ≤ |bc|, and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is always a Hamilton cycle. It has no Lean proof yet.
+[`lovasz/FACE_ALL.md`](lovasz/FACE_ALL.md) removes the bound on |bc|: when |ac| is even, 4 ≤ |ac| ≤ |bc|, and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is always a Hamilton cycle. This is proved in Lean with nothing assumed, by a shorter count ([`lovasz/lean/FaceAll`](lovasz/lean/FaceAll/README.md)).
 
 [`lovasz/FACE_OVERLAP.md`](lovasz/FACE_OVERLAP.md) has partial results when ⟨b, c⟩ and a⟨b, c⟩a overlap, or when the face visits points several times, and lists which groups are left. It has no Lean proof yet.
 

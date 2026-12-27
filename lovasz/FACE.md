@@ -2,7 +2,7 @@
 
 **Status.** Written proof with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 6, with its own code for the tests; it found no gap in the theorem, and a missing case in section 5 that is now included. No human has reviewed it. It takes Lovász's matroid parity theorem as given and uses [PROOF.md](PROOF.md), sections 3 to 7, the accounting of [ORDER4.md](ORDER4.md), section 3, and fact 2 of [CONTRACTION.md](CONTRACTION.md). The full Lovász conjecture remains open.
 
-**In Lean.** Theorem M (`Face.theoremM`) and the Corollary (`FaceRelations.hamilton_of_relations`, and `hamilton_of_relations'` with a and b exchanged) are proved in Lean with nothing assumed, in [lean/Face](lean/Face/README.md). There (P1) is stated as D ∩ aDa = 1. "S has l different points" is not a hypothesis, as it follows from (P1). The parity of m plays no role, and v odd is included. The conjecture of section 8 is not proved, and the computer checks of section 7 are not part of the Lean proof.
+**In Lean.** Theorem M (`Face.theoremM`) and the Corollary (`FaceRelations.hamilton_of_relations`, and `hamilton_of_relations'` with a and b exchanged) are proved in Lean with nothing assumed, in [lean/Face](lean/Face/README.md). There (P1) is stated as D ∩ aDa = 1. "S has l different points" is not a hypothesis, as it follows from (P1). The parity of m plays no role, and v odd is included. The conjecture of section 8 is proved in [FACE_ALL.md](FACE_ALL.md), also in Lean ([lean/FaceAll](lean/FaceAll/README.md)), and the computer checks of section 7 are not part of the Lean proof.
 
 ## 1. Result
 
@@ -152,9 +152,9 @@ So a failure is impossible, the forest exists, and Theorem M is proved. ∎
 
 In the same test the forest existed in **all 172 results with |D ∩ aDa| = 1** (162 different values of |G|, m, l, |abac|), whether or not (P1) to (P3) hold.
 
-> **Conjecture (from the tests, unproved).** If l is even, 4 ≤ l ≤ m and D ∩ aDa = 1, the face can always be switched: the forest exists.
+> **Conjecture (from the tests; now proved, see [FACE_ALL.md](FACE_ALL.md), Corollary C).** If l is even, 4 ≤ l ≤ m and D ∩ aDa = 1, the face can always be switched: the forest exists.
 
-This would give a Hamilton cycle for all groups with both orders even and D ∩ aDa = 1. What the proof above needs from (P2) is that points outside S have few neighbours in S, and few triples with two points in S.
+This gives a Hamilton cycle for all groups with both orders even and D ∩ aDa = 1. What the proof above needs from (P2) is that points outside S have few neighbours in S, and few triples with two points in S.
 
 If D ∩ aDa ≠ 1, the switch of one face failed in 45 of 274 results, all with l ≥ d or d ≤ 5, where d = 2m/|D ∩ aDa|. There another loop is needed.
 
