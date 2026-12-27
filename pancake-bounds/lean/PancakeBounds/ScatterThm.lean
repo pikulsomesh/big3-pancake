@@ -6,7 +6,7 @@ import Mathlib.Data.Set.Finite.List
 # Pairs of stacks with a share of pancakes that are far from short cycles
 
 `Clear P Q R a`: no walk of at most `R` steps in `P` and `Q`, without a step back, leads from `a` to `a`. This says that `P ∪ Q` has no cycle near `a`.
-`theoremA`: if at least `θ n` pancakes are clear, the distance of `P` and `Q` is at most `(4/3 - δ) n + C`.
+`theoremA` in `ScatterClear.lean`: if at least `θ n` pancakes are clear, the distance of `P` and `Q` is at most `(4/3 - δ) n + C`.
 -/
 
 set_option linter.unusedSectionVars false
