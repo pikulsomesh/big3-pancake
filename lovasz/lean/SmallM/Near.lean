@@ -34,6 +34,65 @@ lemma ndZ_cases (t : ℤ) : (∃ k, ndZ a b D y t = Sum.inl (y k : G ⧸ D)) ∨
   · exact Or.inr ⟨_, rfl⟩
   · exact Or.inl ⟨_, rfl⟩
 
+/-- A point next to a hexagon of the curve has no arm with 2 or 3 steps. -/
+lemma no_arm (H : Pts a b c D) (hG : NoShort a b D) (geo : Geo a b D y) (hL : 5 ≤ L) (hw : Wind a b D y) {x : G}
+    {t₀ s : ℤ} {n : ℕ} (hp : ∀ r, ndZ a b D y r ≠ Sum.inl (x : G ⧸ D))
+    (h0 : (HG a b D).Adj (ndZ a b D y t₀) (Sum.inl (x : G ⧸ D))) (h : Arm a b D y x s n) (hn : n ≤ 3) : False := by
+  -- no short arc between the ends
+  have key : ∀ {s : ℤ}, Arm a b D y x s n → ∀ A : (HG a b D).Walk (ndZ a b D y t₀) (ndZ a b D y s), A.IsPath → A.length ≤ 4 →
+      (∀ u ∈ A.support, ∃ r, u = ndZ a b D y r) → False := by
+    rintro s ⟨W, w1, w2, w3, w4, w5, w6, w7⟩ A a1 a2 a3
+    by_cases hs : ndZ a b D y t₀ ∈ W.support
+    · have e := w7 _ hs
+      have h0' : (HG a b D).Adj (Sum.inl (x : G ⧸ D)) (ndZ a b D y s) := by rw [← e]; exact h0.symm
+      have := path_uniq H hG w1 (Q := .cons h0' .nil) (by simp [h0'.ne]) (by simp; omega)
+      have := congrArg SimpleGraph.Walk.length this
+      simp at this; omega
+    · have := path_uniq H hG a1 (Q := .cons h0 W) (by simp [w1, hs]) (by simp; omega)
+      obtain ⟨r, hr⟩ := a3 (Sum.inl (x : G ⧸ D)) (by rw [this]; simp)
+      exact hp r hr.symm
+  -- the position of the end
+  obtain ⟨j, hj⟩ : ∃ j : ℤ, 0 ≤ s + j * (2 * L) - t₀ ∧ s + j * (2 * L) - t₀ < 2 * L := by
+    have h1 : (0 : ℤ) < 2 * L := by omega
+    refine ⟨-((s - t₀) / (2 * L)), ?_⟩
+    have h2 := Int.mul_ediv_add_emod (s - t₀) (2 * L)
+    have h3 := Int.emod_nonneg (s - t₀) h1.ne'
+    have h4 := Int.emod_lt_of_pos (s - t₀) h1
+    have : s + -((s - t₀) / (2 * L)) * (2 * L) - t₀ = (s - t₀) % (2 * L) := by linarith
+    rw [this]; exact ⟨h3, h4⟩
+  have per : ∀ (j : ℕ) (t : ℤ), ndZ a b D y (t + j * (2 * L)) = ndZ a b D y t := fun j t => by
+    induction j with
+    | zero => simp
+    | succ j ih => rw [← ih, ← ndZ_add (t + j * (2 * L))]; congr 1; push_cast; ring
+  have pers : ndZ a b D y (s + j * (2 * L)) = ndZ a b D y s := by
+    rcases le_total 0 j with h | h
+    · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le h
+      exact per k s
+    · obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le (neg_nonneg.2 h)
+      obtain rfl : j = -k := by omega
+      rw [← per k]; congr 1; ring
+  have h' : Arm a b D y x (s + j * (2 * L)) n := by unfold Arm at h ⊢; rwa [pers]
+  generalize s + j * (2 * L) = s' at hj h'
+  obtain ⟨d, hd⟩ := Int.eq_ofNat_of_zero_le hj.1
+  obtain rfl : s' = t₀ + d := by omega
+  by_cases c1 : d ≤ 4
+  · obtain ⟨A, a1, a2, a3⟩ := arc (a := a) (b := b) (D := D) H geo t₀ d (by omega)
+    exact key h' A a1 (by omega) fun u hu => by obtain ⟨r, -, -, h⟩ := a3 u hu; exact ⟨r, h⟩
+  by_cases c2 : 2 * L ≤ d + 4
+  · obtain ⟨A, a1, a2, a3⟩ := arc (a := a) (b := b) (D := D) H geo (t₀ + d) (2 * L - d) (by omega)
+    have e : ndZ a b D y (t₀ + d + (2 * L - d : ℕ)) = ndZ a b D y t₀ := by
+      rw [← ndZ_add t₀]; congr 1; omega
+    refine key h' (A.reverse.copy e rfl) (by simpa using a1) (by simp; omega) fun u hu => ?_
+    obtain ⟨r, -, -, h⟩ := a3 u (by simpa using hu); exact ⟨r, h⟩
+  have r0 : Rn 1 (ndZ a b D y t₀) (Sum.inl (x : G ⧸ D)) := ⟨.cons h0 .nil, rfl⟩
+  refine hw (x : G ⧸ D) 2 (fun i => if i = 0 then t₀ else if i = 1 then t₀ + d else t₀ + 2 * L)
+    (fun i => if i = 1 then n else 1) (fun i hi => ?_) (fun i hi => ?_) (by simp) (by simp; omega)
+  · interval_cases i
+    · simpa using r0
+    · simpa using h'.rn
+    · simpa [ndZ_add] using r0
+  · interval_cases i <;> simp <;> omega
+
 variable (K : Cu a b c D χ L y g i neg)
 include K
 
@@ -186,5 +245,20 @@ lemma table (hw : Wind a b D y) {p : G ⧸ D} (hp : ¬ OnC a b c D g i neg p) :
     rw [sum_insert (by simp [h0, h0']), sum_union hdis] at this
     have h2 : n x₀ = 2 := by simp only [n, h0, h0', ite_false]
     omega
+
+/-- A point off the curve cycle on a hexagon of the curve has no neighbours on the curve cycle in free hexagons. -/
+lemma table' (hw : Wind a b D y) {p : G ⧸ D} (hp : ¬ OnC a b c D g i neg p) {k : ZMod L} (h : Inc p (hx a b (y k))) :
+    iC a b c D g i neg p = ∅ := by
+  have := nz K
+  refine eq_empty_of_forall_notMem fun x hx' => ?_
+  obtain ⟨-, h1, h2, h3⟩ := mem_filter.1 hx'
+  subst h1
+  obtain ⟨n, hn, t, ht⟩ := arm_cases K hp h2 h3
+  obtain ⟨t₀, h0⟩ := ndZ_hx (a := a) (b := b) (D := D) (y := y) k
+  refine no_arm K.H K.hG K.geo K.hL hw (t₀ := t₀) (fun r hr => ?_) ?_ ht hn
+  · rcases ndZ_cases (a := a) (b := b) (D := D) (y := y) r with ⟨l, hl⟩ | ⟨l, hl⟩ <;> rw [hl] at hr
+    · exact hp ((Sum.inl.inj hr) ▸ K.on_y l)
+    · simp at hr
+  · rw [h0]; exact h
 
 end SmallM

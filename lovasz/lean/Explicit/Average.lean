@@ -201,7 +201,7 @@ theorem few_points (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 
   have hne : Ball cs b c π n ≠ univ := fun h => by rw [h, card_univ] at h5; omega
   obtain ⟨x, rfl⟩ : ∃ x, m = x + 1 := ⟨m - 1, by omega⟩
   rw [Nat.add_sub_cancel] at h4
-  have g2 := S.ball_two H (by omega)
+  have g2 := S.ball_two H S.hR (by omega)
   have g3 := S.growth H (r := 2) (by omega)
   have g4 := S.growth H (r := 3) (by omega)
   rw [hN] at g2 g3 g4

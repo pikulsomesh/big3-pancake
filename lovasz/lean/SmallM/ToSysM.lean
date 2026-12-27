@@ -40,9 +40,12 @@ noncomputable def crP [Fintype G] (a b c : G) (D : Subgroup G) (g : ZMod L → G
   (univ.filter fun h : G ⧸ Subgroup.closure {a, b} => (∃ e, hx a b e = h ∧ Fr a b c g i neg e) ∧
     (∃ p ∈ A, Inc p h) ∧ ∃ p, p ∉ A ∧ ¬ OnC a b c D g i neg p ∧ Inc p h).card
 
-/-- Many hexagons leave each set with more than `N` and at most `v / 2` points. -/
+/-- Many hexagons leave each set with more than `N` and at most `v / 2` points that contains none or both points of each
+pair. -/
 def ManyM [Fintype G] (a b c : G) (D : Subgroup G) (g : ZMod L → G) (i : ZMod L → ℕ) (neg : ZMod L → Prop) (N : ℕ) : Prop :=
-  ∀ A : Finset (G ⧸ D), (∀ p ∈ A, ¬ OnC a b c D g i neg p) → N < A.card →
+  ∀ A : Finset (G ⧸ D), (∀ p ∈ A, ¬ OnC a b c D g i neg p) →
+    (∀ (q : Σ k, Fin (i k)) (s s' : Bool), ((nb a b (swe b c g i q) s : G) : G ⧸ D) ∈ A →
+      ((nb a b (swe b c g i q) s' : G) : G ⧸ D) ∈ A) → N < A.card →
     2 * A.card ≤ Nat.card (G ⧸ D) → 8 * (orderOf (c * b) - 1) ≤ crP a b c D g i neg A
 
 variable (K : Cu a b c D χ L y g i neg) (f : G ⧸ D → Z)
@@ -358,8 +361,14 @@ theorem toSysM (hw : Wind a b D y) [Fintype Z] [Fintype (Ver a b c D g i neg Z)]
     intro B hB h1 h2
     have hB' : ∀ x ∈ B, ¬ ∃ z, x = Sum.inl z := fun x hx => nz (hB x hx)
     have cB : (pB B).card = ww Sparse.wt B := K.card_pB hB' f
-    refine (hmany (pB B) (fun p hp => ?_) (by rwa [cB]) (by rwa [cB])).trans ?_
+    refine (hmany (pB B) (fun p hp => ?_) (fun q s s' h => ?_) (by rwa [cB]) (by rwa [cB])).trans ?_
     · obtain ⟨x, -, hx'⟩ := mem_biUnion.1 hp; exact K.ps_off hx'
+    · refine (K.mem_pB f hB').2 ?_
+      have h1 := (K.mem_pB f hB').1 h
+      have h2 := lab_pair K.H K.C f q s
+      have h3 := lab_pair K.H K.C f q s'
+      unfold swe at h1 ⊢
+      rw [h2] at h1; rw [h3]; exact h1
     · unfold crP cr
       rw [← card_image_of_injective (univ.filter _) (Subtype.val_injective (p := fun h => ∃ e, hx a b e = h ∧ Fr a b c g i neg e))]
       refine card_le_card fun h hh => ?_

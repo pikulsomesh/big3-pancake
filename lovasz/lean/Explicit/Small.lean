@@ -39,6 +39,18 @@ lemma X_smul {D : Subgroup G} (x : G) (C : Finset (G ⧸ D)) :
     obtain ⟨q, hq, rfl⟩ := mem_image.1 h2
     exact ⟨q, mem_filter.2 ⟨(Pts.mem_tri_smul x g q).1 h1, hq⟩, rfl⟩
 
+/-- What a set loses without a part `C` is on the triples that meet `C`. -/
+lemma X_sdiff {D : Subgroup G} (B C : Finset (G ⧸ D)) : X a b D B ≤ X a b D (B \ C) +
+    ∑ g ∈ univ.filter (fun g => ∃ q ∈ tri a b D g, q ∈ C), (((tri a b D g).filter fun p => p ∈ B).card - 1) := by
+  unfold X
+  rw [sum_filter, ← sum_add_distrib]
+  refine sum_le_sum fun g _ => ?_
+  split_ifs with h
+  · omega
+  · refine le_of_eq (congrArg (· - 1) (congrArg card (filter_congr fun p hp => ?_)))
+    rw [mem_sdiff]
+    exact ⟨fun h' => ⟨h', fun h'' => h ⟨p, hp, h''⟩⟩, fun h => h.1⟩
+
 /-- the points of `B` on a common triple with a point of `C` -/
 noncomputable def nxt (a b : G) (D : Subgroup G) (B C : Finset (G ⧸ D)) : Finset (G ⧸ D) :=
   B.filter fun p => ∃ g, p ∈ tri a b D g ∧ ∃ q ∈ tri a b D g, q ∈ C
@@ -61,9 +73,9 @@ noncomputable def nb (a : G) (D : Subgroup G) (C : Finset (G ⧸ D)) : ℕ :=
 lemma nb_mono {D : Subgroup G} {C C' : Finset (G ⧸ D)} (h : C ⊆ C') : nb a D C ≤ nb a D C' :=
   card_le_card (filter_subset_filter _ h)
 
-namespace Sh
+namespace Qi
 open Ps
-variable (S : Sh cs a b c χ π R)
+variable (S : Qi cs a b c π R)
 include S
 
 lemma sum_bd {C : Finset (G ⧸ 𝔻)} (ho : ((1 : G) : G ⧸ 𝔻) ∈ C) :
@@ -111,68 +123,13 @@ lemma meet (H : Pts a b c 𝔻) {r : ℕ} (hr : 2 * (r + 1) ≤ R) {B C : Finset
   rw [k3]
   omega
 
-theorem small (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (C : Finset (G ⧸ 𝔻)) (hC : 2 ≤ C.card)
-    (hX : 3 * m * C.card ≤ X a b 𝔻 C + 4 * (m - 1)) : 8 * (m - 1) ^ 2 < m * C.card := by
-  -- a smallest such set, moved to the point `D`
-  obtain ⟨B₀, hB₀, hmin⟩ := exists_min_image
-    (univ.filter fun C : Finset (G ⧸ 𝔻) => 2 ≤ C.card ∧ 3 * m * C.card ≤ X a b 𝔻 C + 4 * (m - 1)) card
-    ⟨C, mem_filter.2 ⟨mem_univ _, hC, hX⟩⟩
-  have hle : B₀.card ≤ C.card := hmin C (mem_filter.2 ⟨mem_univ _, hC, hX⟩)
-  refine lt_of_lt_of_le ?_ (Nat.mul_le_mul_left m hle)
-  obtain ⟨-, i1, i2⟩ := mem_filter.1 hB₀
-  obtain ⟨p, hp⟩ := card_pos.1 (by omega : 0 < B₀.card)
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
-  obtain ⟨B, hB⟩ : ∃ B, B = B₀.image fun p => g⁻¹ • p := ⟨_, rfl⟩
-  have hcard : B.card = B₀.card := by rw [hB]; exact card_image_of_injective _ (MulAction.injective _)
-  have hXB : X a b 𝔻 B = X a b 𝔻 B₀ := by rw [hB]; exact X_smul _ _
-  have hoB : ((1 : G) : G ⧸ 𝔻) ∈ B := by
-    rw [hB]; exact mem_image.2 ⟨_, hp, by rw [Pts.smul_mk, inv_mul_cancel]⟩
-  rw [← hcard] at i1 i2 ⊢
-  rw [← hXB] at i2
-  have hmin' : ∀ C : Finset (G ⧸ 𝔻), 2 ≤ C.card → C.card < B.card → X a b 𝔻 C + 4 * (m - 1) < 3 * m * C.card := by
-    intro C h1 h2
-    by_contra h
-    have := hmin C (mem_filter.2 ⟨mem_univ _, h1, by omega⟩)
-    omega
-  clear hB hcard hXB hp hmin hB₀ hle hX hC C
-  have hXs : ∀ C : Finset (G ⧸ 𝔻), X a b 𝔻 B ≤ X a b 𝔻 (B \ C) +
-      ∑ g ∈ univ.filter (fun g => ∃ q ∈ tri a b 𝔻 g, q ∈ C), (((tri a b 𝔻 g).filter fun p => p ∈ B).card - 1) := by
-    intro C
-    unfold X
-    rw [sum_filter, ← sum_add_distrib]
-    refine sum_le_sum fun g _ => ?_
-    split_ifs with h
-    · omega
-    · refine le_of_eq (congrArg (· - 1) (congrArg card (filter_congr fun p hp => ?_)))
-      rw [mem_sdiff]
-      exact ⟨fun h' => ⟨h', fun h'' => h ⟨p, hp, h''⟩⟩, fun h => h.1⟩
-  -- one step
-  have step : ∀ r (C : Finset (G ⧸ 𝔻)), 2 * (r + 1) ≤ R → C ⊆ Ball cs b c π r → C ⊆ B →
-      ((1 : G) : G ⧸ 𝔻) ∈ C →
-      m * C.card + 4 + 2 * nb a 𝔻 (nxt a b 𝔻 B C) < 4 * (nxt a b 𝔻 B C).card := by
-    intro r C hr h1 h2 h3
-    have k1 := S.meet H hr h1 h2 h3
-    have k2 := hXs C
-    have k3 := card_sdiff_add_card_eq_card h2
-    by_cases h4 : 2 ≤ (B \ C).card
-    · have k4 := hmin' _ h4 (by have := card_pos.2 ⟨_, h3⟩; omega)
-      have k5 : 3 * m * B.card = 3 * m * (B \ C).card + 3 * (m * C.card) := by rw [← k3]; ring
-      omega
-    · exfalso
-      have k4 : X a b 𝔻 (B \ C) = 0 := by
-        unfold X
-        refine sum_eq_zero fun g _ => ?_
-        have : ((tri a b 𝔻 g).filter fun p => p ∈ B \ C).card ≤ (B \ C).card :=
-          card_le_card fun p hp => (mem_filter.1 hp).2
-        omega
-      have k5 : (nxt a b 𝔻 B C).card ≤ B.card := card_le_card (filter_subset _ _)
-      obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_le i1
-      obtain ⟨n', hn'⟩ := Nat.exists_eq_add_of_le hm
-      rw [hn, hn'] at i2
-      rw [hn] at k5
-      ring_nf at i2
-      have : 0 ≤ n * n' := Nat.zero_le _
-      omega
+/-- The points of `B` that are reached from the point `D` in `j` steps: a relation `Φ` between the numbers for a
+set `C` and for the points in reach of `C` holds for these sets. -/
+lemma reach (H : Pts a b c 𝔻) {B : Finset (G ⧸ 𝔻)} (hoB : ((1 : G) : G ⧸ 𝔻) ∈ B) {Φ : ℕ → ℕ → ℕ → Prop}
+    (hΦ : ∀ x y y' z, y ≤ y' → Φ x y' z → Φ x y z)
+    (step : ∀ r (C : Finset (G ⧸ 𝔻)), 2 * (r + 1) ≤ R → C ⊆ Ball cs b c π r → C ⊆ B → ((1 : G) : G ⧸ 𝔻) ∈ C →
+      Φ C.card (nb a 𝔻 (nxt a b 𝔻 B C)) (nxt a b 𝔻 B C).card) :
+    ∃ k : ℕ → ℕ, k 0 = 1 ∧ (∀ j, k j ≤ B.card) ∧ ∀ j, 2 * (j + 1) ≤ R → Φ (k j) (k 1 - 1) (k (j + 1)) := by
   -- the sets `Cⱼ`
   let K : ℕ → Finset (G ⧸ 𝔻) := fun j => Nat.rec {((1 : G) : G ⧸ 𝔻)} (fun _ C => nxt a b 𝔻 B C) j
   have K0 : K 0 = {((1 : G) : G ⧸ 𝔻)} := rfl
@@ -215,31 +172,104 @@ theorem small (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 *
     · exact absurd h1 h
     · exact ⟨h', hD, rfl⟩
     · exact ⟨h' * b, mul_mem hD H.b_mem, rfl⟩
-  have st : ∀ j ≤ 4, m * (K j).card + 4 + 2 * nb a 𝔻 (K 1) < 4 * (K (j + 1)).card := by
-    intro j hj
-    have h1 := step j (K j) (by omega) (Kb j) (KB j) (Ko j)
-    have h2 : K 1 ⊆ K (j + 1) := monotone_nat_of_le_succ Km (show 1 ≤ j + 1 by omega)
-    have h3 := nb_mono (a := a) (D := 𝔻) h2
-    rw [← Ks] at h1
+  refine ⟨fun j => (K j).card, card_singleton _, fun j => card_le_card (KB j), fun j hj => ?_⟩
+  have h2 : K 1 ⊆ K (j + 1) := monotone_nat_of_le_succ Km (show 1 ≤ j + 1 by omega)
+  have h3 := nb_mono (a := a) (D := 𝔻) h2
+  exact hΦ _ _ _ _ (show (K 1).card - 1 ≤ nb a 𝔻 (nxt a b 𝔻 B (K j)) by rw [← Ks]; omega) (step j (K j) hj (Kb j) (KB j) (Ko j))
+
+/-- **Growth inside a set.** If `B` loses at least `p |C| / q` with each part `C` that contains the point `D`,
+then the points of `B` that are reached from `D` in `j` steps grow quickly. -/
+theorem grow (H : Pts a b c 𝔻) {B : Finset (G ⧸ 𝔻)} (hoB : ((1 : G) : G ⧸ 𝔻) ∈ B) {p q : ℕ}
+    (hB : ∀ C ⊆ B, ((1 : G) : G ⧸ 𝔻) ∈ C → p * C.card + q * X a b 𝔻 (B \ C) ≤ q * X a b 𝔻 B) :
+    ∃ k : ℕ → ℕ, k 0 = 1 ∧ (∀ j, k j ≤ B.card) ∧
+      ∀ j, 2 * (j + 1) ≤ R → p * k j + q * (12 + 6 * (k 1 - 1)) ≤ q * (12 * k (j + 1)) := by
+  refine S.reach H hoB (Φ := fun x y z => p * x + q * (12 + 6 * y) ≤ q * (12 * z))
+    (fun x y y' z h h' => le_trans (by gcongr) h') fun r C hr h1 h2 h3 => ?_
+  have k1 := S.meet H hr h1 h2 h3
+  have h4 := X_sdiff (a := a) (b := b) B C
+  have h5 := hB _ h2 h3
+  have h6 := Nat.mul_le_mul_left q (show X a b 𝔻 B + (12 + 6 * nb a 𝔻 (nxt a b 𝔻 B C)) ≤
+    X a b 𝔻 (B \ C) + 12 * (nxt a b 𝔻 B C).card by omega)
+  simp only [mul_add] at h6 ⊢
+  omega
+
+end Qi
+
+namespace Sh
+open Ps
+variable (S : Sh cs a b c χ π R)
+include S
+
+theorem small (hR8 : l + 8 ≤ R) (H : Pts a b c 𝔻) (hN : Nat.card 𝔻 = 2 * m) (C : Finset (G ⧸ 𝔻)) (hC : 2 ≤ C.card)
+    (hX : 3 * m * C.card ≤ X a b 𝔻 C + 4 * (m - 1)) : 8 * (m - 1) ^ 2 < m * C.card := by
+  -- a smallest such set, moved to the point `D`
+  obtain ⟨B₀, hB₀, hmin⟩ := exists_min_image
+    (univ.filter fun C : Finset (G ⧸ 𝔻) => 2 ≤ C.card ∧ 3 * m * C.card ≤ X a b 𝔻 C + 4 * (m - 1)) card
+    ⟨C, mem_filter.2 ⟨mem_univ _, hC, hX⟩⟩
+  have hle : B₀.card ≤ C.card := hmin C (mem_filter.2 ⟨mem_univ _, hC, hX⟩)
+  refine lt_of_lt_of_le ?_ (Nat.mul_le_mul_left m hle)
+  obtain ⟨-, i1, i2⟩ := mem_filter.1 hB₀
+  obtain ⟨p, hp⟩ := card_pos.1 (by omega : 0 < B₀.card)
+  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
+  obtain ⟨B, hB⟩ : ∃ B, B = B₀.image fun p => g⁻¹ • p := ⟨_, rfl⟩
+  have hcard : B.card = B₀.card := by rw [hB]; exact card_image_of_injective _ (MulAction.injective _)
+  have hXB : X a b 𝔻 B = X a b 𝔻 B₀ := by rw [hB]; exact X_smul _ _
+  have hoB : ((1 : G) : G ⧸ 𝔻) ∈ B := by
+    rw [hB]; exact mem_image.2 ⟨_, hp, by rw [Pts.smul_mk, inv_mul_cancel]⟩
+  rw [← hcard] at i1 i2 ⊢
+  rw [← hXB] at i2
+  have hmin' : ∀ C : Finset (G ⧸ 𝔻), 2 ≤ C.card → C.card < B.card → X a b 𝔻 C + 4 * (m - 1) < 3 * m * C.card := by
+    intro C h1 h2
+    by_contra h
+    have := hmin C (mem_filter.2 ⟨mem_univ _, h1, by omega⟩)
     omega
+  clear hB hcard hXB hp hmin hB₀ hle hX hC C
+  -- one step
+  have step : ∀ r (C : Finset (G ⧸ 𝔻)), 2 * (r + 1) ≤ R → C ⊆ Ball cs b c π r → C ⊆ B →
+      ((1 : G) : G ⧸ 𝔻) ∈ C →
+      m * C.card + 4 + 2 * nb a 𝔻 (nxt a b 𝔻 B C) < 4 * (nxt a b 𝔻 B C).card := by
+    intro r C hr h1 h2 h3
+    have k1 := S.meet H hr h1 h2 h3
+    have k2 := X_sdiff (a := a) (b := b) B C
+    have k3 := card_sdiff_add_card_eq_card h2
+    by_cases h4 : 2 ≤ (B \ C).card
+    · have k4 := hmin' _ h4 (by have := card_pos.2 ⟨_, h3⟩; omega)
+      have k5 : 3 * m * B.card = 3 * m * (B \ C).card + 3 * (m * C.card) := by rw [← k3]; ring
+      omega
+    · exfalso
+      have k4 : X a b 𝔻 (B \ C) = 0 := by
+        unfold X
+        refine sum_eq_zero fun g _ => ?_
+        have : ((tri a b 𝔻 g).filter fun p => p ∈ B \ C).card ≤ (B \ C).card :=
+          card_le_card fun p hp => (mem_filter.1 hp).2
+        omega
+      have k5 : (nxt a b 𝔻 B C).card ≤ B.card := card_le_card (filter_subset _ _)
+      obtain ⟨n, hn⟩ := Nat.exists_eq_add_of_le i1
+      obtain ⟨n', hn'⟩ := Nat.exists_eq_add_of_le hm
+      rw [hn, hn'] at i2
+      rw [hn] at k5
+      ring_nf at i2
+      have : 0 ≤ n * n' := Nat.zero_le _
+      omega
+  obtain ⟨K, K0, KB, st⟩ := S.reach H hoB (Φ := fun x y z => m * x + 4 + 2 * y < 4 * z) (fun _ _ _ _ h h' => by omega) step
   have k0 := st 0 (by omega)
   have k1 := st 1 (by omega)
   have k2 := st 2 (by omega)
   have k3 := st 3 (by omega)
   have k4 := st 4 (by omega)
   simp only [Nat.reduceAdd] at k0 k1 k2 k3 k4
-  rw [K0, card_singleton] at k0
-  have k5 := card_le_card (KB 5)
+  rw [K0] at k0
+  have k5 := KB 5
   refine lt_of_lt_of_le ?_ (Nat.mul_le_mul_left m k5)
-  clear st Kb Km Ko KB Ks K0 step hXs hmin' hN
+  clear st KB K0 step hmin' hN
   by_cases h9 : m ≤ 8
   · interval_cases m <;> omega
   · have j1 : ∀ x, 9 * x ≤ m * x := fun x => Nat.mul_le_mul_right x (by omega)
-    have j2 := j1 (K 1).card
-    have j3 := j1 (K 2).card
-    have j4 := j1 (K 3).card
-    have j5 := j1 (K 4).card
-    have j6 : 8 * m ≤ (K 5).card := by omega
+    have j2 := j1 (K 1)
+    have j3 := j1 (K 2)
+    have j4 := j1 (K 3)
+    have j5 := j1 (K 4)
+    have j6 : 8 * m ≤ (K 5) := by omega
     have j7 := Nat.mul_le_mul_left m j6
     obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
     rw [Nat.add_sub_cancel]
