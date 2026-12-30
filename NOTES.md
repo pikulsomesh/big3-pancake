@@ -1,6 +1,6 @@
 # Research notes: a structural route to the Big-3 conjecture
 
-> **Update, 26 December 2026.** These notes predate `explicit_rule/PROOF.md`, which gives an explicit rule and a written proof for every n ≥ 5 (machine-checked in Lean, see `explicit_rule/lean`; not yet read by a human mathematician).
+> **Update, 26 December 2026.** These notes predate `explicit_rule/PROOF.md`, which gives an explicit rule and a written proof for every n ≥ 5 (machine-checked in Lean, see `explicit_rule/lean`; checked by the author, not independently peer reviewed).
 
 All terms are defined before use. Flips are written by their length: **A** reverses the top n pancakes (the whole stack), **B** the top n−1, **C** the top n−2. A stack is read top to bottom as a sequence p₁ … pₙ of the values 1 … n.
 

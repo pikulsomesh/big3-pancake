@@ -74,7 +74,7 @@ So the Big-3 conjecture is **proved for every n ≥ 4 by that project**, and thi
 | Which rings are used | chosen by induction on the number of labels handled, tracking many conditions on paths and cut edges | one short test on the bottom value and the first value after n |
 | What it gives | that a cycle exists, from a recursive construction | an explicit rule for the next flip, which lists all n! stacks while storing only the current stack and whose turn it is |
 | Length | about 26,000 lines of Lean, including supporting files | about two pages |
-| Checked by | Lean, rebuilt here | Lean, by a separate proof of our own (`../lean`, about 1,700 lines); no human referee |
+| Checked by | Lean, rebuilt here | Lean, by a separate proof of our own (`../lean`, about 1,700 lines); checked by the author; no independent referee |
 
 No explicit next-flip rule was found in the parts of that repository that were read. That is what may be new here, and a specialist should confirm it.
 

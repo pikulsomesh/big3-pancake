@@ -18,7 +18,7 @@ Prior computational status: a 2026 paper in *Discrete Mathematics & Theoretical 
 
 ## Main result: an explicit rule for every n ≥ 5
 
-[`explicit_rule/PROOF.md`](explicit_rule/PROOF.md) gives a simple successor rule and a written proof that it produces a Hamilton cycle for **every n ≥ 5**. With the known n = 4 cycle, this covers every case of the conjecture. The rule was walked in full for n = 5 to 13, and each step of the proof was checked by brute force for n = 5 to 9. **The proof is also machine-checked in Lean** ([`explicit_rule/lean`](explicit_rule/lean/README.md)), including n = 4. A second AI session reviewed it as well ([review](explicit_rule/review/REVIEW.md)). It has not yet been read by a human mathematician.
+[`explicit_rule/PROOF.md`](explicit_rule/PROOF.md) gives a simple successor rule and a written proof that it produces a Hamilton cycle for **every n ≥ 5**. With the known n = 4 cycle, this covers every case of the conjecture. The rule was walked in full for n = 5 to 13, and each step of the proof was checked by brute force for n = 5 to 9. **The proof is also machine-checked in Lean** ([`explicit_rule/lean`](explicit_rule/lean/README.md)), including n = 4. A second AI session reviewed it as well ([review](explicit_rule/review/REVIEW.md)). The author has checked the written proof; it has not had independent peer review.
 
 **Earlier proof by others.** A [pull request of 6 October 2026](https://github.com/the-omega-institute/trureturing/pull/13759) in another project claims a different, recursive construction for every n ≥ 4, and that project now has a public Lean proof of the same statement. We rebuilt that Lean proof and it checks, so we do not claim the first proof. What may be new here is the explicit rule and the short proof. See section 5 of the review.
 
@@ -88,7 +88,7 @@ INITM=2 ./hamsearch 10 gamma_10.txt 1 600 out.txt   # gamma_n.txt holds the word
 
 ## Next steps
 
-- Review of `explicit_rule/PROOF.md` by a human mathematician.
+- Independent peer review of `explicit_rule/PROOF.md`.
 - The conjecture on sorting with Big-3 flips in polynomial time is untouched.
 
 ## Full report and all experiments
