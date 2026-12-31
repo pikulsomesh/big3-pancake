@@ -225,7 +225,7 @@ theorem hamilton_even [Fintype G] (a b c : G) (ha : orderOf a = 2) (hb : orderOf
     | cons e _ ih => exact ih (by_contra fun h' => h _ hu _ (by simp) h' e.symm)
   exact h2 (key _ v ((blocks_conn H hg).preconnected _ _) h1)
 
-/-- **Theorem 2.** The same when the index is odd, if `⟨b, c, z⟩` and its conjugate under `a` meet
+/-- **Theorem 4.** The same when the index is odd, if `⟨b, c, z⟩` and its conjugate under `a` meet
 only in `{1, b, z, zb}`, and the graph of the blocks has a perfect matching after the block `1` and
 its neighbours are removed. The index may have any parity in the statement; `M` is the matching. -/
 theorem hamilton_exploded [Fintype G] (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
@@ -354,7 +354,7 @@ lemma exists_k {z : G} {E : Subgroup G} (H : Base a b c z E) :
     simp only [← mul_assoc]; rw [H.zz, one_mul, H.rz]
   rw [this, mul_inv_cancel]
 
-/-- **Theorem 1 without a condition on the index**, when no conjugate of `(ab)²` is a power of
+/-- **Theorem 3.** Theorem 1 without a condition on the index, when no conjugate of `(ab)²` is a power of
 `bc`. This includes the case that `(ab)²` is central. -/
 theorem hamilton_not_conj [Fintype G] (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
@@ -377,7 +377,7 @@ theorem hamilton_not_conj [Fintype G] (a b c : G) (ha : orderOf a = 2) (hb : ord
   exacts [Subgroup.zpow_mem_zpowers _ _, Subgroup.one_mem _, Subgroup.zpow_mem_zpowers _ _,
     Subgroup.zpow_mem_zpowers _ _]
 
-/-- **Theorem 1 without a condition on the index**, when `|bc|` is not divisible by four. -/
+/-- **Theorem 2.** Theorem 1 without a condition on the index, when `|bc|` is not divisible by four. -/
 theorem hamilton_not_four [Fintype G] (a b c : G) (ha : orderOf a = 2) (hb : orderOf b = 2)
     (hc : orderOf c = 2) (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
     (hab : orderOf (a * b) = 4) (hbc : 3 ≤ orderOf (b * c)) (h4 : ¬ 4 ∣ orderOf (b * c))
