@@ -553,7 +553,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
 
-`PairLine/` proves Theorems 1 to 4 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+`PairLine/` proves Theorems 1 to 5 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
 
 ```lean
 theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -567,10 +567,26 @@ theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
 
 `hamilton_not_four` and `hamilton_not_conj` replace the last condition by "4 does not divide |bc|" and "no conjugate of (ab)² is a power of bc". `hamilton_exploded` is Theorem 4; the matching `M` is one of its hypotheses.
 
+```lean
+theorem PairLine.hamilton_comm {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hab : orderOf (a * b) = 4) (hbc : 3 ≤ orderOf (b * c))
+    (hcomm : a * b * a * c = c * (a * b * a)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+This is Theorem 5.
+
 | file | content |
 |---|---|
 | `PairLine/Core.lean` | the four-group ⟨b, (ab)²⟩ and walks along a line |
 | `PairLine/Tree.lean` | functions constant along the 2-factor are constant |
 | `PairLine/Graph.lean` | perfect matchings of vertex-transitive graphs (Gallai's lemma), trees that contain a matching |
 | `PairLine/Build.lean` | from a matching to a Hamilton cycle |
-| `PairLine/Main.lean` | the theorems |
+| `PairLine/Main.lean` | Theorems 1 to 4 |
+| `PairLine/Forest.lean` | a matching that misses one vertex, trees that grow out of a set of vertices |
+| `PairLine/Arms.lean` | the argument of `Tree.lean` around a set of blocks in which other edges are changed |
+| `PairLine/Cell.lean` | the extra 8-cycle |
+| `PairLine/Small.lean` | Theorem 5, with the two groups of order 48 |
+| `PairLine/Tables.lean` | tables of these two groups, written by `PairLine/certificates/make48.sh` |

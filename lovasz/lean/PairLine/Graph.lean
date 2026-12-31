@@ -159,6 +159,23 @@ lemma gallai (hc : Γ.Connected) (hall : ∀ t, ∃ f, IsMax Γ f ∧ f t = t) :
     rw [mem_filter] at this
     exact this.2 (by simp [join])
 
+/-- In a vertex-transitive graph, if some largest matching misses a vertex, every vertex is missed by one. -/
+lemma max_at (htr : ∀ u v, ∃ φ : Γ ≃g Γ, φ u = v) {f : V → V} (hf : IsMax Γ f) {w : V}
+    (hw : w ∈ fix f) (t : V) : ∃ g, IsMax Γ g ∧ g t = t := by
+  obtain ⟨φ, hφ⟩ := htr w t
+  refine ⟨fun v => φ (f (φ.symm v)), ⟨fun v => ⟨by simp [(hf.1 _).1], fun h => ?_⟩, fun g hg => ?_⟩, ?_⟩
+  · have := (hf.1 (φ.symm v)).2 fun e => h (by simp only [e]; simp)
+    simpa using φ.map_rel_iff.2 this
+  · refine le_trans (le_of_eq ?_) (hf.2 g hg)
+    refine card_bij (fun v _ => φ.symm v) (fun v hv => ?_) (fun _ _ _ _ h => by simpa using h)
+      fun v hv => ⟨φ v, ?_, by simp⟩
+    · simp only [fix, mem_filter, mem_univ, true_and] at hv ⊢
+      nth_rewrite 2 [← hv]; simp
+    · simp only [fix, mem_filter, mem_univ, true_and] at hv ⊢
+      simp [hv]
+  · simp only [fix, mem_filter, mem_univ, true_and] at hw
+    simp only [← hφ]; simp [hw]
+
 /-- A connected vertex-transitive graph with an even number of vertices has a perfect matching. -/
 theorem exists_perfect (hc : Γ.Connected) (htr : ∀ u v, ∃ φ : Γ ≃g Γ, φ u = v)
     (hev : Even (Fintype.card V)) : ∃ M : V → V, ∀ v, M (M v) = v ∧ Γ.Adj v (M v) := by
@@ -169,21 +186,7 @@ theorem exists_perfect (hc : Γ.Connected) (htr : ∀ u v, ∃ φ : Γ ≃g Γ, 
     simp [h0] at this
   exfalso
   obtain ⟨w, hw⟩ := nonempty_iff_ne_empty.2 h0
-  have hall : ∀ t, ∃ g, IsMax Γ g ∧ g t = t := by
-    intro t
-    obtain ⟨φ, hφ⟩ := htr w t
-    refine ⟨fun v => φ (f (φ.symm v)), ⟨fun v => ⟨by simp [(hf.1 _).1], fun h => ?_⟩, fun g hg => ?_⟩, ?_⟩
-    · have := (hf.1 (φ.symm v)).2 fun e => h (by simp only [e]; simp)
-      simpa using φ.map_rel_iff.2 this
-    · refine le_trans (le_of_eq ?_) (hf.2 g hg)
-      refine card_bij (fun v _ => φ.symm v) (fun v hv => ?_) (fun _ _ _ _ h => by simpa using h)
-        fun v hv => ⟨φ v, ?_, by simp⟩
-      · simp only [fix, mem_filter, mem_univ, true_and] at hv ⊢
-        nth_rewrite 2 [← hv]; simp
-      · simp only [fix, mem_filter, mem_univ, true_and] at hv ⊢
-        simp [hv]
-    · simp only [fix, mem_filter, mem_univ, true_and] at hw
-      simp only [← hφ]; simp [hw]
+  have hall := max_at htr hf hw
   have hpar : Even (fix f).card := by
     haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     let σ : Function.End V := f
