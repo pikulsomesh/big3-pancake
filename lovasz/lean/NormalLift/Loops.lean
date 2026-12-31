@@ -217,19 +217,17 @@ lemma lift_forest_free [Fintype G] [Finite H] {φ : G →* H} (hφ : Function.Su
     rw [h1, card_preimage fun h => ⟨σ h, hσ h⟩, card_points (φ := φ) fun h => ⟨σ h, hσ h⟩, ← hc]
     ring
 
-/-- The loop generates the kernel, has an even number of steps, and the quotient has an even
-number of points. -/
-theorem hamilton_of_generating_loop [Fintype G] [DecidableEq G] [Finite H]
+/-- The loop generates the kernel, and there is a forest around the loop in the quotient. -/
+theorem hamilton_of_loop_forest [Fintype G] [DecidableEq G] [Finite H]
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
-    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (h3 : (a * b) ^ 3 = 1)
     (φ : G →* H) (hφ : Function.Surjective φ)
     (hND : ∀ n ∈ φ.ker, n ∈ Subgroup.closure {b, c} → n = 1)
     (r : ℕ) (x : ℕ → G) (hx : ∀ i, x i = b ∨ x i = c)
     (W : ShortWalk (φ a) (φ b) (φ c) ((Subgroup.closure {b, c}).map φ) r (φ ∘ x))
-    (hk : φ.ker = Subgroup.zpowers (walk a x r)) (hr : Even r)
-    (hv : Even (Nat.card (H ⧸ (Subgroup.closure {b, c}).map φ)))
-    (hr4 : 4 ≤ r) (hd : 8 * r ≤ (nbrs (φ a) ((Subgroup.closure {b, c}).map φ)).ncard) :
+    (hk : φ.ker = Subgroup.zpowers (walk a x r)) (hr4 : 4 ≤ r) {S : Finset H}
+    (hS : JoinsAll (φ a) (φ b) (walkPoints (φ a) ((Subgroup.closure {b, c}).map φ) r (φ ∘ x) : Set (H ⧸ (Subgroup.closure {b, c}).map φ)) S)
+    (hS' : 2 * S.card + (walkPoints (φ a) ((Subgroup.closure {b, c}).map φ) r (φ ∘ x)).card = Nat.card (H ⧸ (Subgroup.closure {b, c}).map φ)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   classical
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
@@ -237,19 +235,7 @@ theorem hamilton_of_generating_loop [Fintype G] [DecidableEq G] [Finite H]
   have : Fintype H := Fintype.ofFinite H
   set D := Subgroup.closure {b, c} with hD
   have hr0 : 0 < r := by omega
-  have hm : ∀ {y z : G}, y * z = 1 → φ y * φ z = 1 := fun h => by rw [← map_mul, h, map_one]
-  have PH : Pts (φ a) (φ b) (φ c) (D.map φ) :=
-    ⟨⟨hm I.a2, hm I.b2, by simp only [← map_mul, braid],
-      Subgroup.mem_map_of_mem _ (Subgroup.subset_closure (by simp))⟩, hm I.c2,
-      by rw [hD, MonoidHom.map_closure, Set.image_pair],
-      by
-        have h1 := congrArg (Subgroup.map φ) hgen
-        rwa [MonoidHom.map_closure, Subgroup.map_top_of_surjective φ hφ, Set.image_insert_eq,
-          Set.image_pair] at h1,
-      notMem_of_degree (by omega)⟩
   have hcard := W.card_points
-  obtain ⟨S, hS, hS'⟩ := contraction_eighth PH hv (Z := walkPoints (φ a) _ r (φ ∘ x))
-    (by rwa [hcard]) (by rwa [hcard]) (by rwa [hcard])
   obtain ⟨T, hT, hT'⟩ := lift_forest_free hφ hND
     (P := (walkPoints (φ a) (D.map φ) r (φ ∘ x) : Set (H ⧸ D.map φ)))
     (Finset.coe_nonempty.2 (Finset.card_pos.1 (by omega))) hS (by rwa [Set.ncard_coe_finset])
@@ -287,6 +273,41 @@ theorem hamilton_of_generating_loop [Fintype G] [DecidableEq G] [Finite H]
   rw [habove] at hT hT'
   rw [Set.ncard_coe_finset] at hT'
   exact W'.hamiltonian (Nat.mul_pos hr0 ho) I braid hT hT'
+
+/-- The loop generates the kernel, has an even number of steps, and the quotient has an even
+number of points. -/
+theorem hamilton_of_generating_loop [Fintype G] [DecidableEq G] [Finite H]
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (φ : G →* H) (hφ : Function.Surjective φ)
+    (hND : ∀ n ∈ φ.ker, n ∈ Subgroup.closure {b, c} → n = 1)
+    (r : ℕ) (x : ℕ → G) (hx : ∀ i, x i = b ∨ x i = c)
+    (W : ShortWalk (φ a) (φ b) (φ c) ((Subgroup.closure {b, c}).map φ) r (φ ∘ x))
+    (hk : φ.ker = Subgroup.zpowers (walk a x r)) (hr : Even r)
+    (hv : Even (Nat.card (H ⧸ (Subgroup.closure {b, c}).map φ)))
+    (hr4 : 4 ≤ r) (hd : 8 * r ≤ (nbrs (φ a) ((Subgroup.closure {b, c}).map φ)).ncard) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  classical
+  have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
+  have braid := PathTheorem.braid_of_pow I h3
+  have : Fintype H := Fintype.ofFinite H
+  set D := Subgroup.closure {b, c} with hD
+  have hr0 : 0 < r := by omega
+  have hm : ∀ {y z : G}, y * z = 1 → φ y * φ z = 1 := fun h => by rw [← map_mul, h, map_one]
+  have PH : Pts (φ a) (φ b) (φ c) (D.map φ) :=
+    ⟨⟨hm I.a2, hm I.b2, by simp only [← map_mul, braid],
+      Subgroup.mem_map_of_mem _ (Subgroup.subset_closure (by simp))⟩, hm I.c2,
+      by rw [hD, MonoidHom.map_closure, Set.image_pair],
+      by
+        have h1 := congrArg (Subgroup.map φ) hgen
+        rwa [MonoidHom.map_closure, Subgroup.map_top_of_surjective φ hφ, Set.image_insert_eq,
+          Set.image_pair] at h1,
+      notMem_of_degree (by omega)⟩
+  have hcard := W.card_points
+  obtain ⟨S, hS, hS'⟩ := contraction_eighth PH hv (Z := walkPoints (φ a) _ r (φ ∘ x))
+    (by rwa [hcard]) (by rwa [hcard]) (by rwa [hcard])
+  exact hamilton_of_loop_forest ha hb hc hab hac hbc h3 φ hφ hND r x hx W hk hr4 hS hS'
 
 /-- **Theorem 5** (long loops). `w = a x₀ ⋯ a x_{r-1}` with every `xᵢ ∈ {b, c}` generates a normal
 subgroup `N` with `N ∩ ⟨b, c⟩ = 1`, the `r` points of the walk are different in `G/N`, and `r` or `|w|` is

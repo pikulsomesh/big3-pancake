@@ -1,5 +1,4 @@
 import OrderFiveSeven.SixLoop
-import NormalLift.Loops
 
 /-! The six points of the closed walk `(abacac)² = 1`: they are different, and only two triples have two of them and one
 other point. -/
