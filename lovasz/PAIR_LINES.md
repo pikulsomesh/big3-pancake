@@ -152,7 +152,7 @@ If X is bipartite, T is 1 or z, the map has three cycles on V, and the ring give
 
 - **Walked cycles, Theorem 5.** 12 groups with |bc| = 4, 8, 12 and orders 48 to 6,000, all of odd index, three matchings and trees each: one cycle every time in the 10 groups of order more than 48, and no suitable x in the two groups of order 48.
 - **Walked cycles, Theorem 6.** The four groups of order 1,440 with |bc| = 8, zρz = ρ³ and odd index that we found: one cycle every time with the 16-cycle, for three random matchings and trees each with the script here, and for 768 choices of matching, x and tree each in a longer run.
-- **Walked cycles, the ring of section 7.** 23 cases of odd index with |bc| = 4, 8, 12 and orders 48 to 6,000, five random rings and trees each. One cycle every time in the 10 cases that satisfy the condition of Theorem 7, and three cycles every time in the 12 bipartite cases. In one group (|bc| = 4, order 5,040, |ac| = 12) neither holds, and both numbers occur.
+- **Walked cycles, the ring of section 7.** 21 cases of odd index with |bc| = 4, 8, 12 and orders 48 to 6,000, five random rings and trees each. One cycle every time in the 8 cases that satisfy the condition of Theorem 7, and three cycles every time in the 12 bipartite cases. In one group (|bc| = 4, order 5,040, |ac| = 12) neither holds, and both numbers occur.
 - **Second check.** The second session tested random groups of order up to 7,000 with its own code: more than 540 cases of even index, four trees each, always one cycle. For Theorem 5 it tested 10 groups of odd index with orders 240 to 5,040, with 432 constructions, always one cycle.
 
 ## 9. Limits of the method
