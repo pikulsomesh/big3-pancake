@@ -414,10 +414,25 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/Orbits.lean` | two adjacent orbits can always be joined (`exists_step`), paths of orbits, a good subgroup is enough (`tour_of_path`) |
 | `Shifts/Ladder.lean` | subgroups that meet every coset: `EdgeFull.step`, `Ladder.edgeFull` |
 | `Shifts/Symmetric.lean` | symmetric groups with transpositions and alternating groups with 3-cycles, acting on any set |
+| `Shifts/AbelianLift.lean` | lifting a tour through a commutative normal subgroup (`abelian_lift`) |
+| `Shifts/Blocks.lean` | lifting from a quotient of the action (`lift_fiber`), the block step (`tour_of_block`) |
+| `Shifts/Solvable.lean` | solvable groups (`isHamiltonian_of_solvable`), the reduction to the actions described by `Core` (`hasTour_of_core`) |
+
+The theorem for solvable groups, where elements of S may fix vertices:
+
+```lean
+theorem Shifts.isHamiltonian_of_solvable {G : Type u} {V : Type v} [Group G] [Finite G]
+    [Group.IsSolvable G] [Fintype V] [DecidableEq V] [MulAction G V]
+    [MulAction.IsPretransitive G V] (h3 : 3 ≤ Fintype.card V) {X : SimpleGraph V} (S : Set G)
+    (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) (hgen : Subgroup.closure S = ⊤)
+    (hadj : ∀ s ∈ S, ∀ x : V, s • x = x ∨ X.Adj x (s • x)) : X.IsHamiltonian
+```
+
+It uses the layer lemma from `NormalCayley/`.
 
 `Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
 
-`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, `Mathlib.GroupTheory.Nilpotent` and `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, `Mathlib.GroupTheory.Nilpotent`, `Mathlib.GroupTheory.SpecificGroups.Alternating` and `Mathlib.GroupTheory.GroupAction.Blocks`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
 
 ## Two generators of order 4 or 6
 
