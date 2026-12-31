@@ -6,8 +6,9 @@
 |---|---|---|
 | Theorem | `TwoFaces.hamilton_cycle_of_two_faces` | `Main.lean` |
 | the case ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, 2\|ac\| + 2 ≤ \|bc\| | `TwoFaces.hamilton_cycle_of_free` | `Main.lean` |
+| the same with a and b exchanged | `TwoFaces.hamilton_cycle_of_free'` | `Main.lean` |
 
-The 2l + 2 points are `TwoFaces.pts a b c l i`, `i < 2l + 2`, defined in `Loop.lean`. The version with a and b exchanged is not stated; exchange the names.
+The 2l + 2 points are `TwoFaces.pts a b c l i`, `i < 2l + 2`, defined in `Loop.lean`.
 
 `Toggle.lean` is reusable: a 2-factor given by the edges it leaves out at some points, where a point may lose several edges of the same letter. `Tog.arc` follows a point from one missing edge to the next, and `Tog.good` gives what is needed to join the rest by hexagons, once all touched elements are joined. `Loop.lean` has the points and the cycle for two faces.
 

@@ -94,7 +94,32 @@ theorem hamilton_cycle_of_free {G : Type u} [Group G] [Fintype G] [DecidableEq G
   change (nbrs a (Subgroup.closure {b, c})).ncard = _ at hd
   omega
 
+/-- `hamilton_cycle_of_free` with `a` and `b` exchanged; the relation is the same. -/
+theorem hamilton_cycle_of_free' {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    (hr : a * b * (c * (a * b) * c) = c * (a * b) * c * (a * b))
+    (hfree : ∀ x ∈ Subgroup.closure {a, c}, b * x * b ∈ Subgroup.closure {a, c} → x = 1)
+    (hl : 3 ≤ orderOf (b * c)) (hlm : 2 * orderOf (b * c) + 2 ≤ orderOf (a * c))
+    (hinj : ∀ i < 2 * orderOf (b * c) + 2, ∀ j < 2 * orderOf (b * c) + 2,
+      ((pts b a c (orderOf (b * c)) i : G) : G ⧸ Subgroup.closure {a, c}) =
+        (pts b a c (orderOf (b * c)) j : G) → i = j) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  have i2 : ∀ y : G, orderOf y = 2 → y⁻¹ = y := fun y h =>
+    inv_eq_of_mul_eq_one_left (by rw [← pow_two, ← h]; exact pow_orderOf_eq_one y)
+  have e : b * a = (a * b)⁻¹ := by rw [mul_inv_rev, i2 a ha, i2 b hb]
+  have e' : c * (b * a) * c = (c * (a * b) * c)⁻¹ := by
+    rw [e]; simp only [mul_inv_rev, i2 c hc, mul_assoc]
+  have hs : ({a, b, c} : Set G) = {b, a, c} := Set.insert_comm a b {c}
+  rw [hs] at hgen ⊢
+  refine hamilton_cycle_of_free b a c hb ha hc hab.symm hbc hac hgen
+    (by rw [e, inv_pow, h3, inv_one]) ?_ hfree hl hlm hinj
+  have hr' : Commute (a * b) (c * (a * b) * c) := hr
+  rw [e', e]; exact hr'.inv_inv.eq
+
 end TwoFaces
 
 #print axioms TwoFaces.hamilton_cycle_of_two_faces
 #print axioms TwoFaces.hamilton_cycle_of_free
+#print axioms TwoFaces.hamilton_cycle_of_free'
