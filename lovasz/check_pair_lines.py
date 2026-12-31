@@ -1,0 +1,80 @@
+"""Walks the 2-factors of PAIR_LINES.md in the groups that octagons/pair_lines.g writes.
+Needs networkx. Usage: python3 check_pair_lines.py groups.txt
+Output: |bc|, K, (|G|, blocks, neighbours of a block, octagons between two neighbours, |ac|, -), cycles in 3 tries."""
+import sys,ast,random,networkx as nx
+from collections import Counter
+random.seed(5)
+def group(A):
+    n=len(A[0]);gens=[tuple(x-1 for x in g) for g in A]
+    e=tuple(range(n));idx={e:0};L=[e];tab=[[],[],[]]
+    i=0
+    while i<len(L):
+        x=L[i]
+        for s in range(3):
+            y=tuple(gens[s][t] for t in x) # x then gen: right mult
+            if y not in idx: idx[y]=len(L);L.append(y)
+            tab[s].append(idx[y])
+        i+=1
+    return tab
+def comp(tab,ss,N,extra=None):
+    id=[-1]*N;k=0
+    for v in range(N):
+        if id[v]<0:
+            st=[v];id[v]=k
+            while st:
+                x=st.pop()
+                for s in ss:
+                    y=s[x]
+                    if id[y]<0:id[y]=k;st.append(y)
+            k+=1
+    return id,k
+def walk(N,nb):
+    seen=[0]*N;k=0
+    for v in range(N):
+        if not seen[v]:
+            k+=1;p=None;x=v
+            while not seen[x]:
+                seen[x]=1
+                y=nb[x][0] if nb[x][0]!=p else nb[x][1]
+                p,x=x,y
+    return k
+for fn in sys.argv[1:]:
+  dn=set()
+  for line in open(fn):
+    M,K,rest=line[1:].split(' ',2);M=int(M);K=int(K)
+    A=ast.literal_eval(rest);k=len(A[0]);a,b,c=group(A);N=len(a)
+    z=[b[a[b[a[x]]]] for x in range(N)]
+    E,n=comp(None,[b,c,z],N);O,_=comp(None,[a,b],N);D,_=comp(None,[b,c],N)
+    if N!=4*M*n: print('?',N,M,n);continue
+    G=nx.MultiGraph();rep={}
+    for x in range(N):
+        if O[x] not in rep: rep[O[x]]=x;G.add_edge(E[x],E[a[x]],o=O[x])
+    S=nx.Graph(G);d=S.degree(0);mu=M//d
+    ac,_=comp(None,[a,c],N);aco=2*N//(2*(max(ac)+1))//2
+    key=(N,n,d,mu,aco,G.has_edge(0,0))
+    if key in dn: continue
+    dn.add(key)
+    res=[]
+    for t in range(3):
+        if n%2==0:
+            P=None;H=S;marked=set()
+        else:
+            P=random.randrange(n);marked=set(S[P]);H=S.subgraph(set(S)-{P}-marked)
+        mm=nx.max_weight_matching(H,maxcardinality=True)
+        if 2*len(mm)!=len(H): res.append('nopm');continue
+        T=nx.Graph();T.add_nodes_from(set(S)-{P});T.add_edges_from(mm)
+        ed=[e for e in S.edges if P not in e];random.shuffle(ed)
+        uf=nx.utils.UnionFind(T.nodes)
+        for u,v in mm:uf.union(u,v)
+        for u,v in ed:
+            if uf[u]!=uf[v]:uf.union(u,v);T.add_edge(u,v)
+        sw=set()
+        for u,v in T.edges: sw.add(random.choice(list(G[u][v].values()))['o'])
+        nb=[]
+        Pn=set(o for o in range(len(rep)) if P is not None and (E[rep[o]]==P or E[a[rep[o]]]==P))
+        for x in range(N):
+            if P is not None and E[x]==P: nb.append((a[x],b[x]))
+            elif O[x] in sw or O[x] in Pn: nb.append((c[x],a[x]))
+            else: nb.append((c[x],b[x]))
+        res.append(walk(N,nb))
+    print(M,K,key,res,flush=True)
