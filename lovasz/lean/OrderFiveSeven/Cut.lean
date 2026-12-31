@@ -400,12 +400,16 @@ open Tits Tiling
 variable {hl : 4 ≤ l} {hm : 5 ≤ m} {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W}
 variable [Fintype G] {χ : G →* ℤˣ} {π : W →* G} {T : Tab} {V E : ℕ}
 
-/-- Condition (Z2) -/
-theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabH a b c m T V E) (hV : Bd m V E) (X : Odd3 χ a b c)
-    {Z : Finset (G ⧸ 𝔻)} (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c 𝔻) (H : Pts a b c 𝔻) (B : Finset (G ⧸ 𝔻))
-    (h : ∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧ (outGraph a b 𝔻 Z).Reachable x y) : Z2 a b 𝔻 Z B := by
+/-- a set of at most half of the points that few elements leave is small -/
+theorem small57 (S : Qu cs a b c π) (O : OkS a b c l m) (hT : TabH a b c m T V E) (hV : Bd m V E) (X : Odd3 χ a b c) (H : Pts a b c 𝔻)
+    (C : Finset (G ⧸ 𝔻)) (h3 : 2 * C.card ≤ Fintype.card (G ⧸ 𝔻)) (he : esc 𝔻 C a ≤ 4 * (m - 1) ^ 2) :
+    C.card ≤ if m = 7 then 36 else 22 := by
   have hN : Nat.card 𝔻 = 2 * m := by rw [← O.hm]; exact PathTheorem.card_dihedral O.I
-  refine S.cut_of hZ H hN (fun C h2 h3 he hC hf => ?_) B h
+  have nb : ∀ {d d' : G}, d ∈ 𝔻 → d' ∈ 𝔻 → ((d * a : G) : G ⧸ 𝔻) = (d' * a : G) → d = d' := by
+    intro d d' hd hd' h
+    have h1 := QuotientGroup.eq.1 h
+    rw [mul_inv_rev, inv_eq_of_mul_eq_one_left O.I.a2] at h1
+    exact inv_mul_eq_one.1 (O.free _ (mul_mem (inv_mem hd) hd') (by simpa only [mul_assoc] using h1))
   have h71 : 21 * (m - 1) ^ 2 < m * (Ps.Ball cs b c π 2).card := by
     have fD : ∀ x, ∃ d ∈ D cs, π d = ev a b c (dw x) := fun x => S.liftD (dw_mem x)
     refine ball_ge O hT hV X _ (S.one_ball 2) fun x hx hx' => ?_
@@ -418,23 +422,30 @@ theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabH a b c m T V
       rw [← e, ← e2]
       exact S.mem_ball.2 ⟨d * cs.simple 0 * f * cs.simple 0,
         ((((Few.ofD k).mul Few.s0').mul (Few.ofD k')).mul Few.s0').mono (by omega), by simp [S.πa]⟩
-  have h22 : C.card ≤ if m = 7 then 36 else 22 := by
-    have h4 := S.few_points2 H h71 hN C h3 he
-    rcases O.h57 with rfl | rfl
-    · rw [if_neg (by norm_num)]
-      rcases h4 with h4 | h4
-      · omega
-      · by_contra h5
-        have h6 : (23 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
-        norm_num at h4
-        nlinarith
-    · rw [if_pos rfl]
-      rcases h4 with h4 | h4
-      · omega
-      · by_contra h5
-        have h6 : (37 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
-        norm_num at h4
-        nlinarith
+  have h4 := S.few_points2 H nb h71 hN C h3 he
+  rcases O.h57 with rfl | rfl
+  · rw [if_neg (by norm_num)]
+    rcases h4 with h4 | h4
+    · omega
+    · by_contra h5
+      have h6 : (23 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
+      norm_num at h4
+      nlinarith
+  · rw [if_pos rfl]
+    rcases h4 with h4 | h4
+    · omega
+    · by_contra h5
+      have h6 : (37 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
+      norm_num at h4
+      nlinarith
+
+/-- Condition (Z2) -/
+theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabH a b c m T V E) (hV : Bd m V E) (X : Odd3 χ a b c)
+    {Z : Finset (G ⧸ 𝔻)} (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c 𝔻) (H : Pts a b c 𝔻) (B : Finset (G ⧸ 𝔻))
+    (h : ∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧ (outGraph a b 𝔻 Z).Reachable x y) : Z2 a b 𝔻 Z B := by
+  have hN : Nat.card 𝔻 = 2 * m := by rw [← O.hm]; exact PathTheorem.card_dihedral O.I
+  refine S.cut_of hZ H hN (fun C h2 h3 he hC hf => ?_) B h
+  have h22 := small57 S.toQu O hT hV X H C h3 he
   refine count O hT hV X H C h2 h22 (by simpa [esc] using he) ?_
   have h8 := S.lonely hZ H hC
   rcases O.h57 with rfl | rfl <;> norm_num <;> omega
