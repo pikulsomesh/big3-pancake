@@ -14,7 +14,7 @@ For odd |K| it is enough that d ≥ 42,000. The most important case is K = 1, wh
 
 > **Corollary.** If ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 and |bc| is even and at least 21,000, X has a Hamilton cycle.
 
-For odd |K| the bounds were later lowered to d ≥ 52 and |bc| ≥ 26, see [EXPLODE_SHARP.md](EXPLODE_SHARP.md).
+For odd |K| the bounds were later lowered to d ≥ 28 and |bc| ≥ 14, see [EXPLODE_SHARP.md](EXPLODE_SHARP.md).
 
 There is no condition on |ac| and none on relations. The same holds with a and b exchanged; d, v and K are then those of ⟨a, c⟩.
 

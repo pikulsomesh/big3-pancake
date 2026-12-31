@@ -1,7 +1,7 @@
-import ExplodeSharp.Count
+import ExplodeSharp.Small
 import Explode.Tree
 
-/-! The tree of hexagons away from the exploded point, for degree `2n ≥ 52`
+/-! The tree of hexagons away from the exploded point, for degree `2n ≥ 28`
 (`EXPLODE_SHARP.md`). -/
 
 namespace ExplodeSharp
@@ -24,7 +24,7 @@ local notation "un" => FaceSmall.unit a D
 
 include hd in
 /-- The cut bound. -/
-lemma cr_ninth (hn : 26 ≤ n) (B : Finset (G ⧸ D)) (h1 : 2 * n ≤ 3 * B.card)
+lemma cr_ninth (hn : 14 ≤ n) (B : Finset (G ⧸ D)) (h1 : 2 * n ≤ 3 * B.card)
     (h2 : 2 * n ≤ 3 * Bᶜ.card) : 4 * (n * (n * un)) ≤ 9 * cr a b D B := by
   have h5 := H.cut_ninth (by omega) B (by omega) (le_trans (by omega : _ ≤ 3 * Bᶜ.card) (le_of_eq (by congr!)))
   rw [hd, deg_un H hd] at h5
@@ -33,7 +33,7 @@ lemma cr_ninth (hn : 26 ≤ n) (B : Finset (G ⧸ D)) (h1 : 2 * n ≤ 3 * B.card
 
 include hd in
 /-- The conditions of the abstract theorem. -/
-lemma toSysS (hn : 26 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := by
+lemma toSysS (hn : 14 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := by
   have hu : 0 < un := by
     have h1 := deg_un H hd
     have : 0 < Nat.card D := Nat.card_pos
@@ -136,11 +136,11 @@ lemma toSysS (hn : 26 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := b
     omega
 include hd in
 /-- **The tree**, for the points `D` and `D ∩ aDa` normalised by `b`. The neighbours of `D` are `2n`
-points. If the number `v` of points and `n` are even and `n ≥ 26`, then hexagons that do not meet
+points. If the number `v` of points and `n` are even and `n ≥ 14`, then hexagons that do not meet
 `D` form a tree on the `v - 1 - n` vertices. -/
-theorem exists_treeS (hn : 26 ≤ n) (hne : Even n) (hv : Even (Nat.card (G ⧸ D))) :
+theorem exists_treeS (hn : 14 ≤ n) (hne : Even n) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ S : Finset (TT a b D), IsForest tv S ∧ 2 * S.card + 1 = Fintype.card (VV a b D) := by
-  refine SysS.exists_forest (toSysS H hK hd hn) ?_
+  refine SysS.exists_forest_all (toSysS H hK hd hn) ?_
   have := card_V H hK hd
   obtain ⟨i, hi⟩ := hne
   obtain ⟨j, hj⟩ := hv
