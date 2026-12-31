@@ -244,7 +244,7 @@ lemma payT {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈
     exact h.resolve_right fun h => by have := hO _ h; omega
   by_cases hbig : 3 * ∑ x ∈ A, w x < 2 * 12
   · refine (sub_le_self _ hls).trans ?_
-    exact pay_small HS N hB3 hSO hdis hS (fun Y hY => by have := hO Y hY; omega) hj x
+    exact pay_small HS N (Or.inl rfl) hB3 hSO hdis hS (fun Y hY => by have := hO Y hY; omega) hj x
       (fun Y hY => (hx Y (hSB hY)).one (hS Y hY)) hO6 (fun Y hY h => by
         have := (hx Y (hOB hY)).three h
         have := fp_nn (cT N B Y / u : ℚ)
