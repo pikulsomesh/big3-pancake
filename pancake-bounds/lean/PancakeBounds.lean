@@ -100,6 +100,8 @@ import PancakeBounds.Restart
 import PancakeBounds.RestartGlue
 import PancakeBounds.RestartRandom
 import PancakeBounds.RestartSched
+import PancakeBounds.RowLinks
+import PancakeBounds.RowLinksWorks
 import PancakeBounds.Rows
 import PancakeBounds.ScatterClear
 import PancakeBounds.ScatterColour
