@@ -7,6 +7,7 @@ import PancakeBounds.AttachInput
 import PancakeBounds.AttachJoin
 import PancakeBounds.AttachOffset
 import PancakeBounds.AttachOrder
+import PancakeBounds.AttachPhase
 import PancakeBounds.AttachRestart
 import PancakeBounds.AttachRun
 import PancakeBounds.AttachSign

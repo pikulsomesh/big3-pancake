@@ -124,7 +124,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `LayoutInput`, `LayoutData`, `LayoutFit`, `LayoutGlue`, `LayoutCount`, `LayoutUnits`, `LayoutThm` | ordinary pancakes, some with a fixed sign: the layout theorem (`layout_bound`) |
 | `LayoutWeight` | some pancakes with a fixed sign: about 4/3 flips for a pancake without a sign and 2 for one with a sign, up to eps n + C (`mixed_two`). For ordinary stacks this is again 4/3, not less |
 | `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart`, `LayoutRestart` | ordinary pancakes: one open statement that would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
-| `Attach*` | ordinary pancakes: joining a start plan to a target side that is played as a game in random order (`attach_joining`), and one open statement (`LocalGain`) that would give a constant below 4/3 (`attach_restart`), see [`ATTACH.md`](ATTACH.md) |
+| `Attach*` | ordinary pancakes: joining a start plan to a target side that is played as a game in random order (`attach_joining`), and a proof that one **open, unproved** statement (`LocalGain`, or the weaker `PhaseGain`) would give a constant below 4/3 (`attach_restart`, `phase_restart`), see [`ATTACH.md`](ATTACH.md) |
 | `Scatter*` | ordinary pancakes: a constant below 4/3 for pairs of stacks in which a fixed share of the pancakes is far from short cycles (`theoremA`), see [`SCATTER.md`](SCATTER.md) |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
