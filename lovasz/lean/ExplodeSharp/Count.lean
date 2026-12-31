@@ -1,7 +1,7 @@
 import Explode.Count
 
 /-! The tree after a point is exploded, with a count that works from degree `2n ≥ 52` on.
-The system and the lemmas shared with `ExplodeSharp.Small` need only `n ≥ 14`
+The system and the lemmas shared with `ExplodeSharp.Small` need only `n = 12` or `n ≥ 14`
 (`EXPLODE_SHARP.md`). The definitions for parts and blocks are those of `Explode.Count`. -/
 
 namespace ExplodeSharp
@@ -19,7 +19,7 @@ structure SysS {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (w :
     Prop where
   card3 : ∀ t, (τ t).card = 3
   upos : 0 < u
-  hn : 14 ≤ n
+  hn : n = 12 ∨ 14 ≤ n
   w12 : ∀ x, w x = 1 ∨ w x = 2
   deg : ∀ x, (univ.filter fun t => x ∈ τ t).card + 2 * u * (w x - 1) = u * (n * w x)
   cod : ∀ x y, x ≠ y → (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ u * (w x * w y)
@@ -110,7 +110,7 @@ lemma exists_share (Y : N.P) : ∃ x : Finset N.P → ℚ,
     ∀ B, Sh N w n u B Y (x B) := by
   obtain ⟨h1, h2, h3⟩ := part_X H N Y
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (12 : ℚ) ≤ n := by exact_mod_cast (show 12 ≤ n by have := H.hn; omega)
   have hT : (tt N Y / u : ℚ) = ∑ B ∈ (big N).filter (fun B => Y ∈ B), (cT N B Y / u : ℚ) := by
     rw [tt_eq, ← sum_div]; push_cast; rfl
   have hsz := sz_pos N Y
@@ -265,7 +265,7 @@ lemma one_ge {B S O : Finset N.P} (hSO : S ∪ O = B) (hS : ∀ Y ∈ S, sz N Y 
 
 lemma two_T {B : Finset N.P} {Z : N.P} (h : sz N Z = 2) : (cT N B Z / u : ℚ) ≤ 4 * n - 4 := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (12 : ℚ) ≤ n := by exact_mod_cast (show 12 ≤ n by have := H.hn; omega)
   obtain ⟨-, h5, -⟩ := part_X H N Z
   have h6 : (cT N B Z : ℚ) ≤ (∑ t, ct N Z t : ℕ) := by
     exact_mod_cast sum_le_sum fun t _ => by split_ifs <;> simp
@@ -312,7 +312,7 @@ lemma pay_small {B S O : Finset N.P} (hB3 : 3 ≤ B.card) (hSO : S ∪ O = B) (h
     (n : ℚ) * (B.card - wt B.card) ≤ ∑ Y ∈ S, x Y + ∑ Y ∈ O, x Y := by
   have hSB : S ⊆ B := hSO ▸ subset_union_left
   have hcard : S.card + O.card = B.card := by rw [← hSO, card_union_of_disjoint hdis]
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (12 : ℚ) ≤ n := by exact_mod_cast (show 12 ≤ n by have := H.hn; omega)
   have hwt : wt B.card + 1 = B.card ∧ B.card % 2 = 1 ∨ wt B.card + 2 = B.card ∧ B.card % 2 = 0 := by
     unfold wt; omega
   have hδ : (B.card : ℚ) - wt B.card = 1 ∧ B.card % 2 = 1 ∨
@@ -380,9 +380,10 @@ lemma pay_small {B S O : Finset N.P} (hB3 : 3 ≤ B.card) (hSO : S ∪ O = B) (h
             have k4 : ∃ j : ℕ, j ≤ S.card ∧ 2 * n ≤ (n + 1 - α) * j := by
               refine ⟨S.card, le_rfl, ?_⟩
               have k5 : α ≤ 11 := by omega
-              have k6 : (α + 1) / 2 ≤ S.card := by omega
+              have k6 : max 4 ((α + 1) / 2) ≤ S.card := by omega
               refine le_trans ?_ (Nat.mul_le_mul_left _ k6)
               clear * - k1 k3 hbig h8 k5
+              have k7 : 12 ≤ n := by omega
               interval_cases n <;> interval_cases α <;> omega
             obtain ⟨j, k5, k6⟩ := k4
             have k7 : 2 * n ≤ (n + 1 - α) * S.card := k6.trans (Nat.mul_le_mul_left _ k5)
@@ -415,8 +416,22 @@ lemma pay_small {B S O : Finset N.P} (hB3 : 3 ≤ B.card) (hSO : S ∪ O = B) (h
       obtain ⟨y, rfl⟩ := N.surj Y
       have := one_ge H N hSO hS hj hY (hx1 _ hY) (few_F H N hS hY hZ hZ2)
       linarith
-    have : (2 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 2 ≤ S.card)
-    nlinarith [mul_le_mul_of_nonneg_left this (show (0 : ℚ) ≤ n - 3 - (α : ℕ) by linarith)]
+    have k1 := H.hn
+    have k2 : α ≤ 2 * S.card := by exact_mod_cast hαS
+    have k4 : 8 ≤ (n - 3 - α) * S.card := by
+      rcases Nat.lt_or_ge n 18 with h8 | h8
+      · have k6 : max 2 ((α + 1) / 2) ≤ S.card := by omega
+        refine le_trans ?_ (Nat.mul_le_mul_left _ k6)
+        have k5 : α ≤ 11 := by omega
+        clear * - k1 hbig h8 k5
+        have k7 : 12 ≤ n := by omega
+        interval_cases n <;> interval_cases α <;> omega
+      · exact Nat.mul_le_mul (show 4 ≤ n - 3 - α by omega) (show 2 ≤ S.card by omega)
+    have k8 : ((n - 3 - α : ℕ) : ℚ) = n - 3 - (α : ℕ) := by
+      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring
+    have k9 : (8 : ℚ) ≤ (n - 3 - α : ℕ) * S.card := by exact_mod_cast k4
+    rw [k8] at k9
+    linarith
 
 /-- **The blocks are paid**, up to one exceptional block. -/
 lemma pay (h26 : 26 ≤ n) {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈ B, Sh N w n u B Y (x Y)) :
