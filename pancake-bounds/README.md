@@ -2,7 +2,7 @@
 
 `P n` is the largest number of flips that a stack of `n` different pancakes can need.
 
-Except for the burnt pancake bound and the files `Game*`, `Restart*`, `Layout*` and `Scatter*`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
+Except for the burnt pancake bound and the files `Game*`, `Restart*`, `Layout*`, `Scatter*` and `Attach*`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
 
 ## What is proved
 
@@ -27,7 +27,7 @@ Nothing published is assumed.
 
 ## What is not proved here
 
-- **Any bound below 4n/3 for all stacks.** The best upper bound proved here is `four_thirds`. `theoremA` goes below it only for pairs of stacks in which a fixed share of the pancakes is far from short cycles. The files `Game*`, `Restart*` and `Layout*` contain tools, and theorems of the form "if this open statement is true, then the constant is below 4/3". The open statements are not proved and may be false.
+- **Any bound below 4n/3 for all stacks.** The best upper bound proved here is `four_thirds`. `theoremA` goes below it only for pairs of stacks in which a fixed share of the pancakes is far from short cycles. The files `Game*`, `Restart*`, `Layout*` and `Attach*` contain tools, and theorems of the form "if this open statement is true, then the constant is below 4/3". The open statements are not proved and may be false.
 - **An explicit constant for 4/3.** `four_thirds` only says that some C exists for each ε; the C of the proof is not computed. For an explicit bound use `P_upper`.
 - **Shapko's exact constant.** His abstract states P(n) ≥ n + ⌊(n + 17)/12⌋ for n ≥ 11, and one more for n = 30. Ours has the same 13/12 but a weaker constant.
 
@@ -124,6 +124,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `LayoutInput`, `LayoutData`, `LayoutFit`, `LayoutGlue`, `LayoutCount`, `LayoutUnits`, `LayoutThm` | ordinary pancakes, some with a fixed sign: the layout theorem (`layout_bound`) |
 | `LayoutWeight` | some pancakes with a fixed sign: about 4/3 flips for a pancake without a sign and 2 for one with a sign, up to eps n + C (`mixed_two`). For ordinary stacks this is again 4/3, not less |
 | `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart`, `LayoutRestart` | ordinary pancakes: one open statement that would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
+| `Attach*` | ordinary pancakes: joining a start plan to a target side that is played as a game in random order (`attach_joining`), and a proof that one **open, unproved** statement (`LocalGain`, or the weaker `PhaseGain`) would give a constant below 4/3 (`attach_restart`, `phase_restart`), see [`ATTACH.md`](ATTACH.md) |
 | `Scatter*` | ordinary pancakes: a constant below 4/3 for pairs of stacks in which a fixed share of the pancakes is far from short cycles (`theoremA`), see [`SCATTER.md`](SCATTER.md) |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
