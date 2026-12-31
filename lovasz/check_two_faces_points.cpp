@@ -24,7 +24,6 @@ int main(int argc,char**argv){size_t maxOrder=atoi(argv[1]);double secs=atof(arg
  auto oo=[&](const P&x){long r=1;vector<char>sn(n,0);for(int i=0;i<n;i++)if(!sn[i]){int k=0,y=i;while(!sn[y]){sn[y]=1;y=x[y];k++;}r=r/__gcd(r,(long)k)*k;if(r>200000)return 200001L;}return r;};
  for(int sw=0;sw<2;sw++){if(sw)swap(a,b);long l=oo(mul(a,c)),m=oo(mul(b,c));
  if(l%2==0||l<5||m>5000||l>400)continue;
- // bipartite: all odd permutations suffices as a filter (sufficient)
  set<P>D;{P s=mul(b,c),y=id;for(int i=0;i<m;i++){D.insert(y);D.insert(mul(y,b));y=mul(y,s);}}
  int kk=0;for(auto&y:D)if(D.count(mul(mul(a,y),a)))kk++;
 

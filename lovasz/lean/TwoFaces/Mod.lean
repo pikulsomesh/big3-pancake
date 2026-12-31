@@ -2,7 +2,7 @@ import TwoFaces.Main
 import OddOverlap.Walks
 import OddOverlap.Quot
 
-/-! Two faces joined by a grid when `D ∩ aDa` has odd order (`TWO_FACES.md`, section 3). -/
+/-! Two faces joined by a grid when `D ∩ aDa` has odd order (`TWO_FACES.md`, section 2). -/
 
 namespace OddOverlap
 
