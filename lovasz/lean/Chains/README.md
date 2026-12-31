@@ -10,6 +10,7 @@
 | Theorem 4 | `ChainsQ.hamilton_cycle_of_four_chain` | `ChainsQ/Main.lean` |
 | Theorem 5 | `ChainsQ.hamilton_cycle_of_mixed`, `ChainsQ.hamilton_cycle_of_mixed'` | `ChainsQ/Mixed.lean` |
 | Theorem 6 | `MixedLarge.hamilton_cycle_of_small_value` | `MixedLarge/Main.lean` |
+| Theorems 11, 12 | `MixedAll.hamilton_cycle_of_colCommon`, `MixedAll.hamilton_cycle_of_free` | `MixedAll/Main.lean` |
 | Theorems 7 to 10 | see the [page of `ChainsMod`](../ChainsMod/README.md) | `ChainsMod/` |
 
 | file | content |

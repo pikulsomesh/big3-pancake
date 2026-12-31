@@ -411,10 +411,13 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/Grow.lean` | the claim of section 3: property (∗) is `State`, the growing step is `State.grow` |
 | `Shifts/Main.lean` | the theorem, coset graphs, simple groups |
 | `Shifts/Lift.lean` | symmetries that may fix vertices: `hasTour_of_fixing` (reduction to one class), `isHamiltonian_of_nilpotent` |
+| `Shifts/Orbits.lean` | two adjacent orbits can always be joined (`exists_step`), paths of orbits, a good subgroup is enough (`tour_of_path`) |
+| `Shifts/Ladder.lean` | subgroups that meet every coset: `EdgeFull.step`, `Ladder.edgeFull` |
+| `Shifts/Symmetric.lean` | symmetric groups with transpositions and alternating groups with 3-cycles, acting on any set |
 
 `Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
 
-`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End` and `Mathlib.GroupTheory.Nilpotent`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, `Mathlib.GroupTheory.Nilpotent` and `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
 
 ## Two generators of order 4 or 6
 
@@ -538,7 +541,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## |bc| odd and large
 
-`OddDegree/` proves [`../ODD_DEGREE.md`](../ODD_DEGREE.md): (ab)³ = 1, |bc| odd and |bc| ≥ 10⁸⁸⁰ |K₀|, where K₀ consists of the powers of bc in a⟨b, c⟩a, with no other condition. The main statements are `OddDegree.hamilton_cycle_of_odd_large` and `OddDegree.hamilton_cycle_of_rotations`. It uses `NoChainLarge/` ([`../NO_CHAIN_LARGE.md`](../NO_CHAIN_LARGE.md)), `OverlapOrder3/` and `ReflDense/`. `EvenRefl/` proves [`../EVEN_REFLECTION.md`](../EVEN_REFLECTION.md) for |bc| even, and `EvenAll/` ([its page](EvenAll/README.md)) proves [`../EVEN_LARGE.md`](../EVEN_LARGE.md), also for |bc| even. `FewOuter/`, `CReflect/`, `ReflTree/` and `ReflEven/` prove [`../EVEN_CASES.md`](../EVEN_CASES.md), which removes conditions from both, together with `ReflEvenCore/`, `ReflDenseEven/`, `EvenChain/` and `EvenTwins/` ([its page](ReflTree/README.md)). `OddSharp/` proves [`../ODD_SHARP.md`](../ODD_SHARP.md), the results of ODD_DEGREE.md with 10⁴² instead of 10⁸⁸⁰ ([its page](OddSharp/README.md)). `Chains/`, `ChainsInt/`, `ChainsQ/`, `MixedLarge/` and `ChainsMod/` prove [`../CHAINS.md`](../CHAINS.md), a bound of a few million for most groups with closed chains of three or four hexagons ([its page](Chains/README.md)). Nothing published is assumed. See their pages: [1](OddDegree/README.md), [2](NoChainLarge/README.md), [3](EvenRefl/README.md).
+`OddDegree/` proves [`../ODD_DEGREE.md`](../ODD_DEGREE.md): (ab)³ = 1, |bc| odd and |bc| ≥ 10⁸⁸⁰ |K₀|, where K₀ consists of the powers of bc in a⟨b, c⟩a, with no other condition. The main statements are `OddDegree.hamilton_cycle_of_odd_large` and `OddDegree.hamilton_cycle_of_rotations`. It uses `NoChainLarge/` ([`../NO_CHAIN_LARGE.md`](../NO_CHAIN_LARGE.md)), `OverlapOrder3/` and `ReflDense/`. `EvenRefl/` proves [`../EVEN_REFLECTION.md`](../EVEN_REFLECTION.md) for |bc| even, and `EvenAll/` ([its page](EvenAll/README.md)) proves [`../EVEN_LARGE.md`](../EVEN_LARGE.md), also for |bc| even. `FewOuter/`, `CReflect/`, `ReflTree/` and `ReflEven/` prove [`../EVEN_CASES.md`](../EVEN_CASES.md), which removes conditions from both, together with `ReflEvenCore/`, `ReflDenseEven/`, `EvenChain/`, `EvenTwins/`, `EvenFull/` and `EvenSparse/` ([its page](ReflTree/README.md)). `OddSharp/` proves [`../ODD_SHARP.md`](../ODD_SHARP.md), the results of ODD_DEGREE.md with 10⁴² instead of 10⁸⁸⁰ ([its page](OddSharp/README.md)). `Chains/`, `ChainsInt/`, `ChainsQ/`, `MixedLarge/`, `ChainsMod/` and `MixedAll/` prove [`../CHAINS.md`](../CHAINS.md), a bound of a few million for most groups with closed chains of three or four hexagons ([its page](Chains/README.md)). Nothing published is assumed. See their pages: [1](OddDegree/README.md), [2](NoChainLarge/README.md), [3](EvenRefl/README.md).
 
 ## A face that is the set of all neighbours of a point
 
