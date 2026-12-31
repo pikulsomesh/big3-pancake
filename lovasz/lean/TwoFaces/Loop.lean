@@ -119,9 +119,13 @@ variable (hr : a * b * (c * (a * b) * c) = c * (a * b) * c * (a * b)) (braid : a
   (hl : (a * c) ^ l = 1) (h3 : 3 ≤ l)
 include hr braid hl h3
 
-theorem tog {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D)
-    (inj : ∀ i < 2 * l + 2, ∀ j < 2 * l + 2, ((pts a b c l i : G) : G ⧸ D) = (pts a b c l j : G) → i = j) :
-    Tog a b c D (Ls a b c l) (lt b c l) (pts a b c l) (2 * l + 2) := by
+/-- The missing edges, without a condition on the points. -/
+theorem fields {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D) :
+    (∀ i < 2 * l + 2, ∀ g ∈ Ls a b c l i, (g : G ⧸ D) = pts a b c l i) ∧
+    (∀ i, lt b c l i = b ∨ lt b c l i = c) ∧
+    (∀ i < 2 * l + 2, ∀ g ∈ Ls a b c l i, g * lt b c l i ∈ Ls a b c l i) ∧
+    (∀ i < 2 * l + 2, ∀ g ∈ Ls a b c l i, ∃ j < 2 * l + 2, g * a ∈ Ls a b c l j) ∧
+    ∀ i < 2 * l + 2, (Ls a b c l i).Nonempty := by
   obtain ⟨ha2, hb2, hc2⟩ := s2 I
   have pb : ∀ g : G, ((g * b : G) : G ⧸ D) = g := fun g => QuotientGroup.mk_mul_of_mem g hb
   have pc : ∀ g : G, ((g * c : G) : G ⧸ D) = g := fun g => QuotientGroup.mk_mul_of_mem g hc
@@ -134,7 +138,7 @@ theorem tog {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D)
   have baba' : b * a * b * a = a * b := by simpa using baba 1
   have aba : ∀ g : G, g * a * b * a = g * b * a * b := fun g => by
     simpa only [mul_assoc] using congrArg (g * ·) braid
-  refine ⟨inj, ?_, fun i => ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, fun i => ?_, ?_, ?_, ?_⟩
   · -- points
     intro i hi g hg
     rcases kinds h3 hi with rfl | rfl | ⟨h, h'⟩ | rfl | ⟨j, h, h', rfl⟩ | rfl | rfl | rfl
@@ -266,6 +270,181 @@ theorem tog {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D)
     unfold Ls
     split_ifs <;> exact ⟨_, Or.inl rfl⟩
 
+theorem tog {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D)
+    (inj : ∀ i < 2 * l + 2, ∀ j < 2 * l + 2, ((pts a b c l i : G) : G ⧸ D) = (pts a b c l j : G) → i = j) :
+    Tog a b c D (Ls a b c l) (lt b c l) (pts a b c l) (2 * l + 2) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := fields I hr braid hl h3 hb hc
+  exact ⟨fun i hi j hj h => by rw [inj i hi j hj h]; exact ⟨rfl, rfl⟩, h1, h2, h3, h4, h5⟩
+
+/-- The part of the cycle around the grid: from `(ac)^(l-1)` to `x`, and round the point `aD`. -/
+theorem middle [Finite G] {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D) {χ : G →* ℤˣ} (xa : χ a = -1)
+    (xb : χ b = -1) (xc : χ c = -1) (hbc : b * c ≠ c * b) {L : ℕ → Set G}
+    (W : Tog a b c D L (lt b c l) (pts a b c l) (2 * l + 2))
+    (hE : ∀ i, i = 0 ∨ i = 1 ∨ i = l ∨ i = 2 * l - 1 ∨ i = 2 * l ∨ i = 2 * l + 1 →
+      L i = Ls a b c l i)
+    (hlast : (fac a b c W.col).Reachable (a * c) ((a * c) ^ (l - 1))) :
+    ∀ i, i = 0 ∨ i = 1 ∨ i = l ∨ i = 2 * l - 1 ∨ i = 2 * l ∨ i = 2 * l + 1 →
+      ∀ g ∈ Ls a b c l i, (fac a b c W.col).Reachable (a * c) g := by
+  obtain ⟨ha2, hb2, hc2⟩ := s2 I
+  have e1 := x_ca I
+  have e2 := x_ba I hr
+  have e3 := pow_last I hl h3
+  have e4 := x_cab I
+  have braid' : ∀ g : G, g * a * b * a = g * b * a * b := fun g => by
+    simpa only [mul_assoc] using congrArg (g * ·) braid
+  have xx : χ (x₀ a b c) = 1 := by simp [x₀, xa, xb, xc]
+  have hne : (1 : ℤˣ) ≠ -1 := by decide
+  have hne' : (-1 : ℤˣ) ≠ 1 := by decide
+  -- a point that loses one edge
+  have single : ∀ i < 2 * l + 2, ∀ y, L i = {y, y * lt b c l i} →
+      (fac a b c W.col).Reachable y (y * lt b c l i) := by
+    intro i hi y hy
+    obtain ⟨s, hs, hst⟩ : ∃ s, (s = b ∨ s = c) ∧ s ≠ lt b c l i := by
+      rcases W.letter i with h | h <;> rw [h]
+      exacts [⟨c, Or.inr rfl, I.bc.symm⟩, ⟨b, Or.inl rfl, I.bc⟩]
+    obtain ⟨z, hz, h1, h2, -⟩ := W.arc I hb hc xb xc hi (y := y) (by rw [hy]; exact Or.inl rfl) hs hst
+    rw [hy] at hz
+    rcases hz with rfl | rfl
+    · exact absurd h2 (units_ne _)
+    · exact h1
+  have t0 : lt b c l 0 = b := by rw [lt, ite_eq_left (by omega)]
+  have t1 : lt b c l 1 = c := by rw [lt, ite_eq_right (by omega)]
+  have tl : lt b c l l = b := by rw [lt, ite_eq_left (by omega)]
+  have ta : lt b c l (2 * l - 1) = b := by rw [lt, ite_eq_left (by omega)]
+  have tb : lt b c l (2 * l) = c := by rw [lt, ite_eq_right (by omega)]
+  have tc : lt b c l (2 * l + 1) = b := by rw [lt, ite_eq_left (by omega)]
+  have tF : ∀ i, 2 ≤ i → i < l → lt b c l i = c := fun i h h' => by rw [lt, ite_eq_right (by omega)]
+  have tG : ∀ j, 1 ≤ j → j + 1 < l → lt b c l (l + j) = c := fun i h h' => by
+    rw [lt, ite_eq_right (by omega)]
+  have M0 := (hE 0 (by omega)).trans L0
+  have M1 := (hE 1 (by omega)).trans L1
+  have Ml := (hE l (by omega)).trans (Ll h3)
+  have Ma := (hE (2 * l - 1) (by omega)).trans (La h3)
+  have Mb := (hE (2 * l) (by omega)).trans (Lb h3)
+  have Mc := (hE (2 * l + 1) (by omega)).trans (Lc h3)
+  -- round the point `D`
+  have r1 : (fac a b c W.col).Reachable (a * c) c := by
+    have k := W.ra I (g := c) (i := 0) (by omega) (by rw [M0]; simp)
+    exact (e3 ▸ hlast).trans k.symm
+  have r2 : (fac a b c W.col).Reachable (a * c) 1 := by
+    have k := W.rs I (g := 1) (s := c) (i := 0) (by omega) (by rw [M0]; simp) (Or.inr rfl)
+      (by rw [t0]; exact I.bc.symm)
+    rw [one_mul] at k
+    exact r1.trans k.symm
+  have r3 : (fac a b c W.col).Reachable (a * c) a := by
+    have k := W.ra I (g := 1) (i := 0) (by omega) (by rw [M0]; simp)
+    rw [one_mul] at k
+    exact r2.trans k
+  have r4 : (fac a b c W.col).Reachable (a * c) (a * b) :=
+    r3.trans (W.rs I (g := a) (s := b) (i := 1) (by omega) (by rw [M1]; simp) (Or.inl rfl)
+      (by rw [t1]; exact I.bc))
+  have r5 : (fac a b c W.col).Reachable (a * c) (b * a * b) := by
+    have k := W.ra I (g := a * b) (i := 1) (by omega) (by rw [M1]; simp)
+    rw [braid] at k
+    exact r4.trans k
+  have r6 : (fac a b c W.col).Reachable (a * c) (b * a) := by
+    have k := single (2 * l - 1) (by omega) (b * a) (by rw [Ma, ta])
+    rw [ta] at k
+    exact r5.trans k.symm
+  have r7 : (fac a b c W.col).Reachable (a * c) b := by
+    have k := W.ra I (g := b) (i := 0) (by omega) (by rw [M0]; simp)
+    exact r6.trans k.symm
+  have r8 : (fac a b c W.col).Reachable (a * c) (c * b) := by
+    obtain ⟨z, hz, k1, k2, k3⟩ := W.arc I hb hc xb xc (i := 0) (by omega) (y := b) (s := c)
+      (by rw [M0]; simp) (Or.inr rfl) (by rw [t0]; exact I.bc.symm)
+    rw [M0] at hz k3
+    rcases hz with rfl | rfl | rfl | rfl
+    · exfalso
+      rcases k3 with k3 | k3
+      · exact I.bc (by rw [← hc2 b, ← k3, one_mul])
+      · exact k3 (by simp)
+    · exact absurd k2 (units_ne _)
+    · rw [xb, xc] at k2; exact absurd k2 (by decide)
+    · exact r7.trans k1
+  have r9 : (fac a b c W.col).Reachable (a * c) (c * b * a) :=
+    r8.trans (W.ra I (g := c * b) (i := 0) (by omega) (by rw [M0]; simp))
+  have r10 : (fac a b c W.col).Reachable (a * c) (c * b * a * c) := by
+    have k := single (2 * l) (by omega) (c * b * a) (by rw [Mb, tb])
+    rw [tb] at k
+    exact r9.trans k
+  -- the second face
+  have s1 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * b) := by
+    have k := W.ra I (g := x₀ a b c * b) (i := l) (by omega) (by rw [Ml]; simp)
+    rw [e2] at k
+    exact r10.trans k.symm
+  have s2' : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * b) := by
+    obtain ⟨z, hz, k1, k2, k3⟩ := W.arc I hb hc xb xc (i := l) (by omega) (y := x₀ a b c * b) (s := c)
+      (by rw [Ml]; simp) (Or.inr rfl) (by rw [tl]; exact I.bc.symm)
+    rw [Ml] at hz k3
+    rcases hz with rfl | rfl | rfl | rfl
+    · exfalso
+      rcases k3 with k3 | k3
+      · refine I.bc ?_
+        have := mul_left_cancel ((mul_one _).trans (k3.trans (mul_assoc _ _ _)))
+        rw [← hc2 b, ← this, one_mul]
+      · exact k3 (by simp)
+    · exact absurd k2 (units_ne _)
+    · rw [map_mul, map_mul, xx, xb, xc] at k2; exact absurd k2 (by decide)
+    · exact s1.trans k1
+  have s3 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * b * a) :=
+    s2'.trans (W.ra I (i := l) (by omega) (by rw [Ml]; simp))
+  have s4 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * b * a * b) := by
+    have k := single (2 * l + 1) (by omega) (x₀ a b c * c * b * a) (by rw [Mc, tc])
+    rw [tc] at k
+    exact s3.trans k
+  have s5 : (fac a b c W.col).Reachable (a * c) (a * b * c) := by
+    have k := W.ra I (g := a * b * c) (i := 1) (by omega) (by rw [M1]; simp)
+    rw [show a * b * c * a = x₀ a b c * c * b * a * b by rw [← e4]; exact braid' _] at k
+    exact s4.trans k.symm
+  have s6 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * a) := by
+    have k := W.rs I (g := a * b * c) (s := b) (i := 1) (by omega) (by rw [M1]; simp) (Or.inl rfl)
+      (by rw [t1]; exact I.bc)
+    rw [← e1] at k
+    exact s5.trans k
+  have s7 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c) := by
+    have k := W.ra I (g := x₀ a b c * c) (i := l) (by omega) (by rw [Ml]; simp)
+    exact s6.trans k.symm
+  have s8 : (fac a b c W.col).Reachable (a * c) (x₀ a b c) := by
+    have k := W.rs I (g := x₀ a b c) (s := c) (i := l) (by omega) (by rw [Ml]; simp) (Or.inr rfl)
+      (by rw [tl]; exact I.bc.symm)
+    exact s7.trans k.symm
+  -- round the point `aD`
+  have s9 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * a * c) := by
+    obtain ⟨z, hz, k1, k2, k3⟩ := W.arc I hb hc xb xc (i := 1) (by omega) (y := a * c) (s := b)
+      (by rw [M1]; simp) (Or.inl rfl) (by rw [t1]; exact I.bc)
+    rw [M1] at hz k3
+    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact absurd k2 (units_ne _)
+    · exfalso
+      rcases k3 with k3 | k3
+      · refine I.bc ?_
+        have := mul_left_cancel ((mul_one _).trans (k3.trans (mul_assoc _ _ _)))
+        have h5 := hb2 c
+        rw [← this, one_mul] at h5
+        exact h5
+      · exact k3 (by simp)
+    · rw [map_mul, map_mul, xa, xb, xc] at k2; exact absurd k2 (by decide)
+    · exfalso
+      rcases k3 with k3 | k3
+      · exact hbc (mul_left_cancel (by rw [← mul_assoc, ← mul_assoc]; exact k3))
+      · exact k3 (by rw [← e1]; simp)
+    · rw [map_mul, map_mul, map_mul, xx, xa, xc] at k2; exact absurd k2 (by decide)
+    · exact k1
+  intro i hi g hg
+  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl
+  · rw [L0] at hg
+    rcases hg with rfl | rfl | rfl | rfl <;> assumption
+  · rw [L1] at hg
+    rcases hg with rfl | rfl | rfl | rfl | rfl | rfl <;> first | assumption | rfl
+  · rw [Ll h3] at hg
+    rcases hg with rfl | rfl | rfl | rfl <;> assumption
+  · rw [La h3] at hg
+    rcases hg with rfl | rfl <;> assumption
+  · rw [Lb h3] at hg
+    rcases hg with rfl | rfl <;> assumption
+  · rw [Lc h3] at hg
+    rcases hg with rfl | rfl <;> assumption
+
 /-- **One cycle** passes through all the points. -/
 theorem connected [Finite G] {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D) {χ : G →* ℤˣ} (xa : χ a = -1)
     (xb : χ b = -1) (xc : χ c = -1) (hbc : b * c ≠ c * b)
@@ -323,114 +502,8 @@ theorem connected [Finite G] {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D) {χ 
     have k3 := single i (by omega) ((a * c) ^ i) (by rw [LF (by omega) hi, tF _ (by omega) hi])
     rw [tF _ (by omega) hi] at k3
     exact (F i (by omega) hi).trans k3
-  -- round the point `D`
-  have r1 : (fac a b c W.col).Reachable (a * c) c := by
-    have k := W.ra I (g := c) (i := 0) (by omega) (by rw [L0]; simp)
-    exact (e3 ▸ F (l - 1) (by omega) (by omega)).trans k.symm
-  have r2 : (fac a b c W.col).Reachable (a * c) 1 := by
-    have k := W.rs I (g := 1) (s := c) (i := 0) (by omega) (by rw [L0]; simp) (Or.inr rfl)
-      (by rw [t0]; exact I.bc.symm)
-    rw [one_mul] at k
-    exact r1.trans k.symm
-  have r3 : (fac a b c W.col).Reachable (a * c) a := by
-    have k := W.ra I (g := 1) (i := 0) (by omega) (by rw [L0]; simp)
-    rw [one_mul] at k
-    exact r2.trans k
-  have r4 : (fac a b c W.col).Reachable (a * c) (a * b) :=
-    r3.trans (W.rs I (g := a) (s := b) (i := 1) (by omega) (by rw [L1]; simp) (Or.inl rfl)
-      (by rw [t1]; exact I.bc))
-  have r5 : (fac a b c W.col).Reachable (a * c) (b * a * b) := by
-    have k := W.ra I (g := a * b) (i := 1) (by omega) (by rw [L1]; simp)
-    rw [braid] at k
-    exact r4.trans k
-  have r6 : (fac a b c W.col).Reachable (a * c) (b * a) := by
-    have k := single (2 * l - 1) (by omega) (b * a) (by rw [La h3, ta])
-    rw [ta] at k
-    exact r5.trans k.symm
-  have r7 : (fac a b c W.col).Reachable (a * c) b := by
-    have k := W.ra I (g := b) (i := 0) (by omega) (by rw [L0]; simp)
-    exact r6.trans k.symm
-  have r8 : (fac a b c W.col).Reachable (a * c) (c * b) := by
-    obtain ⟨z, hz, k1, k2, k3⟩ := W.arc I hb hc xb xc (i := 0) (by omega) (y := b) (s := c)
-      (by rw [L0]; simp) (Or.inr rfl) (by rw [t0]; exact I.bc.symm)
-    rw [L0] at hz k3
-    rcases hz with rfl | rfl | rfl | rfl
-    · exfalso
-      rcases k3 with k3 | k3
-      · exact I.bc (by rw [← hc2 b, ← k3, one_mul])
-      · exact k3 (by simp)
-    · exact absurd k2 (units_ne _)
-    · rw [xb, xc] at k2; exact absurd k2 (by decide)
-    · exact r7.trans k1
-  have r9 : (fac a b c W.col).Reachable (a * c) (c * b * a) :=
-    r8.trans (W.ra I (g := c * b) (i := 0) (by omega) (by rw [L0]; simp))
-  have r10 : (fac a b c W.col).Reachable (a * c) (c * b * a * c) := by
-    have k := single (2 * l) (by omega) (c * b * a) (by rw [Lb h3, tb])
-    rw [tb] at k
-    exact r9.trans k
-  -- the second face
-  have s1 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * b) := by
-    have k := W.ra I (g := x₀ a b c * b) (i := l) (by omega) (by rw [Ll h3]; simp)
-    rw [e2] at k
-    exact r10.trans k.symm
-  have s2' : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * b) := by
-    obtain ⟨z, hz, k1, k2, k3⟩ := W.arc I hb hc xb xc (i := l) (by omega) (y := x₀ a b c * b) (s := c)
-      (by rw [Ll h3]; simp) (Or.inr rfl) (by rw [tl]; exact I.bc.symm)
-    rw [Ll h3] at hz k3
-    rcases hz with rfl | rfl | rfl | rfl
-    · exfalso
-      rcases k3 with k3 | k3
-      · refine I.bc ?_
-        have := mul_left_cancel ((mul_one _).trans (k3.trans (mul_assoc _ _ _)))
-        rw [← hc2 b, ← this, one_mul]
-      · exact k3 (by simp)
-    · exact absurd k2 (units_ne _)
-    · rw [map_mul, map_mul, xx, xb, xc] at k2; exact absurd k2 (by decide)
-    · exact s1.trans k1
-  have s3 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * b * a) :=
-    s2'.trans (W.ra I (i := l) (by omega) (by rw [Ll h3]; simp))
-  have s4 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * b * a * b) := by
-    have k := single (2 * l + 1) (by omega) (x₀ a b c * c * b * a) (by rw [Lc h3, tc])
-    rw [tc] at k
-    exact s3.trans k
-  have s5 : (fac a b c W.col).Reachable (a * c) (a * b * c) := by
-    have k := W.ra I (g := a * b * c) (i := 1) (by omega) (by rw [L1]; simp)
-    rw [show a * b * c * a = x₀ a b c * c * b * a * b by rw [← e4]; exact braid' _] at k
-    exact s4.trans k.symm
-  have s6 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * a) := by
-    have k := W.rs I (g := a * b * c) (s := b) (i := 1) (by omega) (by rw [L1]; simp) (Or.inl rfl)
-      (by rw [t1]; exact I.bc)
-    rw [← e1] at k
-    exact s5.trans k
-  have s7 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c) := by
-    have k := W.ra I (g := x₀ a b c * c) (i := l) (by omega) (by rw [Ll h3]; simp)
-    exact s6.trans k.symm
-  have s8 : (fac a b c W.col).Reachable (a * c) (x₀ a b c) := by
-    have k := W.rs I (g := x₀ a b c) (s := c) (i := l) (by omega) (by rw [Ll h3]; simp) (Or.inr rfl)
-      (by rw [tl]; exact I.bc.symm)
-    exact s7.trans k.symm
-  -- round the point `aD`
-  have s9 : (fac a b c W.col).Reachable (a * c) (x₀ a b c * c * a * c) := by
-    obtain ⟨z, hz, k1, k2, k3⟩ := W.arc I hb hc xb xc (i := 1) (by omega) (y := a * c) (s := b)
-      (by rw [L1]; simp) (Or.inl rfl) (by rw [t1]; exact I.bc)
-    rw [L1] at hz k3
-    rcases hz with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact absurd k2 (units_ne _)
-    · exfalso
-      rcases k3 with k3 | k3
-      · refine I.bc ?_
-        have := mul_left_cancel ((mul_one _).trans (k3.trans (mul_assoc _ _ _)))
-        have h5 := hb2 c
-        rw [← this, one_mul] at h5
-        exact h5
-      · exact k3 (by simp)
-    · rw [map_mul, map_mul, xa, xb, xc] at k2; exact absurd k2 (by decide)
-    · exfalso
-      rcases k3 with k3 | k3
-      · exact hbc (mul_left_cancel (by rw [← mul_assoc, ← mul_assoc]; exact k3))
-      · exact k3 (by rw [← e1]; simp)
-    · rw [map_mul, map_mul, map_mul, xx, xa, xc] at k2; exact absurd k2 (by decide)
-    · exact k1
+  have mid := middle I hr braid hl h3 hb hc xa xb xc hbc W (fun _ _ => rfl) (F (l - 1) (by omega) (by omega))
+  have s8 := mid l (by omega) (x₀ a b c) (by rw [Ll h3]; simp)
   have Gf : ∀ j, j + 1 < l → (fac a b c W.col).Reachable (a * c) (x₀ a b c * (a * c) ^ j) := by
     intro j
     induction j with
@@ -448,27 +521,19 @@ theorem connected [Finite G] {D : Subgroup G} (hb : b ∈ D) (hc : c ∈ D) {χ 
       rw [tG _ (by omega) hj] at k3
       exact ((ih (by omega)).trans k1).trans k3.symm
   intro i hi g hg
-  rcases kinds h3 hi with rfl | rfl | ⟨h, h'⟩ | rfl | ⟨j, h, h', rfl⟩ | rfl | rfl | rfl
-  · rw [L0] at hg
-    rcases hg with rfl | rfl | rfl | rfl <;> assumption
-  · rw [L1] at hg
-    rcases hg with rfl | rfl | rfl | rfl | rfl | rfl <;> first | assumption | rfl
+  rcases kinds h3 hi with h | h | ⟨h, h'⟩ | h | ⟨j, h, h', rfl⟩ | h | h | h
+  · exact mid i (by omega) g hg
+  · exact mid i (by omega) g hg
   · rw [LF h h'] at hg
     rcases hg with rfl | rfl
     exacts [F i (by omega) h', F' i h h']
-  · rw [Ll h3] at hg
-    rcases hg with rfl | rfl | rfl | rfl <;> assumption
+  · exact mid i (by omega) g hg
   · have k3 := single (l + j) hi (x₀ a b c * (a * c) ^ j) (by rw [LG h h', tG _ h h'])
     rw [tG _ h h'] at k3
     rw [LG h h'] at hg
     rcases hg with rfl | rfl
     exacts [Gf j h', (Gf j h').trans k3]
-  · rw [La h3] at hg
-    rcases hg with rfl | rfl <;> assumption
-  · rw [Lb h3] at hg
-    rcases hg with rfl | rfl <;> assumption
-  · rw [Lc h3] at hg
-    rcases hg with rfl | rfl <;> assumption
+  all_goals exact mid i (by omega) g hg
 
 end
 

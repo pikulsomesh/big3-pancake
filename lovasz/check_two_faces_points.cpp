@@ -30,13 +30,15 @@ int main(int argc,char**argv){size_t maxOrder=atoi(argv[1]);double secs=atof(arg
  long d=2*m/kk; if(kk%2==0)continue; P w=mul(a,c);{P y=w;int e=1;while(!D.count(y)){y=mul(y,w);e++;}l=e;} if(l<3||d<4*l+4)continue;
  // work in G; only for K=1 follow cycles
  P ba=mul(b,a),x=mul(mul(a,b),mul(mul(c,ba),c));vector<P>pp;P y=id;for(int i=0;i<l;i++){pp.push_back(y);y=mul(y,w);}y=x;for(int i=0;i<l-1;i++){pp.push_back(y);y=mul(y,w);}pp.push_back(ba);pp.push_back(mul(c,ba));pp.push_back(mul(mul(x,c),ba));
- int bad=0;set<int>al;for(size_t i=0;i<pp.size();i++)al.insert(i);for(size_t i=0;i<pp.size();i++){P q=inv(pp[i]);for(size_t j=i+1;j<pp.size();j++)if(D.count(mul(q,pp[j]))){bad++;al.erase(j);}}
- if(!bad||kk>1){printf("l=%ld m=%ld K=%d %s\n",l,m,kk,bad?"COINCIDE":"distinct");fflush(stdout);continue;}
+ int bad=0;vector<pair<int,int>>cp;set<int>al;for(size_t i=0;i<pp.size();i++)al.insert(i);for(size_t i=0;i<pp.size();i++){P q=inv(pp[i]);for(size_t j=i+1;j<pp.size();j++)if(D.count(mul(q,pp[j]))){bad++;al.erase(j);cp.push_back({(int)i,(int)j});}}
+ bool th3=bad==2;for(auto&e:cp)if(e.first<2||e.first>=l||e.second<=l||e.second>=2*l-1)th3=false;if(th3&&(cp[0].first>=cp[1].first||cp[0].second>=cp[1].second))th3=false;
+ const char*T=!bad?"distinct":th3?"THEOREM3":"COINCIDE";
+ if(!bad||kk>1){printf("l=%ld m=%ld K=%d %s\n",l,m,kk,T);fflush(stdout);continue;}
  map<P,int>om;auto tg=[&](const P&g,int s){om[g]^=(1<<s);om[mul(g,s==1?b:c)]^=(1<<s);};
  y=id;for(int i=0;i<l;i++){tg(y,2);y=mul(y,w);}y=x;for(int i=0;i<l;i++){tg(y,2);y=mul(y,w);}
  tg(id,2);tg(x,2);tg(mul(a,b),2);tg(mul(c,ba),2);for(P g:{id,c,x,mul(x,c),ba,mul(mul(x,c),ba)})tg(g,1);
  bool ok=true;for(auto&z:om)if(z.second==6)ok=false;for(auto it=om.begin();it!=om.end();)if(!it->second)it=om.erase(it);else ++it;
  for(auto&z:om)if(!om.count(mul(z.first,a)))ok=false;
  set<P>vis;int cyc=0;if(ok)for(auto&z:om){if(vis.count(z.first))continue;cyc++;P g=z.first;int last=-1;do{auto it=om.find(g);int o=it==om.end()?0:(it->second==2?1:2);if(o)vis.insert(g);int s=0;while(s==o||s==last)s++;g=mul(g,s==0?a:s==1?b:c);last=s;}while(g!=z.first);}
- printf("l=%ld m=%ld K=%d COINCIDE bad=%d points=%d (2l+2=%ld) ok=%d cycles=%d\n",l,m,kk,bad,(int)al.size(),2*l+2,ok,cyc);fflush(stdout);
+ printf("l=%ld m=%ld K=%d %s bad=%d points=%d (2l+2=%ld) ok=%d cycles=%d\n",l,m,kk,T,bad,(int)al.size(),2*l+2,ok,cyc);fflush(stdout);
  }}}

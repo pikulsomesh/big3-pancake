@@ -1,5 +1,6 @@
 import HardCase.Gadget
 import HardCase.TheoremJ
+import PathTheorem.Main
 
 /-! A 2-factor given by the edges it leaves out at some points, where a point may lose several edges
 of the same letter (`TWO_FACES.md`). -/
@@ -14,9 +15,9 @@ open TheoremD hiding Good Good.const Good.connected
 variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G}
 
 /-- `L i` are the elements at the point `f i` that lose their edge of the letter `t i`, for `i < n`. All
-other elements lose their `a`-edge. -/
+other elements lose their `a`-edge. A point may have several indices, with the same `L i` and `t i`. -/
 structure Tog (a b c : G) (D : Subgroup G) (L : ℕ → Set G) (t f : ℕ → G) (n : ℕ) : Prop where
-  inj : ∀ i < n, ∀ j < n, (f i : G ⧸ D) = f j → i = j
+  inj : ∀ i < n, ∀ j < n, (f i : G ⧸ D) = f j → L i = L j ∧ t i = t j
   pt : ∀ i < n, ∀ g ∈ L i, (g : G ⧸ D) = f i
   letter : ∀ i, t i = b ∨ t i = c
   cl : ∀ i < n, ∀ g ∈ L i, g * t i ∈ L i
@@ -33,12 +34,13 @@ noncomputable def col (_ : Tog a b c D L t f n) (g : G) : G :=
 
 include W
 
-lemma uniq {g : G} {i j : ℕ} (hi : i < n) (hj : j < n) (h : g ∈ L i) (h' : g ∈ L j) : i = j :=
+lemma uniq {g : G} {i j : ℕ} (hi : i < n) (hj : j < n) (h : g ∈ L i) (h' : g ∈ L j) :
+    L i = L j ∧ t i = t j :=
   W.inj i hi j hj ((W.pt i hi g h).symm.trans (W.pt j hj g h'))
 
 lemma col_mem {g : G} {i : ℕ} (hi : i < n) (h : g ∈ L i) : W.col g = t i := by
   have h' : ∃ i < n, g ∈ L i := ⟨i, hi, h⟩
-  rw [col, dite_eq_left h', W.uniq h'.choose_spec.1 hi h'.choose_spec.2 h]
+  rw [col, dite_eq_left h', (W.uniq h'.choose_spec.1 hi h'.choose_spec.2 h).2]
 
 lemma col_else {g : G} (h : ¬ ∃ i < n, g ∈ L i) : W.col g = a := by rw [col, dite_eq_right h]
 
@@ -81,12 +83,13 @@ lemma touched {g : G} {i : ℕ} (hi : i < n) (hg : (g : G ⧸ D) = f i) :
     (∃ j < n, g ∈ L j) ↔ g ∈ L i := by
   refine ⟨?_, fun h => ⟨i, hi, h⟩⟩
   rintro ⟨j, hj, h⟩
-  rwa [W.inj i hi j hj (hg.symm.trans (W.pt j hj g h))]
+  rwa [(W.inj i hi j hj (hg.symm.trans (W.pt j hj g h))).1]
 
-/-- Follow the arc of the point from `y` to the next missing edge. -/
-lemma arc [Finite G] (hb : b ∈ D) (hc : c ∈ D) {χ : G →* ℤˣ} (xb : χ b = -1) (xc : χ c = -1)
+/-- Follow the arc of the point from `y` to the next missing edge, with its length. -/
+lemma arc_full [Finite G] (hb : b ∈ D) (hc : c ∈ D) {χ : G →* ℤˣ} (xb : χ b = -1) (xc : χ c = -1)
     {y s : G} {i : ℕ} (hi : i < n) (hy : y ∈ L i) (hs : s = b ∨ s = c) (hst : s ≠ t i) :
-    ∃ z ∈ L i, (fac a b c W.col).Reachable y z ∧ χ z = - χ y ∧ (z = y * s ∨ z * s ∉ L i) := by
+    ∃ z ∈ L i, (fac a b c W.col).Reachable y z ∧ χ z = - χ y ∧
+      (z = y * s ∨ z * s ∉ L i) ∧ ∃ k, z = y * (s * t i) ^ k * s ∧ ∀ j < k, y * (s * t i) ^ j * s ∉ L i := by
   classical
   have ht := W.letter i
   have hs2 : s * s = 1 := by rcases hs with rfl | rfl; exacts [I.b2, I.c2]
@@ -133,13 +136,81 @@ lemma arc [Finite G] (hb : b ∈ D) (hc : c ∈ D) {χ : G →* ℤˣ} (xb : χ 
         (fun h => hmin j (by omega) ((W.touched hi (hpt' j)).1 h)) ht
       rwa [show y * (s * t i) ^ j * s * t i = y * (s * t i) ^ (j + 1) by
         rw [pow_succ]; simp only [mul_assoc]] at this
-  refine ⟨_, Nat.find_spec hex, (run k le_rfl).trans (step k le_rfl), ?_, ?_⟩
+  refine ⟨_, Nat.find_spec hex, (run k le_rfl).trans (step k le_rfl), ?_, ?_, k, rfl, hmin⟩
   · simp [xs, xt]
   · rcases Nat.eq_zero_or_pos k with h0 | h0
     · left; rw [← hk, h0, pow_zero, mul_one]
     · right
       rw [← hk, mul_assoc _ s s, hs2, mul_one]
       exact hnot k h0 le_rfl
+
+/-- Follow the arc of the point from `y` to the next missing edge. -/
+lemma arc [Finite G] (hb : b ∈ D) (hc : c ∈ D) {χ : G →* ℤˣ} (xb : χ b = -1) (xc : χ c = -1)
+    {y s : G} {i : ℕ} (hi : i < n) (hy : y ∈ L i) (hs : s = b ∨ s = c) (hst : s ≠ t i) :
+    ∃ z ∈ L i, (fac a b c W.col).Reachable y z ∧ χ z = - χ y ∧ (z = y * s ∨ z * s ∉ L i) := by
+  obtain ⟨z, h1, h2, h3, h4, -⟩ := W.arc_full I hb hc xb xc hi hy hs hst
+  exact ⟨z, h1, h2, h3, h4⟩
+
+/-- At a point that loses two edges, at `y` and `y'` of the same sign, the arc from `y` ends at the
+other edge. -/
+lemma swap [Finite G] (hD : D = Subgroup.closure {b, c}) {χ : G →* ℤˣ} (xb : χ b = -1) (xc : χ c = -1)
+    {y y' : G} {i : ℕ} (hi : i < n) (hL : L i = {y, y * t i, y', y' * t i}) (hyy : y' ≠ y)
+    (hχ : χ y' = χ y) : (fac a b c W.col).Reachable y (y' * t i) := by
+  have hb : b ∈ D := by rw [hD]; exact Subgroup.subset_closure (by simp)
+  have hc : c ∈ D := by rw [hD]; exact Subgroup.subset_closure (by simp)
+  have hun : ∀ e : ℤˣ, e ≠ -e := by decide
+  obtain ⟨s, hs, hst⟩ : ∃ s, (s = b ∨ s = c) ∧ s ≠ t i := by
+    rcases W.letter i with h | h <;> rw [h]
+    exacts [⟨c, Or.inr rfl, I.bc.symm⟩, ⟨b, Or.inl rfl, I.bc⟩]
+  have hy : y ∈ L i := by rw [hL]; simp
+  have hy' : y' ∈ L i := by rw [hL]; simp
+  have hyt' : y' * t i ∈ L i := by rw [hL]; simp
+  obtain ⟨z, hz, h1, h2, -, k, hk, hmin⟩ := W.arc_full I hb hc xb xc hi hy hs hst
+  rw [hL] at hz
+  rcases hz with rfl | rfl | rfl | rfl
+  · exact absurd h2 (hun _)
+  · exfalso
+    have ht2 : t i * t i = 1 := by rcases W.letter i with h | h <;> rw [h]; exacts [I.b2, I.c2]
+    -- `y' = y (s t)^j` with `0 < j < |s t|`
+    have hrot : y⁻¹ * y' ∈ Subgroup.zpowers (s * t i) := by
+      have e1 : Subgroup.zpowers (s * t i) = Subgroup.zpowers (b * c) := by
+        rcases hs with rfl | rfl <;> rcases W.letter i with h | h <;> rw [h] at hst ⊢
+        · exact absurd rfl hst
+        · rw [← Subgroup.zpowers_inv, mul_inv_rev, inv_eq_of_mul_eq_one_left I.b2,
+            inv_eq_of_mul_eq_one_left I.c2]
+        · exact absurd rfl hst
+      rw [e1]
+      have h3 : y⁻¹ * y' ∈ Subgroup.closure ({b, c} : Set G) := by
+        rw [← hD]; exact QuotientGroup.eq.1 ((W.pt i hi y hy).trans (W.pt i hi y' hy').symm)
+      obtain ⟨-, -, hmem⟩ := PathTheorem.dihedral I
+      rcases (hmem _).1 h3 with h | h
+      · exact h
+      · exfalso
+        obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.1 h
+        have h4 := congrArg χ hm
+        rw [map_zpow, map_mul, map_mul, map_mul, map_inv, xb, xc, hχ] at h4
+        simp at h4
+    obtain ⟨j₀, hj₀⟩ := mem_powers_iff_mem_zpowers.2 hrot
+    have hj₀ : (s * t i) ^ j₀ = y⁻¹ * y' := hj₀
+    rw [← pow_mod_orderOf] at hj₀
+    have hlt := Nat.mod_lt j₀ (orderOf_pos (s * t i))
+    set j₁ := j₀ % orderOf (s * t i)
+    have h0 : j₁ ≠ 0 := fun h => hyy (by
+      rw [h, pow_zero] at hj₀; exact (inv_mul_eq_one.1 hj₀.symm).symm)
+    obtain ⟨j, hj⟩ : ∃ j, j₁ = j + 1 := ⟨j₁ - 1, by omega⟩
+    rw [hj] at hj₀ hlt
+    have e2 : y * (s * t i) ^ j * s = y' * t i := by
+      have : y' = y * (s * t i) ^ (j + 1) := by rw [hj₀, mul_inv_cancel_left]
+      rw [this, pow_succ]; simp only [mul_assoc, ht2, mul_one]
+    have h5 : k ≤ j := by
+      by_contra h; exact hmin j (by omega) (e2 ▸ hyt')
+    have h6 : (s * t i) ^ (k + 1) = 1 := by
+      have h7 : t i = (s * t i) ^ k * s := mul_left_cancel (hk.trans (mul_assoc _ _ _))
+      rw [pow_succ, ← mul_assoc, ← h7, ht2]
+    have := Nat.le_of_dvd (Nat.succ_pos _) (orderOf_dvd_of_pow_eq_one h6)
+    omega
+  · rw [hχ] at h2; exact absurd h2 (hun _)
+  · exact h1
 
 /-- Every element of a point of the change is joined to a touched one there. -/
 lemma to_touched (hD : D = Subgroup.closure {b, c}) {i : ℕ} (hi : i < n) {g : G}
