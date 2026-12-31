@@ -16,50 +16,6 @@ open Equiv
 
 namespace Shifts
 
-section complete
-variable {G V : Type*} [Group G] [MulAction G V] {S : Set G} {K : Subgroup G}
-
-/-- If every element of `K` is in `S`, any two points of an orbit of `K` can follow each other. -/
-theorem EdgeFull.of_subset [Finite V] (h1 : (1 : G) ∈ S) (hK : ∀ k ∈ K, k ∈ S) :
-    EdgeFull S K V := by
-  classical
-  intro x r hr hrK hrx
-  obtain ⟨σ, hσ, hσx⟩ := tour_zpowers hr x
-  have hz : Subgroup.zpowers r ≤ K := by rw [Subgroup.zpowers_le]; exact hrK
-  have hsub : MulAction.orbit (Subgroup.zpowers r) x ⊆ MulAction.orbit K x := by
-    rintro _ ⟨⟨g, hg⟩, rfl⟩; exact ⟨⟨g, hz hg⟩, rfl⟩
-  have hto : ∀ y ∈ MulAction.orbit K x, ∀ z ∈ MulAction.orbit K x, ∃ s ∈ S, s ∈ K ∧ z = s • y := by
-    intro y hy z hz
-    rw [← MulAction.orbit_eq_iff.2 hy] at hz
-    obtain ⟨k, hk, rfl⟩ := exists_of_mem_orbit hz
-    exact ⟨k, hK k hk, hk, rfl⟩
-  have hxU : x ∈ MulAction.orbit (Subgroup.zpowers r) x := MulAction.mem_orbit_self x
-  have hwU : r • x ∈ MulAction.orbit (Subgroup.zpowers r) x :=
-    ⟨⟨r, Subgroup.mem_zpowers r⟩, rfl⟩
-  let F : Finset V :=
-    (Set.toFinite (MulAction.orbit K x \ MulAction.orbit (Subgroup.zpowers r) x)).toFinset
-  have hF : ∀ a, a ∈ F ↔ a ∈ MulAction.orbit K x ∧ a ∉ MulAction.orbit (Subgroup.zpowers r) x :=
-    fun a => by simp only [F, Set.Finite.mem_toFinset, Set.mem_sdiff]
-  obtain ⟨σ', t1, t2⟩ := insert_clique h1 (x := x) (w := r • x) F (hσ.mono hz) hwU hxU hrx
-    (fun a ha => by
-      obtain ⟨h2, h3⟩ := (hF a).1 ha
-      exact ⟨h3, hto _ (hsub hwU) _ h2, hto _ h2 _ (hsub (hσ.mem hwU))⟩)
-    (fun a ha b hb _ => hto _ ((hF b).1 hb).1 _ ((hF a).1 ha).1)
-  refine ⟨σ', ?_, t2.trans hσx⟩
-  have : MulAction.orbit (Subgroup.zpowers r) x ∪ (F : Set V) = MulAction.orbit K x := by
-    ext y
-    constructor
-    · rintro (h | h)
-      · exact hsub h
-      · exact ((hF y).1 h).1
-    · intro h
-      by_cases h' : y ∈ MulAction.orbit (Subgroup.zpowers r) x
-      · exact Or.inl h'
-      · exact Or.inr ((hF y).2 ⟨h, h'⟩)
-  rw [← this]; exact t1
-
-end complete
-
 section linear
 variable {F W : Type*} [DivisionRing F] [AddCommGroup W] [Module F W]
 
