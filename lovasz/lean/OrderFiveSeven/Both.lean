@@ -68,8 +68,8 @@ theorem swap (O : OkS a b c l m) {χ : G →* ℤˣ} (X : Odd3 χ a b c) {P : Li
     have : (b * a) ^ 3 = ((a * b) ^ 3)⁻¹ := by
       rw [← inv_pow, mul_inv_rev, inv_eq_of_mul_eq_one_left O.I.a2, inv_eq_of_mul_eq_one_left O.I.b2]
     rw [this, O.h3, inv_one]
-  have hl0 : 0 < l := by rcases O.nm with h | h <;> omega
-  refine ⟨⟨I', h3, O.hm, O.hl, ?_⟩, O.nm.symm.imp (fun h => ⟨h.2, h.1⟩) (fun h => ⟨h.2, h.1⟩)⟩
+  have hl0 : 0 < l := by rcases O.l57 with h | h <;> omega
+  refine ⟨⟨I', h3, O.hm, O.hl, ?_⟩, nm_swap O.nm⟩
   -- the words of the list
   have key : ∀ i j, 0 < i → i ≤ j → j < 2 * l → (i + j) % 2 = 0 → ev a b c (ow i j) = 1 → False := by
     intro i j hi hij hj h2 h1

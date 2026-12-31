@@ -218,7 +218,7 @@ lemma line5 {d k : ℤ} (h0 : 0 ≤ d) (h3 : d * k ≤ d * (d - 1 + 2)) (h4 : d 
 /-- the bounds `V`, `E` that belong to `m` -/
 def Bd (m V E : ℕ) : Prop := m = 7 ∧ V = 10 ∧ E = 2 ∨ m = 5 ∧ V = 4 ∧ E = 2
 
-variable {T : Tab} {V E : ℕ} (hT : TabOk l m T V E) (hV : Bd m V E) {χ : G →* ℤˣ} (X : Odd3 χ a b c)
+variable {T : Tab} {V E : ℕ} (hT : TabH a b c m T V E) (hV : Bd m V E) {χ : G →* ℤˣ} (X : Odd3 χ a b c)
 include hT X
 
 /-- the count at one point: `2 + 2d + 2 (pairs that stay in C) ≤ 2 |C| + d min(d - 1 + E, V)` -/
@@ -401,7 +401,7 @@ variable {hl : 4 ≤ l} {hm : 5 ≤ m} {W : Type} [Group W] {cs : CoxeterSystem 
 variable [Fintype G] {χ : G →* ℤˣ} {π : W →* G} {T : Tab} {V E : ℕ}
 
 /-- Condition (Z2) -/
-theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabOk l m T V E) (hV : Bd m V E) (X : Odd3 χ a b c)
+theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabH a b c m T V E) (hV : Bd m V E) (X : Odd3 χ a b c)
     {Z : Finset (G ⧸ 𝔻)} (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c 𝔻) (H : Pts a b c 𝔻) (B : Finset (G ⧸ 𝔻))
     (h : ∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧ (outGraph a b 𝔻 Z).Reachable x y) : Z2 a b 𝔻 Z B := by
   have hN : Nat.card 𝔻 = 2 * m := by rw [← O.hm]; exact PathTheorem.card_dihedral O.I
