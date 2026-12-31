@@ -18,7 +18,7 @@ In particular |bc| ≥ 7.5 · 10¹³ |K| is enough. As a and b can be exchanged,
 | K contains a reflection r, (rb)² ∉ K₀ | 7.5 · 10¹³ | Theorem 5 |
 | K = 1 | 4,210,850 | [CHAINS.md](CHAINS.md), Theorem 15 |
 
-If K = K₀, a point has at least m′ neighbours, because sⁱaD = sʲaD only if sʲ⁻ⁱ ∈ K₀. So Theorem 1 of EVEN_CASES.md applies in the first row. For |bc| even and |K| odd [EXPLODE_SHARP.md](EXPLODE_SHARP.md) needs only 52 neighbours, and for K = 1 and |bc| even it needs only |bc| ≥ 26.
+If K = K₀, a point has at least m′ neighbours, because sⁱaD = sʲaD only if sʲ⁻ⁱ ∈ K₀. So Theorem 1 of EVEN_CASES.md applies in the first row. For |bc| even and |K| odd [EXPLODE_SHARP.md](EXPLODE_SHARP.md) needs only 16 neighbours, and for K = 1 and |bc| even it needs only |bc| ≥ 8.
 
 ## 2. (rb)² ∈ K₀
 
