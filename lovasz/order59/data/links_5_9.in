@@ -1,0 +1,46 @@
+1|abcbacabca||x3|y17|{'t': -1, 'abcbacabca': -1}|bcbabcbcbcbcbcbcbcbcba|abcbcbcbcbcbcbcbcba
+1|abcbcacbca||x2|y2|{'t': -1}|bcabcbcbcbcbcbcbcabcbcbcbcbcbcbcbcba|abcabcbca
+1|abcbcbcabacbcbca||y6|y8|{'abcbcbcabacbcbca': -1}|abcbcbcabcbcbcbabcbcbcbcbcbcbcbcba|abcbcbcbcabcbcbcba
+1|abcbcbcacbcb||x7|x5|{'t': 3, 'abcbcbcacbcb': -2}|bcbcbcba|bcbcba
+1|abcbcbcacbcb||x8|x3|{'t': 1, 'abcbcbcacbcb': -1}|bcbcbcbca|bcba
+1|abcbcbcacbcbca||y7|y14|{'abcbcbcacbcbca': 2}|abcbcbcbabcbcbcabcbcbcbcbcbcbcbcba|abcbcbcbcbcbcbcabcbcbcbcbcbcba
+1|abcbcbcbcbcbcbacbcbc||x7|x5|{'t': 1, 'abcbcbcbcbcbcbacbcbc': 2}|bcbcbcba|bcbcba
+1|abcbcbcbcbcbcbacbcbc||x8|x3|{'abcbcbcbcbcbcbacbcbc': 1}|bcbcbcbca|bcba
+1|bcbcbcabacbcbcbc||x5|y10|{'t': -1}|bcbcbabcbcbcbcba|abcbcbcbcbca
+1|bcbcbcacbcbcbc||x7|x5|{'t': -1, 'bcbcbcacbcbcbc': 2}|bcbcbcba|bcbcba
+2|abcbacabca||x3|y9|{'t': -1, 'abcbacabca': -1}|bcbabcbcbcbcba|abcbcbcbcba
+2|abcbcacacbca||y4|y3|{'t': -1, 'abcbcacacbca': 1}|abcbcabcbcbcba|abcbabcbcbcba
+2|abcbcbacabcbca||x4|y2|{'abcbcbacabcbca': 1}|bcbcabcbcbcbcba|abca
+2|abcbcbacacacabcbca||y7|y4|{'abcbcbacacacabcbca': 2}|abcbcbcba|abcbca
+2|abcbcbacacacabcbca||y4|y2|{'t': 1, 'abcbcbacacacabcbca': 3}|abcbcabca|abcabcbcbcbcba
+2|bcbacabcbc||x4|x3|{}|bcbcabcabcbcba|bcbabcbcbabcbcbcbca
+2|bcbacacabcbc||y5|x2|{'t': -1}|abcbcbabcbcbcbcbabcbcbcbcba|bcabcbcbcbcbabcbcba
+1|abcbcbcbacabcbcbca|bcbcacabcbcb|x2|y5|{'t': -1}|bcabcbcbcbcbcbcbcbcbabcbca|abcbcbabcbcbcbcbcbcbcbcba
+1|abcbcbcbacabcbcbca|abcbacacabca|x3|y14|{'t': -1}|bcbabcbcbcbcbcbcbcbcbabcbcba|abcbcbcbcbcbcbcabcbcbcbcbcbcbcbcba
+1|abcbcbcbacabcbcbca|abcbcacbca|y17|x3|{'t': -1, '~abcbcacbca': 1}|abcbcbcbcbcbcbcbcbabcbca|bcbabca
+1|bcbcbcbacacabcbcbcbc|bcbcacabcbcb|x6|y9|{'t': -1}|bcbcbcabcbcbcbcbcbcbcbcbabcbcbcbca|abcbcbcbcbabcbcbcbcbcbcbcbcba
+2|bcbcacabcbcb|bcbcbcbacacabcbcbcbc|x2|y2|{'t': -1}|bcabcbcbcabcbcbcbcba|abcabcbca
+1|bcbcbcbacacabcbcbcbc|abcbacacabca|x5|y14|{}|bcbcbabcbcbcbcbcbcbcbcbabcbca|abcbcbcbcbcbcbcabcbcbcbcbcbcbcbcba
+1|bcbcbcbacacabcbcbcbc|abcbcacbca|y17|x3|{'t': -1, '~abcbcacbca': 1}|abcbcbcbcbcbcbcbcbabcbca|bcbabca
+2|bcbcacabcbcb|abcbcbcbcacbcbcbca|x2|y2|{'t': -1}|bcabcbcbcabcbcbcbcba|abcabcbca
+1|abcbcbcbcacbcbcbca|abcbacacabca|y9|y2|{'t': -1}|abcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbcbcbcba|abcabcbcbca
+2|bcbcacabcbcb|bcbcbcbacabcbcbcbc|x2|y2|{'t': -1}|bcabcbcbcabcbcbcbcba|abcabcbca
+2|abcbacacabca|bcbcbcbacabcbcbcbc|y3|y7|{'t': 1, '~bcbcbcbacabcbcbcbc': -1}|abcbabcabcbcbcbcba|abcbcbcbabcbcbcbcba
+1|bcbcbcbacabcbcbcbc|bcbacacacabcbc|y4|x8|{'t': 1, 'bcbcbcbacabcbcbcbc': -1}|abcbcabcbcbcbcbcbcbcbcba|bcbcbcbcabca
+2|bcbacacacabcbc|bcbcbcbacabcbcbcbc|x7|x5|{'bcbacacacabcbc': 3}|bcbcbcbabcbcbcbcbabcbcbcbcba|bcbcbabcbca
+1|abcbcabacbca|abcbcacacacbca|y11|y4|{'t': -1, 'abcbcabacbca': -1}|abcbcbcbcbcbabcbcbcbcbcbcbca|abcbcabcbcbcbca
+2|abcbcacacacbca|abcbcabacbca|y2|y6|{'t': 2}|abcabcbcabcbcbcbca|abcbcbcabcbcbcbcba
+1|abcbcabacbca|abcbacacacabca|y12|y4|{'t': 1}|abcbcbcbcbcbcabcbcbcbcbcbcbca|abcbcabcbcbcba
+1|abcbcabacbca|bcbacacacabcbc|y9|y4|{'t': 1, 'abcbcabacbca': -1}|abcbcbcbcbabcbcbcbcbcbcbcba|abcbcabcbcbcbcbcba
+1|bcbcbacacabcbcbc|bcbcacacabcbcb|x4|y11|{'t': -1}|bcbcabcbcbcbcbcbcbcbcbabcbcbcbcbca|abcbcbcbcbcbabcbcbcbcbcbcbcbcba
+1|abcbcbacacabcbca|abcbcabacbca|y5|y9|{'t': -1, 'abcbcbacacabcbca': 2}|abcbcbabcbca|abcbcbcbcba
+1|bcbacacabcbc|abcbacacacabca|y7|x3|{'bcbacacabcbc': -1}|abcbcbcbabcbcbcbcbcbcbcbcbabcbca|bcba
+2|abcbacacacabca|bcbacacabcbc|x4|y8|{'t': -1, 'abcbacacacabca': 1}|bcbcabcbcbcbcbabcbcbcbcba|abcbcbcbcabcbca
+1|bcbcbacabcbcbc||x4|x6|{'bcbcbacabcbcbc': -1}|bcbcabcbcbcbcbcbcbcabcbcbcbcbcbcbcbcba|bcbcbcabcbcbcbcbcbcba
+1|bcbcbcbacacabcbcbcbc||x6|y9|{'t': -1}|bcbcbcabcbcbcbcbcbcbcbcbabcbcbcbca|abcbcbcbcbabcbcbcbcbcbcbcbcba
+2|abcbcacacacbca||y2|y4|{'t': 1, 'abcbcacacacbca': -1}|abcabcbcbcabcbcbcbcbabcbcbcba|abcbcabcbcbabcbcbcbcba
+1|abcbcbcbacabcbcbca|abcbacacacacabca|x8|y5|{'t': -1}|bcbcbcbcabcbcbcbcbcbcbcbcbabcbca|abcbcbabcbcbcbcbcbcbcbcba
+1|abcbcbacacabcbca|abcbacacacacabca|y2|y6|{'t': 1, 'abcbcbacacabcbca': -1}|abcabcbcbcbcabcbcbcbcbcbcbca|abcbcbcabcbcbcbca
+2|abcbacacacacabca|abcbcbacacabcbca|y4|y2|{}|abcbcabcbcbabcbcbcbcbabcbcba|abcabcbcbabcbcbcbcbabcbcba
+1|abcbcbacacabcbca|abcbacacacabca|y12|y4|{'t': 1}|abcbcbcbcbcbcabcbcbcbcbcbcbca|abcbcabcbcbcba
+2|abcbacacacabca|abcbcbacacabcbca|y4|y2|{'t': -1}|abcbcabcbcbcbcbabcbcbabcbcbcbcba|abcabcbcbabcbcbcbcbabcbcbca

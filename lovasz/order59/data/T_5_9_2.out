@@ -1,0 +1,57 @@
+abcabc	abcabc	excluded: |ac|
+abcbabcb	abcbabcb	excluded: a=b
+abcabcbc	abcabcbc	excluded: a=b
+abcbcabcbc	abcbcabcbc	excluded: |ac|
+abcbabcbcb	abcbabcbcb	excluded: a=b
+abcbcbabcbcb	abcbcbabcbcb	finite, 1140 points
+abcabcbcbc	abcabcbcbc	excluded: a=b
+abcbcabcbcbc	abcbcabcbcbc	excluded: a=b
+abcbcbcabcbcbc	abcbcbcabcbcbc	excluded: overlap
+abcbabcbcbcb	abcbabcbcbcb	excluded: |ac|
+abcbcbabcbcbcb	abcbcbabcbcbcb	excluded: a=b
+abcbcbcbabcbcbcb	abcbcbcbabcbcbcb	open
+abcabcbcbcbc	abcabcbcbcbc	excluded: |ac|
+abcbcabcbcbcbc	abcbcabcbcbcbc	excluded: a=b
+abcbcbcabcbcbcbc	abcbcbcabcbcbcbc	excluded: a=b
+abcbcbcbcabcbcbcbc	abcbcbcbcabcbcbcbc	excluded: |ac|
+abcbabcbcbcbcb	abcbabcbcbcbcb	excluded: a=b
+abcbcbabcbcbcbcb	abcbcbabcbcbcbcb	excluded: a=b
+abcbcbcbabcbcbcbcb	abcbcbcbabcbcbcbcb	excluded: |ac|
+abcbcbcbcbabcbcbcbcb	abcbcbcbcbabcbcbcbcb	excluded: a=b
+abcabcbcbcbcbc	abcabcbcbcbcbc	excluded: a=b
+abcbcabcbcbcbcbc	abcbcabcbcbcbcbc	excluded: |ac|
+abcbcbcabcbcbcbcbc	abcbcbcabcbcbcbcbc	excluded: a=b
+abcbcbcbcabcbcbcbcbc	abcbcbcbcabcbcbcbcbc	excluded: a=b
+abcbabcbcbcbcbcb	abcbabcbcbcbcbcb	excluded: a=b
+abcbcbabcbcbcbcbcb	abcbcbabcbcbcbcbcb	excluded: |ac|
+abcbcbcbabcbcbcbcbcb	abcbcbcbabcbcbcbcbcb	excluded: a=b
+abcbcbcbcbabcbcbcbcbcb	abcbcbcbcbabcbcbcbcbcb	excluded: a=b
+abcbcbcbcbcbabcbcbcbcbcb	abcbcbcbcbcbabcbcbcbcbcb	finite, 1140 points
+abcabcbcbcbcbcbc	abcabcbcbcbcbcbc	excluded: a=b
+abcbcabcbcbcbcbcbc	abcbcabcbcbcbcbcbc	excluded: a=b
+abcbcbcabcbcbcbcbcbc	abcbcbcabcbcbcbcbcbc	excluded: overlap
+abcbabcbcbcbcbcbcb	abcbabcbcbcbcbcbcb	excluded: |ac|
+abcbcbabcbcbcbcbcbcb	abcbcbabcbcbcbcbcbcb	excluded: a=b
+abcbcbcbabcbcbcbcbcbcb	abcbcbcbabcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbabcbcbcbcbcbcb	abcbcbcbcbabcbcbcbcbcbcb	excluded: |ac|
+abcbcbcbcbcbabcbcbcbcbcbcb	abcbcbcbcbcbabcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb	abcbcbcbcbcbcbabcbcbcbcbcbcb	open
+abcabcbcbcbcbcbcbc	abcabcbcbcbcbcbcbc	excluded: |ac|
+abcbcabcbcbcbcbcbcbc	abcbcabcbcbcbcbcbcbc	excluded: a=b
+abcbabcbcbcbcbcbcbcb	abcbabcbcbcbcbcbcbcb	excluded: a=b
+abcbcbabcbcbcbcbcbcbcb	abcbcbabcbcbcbcbcbcbcb	excluded: a=b
+abcbcbcbabcbcbcbcbcbcbcb	abcbcbcbabcbcbcbcbcbcbcb	excluded: |ac|
+abcbcbcbcbabcbcbcbcbcbcbcb	abcbcbcbcbabcbcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbcbabcbcbcbcbcbcbcb	abcbcbcbcbcbabcbcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcbcb	abcbcbcbcbcbcbabcbcbcbcbcbcbcb	excluded: |ac|
+abcbcbcbcbcbcbcbabcbcbcbcbcbcbcb	abcbcbcbcbcbcbcbabcbcbcbcbcbcbcb	excluded: a=b
+abcabcbcbcbcbcbcbcbc	abcabcbcbcbcbcbcbcbc	excluded: a=b
+abcbabcbcbcbcbcbcbcbcb	abcbabcbcbcbcbcbcbcbcb	excluded: a=b
+abcbcbabcbcbcbcbcbcbcbcb	abcbcbabcbcbcbcbcbcbcbcb	excluded: |ac|
+abcbcbcbabcbcbcbcbcbcbcbcb	abcbcbcbabcbcbcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbabcbcbcbcbcbcbcbcb	abcbcbcbcbabcbcbcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbcbabcbcbcbcbcbcbcbcb	abcbcbcbcbcbabcbcbcbcbcbcbcbcb	excluded: |ac|
+abcbcbcbcbcbcbabcbcbcbcbcbcbcbcb	abcbcbcbcbcbcbabcbcbcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbcbcbcbabcbcbcbcbcbcbcbcb	abcbcbcbcbcbcbcbabcbcbcbcbcbcbcbcb	excluded: a=b
+abcbcbcbcbcbcbcbcbabcbcbcbcbcbcbcbcb	abcbcbcbcbcbcbcbcbabcbcbcbcbcbcbcbcb	excluded: |ac|
+# excl 52 fini 2 open 2
