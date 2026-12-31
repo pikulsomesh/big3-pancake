@@ -46,17 +46,20 @@ lemma le_X {x n : ℕ} (h : 4 * (x * x) ≤ n * n * (n - 1)) : x ≤ X n :=
 lemma X_mono {n k : ℕ} (h : n ≤ k) : X n ≤ X k :=
   Nat.sqrt_le_sqrt (Nat.div_le_div_right (Nat.mul_le_mul (Nat.mul_le_mul h h) (by omega)))
 
-/-- The bound for `x(B)`, `|B| = n`. For `|bc| = 6` it is `2 n - 4` for small `n`. -/
-def Xs (m n : ℕ) : ℕ := if m ≤ 6 ∧ 3 ≤ n ∧ n ≤ 33 then min (X n) (2 * n - 4) else X n
+/-- For `|bc| = 5` and `6` the planar bound is used up to this number of points. -/
+def bn (m : ℕ) : ℕ := if m ≤ 5 then 40 else 25
+
+/-- The bound for `x(B)`, `|B| = n`. For `|bc| ≤ 6` it is `(5 n - 10) / 3` for small `n`. -/
+def Xs (m n : ℕ) : ℕ := if m ≤ 6 ∧ 4 ≤ n ∧ n ≤ bn m then min (X n) ((5 * n - 10) / 3) else X n
 
 lemma Xs_le (m n : ℕ) : Xs m n ≤ X n := by unfold Xs; split_ifs <;> omega
 
 lemma Xs_mono {m n k : ℕ} (h : n ≤ k) : Xs m n ≤ Xs m k := by
   have h1 := X_mono h
-  by_cases h2 : 3 ≤ n
+  by_cases h2 : 4 ≤ n
   · unfold Xs; split_ifs <;> omega
-  · have h3 : X n ≤ X 2 := X_mono (by omega)
-    have h4 : X 2 = 1 := by decide +kernel
+  · have h3 : X n ≤ X 3 := X_mono (by omega)
+    have h4 : X 3 = 2 := by decide +kernel
     unfold Xs; split_ifs <;> omega
 
 /-- A bag with one point has at most this many neighbours in pairs, plus twice the number of those on the curve. -/

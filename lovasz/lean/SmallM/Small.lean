@@ -15,7 +15,7 @@ variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {w : V →
   {m v N₀ : ℕ}
 
 section
-variable (H : SysM τ w Z m v N₀) (h7 : 6 ≤ m)
+variable (H : SysM τ w Z m v N₀) (h7 : 5 ≤ m)
 include H h7
 
 /-- **(3)**: many hexagons leave a small set. -/
@@ -121,10 +121,10 @@ noncomputable def vv (τ : T → Finset V) (w : V → ℕ) (Z : Finset V) (m : �
     (if 1 ≤ sg τ w (AA N Z B) t then 2 else 0) else 0
 
 /-- What the one-bag parts pay, in terms of the values. -/
-lemma CC_val (h7 : 6 ≤ m) (B : Finset N.P) :
+lemma CC_val (h7 : 5 ≤ m) (B : Finset N.P) :
     2 * (m : ℚ) * ((m - 1) * (AA N Z B).card) ≤ 2 * m * CC N Z m B + (∑ t, vv τ w Z m N B t : ℕ) := by
   have hm1 : ((m - 1 : ℕ) : ℚ) = m - 1 := by rw [Nat.cast_sub (by omega)]; simp
-  have hm : (6 : ℚ) ≤ m := by exact_mod_cast h7
+  have hm : (5 : ℚ) ≤ m := by exact_mod_cast h7
   set A := AA N Z B with hA
   set κ : V → ℕ := fun x => if w x = 2 then m else if dg τ x = m then 2 * (m - 1) else 2 * m with hκ
   have h1 : 2 * (m : ℚ) * ((m - 1) * A.card) = 2 * m * CC N Z m B + ∑ x ∈ A, (κ x : ℚ) * tq N B x := by
@@ -205,7 +205,7 @@ lemma pairs_le {Q R : Finset V} (hQ : ∀ x ∈ Q, x ∉ Z) (hR : ∀ x ∈ R, x
   exact H.cod x y (hQ x hx) (hR y hy) fun h => disjoint_left.1 hQR hx (h ▸ hy)
 
 /-- **The values of the triples with at least two bags in one-bag parts.** -/
-lemma val_two (h7 : 6 ≤ m) {B : Finset N.P} {s d : ℕ} (F : Facts τ w Z m (AA N Z B) s d) :
+lemma val_two (h7 : 5 ≤ m) {B : Finset N.P} {s d : ℕ} (F : Facts τ w Z m (AA N Z B) s d) :
     ∃ p y e1 e2 xs : T → ℕ,
       (∀ t, (∀ Y ∈ JJ N Z B, ∀ Y' ∈ JJ N Z B, ∀ Y'' ∈ JJ N Z B, Y = Y' ∨ Y = Y'' ∨ Y' = Y'') →
         vv τ w Z m N B t ≤ 2 * m * p t + m * y t + (m - 2) * xs t + 2 * m * e1 t + m * e2 t) ∧
@@ -305,7 +305,7 @@ lemma val_two (h7 : 6 ≤ m) {B : Finset N.P} {s d : ℕ} (F : Facts τ w Z m (A
 
 set_option maxHeartbeats 1000000 in
 /-- **Lemma 2.** -/
-lemma small (h7 : 6 ≤ m) (h20 : m ≤ 20) {B : Finset N.P} (hB : B ∈ big N) (hN : ww w (AA N Z B) ≤ Nm m) :
+lemma small (h7 : 5 ≤ m) (h20 : m ≤ 20) {B : Finset N.P} (hB : B ∈ big N) (hN : ww w (AA N Z B) ≤ Nm m) :
     need B.card * ((m : ℚ) - 1) ≤ ∑ Y ∈ B, pay N Z m B Y := by
   obtain ⟨hm1, hm⟩ := m1 H h7 h20
   have hAZ : ∀ x ∈ AA N Z B, x ∉ Z := fun x hx => AA_Z N hx
@@ -317,7 +317,7 @@ lemma small (h7 : 6 ≤ m) (h20 : m ≤ 20) {B : Finset N.P} (hB : B ∈ big N) 
   obtain ⟨h3, h3'⟩ := not_or.1 h3
   obtain ⟨s, d, F⟩ := facts H (AA N Z B) hAZ
   rw [F.ww] at hf hN
-  have hN36 : Nm m ≤ 36 := by unfold Nm; split_ifs <;> omega
+  have hN36 : Nm m ≤ 40 := by unfold Nm bn; split_ifs <;> omega
   have hP := P2 m (mem_range.2 (by omega)) s (mem_range.2 (by omega)) d (mem_range.2 (by omega)) h7 hN hf
   obtain ⟨P1, P2, P3⟩ := hP
   have hcard := card_AJ N (Z := Z) B
@@ -356,10 +356,10 @@ lemma small (h7 : 6 ≤ m) (h20 : m ≤ 20) {B : Finset N.P} (hB : B ∈ big N) 
     rw [hJ, sum_empty, add_zero]
     rcases Nat.mod_two_eq_zero_or_one (s + d) with h0 | h0
     · rw [need, ite_eq_right (by omega)]
-      have h1 : ∑ t, vv τ w Z m N B t ≤ 2 * m * Xs m (s + 2 * d) + (m - 2) * Xs m s := by
+      have h1 : ∑ t, vv τ w Z m N B t ≤ 2 * m * min (Xs m (s + 2 * d)) (Xs m s + min (lc m * s) (s * d) + min (pc m * d / 2) (d * (d - 1) / 2)) + (m - 2) * Xs m s := by
         refine (sum_le_sum fun t _ => v0 t hJ).trans ?_
         rw [sum_add_distrib, ← mul_sum, ← mul_sum]
-        exact Nat.add_le_add (Nat.mul_le_mul_left _ (sp.trans (min_le_left _ _))) (Nat.mul_le_mul_left _ sx)
+        exact Nat.add_le_add (Nat.mul_le_mul_left _ sp) (Nat.mul_le_mul_left _ sx)
       have h2 := fin (2 * (m - 1)) _ h1 (by
         have := P3 (by omega) h0
         have e : 2 * m * (2 * (m - 1)) = 4 * m * (m - 1) := by ring
@@ -409,7 +409,7 @@ lemma small (h7 : 6 ≤ m) (h20 : m ≤ 20) {B : Finset N.P} (hB : B ∈ big N) 
     -- one of the parts has two bags
     have one : ∀ Y ∈ JJ N Z B, ¬ Spc N Z Y ∧ sz N Y = 2 → (1 : ℚ) ≤ CC N Z m B := by
       intro Y hYJ h2
-      refine (by exact_mod_cast le_rfl : (1 : ℚ) ≤ ((1 : ℕ) : ℚ)).trans (fin 1 (V2 m s d) ?_ (by omega))
+      refine (by exact_mod_cast le_rfl : (1 : ℚ) ≤ ((1 : ℕ) : ℚ)).trans (fin 1 (min (V2 m s d) (V3 m s d)) ?_ (by omega))
       set S := (AA N Z B).filter fun x => w x = 1 with hS
       set P := (AA N Z B).filter fun x => w x = 2 with hP
       have hdisj : Disjoint (AA N Z B) (Fw N Z Y) := disjoint_left.2 fun x hx hx' => by
@@ -452,14 +452,17 @@ lemma small (h7 : 6 ≤ m) (h20 : m ≤ 20) {B : Finset N.P} (hB : B ∈ big N) 
         have h6 : (P.filter fun x => x ∈ τ t).card = e2 t := by
           rw [h5, pg, hP, filter_filter]; congr 1; exact filter_congr fun x _ => and_comm
         rw [h6]; exact Nat.le_mul_of_pos_right _ h4
-      have b3 : ∑ t, (p t + e1 t + e2 t) ≤ Xs m (s + 2 * d + 4) := by
+      have h2' := h2
+      have bU : ∑ t, (((AA N Z B ∪ Fw N Z Y).filter fun x => x ∈ τ t).card - 1) ≤ Xs m (s + 2 * d + 4) := by
         have h3 := H.dens (AA N Z B ∪ Fw N Z Y) fun x hx => (mem_union.1 hx).elim (hAZ x) (hFZ Y x)
         have h4 : ww w (AA N Z B ∪ Fw N Z Y) ≤ s + 2 * d + 4 := by
           rw [ww, sum_union hdisj]
           refine Nat.add_le_add F.ww.le ?_
           refine (sum_le_card_nsmul _ _ 2 fun x _ => by rcases H.w12 x with h | h <;> omega).trans ?_
           rw [hF2 Y h2]; norm_num
-        refine le_trans (sum_le_sum fun t _ => ?_) (h3.trans (Xs_mono h4))
+        exact h3.trans (Xs_mono h4)
+      have b3 : ∑ t, (p t + e1 t + e2 t) ≤ Xs m (s + 2 * d + 4) := by
+        refine le_trans (sum_le_sum fun t _ => ?_) bU
         rw [filter_union, card_union_of_disjoint (disjoint_of_subset_left (filter_subset _ _) (disjoint_of_subset_right (filter_subset _ _) hdisj)),
           sg_pg H]
         by_cases h0 : e1 t + e2 t = 0
@@ -471,7 +474,46 @@ lemma small (h7 : 6 ≤ m) (h20 : m ≤ 20) {B : Finset N.P} (hB : B ∈ big N) 
         (sum_le_sum fun t _ => Nat.le_add_right _ _).trans b3
       rw [sum_add_distrib, sum_add_distrib] at b3
       rw [sum_add_distrib] at b4
-      refine (sum_le_sum fun t _ => hv1 t).trans ?_
+      refine le_min ((sum_le_sum fun t _ => hv1 t).trans ?_) ?_
+      swap
+      · -- the other bound
+        let σ := sg τ w (AA N Z B)
+        let ρ := pg τ w (AA N Z B)
+        have c1 : ∑ t, (if In3 N B t then (if σ t + ρ t = 1 then 1 else σ t + ρ t - 1) else 0) ≤ Xs m (s + 2 * d + 4) := by
+          refine le_trans (sum_le_sum fun t _ => ?_) bU
+          rw [filter_union, card_union_of_disjoint (disjoint_of_subset_left (filter_subset _ _) (disjoint_of_subset_right (filter_subset _ _) hdisj)),
+            sg_pg H]
+          change _ ≤ σ t + ρ t + _ - 1
+          split_ifs with h0 h1
+          · have h3 := parts_t H N h0
+            change σ t + ρ t + _ = 3 at h3
+            have h2 : (JJ N Z B).filter (fun Y => Y ∈ im N t) = JJ N Z B :=
+              eq_of_subset_of_card_le (filter_subset _ _) (by omega)
+            have hYJ' := hYJ
+            rw [← h2] at hYJ'
+            obtain ⟨x, hx, hx'⟩ := (mem_im N).1 (mem_filter.1 hYJ').2
+            have : 0 < ((Fw N Z Y).filter fun x => x ∈ τ t).card :=
+              card_pos.2 ⟨x, mem_filter.2 ⟨mem_filter.2 ⟨mem_univ _, hx', fun hz => h2'.1 ⟨x, hz, hx'⟩⟩, hx⟩⟩
+            omega
+          · omega
+          · exact Nat.zero_le _
+        have c2 : ∑ t, σ t ≤ m * s := F.f1
+        have c3 : ∑ t, (σ t + ρ t - 1) ≤ Xs m (s + 2 * d) := F.f8
+        have c4 : ∀ t, vv τ w Z m N B t ≤ m * (σ t + (σ t + ρ t - 1) + if In3 N B t then (if σ t + ρ t = 1 then 1 else σ t + ρ t - 1) else 0) := fun t => by
+          simp only [vv]
+          by_cases h0 : In3 N B t
+          swap
+          · simp [h0]
+          have h3 : σ t + ρ t ≤ 3 := (Nat.le_add_right _ _).trans (F.three t)
+          rw [ite_eq_left h0, ite_eq_left h0]
+          change 2 * (m - 1) * σ t + m * ρ t + (if 1 ≤ σ t then 2 else 0) ≤ _
+          obtain ⟨r, rfl⟩ : ∃ r, m = r + 2 := ⟨m - 2, by omega⟩
+          rcases (by omega : (σ t = 0 ∧ ρ t = 0) ∨ (σ t = 0 ∧ ρ t = 1) ∨ (σ t = 1 ∧ ρ t = 0) ∨ (σ t = 0 ∧ ρ t = 2) ∨ (σ t = 1 ∧ ρ t = 1) ∨
+            (σ t = 2 ∧ ρ t = 0) ∨ (σ t = 0 ∧ ρ t = 3) ∨ (σ t = 1 ∧ ρ t = 2) ∨ (σ t = 2 ∧ ρ t = 1) ∨ (σ t = 3 ∧ ρ t = 0)) with
+            ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ <;> simp [a, b] <;> omega
+        refine (sum_le_sum fun t _ => c4 t).trans ?_
+        rw [← mul_sum, sum_add_distrib, sum_add_distrib, V3]
+        exact Nat.mul_le_mul_left _ (Nat.add_le_add (Nat.add_le_add c2 c3) c1)
       have e : ∑ t, (2 * m * p t + m * y t + (m - 2) * xs t + 2 * m * e1 t + m * e2 t) =
           m * (∑ t, p t + ∑ t, e1 t + ∑ t, e2 t) + m * (∑ t, p t + ∑ t, e1 t) + m * ∑ t, y t + (m - 2) * ∑ t, xs t := by
         simp only [sum_add_distrib, ← mul_sum]; ring

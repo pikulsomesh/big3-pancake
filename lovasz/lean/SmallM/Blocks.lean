@@ -105,7 +105,7 @@ lemma pay_split (B : Finset N.P) : ∑ Y ∈ B, pay N Z m B Y = CC N Z m B + ∑
   congr 1
   exact sum_congr rfl fun x hx => pay_pur N ((mem_AA N).1 hx).2
 
-lemma CC_ge (h7 : 6 ≤ m) (B : Finset N.P) : (co N Z B : ℚ) ≤ 2 * CC N Z m B := by
+lemma CC_ge (h7 : 5 ≤ m) (B : Finset N.P) : (co N Z B : ℚ) ≤ 2 * CC N Z m B := by
   rw [co, CC, mul_sum]; push_cast
   refine sum_le_sum fun x hx => ?_
   have h1 := dg_split N H B x
@@ -142,7 +142,7 @@ lemma cr_le {B : Finset N.P} : cr τ Z (AA N Z B) ≤ co N Z B + ∑ Y ∈ JJ N 
     exact mem_filter.2 ⟨h4, fun hp => hyA ((mem_AA N).2 ⟨h4, hp⟩)⟩
   · exact le_add_right (card_pos.2 ⟨x, mem_filter.2 ⟨hxA, hx, h3⟩⟩)
 
-variable (h7 : 6 ≤ m) (h20 : m ≤ 20)
+variable (h7 : 5 ≤ m) (h20 : m ≤ 20)
 include h7 h20
 
 lemma cQ_le {Y : N.P} (hs : ¬ Spc N Z Y) (h2 : sz N Y ≤ 2) : cQ N Y ≤ 1 ∧ TT N Z Y + 2 * cQ N Y ≤ 4 * (m - 1) := by
@@ -157,7 +157,7 @@ lemma cQ_le {Y : N.P} (hs : ¬ Spc N Z Y) (h2 : sz N Y ≤ 2) : cQ N Y ≤ 1 ∧
   have h3 : m * s + 2 * (m - 1) * d ≤ 4 * (m - 1) := by interval_cases m <;> omega
   omega
 
-lemma m1 : ((m - 1 : ℕ) : ℚ) = m - 1 ∧ (6 : ℚ) ≤ m :=
+lemma m1 : ((m - 1 : ℕ) : ℚ) = m - 1 ∧ (5 : ℚ) ≤ m :=
   ⟨by rw [Nat.cast_sub (by omega)]; simp, by exact_mod_cast h7⟩
 
 /-- Payments of parts with two bags. -/
@@ -167,7 +167,7 @@ lemma pay_two {B : Finset N.P} {Y : N.P} (hs : ¬ Spc N Z Y) (h2 : sz N Y = 2) :
 
 /-- Payments of large parts. -/
 lemma pay_large {B : Finset N.P} (hB : B ∈ big N) {Y : N.P} (h : Spc N Z Y ∨ 3 ≤ sz N Y) :
-    ∃ s : ℚ, pay N Z m B Y = m - 1 + s ∧ 0 ≤ s ∧ (4 * (m - 1) < (tw N Z B Y : ℚ) → 1 ≤ s) ∧
+    ∃ s : ℚ, pay N Z m B Y = m - 1 + s ∧ 0 ≤ s ∧ (tw N Z B Y : ℚ) ≤ (4 * m - 2) * s ∧
       (¬ Spc N Z Y → (tw N Z B Y : ℚ) - 2 * s ≤ 6 * (m - 1)) ∧ (Spc N Z Y → (tw N Z B Y : ℚ) ≤ 8 * s) ∧
       (s = 0 → tw N Z B Y = 0) := by
   obtain ⟨r1, r2⟩ := rem_facts H N h7 h20 Y
@@ -178,7 +178,7 @@ lemma pay_large {B : Finset N.P} (hB : B ∈ big N) {Y : N.P} (h : Spc N Z Y ∨
   rcases (Nat.cast_nonneg (α := ℚ) (TT N Z Y)).eq_or_lt with hT | hT
   · have ht : (tw N Z B Y : ℚ) = 0 := by linarith
     rw [ht]; simp only [zero_div, mul_zero]
-    refine ⟨le_rfl, fun h => by linarith, fun _ => by linarith, fun _ => by linarith, fun _ => by exact_mod_cast ht⟩
+    refine ⟨le_rfl, by linarith, fun _ => by linarith, fun _ => by linarith, fun _ => by exact_mod_cast ht⟩
   have hfr : (tw N Z B Y : ℚ) = TT N Z Y * (tw N Z B Y / TT N Z Y) := by field_simp
   have f0 : (0 : ℚ) ≤ tw N Z B Y / TT N Z Y := by positivity
   have f1 : (tw N Z B Y : ℚ) / TT N Z Y ≤ 1 := (div_le_one hT).2 hle
@@ -186,16 +186,14 @@ lemma pay_large {B : Finset N.P} (hB : B ∈ big N) {Y : N.P} (h : Spc N Z Y ∨
   by_cases hs : Spc N Z Y
   · obtain ⟨r3, r4⟩ := r1 hs
     have k1 : (tw N Z B Y : ℚ) ≤ 8 * (rem N Z m Y * f) := by rw [hfr]; nlinarith
-    refine ⟨mul_nonneg r3 f0, fun h => by linarith, fun h => absurd hs h, fun _ => k1, fun h => ?_⟩
+    refine ⟨mul_nonneg r3 f0, by nlinarith [mul_nonneg r3 f0], fun h => absurd hs h, fun _ => k1, fun h => ?_⟩
     · have : (tw N Z B Y : ℚ) = 0 := by rw [h] at k1; linarith
       exact_mod_cast this
   · obtain ⟨r3, r4⟩ := r2 hs (h.resolve_left hs)
-    refine ⟨mul_nonneg (by linarith) f0, fun h => ?_, fun _ => ?_, fun h => absurd h hs, fun h => ?_⟩
-    · -- `T ≤ 4 (m - 1) rem`
-      have : (TT N Z Y : ℚ) ≤ 4 * (m - 1) * rem N Z m Y := by nlinarith
-      have : (tw N Z B Y : ℚ) ≤ 4 * (m - 1) * (rem N Z m Y * f) := by rw [hfr]; nlinarith
-      by_contra hc
-      nlinarith
+    refine ⟨mul_nonneg (by linarith) f0, ?_, fun _ => ?_, fun h => absurd h hs, fun h => ?_⟩
+    · have h1 : (TT N Z Y : ℚ) ≤ (4 * m - 2) * rem N Z m Y := by nlinarith
+      have h2 := mul_le_mul_of_nonneg_right h1 f0
+      rw [hfr]; linarith
     · have : (TT N Z Y - 2 * rem N Z m Y) * f ≤ 4 * (m - 1) := by
         by_cases h : (TT N Z Y : ℚ) - 2 * rem N Z m Y ≤ 0
         · have := mul_nonpos_of_nonpos_of_nonneg h f0; linarith
@@ -311,9 +309,10 @@ lemma large {B : Finset N.P} (hB : B ∈ big N) (hcr : 8 * (m - 1) ≤ cr τ Z (
       obtain ⟨q, q0, q1, q2, q3⟩ := two Y hY h1
       obtain ⟨s, s1, s0, s4, -⟩ := pay_large N H h7 h20 hB h2
       rw [q2, s1]
-      by_cases h5 : 4 * ((m : ℚ) - 1) < tw N Z B Y'
-      · have := s4 h5; linarith
-      · linarith
+      by_cases h5 : (tw N Z B Y' : ℚ) ≤ 4 * m - 2
+      · nlinarith
+      · have : 1 ≤ s := by by_contra hc; nlinarith
+        linarith
     rcases (pay_ge N H h7 h20 hB hYm).2 with h2 | h2 <;> rcases (pay_ge N H h7 h20 hB hYm').2 with h4 | h4
     · obtain ⟨q, q0, q1, q2, q3⟩ := two Y hYm h2
       obtain ⟨q', q0', q1', q2', q3'⟩ := two Y' hYm' h4

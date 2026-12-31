@@ -16,16 +16,16 @@ variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {w : V →
 
 /-- The numbers of a part: `q` triples with exactly two bags in it. -/
 structure PartN (m s d q : ℕ) (sp : Prop) : Prop where
-  small : ¬ sp → 3 ≤ s + d → q + 2 + 2 * (m - 1) ≤ (s + d) * (m - 1)
+  small : ¬ sp → 3 ≤ s + d → q + 1 + 2 * (m - 1) ≤ (s + d) * (m - 1)
   spec : 7 * q ≤ s * (7 * m - 8) + 6 * (m - 1) * d
   two : ¬ sp → s + d ≤ 2 → q ≤ s + d - 1
 
-lemma num_partN {m s d q a11 a12 a22 b1 b2 : ℕ} {sp : Prop} (h7 : 6 ≤ m) (h20 : m ≤ 20)
+lemma num_partN {m s d q a11 a12 a22 b1 b2 : ℕ} {sp : Prop} (h7 : 5 ≤ m) (h20 : m ≤ 20)
     (hq : q ≤ a11 + a12 + a22 + b1 + b2) (h1 : 2 * a11 + a12 + b1 ≤ m * s) (h2 : a12 + 2 * b1 ≤ lc m * s)
     (h3 : a12 ≤ 2 * (m - 1) * d) (h4 : b1 ≤ 2 * s) (h5 : 2 * a22 + b2 ≤ pc m * d) (h6 : 2 * a22 ≤ d * (d - 1))
     (h7' : a11 ≤ Xs m s) (h8 : a12 ≤ s * d) (h9 : ¬ sp → b1 = 0 ∧ b2 = 0 ∧ q ≤ Xs m (s + 2 * d)) :
     PartN m s d q sp := by
-  have hlp : (m = 6 ∧ lc m = 4 ∧ pc m = 2) ∨ (7 ≤ m ∧ lc m = 5 ∧ pc m = 4) := by
+  have hlp : (m ≤ 6 ∧ lc m = 4 ∧ pc m = 2) ∨ (7 ≤ m ∧ lc m = 5 ∧ pc m = 4) := by
     unfold lc pc; split_ifs <;> omega
   refine ⟨fun hs hk => ?_, ?_, fun hs hk => ?_⟩
   · obtain ⟨rfl, rfl, h0⟩ := h9 hs
@@ -40,12 +40,12 @@ lemma num_partN {m s d q a11 a12 a22 b1 b2 : ℕ} {sp : Prop} (h7 : 6 ≤ m) (h2
         have : a12 ≤ min (lc m * s) (2 * (m - 1) * d) := le_min (by omega) h3
         omega
     · clear h7'
-      rcases hlp with ⟨rfl, e1, e2⟩ | ⟨h7, e1, e2⟩ <;> rw [e1] at h2 <;> rw [e2] at h5
-      · omega
+      rcases hlp with ⟨h6, e1, e2⟩ | ⟨h7, e1, e2⟩ <;> rw [e1] at h2 <;> rw [e2] at h5
+      · interval_cases m <;> omega
       · interval_cases m <;> omega
   · clear h7'
-    rcases hlp with ⟨rfl, e1, e2⟩ | ⟨h7, e1, e2⟩ <;> rw [e1] at h2 <;> rw [e2] at h5
-    · omega
+    rcases hlp with ⟨h6, e1, e2⟩ | ⟨h7, e1, e2⟩ <;> rw [e1] at h2 <;> rw [e2] at h5
+    · interval_cases m <;> omega
     · interval_cases m <;> omega
   · obtain ⟨rfl, rfl, -⟩ := h9 hs
     have x0 : X 0 = 0 := by decide +kernel
@@ -102,7 +102,7 @@ lemma qz_zero {Y : N.P} (h : ¬ ∃ z ∈ Z, N.π z = Y) : qz N Z Y = 0 := by
   exact h ⟨z, h1, h2⟩
 
 /-- **The numbers of a part**: `s` bags with one point, `d` with two, `T` incidences with triples of blocks. -/
-lemma nums (h7 : 6 ≤ m) (h20 : m ≤ 20) (Y : N.P) : ∃ s d : ℕ, Facts τ w Z m (Fw N Z Y) s d ∧
+lemma nums (h7 : 5 ≤ m) (h20 : m ≤ 20) (Y : N.P) : ∃ s d : ℕ, Facts τ w Z m (Fw N Z Y) s d ∧
     PartN m s d (cQ N Y) (∃ z ∈ Z, N.π z = Y) ∧
     2 * cQ N Y + ∑ B ∈ big N, tw N Z B Y ≤ m * s + 2 * (m - 1) * d + qz N Z Y := by
   have hA : ∀ x ∈ Fw N Z Y, x ∉ Z := fun x hx => (mem_filter.1 hx).2.2
@@ -234,12 +234,12 @@ lemma tw_le {B : Finset N.P} (hB : B ∈ big N) (Y : N.P) : tw N Z B Y ≤ TT N 
 end Pay
 
 section
-variable (H : SysM τ w Z m v N₀) (N : Normal τ) (h7 : 6 ≤ m) (h20 : m ≤ 20)
+variable (H : SysM τ w Z m v N₀) (N : Normal τ) (h7 : 5 ≤ m) (h20 : m ≤ 20)
 include H h7 h20
 
 /-- What a large part has left. -/
 lemma rem_facts (Y : N.P) : (Spc N Z Y → 0 ≤ rem N Z m Y ∧ (TT N Z Y : ℚ) ≤ 8 * rem N Z m Y) ∧
-    (¬ Spc N Z Y → 3 ≤ sz N Y → 2 ≤ rem N Z m Y ∧ (TT N Z Y : ℚ) ≤ 4 * (m - 1) + 2 * rem N Z m Y) := by
+    (¬ Spc N Z Y → 3 ≤ sz N Y → 1 ≤ rem N Z m Y ∧ (TT N Z Y : ℚ) ≤ 4 * (m - 1) + 2 * rem N Z m Y) := by
   obtain ⟨s, d, F, P, hT⟩ := nums H N h7 h20 Y
   have hm : ((m - 1 : ℕ) : ℚ) = m - 1 := by rw [Nat.cast_sub (by omega)]; simp
   have hsz := sz_split N (Z := Z) Y
@@ -263,8 +263,8 @@ lemma rem_facts (Y : N.P) : (Spc N Z Y → 0 ≤ rem N Z m Y ∧ (TT N Z Y : ℚ
     have hr : rem N Z m Y = ((m - 1) * (s + d) : ℕ) - 2 * (m - 1 : ℕ) - (cQ N Y : ℚ) := by
       rw [rem, ite_eq_right hs, hsz]; push_cast; rw [hm]; ring
     rw [hr]
-    have h1' : (cQ N Y : ℚ) + 2 + 2 * (m - 1 : ℕ) ≤ ((m - 1) * (s + d) : ℕ) := by
-      exact_mod_cast (by rw [mul_comm (m - 1) (s + d)]; exact h1 : cQ N Y + 2 + 2 * (m - 1) ≤ (m - 1) * (s + d))
+    have h1' : (cQ N Y : ℚ) + 1 + 2 * (m - 1 : ℕ) ≤ ((m - 1) * (s + d) : ℕ) := by
+      exact_mod_cast (by rw [mul_comm (m - 1) (s + d)]; exact h1 : cQ N Y + 1 + 2 * (m - 1) ≤ (m - 1) * (s + d))
     have h2 : 2 * cQ N Y + TT N Z Y ≤ 2 * ((m - 1) * (s + d)) := by interval_cases m <;> omega
     have h2' : 2 * (cQ N Y : ℚ) + TT N Z Y ≤ 2 * ((m - 1) * (s + d) : ℕ) := by exact_mod_cast h2
     rw [← hm]
@@ -286,7 +286,7 @@ lemma cT_le {Y : N.P} (hs : ¬ Spc N Z Y) (B : Finset N.P) : cT N B Y ≤ tw N Z
   rw [ite_eq_left ⟨h, x, hx, hx', fun hz => hs ⟨x, hz, hx'⟩⟩]
 
 omit h7 h20 in
-lemma dg_pos {x : V} (h7 : 6 ≤ m) (hx : x ∉ Z) : m - 1 ≤ dg τ x ∧ dg τ x ≤ 2 * (m - 1) := by
+lemma dg_pos {x : V} (h7 : 5 ≤ m) (hx : x ∉ Z) : m - 1 ≤ dg τ x ∧ dg τ x ≤ 2 * (m - 1) := by
   rcases H.w12 x with h | h
   · rcases H.deg1 x hx h with h | h <;> omega
   · rw [H.deg2 x hx h]; omega
@@ -302,7 +302,7 @@ lemma one_bag {Y : N.P} (hs : ¬ Spc N Z Y) (h1 : sz N Y = 1) : ∃ x, x ∉ Z �
 /-- **What the parts pay in total.** -/
 lemma part_pay (Y : N.P) : ∑ B ∈ (big N).filter (fun B => Y ∈ B), pay N Z m B Y ≤
     (m - 1) * ((sz N Y : ℚ) - 2 + rr N Y) + cL N Y - cQ N Y + (m - 1) * dl N Z Y := by
-  have hm : (6 : ℚ) ≤ m := by exact_mod_cast h7
+  have hm : (5 : ℚ) ≤ m := by exact_mod_cast h7
   have hm1 : ((m - 1 : ℕ) : ℚ) = m - 1 := by rw [Nat.cast_sub (by omega)]; simp
   have hsz := sz_split N (Z := Z) Y
   have hpos := sz_pos N Y

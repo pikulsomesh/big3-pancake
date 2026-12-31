@@ -26,8 +26,138 @@ lemma cr_rest {A : Finset V} (hA : ∀ x ∈ A, x ∉ Z) : cr τ Z (rest Z A) = 
   · rintro ⟨⟨x, hx, h1⟩, y, hy, h3, h4⟩
     exact ⟨⟨y, hy, h3, h4⟩, x, hx, fun h => h.1 h1, hA x h1⟩
 
+/-- **The last step for `|bc| = 5`.** `R` is the set of all bags that are neither special nor in `A`, `Q` two of them. The triples
+at the other bags of `R` have at most two bags in `A` together. Then `R` has at least 11 points. -/
+lemma last_five {N₀ : ℕ} (H : SysM τ w Z 5 v N₀) {A R Q : Finset V} {S : Finset T} (hR : ∀ x, x ∈ R ↔ x ∉ A ∧ x ∉ Z) (hAZ : ∀ x ∈ A, x ∉ Z)
+    (hQ : Q ⊆ R) (hQ2 : Q.card = 2) (hS : S.card = 4) (hSu : ∀ t ∈ S, ∃ z ∈ τ t, z ∈ Z)
+    (hS1 : ∀ x, x ∉ Z → (S.filter fun t => x ∈ τ t).card ≤ 1)
+    (hc : ∑ t, (if t ∈ S ∨ ∃ x ∈ τ t, x ∈ R \ Q then (A.filter fun x => x ∈ τ t).card else 0) ≤ 2) : 11 ≤ ww w R := by
+  by_contra hw
+  have hRZ : ∀ x ∈ R, x ∉ Z := fun x hx => ((hR x).1 hx).2
+  -- the bags of a triple
+  have tri3 : ∀ t, (A.filter fun x => x ∈ τ t).card + (R.filter fun x => x ∈ τ t).card + zt τ Z t = 3 := by
+    intro t
+    have e1 : zt τ Z t = ((τ t).filter fun x => x ∈ Z).card := by
+      unfold zt; split_ifs with h
+      · obtain ⟨z, h1, h2⟩ := h
+        symm; refine card_eq_one.2 ⟨z, ?_⟩
+        ext y; simp only [mem_filter, mem_singleton]
+        exact ⟨fun h => H.Z1 t y h.1 z h1 h.2 h2, fun h => h ▸ ⟨h1, h2⟩⟩
+      · symm; rw [card_eq_zero, filter_eq_empty_iff]; exact fun x hx hz => h ⟨x, hx, hz⟩
+    have e2 : (A.filter fun x => x ∈ τ t) = ((τ t).filter fun x => x ∉ Z).filter fun x => x ∈ A := by
+      ext x; simp only [mem_filter]; exact ⟨fun h => ⟨⟨h.2, hAZ x h.1⟩, h.1⟩, fun h => ⟨h.2, h.1.1⟩⟩
+    have e3 : (R.filter fun x => x ∈ τ t) = ((τ t).filter fun x => x ∉ Z).filter fun x => ¬ x ∈ A := by
+      ext x; simp only [mem_filter, hR]; tauto
+    rw [e1, e2, e3, card_filter_add_card_filter_not, add_comm, card_filter_add_card_filter_not, H.card3]
+  set W := R \ Q with hW
+  have hWR : W ⊆ R := sdiff_subset
+  have cW : W.card + 2 = R.card := by rw [hW, ← hQ2]; exact card_sdiff_add_card_eq_card hQ
+  have w1 : ∀ x, 1 ≤ w x := fun x => by rcases H.w12 x with h | h <;> omega
+  have hcard : R.card ≤ ww w R := by rw [card_eq_sum_ones]; exact sum_le_sum fun x _ => w1 x
+  -- at least four bags
+  have h4 : 6 ≤ R.card := by
+    have a1 : ∑ t ∈ S, (R.filter fun x => x ∈ τ t).card ≤ R.card := by
+      simp only [card_filter]
+      rw [sum_comm]
+      refine (sum_le_card_nsmul _ _ 1 fun x hx => ?_).trans (by simp)
+      rw [← card_filter]; exact hS1 x (hRZ x hx)
+    have a2 : ∑ t ∈ S, (A.filter fun x => x ∈ τ t).card ≤ 2 := by
+      refine le_trans ?_ hc
+      refine le_trans (sum_le_sum fun t ht => ?_) (sum_le_sum_of_subset (subset_univ S))
+      rw [ite_eq_left (Or.inl ht)]
+    have a3 : ∑ t ∈ S, 2 ≤ ∑ t ∈ S, ((A.filter fun x => x ∈ τ t).card + (R.filter fun x => x ∈ τ t).card) := by
+      refine sum_le_sum fun t ht => ?_
+      have := tri3 t
+      rw [zt, ite_eq_left (hSu t ht)] at this; omega
+    rw [sum_const, hS, smul_eq_mul, sum_add_distrib] at a3
+    omega
+  -- the neighbours of one bag
+  have h5 : ∀ x ∈ W, 2 * dg τ x ≤ 2 + (R.card - 1) + cz τ Z x := by
+    intro x hx
+    have hxR := hWR hx
+    have a1 : ∑ t, (if x ∈ τ t then (A.filter fun x => x ∈ τ t).card else 0) ≤ 2 := by
+      refine le_trans (sum_le_sum fun t _ => ?_) hc
+      split_ifs with h1 h2 h2
+      · exact le_rfl
+      · exact absurd (Or.inr ⟨x, h1, hx⟩) h2
+      · exact Nat.zero_le _
+      · exact le_rfl
+    have a2 : ∑ t, (if x ∈ τ t then ((R.erase x).filter fun y => y ∈ τ t).card else 0) ≤ R.card - 1 := by
+      have : ∑ t, (if x ∈ τ t then ((R.erase x).filter fun y => y ∈ τ t).card else 0) =
+          ∑ y ∈ R.erase x, (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card := by
+        simp only [card_filter]
+        rw [sum_comm]
+        refine sum_congr rfl fun t _ => ?_
+        by_cases h : x ∈ τ t <;> simp [h]
+      rw [this, ← card_erase_of_mem hxR, card_eq_sum_ones]
+      exact sum_le_sum fun y hy => H.cod x y (hRZ x hxR) (hRZ y (mem_of_mem_erase hy)) (ne_of_mem_erase hy).symm
+    have a3 : cz τ Z x = ∑ t, if x ∈ τ t then zt τ Z t else 0 := by
+      rw [cz, card_filter]; refine sum_congr rfl fun t _ => ?_
+      unfold zt; by_cases h1 : x ∈ τ t <;> simp [h1]
+    have a4 : 2 * dg τ x ≤ ∑ t, ((if x ∈ τ t then (A.filter fun x => x ∈ τ t).card else 0) +
+        (if x ∈ τ t then ((R.erase x).filter fun y => y ∈ τ t).card else 0) + if x ∈ τ t then zt τ Z t else 0) := by
+      rw [dg, card_filter, mul_sum]
+      refine sum_le_sum fun t _ => ?_
+      by_cases h : x ∈ τ t
+      · simp only [h, ite_true]
+        have b1 : ((R.erase x).filter fun y => y ∈ τ t).card + 1 = (R.filter fun y => y ∈ τ t).card := by
+          rw [filter_erase]; exact card_erase_add_one (mem_filter.2 ⟨hxR, h⟩)
+        have := tri3 t; omega
+      · simp [h]
+    rw [sum_add_distrib, sum_add_distrib, ← a3] at a4
+    omega
+  have h6 : ∀ x ∈ W, w x = 1 ∧ 7 ≤ R.card ∧ 16 + cz τ Z x ≤ 4 * dg τ x := by
+    intro x hx
+    have a1 := h5 x hx
+    have hz := hRZ x (hWR hx)
+    have a2 := H.cz2 x hz
+    rcases H.w12 x with h | h
+    · refine ⟨h, ?_⟩
+      rcases H.deg1 x hz h with h' | h'
+      · omega
+      · have := H.bad2 x hz h h'; omega
+    · have := H.deg2 x hz h; omega
+  obtain ⟨x₀, hx₀⟩ := card_pos.1 (show 0 < W.card by omega)
+  have h7 := (h6 x₀ hx₀).2.1
+  -- the number of triples inside
+  have h8 : 16 * W.card ≤ 6 * xx τ R + 8 := by
+    have a1 : 16 * W.card + ∑ x ∈ W, cz τ Z x ≤ 4 * ∑ x ∈ W, dg τ x := by
+      rw [mul_comm, ← smul_eq_mul, ← sum_const, ← sum_add_distrib, mul_sum]
+      exact sum_le_sum fun x hx => (h6 x hx).2.2
+    have a2 : ∑ x ∈ W, dg τ x = ∑ t, (W.filter fun x => x ∈ τ t).card := sum_dg' W
+    have a3 : ∑ x ∈ W, cz τ Z x = ∑ t, (W.filter fun x => x ∈ τ t).card * zt τ Z t := by
+      have : ∀ x, cz τ Z x = ∑ t, if x ∈ τ t then zt τ Z t else 0 := fun x => by
+        rw [cz, card_filter]; refine sum_congr rfl fun t _ => ?_
+        unfold zt; by_cases h1 : x ∈ τ t <;> simp [h1]
+      simp only [this]; rw [swap]; simp only [sum_const, smul_eq_mul]
+    have a4 : ∑ t, 4 * (W.filter fun x => x ∈ τ t).card ≤ ∑ t, (6 * ((R.filter fun x => x ∈ τ t).card - 1) +
+        4 * (if t ∈ S ∨ ∃ x ∈ τ t, x ∈ W then (A.filter fun x => x ∈ τ t).card else 0) +
+          (W.filter fun x => x ∈ τ t).card * zt τ Z t) := by
+      refine sum_le_sum fun t _ => ?_
+      have b1 := tri3 t
+      have b2 : (W.filter fun x => x ∈ τ t).card ≤ (R.filter fun x => x ∈ τ t).card := card_le_card (filter_subset_filter _ hWR)
+      have b3 : zt τ Z t ≤ 1 := by unfold zt; split_ifs <;> omega
+      rcases Nat.eq_zero_or_pos (W.filter fun x => x ∈ τ t).card with h | h
+      · rw [h]; exact Nat.zero_le _
+      obtain ⟨x, hx⟩ := card_pos.1 h
+      rw [ite_eq_left (Or.inr ⟨x, (mem_filter.1 hx).2, (mem_filter.1 hx).1⟩)]
+      rcases (by omega : zt τ Z t = 0 ∨ zt τ Z t = 1) with h' | h' <;> rw [h'] at b1 ⊢ <;> omega
+    rw [sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, ← mul_sum, ← a3, ← a2] at a4
+    change _ ≤ 6 * xx τ R + _ + _ at a4
+    omega
+  have h9 := H.dens R hRZ
+  have h10 : ww w R ≤ W.card + 4 := by
+    have a1 : ww w W + ww w Q = ww w R := sum_sdiff hQ
+    have a2 : ww w W = W.card := by rw [ww, card_eq_sum_ones]; exact sum_congr rfl fun x hx => (h6 x hx).1
+    have a3 : ww w Q ≤ 4 := (sum_le_card_nsmul _ _ 2 fun x _ => by rcases H.w12 x with h | h <;> omega).trans (by rw [hQ2]; norm_num)
+    omega
+  have h11 : Xs 5 (ww w R) ≤ (5 * ww w R - 10) / 3 := by
+    have hb : bn 5 = 40 := rfl
+    unfold Xs; rw [ite_eq_left ⟨by omega, by omega, by omega⟩]; exact min_le_right _ _
+  omega
+
 section
-variable (H : SysM τ w Z m v (Nm m)) (N : Normal τ) (h7 : 6 ≤ m) (h20 : m ≤ 20)
+variable (H : SysM τ w Z m v (Nm m)) (N : Normal τ) (h7 : 5 ≤ m) (h20 : m ≤ 20)
 include H h7 h20
 
 /-- **(4)** -/
@@ -142,14 +272,14 @@ theorem no_normal : False := by
     by_contra h
     have h3 := H.key R hRZ (not_le.1 h) (by omega)
     omega
-  have hN36 : Nm m ≤ 36 := by unfold Nm; split_ifs <;> omega
+  have hN36 : Nm m ≤ 40 := by unfold Nm bn; split_ifs <;> omega
   have hcrge := cr_ge H h7 hRZ
   rw [hcrR] at hcrge
   have hP4 : 1 ≤ ww w R → 1 ≤ 4 * cr τ Z A ∧ (3 ≤ ww w R → 8 * (m - 1) + 1 ≤ 4 * cr τ Z A) ∧
-      (2 * (m - 1) - 2 ≤ ww w R → 16 * (m - 1) + 9 ≤ 4 * cr τ Z A) := fun h1 => by
+      (2 * (m - 1) - 2 ≤ ww w R → (m ≤ 5 → 11 ≤ ww w R) → 16 * (m - 1) + 9 ≤ 4 * cr τ Z A) := fun h1 => by
     obtain ⟨p1, p2, p3⟩ := P4 m (mem_range.2 (by omega)) (ww w R) (mem_range.2 (by omega)) h7 hRn h1
     rw [← hcrR]
-    exact ⟨cr_fge H h7 hRZ p1, fun h => cr_fge H h7 hRZ (p2 h), fun h => cr_fge H h7 hRZ (p3 h)⟩
+    exact ⟨cr_fge H h7 hRZ p1, fun h => cr_fge H h7 hRZ (p2 h), fun h h' => cr_fge H h7 hRZ (p3 h h')⟩
   have hcard : R.card ≤ ww w R := by
     rw [card_eq_sum_ones]; exact sum_le_sum fun x _ => by rcases H.w12 x with h | h <;> omega
   -- a triple with a special bag
@@ -299,7 +429,31 @@ theorem no_normal : False := by
         exact h2.1 ⟨u₀, hu, this⟩
       have h4 : 2 * (m - 1) = ∑ t ∈ S, (A.filter fun x => x ∈ τ t).card + ∑ t ∈ S, (R.filter fun x => x ∈ τ t).card := by
         rw [← sum_add_distrib, sum_congr rfl fun t ht => two t u₀ (hSu t ht) hu, sum_const, hS, smul_eq_mul]; ring
-      have h5 := (hP4 (by omega)).2.2 (by omega)
+      have h11 : m ≤ 5 → 11 ≤ ww w R := fun h5 => by
+        obtain rfl : m = 5 := by omega
+        have hYs : ¬ ∃ z ∈ Z, N.π z = Y := h2.1
+        refine last_five H (A := A) (R := R) (Q := Fw N Z Y) (S := S) (fun x => by simp [hR, rest]) hAZ (fun x hx => ?_) ?_ hS
+          (fun t ht => ⟨u₀, hSu t ht, hu⟩) hS1 (le_trans (sum_le_sum fun t _ => ?_) (hco.symm.le.trans hco2))
+        · obtain ⟨-, x1, x2⟩ := mem_filter.1 hx
+          refine mem_filter.2 ⟨mem_univ _, fun hxA => ?_, x2⟩
+          have := ((pur_iff N).1 ((mem_AA N).1 hxA).2).2
+          rw [x1] at this; omega
+        · rw [← h2.2, sz_split N (Z := Z), Fz_empty N h2.1, card_empty, add_zero]
+        · split_ifs with h1 h3 h3
+          · exfalso
+            rcases h1 with h1 | ⟨x, hx, hx'⟩
+            · have := spJ t h3 u₀ (hSu t h1) hu
+              rw [hY, mem_singleton] at this
+              exact h2.1 ⟨u₀, hu, this⟩
+            · obtain ⟨x1, x2⟩ := mem_sdiff.1 hx'
+              have x3 := h3.2 (mem_image_of_mem N.π hx)
+              have x4 : N.π x ∈ JJ N Z B := mem_filter.2 ⟨x3, fun hp => hRA x x1 ((mem_AA N).2 ⟨x3, hp⟩)⟩
+              rw [hY, mem_singleton] at x4
+              exact x2 (mem_filter.2 ⟨mem_univ _, x4, hRZ x x1⟩)
+          · exact le_rfl
+          · exact Nat.zero_le _
+          · exact Nat.zero_le _
+      have h5 := (hP4 (by omega)).2.2 (by omega) h11
       have h6 := tw_le N Z hB Y
       omega
     · obtain ⟨s, s1, s0, -, -, -, s2⟩ := pay_large N H h7 h20 hB h2
