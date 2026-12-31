@@ -98,7 +98,7 @@ So if both sides are bad, and no finite case holds, J1, J2 or J3 holds. In J1, J
 
 **Lemma 2′.** *On a usable side, with Z as in Lemma 1′ and U connected, at least m triples meet both B and U∖B for every B with ∅ ≠ B ≠ U.*
 
-*Proof.* This is case (b) of Lemma 2 of ORDER5.md, with K = U and other numbers. The relations of T3 and T4 that hold are open, and every two of them form an open pair of TT. So they are contained in one of the maximal sets with this property: 35 sets for 57 (up to five relations), 13 sets for 75 (up to three). A larger set of relations can only make b(2) smaller and the losses larger, so it is enough to treat the maximal sets.
+*Proof.* This is case (b) of Lemma 2 of ORDER5.md, with K = U and other numbers. The relations of T3 and T4 that hold are open, and every two of them form an open pair of TT. So they are contained in one of the maximal sets with this property: 35 sets for 57 (up to five relations), 13 sets for 75 (up to three). It is enough to treat the maximal sets. (A larger set does not always make the losses larger. The review in `lovasz/order59/review/REVIEW.md` computed a bound that holds for all subsets; it is positive here, least value 10, so the result stands.)
 
 For each of them, and for the empty set, `step3.py` finds the coincidences among the 1 + 2m + 4m(m − 1) paths with at most two steps, in two ways that agree: by matrices modulo a large prime (can only give too many), and by rewriting closed words (can only give too few). By rewriting, the closed words fall into exactly 182 + 1461 classes for 57 and 60 + 314 for 75, the lists T3 and T4.
 

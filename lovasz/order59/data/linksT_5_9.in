@@ -1,0 +1,12 @@
+1|abcbcbacacabcbca|bcbacacacabcbc|abcbcbcbabcbcbcbabcbcbcbabcbcbcb|y13|x2|{'t': -12, 'abcbcbacacabcbca': -3}|abcbcbcbcbcbcba|bca
+1|abcbcbacacabcbca|bcbacacacabcbc|abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb|y13|x2|{'t': -12, 'abcbcbacacabcbca': -3}|abcbcbcbcbcbcba|bca
+2|bcbacacacabcbc|abcbcbacacabcbca|abcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcbabcbcbcbcbcb|x5|x2|{'t': -12, 'bcbacacacabcbc': -1}|bcbcba|bca
+1|abcbcbacacabcbca|bcbacacacabcbc|abcbcbabcbcbabcbcbabcbcb|y13|x2|{'t': -12, 'abcbcbacacabcbca': -3}|abcbcbcbcbcbcba|bca
+2|bcbacacacabcbc|abcbcbacacabcbca|abcbcbabcbcbabcbcbabcbcb|x5|x2|{'t': -12, 'bcbacacacabcbc': -1}|bcbcba|bca
+2|bcbacacacabcbc|abcbcbacacabcbca|abcbcbcbabcbcbcbabcbcbcbabcbcbcb|y2|x5|{'t': 1, 'bcbacacacabcbc': 1}|abcabcbcbcabcbcbcbcbabcbcbcbcba|bcbcbabcbcbcbcbabcbcbabcbcbcbcba
+1|abcbcbacacabcbca|bcbacacacabcbc|abcbcbcabcbcbcbabcbcbcabcbcbcb|x5|y12|{'t': -5, 'abcbcbacacabcbca': 1}|bcbcbabcabcbcbcbcbcbcbcba|abcbcbcbcbcbcabcba
+2|bcbacacacabcbc|abcbcbacacabcbca|abcbcbcabcbcbcbabcbcbcabcbcbcb|y3|x5|{'t': 1, 'bcbacacacabcbc': 1}|abcbabcbcbcbcbabcbcbcbcba|bcbcbabcbcbcbabcbcba
+1|abcbcbcbcacbcbcbca|abcbcacbca|abcbcbabcbcbabcbcbabcbcb|x6|y9|{'t': -1}|bcbcbcabcbcbcbcbcbcbcbcbabcbcbcbca|abcbcbcbcbabcbcbcbcbcbcbcbcba
+1|abcbcbcbcacbcbcbca|abcbcacbca|abcbcbabcbcbabcbcbabcbcb|x11|y17|{}|bcbcbcbcbcbabcbcbcbcbcabcbcbcbcbcbcbcbcba|abcbcbcbcbcbcbcbcbabcbcbcbca
+1|abcbcbcbcacbcbcbca|abcbcacbca|abcbcbcbabcbcbcbabcbcbcbabcbcbcb|x6|y9|{'t': -1}|bcbcbcabcbcbcbcbcbcbcbcbabcbcbcbca|abcbcbcbcbabcbcbcbcbcbcbcbcba
+1|abcbcbcbcacbcbcbca|abcbcacbca|abcbcbcbabcbcbcbabcbcbcbabcbcbcb|x14|y15|{}|bcbcbcbcbcbcbcabcbcbcbcbcbcbcbcbabcbcbcbcbcbcbcba|abcbcbcbcbcbcbcbabcbcbcbcbcbcbcbcba
