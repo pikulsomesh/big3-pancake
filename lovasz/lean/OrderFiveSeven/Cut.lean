@@ -360,9 +360,9 @@ theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
     replace l2 := l2.trans (sub_le_iff_le_add.2 hmain)
     clear hmain hsum
     rw [if_pos rfl] at h22 hz'
-    generalize C.card = n at l1 l2 h2 h22 he' hlone'
-    push_cast at he' hlone' hz' l1 l2
-    clear * - l1 l2 h2 h22 he' hlone' hz'
+    generalize C.card = n at l1 l2 h2 h22 he' hlone' hsmall'
+    push_cast at he' hlone' hz' hsmall' l1 l2
+    clear * - l1 l2 h2 h22 he' hlone' hz' hsmall'
     interval_cases n <;> norm_num at * <;> linarith
   · have l1 := sum_le_sum fun p (_ : p ∈ C) => (line5 (d0 p) (k2 p) (k1' p)).1
     have l2 := sum_le_sum fun p (_ : p ∈ C) => (line5 (d0 p) (k2 p) (k1' p)).2
@@ -373,9 +373,9 @@ theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
     replace l2 := l2.trans (sub_le_iff_le_add.2 hmain)
     clear hmain hsum
     rw [if_neg (by norm_num)] at h22 hz'
-    generalize C.card = n at l1 l2 h2 h22 he' hlone'
-    push_cast at he' hlone' hz' l1 l2
-    clear * - l1 l2 h2 h22 he' hlone' hz'
+    generalize C.card = n at l1 l2 h2 h22 he' hlone' hsmall'
+    push_cast at he' hlone' hz' hsmall' l1 l2
+    clear * - l1 l2 h2 h22 he' hlone' hz' hsmall'
     interval_cases n <;> norm_num at * <;> linarith
 
 /-- the number of points at distance at most 2 -/
