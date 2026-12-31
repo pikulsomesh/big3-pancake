@@ -1,4 +1,5 @@
 import OrderFiveSeven.SixPoints
+import OrderFiveSeven.Checked.Short77
 
 /-! A forest for the six points of `(abacac)² = 1` in a finite group, from a table for the cosets of `⟨b, c⟩`. -/
 
@@ -8,6 +9,7 @@ universe u
 
 open HardCase OrderSix PathTheorem Finset
 open OrderFive (Data ac ac_mul ac_one)
+
 
 /-- the rows of the points of a triple -/
 noncomputable def triR (A : Data) (w : List ℕ) : ℕ × ℕ × ℕ := (A.follow w 0, A.follow (0 :: w) 0, A.follow (0 :: 1 :: w) 0)
@@ -32,9 +34,59 @@ structure FinC (A : Data) (R S reps : List (List ℕ)) : Prop where
   grow : growF A S (zrows A) = true
   orb : bits (0 :: orbR A reps) + 1 = 2 ^ A.N
 
+/-- no entry occurs twice -/
+def nodupB : List ℕ → Bool
+  | [] => true
+  | x :: L => !L.any (Nat.beq x) && nodupB L
+/-- the simple checks together -/
+noncomputable def finB (A : Data) (S reps : List (List ℕ)) : Bool :=
+  (((S ++ reps).all fun w => w.all fun g => Nat.blt g 3) && (Nat.blt 0 A.N && Nat.beq (2 * S.length + 6) A.N)) &&
+    ((nodupB (zrows A) && growF A S (zrows A)) && Nat.beq (Nat.succ (bits (0 :: orbR A reps))) (Nat.pow 2 A.N))
+/-- the words that are 1 if a word of `reps` is in `⟨b, c⟩` -/
+def repL (reps : List (List ℕ)) : List (List ℕ) := reps.flatMap fun w => ((List.range 14).map fun y => w ++ (dw y).reverse).filter evenL
+/-- each of the words implies `b = c` -/
+noncomputable def bcL (R : List (List ℕ)) : List (List ℕ) → List ED → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | w :: ws, C :: cs => C.ok 7 7 (R ++ [w]) [1, 2] && bcL R ws cs
+
+/-- the relations of `Checked/Short77.lean` that are impossible if `(abacac)² = 1` -/
+def exX : List (List (List ℕ)) :=
+  (extra77.filter fun n => !List.any [8774, 10888, 9898, 13402] (Nat.beq n)).map (fun n => [cyc (dig n)]) ++
+  (extraP77.filter fun p => !List.any [(22359, 40349), (15163, 40349), (1365, 26214), (17476, 11308)] fun q => Nat.beq p.1 q.1 && Nat.beq p.2 q.2).map
+    fun p => [cyc (dig p.1), cyc (dig p.2)]
+/-- `a d a d' = 1` for `d, d' ≠ 1` in `⟨b, c⟩` -/
+def ovW (x y : ℕ) : List ℕ := 0 :: (dw x ++ 0 :: dw y)
+def ovL : List (List ℕ) := (((List.range 14).flatMap fun x => (List.range 14).map fun y => (x, y)).filter fun p =>
+  (Nat.blt 0 p.1 && Nat.blt 0 p.2) && (Nat.beq (Nat.mod (Nat.add p.1 p.2) 2) 0 && !(Nat.beq p.1 5 && Nat.beq p.2 5))).map fun p => ovW p.1 p.2
+
 lemma mem_any {L : List ℕ} {x : ℕ} : L.any (Nat.beq x) = true ↔ x ∈ L := by
   rw [List.any_eq_true]
   exact ⟨fun ⟨y, hy, h⟩ => by rw [Nat.eq_of_beq_eq_true h]; exact hy, fun h => ⟨x, h, Nat.beq_refl x⟩⟩
+
+lemma nodupB_spec {L : List ℕ} (h : nodupB L = true) : L.Nodup := by
+  induction L with
+  | nil => simp
+  | cons x L ih =>
+    rw [nodupB, Bool.and_eq_true, Bool.not_eq_true', ← Bool.not_eq_true, mem_any] at h
+    exact List.nodup_cons.2 ⟨h.1, ih h.2⟩
+
+lemma finC {A : Data} {R S reps : List (List ℕ)} (h : A.Ok (base 7 7 ++ R) [[1], [2]]) (h' : finB A S reps = true) : FinC A R S reps := by
+  simp only [finB, Bool.and_eq_true, List.all_eq_true, Nat.blt_eq, Nat.beq_eq] at h'
+  obtain ⟨⟨h1, h2, h3⟩, ⟨h4, h5⟩, h6⟩ := h'
+  exact ⟨h, h1, h2, h3, nodupB_spec h4, h5, h6⟩
+
+lemma bcL_spec {R : List (List ℕ)} {ws : List (List ℕ)} {cs : List ED} (h : bcL R ws cs = true) {w : List ℕ} (hw : w ∈ ws) :
+    ∃ C : ED, C.ok 7 7 (R ++ [w]) [1, 2] = true := by
+  induction ws generalizing cs with
+  | nil => simp at hw
+  | cons v ws ih =>
+    cases cs with
+    | nil => simp [bcL] at h
+    | cons C cs =>
+      rw [bcL, Bool.and_eq_true] at h
+      rcases List.mem_cons.1 hw with rfl | hw
+      exacts [⟨C, h.1⟩, ih h.2 hw]
 
 lemma full_bits {L : List ℕ} {N : ℕ} (h : bits L + 1 = 2 ^ N) {x : ℕ} (hx : x < N) : x ∈ L := by
   rw [← testBit_bits, show bits L = 2 ^ N - 1 by omega, Nat.testBit_two_pow_sub_one]; simpa using hx
@@ -234,6 +286,18 @@ theorem fin_forest [Fintype G] (F : FinC A R S reps) (I : TheoremD.Invs a b c) (
     obtain ⟨y, hy, rfl⟩ := surj q
     exact Q.trans (hall x hx) (Q.symm (hall y hy))
   · rw [List.toFinset_card_of_nodup nd, List.length_map, hN, F.len]
+
+/-- a word of `reps` in `⟨b, c⟩` gives a word of `repL` that is 1 -/
+lemma rep_word (I : TheoremD.Invs a b c) {χ : G →* ℤˣ} (X : Odd3 χ a b c) (hm : orderOf (b * c) = 7) (hlt : ∀ w ∈ reps, ∀ g ∈ w, g < 3)
+    {w : List ℕ} (hw : w ∈ reps) (h : ev a b c w ∈ 𝔻) : ∃ v ∈ repL reps, ev a b c v = 1 := by
+  obtain ⟨y, hy, e⟩ := exists_dw I (by rw [hm]; norm_num) h
+  rw [hm] at hy
+  have e1 : ev a b c (w ++ (dw y).reverse) = 1 := by rw [ev_append, OrderFive.ev_rev I, e, mul_inv_cancel]
+  refine ⟨_, List.mem_flatMap.2 ⟨w, hw, List.mem_filter.2 ⟨List.mem_map.2 ⟨y, List.mem_range.2 hy, rfl⟩, even_of_one X ?_ e1⟩⟩, e1⟩
+  intro g hg
+  rcases List.mem_append.1 hg with hg | hg
+  exacts [hlt w hw g hg, dw_lt3 y hy g (List.mem_reverse.1 hg)]
+
 end
 
 end OrderFiveSeven

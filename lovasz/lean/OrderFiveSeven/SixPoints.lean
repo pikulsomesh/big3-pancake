@@ -134,6 +134,22 @@ lemma two_T (H : Pts a b c 𝔻) {g : G} (hg : g ∈ twoZ (tri a b 𝔻) (sixPts
   rcases hp with rfl | rfl | rfl <;> rcases hq with rfl | rfl | rfl
   exacts [(hpq rfl).elim, c1 hpZ hqZ, c2 hpZ hqZ, c1 hqZ hpZ, (hpq rfl).elim, c3 hpZ hqZ, c2 hqZ hpZ, c3 hqZ hpZ, (hpq rfl).elim]
 
+/-- at most four triples have two of the six points -/
+lemma two_card (H : Pts a b c 𝔻) : (twoZ (tri a b 𝔻) (sixPts a b c)).card ≤ 24 := by
+  have I := O.I
+  have hcT : Nat.card 𝕋 = 6 := by
+    have := PathTheorem.card_dihedral (a := c) (b := a) (c := b) ⟨I.c2, I.a2, I.b2, I.c1, I.a1, I.b1, I.ac.symm, I.bc.symm, I.ab⟩
+    rw [this, orderOf_eq_prime O.h3 fun h => I.ab (mul_eq_one_iff_eq_inv.1 h |>.trans (inv_eq_of_mul_eq_one_left I.b2))]
+  have h1 : twoZ (tri a b 𝔻) (sixPts a b c) ⊆ (({0, 2, 3, 5} : Finset ℕ) ×ˢ (univ.filter fun y : G => y ∈ 𝕋)).image fun x => ev a b c (sixPt x.1) * x.2 := by
+    intro g hg
+    obtain ⟨e, he, h⟩ := two_T O X hw C H hg
+    refine mem_image.2 ⟨(e, (ev a b c (sixPt e))⁻¹ * g), mem_product.2 ⟨?_, mem_filter.2 ⟨mem_univ _, h⟩⟩, mul_inv_cancel_left _ _⟩
+    rcases he with rfl | rfl | rfl | rfl <;> simp
+  refine (card_le_card h1).trans (card_image_le.trans ?_)
+  rw [card_product, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
+  change 4 * Nat.card 𝕋 ≤ 24
+  rw [hcT]
+
 /-- **The six points.** -/
 theorem six_points (H : Pts a b c 𝔻) : SixZ a b 𝔻 (sixPts a b c) (ev a b c (sixPt 6) : G) (ev a b c (sixPt 7) : G) := by
   have I := O.I
