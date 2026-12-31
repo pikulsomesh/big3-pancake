@@ -25,6 +25,19 @@ def Reason.Mem : Reason → Prop
   | .one n => n ∈ extra77
   | .two p => p ∈ extraP77
 
+/-- the word `x v x v` for `v = (babcbc)²` -/
+def invTwo (x : ℕ) : List ℕ := x :: ([1, 0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 2] ++ x :: [1, 0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 2])
+/-- certificates that `a`, `b`, `c` invert `(babcbc)²`, and that `a` and `b` can be exchanged -/
+structure TwoOk (r : Reason) : Prop where
+  xa : ∃ C : ED, C.ok 7 7 r.rels (invTwo 0) = true
+  xb : ∃ C : ED, C.ok 7 7 r.rels (invTwo 1) = true
+  xc : ∃ C : ED, C.ok 7 7 r.rels (invTwo 2) = true
+  u : ∃ cs, runL 7 7 r.rels ((listU 7).map fun w => [w]) cs = true
+/-- the second family -/
+def famTwo : List Reason := [.one 1193, .two (9509, 17733), .two (9509, 13685), .two (9509, 22102), .two (9509, 23389), .two (9509, 18077),
+  .two (17733, 13685), .two (17733, 22102), .two (17733, 23389), .two (17733, 18077), .two (13685, 22102), .two (13685, 23389),
+  .two (13685, 18077), .two (22102, 23389), .two (22102, 18077), .two (23389, 18077)]
+
 variable {G : Type u} [Group G] {a b c : G}
 
 /-- all relations of a reason hold -/

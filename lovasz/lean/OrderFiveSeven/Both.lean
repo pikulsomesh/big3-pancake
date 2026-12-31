@@ -55,14 +55,9 @@ def HoldsL (P : List (List ℕ)) (a b c : G) (js : List ℕ) : Prop := ∀ j ∈
 lemma swap_invs' (I : TheoremD.Invs a b c) : TheoremD.Invs b a c :=
   ⟨I.b2, I.a2, I.c2, I.b1, I.a1, I.c1, I.ab.symm, I.bc, I.ac⟩
 
-/-- If a bad word is a power of `abac`, then `a` and `b` can be exchanged. -/
-theorem swap (O : OkS a b c l m) {χ : G →* ℤˣ} (X : Odd3 χ a b c) {P : List (List ℕ)} {js : List ℕ} (h : HoldsL P a b c js)
-    (hc : ∃ cs, runL l m ((wordsOf P js).flatMap invRel) ((listU l).map fun w => [w]) cs = true) : OkS b a c m l := by
-  have hR : ∀ v ∈ (wordsOf P js).flatMap invRel, ev a b c v = 1 := by
-    intro v hv
-    obtain ⟨w, hw, hv⟩ := List.mem_flatMap.1 hv
-    obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hw
-    exact invRel_spec O.I (h j hj).choose_spec v hv
+/-- If the relations `R` hold, and none of the words of `listU` can hold with them, then `a` and `b` can be exchanged. -/
+theorem swap_of (O : OkS a b c l m) {χ : G →* ℤˣ} (X : Odd3 χ a b c) {R : List (List ℕ)} (hR : ∀ v ∈ R, ev a b c v = 1)
+    (hc : ∃ cs, runL l m R ((listU l).map fun w => [w]) cs = true) : OkS b a c m l := by
   have I' := swap_invs' O.I
   have h3 : (b * a) ^ 3 = 1 := by
     have : (b * a) ^ 3 = ((a * b) ^ 3)⁻¹ := by
@@ -110,6 +105,16 @@ theorem swap (O : OkS a b c l m) {χ : G →* ℤˣ} (X : Odd3 χ a b c) {P : Li
   rcases Nat.le_total i j with h | h
   · exact key i j i0 h hj hp hrel
   · exact key j i j0 h hi (by omega) hrel'
+
+/-- If a bad word is a power of `abac`, then `a` and `b` can be exchanged. -/
+theorem swap (O : OkS a b c l m) {χ : G →* ℤˣ} (X : Odd3 χ a b c) {P : List (List ℕ)} {js : List ℕ} (h : HoldsL P a b c js)
+    (hc : ∃ cs, runL l m ((wordsOf P js).flatMap invRel) ((listU l).map fun w => [w]) cs = true) : OkS b a c m l := by
+  have hR : ∀ v ∈ (wordsOf P js).flatMap invRel, ev a b c v = 1 := by
+    intro v hv
+    obtain ⟨w, hw, hv⟩ := List.mem_flatMap.1 hv
+    obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hw
+    exact invRel_spec O.I (h j hj).choose_spec v hv
+  exact swap_of O X hR hc
 
 lemma turn_swap (I : TheoremD.Invs a b c) (h3 : (a * b) ^ 3 = 1) : turn b a c = turn a b c := by
   have := PathTheorem.braid_of_pow I h3
