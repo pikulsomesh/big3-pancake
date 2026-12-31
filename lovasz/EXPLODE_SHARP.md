@@ -1,6 +1,6 @@
 # Exploding one point: degree 28 is enough
 
-**Status.** Both statements in section 1 are proved in Lean with nothing assumed ([lean/ExplodeSharp](lean/ExplodeSharp)). A second AI session compared the statements with this page, re-derived sections 2 to 4 and found no gap; that was for the bounds d ≥ 52 and |bc| ≥ 26. The lower bounds 28 and 14 come from section 5, which is in Lean too and has not had a second check yet. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
+**Status.** Both statements in section 1 are proved in Lean with nothing assumed ([lean/ExplodeSharp](lean/ExplodeSharp)). A second AI session compared the statements with this page, re-derived sections 2 to 4 and found no gap. The same holds for section 5, which lowers the bounds from 52 and 26 to 28 and 14 and is in Lean too. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
 
 This file improves the constants of [EXPLODE.md](EXPLODE.md) when K has odd order. The 2-factor and its cycles are the same. Only the count that gives the tree is new.
 
@@ -79,7 +79,8 @@ The parts in S pay at least c/2, so the block receives at least c/2 + Σ(n − q
 
 **The blocks.** Call a block exceptional if the weight outside A is below 2n/3, or if all its parts have at most two vertices, the weight outside A is at most 12 and r ≤ 4. Every other block receives enough:
 
-- |O| ≥ 3 and α < 2n/3 are as in section 4 and work from n = 14 on.
+- |O| ≥ 3 is as in section 4.
+- α < 2n/3 is as in section 4, but two steps need whole numbers. For |O| = 0 and |B| even, |S|(n + 1 − α) ≥ 2n holds with |S| ≥ 4 and |S| ≥ α/2 rounded up; for n = 14 and α = 9 that is 5 · 6 = 30 ≥ 28. For |O| = 2 and |B| even, what is needed is |S|(n − 3 − α) ≥ 8, and it holds with |S| ≥ 2 and |S| ≥ α/2 rounded up; for n = 14 and α = 9 that is 5 · 2 = 10.
 - α ≥ 2n/3 and |O| = 0: c/2 ≥ 2n²/9 − n/2 ≥ 2n.
 - All parts of O have two vertices: this is the second cut. If r ≤ 4, the weight outside A is at most 4 + 4|O| ≤ 12, and the block is exceptional.
 - |O| = 1 and the part has three or more vertices: θ(c + T) ≥ θ(4n²/9 − n) = n, and θ < 1/2.
@@ -92,6 +93,6 @@ For n = 12 this count fails: the loss of the parts alone can reach 3n in the num
 
 ## 6. What is left for K = 1
 
-Let |bc| be even. The orders 4 and 6 are settled in other files, so what remains is |bc| = 8, 10 and 12. If |ac| is even as well and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1, [FACE_ALL.md](FACE_ALL.md) settles the group, directly or with a and b exchanged. If |ac| is odd, FACE_ALL.md with a and b exchanged settles |bc| ≤ |ac| under the same condition. So with both overlaps trivial, |ac| is odd and |ac| < |bc| ≤ 12.
+Let |bc| be even. The orders 4 and 6 are settled in other files, so what remains is |bc| = 8, 10 and 12. If |ac| is even as well and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1, [FACE_ALL.md](FACE_ALL.md) settles the group, directly or with a and b exchanged. If |ac| is odd, FACE_ALL.md with a and b exchanged settles |bc| ≤ |ac| under the same condition. So with both overlaps trivial, |ac| is odd and |ac| < |bc| ≤ 12. The order 3 is settled by [ORDER3_ALL.md](ORDER3_ALL.md), so |ac| ≥ 5.
 
 For |bc| odd see [CHAINS.md](CHAINS.md) and [ODD_SHARP.md](ODD_SHARP.md). The case |K| even still needs the constants of EXPLODE.md and [EVEN_CASES.md](EVEN_CASES.md).
