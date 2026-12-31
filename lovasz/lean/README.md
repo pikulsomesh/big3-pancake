@@ -560,7 +560,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## |bc| large, even or odd
 
-`AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 10³⁵⁴ |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large`). It joins `OddSharp/`, `FewOuter/`, `EvenHalf/` (`EvenHalf.hamilton_cycle_of_sq_mem`) and `EvenLast/` (`EvenLast.hamilton_cycle_of_reflection`). `MixedLow/` has the bound 3.7 · 10¹¹ for a trivial overlap. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
+`AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 7.5 · 10¹³ |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large_low`). It joins `FewOuter/`, `OddLow/` (`OddLow.hamilton_cycle_of_rotations`), `EvenHalf/` (`EvenHalf.hamilton_cycle_of_sq_mem`) and `ReflLow/` (`ReflLow.hamilton_cycle_of_reflection`). `EvenLast/` and `AllLarge/Main.lean` have the older bound 10³⁵⁴. For a trivial overlap `MixedTop/` has the bound 4,210,850 (`MixedTop.hamilton_cycle_of_free`), and `MixedLow/` an older one. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
 
 ## A face that is the set of all neighbours of a point
 

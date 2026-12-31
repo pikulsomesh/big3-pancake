@@ -159,6 +159,6 @@ All groups here are far below the bounds of the theorems. The programs are not i
 
 ## 8. What is left for |bc| even
 
-For m′ ≥ 10³⁵⁴ nothing is left, by [LARGE_DEGREE.md](LARGE_DEGREE.md). The two cases that were listed here, (ar)² a square in K₀ with few common neighbours and 2n = m′, are Theorems 3 and 2 there.
+For m′ ≥ 7.5 · 10¹³ nothing is left, by [LARGE_DEGREE.md](LARGE_DEGREE.md). The two cases that were listed here, (ar)² a square in K₀ with few common neighbours and 2n = m′, are Theorems 3 and 2 there, and Theorem 5 there has the lower bound.
 
 Below that bound, if K contains only powers of bc, nothing is left for d ≥ 168,000. If K contains a reflection r = sⁿb modulo K₀, an open case has (rb)² ∉ K₀ or m′ < 177,031, and m′ < 32·10¹² (J + 1), and 10³² min(n, m′ − n) > m′.
