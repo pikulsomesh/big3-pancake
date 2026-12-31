@@ -5,7 +5,8 @@ If aba commutes with c and the number of blocks is odd, a second list for the 8-
 if (ab)^2 only inverts (bc)^2, the same for the 16-cycle of section 6.
 "none" means that no such cycle at the block fits the matching.
 For an odd number of blocks, a last list for the ring of section 7, and whether the relations have an even
-number of letters b, c ("even bc") or the Cayley graph is bipartite."""
+number of letters b, c ("even bc") or the Cayley graph is bipartite.
+Then a list for the two parallel octagons of section 8, where they exist."""
 import sys,ast,random,networkx as nx
 from collections import Counter
 random.seed(5)
@@ -85,6 +86,30 @@ def ring(N,a,b,c,E,O,S):
         if uf[u]!=uf[v]: uf.union(u,v);T.append((u,v))
     sw=set(random.choice([O[x] for x in range(N) if (E[x],E[a[x]])==(u,v)]) for u,v in T)
     return walk(N,[(c[v],a[v] if O[v] in sw else b[v]) for v in range(N)])
+def double(N,m,a,b,c,z,E,O,S):   # section 8: two parallel octagons with the partner octagon between them on one line
+    def pw(x,i):
+        for _ in range(i): x=c[b[x]]
+        return x
+    one=[pw(0,i) for i in range(m)];pos={x:i for i,x in enumerate(one)}
+    def word(x,w):
+        for g in w: x=g[x]
+        return x
+    k=pos[z[c[b[z[0]]]]]
+    good=[s for s in range(1,m) if a[pw(a[0],s)] in pos and k*s%m==s]
+    res=[]
+    for t in range(60):
+        r=random.choice(list(S));M=near(S,r);y=random.choice([x for x in range(N) if E[a[x]]==r])
+        Q=[(q,s) for q in range(1,m) if E[a[pw(y,q)]]==M[E[y]] for s in good if k*q%m<s<q]
+        if not Q: continue
+        q,s=random.choice(Q);u=E[y]
+        uf=nx.utils.UnionFind(S.nodes);uf.union(r,u,M[u]);T=[];ed=list(S.edges);random.shuffle(ed)
+        for v,w in list(M.items())+ed:
+            if uf[v]!=uf[w]: uf.union(v,w);T.append((v,w))
+        sw=set(random.choice([O[x] for x in range(N) if (E[x],E[a[x]])==(v,w)]) for v,w in T)
+        sw|={O[y],O[pw(y,s)],O[pw(y,q)]}
+        res.append(walk(N,[(c[v],a[v] if O[v] in sw else b[v]) for v in range(N)]))
+        if len(res)==5: break
+    return res
 def sign(N,g):   # is there a homomorphism to 1, -1 with the values g = [(generator, value)]?
     col=[0]*N;col[0]=1;st=[0]
     while st:
@@ -136,4 +161,7 @@ for fn in sys.argv[1:]:
     if n%2 and 2*(K+1)%M==0: more+=['%d-cycle'%(16 if (K+1)%M else 8),[cell(N,n,a,b,c,E,O,S) for _ in range(3)]]
     if n%2: more+=['ring',[ring(N,a,b,c,E,O,S) for _ in range(5)],
         'even bc' if sign(N,[(a,1),(b,-1),(c,-1)]) else '','bipartite' if sign(N,[(a,-1),(b,-1),(c,-1)]) else '']
+    if n%2:
+        r=double(N,M,a,b,c,z,E,O,S)
+        if r: more+=['two parallel octagons',r]
     print(M,K,key,res,*more,flush=True)
