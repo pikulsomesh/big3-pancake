@@ -262,7 +262,7 @@ include hV
 /-- the count over all points of a small set -/
 theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card) (h22 : C.card ≤ if m = 7 then 36 else 22)
     (he : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C).card ≤ 4 * (m - 1) ^ 2)
-    (hz : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C ∧ ((g * b * a : G) : G ⧸ 𝔻) ∉ C).card ≤ 2 * (m - 1)) :
+    (hz : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C ∧ ((g * b * a : G) : G ⧸ 𝔻) ∉ C).card ≤ if m = 7 then 16 else 8) :
     False := by
   have p5 := O.pos
   -- the sum of the elements that leave `C`
@@ -275,7 +275,7 @@ theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
       have h := congrArg (Nat.cast (R := ℤ)) this
       rw [exits]; push_cast at h ⊢; linarith
     rw [sum_congr rfl h]; exact_mod_cast he
-  have hz' : ∑ p ∈ C, ((lone m a b c C p.out).card : ℤ) ≤ (2 * (m - 1) : ℕ) := by
+  have hz' : ∑ p ∈ C, ((lone m a b c C p.out).card : ℤ) ≤ ((if m = 7 then 16 else 8 : ℕ) : ℤ) := by
     rw [← flags O C fun g => ((g * a : G) : G ⧸ 𝔻) ∉ C ∧ ((g * b * a : G) : G ⧸ 𝔻) ∉ C] at hz
     have h : ∀ p ∈ C, (lone m a b c C p.out).card = ((range (2 * m)).filter fun x => ((p.out * D[x] * a : G) : G ⧸ 𝔻) ∉ C ∧
         ((p.out * D[x] * b * a : G) : G ⧸ 𝔻) ∉ C).card := by
@@ -359,7 +359,7 @@ theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
     replace l1 := l1.trans (sub_le_iff_le_add.2 hmain)
     replace l2 := l2.trans (sub_le_iff_le_add.2 hmain)
     clear hmain hsum
-    rw [if_pos rfl] at h22
+    rw [if_pos rfl] at h22 hz'
     generalize C.card = n at l1 l2 h2 h22 he' hlone'
     push_cast at he' hlone' hz' l1 l2
     clear * - l1 l2 h2 h22 he' hlone' hz'
@@ -372,7 +372,7 @@ theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
     replace l1 := l1.trans (sub_le_iff_le_add.2 hmain)
     replace l2 := l2.trans (sub_le_iff_le_add.2 hmain)
     clear hmain hsum
-    rw [if_neg (by norm_num)] at h22
+    rw [if_neg (by norm_num)] at h22 hz'
     generalize C.card = n at l1 l2 h2 h22 he' hlone'
     push_cast at he' hlone' hz' l1 l2
     clear * - l1 l2 h2 h22 he' hlone' hz'
@@ -437,7 +437,7 @@ theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabH a b c m T V
         nlinarith
   refine count O hT hV X H C h2 h22 (by simpa [esc] using he) ?_
   have h8 := S.lonely hZ H hC
-  omega
+  rcases O.h57 with rfl | rfl <;> norm_num <;> omega
 end
 
 end OrderFiveSeven
