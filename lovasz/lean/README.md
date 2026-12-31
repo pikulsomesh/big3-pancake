@@ -572,7 +572,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
 
-`PairLine/` proves Theorems 1 to 7 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+`PairLine/` proves Theorems 1 to 8 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
 
 ```lean
 theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -608,6 +608,8 @@ In Theorem 7, `PairLine.hamilton_sign`, it is replaced by `hn` and
     (χ : G →* ℤˣ) (χa : χ a = 1) (χb : χ b = -1) (χc : χ c = -1)
 ```
 
+In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closure ({b, c, (a * b) ^ 2} : Set G)).index = 3`.
+
 | file | content |
 |---|---|
 | `PairLine/Core.lean` | the four-group ⟨b, (ab)²⟩ and walks along a line |
@@ -623,3 +625,4 @@ In Theorem 7, `PairLine.hamilton_sign`, it is replaced by `hn` and
 | `PairLine/Loop.lean` | the extra 16-cycle |
 | `PairLine/Inv.lean` | the choice of the matching, Theorem 6 |
 | `PairLine/Ring.lean` | an odd ring of blocks, Theorem 7 |
+| `PairLine/Double.lean` | two parallel octagons, Theorem 8 (three blocks) |
