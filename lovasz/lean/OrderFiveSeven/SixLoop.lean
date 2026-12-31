@@ -13,9 +13,9 @@ open HardCase OrderSix PathTheorem
 /-- the walk `(abacac)²` -/
 def sixW : List ℕ := [0, 1, 0, 2, 0, 2, 0, 1, 0, 2, 0, 2]
 /-- the six points, and the third points of the two triples with two points -/
-def sixP : List (List ℕ) := [[], [0, 1], [0, 1, 0, 2], [0, 1, 0, 2, 0, 2], [0, 1, 0, 2, 0, 2, 0, 1],
+def sixWs : List (List ℕ) := [[], [0, 1], [0, 1, 0, 2], [0, 1, 0, 2, 0, 2], [0, 1, 0, 2, 0, 2, 0, 1],
   [0, 1, 0, 2, 0, 2, 0, 1, 0, 2], [0, 1, 0, 2, 1, 0], [0, 1, 0, 2, 0, 2, 0, 1, 0, 2, 1, 0]]
-def sixPt (i : ℕ) : List ℕ := sixP.getD i []
+def sixPt (i : ℕ) : List ℕ := sixWs.getD i []
 def evenL (w : List ℕ) : Bool := Nat.beq (Nat.mod w.length 2) 0
 def pairW (i j y : ℕ) : List ℕ := sixPt i ++ (dw y ++ (sixPt j).reverse)
 def edgeW (i j y z : ℕ) : List ℕ := sixPt i ++ (dw y ++ 0 :: ((dw z).reverse ++ (sixPt j).reverse))
@@ -47,7 +47,7 @@ lemma even_of_one (X : Odd3 χ a b c) {w : List ℕ} (hw : ∀ g ∈ w, g < 3) (
   unfold evenL; rw [Nat.beq_eq]; exact this
 
 lemma pt_lt : ∀ i < 8, ∀ g ∈ sixPt i, g < 3 := by
-  intro i hi; interval_cases i <;> simp [sixPt, sixP]
+  intro i hi; interval_cases i <;> simp [sixPt, sixWs]
 lemma dw_lt3 : ∀ y < 14, ∀ g ∈ dw y, g < 3 := by decide
 
 include O X

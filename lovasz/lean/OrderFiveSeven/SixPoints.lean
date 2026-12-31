@@ -57,18 +57,18 @@ lemma sixE_T (O : OkS a b c 7 7) (hw : ev a b c sixW = 1) {i j y : ℕ} (h : (i,
     ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
   · exact ⟨0, Or.inl rfl, by rw [e0, mul_one, inv_mul_cancel]; exact one_mem _⟩
   · refine ⟨0, Or.inl rfl, ?_⟩
-    rw [e0, mul_one]; simpa [sixPt, sixP, ev_cons] using mul_mem ma mb
+    rw [e0, mul_one]; simpa [sixPt, sixWs, ev_cons] using mul_mem ma mb
   · exact ⟨2, Or.inr (Or.inl rfl), by rw [e0, mul_one, inv_mul_cancel]; exact one_mem _⟩
   · exact ⟨3, Or.inr (Or.inr (Or.inl rfl)), by rw [e0, mul_one, inv_mul_cancel]; exact one_mem _⟩
   · refine ⟨3, Or.inr (Or.inr (Or.inl rfl)), ?_⟩
     have : (ev a b c (sixPt 3))⁻¹ * (ev a b c (sixPt 4) * ev a b c (dw 0)) = a * b := by
-      rw [e0]; simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2]; group
+      rw [e0]; simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2]; group
     rw [this]; exact mul_mem ma mb
   · refine ⟨0, Or.inl rfl, ?_⟩
-    rw [e1]; simpa [sixPt, sixP, ev_cons] using mb
+    rw [e1]; simpa [sixPt, sixWs, ev_cons] using mb
   · refine ⟨5, Or.inr (Or.inr (Or.inr rfl)), ?_⟩
     have h1 : ev a b c (sixPt 5) * (a * c) = 1 := by
-      rw [← hw]; simp only [sixW, sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
+      rw [← hw]; simp only [sixW, sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
     have h2 : ev a b c (dw 13) = c := by
       have h3 : (b * c) ^ 7 = 1 := by rw [← O.hm]; exact pow_orderOf_eq_one _
       have h4 : ev a b c (dw 13) = (b * c) ^ 6 * b := by rw [ev_dw]; simp
@@ -76,7 +76,7 @@ lemma sixE_T (O : OkS a b c 7 7) (hw : ev a b c sixW = 1) {i j y : ℕ} (h : (i,
       have h5 : (b * c) ^ 6 * b * c = 1 := by rw [mul_assoc, ← pow_succ, h3]
       exact (eq_inv_of_mul_eq_one_left h5).trans (inv_eq_of_mul_eq_one_left I.c2)
     rw [h2, inv_eq_of_mul_eq_one_right h1]
-    have : a * c * (ev a b c (sixPt 0) * c) = a := by simp [sixPt, sixP, mul_assoc, I.c2]
+    have : a * c * (ev a b c (sixPt 0) * c) = a := by simp [sixPt, sixWs, mul_assoc, I.c2]
     rw [this]; exact ma
   · refine ⟨3, Or.inr (Or.inr (Or.inl rfl)), ?_⟩
     rw [e1, inv_mul_cancel_left]; exact mb
@@ -145,26 +145,26 @@ theorem six_points (H : Pts a b c 𝔻) : SixZ a b 𝔻 (sixPts a b c) (ev a b c
     obtain ⟨i, hi, h⟩ := mem_sixPts.1 h
     exact six_ne O X hw C h2 (by omega) h
   have u6 : ev a b c (sixPt 6) = ev a b c (sixPt 2) * b * a := by
-    simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
+    simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
   have u7 : ev a b c (sixPt 7) = ev a b c (sixPt 5) * b * a := by
-    simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
+    simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
   have v3 : ev a b c (sixPt 3) = ev a b c (sixPt 2) * a * c := by
-    simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
+    simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
   have v0 : (1 : G) = ev a b c (sixPt 5) * a * c := by
-    rw [← hw]; simp only [sixW, sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
+    rw [← hw]; simp only [sixW, sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one]
   have v1 : ev a b c (sixPt 1) = ev a b c (sixPt 0) * a * b := by
-    simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
+    simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
   have v4 : ev a b c (sixPt 4) = ev a b c (sixPt 3) * a * b := by
-    simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
+    simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
   have v2 : ev a b c (sixPt 2) = ev a b c (sixPt 0) * b * a * b * c := by
     have : ev a b c (sixPt 2) = a * b * a * c := by
-      simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
-    rw [this, H.braid]; simp [sixPt, sixP, mul_assoc]
+      simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
+    rw [this, H.braid]; simp [sixPt, sixWs, mul_assoc]
   have v5 : ev a b c (sixPt 5) = ev a b c (sixPt 3) * b * a * b * c := by
     have : ev a b c (sixPt 5) = ev a b c (sixPt 3) * (a * b * a) * c := by
-      simp only [sixPt, sixP, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
+      simp only [sixPt, sixWs, List.getD_cons_succ, List.getD_cons_zero, ev_cons, ev_nil, let0, let1, let2, mul_assoc, mul_one, one_mul]
     rw [this, H.braid]; simp only [mul_assoc]
-  have z0 : ((ev a b c (sixPt 0) : G) : G ⧸ 𝔻) = ((1 : G) : G ⧸ 𝔻) := by simp [sixPt, sixP]
+  have z0 : ((ev a b c (sixPt 0) : G) : G ⧸ 𝔻) = ((1 : G) : G ⧸ 𝔻) := by simp [sixPt, sixWs]
   -- the points of the four triples
   have t0 : ∀ p ∈ tri a b 𝔻 (ev a b c (sixPt 0)), p ∈ sixPts a b c := by
     intro p hp
