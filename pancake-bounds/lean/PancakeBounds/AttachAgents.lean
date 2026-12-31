@@ -54,9 +54,6 @@ theorem Run.uniq (O : Run G R B bef) {i j : Fin N} {k k' : ℕ} {r r' : Row α} 
 theorem Run.nd (O : Run G R B bef) {i : Fin N} {r : Row α} (hr : r ∈ R i) : (r.map cut).Nodup :=
   List.Nodup.sublist ((List.sublist_flatten_of_mem (List.mem_flatten.2 ⟨_, by simp [List.mem_ofFn], hr⟩)).map _) O.once
 
-theorem Run.visit (O : Run G R B bef) {i : Fin N} {r : Row α} (hr : r ∈ R i) {v v' : Visit α} (hv : v ∈ r) (hv' : v' ∈ r)
-    (e : cut v = cut v') : v = v' := List.inj_on_of_nodup_map (O.nd hr) hv hv' e
-
 /-- **The good agents run in classes.** -/
 theorem Run.classes (O : Run G R B bef) {X : Links α} {m : ℕ} {f : Fin N → Fin m} {s : Fin N → ℕ} {good : Set (Fin N)}
     (hb1 : ∀ i j, f j < f i → bef j i) (hb2 : ∀ i j, bef j i → f j ≤ f i) (hb3 : ∀ i, ¬ bef i i)

@@ -1,3 +1,16 @@
+import PancakeBounds.AttachAgents
+import PancakeBounds.AttachCore
+import PancakeBounds.AttachCount
+import PancakeBounds.AttachDef
+import PancakeBounds.AttachHalf
+import PancakeBounds.AttachInput
+import PancakeBounds.AttachJoin
+import PancakeBounds.AttachOffset
+import PancakeBounds.AttachOrder
+import PancakeBounds.AttachRestart
+import PancakeBounds.AttachRun
+import PancakeBounds.AttachSign
+import PancakeBounds.AttachTurn
 import PancakeBounds.Basic
 import PancakeBounds.Batch
 import PancakeBounds.BatchRun

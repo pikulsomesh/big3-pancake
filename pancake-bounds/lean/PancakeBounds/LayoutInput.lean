@@ -674,14 +674,18 @@ theorem mem_diff_iff {l} : l ∈ d.G \ d.F ↔ ∃ o a, d.C o a ∧ l = d.lk a :
     exact hb o (lk_inj e ▸ ha)
 end LayIn
 
-/-- **The input plan of a layout.** -/
-theorem lay_input_plan (K : ℕ) (hK : 0 < K) : ∃ D : ℕ, ∀ (t : ℕ) (d : LayIn t K),
-    ∃ ops, IsPlan d.G d.F d.E ops ∧ Flexible d.G ops 4 D := by
+/-- the operations that do something, in some order -/
+noncomputable def LayIn.acts {t K : ℕ} (d : LayIn t K) : List (Op t) := by
+  classical exact (Finset.univ.filter fun i => d.Act i).toList
+
+theorem LayIn.mem_acts {t K : ℕ} {d : LayIn t K} (i : Op t) : i ∈ d.acts ↔ d.Act i := by simp [LayIn.acts]
+
+/-- the input plan of a layout, for any choice of the rows -/
+theorem lay_input_rows {t K : ℕ} (hK : 0 < K) (d : LayIn t K) (row : Op t → Row (Lt t)) (hrow : ∀ i, d.Spec i (row i)) :
+    IsPlan d.G d.F d.E (d.acts.map fun i => [row i]) ∧ Flexible d.G (d.acts.map fun i => [row i]) 4 (4 * K * 4 * K) := by
   classical
-  refine ⟨4 * K * 4 * K, fun t d => ?_⟩
-  choose row hrow using LayIn.exists_spec (d := d)
-  let I : List (Op t) := (Finset.univ.filter fun i => d.Act i).toList
-  have hI : ∀ i, i ∈ I ↔ d.Act i := by simp [I]
+  let I : List (Op t) := d.acts
+  have hI : ∀ i, i ∈ I ↔ d.Act i := LayIn.mem_acts
   have hIn : I.Nodup := Finset.nodup_toList _
   have flat : ∀ J : List (Op t), (J.map fun i => [row i]).flatten = J.map row := by
     intro J; induction J with
@@ -692,7 +696,7 @@ theorem lay_input_plan (K : ℕ) (hK : 0 < K) : ∃ D : ℕ, ∀ (t : ℕ) (d : 
     exact (mem_links_lineStack _ _ _).2 ⟨a, b, hb, rfl⟩
   have hT := lineStack_full d.pos fun _ => false
   have hP := LayIn.rows_proper hrow hIn fun i => (hI i).1
-  refine ⟨I.map fun i => [row i], ⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
   · rintro l ⟨a, h, -, rfl⟩
     exact LayIn.mem_G.2 ⟨a, h, rfl⟩
   · rw [flat]; exact hP.nodup
@@ -707,10 +711,10 @@ theorem lay_input_plan (K : ℕ) (hK : 0 < K) : ∃ D : ℕ, ∀ (t : ℕ) (d : 
       exact ⟨o, (hrow o).mem_cuts.1 ⟨v, hv, e⟩⟩
   · intro l
     rw [flat]
-    simp only [List.mem_map, exists_exists_and_eq_and, (hrow _).mem_contacts, hI]
+    simp only [List.mem_map, exists_exists_and_eq_and, (hrow _).mem_contacts]
     constructor
     · rintro ⟨o, h⟩
-      refine ⟨o, ?_, h⟩
+      refine ⟨o, (hI o).2 ?_, h⟩
       rcases o with i | b
       exacts [h.1, h.elim]
     · rintro ⟨o, -, h⟩; exact ⟨o, h⟩
@@ -751,4 +755,12 @@ theorem lay_input_plan (K : ℕ) (hK : 0 < K) : ∃ D : ℕ, ∀ (t : ℕ) (d : 
       rw [hg, List.mem_singleton] at hr hr'
       subst hr hr'
       exact LayIn.conf_of_meet hrow h
+
+/-- **The input plan of a layout.** -/
+theorem lay_input_plan (K : ℕ) (hK : 0 < K) : ∃ D : ℕ, ∀ (t : ℕ) (d : LayIn t K),
+    ∃ ops, IsPlan d.G d.F d.E ops ∧ Flexible d.G ops 4 D := by
+  refine ⟨4 * K * 4 * K, fun t d => ?_⟩
+  choose row hrow using LayIn.exists_spec (d := d)
+  exact ⟨_, lay_input_rows hK d row hrow⟩
+
 end Pancake.FT
