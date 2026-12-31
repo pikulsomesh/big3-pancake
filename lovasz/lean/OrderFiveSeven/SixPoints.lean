@@ -33,7 +33,7 @@ lemma tri_T (O : OkS a b c 7 7) (H : Pts a b c 𝔻) (g : G) {y : G} (hy : y ∈
     · rw [inv_eq_of_mul_eq_one_left O.I.b2, H.tri_b, h]
 
 /-- the six points -/
-noncomputable def sixPts (a b c : G) : Finset (G ⧸ 𝔻) := (range 6).image fun i => ((ev a b c (sixPt i) : G) : G ⧸ 𝔻)
+noncomputable def sixPts (a b c : G) : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G)) := (range 6).image fun i => ((ev a b c (sixPt i) : G) : G ⧸ (Subgroup.closure {b, c} : Subgroup G))
 
 omit [Fintype G] in
 lemma mem_sixPts {p : G ⧸ 𝔻} : p ∈ sixPts a b c ↔ ∃ i < 6, ((ev a b c (sixPt i) : G) : G ⧸ 𝔻) = p := by
