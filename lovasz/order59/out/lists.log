@@ -1,0 +1,12 @@
+T3 5 9:     397 excluded;      2 finite;      9 open;
+  lines that differ from the saved list: 0
+T4 5 9:    4215 excluded;     61 finite;    176 open;
+  lines that differ from the saved list: 0
+5 9 402 Counter({'excl': 359, 'open': 26, 'fini': 17})
+  W list and verdicts as saved
+T3 9 5:      57 excluded;      3 open;
+  lines that differ from the saved list: 0
+T4 9 5:     297 excluded;      3 finite;     14 open;
+  lines that differ from the saved list: 0
+9 5 216 Counter({'excl': 187, 'open': 25, 'fini': 4})
+  W list and verdicts as saved
