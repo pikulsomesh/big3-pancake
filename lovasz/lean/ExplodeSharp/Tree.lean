@@ -1,7 +1,7 @@
-import ExplodeSharp.Small
+import ExplodeSharp.Twelve
 import Explode.Tree
 
-/-! The tree of hexagons away from the exploded point, for degree `2n ≥ 28`
+/-! The tree of hexagons away from the exploded point, for degree `2n ≥ 24`
 (`EXPLODE_SHARP.md`). -/
 
 namespace ExplodeSharp
@@ -24,16 +24,46 @@ local notation "un" => FaceSmall.unit a D
 
 include hd in
 /-- The cut bound. -/
-lemma cr_ninth (hn : 14 ≤ n) (B : Finset (G ⧸ D)) (h1 : 2 * n ≤ 3 * B.card)
+lemma cr_ninth (hn : 12 ≤ n) (B : Finset (G ⧸ D)) (h1 : 2 * n ≤ 3 * B.card)
     (h2 : 2 * n ≤ 3 * Bᶜ.card) : 4 * (n * (n * un)) ≤ 9 * cr a b D B := by
   have h5 := H.cut_ninth (by omega) B (by omega) (le_trans (by omega : _ ≤ 3 * Bᶜ.card) (le_of_eq (by congr!)))
   rw [hd, deg_un H hd] at h5
   have h6 : 2 * (2 * n) * (n * un) = 4 * (n * (n * un)) := by ring
   omega
 
+/-- The weight outside a set of vertices. -/
+lemma compl_V (A : Finset (VV a b D)) : ∑ x ∈ Aᶜ, ww x ≤ (A.biUnion VV.pts)ᶜ.card := by
+  rw [← card_union_V H hK]
+  refine card_le_card fun p hp => ?_
+  obtain ⟨x, hx, hpx⟩ := mem_biUnion.1 hp
+  rw [mem_compl, mem_biUnion]
+  rintro ⟨y, hy, hpy⟩
+  exact mem_compl.1 hx (V_eq H hK hpx hpy ▸ hy)
+
+include hd in
+/-- A cut of points and the cut of vertices differ by at most the hexagons at `D`. -/
+lemma cut_V (A : Finset (VV a b D)) : cr a b D (A.biUnion VV.pts) ≤ n * un +
+    (univ.filter fun t => (∃ x ∈ tv (a := a) (b := b) (D := D) t, x ∈ A) ∧ ∃ x ∈ tv t, x ∉ A).card := by
+  have hmem : ∀ (A : VV a b D) (t : TT a b D), A ∈ tv t ↔ ∃ p ∈ tri a b D t.1, p ∈ A.1 :=
+    fun A t => by simp [tv]
+  simp only [hmem]
+  rw [cardT (P := fun g => (∃ x : VV a b D, (∃ p ∈ tri a b D g, p ∈ x.1) ∧ x ∈ A) ∧
+    ∃ x : VV a b D, (∃ p ∈ tri a b D g, p ∈ x.1) ∧ x ∉ A) _ inferInstance]
+  have h5 : (univ.filter fun g => ((1 : G) : G ⧸ D) ∈ tri a b D g).card = n * un := by
+    rw [← deg_un H hd, ← H.deg_eq ((1 : G) : G ⧸ D)]; congr!
+  rw [← h5, cr_def]
+  refine (card_le_card fun g hg => ?_).trans (card_union_le _ _)
+  obtain ⟨-, ⟨p, hp, hpA⟩, q, hq, hqA⟩ := mem_filter.1 hg
+  by_cases h : ((1 : G) : G ⧸ D) ∈ tri a b D g
+  · exact mem_union_left _ (mem_filter.2 ⟨mem_univ _, h⟩)
+  · obtain ⟨x, hx, hpx⟩ := mem_biUnion.1 hpA
+    have hq1 : q ≠ ((1 : G) : G ⧸ D) := fun h' => h (h' ▸ hq)
+    exact mem_union_right _ (mem_filter.2 ⟨mem_univ _, h, ⟨x, ⟨p, hp, hpx⟩, hx⟩,
+      vt hq1, ⟨q, hq, mem_vt _⟩, fun h' => hqA (mem_biUnion.2 ⟨_, h', mem_vt _⟩)⟩)
+
 include hd in
 /-- The conditions of the abstract theorem. -/
-lemma toSysS (hn : 14 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := by
+lemma toSysS (hn : n = 12 ∨ 14 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := by
   have hu : 0 < un := by
     have h1 := deg_un H hd
     have : 0 < Nat.card D := Nat.card_pos
@@ -103,48 +133,68 @@ lemma toSysS (hn : 14 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := b
       _ ≤ _ := sum_le_sum_of_subset (subset_univ _)
   · -- cuts
     intro A h1 h2
-    rw [← card_union_V H hK] at h1 h2
-    have h3 := cr_ninth H hK hd hn _ h1 (h2.trans (Nat.mul_le_mul_left _ (card_le_card fun p hp => by
-      obtain ⟨x, hx, hpx⟩ := mem_biUnion.1 hp
-      rw [mem_compl, mem_biUnion]
-      rintro ⟨y, hy, hpy⟩
-      exact mem_compl.1 hx (V_eq H hK hpx hpy ▸ hy))))
-    simp only [hmem]
-    rw [cardT (P := fun g => (∃ x : VV a b D, (∃ p ∈ tri a b D g, p ∈ x.1) ∧ x ∈ A) ∧
-      ∃ x : VV a b D, (∃ p ∈ tri a b D g, p ∈ x.1) ∧ x ∉ A) _ inferInstance]
-    set F := univ.filter fun g : G => ((1 : G) : G ⧸ D) ∉ tri a b D g ∧
-      ((∃ x : VV a b D, (∃ p ∈ tri a b D g, p ∈ x.1) ∧ x ∈ A) ∧
-      ∃ x : VV a b D, (∃ p ∈ tri a b D g, p ∈ x.1) ∧ x ∉ A)
-    have h4 : cr a b D (A.biUnion VV.pts) ≤
-        (univ.filter fun g => ((1 : G) : G ⧸ D) ∈ tri a b D g).card + F.card := by
-      rw [cr_def]
-      refine (card_le_card fun g hg => ?_).trans (card_union_le _ _)
-      obtain ⟨-, ⟨p, hp, hpA⟩, q, hq, hqA⟩ := mem_filter.1 hg
-      by_cases h : ((1 : G) : G ⧸ D) ∈ tri a b D g
-      · exact mem_union_left _ (mem_filter.2 ⟨mem_univ _, h⟩)
-      · obtain ⟨x, hx, hpx⟩ := mem_biUnion.1 hpA
-        have hq1 : q ≠ ((1 : G) : G ⧸ D) := fun h' => h (h' ▸ hq)
-        exact mem_union_right _ (mem_filter.2 ⟨mem_univ _, h, ⟨x, ⟨p, hp, hpx⟩, hx⟩,
-          vt hq1, ⟨q, hq, mem_vt _⟩, fun h' => hqA (mem_biUnion.2 ⟨_, h', mem_vt _⟩)⟩)
-    have h5 : (univ.filter fun g => ((1 : G) : G ⧸ D) ∈ tri a b D g).card = n * un := by
-      rw [← deg_un H hd, ← H.deg_eq ((1 : G) : G ⧸ D)]; congr!
-    rw [h5] at h4
+    have h3 := cr_ninth H hK hd (by omega) _ ((card_union_V H hK A).symm ▸ h1)
+      (h2.trans (Nat.mul_le_mul_left _ (compl_V H hK A)))
+    have h4 := cut_V H hK hd A
     have h6 : un * (4 * n * n) = 4 * (n * (n * un)) := by ring
     have h7 : un * n = n * un := by ring
     rw [h6, h7]
-    change _ ≤ 9 * F.card + _
     omega
+
+include hd in
+/-- The exact minimum of the cuts for degree 24. -/
+lemma cr_twelve (hn : n = 12) (A : Finset (G ⧸ D)) (h1 : 8 ≤ A.card) (h2 : 8 ≤ Aᶜ.card) :
+    68 * un ≤ cr a b D A := by
+  have hu := FaceSmall.unit_mul (a := a) (D := D)
+  have hge := fun A => H.cr_ge (A := A)
+  rw [hn] at hd
+  rw [hd] at hu hge
+  refine H.cut_general (k := 8) (by omega) (by omega) (fun B hB _ hB2 => ?_) A h1
+    (h2.trans (le_of_eq (by congr!)))
+  have h4 := hge B
+  generalize cr a b D B = C at *
+  generalize B.card = i at *
+  have h3 : 8 ≤ i ∧ i ≤ 14 := by omega
+  obtain ⟨h5, h6⟩ := h3
+  interval_cases i <;> omega
+
+include hd in
+/-- The conditions of the abstract theorem for degree 24. -/
+lemma toSys12 (hn : n = 12) (hv : Even (Nat.card (G ⧸ D))) :
+    Sys12 (tv (a := a) (b := b) (D := D)) ww un := by
+  have h0 := toSysS H hK hd (Or.inl hn)
+  rw [hn] at h0
+  have hu := h0.upos
+  refine ⟨h0, ?_, ?_⟩
+  · have h1 := card_union_V H hK (univ : Finset (VV a b D))
+    have h2 := h0.tot
+    have h3 : (univ : Finset (VV a b D)).biUnion VV.pts = univ.erase ((1 : G) : G ⧸ D) := by
+      ext p
+      simp only [mem_biUnion, mem_univ, true_and, mem_erase, and_true]
+      exact ⟨fun ⟨x, hx⟩ => (mem_V H hK hx).1, fun h => ⟨vt h, mem_vt _⟩⟩
+    rw [h3, card_erase_of_mem (mem_univ _), card_univ, ← Nat.card_eq_fintype_card] at h1
+    obtain ⟨j, hj⟩ := hv
+    omega
+  · intro A h1 h2
+    have h3 := cr_twelve H hK hd hn _ ((card_union_V H hK A).symm ▸ h1) (h2.trans (compl_V H hK A))
+    have h4 := cut_V H hK hd A
+    rw [hn] at h4
+    omega
+
 include hd in
 /-- **The tree**, for the points `D` and `D ∩ aDa` normalised by `b`. The neighbours of `D` are `2n`
-points. If the number `v` of points and `n` are even and `n ≥ 14`, then hexagons that do not meet
+points. If the number `v` of points and `n` are even and `n ≥ 12`, then hexagons that do not meet
 `D` form a tree on the `v - 1 - n` vertices. -/
-theorem exists_treeS (hn : 14 ≤ n) (hne : Even n) (hv : Even (Nat.card (G ⧸ D))) :
+theorem exists_treeS (hn : 12 ≤ n) (hne : Even n) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ S : Finset (TT a b D), IsForest tv S ∧ 2 * S.card + 1 = Fintype.card (VV a b D) := by
-  refine SysS.exists_forest_all (toSysS H hK hd hn) ?_
-  have := card_V H hK hd
-  obtain ⟨i, hi⟩ := hne
-  obtain ⟨j, hj⟩ := hv
-  exact ⟨j - i - 1, by omega⟩
+  have hodd : Odd (Fintype.card (VV a b D)) := by
+    have := card_V H hK hd
+    obtain ⟨i, hi⟩ := hne
+    obtain ⟨j, hj⟩ := hv
+    exact ⟨j - i - 1, by omega⟩
+  rcases (by obtain ⟨i, hi⟩ := hne; omega : n = 12 ∨ 14 ≤ n) with h | h
+  · exact (toSys12 H hK hd h hv).exists_forest hodd
+  · exact SysS.exists_forest_all (toSysS H hK hd (Or.inr h)) h hodd
 
 end
 

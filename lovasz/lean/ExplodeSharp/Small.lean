@@ -131,7 +131,7 @@ lemma cut_all {B S O : Finset N.P} (hSO : S ∪ O = B) :
 lemma rr_two {B : Finset N.P} {Z : N.P} (h : sz N Z = 2) :
     (rr N B Z / u + cT N B Z / u + cQ N Z / u : ℚ) ≤ 4 * n - 4 ∧ (cQ N Z / u : ℚ) ≤ 4 := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (12 : ℚ) ≤ n := by exact_mod_cast (show 12 ≤ n by have := H.hn; omega)
   obtain ⟨-, h5, h9⟩ := part_X H N Z
   have h6 : rr N B Z + cT N B Z + cQ N Z ≤ ∑ t, ct N Z t := by
     rw [rr, cT, cQ, ← sum_add_distrib, ← sum_add_distrib]
@@ -153,8 +153,8 @@ lemma rr_two {B : Finset N.P} {Z : N.P} (h : sz N Z = 2) :
   push_cast at h7 h9
   constructor <;> nlinarith
 
-lemma th_pos : 0 < th n ∧ th n * (4 * n - 9) = 9 ∧ th n ≤ 1 / 5 := by
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
+lemma th_pos (h14 : 14 ≤ n) : 0 < th n ∧ th n * (4 * n - 9) = 9 ∧ th n ≤ 1 / 5 := by
+  have hn : (14 : ℚ) ≤ n := by exact_mod_cast h14
   have h : (0 : ℚ) < 4 * n - 9 := by linarith
   refine ⟨div_pos (by norm_num) h, div_mul_cancel₀ _ h.ne', ?_⟩
   rw [th, div_le_iff₀ h]; linarith
@@ -166,13 +166,13 @@ structure ShS (w : V → ℕ) (n u : ℕ) (B : Finset N.P) (Y : N.P) (x : ℚ) :
   three : 3 ≤ sz N Y → (n : ℚ) + th n * (cT N B Y / u : ℚ) ≤ x
 
 /-- Every part pays the blocks that contain it. -/
-lemma exists_shareS (Y : N.P) : ∃ x : Finset N.P → ℚ,
+lemma exists_shareS (h14 : 14 ≤ n) (Y : N.P) : ∃ x : Finset N.P → ℚ,
     ∑ B ∈ (big N).filter (fun B => Y ∈ B), x B ≤
       gX N n u Y + n * ((big N).filter fun B => Y ∈ B).card + lo N n u Y ∧
     ∀ B, ShS N w n u B Y (x B) := by
   obtain ⟨h1, h2, h3⟩ := part_X H N Y
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (14 : ℚ) ≤ n := by exact_mod_cast h14
   have hT : (tt N Y / u : ℚ) = ∑ B ∈ (big N).filter (fun B => Y ∈ B), (cT N B Y / u : ℚ) := by
     rw [tt_eq, ← sum_div]; push_cast; rfl
   have hsz := sz_pos N Y
@@ -215,12 +215,12 @@ lemma table : ∀ n ∈ Finset.Icc 14 25, ∀ s ∈ Finset.range 4, ∀ p ∈ Fi
   decide +kernel
 
 /-- **The loss of a part** is less than three times the number of its vertices of two points. -/
-lemma lo_lt (h25 : n ≤ 25) (Y : N.P) : lo N n u Y = 0 ∨
+lemma lo_lt (h14 : 14 ≤ n) (h25 : n ≤ 25) (Y : N.P) : lo N n u Y = 0 ∨
     3 ≤ sz N Y ∧ 0 < pp N w Y ∧ lo N n u Y < 3 * pp N w Y := by
-  obtain ⟨t1, t2, t3⟩ := th_pos H
+  obtain ⟨t1, t2, t3⟩ := th_pos H h14
   obtain ⟨h1, -, h3⟩ := part_X H N Y
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (14 : ℚ) ≤ n := by exact_mod_cast h14
   have hL : (0 : ℚ) ≤ cL N Y / u := by positivity
   have hE : (0 : ℚ) ≤ cE N Y / u := by positivity
   have hT : (0 : ℚ) ≤ tt N Y / u := by positivity
@@ -255,7 +255,7 @@ lemma lo_lt (h25 : n ≤ 25) (Y : N.P) : lo N n u Y = 0 ∨
   rcases Nat.lt_or_ge n (2 * p) with h6 | h6
   · have : (n : ℚ) < 2 * p := by exact_mod_cast h6
     exact ⟨by omega, by linarith⟩
-  have h7 := table n (mem_Icc.2 ⟨H.hn, h25⟩) s (mem_range.2 (by omega)) p (mem_range.2 (by omega))
+  have h7 := table n (mem_Icc.2 ⟨h14, h25⟩) s (mem_range.2 (by omega)) p (mem_range.2 (by omega))
     (by omega) h6
   have h7' : (18 * ((n : ℚ) * (s + 2 * p) - 2 * p) - 2 * (4 * n - 9) * n * (s + p - 2) +
       (4 * n - 27) * ((s + 2 * p) * (s + 2 * p) - s - 4 * p)) ≤
@@ -288,7 +288,7 @@ def ExcS (w : V → ℕ) (n : ℕ) (B : Finset N.P) : Prop :=
       ∑ x ∈ univ.filter (fun x => N.π x ∉ B), w x ≤ 4
 
 /-- **The blocks are paid**, up to one exceptional block. -/
-lemma payS {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈ B, ShS N w n u B Y (x Y)) :
+lemma payS (h14 : 14 ≤ n) {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈ B, ShS N w n u B Y (x Y)) :
     (n : ℚ) * (B.card - wt B.card) - (if ExcS N w n B then 2 * n else 0 : ℚ) ≤ ∑ Y ∈ B, x Y := by
   obtain ⟨hB', hB3⟩ := mem_filter.1 hB
   obtain ⟨S, O, hSO, hdis, hS, hO⟩ := split_parts' N B
@@ -296,8 +296,8 @@ lemma payS {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈
   have hOB : O ⊆ B := hSO ▸ subset_union_right
   have hsum : ∑ Y ∈ B, x Y = ∑ Y ∈ S, x Y + ∑ Y ∈ O, x Y := by rw [← hSO, sum_union hdis]
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
-  obtain ⟨t1, t2, t3⟩ := th_pos H
+  have hn : (14 : ℚ) ≤ n := by exact_mod_cast h14
+  obtain ⟨t1, t2, t3⟩ := th_pos H h14
   have hδ2 : (n : ℚ) * (B.card - wt B.card) ≤ 2 * n := by
     have h1 : B.card ≤ wt B.card + 2 := by unfold wt; omega
     have h2 : (B.card : ℚ) ≤ wt B.card + 2 := by exact_mod_cast h1
@@ -504,10 +504,10 @@ lemma payS {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈
       linarith
 
 include N in
-lemma no_normalS (h25 : n ≤ 25) : False := by
+lemma no_normalS (h14 : 14 ≤ n) (h25 : n ≤ 25) : False := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (14 : ℚ) ≤ n := by exact_mod_cast H.hn
-  choose x hx using fun Y => exists_shareS H N Y
+  have hn : (14 : ℚ) ≤ n := by exact_mod_cast h14
+  choose x hx using fun Y => exists_shareS H N h14 Y
   -- the sum of all parts
   have h1 : ∑ Y : N.P, gX N n u Y ≤ n * Fintype.card V - 2 * n * Fintype.card N.P := by
     have e1 : ∑ Y : N.P, gX N n u Y = n * ∑ Y : N.P, (sz N Y : ℚ) - 2 * n * Fintype.card N.P +
@@ -542,7 +542,7 @@ lemma no_normalS (h25 : n ≤ 25) : False := by
   let E := (big N).filter fun B => ExcS N w n B
   have h4 : n * ∑ B ∈ big N, (B.card : ℚ) - n * ∑ B ∈ big N, (wt B.card : ℚ) - E.card * (2 * n) ≤
       ∑ B ∈ big N, ∑ Y ∈ B, x Y B := by
-    have := sum_le_sum fun B hB => payS H N hB (fun Y => x Y B) fun Y _ => (hx Y).2 B
+    have := sum_le_sum fun B hB => payS H N h14 hB (fun Y => x Y B) fun Y _ => (hx Y).2 B
     refine le_trans (le_of_eq ?_) this
     rw [sum_sub_distrib, ← mul_sum, sum_sub_distrib, ← sum_filter, sum_const, nsmul_eq_mul, mul_sub]
   -- at most one exceptional block
@@ -569,7 +569,7 @@ lemma no_normalS (h25 : n ≤ 25) : False := by
       have k2 := sum_union_inter (s₁ := (sing N B)ᶜ) (s₂ := (sing N C)ᶜ) (f := w)
       omega
     have h8 := H.tot
-    have h9 := H.hn
+    have h9 := h14
     unfold ExcS at hB hC
     omega
   have main : (3 * n : ℚ) ≤ E.card * (2 * n) + ∑ Y, lo N n u Y := by
@@ -581,7 +581,7 @@ lemma no_normalS (h25 : n ≤ 25) : False := by
     rw [sum_filter]
     exact sum_congr rfl fun Y _ => by by_cases h : lo N n u Y = 0 <;> simp [h]
   have hhu : ∀ Y ∈ 𝓗, 3 ≤ sz N Y ∧ 0 < pp N w Y ∧ lo N n u Y < 3 * pp N w Y := fun Y hY =>
-    (lo_lt H N h25 Y).resolve_left (mem_filter.1 hY).2
+    (lo_lt H N h14 h25 Y).resolve_left (mem_filter.1 hY).2
   have hpp : ∑ Y ∈ 𝓗, pp N w Y ≤ n := by
     refine le_trans ?_ H.two
     rw [show ∑ Y ∈ 𝓗, pp N w Y = (𝓗.biUnion fun Y => univ.filter fun x => N.π x = Y ∧ w x = 2).card from
@@ -622,7 +622,7 @@ lemma no_normalS (h25 : n ≤ 25) : False := by
     obtain ⟨Y, hY, hx⟩ := mem_biUnion.1 hx
     exact hR x (by rw [(mem_filter.1 hx).2]; exact (hhu Y hY).1)
   have h7 : 3 * ∑ Y ∈ 𝓗, pp N w Y < n := by
-    have hn' := H.hn
+    have hn' := h14
     rcases (mem_filter.1 hB).2 with h8 | ⟨h8, -, h9⟩
     · have := h6 (sing N B)ᶜ fun x hx => mem_compl.2 fun h => by
         have := (mem_filter.1 h).2.2
@@ -636,11 +636,11 @@ lemma no_normalS (h25 : n ≤ 25) : False := by
 
 omit H in
 /-- **The tree**, for every `n ≥ 14`. -/
-theorem SysS.exists_forest_all (H : SysS τ w n u) (hodd : Odd (Fintype.card V)) :
+theorem SysS.exists_forest_all (H : SysS τ w n u) (h14 : 14 ≤ n) (hodd : Odd (Fintype.card V)) :
     ∃ S : Finset T, IsForest τ S ∧ 2 * S.card + 1 = Fintype.card V := by
   rcases Nat.lt_or_ge n 26 with h | h
   · exact (forest_or_normal Graphic.graphicParity τ H.card3 hodd).resolve_right
-      fun ⟨N⟩ => no_normalS H N (by omega)
+      fun ⟨N⟩ => no_normalS H N h14 (by omega)
   · exact H.exists_forest h hodd
 
 end
