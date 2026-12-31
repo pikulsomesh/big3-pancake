@@ -54,10 +54,13 @@ lemma last {g : G} (hg : (g : G ⧸ E) ∈ S) (hm : 0 < orderOf (b * c))
       exact this
     rw [← this, pow_orderOf_eq_one, mul_one]
 
-lemma two_aux {g h : G} (hg : (g : G ⧸ E) ∈ S) (hgh : (h : G ⧸ E) = g) (s : ℕ) (s0 : 0 < s)
+/-- If all strands of a block but those of the octagons at `g` and `h = g (b c) ^ s` are constant, the values
+at `g` move to `h`. -/
+lemma two_eq {g h : G} (hg : (g : G ⧸ E) ∈ S) (hgh : (h : G ⧸ E) = g) (s : ℕ) (s0 : 0 < s)
     (sm : s < orderOf (b * c)) (hs : h = g * (b * c) ^ s)
     (hz : ∀ x : G, (x : G ⧸ E) = g → (¬ ∃ t, V4 b z t ∧ x = g * t) →
-      (¬ ∃ t, V4 b z t ∧ x = h * t) → Plan.Z0 b z f x) (hc : Plan.CR b z f g) : Plan.CR b z f h := by
+      (¬ ∃ t, V4 b z t ∧ x = h * t) → Plan.Z0 b z f x) :
+    f h = f (g * b) ∧ f g = f (h * b) ∧ f (h * z) = f (g * z * b) ∧ f (g * z) = f (h * z * b) := by
   set m := orderOf (b * c) with hmdef
   have nt : ∀ k : ℤ, ¬ (m : ℤ) ∣ k → (b * c) ^ k ≠ 1 := fun k hk h =>
     hk (orderOf_dvd_iff_zpow_eq_one.2 h)
@@ -136,7 +139,48 @@ lemma two_aux {g h : G} (hg : (g : G ⧸ E) ∈ S) (hgh : (h : G ⧸ E) = g) (s 
     have := line_walk H F hhz (n := m - s') (by omega) fun i h1 h2 => by
       rw [back]; exact key2 _ (by omega) (by omega) (by omega)
     rw [← this, back, show s' + (m - s') = m by omega, hmdef, pow_orderOf_eq_one, mul_one]
+  exact ⟨a1, a2, b1, b2⟩
+
+lemma two_aux {g h : G} (hg : (g : G ⧸ E) ∈ S) (hgh : (h : G ⧸ E) = g) (s : ℕ) (s0 : 0 < s)
+    (sm : s < orderOf (b * c)) (hs : h = g * (b * c) ^ s)
+    (hz : ∀ x : G, (x : G ⧸ E) = g → (¬ ∃ t, V4 b z t ∧ x = g * t) →
+      (¬ ∃ t, V4 b z t ∧ x = h * t) → Plan.Z0 b z f x) (hc : Plan.CR b z f g) : Plan.CR b z f h := by
+  obtain ⟨a1, a2, b1, b2⟩ := two_eq H F hg hgh s s0 sm hs hz
   exact ⟨by rw [a1, hc.2, b2], by rw [← a2, hc.1, b1]⟩
+
+/-- If all strands of a block but those of two octagons are constant, the values at one of them move to
+the other. -/
+lemma carry {g h : G} (hg : (g : G ⧸ E) ∈ S) (hgh : (h : G ⧸ E) = g)
+    (hm : 0 < orderOf (b * c)) (hne : ¬ ∃ t, V4 b z t ∧ h = g * t)
+    (hz : ∀ x : G, (x : G ⧸ E) = g → (¬ ∃ t, V4 b z t ∧ x = g * t) →
+      (¬ ∃ t, V4 b z t ∧ x = h * t) → Plan.Z0 b z f x) :
+    ∃ t, V4 b z t ∧ (∃ i : ℤ, h = g * (b * c) ^ i * (b * t)) ∧ ∀ s, V4 b z s → f (h * s) = f (g * t * s) := by
+  obtain ⟨i, t, ht, e⟩ := H.form' hgh.symm
+  have hi : (b * c) ^ (i % orderOf (b * c)) = (b * c) ^ i := zpow_mod_orderOf _ _
+  have k0 := Int.emod_nonneg i (show (orderOf (b * c) : ℤ) ≠ 0 by omega)
+  have k1 := Int.emod_lt_of_pos i (show (0 : ℤ) < orderOf (b * c) by omega)
+  have e1 : (b * c) ^ (i % orderOf (b * c)).toNat = (b * c) ^ i := by
+    rw [← zpow_natCast, Int.toNat_of_nonneg k0, hi]
+  have hh : h * t⁻¹ = g * (b * c) ^ (i % orderOf (b * c)).toNat := by
+    rw [e1, e, mul_inv_cancel_right]
+  obtain ⟨a1, a2, b1, b2⟩ := two_eq H F (h := h * t⁻¹) hg (by rw [H.mk_mul (E.inv_mem (H.v4_mem ht)), hgh]) _
+    (by
+      by_contra h0
+      have h0' : (i % orderOf (b * c)).toNat = 0 := by omega
+      rw [h0', pow_zero, mul_one] at hh
+      exact hne ⟨t, ht, by rw [← hh, inv_mul_cancel_right]⟩) (by omega) hh
+    (fun x hx h1 h2 => hz x hx h1 fun ⟨s, hs, h3⟩ => h2 ⟨t * s, H.v4_mul ht hs, by
+      rw [h3, mul_assoc h, inv_mul_cancel_left]⟩)
+  have key : ∀ s, V4 b z s → f (h * t⁻¹ * s) = f (g * b * s) := by
+    rintro s (h | h | h | h) <;> rw [h]
+    · rw [mul_one, mul_one, a1]
+    · rw [← a2, H.rb]
+    · rw [b1, H.zb]
+    · rw [← mul_assoc, ← mul_assoc, ← b2, H.zb (g * b), H.rb]
+  refine ⟨b * t, H.v4_mul (by simp [V4]) ht, ⟨i, by rw [← mul_assoc b, H.bb, one_mul, e]⟩, fun s hs => ?_⟩
+  have := key (t * s) (H.v4_mul ht hs)
+  rw [mul_assoc h, inv_mul_cancel_left] at this
+  rw [this]; simp only [mul_assoc]
 
 /-- If all strands of a block but those of two octagons are constant and the lines cross at one of
 the two, they cross at the other. -/
