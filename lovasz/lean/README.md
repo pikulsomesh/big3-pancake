@@ -557,7 +557,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
 
-`PairLine/` proves Theorems 1 to 6 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+`PairLine/` proves Theorems 1 to 7 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
 
 ```lean
 theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -587,6 +587,12 @@ This is Theorem 5. In Theorem 6, `PairLine.hamilton_inv`, the last hypothesis is
     (hinv : (a * b) ^ 2 * (b * c) ^ 2 * (a * b) ^ 2 = ((b * c) ^ 2)⁻¹)
 ```
 
+In Theorem 7, `PairLine.hamilton_sign`, it is replaced by `hn` and
+
+```lean
+    (χ : G →* ℤˣ) (χa : χ a = 1) (χb : χ b = -1) (χc : χ c = -1)
+```
+
 | file | content |
 |---|---|
 | `PairLine/Core.lean` | the four-group ⟨b, (ab)²⟩ and walks along a line |
@@ -601,3 +607,4 @@ This is Theorem 5. In Theorem 6, `PairLine.hamilton_inv`, the last hypothesis is
 | `PairLine/Tables.lean` | tables of these two groups, written by `PairLine/certificates/make48.sh` |
 | `PairLine/Loop.lean` | the extra 16-cycle |
 | `PairLine/Inv.lean` | the choice of the matching, Theorem 6 |
+| `PairLine/Ring.lean` | an odd ring of blocks, Theorem 7 |
