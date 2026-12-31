@@ -98,8 +98,8 @@ theorem toSysM (hw : Wind a b D y) [Fintype Z] [Fintype (Ver a b c D g i neg Z)]
     (hZ : Fintype.card Z ≤ 2) {k₀ : ZMod L} (hk₀ : neg k₀) {k₁ : ZMod L} (hk₁ : i k₁ + 3 ≤ orderOf (c * b))
     (hZp : ∀ z, ∃ e, Fr a b c g i neg e ∧ ∃ p ∈ tri a b D e, OnC a b c D g i neg p ∧ f p = z) {N : ℕ}
     (hmany : ManyM a b c D g i neg N) (h5 : orderOf (c * b) ≤ 6 → Five a b c D)
-    (hd : orderOf (c * b) ≤ 6 → ∀ A : Finset (G ⧸ D), 3 ≤ A.card → A.card ≤ 33 →
-      ∑ h : G ⧸ Subgroup.closure {a, b}, ((A.filter fun p => Inc p h).card - 1) ≤ 2 * A.card - 4) :
+    (hd : orderOf (c * b) ≤ 6 → ∀ A : Finset (G ⧸ D), 4 ≤ A.card → A.card ≤ bn (orderOf (c * b)) →
+      ∑ h : G ⧸ Subgroup.closure {a, b}, ((A.filter fun p => Inc p h).card - 1) ≤ (5 * A.card - 10) / 3) :
     SysM (th f : HF a b c g i neg → Finset (Ver a b c D g i neg Z)) wt Zs (orderOf (c * b)) (Nat.card (G ⧸ D)) N := by
   have : Fintype (TF a b c g i neg) := Fintype.ofFinite _
   have hm := K.hm

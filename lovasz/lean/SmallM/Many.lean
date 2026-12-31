@@ -1,8 +1,9 @@
 import SmallM.Cut
 import SmallM.Large
+import SmallM.PlaneTiling
 import Explicit.Main
 
-/-! **Many hexagons leave each large set** (`SMALL_M.md`, section 7), for `7 ≤ |bc| ≤ 20` and every length of the
+/-! **Many hexagons leave each large set** (`SMALL_M.md`, section 7), for `5 ≤ |bc| ≤ 20` and every length of the
 curve. -/
 
 namespace SmallM
@@ -149,11 +150,11 @@ lemma stage₂ (S : Qi cs a b c π R) (H : Pts a b c 𝔻) (hD : Nat.card 𝔻 =
   rw [hD, hQ] at h3
   exact h3.trans (Nat.mul_le_mul hM hQ')
 
-/-- **Growth inside a dense set.** -/
-lemma inner (S : Qi cs a b c π R) (H : Pts a b c 𝔻) {A : Finset (G ⧸ 𝔻)} (h0 : A.Nonempty) {p q : ℕ}
-    (hA : p * A.card ≤ q * Tiling.X a b 𝔻 A) :
-    ∃ k : ℕ → ℕ, k 0 = 1 ∧ (∀ j, k j ≤ A.card) ∧
-      ∀ j, 2 * (j + 1) ≤ R → p * k j + q * (12 + 6 * (k 1 - 1)) ≤ q * (12 * k (j + 1)) := by
+/-- **A dense part.** A set with at least `p / q` for each point has a part, moved to the point `D`, that loses at least `p / q`
+for each point that is taken out. -/
+lemma dense_part {A : Finset (G ⧸ 𝔻)} (h0 : A.Nonempty) {p q : ℕ} (hA : p * A.card ≤ q * Tiling.X a b 𝔻 A) :
+    ∃ B : Finset (G ⧸ 𝔻), ((1 : G) : G ⧸ 𝔻) ∈ B ∧ B.card ≤ A.card ∧
+      ∀ C ⊆ B, p * C.card + q * Tiling.X a b 𝔻 (B \ C) ≤ q * Tiling.X a b 𝔻 B := by
   obtain ⟨B₀, hB₀, hmax⟩ := exists_max_image (A.powerset.filter fun B => B.Nonempty)
     (fun B => (q * Tiling.X a b 𝔻 B : ℤ) - p * B.card) ⟨A, mem_filter.2 ⟨mem_powerset_self A, h0⟩⟩
   obtain ⟨b1, b2⟩ := mem_filter.1 hB₀
@@ -166,31 +167,65 @@ lemma inner (S : Qi cs a b c π R) (H : Pts a b c 𝔻) {A : Finset (G ⧸ 𝔻)
   have i2 : ∀ (x : G) (C : Finset (G ⧸ 𝔻)), Tiling.X a b 𝔻 (C.image fun p => x • p) = Tiling.X a b 𝔻 C := fun x C => by
     have := Tiling.X_smul (a := a) (b := b) x C
     convert this
-  obtain ⟨k, k0, k1, k2⟩ := S.grow H (B := B₀.image fun p => g⁻¹ • p) (p := p) (q := q)
-    (mem_image.2 ⟨_, hp₀, by rw [Pts.smul_mk, inv_mul_cancel]⟩) fun C hC _ => by
-      suffices key : p * C.card + q * Tiling.X a b 𝔻 ((B₀.image fun p => g⁻¹ • p) \ C) ≤
-          q * Tiling.X a b 𝔻 (B₀.image fun p => g⁻¹ • p) by convert key
-      have h1 : C = (C.image fun p => g • p).image fun p => g⁻¹ • p := by
-        rw [image_image]; simp [Function.comp_def]
-      have h2 : C.image (fun p => g • p) ⊆ B₀ := fun r hr => by
-        obtain ⟨s, hs, rfl⟩ := mem_image.1 hr
-        obtain ⟨t, ht, rfl⟩ := mem_image.1 (hC hs)
-        simpa using ht
-      have h3 : (B₀.image fun p => g⁻¹ • p) \ C = (B₀ \ C.image fun p => g • p).image fun p => g⁻¹ • p := by
-        rw [image_sdiff _ _ (MulAction.injective _), ← h1]
-      have h4 := card_sdiff_add_card_eq_card h2
-      rw [i1] at h4
-      rw [h3, i2, i2]
-      rcases (B₀ \ C.image fun p => g • p).eq_empty_or_nonempty with h5 | h5
-      · rw [h5, card_empty, zero_add] at h4
-        have h6 : Tiling.X a b 𝔻 ∅ = 0 := by unfold Tiling.X; simp
-        rw [h5, h6, h4]
-        zify at hA ⊢; linarith
-      · have h6 := hmax _ (mem_filter.2 ⟨mem_powerset.2 (sdiff_subset.trans b1), h5⟩)
-        zify at h4 ⊢
-        rw [← h4] at h6
-        linarith
-  exact ⟨k, k0, fun j => (k1 j).trans ((i1 _ _).le.trans (card_le_card b1)), k2⟩
+  refine ⟨B₀.image fun p => g⁻¹ • p, mem_image.2 ⟨_, hp₀, by rw [Pts.smul_mk, inv_mul_cancel]⟩,
+    (i1 _ _).le.trans (card_le_card b1), fun C hC => ?_⟩
+  have h1 : C = (C.image fun p => g • p).image fun p => g⁻¹ • p := by
+    rw [image_image]; simp [Function.comp_def]
+  have h2 : C.image (fun p => g • p) ⊆ B₀ := fun r hr => by
+    obtain ⟨s, hs, rfl⟩ := mem_image.1 hr
+    obtain ⟨t, ht, rfl⟩ := mem_image.1 (hC hs)
+    simpa using ht
+  have h3 : (B₀.image fun p => g⁻¹ • p) \ C = (B₀ \ C.image fun p => g • p).image fun p => g⁻¹ • p := by
+    rw [image_sdiff _ _ (MulAction.injective _), ← h1]
+  have h4 := card_sdiff_add_card_eq_card h2
+  rw [i1] at h4
+  rw [h3, i2, i2]
+  rcases (B₀ \ C.image fun p => g • p).eq_empty_or_nonempty with h5 | h5
+  · rw [h5, card_empty, zero_add] at h4
+    have h6 : Tiling.X a b 𝔻 ∅ = 0 := by unfold Tiling.X; simp
+    rw [h5, h6, h4]
+    zify at hA ⊢; linarith
+  · have h6 := hmax _ (mem_filter.2 ⟨mem_powerset.2 (sdiff_subset.trans b1), h5⟩)
+    zify at h4 ⊢
+    rw [← h4] at h6
+    linarith
+
+/-- **Growth inside a dense set.** -/
+lemma inner (S : Qi cs a b c π R) (H : Pts a b c 𝔻) {A : Finset (G ⧸ 𝔻)} (h0 : A.Nonempty) {p q : ℕ}
+    (hA : p * A.card ≤ q * Tiling.X a b 𝔻 A) :
+    ∃ k : ℕ → ℕ, k 0 = 1 ∧ (∀ j, k j ≤ A.card) ∧
+      ∀ j, 2 * (j + 1) ≤ R → p * k j + q * (12 + 6 * (k 1 - 1)) ≤ q * (12 * k (j + 1)) := by
+  obtain ⟨B, b1, b2, b3⟩ := dense_part h0 hA
+  obtain ⟨k, k0, k1, k2⟩ := S.grow H b1 (p := p) (q := q) fun C hC _ => by convert b3 C hC
+  exact ⟨k, k0, fun j => (k1 j).trans b2, k2⟩
+
+/-- The same with the planar bound. -/
+lemma inner3 (S : Qi cs a b c π R) (H : Pts a b c 𝔻) (oa : 5 ≤ orderOf (a * c)) (ob : orderOf (b * c) = m)
+    {A : Finset (G ⧸ 𝔻)} (h0 : A.Nonempty) {p q : ℕ} (hA : p * A.card ≤ q * Tiling.X a b 𝔻 A) :
+    ∃ k : ℕ → ℕ, k 0 = 1 ∧ (∀ j, k j ≤ A.card) ∧
+      ∀ j, 2 * (j + 1) ≤ R → p * k j + 6 * q ≤ q * (6 * k (j + 1)) ∨ p * k j + 20 * q ≤ q * (10 * k (j + 1)) := by
+  obtain ⟨B, b1, b2, b3⟩ := dense_part h0 hA
+  obtain ⟨k, k0, k1, k2⟩ := S.reach H (B := B) b1
+    (Φ := fun x _ z => p * x + 6 * q ≤ q * (6 * z) ∨ p * x + 20 * q ≤ q * (10 * z)) (fun x y y' z h h' => h')
+    fun r C hr h1 h2 h4 => by
+      have q1 := meet3 S H oa ob hr h1 h2 h4
+      have q2 := Tiling.X_sdiff (a := a) (b := b) B C
+      have q3 : p * C.card + q * Tiling.X a b 𝔻 (B \ C) ≤ q * Tiling.X a b 𝔻 B := b3 C h2
+      have q4 := q3.trans (Nat.mul_le_mul_left q q2)
+      rw [mul_add] at q4
+      have q5 := Nat.add_le_add_iff_left.1 ((add_comm _ _).le.trans (q4.trans (Nat.add_le_add_right (Nat.mul_le_mul_left q (by apply le_of_eq; congr!)) _)))
+      rcases q1 with q1 | q1
+      · left
+        have q6 := Nat.mul_le_mul_left q q1
+        rw [mul_add] at q6
+        refine le_trans ?_ (by convert q6)
+        rw [mul_comm 6 q]; exact Nat.add_le_add_right (by convert q5) _
+      · right
+        have q6 := Nat.mul_le_mul_left q q1
+        rw [mul_add] at q6
+        refine le_trans ?_ (by convert q6)
+        rw [mul_comm 20 q]; exact Nat.add_le_add_right (by convert q5) _
+  exact ⟨k, k0, fun j => (k1 j).trans b2, k2⟩
 
 end
 
@@ -200,7 +235,8 @@ variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G} {χ : G →* ℤˣ}
 /-- **Many hexagons leave a large set.** -/
 theorem Cu.manyM [Fintype G] (K : Cu a b c D χ L y g i neg) (hw : Wind a b D y) {l m : ℕ} {hl : 4 ≤ l} {hm : 5 ≤ m}
     {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W} {π : W →* G} (S : Qi cs a b c π (L - 1)) (h5 : 5 ≤ l)
-    (hmc : m = orderOf (c * b)) (h7 : 6 ≤ m) (h20 : m ≤ 20) (h6 : m ≤ 6 → 23 ≤ L) :
+    (hmc : m = orderOf (c * b)) (h7 : 5 ≤ m) (h20 : m ≤ 20) (h6 : m ≤ 6 → 19 ≤ L) (h5' : m ≤ 5 → 29 ≤ L)
+    (oa : 5 ≤ orderOf (a * c)) (ob : orderOf (b * c) = m) :
     ManyM a b c D g i neg (Nm m) := by
   obtain rfl := K.H.D_eq
   intro A hA hcl hN hv
@@ -209,7 +245,7 @@ theorem Cu.manyM [Fintype G] (K : Cu a b c D χ L y g i neg) (hw : Wind a b D y)
   have hL := K.hL
   have hD : Nat.card (Subgroup.closure {b, c} : Subgroup G) = 2 * m := by rw [hmc]; exact K.hD
   obtain ⟨J, hJ, hJ1, hJ2⟩ : ∃ J, 2 ≤ J ∧ 2 * J ≤ L - 1 ∧ L ≤ 2 * J + 2 := ⟨(L - 1) / 2, by omega, by omega, by omega⟩
-  obtain ⟨n1, n2, n3, n4⟩ := num h7 h20 hJ (fun h => by have := h6 h; omega)
+  obtain ⟨n1, n2, n3, n4⟩ := num h7 h20 hJ (fun h => by have := h6 h; omega) (fun h => by have := h5' h; omega)
   have hq : qq m ≤ A.card := hN
   have q0 : 0 < qq m := Nat.succ_pos _
   -- `A` has many points
@@ -217,18 +253,29 @@ theorem Cu.manyM [Fintype G] (K : Cu a b c D χ L y g i neg) (hw : Wind a b D y)
     refine n3.trans (max_le hq ?_)
     have h1 := rich K hw hA
     rw [← hmc] at h1
-    obtain ⟨k, k0, k1, k2⟩ := inner S K.H (A := A) (card_pos.1 (by omega)) (p := pp m) (q := qq m) (by
-      have h2 := Nat.mul_le_mul_left (qq m) h1
-      have h3 : 4 * (8 * (m - 1) - 1) * qq m ≤ 4 * (8 * (m - 1) - 1) * A.card := Nat.mul_le_mul_left _ hq
-      have h4 : qq m * (4 * crP a b c (Subgroup.closure {b, c}) g i neg A) ≤ qq m * (4 * (8 * (m - 1) - 1)) :=
+    have hd : ∀ q, q ≤ A.card → ((4 * m - 5) * q - 4 * (8 * (m - 1) - 1)) * A.card ≤ q * Tiling.X a b (Subgroup.closure {b, c}) A := by
+      intro q hq
+      have h2 := Nat.mul_le_mul_left q h1
+      have h3 : 4 * (8 * (m - 1) - 1) * q ≤ 4 * (8 * (m - 1) - 1) * A.card := Nat.mul_le_mul_left _ hq
+      have h4 : q * (4 * crP a b c (Subgroup.closure {b, c}) g i neg A) ≤ q * (4 * (8 * (m - 1) - 1)) :=
         Nat.mul_le_mul_left _ (by omega)
-      rw [pp, Nat.sub_mul]
-      have e1 : (4 * m - 5) * qq m * A.card = qq m * ((4 * m - 5) * A.card) := by ring
-      have e2 : 4 * (8 * (m - 1) - 1) * qq m = qq m * (4 * (8 * (m - 1) - 1)) := by ring
+      rw [Nat.sub_mul]
+      have e1 : (4 * m - 5) * q * A.card = q * ((4 * m - 5) * A.card) := by ring
+      have e2 : 4 * (8 * (m - 1) - 1) * q = q * (4 * (8 * (m - 1) - 1)) := by ring
       rw [mul_add] at h2
-      omega)
-    have h2 := gr_le (R := J) (by omega) k0 (fun j hj => k2 j (by omega)) (J - 1) (by omega)
-    exact h2.trans (k1 _)
+      omega
+    have h0 := card_pos.1 (show 0 < A.card by omega)
+    by_cases h6' : m ≤ 6
+    · rw [gm, if_pos h6']
+      have h9 := h6 h6'
+      have h50 : 50 ≤ A.card := by
+        obtain ⟨k, k0, k1, k2⟩ := inner3 S K.H oa ob h0 (hd (qq m) hq)
+        exact (fifty_le (R := J) h7 h6' (by omega) k0 (fun j hj => k2 j (by omega))).trans (k1 _)
+      obtain ⟨k, k0, k1, k2⟩ := inner3 S K.H oa ob h0 (hd 50 h50)
+      exact (gs_le (R := J) h7 h6' k0 (fun j hj => k2 j (by omega)) (J - 1) (by omega)).trans (k1 _)
+    · rw [gm, if_neg h6']
+      obtain ⟨k, k0, k1, k2⟩ := inner S K.H h0 (hd (qq m) hq)
+      exact (gr_le (R := J) (by omega) k0 (fun j hj => k2 j (by omega)) (J - 1) (by omega)).trans (k1 _)
   -- few edges leave `A` or `A ∪ C₀`
   have hcut := cut_small K hA hcl
   rw [← hmc] at hcut
