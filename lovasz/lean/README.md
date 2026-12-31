@@ -557,7 +557,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
 
-`PairLine/` proves Theorems 1 to 5 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+`PairLine/` proves Theorems 1 to 6 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
 
 ```lean
 theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -580,7 +580,12 @@ theorem PairLine.hamilton_comm {G : Type u} [Group G] [Fintype G] (a b c : G)
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
 
-This is Theorem 5.
+This is Theorem 5. In Theorem 6, `PairLine.hamilton_inv`, the last hypothesis is replaced by
+
+```lean
+    (hn : (a * b) ^ 2 * c * (a * b) ^ 2 ∈ Subgroup.closure ({b, c} : Set G))
+    (hinv : (a * b) ^ 2 * (b * c) ^ 2 * (a * b) ^ 2 = ((b * c) ^ 2)⁻¹)
+```
 
 | file | content |
 |---|---|
@@ -594,3 +599,5 @@ This is Theorem 5.
 | `PairLine/Cell.lean` | the extra 8-cycle |
 | `PairLine/Small.lean` | Theorem 5, with the two groups of order 48 |
 | `PairLine/Tables.lean` | tables of these two groups, written by `PairLine/certificates/make48.sh` |
+| `PairLine/Loop.lean` | the extra 16-cycle |
+| `PairLine/Inv.lean` | the choice of the matching, Theorem 6 |

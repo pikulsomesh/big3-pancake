@@ -2,7 +2,8 @@
 Needs networkx. Usage: python3 check_pair_lines.py groups.txt
 Output: |bc|, K, (|G|, blocks, neighbours of a block, octagons between two neighbours, |ac|, -), cycles in 3 tries.
 If aba commutes with c and the number of blocks is odd, a second list for the 8-cycle of section 5;
-"none" means that no 8-cycle at the block fits the matching."""
+if (ab)^2 only inverts (bc)^2, the same for the 16-cycle of section 6.
+"none" means that no such cycle at the block fits the matching."""
 import sys,ast,random,networkx as nx
 from collections import Counter
 random.seed(5)
@@ -44,18 +45,25 @@ def cell(N,n,a,b,c,E,O,S):
     r=random.randrange(n);mate={}
     for u,v in nx.max_weight_matching(S.subgraph(set(S)-{r}),maxcardinality=True): mate[u]=v;mate[v]=u
     if len(mate)!=n-1: return 'nopm'
-    X=[x for x in range(N) if E[x]==r and E[a[x]]!=E[a[c[x]]]!=mate[E[a[x]]]]
+    def path(x):
+        C=[x]
+        while 1:
+            for s in (c,a,b,a): C.append(s[C[-1]])
+            if C[-1]==x: return C[:-1]
+    X=[]
+    for x in range(N):
+        if E[x]==r:
+            C=path(x);Q={E[y] for y in C}-{r}
+            if len(Q)>1 and not any(mate[q] in Q for q in Q): X.append(C)
     if not X: return 'none'
-    C=[random.choice(X)]
-    for s in [c,a,b,a,c,a,b]: C.append(s[C[-1]])
-    assert a[C[-1]]==C[0] and len(set(C))==8
-    uf=nx.utils.UnionFind(S.nodes);uf.union(r,E[a[C[0]]],E[a[c[C[0]]]]);T=[]
+    C=random.choice(X);l=len(C);assert len(set(C))==l
+    uf=nx.utils.UnionFind(S.nodes);uf.union(r,*(E[y] for y in C));T=[]
     ed=list(S.edges);random.shuffle(ed)
     for u,v in list(mate.items())+ed:
         if uf[u]!=uf[v]: uf.union(u,v);T.append((u,v))
     sw=set(random.choice([O[x] for x in range(N) if (E[x],E[a[x]])==(u,v)]) for u,v in T)
     nb=[{c[v],a[v] if O[v] in sw else b[v]} for v in range(N)]
-    for i in range(8): nb[C[i]]^={C[i-1],C[(i+1)%8]}   # leave out one edge of the 8-cycle, use the other
+    for i in range(l): nb[C[i]]^={C[i-1],C[(i+1)%l]}   # leave out one edge of the closed path, use the other
     return walk(N,[sorted(x) for x in nb])
 for fn in sys.argv[1:]:
   dn=set()
@@ -96,5 +104,5 @@ for fn in sys.argv[1:]:
             elif O[x] in sw or O[x] in Pn: nb.append((c[x],a[x]))
             else: nb.append((c[x],b[x]))
         res.append(walk(N,nb))
-    if n%2 and (K+1)%M==0: print(M,K,key,res,'8-cycle',[cell(N,n,a,b,c,E,O,S) for _ in range(3)],flush=True)
+    if n%2 and 2*(K+1)%M==0: print(M,K,key,res,'%d-cycle'%(16 if (K+1)%M else 8),[cell(N,n,a,b,c,E,O,S) for _ in range(3)],flush=True)
     else: print(M,K,key,res,flush=True)
