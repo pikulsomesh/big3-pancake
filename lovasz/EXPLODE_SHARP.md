@@ -1,6 +1,6 @@
 # Exploding one point: degree 16 is enough
 
-**Status.** Both statements in section 1 are proved in Lean with nothing assumed ([lean/ExplodeSharp](lean/ExplodeSharp)). A second AI session compared the statements with this page, re-derived sections 2 to 4 and found no gap. The same holds for section 5, which lowers the bounds from 52 and 26 to 28 and 14 and is in Lean too. And for section 6, which lowers them to 24 and 12. Section 7 lowers them to 16 and 8 and is in Lean; it has not had a second check yet. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
+**Status.** Both statements in section 1 are proved in Lean with nothing assumed ([lean/ExplodeSharp](lean/ExplodeSharp)). A second AI session compared the statements with this page, re-derived sections 2 to 4 and found no gap. The same holds for section 5, which lowers the bounds from 52 and 26 to 28 and 14 and is in Lean too. And for section 6, which lowers them to 24 and 12. And for section 7, which lowers them to 16 and 8. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
 
 This file improves the constants of [EXPLODE.md](EXPLODE.md) when K has odd order. The 2-factor and its cycles are the same. Only the count that gives the tree is new.
 
@@ -145,7 +145,7 @@ The complement has weight at least 2(n − p(E)), so its condition holds if k₀
 | three or more vertices, k ≤ 6 | n + T/5 |
 | three or more vertices, k ≥ 7 | n + 3T/10 |
 
-For one vertex of weight 2 we have g + γ = l + γ − n and l + t = 2n − 2, and at most one block has n − nT/(2n − 2) < γ. For two vertices use q ≤ 1, 2, 4 for p = 0, 1, 2. For more vertices it is enough that n(z − 2) − q + γp ≥ ρ(nk − 2p − 2q) for ρ = 1/5 or 3/10 and all q ≥ 0 with 2q ≤ min(k² − z − 3p, nk − 2p). This is linear in q, a finite check for small k and clear for large k. There is equality for n = 10 and four vertices of weight 2.
+For one vertex of weight 2 we have g + γ = l + γ − n and l + t = 2n − 2, and at most one block has n − nT/(2n − 2) < γ. For two vertices use q ≤ 1, 2, 4 for p = 0, 1, 2. For more vertices it is enough that n(z − 2) − q + γp ≥ ρ(nk − 2p − 2q) for ρ = 1/5 or 3/10 and all q ≥ 0 with 2q ≤ min(k² − z − 3p, nk − 2p). This is linear in q, a finite check for small k and clear for large k. There is equality in some cases, for example for n = 10 and four vertices of weight 2.
 
 **Blocks.** Let S, O, A and α be as in section 4, let p = p(A), let c be the number of triples that meet A and are not in B, counted once for each part of S they meet, and let σ be the sum the parts of S pay. Then
 
@@ -165,6 +165,8 @@ If |O| ≤ 1 and α ≤ n, each part of S pays at least n + 1 − α, as in sect
 
 ## 8. What is left for K = 1
 
-Let K = 1 and let |bc| be even. The orders 4 and 6 are settled in other files, and for |bc| = 2 the graph has girth 4 (section 2 of [GIRTH_OTHER.md](GIRTH_OTHER.md)). So no even |bc| is left, whatever |ac| is. With a and b exchanged, the same holds for |ac| even and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1. So if both overlaps are trivial, what remains has |ac| and |bc| odd.
+Let K = 1 and let |bc| be even. The order 4 is settled in [ORDER4.md](ORDER4.md), and for |bc| = 2 the graph has girth 4 (section 2 of [GIRTH_OTHER.md](GIRTH_OTHER.md)). So the only even order left is 6, whatever |ac| is. For |bc| = 6, [ORDER6.md](order6/ORDER6.md) settles |ac| = 5, 6, 7, and all |ac| ≥ 5 if ⟨a, c⟩ ∩ b⟨a, c⟩b = 1. |ac| = 3 is in [ORDER3_ALL.md](ORDER3_ALL.md). When that overlap is not trivial, [FACE_ALL.md](FACE_ALL.md) with a and b exchanged settles some more groups. We have not found a file that covers the rest, for example a group of order 5,760 with |ac| = 15, where that overlap has order 3.
+
+With a and b exchanged, all this holds for |ac| even and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1. So if both overlaps are trivial, what remains has |ac| and |bc| odd.
 
 For |bc| odd see [CHAINS.md](CHAINS.md) and [ODD_SHARP.md](ODD_SHARP.md). The case |K| even still needs the constants of EXPLODE.md and [EVEN_CASES.md](EVEN_CASES.md).
