@@ -21,3 +21,9 @@ The folder `/tmp/sh` is written into `graphs.g`.
 
     echo 'run(15,3000,250); QUIT;' > b.g; gap -q stuck.g b.g          # degree, group order, class size
     echo 'one(15,28,15,2); QUIT;' > e.g; gap -q two_orbits.g e.g      # degree, group number, class size, order
+
+**Section 5, good subgroups** (conditions of Theorem 6). For each degree:
+
+    echo 'LoadPackage("transgrp");; Read("good.g"); runp(15,3000,250); QUIT;' > p.g; gap -q p.g   # degree, group order, class size
+
+It prints a line `MISS` for a case with an edge that no subgroup covers. `good_max.g` is the same for maximal subgroups only.

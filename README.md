@@ -118,7 +118,7 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/FACE_ALL.md`](lovasz/FACE_ALL.md) removes the bound on |bc|: when |ac| is even, 4 ≤ |ac| ≤ |bc|, and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is always a Hamilton cycle. This is proved in Lean with nothing assumed, by a shorter count ([`lovasz/lean/FaceAll`](lovasz/lean/FaceAll/README.md)).
 
-[`lovasz/EXPLODE.md`](lovasz/EXPLODE.md) needs no condition on |ac|: when |bc| is even and at least 21,000 and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is a Hamilton cycle. It changes the cycles around one point instead of along a closed walk. Proved in Lean with nothing assumed.
+[`lovasz/EXPLODE.md`](lovasz/EXPLODE.md) needs no condition on |ac|: when |bc| is even and at least 21,000 and ⟨b, c⟩ meets a⟨b, c⟩a only in 1, there is a Hamilton cycle. It changes the cycles around one point instead of along a closed walk. Proved in Lean with nothing assumed. [`lovasz/EXPLODE_SHARP.md`](lovasz/EXPLODE_SHARP.md) lowers 21,000 to 26, also in Lean.
 
 [`lovasz/ODD_ORDERS.md`](lovasz/ODD_ORDERS.md) allows |ac| and |bc| to be both odd: when no extra relation has at most 4 letters a and |bc| is large against log |G| / log |bc|, there is a Hamilton cycle. Proved in Lean with nothing assumed ([`lovasz/lean/OddOrders`](lovasz/lean/OddOrders/README.md)).
 

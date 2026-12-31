@@ -411,10 +411,13 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/Grow.lean` | the claim of section 3: property (∗) is `State`, the growing step is `State.grow` |
 | `Shifts/Main.lean` | the theorem, coset graphs, simple groups |
 | `Shifts/Lift.lean` | symmetries that may fix vertices: `hasTour_of_fixing` (reduction to one class), `isHamiltonian_of_nilpotent` |
+| `Shifts/Orbits.lean` | two adjacent orbits can always be joined (`exists_step`), paths of orbits, a good subgroup is enough (`tour_of_path`) |
+| `Shifts/Ladder.lean` | subgroups that meet every coset: `EdgeFull.step`, `Ladder.edgeFull` |
+| `Shifts/Symmetric.lean` | symmetric groups with transpositions and alternating groups with 3-cycles, acting on any set |
 
 `Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
 
-`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End` and `Mathlib.GroupTheory.Nilpotent`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, `Mathlib.GroupTheory.Nilpotent` and `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
 
 ## Two generators of order 4 or 6
 
@@ -551,3 +554,27 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 `SmallM/` proves Theorem A of [`../small_m/SMALL_M.md`](../small_m/SMALL_M.md). For |bc| ≥ 7 it is the statement of `Sparse/` with 7 instead of 21 (`SmallM.hamilton_cycle_of_noShort`); for |bc| = 6 and 5 one needs |ac| ≥ 5 and no extra relation with at most 18 and 28 letters a (`SmallM.hamilton_cycle_of_six`, `SmallM.hamilton_cycle_of_five`). Nothing published is assumed. See [its page](SmallM/README.md).
 
 `FewCommon/` proves Theorem B of the same page with the constant 400 instead of 100: D ∩ aDa = 1, two points have at most J common neighbours, |bc| ≥ 400 J. Nothing published is assumed. The main statement is `FewCommon.hamilton_cycle_of_common`. See [its page](FewCommon/README.md).
+
+## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
+
+`PairLine/` proves Theorems 1 to 4 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+
+```lean
+theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hab : orderOf (a * b) = 4) (hbc : 3 ≤ orderOf (b * c))
+    (hn : (a * b) ^ 2 * c * (a * b) ^ 2 ∈ Subgroup.closure ({b, c} : Set G))
+    (hev : Even (Subgroup.closure ({b, c, (a * b) ^ 2} : Set G)).index) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+`hamilton_not_four` and `hamilton_not_conj` replace the last condition by "4 does not divide |bc|" and "no conjugate of (ab)² is a power of bc". `hamilton_exploded` is Theorem 4; the matching `M` is one of its hypotheses.
+
+| file | content |
+|---|---|
+| `PairLine/Core.lean` | the four-group ⟨b, (ab)²⟩ and walks along a line |
+| `PairLine/Tree.lean` | functions constant along the 2-factor are constant |
+| `PairLine/Graph.lean` | perfect matchings of vertex-transitive graphs (Gallai's lemma), trees that contain a matching |
+| `PairLine/Build.lean` | from a matching to a Hamilton cycle |
+| `PairLine/Main.lean` | the theorems |
