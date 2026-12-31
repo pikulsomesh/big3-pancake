@@ -11,7 +11,7 @@ number of agents given up, the broken pairs and the surplus of the slots as loss
 namespace Pancake.FT.Att
 open Pancake.Rows Pancake.FT.Restart Finset
 
-variable {α : Type} {GQ E A : Links α} {B N H : ℕ} {h : Fin N → Fin H} {R : Equiv.Perm (Fin N) → Fin N → List (Row α)}
+variable {α : Type} {GQ E A : Links α} {B B' N H : ℕ} {h : Fin N → Fin H} {R : Equiv.Perm (Fin N) → Fin N → List (Row α)}
 
 theorem Policy.run (O : Policy GQ E A B h R) (hG : ∃ T, Full T ∧ Realizes T GQ) (σ : Equiv.Perm (Fin N)) : Run GQ (R σ) B (Bef h σ) :=
   ⟨hG, O.once σ, fun _ _ hr _ hv => O.cut_in hr hv, fun i => (length_le_flatten (O.nonempty σ i)).trans (O.size σ i), O.nonempty σ, O.works σ⟩
@@ -29,6 +29,44 @@ theorem few_links [Fintype α] (F : Fin N → List (Sym2 (End α))) (hF : ∀ i,
   rw [this, Set.ncard_coe_finset, Set.ncard_eq_toFinset_card']
   refine (card_biUnion_le_card_mul _ _ B fun i _ => (List.toFinset_card_le _).trans (hF i)).trans ?_
   rw [mul_comm]
+
+/-- the pairs at one agent -/
+theorem Start.agent [Fintype α] [DecidableEq α] {GP : Links α} {D : ℕ} {UV : Finset (End α × End α)} {ops : Links α → List (List (Row α))}
+    (SP : Start GP E A B D UV ops) (O : Policy GQ E A B' h R) (hG : ∃ T, Full T ∧ Realizes T GP) (i : Fin N) :
+    (∑ y ∈ UV, ind (EndOf R i y.2) ≤ (2 * B' : ℕ)) ∧ ∑ y ∈ UV, ind (EndOf R i y.1) ≤ (2 * B' : ℕ) := by
+  classical
+  have mP := Matching.of_real hG
+  have plan0 := SP.plan ∅ (Set.empty_subset _)
+  have sep0 := plan_sep plan0
+  have sub0 : ∀ v ∈ (ops ∅).flatten.flatten, cut v ∈ GP := fun v hv => ((plan0.all _).2 ⟨v, hv, rfl⟩).1
+  have injUV : ∀ y ∈ UV, ∀ y' ∈ UV, (y.1 = y'.1 → y = y') ∧ (y.2 = y'.2 → y = y') := by
+    intro y hy y' hy'
+    obtain ⟨r, hr, -, v, w, h1, h2, rfl⟩ := (SP.ends ∅ (Set.empty_subset _) y).1 hy
+    obtain ⟨r', hr', -, v', w', h1', h2', rfl⟩ := (SP.ends ∅ (Set.empty_subset _) y').1 hy'
+    have mv := List.mem_of_head? h1
+    have mv' := List.mem_of_head? h1'
+    have mw := List.mem_of_getLast? h2
+    have mw' := List.mem_of_getLast? h2'
+    have cG : ∀ {r v}, r ∈ (ops ∅).flatten → v ∈ r → cut v ∈ GP := fun hr hv => sub0 _ (List.mem_flatten.2 ⟨_, hr, hv⟩)
+    constructor
+    · intro e
+      obtain rfl := sep0.uniq r hr r' hr' v mv v' mv' (cut_eq_of_end mP (cG hr mv) (cG hr' mv') (.inl rfl) (.inl e))
+      rw [h1, Option.some_inj] at h1'; rw [h2, Option.some_inj] at h2'; rw [h1', h2']
+    · intro e
+      obtain rfl := sep0.uniq r hr r' hr' w mw w' mw' (cut_eq_of_end mP (cG hr mw) (cG hr' mw') (.inr rfl) (.inr e))
+      rw [h1, Option.some_inj] at h1'; rw [h2, Option.some_inj] at h2'; rw [h1', h2']
+  have h0 : (univ.filter fun e : End α => EndOf R i e).card ≤ 2 * B' := by convert O.endOf_card i
+  constructor
+  · rw [sum_ind]
+    have : (UV.filter fun y => EndOf R i y.2).card ≤ (univ.filter fun e : End α => EndOf R i e).card :=
+      card_le_card_of_injOn (·.2) (fun y hy => by
+        simpa using (mem_filter.1 (mem_coe.1 hy)).2) fun y hy y' hy' e => (injUV y (mem_filter.1 (mem_coe.1 hy)).1 y' (mem_filter.1 (mem_coe.1 hy')).1).2 e
+    exact_mod_cast this.trans h0
+  · rw [sum_ind]
+    have : (UV.filter fun y => EndOf R i y.1).card ≤ (univ.filter fun e : End α => EndOf R i e).card :=
+      card_le_card_of_injOn (·.1) (fun y hy => by
+        simpa using (mem_filter.1 (mem_coe.1 hy)).2) fun y hy y' hy' e => (injUV y (mem_filter.1 (mem_coe.1 hy)).1 y' (mem_filter.1 (mem_coe.1 hy')).1).1 e
+    exact_mod_cast this.trans h0
 
 /-- the ticks of the slots -/
 theorem slot_lt {m : ℕ} {f : Fin N → Fin m} (i j : Fin N) :
@@ -103,36 +141,7 @@ theorem core : ∃ c : ℚ, 0 ≤ c ∧ ∀ (B D H m T : ℕ) (ε : ℚ), 0 < ε
     obtain ⟨i, h1, h2, h3⟩ := mem_tick.1 hr
     exact ⟨i, h1, _, h3, by omega⟩
   -- the number of pairs at one agent
-  have injUV : ∀ y ∈ UV, ∀ y' ∈ UV, (y.1 = y'.1 → y = y') ∧ (y.2 = y'.2 → y = y') := by
-    intro y hy y' hy'
-    obtain ⟨r, hr, -, v, w, h1, h2, rfl⟩ := (SP.ends F' hF'A y).1 hy
-    obtain ⟨r', hr', -, v', w', h1', h2', rfl⟩ := (SP.ends F' hF'A y').1 hy'
-    have mv := List.mem_of_head? h1
-    have mv' := List.mem_of_head? h1'
-    have mw := List.mem_of_getLast? h2
-    have mw' := List.mem_of_getLast? h2'
-    have cG : ∀ {r v}, r ∈ (ops F').flatten → v ∈ r → cut v ∈ GP := fun hr hv => sub0 _ (List.mem_flatten.2 ⟨_, hr, hv⟩)
-    constructor
-    · intro e
-      obtain rfl := sep0.uniq r hr r' hr' v mv v' mv' (cut_eq_of_end mP (cG hr mv) (cG hr' mv') (.inl rfl) (.inl e))
-      rw [h1, Option.some_inj] at h1'; rw [h2, Option.some_inj] at h2'; rw [h1', h2']
-    · intro e
-      obtain rfl := sep0.uniq r hr r' hr' w mw w' mw' (cut_eq_of_end mP (cG hr mw) (cG hr' mw') (.inr rfl) (.inr e))
-      rw [h1, Option.some_inj] at h1'; rw [h2, Option.some_inj] at h2'; rw [h1', h2']
-  have atAgent : ∀ i, (∑ y ∈ UV, ind (EndOf R i y.2) ≤ (2 * B : ℕ)) ∧ ∑ y ∈ UV, ind (EndOf R i y.1) ≤ (2 * B : ℕ) := by
-    intro i
-    have h0 : (univ.filter fun e : End α => EndOf R i e).card ≤ 2 * B := by convert O.endOf_card i
-    constructor
-    · rw [sum_ind]
-      have : (UV.filter fun y => EndOf R i y.2).card ≤ (univ.filter fun e : End α => EndOf R i e).card :=
-        card_le_card_of_injOn (·.2) (fun y hy => by
-          simpa using (mem_filter.1 (mem_coe.1 hy)).2) fun y hy y' hy' e => (injUV y (mem_filter.1 (mem_coe.1 hy)).1 y' (mem_filter.1 (mem_coe.1 hy')).1).2 e
-      exact_mod_cast this.trans h0
-    · rw [sum_ind]
-      have : (UV.filter fun y => EndOf R i y.1).card ≤ (univ.filter fun e : End α => EndOf R i e).card :=
-        card_le_card_of_injOn (·.1) (fun y hy => by
-          simpa using (mem_filter.1 (mem_coe.1 hy)).2) fun y hy y' hy' e => (injUV y (mem_filter.1 (mem_coe.1 hy)).1 y' (mem_filter.1 (mem_coe.1 hy')).1).1 e
-      exact_mod_cast this.trans h0
+  have atAgent : ∀ i, (∑ y ∈ UV, ind (EndOf R i y.2) ≤ (2 * B : ℕ)) ∧ ∑ y ∈ UV, ind (EndOf R i y.1) ≤ (2 * B : ℕ) := SP.agent O hG'
   obtain ⟨o, ho⟩ := O'.shift UV (b := 2 * B) hT g (fun i => by simpa only [endR] using atAgent i)
   simp only [endR] at ho
   set s : Fin N → ℕ := fun i => (g i).val * (T + B) + (o i).val with hs
