@@ -414,10 +414,25 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/Orbits.lean` | two adjacent orbits can always be joined (`exists_step`), paths of orbits, a good subgroup is enough (`tour_of_path`) |
 | `Shifts/Ladder.lean` | subgroups that meet every coset: `EdgeFull.step`, `Ladder.edgeFull` |
 | `Shifts/Symmetric.lean` | symmetric groups with transpositions and alternating groups with 3-cycles, acting on any set |
+| `Shifts/AbelianLift.lean` | lifting a tour through a commutative normal subgroup (`abelian_lift`) |
+| `Shifts/Blocks.lean` | lifting from a quotient of the action (`lift_fiber`), the block step (`tour_of_block`) |
+| `Shifts/Solvable.lean` | solvable groups (`isHamiltonian_of_solvable`), the reduction to the actions described by `Core` (`hasTour_of_core`) |
+
+The theorem for solvable groups, where elements of S may fix vertices:
+
+```lean
+theorem Shifts.isHamiltonian_of_solvable {G : Type u} {V : Type v} [Group G] [Finite G]
+    [Group.IsSolvable G] [Fintype V] [DecidableEq V] [MulAction G V]
+    [MulAction.IsPretransitive G V] (h3 : 3 ≤ Fintype.card V) {X : SimpleGraph V} (S : Set G)
+    (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) (hgen : Subgroup.closure S = ⊤)
+    (hadj : ∀ s ∈ S, ∀ x : V, s • x = x ∨ X.Adj x (s • x)) : X.IsHamiltonian
+```
+
+It uses the layer lemma from `NormalCayley/`.
 
 `Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
 
-`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, `Mathlib.GroupTheory.Nilpotent` and `Mathlib.GroupTheory.SpecificGroups.Alternating`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and `leanchecker` accepts the files. They need `Mathlib.Algebra.Order.Group.End`, `Mathlib.GroupTheory.Nilpotent`, `Mathlib.GroupTheory.SpecificGroups.Alternating` and `Mathlib.GroupTheory.GroupAction.Blocks`, which our partial mathlib pack lacks (add it with `addmod.sh`). Compiled by calling `lean` directly, not through `lake`.
 
 ## Two generators of order 4 or 6
 
@@ -557,7 +572,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
 
-`PairLine/` proves Theorems 1 to 4 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+`PairLine/` proves Theorems 1 to 5 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
 
 ```lean
 theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -571,10 +586,26 @@ theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
 
 `hamilton_not_four` and `hamilton_not_conj` replace the last condition by "4 does not divide |bc|" and "no conjugate of (ab)² is a power of bc". `hamilton_exploded` is Theorem 4; the matching `M` is one of its hypotheses.
 
+```lean
+theorem PairLine.hamilton_comm {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hab : orderOf (a * b) = 4) (hbc : 3 ≤ orderOf (b * c))
+    (hcomm : a * b * a * c = c * (a * b * a)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+This is Theorem 5.
+
 | file | content |
 |---|---|
 | `PairLine/Core.lean` | the four-group ⟨b, (ab)²⟩ and walks along a line |
 | `PairLine/Tree.lean` | functions constant along the 2-factor are constant |
 | `PairLine/Graph.lean` | perfect matchings of vertex-transitive graphs (Gallai's lemma), trees that contain a matching |
 | `PairLine/Build.lean` | from a matching to a Hamilton cycle |
-| `PairLine/Main.lean` | the theorems |
+| `PairLine/Main.lean` | Theorems 1 to 4 |
+| `PairLine/Forest.lean` | a matching that misses one vertex, trees that grow out of a set of vertices |
+| `PairLine/Arms.lean` | the argument of `Tree.lean` around a set of blocks in which other edges are changed |
+| `PairLine/Cell.lean` | the extra 8-cycle |
+| `PairLine/Small.lean` | Theorem 5, with the two groups of order 48 |
+| `PairLine/Tables.lean` | tables of these two groups, written by `PairLine/certificates/make48.sh` |
