@@ -31,7 +31,8 @@ OPENER = urllib.request.build_opener(NoRedirect)
 WRITE = False
 
 
-def call(step, method, url, data=None, ctype="application/json", missing_ok=False):
+def call(step, method, url, data=None, ctype="application/json", missing_ok=False,
+         accept="application/json"):
     if not url.startswith(BASE + "/api/") or "publish" in url or "/actions" in url:
         stop(f"{step}: address not allowed")
     if any(str(i) in url for i in PUBLISHED):
@@ -42,7 +43,7 @@ def call(step, method, url, data=None, ctype="application/json", missing_ok=Fals
         data = json.dumps(data).encode()
     req = urllib.request.Request(url, data=data, method=method, headers={
         "Authorization": "Bearer " + os.environ["ZENODO_TOKEN"].strip(),
-        "Accept": "application/json", "User-Agent": "zenodo-draft-script/1.0"})
+        "Accept": accept, "User-Agent": "zenodo-draft-script/1.0"})
     if data is not None:
         req.add_header("Content-Type", ctype)
     try:
@@ -79,7 +80,8 @@ def links(meta):
 
 def reserved(did):
     """The DOI that is stored on the draft itself, or None."""
-    rec = call("Read DOI", "GET", f"{BASE}/api/records/{did}/draft", missing_ok=True)
+    rec = call("Read DOI", "GET", f"{BASE}/api/records/{did}/draft", missing_ok=True,
+               accept="application/vnd.inveniordm.v1+json")  # the plain JSON form leaves out pids
     return ((rec.get("pids") or {}).get("doi") or {}).get("identifier")
 
 
