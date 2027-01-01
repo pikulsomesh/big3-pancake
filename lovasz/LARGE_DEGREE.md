@@ -12,16 +12,16 @@ In particular |bc| ≥ 1.8 · 10⁹ |K| is enough. If K contains only powers of 
 
 | case | bound for m′ | where |
 |---|---|---|
-| K inside ⟨bc⟩, \|bc\| even | 22 (6 for \|K\| odd) | Theorem 7 |
+| K inside ⟨bc⟩, \|bc\| even | 5 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K inside ⟨bc⟩, \|bc\| odd | 4,292,470 | Theorem 6 |
-| K contains a reflection r, (rb)² ∈ K₀ | 44 | Theorem 8 |
+| K contains a reflection r, (rb)² ∈ K₀ | 10 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K contains a reflection r, (rb)² ∉ K₀ | 1.8 · 10⁹ | Theorem 9 |
 | K = 1, \|bc\| odd | 4,210,850 | [CHAINS.md](CHAINS.md), Theorem 15 |
 | K = 1, \|bc\| even | none | [EXPLODE_SHARP.md](EXPLODE_SHARP.md) |
 
-Sections 2 to 5 have earlier, larger bounds. Their arguments are used again in sections 6 to 8.
+Sections 2 to 5 have earlier, larger bounds, and section 7 has 22 and 44 for the first and third row. Their arguments are used again in sections 6 to 8.
 
-If K = K₀, a point has d = |D|/|K| = 2m′ neighbours. So the bounds 12 and 44 for d in Theorem 7 give those in the first row.
+If K = K₀, a point has d = |D|/|K| = 2m′ neighbours. So the bound d ≥ 10 gives the 5 in the first row.
 
 ## 2. (rb)² ∈ K₀
 
@@ -94,9 +94,9 @@ Proof (outline). As in section 4 it is enough to find a suitable 2-factor in G/K
 
 > **Theorem 7.** Let |bc| be even, let K contain only powers of bc, and let a point have d ≥ 44 neighbours. Then X has a Hamilton cycle. For |K| odd d ≥ 12 is enough.
 
-> **Theorem 8.** Let K contain an element r outside ⟨bc⟩ with (rb)² ∈ K₀, and let m′ ≥ 44. Then X has a Hamilton cycle. |bc| and |K₀| may be even or odd.
+> **Theorem 8.** Let K contain an element r outside ⟨bc⟩ with (rb)² ∈ K₀, and let m′ ≥ 44. Then X has a Hamilton cycle. (|bc| is then even; |K₀| may be even or odd.)
 
-For |K| odd Theorem 7 is the theorem of [EXPLODE_SHARP.md](EXPLODE_SHARP.md). Before, 168,000 and 177,031 were needed.
+For |K| odd Theorem 7 is the theorem of [EXPLODE_SHARP.md](EXPLODE_SHARP.md). Before, 168,000 and 177,031 were needed. A sharper count lowers 44 to 10 in both theorems, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
 
 Proof (outline). Explode the point P = D, and let d = 2n. For |K| even, and also for Theorem 8 when r commutes with ab, the 2-factor has v − 1 cycles, an odd number: one over each point that is not a neighbour of P, and two over each of n pairs of neighbours. We need a tree of hexagons away from P on these cycles.
 1. Count the hexagons in units, as in EXPLODE_SHARP.md. A cycle of the first kind has degree n, the others n − 1, and two cycles share at most 2 units. The automorphism that exchanges the two cycles over a pair gives this, and it gives lower bounds for the number of units between a set of cycles and its complement.

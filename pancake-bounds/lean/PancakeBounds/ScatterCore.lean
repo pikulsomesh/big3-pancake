@@ -99,7 +99,7 @@ theorem core (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ (ℓ : ℕ) (C : ℚ), 0 
     obtain ⟨x, h1, h2⟩ := hl; exact ⟨x, h1, h2.symm⟩
   have hD : ∀ W, Dir (Y (links P) rw' W) := fun W => Y_dir (fun l hl => by obtain ⟨a, h⟩ := hG l hl; exact ⟨a, _, h⟩)
     (fun i l hl => by obtain ⟨x, -, h⟩ := hcd i l hl; exact ⟨_, _, h⟩) W
-  obtain ⟨X, f, good, hg, hcount⟩ := fine (Fin n) ι P (links P) rw' hP subset_rfl O hD fun W X i hi hL =>
+  obtain ⟨X, f, good, hg, hcount⟩ := fine (Fin n) ι P (links P) rw' hP subset_rfl O fun W X i hi hL =>
     H.legal hG O hD (by omega) W X i hi hL
   rw [Fintype.card_fin] at hcount
   have hM := Matching.of_real O.real
