@@ -258,7 +258,7 @@ Lean: `EvenFour.hamilton_cycle_of_ne_six` (Theorem 7), `EvenFour.hamilton_cycle_
 
 ## 10. What is left
 
-- K contains only powers of bc and d = 6, that is |bc| = 3|K|. There the tree does not always exist (v = 8, LARGE_DEGREE.md, section 9). For K = 1 nothing is left, see EXPLODE_SHARP.md.
+- K contains only powers of bc and d = 6, that is |bc| = 3|K|. There the tree does not always exist (v = 8, LARGE_DEGREE.md, section 13). For K = 1 nothing is left, see EXPLODE_SHARP.md.
 - K contains a reflection r with (rb)² ∈ K₀, and |bc|/|K₀| ≤ 6.
 - K contains a reflection r with (rb)² ∉ K₀. There the cycles have another shape.
 - |bc| odd and K = K₀.
