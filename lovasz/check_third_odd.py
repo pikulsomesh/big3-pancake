@@ -4,12 +4,13 @@ m = |abac| / |K0| is odd and small.
 
 1. m = 3, 5, 7, 9 and 11 with |K0| from 1 to 9: subgroups of B x D_q, where D_q is the dihedral group of order 2q. B is
    the symmetric group of degree 4 (m = 3), the symmetry group of the icosahedron (m = 5), or PGL(2, p).
+   For m = 9 also the turn 3, which is not prime to m.
    All steps are carried out as in check_three_lift.py, and the Hamilton cycle is walked: every step is a generator and
    every element is visited exactly once. The tree and the choices in G are found by a random search.
 2. m = 5 and the turn 2: the hexagon in reserve of section 3, on the third point of the first hexagon.
-3. The list of the numbers m that are left, from the conditions of the theorem.
+3. The list of the numbers m and k that are left, from the conditions of the theorem.
 
-usage: python3 check_third_odd.py       (about 10 seconds)
+usage: python3 check_third_odd.py       (about 20 seconds)
 """
 import random
 from itertools import permutations
@@ -84,6 +85,25 @@ def reserve():
     print('m = 5, turn 2: 12 points, the hexagon in reserve has two points off the neighbours of both points of the curve')
 
 
+def linear(p, m, turns, rng):
+    """Generators of PGL(2, p) with |abac| = m and D n aDa = {1, r}, where the turn of r is one of the given ones."""
+    for a, b, c, mul in triples(p, lambda x, y, z: z == m, rng):
+        t = mul(mul(a, b), a)
+        D, x = [ONE], mul(t, c)
+        while x != ONE:
+            D.append(x)
+            x = mul(x, mul(t, c))
+        D += [mul(x, t) for x in D]
+        K = [x for x in D if x != ONE and mul(mul(a, x), a) in D]
+        if len(K) != 1 or K[0] in D[:m]:
+            continue
+        x, k = c, 1
+        while x != K[0]:
+            x, k = mul(mul(x, t), c), k + 1
+        if min(k, m - k) in turns and len(elements([a, b, c], ONE, mul)[1]) == p * (p * p - 1):
+            return a, b, c, mul
+
+
 def main():
     rng = random.Random(3)
     s4 = ((1, 0, 2, 3), (0, 2, 1, 3), (0, 1, 3, 2))
@@ -93,34 +113,22 @@ def main():
         a, b, c, one = icosahedral(turn)
         for q in (1, 2, 3, 4, 7, 9):
             report('icosahedron and D_%d' % q, with_dihedral(a, b, c, pmul, one, 5, q, rng))
-    for p, want in ((7, {7: (1, 2, 4)}), (11, {11: (1, 3)}), (13, {7: (1, 3)}), (17, {9: (1, 2, 4)}), (19, {9: (1, 2, 5)})):
-        for a, b, c, mul in triples(p, lambda x, y, z: z in want, rng):
-            t = mul(mul(a, b), a)
-            m = next(m for m in want)
-            D, x = [ONE], mul(t, c)
-            while x != ONE:
-                D.append(x)
-                x = mul(x, mul(t, c))
-            D += [mul(x, t) for x in D]
-            K = [x for x in D if x != ONE and mul(mul(a, x), a) in D]
-            if len(D) != 2 * m or len(K) != 1 or K[0] in D[:m]:
-                continue
-            if len(elements([a, b, c], ONE, mul)[1]) != p * (p * p - 1):
-                continue
-            for q in want.pop(m):
-                assert gcd(m, q) == 1
-                report('PGL(2, %d) and D_%d' % (p, q), with_dihedral(a, b, c, mul, ONE, m, q, rng))
-            if not want:
-                break
+    for p, m, turns, orders in ((7, 7, (1, 2, 3), (1, 2, 4)), (11, 11, (1, 2, 3, 4, 5), (1, 3)), (13, 7, (1, 2, 3), (1, 3)),
+                                (17, 9, (1, 2, 4), (1, 2, 4)), (19, 9, (1, 2, 4), (1, 2, 5)), (19, 9, (3,), (1, 2, 5))):
+        a, b, c, mul = linear(p, m, turns, rng)
+        for q in orders:
+            assert gcd(m, q) == 1
+            report('PGL(2, %d) and D_%d' % (p, q), with_dihedral(a, b, c, mul, ONE, m, q, rng))
     reserve()
     left = []
     for m in range(3, 2000, 2):
         w = sum(1 for p in range(2, m + 1) if m % p == 0 and all(p % q for q in range(2, p)))
-        if m >= 47 or w == 1 and (m >= 23 or all(gcd(n, m) == 1 for n in range(1, (m + 1) // 2))):
-            continue
-        left.append(m)
-    print('left:', *left)
-    assert left == [9, 15, 21, 33, 35, 39, 45]
+        for k in range(1, (m + 1) // 2):
+            if not (m >= 47 or gcd(k, m) == 1 or w == 1 and m >= 23 or m in (9, 15, 21, 33, 35, 39)
+                    or m == 45 and (k % 5 == 0 or k % 9 == 0)):
+                left.append((m, k))
+    print('left (m, k), only if two points on a hexagon have more than 2 common neighbours:', *left)
+    assert left == [(45, 3), (45, 6), (45, 12), (45, 21)]
 
 
 if __name__ == '__main__':
