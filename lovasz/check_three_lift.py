@@ -8,16 +8,16 @@ The groups come from triples in PGL(2, p) with overlap {1, r} and |abac| = m, as
   Groups of 2 x 2 matrices of determinant 1 or -1 modulo p, for p = 3 modulo 4. Then K0 = {1, -1}.
 
 All steps of section 7 are carried out:
-  u = (r a)^2 generates a normal subgroup S of K0, and M = G/S;
+  u = (r a)^2 generates a normal subgroup U of K0 of order e, and M = G/U;
   one copy of the curve is closed in M, and only its links are left out;
   the circles of the pattern in M lie over the circles of the pattern in G/K0;
   a tree of free hexagons gives one circle in M, and the diagonals are changed into a- or b-edges;
-  the same choices in G. If |S| is a power of 2 this must give one circle again. Otherwise single hexagons
+  the same choices in G. If e is a power of 2 this must give one circle again. Otherwise single hexagons
   are changed until one circle is left;
   the result is walked: every step is a generator and every element is visited exactly once.
 The orders are far below the bounds of the theorem, so the tree and the last changes are found by a search.
 
-usage: python3 check_three_lift.py       (about a minute)
+usage: python3 check_three_lift.py       (about 20 seconds)
 """
 import random
 from math import gcd
@@ -194,15 +194,15 @@ def run(a, b, c, mul, one, m0, rng):
     r, ra = x, mul(x, a)
     u = mul(ra, ra)
     assert u in K0
-    S, x = [one], u
+    U, x = [one], u
     while x != one:
-        S.append(x)
+        U.append(x)
         x = mul(x, u)
-    # M = G/S and G/K0
+    # M = G/U and G/K0
     lab, size, tM = quotient(n, tabs, [at[mul(u, x)] for x in G])
     z = pw[m] if k > 1 else one
     labQ, sizeQ, tQ = quotient(n, tabs, [at[mul(z, x)] for x in G])
-    assert size * len(S) == n and sizeQ * k == n
+    assert size * len(U) == n and sizeQ * k == n
     down = [0] * size
     for x in range(n):
         down[lab[x]] = labQ[x]
@@ -266,8 +266,8 @@ def run(a, b, c, mul, one, m0, rng):
         putG(i, s)
     lG, cnt = circles(pair, link)
     lifted, changed = cnt, 0
-    o = len(S)
-    if o & (o - 1) == 0:
+    e = len(U)
+    if e & (e - 1) == 0:
         assert cnt == 1, 'one circle over a power of 2'
     while cnt > 1:
         i = rng.randrange(len(hG))
@@ -281,11 +281,11 @@ def run(a, b, c, mul, one, m0, rng):
         else:
             putG(i, 1 - sG[i])
     walk(tabs, QG, eG, hG, sG)
-    return n, m, k, o, v, turn, N, lifted, changed
+    return n, m, k, e, v, turn, N, lifted, changed
 
 
 def report(text, out):
-    print(text + ': order %d, m = %d, |K0| = %d, |S| = %d, %d points, turn %d, %d circles in M, %d in G, '
+    print(text + ': order %d, m = %d, |K0| = %d, e = %d, %d points, turn %d, %d circles in M, %d in G, '
           '%d changes. Hamilton cycle walked' % out, flush=True)
 
 

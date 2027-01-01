@@ -910,7 +910,7 @@ The checks listed at the top were run for these files too.
 
 ## The three orders |ac|, |bc|, |abac|
 
-`ThreeOrders/` and `ThreeRefl/` prove the theorems of [`../THREE_ORDERS.md`](../THREE_ORDERS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+`ThreeOrders/`, `ThreeRefl/` and `ThreeLift/` prove the theorems of [`../THREE_ORDERS.md`](../THREE_ORDERS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
 
 | file | content | section |
 |---|---|---|
@@ -918,9 +918,19 @@ The checks listed at the top were run for these files too.
 | `ThreeOrders/Main.lean` | Theorems 2 to 4 | 2 |
 | `ThreeRefl/Pat.lean` | leaving out the links of a closed curve that uses two kinds of hexagons, and the Hamilton cycle from one circle | 6 |
 | `ThreeRefl/Curve.lean` | the curve through D″ and aD″; its circles cover the same points as in Cay(G; a, aba, c) | 6 |
-| `ThreeRefl/Main.lean` | the cycle from a tree of free hexagons, and from the conditions of `ReflMap/` | 6 |
+| `ThreeRefl/Main.lean` | the tree of free hexagons from `ReflTiny/`, and the cycle | 6 |
 | `ThreeRefl/Final.lean` | the smaller turn, Theorem 6 (a) | 6 |
 | `ThreeRefl/Degree.lean` | Theorem 5, Theorem 6 (b) | 6 |
+| `ThreeLift/AnyLift.lean` | the Proposition, lifting one circle through any cyclic group | 7 |
+| `ThreeLift/Turn.lean`, `Pull.lean` | one turn around a point; patterns pulled back to a group above | 7 |
+| `ThreeLift/Sheet.lean`, `SheetBag.lean` | the pattern with one copy of the curve left out, and its circles | 7 |
+| `ThreeLift/Circle.lean`, `SheetHex.lean` | the free hexagons for the start and for growing | 7 |
+| `ThreeLift/SheetTree.lean` | one circle in M from a tree in G/K₀ | 7 |
+| `ThreeLift/Absorb.lean`, `Twist.lean`, `Repair.lean` | good and bad circles, and how one or two bad circles are added | 7 |
+| `ThreeLift/Good.lean`, `State.lean` | condition 2 | 7 |
+| `ThreeLift/NoFlip.lean` | condition 3 | 7 |
+| `ThreeLift/Main.lean`, `Final.lean` | from the tree to the Hamilton cycle; Theorem 7 | 7 |
+| `ThreeLift/All.lean` | Theorem 8 | 7 |
 
 ## The straight walk for |abac| = 2 and 4
 
