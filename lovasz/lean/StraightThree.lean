@@ -10,3 +10,7 @@ import StraightThree.Rainbow
 import StraightThree.Pick
 import StraightThree.Fifteen
 import StraightThree.Group
+import StraightThree.Ring
+import StraightThree.Abelian
+import StraightThree.Family
+import StraightThree.Main
