@@ -39,8 +39,8 @@ Suppose X has no Hamilton cycle. Then K″ contains a reflection, and all of the
 | K = 1 | \|bc\| odd and below 4,210,850 ([CHAINS.md](CHAINS.md), Theorem 15). For \|bc\| ≥ 7 there is a relation a x₁ a x₂ ⋯ a x_r = 1 with r = 3 or 4 and all xᵢ in D other than 1 and b ([SMALL_M.md](small_m/SMALL_M.md)). By a written proof \|bc\| is not a prime ≥ 7,200 ([MIDDLE.md](middle/MIDDLE.md)). |
 | K ≠ 1, only powers of bc | \|bc\| odd, d ≥ 6 (EVEN_OVERLAP_SMALL.md, Theorem 7), m′ < 4,292,470 |
 | K has a reflection r with (rb)² ∈ K₀ | nothing (EVEN_OVERLAP_SMALL.md, Theorem 9) |
-| K skew, m′ odd | Write r = (cb)ᵏb modulo K₀. k not prime to m′, and m′ = 9, 15 or 21, or m′ = 33, 35, 39 or 45 if two points on a common hexagon have more than 2 common neighbours. Also one corner with k prime to m′ ∈ {15, 21, 33, 35, 39, 45}: 3 divides \|K₀\|, 6 divides the number v of cosets of D, and v < 3m′ − 3; no such group is known (LARGE_DEGREE.md, Theorems 16, 19 and 22) |
-| K skew, m′ even | m′ < 14,482 or one of 14,760, 15,120, 15,480, 15,840, 16,200; if \|K₀\| is odd, m′ < 11,532 or m′ = 11,880 (Theorem 24). Less in many cases (Theorems 13 to 16, 18, 21, 22, 25 and 26). If no power x of bc outside K₀ has both [x, axa] ∈ K₀ and (xba)³ ∈ K₀: m′ ≤ 44, 48, 60, 84, and up to 420 if 3 divides \|K₀\| (Theorem 25) |
+| K skew, m′ odd | Write r = (cb)ᵏb modulo K₀. Only two cases, both with no known group (LARGE_DEGREE.md, Theorem 27). m′ = 45, 3 divides k, neither 5 nor 9 divides k, and some two points on a common hexagon have more than 2 common neighbours. Or m′ ∈ {15, 21, 33, 35, 39, 45}, 2k ≡ ±1 modulo m′, 3 divides \|K₀\|, 6 divides the number v of cosets of D, and v < 3m′ − 3 |
+| K skew, m′ even | m′ < 14,482 or one of 14,760, 15,120, 15,480, 15,840, 16,200; if \|K₀\| is odd, m′ < 11,532 or m′ = 11,880 (Theorem 24). Less in many cases (Theorems 13 to 16, 18, 21, 22, 25 and 26). If no power x of bc outside K₀ has both [x, axa] ∈ K₀ and (xba)³ ∈ K₀: k is not prime to m′, and m′ ≤ 44, 48, 60, 84, or up to 420 if 3 divides \|K₀\| (Theorems 25 and 28) |
 
 If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}, {5, 7} or {7, 7} ([order5](order5/ORDER5.md), [order57](order57/ORDER57.md), [order77](order77/ORDER77.md)). For {5, 9} there is a written proof with one exception ([order59](order59/ORDER59.md)).
 
@@ -59,6 +59,6 @@ Section 2 and the first table still apply, so there is no open group in which |b
 
 - Overlaps K″ with a reflection and m″ even, or m″ odd and at most 45.
 - Skew K with m′ even and a power of bc that commutes, modulo K₀, with its conjugate by a.
-- Skew K with m′ = 9, 15 or 21 and k not prime to m′: then the hexagons at a point form several closed chains. Hamilton cycles were found in all 186 groups tried.
+- Skew K with m′ even and small, and k not prime to m′: then the hexagons at a point form several closed chains. For m′ odd this is settled (Theorem 27), by taking the chains apart.
 
 No group in this list without a Hamilton cycle is known.
