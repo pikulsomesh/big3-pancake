@@ -287,4 +287,11 @@ theorem lift_odd [Fintype G] (h4 : RSe D a b s ∨ ∃ w, Pick D a b s m w) {q :
 
 end Geo
 
+/-- The sides as a function to `ZMod 2`. -/
+lemma side_of (χ : G →* ℤˣ) : ∃ χ' : G → ZMod 2, ∀ y, χ y = -1 → ∀ x, χ' (x * y) = χ' x + 1 := by
+  refine ⟨fun x => if χ x = 1 then 0 else 1, fun y hy x => ?_⟩
+  simp only [map_mul, hy]
+  rcases Int.units_eq_one_or (χ x) with h | h <;> simp [h]
+  decide
+
 end Straight

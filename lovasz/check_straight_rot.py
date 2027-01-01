@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Tests for Theorem 2 of STRAIGHT_OVERLAP.md: the overlap K = D & aDa consists of k powers of abac.
+"""Tests for Theorem 2 of STRAIGHT_OVERLAP.md and for STRAIGHT_THREE.md: the overlap K = D & aDa consists of k powers
+of abac.
 
 Each example is a group given by three involutions a, b, c with (ab)^3 = 1, as the list of all its elements.
 The script finds D = <aba, c>, K, m = |abac|/k, and whether the graph is bipartite. Then it follows the proof.
 
-1. Which case holds: three points (m = 1), a ring of three hexagons (section 6), or separate hexagons
-   (section 7). For m = 2 without a ring also: two separate hexagons, or an odd number of points.
+1. Which case holds: three points (m = 1), a ring of three hexagons (section 5), or separate hexagons
+   (section 4). For m = 2 or 3 without a ring also: m separate hexagons, or 9 or 15 points.
 2. It switches the hexagons of the proof and follows every circle until it comes back to its first vertex x0 up
-   to a power of s (section 6) or of z (section 7). If it comes back to s^e x0, then a function f with
+   to a power of s (section 5) or of z (section 4). If it comes back to s^e x0, then a function f with
    f(sx) = v f(x) that is constant on the circle is zero, unless v^e = 1. The script checks for every odd order
-   that v can have that no circle is left where v^e = 1, for one of the two states in section 6.
+   that v can have that no circle is left where v^e = 1, for one of the two states in section 5.
 3. It searches for a state of the free hexagons of G, or of G/<z^q> if k = 2^i q with q odd, that leaves one circle,
-   lifts it to G, turns it into a closed walk and checks that the walk is a Hamilton cycle. Theorem 2 says that such a
+   lifts it to G, turns it into a closed walk and checks that the walk is a Hamilton cycle. The theorems say that such a
    state exists. The search is a random one, so this is a test of the statement and not of the proof.
+4. If m = 3 and there is a ring, it checks which of the four relations of STRAIGHT_THREE.md holds in G/K, and that
+   the group is as sections 7 and 8 of that page say. Step 3 is done here too, but the page uses other theorems.
 
-usage: python3 check_straight_rot.py                    the examples of section 9 (a few seconds)
+usage: python3 check_straight_rot.py                    the examples of the two pages (a few seconds)
        python3 check_straight_rot.py random T S         random groups of order at most 1,500 for T seconds, with the
-                                                        seed S, steps 1 and 2
+                                                        seed S, steps 1, 2 and 4
        python3 check_straight_rot.py random T S build   the same with step 3
+       python3 check_straight_rot.py random T S three   only groups with m = 3
 """
 import random
 import sys
@@ -274,13 +278,56 @@ def quotient(tab, z):
     return quot, cls
 
 
-def test(tab, build=True, seed=0):
-    """Returns a line of text with the result, or None if the group is not one of Theorem 2."""
+def side(tab, a, b, c):
+    """The elements x of <b, c> with axa in <b, c>, those of them that are powers of bc, and the order of bc."""
+    todo, E = [0], {0}
+    for x in todo:
+        for t in (tab[b], tab[c]):
+            if t[x] not in E:
+                E.add(t[x])
+                todo.append(t[x])
+    la = left(tab, (a,))
+    K = {x for x in E if tab[a][la[x]] in E}
+    bc, x, rot = word(tab, b, c), 0, set()
+    while x not in rot:
+        rot.add(x)
+        x = bc[x]
+    return K, K & rot, len(rot)
+
+
+RELATIONS = [('cac = aca', (2, 0, 2), (0, 2, 0)), ('cbc = bcb', (2, 1, 2), (1, 2, 1)),
+             ('acaca = bcb', (0, 2, 0, 2, 0), (1, 2, 1)), ('bcbcb = aca', (1, 2, 1, 2, 1), (0, 2, 0))]
+
+
+def ring_three(tab, E):
+    """m = 3 with a ring: the relation in G/K, and what sections 7 and 8 of STRAIGHT_THREE.md say."""
+    cl, x = set(), 0
+    while x not in cl:                                   # K, as the powers of z
+        cl.add(x)
+        x = E.z[x]
+    res = []
+    for i, (name, u, v) in enumerate(RELATIONS):
+        if word(tab, *(u + tuple(reversed(v))))[0] not in cl:
+            continue
+        res.append(name)
+        a, b = (0, 1) if i % 2 == 0 else (1, 0)
+        K, K0, n = side(tab, a, b, 2)
+        if i < 2:
+            if E.points % 2 == 0:                        # section 7
+                assert n % 2 == 0 and K == K0, (name, n, len(K), len(K0))
+        else:                                            # section 8: a (bc)^2 a (bc)^2 = 1
+            assert word(tab, a, b, 2, b, 2, a, b, 2, b, 2)[0] == 0, name
+    assert res, 'a ring without one of the four relations'
+    return 'ring, ' + ', '.join(res)
+
+
+def test(tab, build=True, seed=0, free=False):
+    """Returns a line of text with the result, or None if the theorem does not apply. K = 1 is tested if free."""
     if not (all(order(t) == 2 for t in tab) and order(word(tab, 0, 1)) == 3):
         return None
     n, k, rot, _ = overlap(tab)
     m = n // k
-    if not rot or k == 1:
+    if not rot or k == 1 and not free:
         return None
     N = len(tab[0])
     head = 'order %6d, |ac|, |bc|, |abac| = %d, %d, %d, |K| = %d, m = %d: ' % (
@@ -302,15 +349,13 @@ def test(tab, build=True, seed=0):
         for o in range(3, n + 1, 2):
             if n % o == 0 and m % o:
                 assert any(all(e % o for e in l) for l in sh), (head, o, sh)
-        text = 'ring'
+        text = ring_three(tab, E) if m == 3 else 'ring'
     else:
         w = E.separate()
         if w is None:
             assert m in (2, 3), head
-            if m == 2:
-                assert E.points == 9
-                return head + 'nine points'
-            return head + 'no separate hexagons'
+            assert E.points == (9 if m == 2 else 15), head
+            return head + ('nine points' if m == 2 else '15 points')
         for e in (0, 1):
             sh = E.shifts(E.state(w, E.z, e), E.z)
             assert all((y % o for y in sh) for o in range(3, k + 1, 2) if k % o == 0)
@@ -318,7 +363,7 @@ def test(tab, build=True, seed=0):
         text = 'separate hexagons'
     if E.points % 2:
         return head + text + ', odd number of points'
-    if build and m != 3:
+    if build:
         rng = random.Random(seed)
         two = k // q
         zq = list(range(N))
@@ -373,6 +418,17 @@ EXAMPLES = [
     (14, 5, '01 2d 34 57 69 8b ac', '09 1c 28 3d 4b 57 6a', '02 19 3b 47 58 6d ac'),
 ]
 
+EXAMPLES_THREE = [
+    (5, 9, '23', '34', '04'),
+    (4, 15, '02', '23', '01'),
+    (8, 5, '01 37 45', '02 37 56', '13 26 47'),
+    (5, 5, '03 14', '02 14', '04 23'),
+    (8, 9, '05 23 67', '01 24 67', '14 36 57'),
+    (8, 9, '15 47', '07 16', '24 36'),
+    (8, 18, '05 13 47', '05 23 46', '02 17 56'),
+    (8, 15, '02 13', '05 37', '26 47'),
+]
+
 
 def involution(r, rng):
     while True:
@@ -396,12 +452,27 @@ def sample(rng, limit):
     return group(*product(r, M, a, b, c), limit=limit)
 
 
+def sample_three(rng, limit):
+    """A random group with |abac| = 3 |K|, also with K = 1, or None."""
+    r = rng.choice((4, 5, 6, 7, 8, 8, 9, 10))
+    a, b, c = (involution(r, rng) for _ in range(3))
+    one = tuple(range(r))
+    ab = perm_mul(a, b)
+    if ab == one or perm_mul(perm_mul(ab, ab), ab) != one:
+        return None
+    s = perm_mul(perm_mul(ab, a), c)
+    if s == one or perm_mul(perm_mul(s, s), s) != one:
+        return None
+    return group(*product(r, rng.choice((1, 3, 5, 6, 7, 9, 12, 15, 18, 21)), a, b, c), limit=limit)
+
+
 def main():
     if len(sys.argv) > 1:
         rng = random.Random(int(sys.argv[3]))
         seen, count, t0 = set(), {}, time.time()
         while time.time() - t0 < float(sys.argv[2]):
-            tab = sample(rng, 1500)
+            three = 'three' in sys.argv
+            tab = (sample_three if three else sample)(rng, 1500)
             if tab is None:
                 continue
             key = tuple([len(tab[0])] + [order(word(tab, *w)) for w in (
@@ -409,7 +480,7 @@ def main():
             if key in seen:
                 continue
             seen.add(key)
-            line = test(tab, build='build' in sys.argv)
+            line = test(tab, build='build' in sys.argv, free=three)
             if line is None:
                 continue
             m = int(line.split('m = ')[1].split(':')[0])
@@ -419,7 +490,7 @@ def main():
             print('%4d  %s' % (count[t], t))
         print('%d groups, no failure' % sum(count.values()))
         return
-    for e in EXAMPLES:
+    for e in EXAMPLES + EXAMPLES_THREE:
         t0 = time.time()
         print(test(group(*product(*e))), '(%.1f s)' % (time.time() - t0), flush=True)
 

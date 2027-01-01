@@ -1,6 +1,7 @@
 import StraightRot.Lift
 import StraightRot.Two
 import StraightOdd.Main
+import StraightThree.Group
 
 /-! Hamilton cycles if the overlap of two points consists of rotations (`STRAIGHT_OVERLAP.md`, Theorem 2). -/
 
@@ -21,33 +22,29 @@ variable {G : Type u} [Group G] {a b c : G}
 lemma pt_one {D : Subgroup G} (x : G) : ((x : G ⧸ D) = ((1 : G) : G ⧸ D)) ↔ x ∈ D := by
   rw [eq_comm, QuotientGroup.eq, inv_one, one_mul]
 
-/-- The sides as a function to `ZMod 2`. -/
-lemma side_of (χ : G →* ℤˣ) : ∃ χ' : G → ZMod 2, ∀ y, χ y = -1 → ∀ x, χ' (x * y) = χ' x + 1 := by
-  refine ⟨fun x => if χ x = 1 then 0 else 1, fun y hy x => ?_⟩
-  simp only [map_mul, hy]
-  rcases Int.units_eq_one_or (χ x) with h | h <;> simp [h]
-  decide
-
-/-- **One circle without overlap.** The theorems for even `n ≥ 6`, for `n = 2, 4` and for odd `n ≥ 5`,
-where `n = |abac|`. -/
+/-- **One circle without overlap.** The theorems for even `n ≥ 6`, for `n = 2, 4`, for odd `n ≥ 5`, and for
+`n = 3` without rings of three hexagons, where `n = |abac|`. -/
 theorem circle_free [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a * b)
     (hgen : Subgroup.closure {a, b, c} = ⊤)
     (hfree : ∀ x ∈ Subgroup.closure {a * b * a, c}, a * x * a ∈ Subgroup.closure {a * b * a, c} → x = 1)
     {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
-    (hn : 4 ≤ orderOf (a * b * a * c) ∨ orderOf (a * b * a * c) = 2)
+    (hn : 4 ≤ orderOf (a * b * a * c) ∨ orderOf (a * b * a * c) = 2 ∨ orderOf (a * b * a * c) = 3 ∧
+      ¬ RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c))
     (hv : Even (Fintype.card (G ⧸ Subgroup.closure {a * b * a, c}))) :
     ∃ W : (hexes3 I h3).Good (fun x : G => (x : G ⧸ Subgroup.closure {a * b * a, c}) = ((1 : G) : _))
       fun _ => True, ∃ st, W.sys.Inv st ∧
       W.sys.OC (fun x : G => (x : G ⧸ Subgroup.closure {a * b * a, c}) = ((1 : G) : _)) st ∧
       ∀ x, (hexes3 I h3).Free
         (fun x : G => (x : G ⧸ Subgroup.closure {a * b * a, c}) = ((1 : G) : _)) x → st x ≠ 2 := by
+  by_cases h3' : orderOf (a * b * a * c) = 3 ∧ ¬ RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c)
+  · exact circle_three I h3 hgen hfree xa xb xc h3'.1 h3'.2 hv
   have H := ps3 I h3 rfl hgen hfree
   have S := symm3 I h3 (Subgroup.closure {a * b * a, c}) (orderOf (a * b * a * c))
   refine ⟨H.good (cr := fun _ => True) S.crα S.crβ _, ?_⟩
   by_cases h24 : orderOf (a * b * a * c) = 2 ∨ orderOf (a * b * a * c) = 4
   · exact StraightFour.exists_circle I h3 rfl hgen hfree xa xb xc h24
       (by rw [Nat.card_eq_fintype_card]; exact hv)
-  have h5 : 4 ≤ orderOf (a * b * a * c) := hn.resolve_right fun h => h24 (Or.inl h)
+  have h5 : 4 ≤ orderOf (a * b * a * c) := hn.resolve_right fun h => h.elim (fun h => h24 (Or.inl h)) h3'
   by_cases he : Even (orderOf (a * b * a * c))
   · refine H.oc_even S ?_ he hv _
     obtain ⟨k, hk⟩ := he
@@ -98,12 +95,12 @@ lemma side_pow {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c 
   rw [Subgroup.zpowers_le, MonoidHom.mem_ker, map_pow, map_mul, map_mul, map_mul, xa, xb, xc]
   simp
 
-/-- **One circle over an overlap of odd order.** -/
+/-- **One circle over an overlap of odd order.** If `m = 3`, there must be no rings. -/
 theorem circle_odd [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a * b)
     (hgen : Subgroup.closure {a, b, c} = ⊤) {m q : ℕ} (R : Rot a b c m)
     (hord : orderOf (a * b * a * c) = m * q) (hq : Odd q)
     {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
-    (h4 : 4 ≤ m ∨ m = 2)
+    (h4 : 4 ≤ m ∨ m = 2 ∨ m = 3 ∧ ¬ RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c))
     (hv : Even (Fintype.card (G ⧸ Subgroup.closure {a * b * a, c}))) {P : G → Prop}
     (hP : ∀ x, P x ↔ x ∈ Subgroup.closure {a * b * a, c}) (W : (hexes3 I h3).Good P fun _ => True) :
     ∃ st, W.sys.Inv st ∧ W.sys.OC P st ∧ ∀ x, (hexes3 I h3).Free P x → st x ≠ 2 := by
@@ -134,7 +131,10 @@ theorem circle_odd [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a
   let χ' : G ⧸ Subgroup.zpowers z →* ℤˣ := QuotientGroup.lift _ χ fun x hx => hker hx
   have hord' : orderOf ((a : G ⧸ Subgroup.zpowers z) * b * a * c) = m := hordq
   obtain ⟨W', st, h1, h2, -⟩ := circle_free I' (braid_quot h3) (gen_quot hgen) hfree (χ := χ')
-    xa xb xc (by rw [hord']; exact h4) (by rw [card_points hND]; exact hv)
+    xa xb xc (by
+      rw [hord']
+      exact h4.imp_right (Or.imp_right fun h => ⟨h.1, fun h5 => h.2 (rse_quot hND (by rw [D_quot] at h5; exact h5))⟩))
+    (by rw [card_points hND]; exact hv)
   -- the same set of vertices
   have hPP : P = fun x : G => (((x : G ⧸ Subgroup.zpowers z) : (G ⧸ Subgroup.zpowers z) ⧸
       Subgroup.closure {(a : G ⧸ Subgroup.zpowers z) * b * a, (c : G ⧸ Subgroup.zpowers z)}) =
@@ -151,20 +151,24 @@ theorem circle_odd [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a
     by_cases hRS : RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c)
     · exact Or.inl hRS
     · refine Or.inr ?_
-      rcases h4 with h4 | rfl
+      rcases h4 with h4 | rfl | ⟨rfl, -⟩
       · exact g.exists_pick h4 hRS
       · refine (g.pick_two hRS hgen).resolve_right fun h5 => ?_
+        exact Nat.not_odd_iff_even.2 hv (odd_of_fix g.t2 g.tD h5)
+      · refine (g.pick_three hRS hgen).resolve_right fun h5 => ?_
         exact Nat.not_odd_iff_even.2 hv (odd_of_fix g.t2 g.tD h5)
   exact g.lift_odd W hP hpick hq hzq
     ⟨fun x => st x, C.inv W' h1, fun x => congrArg st (C.πζ x),
       fun f f1 f2 f3 x y hx hy => C.descend W' h2 f1 f2 f3 hx hy⟩
 
-/-- Theorem 2 with the overlap given by its generator. -/
+/-- Theorem 2 with the overlap given by its generator. If `|abac| = 3 |K|`, this is the case without rings of
+three hexagons. -/
 theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
-    {m k : ℕ} (hm : orderOf (a * b * a * c) = m * k) (R : Rot a b c m) (h4 : m ≠ 3) :
+    {m k : ℕ} (hm : orderOf (a * b * a * c) = m * k) (R : Rot a b c m)
+    (h4 : m = 3 → ¬ RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c)) :
     ∃ g, ∃ w : (mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
   have braid := PathTheorem.braid_of_pow I h3
@@ -183,9 +187,11 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
   · exact PathTheorem.hamilton_cycle_of_not_bipartite a b c ha hb hc hab hac hbc hgen h3 hbip
   obtain ⟨χ, xa, xb, xc⟩ := HardCase.exists_parity I hgen hbip
   -- three points, if `m = 1`
-  have h4 : 4 ≤ m ∨ m = 2 := by
+  have h4 : 4 ≤ m ∨ m = 2 ∨ m = 3 ∧ ¬ RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c) := by
     have hm0 : 0 < m := Nat.pos_of_mul_pos_right (hm ▸ orderOf_pos (a * b * a * c))
-    by_contra h5
+    by_cases h5 : m = 3
+    · exact Or.inr (Or.inr ⟨h5, h4 h5⟩)
+    by_contra h6
     obtain rfl : m = 1 := by omega
     have g := geo_of I braid R hm hgen xa xb xc
     exact Nat.not_odd_iff_even.2 hv (odd_of_fix g.t2 g.tD fun x hx => g.fix_one' hgen hx)
@@ -218,7 +224,8 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
       fun x h h' => H.pα x (h'.trans h.symm), fun x h h' => H.pβ x (h'.trans h.symm),
       fun _ _ => trivial, fun _ _ => trivial⟩
   obtain ⟨st, h5, h6, h7⟩ := circle_odd I' (braid_quot braid) (gen_quot hgen) R' hord hq (χ := χ') xa xb xc
-    h4 hv' (fun x => pt_one x) W
+    (h4.imp_right (Or.imp_right fun h => ⟨h.1, fun h5 => h.2 (rse_quot hND (by rw [D_quot] at h5; exact h5))⟩))
+    hv' (fun x => pt_one x) W
   -- the lift
   have C := cover3 I braid I'
   have hρ : ∀ x : G, (hexes3 I braid).ρ^[m * q] x = (a * b * a * c) ^ (m * q) * x ∨
@@ -280,6 +287,6 @@ theorem hamilton_cycle_overlap [Fintype G] [DecidableEq G] (a b c : G)
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
   obtain ⟨m, hm⟩ := card_dvd I hrot
   exact hamilton_cycle_rot a b c ha hb hc hab hac hbc hgen h3 hm (Rot.of_card hm hrot rfl I)
-    (by rintro rfl; exact h4 hm)
+    (by rintro rfl; exact absurd hm h4)
 
 end Straight
