@@ -211,6 +211,26 @@ theorem loop_use [Fintype G] [DecidableEq G] {χ : G →* ℤˣ} (O : OkS a b c 
   have h3 := dr_spec O h1 hP
   exact loop_hamilton O L N.l C h3 (ex_spec O N h2 (fun v hv => (List.mem_append.1 hv).elim (hP v) (h3 v)) hQ)
 
+/-- the same with separate lists: `R` holds, and the exceptions are impossible together with `S` -/
+theorem loop_use2 [Fintype G] [DecidableEq G] {χ : G →* ℤˣ} (O : OkS a b c 7 7) (L : Loop a b c χ) (N : NoBoth a b c)
+    {R X S Q : List (List ℕ)} {xs : List ℕ} {p : ℕ} (C : LoopC R X xs p) (hR : ∀ v ∈ R, ev a b c v = 1)
+    (h2 : ∃ cs, exL Q S X cs = true) (hS : ∀ v ∈ S, ev a b c v = 1) (hQ : ∀ q ∈ Q, ev a b c q ∈ Subgroup.zpowers (turn a b c)) :
+    OrderFive.HC a b c :=
+  loop_hamilton O L N.l C hR (ex_spec O N h2 hS hQ)
+
+/-- Two sides with overlap 1, as one structure. -/
+structure Both (a b c : G) [Fintype G] (χ : G →* ℤˣ) : Prop where
+  O : OkS a b c 7 7
+  O' : OkS b a c 7 7
+  L : Loop a b c χ
+  L' : Loop b a c χ
+  N : NoBoth a b c
+
+lemma Both.swap [Fintype G] {χ : G →* ℤˣ} (B : Both a b c χ) : Both b a c χ := ⟨B.O', B.O, B.L', B.L, B.N.swap⟩
+
+lemma ev_swapW' {w : List ℕ} (h : ev a b c w = 1) : ∀ v ∈ [swapW w], ev b a c v = 1 := fun v hv => by
+  rw [List.mem_singleton.1 hv, ev_swapW]; exact h
+
 end OrderFiveSeven
 
 #print axioms OrderFiveSeven.rows_spec

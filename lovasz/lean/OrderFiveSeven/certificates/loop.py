@@ -27,29 +27,43 @@ def certs(name, lims=(3000, 30000, 100000)):
             except AssertionError: pass
         bad.append(w); return None
     return [[x for x in many(one, [w for w in L if w not in X]) if x] for L in [pairs] + edges], bad
-def write(name, OUT):
-    per, n, R, X = LOOPS[name]; cs, bad = certs(name); assert not bad, (name, bad)
-    xs = '[' + ', '.join(str('abc'.index(x)) for x in per * n) + ']'; RL = '[' + ', '.join([f'wL {xs}'] + [num(r) for r in R]) + ']'
-    XL = '[' + ', '.join(num(w) for w in X) + ']'; lo = 'loop' + name; s = ''
-    for k, c in enumerate(cs):
-        L = f'pairsU (lptA {xs})' if k == 0 else f'edgeU {xs} {k - 1}'
-        s += f'theorem {lo}_{k} : ∃ cs, runL 7 7 {RL} ((({L}).filter (okP {XL})).map fun w => [w]) cs = true := ⟨[\n' + ',\n'.join(c) + '], by decide +kernel⟩\n\n'
-    p = len(per)
-    s += f'''theorem {lo} : LoopC {RL} {XL} {xs} {p} := ⟨List.mem_cons_self .., by decide +kernel, by decide, by decide +kernel, {lo}_0, fun i hi => by
-  interval_cases i
-  exacts [{', '.join(f'{lo}_{k}' for k in range(1, p + 1))}]⟩
-'''
-    open(f'{OUT}/Checked/Loop{name}.lean', 'w').write(f'''import OrderFiveSeven.LoopPts
+HEAD = """import OrderFiveSeven.Chunks
 
-/-! Certificates for the closed walk with the letters `{per}`, {n} times. Written by `certificates/loop.py`. -/
+/-! Certificates for the closed walk with the letters `%s`, %d times. Written by `certificates/loop.py`. -/
 
 set_option maxRecDepth 100000
 
 namespace OrderFiveSeven
 
-{s}
-end OrderFiveSeven
-''')
+"""
+def write(name, OUT, X=None, lim=900000):
+    """X: words that are not excluded; None: the words without a certificate.  The parts are in files of their own."""
+    per, n, R, X0 = LOOPS[name]; cs, bad = certs(name); X = bad + X0; files = []
+    xs = '[' + ', '.join(str('abc'.index(x)) for x in per * n) + ']'; RL = '[' + ', '.join([f'wL {xs}'] + [num(r) for r in R]) + ']'
+    lo = 'loop' + name; M = 40; P = []; Q = []
+    for k, c in enumerate(cs):
+        L = f'pairsU (lptA {xs})' if k == 0 else f'edgeU {xs} {k - 1}'; L = f'((({L}).filter (okP loop{name}_X)).map fun w => [w])'
+        q = -(-len(c) // M); Q.append((L, q))
+        P += [(f'theorem {lo}_{k}_{j} : ∃ cs, runL 7 7 {RL} (part {M} {L} {j}) cs = true := ⟨[\n' + ',\n'.join(c[M * j:M * j + M]) + '], by decide +kernel⟩\n\n') for j in range(q)]
+    F = [[]]
+    for t in P:
+        if F[-1] and sum(map(len, F[-1])) + len(t) > lim: F.append([])
+        F[-1].append(t)
+    h = HEAD % (per, n); im = 'import OrderFiveSeven.Checked.Loop' + name
+    open(f'{OUT}/Checked/Loop{name}_X.lean', 'w').write(h + f'/-- the exceptions -/\ndef loop{name}_X : List (List ℕ) := [' + ',\n  '.join(num(w) for w in X) + ']\n\nend OrderFiveSeven\n')
+    for i, p in enumerate(F): open(f'{OUT}/Checked/Loop{name}_p{i}.lean', 'w').write(h.replace('import OrderFiveSeven.Chunks', im + '_X') + ''.join(p) + 'end OrderFiveSeven\n')
+    s = ''.join(f"""theorem {lo}_{k} : ∃ cs, runL 7 7 {RL} {L} cs = true := runL_parts (n := {M}) (q := {q}) (by decide +kernel) fun j hj => by
+  interval_cases j
+  exacts [{', '.join(f'{lo}_{k}_{j}' for j in range(q))}]
+
+""" for k, (L, q) in enumerate(Q))
+    p = len(per)
+    s += f"""theorem {lo} : LoopC {RL} loop{name}_X {xs} {p} := ⟨List.mem_cons_self .., by decide +kernel, by decide, by decide +kernel, {lo}_0, fun i hi => by
+  interval_cases i
+  exacts [{', '.join(f'{lo}_{k}' for k in range(1, p + 1))}]⟩
+"""
+    open(f'{OUT}/Checked/Loop{name}.lean', 'w').write(h.replace('import OrderFiveSeven.Chunks', '\n'.join(im + f'_p{i}' for i in range(len(F)))) + s + '\nend OrderFiveSeven\n')
+    print(name, len(F), 'files', X)
 if __name__ == '__main__':
     GEN[0] = sys.argv[1] + '/gen'
     if sys.argv[2] == '-':

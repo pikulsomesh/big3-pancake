@@ -15,7 +15,7 @@ MORE = {
     'I14': ['cabcbcbabcbcacabcbcbabcbca', 'abaabcbcbabcbcaabaabcbcbabcbca', 'abcbcbabcbcaabacacbcbabcbcbacaba', 'abcabcbcbcbcbcabcbcabcbcbcbcbcbc'],
     'I38': ['cabcbcbcacbcbcacabcbcbcacbcbca', 'abaabcbcbcacbcbcaabaabcbcbcacbcbca', 'abcbcbcacbcbcaabacacbcbcacbcbcbacaba', 'abcbcbabcbcbcbabcbcbabcbcbcb'],
     'I41': ['cabcbcbcacbcbcacabcbcbcacbcbca', 'abaabcbcbcacbcbcaabaabcbcbcacbcbca', 'abcbcbcacbcbcaabacacbcbcacbcbcbacaba', 'abcbcbcbabcbcbcbcbabcbcbcbabcbcbcbcb'],
-    'I45': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcabcabcabc'],
+    'I45': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcabcabcabc', 'abcabcabcbcabcabcabcbc', 'abcbacbacbacabcbacbacbacabcbacbacbac', 'acacbacbacbacacbacbacb', 'acbacbacbcbacbacbacbcb', 'abcabcbacabcabcbac', 'abcbacabcbacabcbac'],
     'I47': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcbcabcbcbcbcbcabcbcabcbcbcbcbc'],
     'I50': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcbcbcbcbabcbcbcbcbabcbcbcbcb']}
 def tab(R):
