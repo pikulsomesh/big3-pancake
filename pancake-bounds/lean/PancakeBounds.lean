@@ -44,6 +44,7 @@ import PancakeBounds.BurntPlay
 import PancakeBounds.BurntPot
 import PancakeBounds.BurntRound
 import PancakeBounds.BurntRounds
+import PancakeBounds.Converge
 import PancakeBounds.Copies
 import PancakeBounds.CopiesCheck
 import PancakeBounds.CopiesData
