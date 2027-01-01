@@ -18,14 +18,14 @@ theorem Ball.nine {p : Equiv.Perm ℤ} {k : ℕ} {m x : ℤ} (h : Ball p k m x) 
   have b : ∀ {y : ℤ}, Ball p 1 y (y - 1) := Ball.one (Or.inr (Or.inl rfl))
   have h3 : d = -2 ∨ d = -1 ∨ d = 0 ∨ d = 1 ∨ d = 2 := by omega
   rcases h3 with rfl | rfl | rfl | rfl | rfl
-  · have := (h.trans b).trans b; rwa [show x - 1 - 1 = x + -2 by ring] at this
-  · exact (h.trans b).le (by omega)
+  · have := (h.tr b).tr b; rwa [show x - 1 - 1 = x + -2 by ring] at this
+  · exact (h.tr b).le (by omega)
   · rw [add_zero]; exact h.le (by omega)
-  · exact (h.trans a).le (by omega)
-  · have := (h.trans a).trans a; rwa [show x + 1 + 1 = x + 2 by ring] at this
-theorem Ball.up {p : Equiv.Perm ℤ} {k : ℕ} {m x : ℤ} (h : Ball p k m x) : Ball p (k + 1) m (p x) := h.trans (Ball.one (Or.inr (Or.inr (Or.inl rfl))))
+  · exact (h.tr a).le (by omega)
+  · have := (h.tr a).tr a; rwa [show x + 1 + 1 = x + 2 by ring] at this
+theorem Ball.up {p : Equiv.Perm ℤ} {k : ℕ} {m x : ℤ} (h : Ball p k m x) : Ball p (k + 1) m (p x) := h.tr (Ball.one (Or.inr (Or.inr (Or.inl rfl))))
 theorem Ball.dn {p : Equiv.Perm ℤ} {k : ℕ} {m x w : ℤ} (h : Ball p k m x) (hw : p w = x) : Ball p (k + 1) m w :=
-  h.trans (Ball.one (Or.inr (Or.inr (Or.inr hw))))
+  h.tr (Ball.one (Or.inr (Or.inr (Or.inr hw))))
 
 section
 variable {H m : ℤ} {p : Equiv.Perm ℤ} {φ ψ : ℤ → ZMod 3}

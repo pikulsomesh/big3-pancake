@@ -112,8 +112,8 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
   have he' : -e = 1 ∨ -e = -1 := by omega
   have he9 : -9 ≤ e ∧ e ≤ 9 := by omega
   have bq : Ball p 1 m (p m) := .one (stepP p m)
-  have br : Ball p 2 m (p m + 1) := bq.trans (.one (Ball.near _ (Or.inl rfl)))
-  have bt : Ball p 3 m (p (p m + 1)) := br.trans (.one (stepP p _))
+  have br : Ball p 2 m (p m + 1) := bq.tr (.one (Ball.near _ (Or.inl rfl)))
+  have bt : Ball p 3 m (p (p m + 1)) := br.tr (.one (stepP p _))
   obtain ⟨h1, h2⟩ := id h
   have hJm := hC.far m hm.self
   have lq := hC.links hq.self
@@ -174,7 +174,7 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
   -- it is kept
   set q₂ := p (q + 1) with hq2d
   have hr2 : Nb p V 10 (q₂ + e) := ht.go (Ball.near _ he)
-  have br2 : Ball p 4 m (q₂ + e) := bt.trans (.one (Ball.near _ he))
+  have br2 : Ball p 4 m (q₂ + e) := bt.tr (.one (Ball.near _ he))
   have r2i : (q₂ + e) / H = m / H := (hC.nb hH ht.self he9.1 he9.2).trans g3
   have s2 : Sees H J Φ m q₂ := hC.sees hm.self ht.self (bt.le (by omega)) g3
   have sr2 : Sees H J Φ m (q₂ + e) := hC.sees hm.self hr2.self (br2.le (by omega)) r2i
@@ -237,7 +237,7 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
     rintro rfl
     rw [hw] at lf
     rcases he with rfl | rfl <;> omega
-  have bw : Ball p 5 m w := br2.trans (.one (Or.inr (Or.inr (Or.inr hw))))
+  have bw : Ball p 5 m w := br2.tr (.one (Or.inr (Or.inr (Or.inr hw))))
   by_cases hwi : w / H = m / H
   · have a1 := (kp_near he hwi).1 (hwk φ₀ hφ₀)
     have sw : Sees H J Φ m w := hC.sees hm.self hVw.self (bw.le (by omega)) hwi
@@ -257,7 +257,7 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
       rw [ph, ite_eq_right h, ite_eq_left rfl] at this
       revert this; generalize (w : ZMod 3) = a; revert a; decide
     have a2 : (w : ZMod 3) = Φ m m := by rw [(kp_far hwi).1 (hwk φ₀ hφ₀), a1, hφ₀]
-    have bqw : Ball p 6 q w := (Ball.one (Or.inr (Or.inr (Or.inr rfl)))).trans bw
+    have bqw : Ball p 6 q w := (Ball.one (Or.inr (Or.inr (Or.inr rfl)))).tr bw
     have sw : Sees H J Φ q w := hC.sees hq.self hVw.self (bqw.le (by omega)) (a1.trans h1.symm)
     rcases step1 hC hH (hVw.le (k := 1) (by omega)) with ⟨e', he2, b1, -⟩ | ⟨-, b2⟩
     · rw [hw, r2i] at b1; exact hwi b1.symm
