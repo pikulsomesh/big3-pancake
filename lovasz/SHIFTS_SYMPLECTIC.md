@@ -1,6 +1,6 @@
 # Beyond Cayley graphs: symplectic groups over finite fields
 
-**Status.** This continues section 5 of [SHIFTS.md](SHIFTS.md), [SHIFTS_GROUPS.md](SHIFTS_GROUPS.md), [SHIFTS_REFLECTIONS.md](SHIFTS_REFLECTIONS.md) and [SHIFTS_FORMS.md](SHIFTS_FORMS.md). Everything called a theorem or a lemma below is proved in Lean with nothing assumed ([`lean/Shifts`](lean/Shifts), section 6). Nobody other than the AI session that wrote it has checked this file yet, and no human has reviewed it. The general conjecture of SHIFTS.md is still open, and so is the full Lovász conjecture.
+**Status.** This continues section 5 of [SHIFTS.md](SHIFTS.md), [SHIFTS_GROUPS.md](SHIFTS_GROUPS.md), [SHIFTS_REFLECTIONS.md](SHIFTS_REFLECTIONS.md) and [SHIFTS_FORMS.md](SHIFTS_FORMS.md). Everything called a theorem or a lemma below is proved in Lean with nothing assumed ([`lean/Shifts`](lean/Shifts), section 6). A second AI session re-derived the lemmas, the facts (a) to (j) and the whole of section 3 (1 January 2027), took only the earlier checked files as given, compared the statements with Lean and compiled the new files again. It also tested 153 small actions with its own program: a Hamilton cycle was found through each of 1,154 tested edges. It found no gap. No human has reviewed this file. The general conjecture of SHIFTS.md is still open, and so is the full Lovász conjecture.
 
 ## 1. The question and the result
 
@@ -159,6 +159,8 @@ Applying B(a, ·) we get B(a, z) = cB(a, z), so c = 1, and then b ∈ Fa, which 
 ## 4. Checks
 
 The Lean proofs were written from the same arguments, and the kernel checks them (section 6). Nothing in this file depends on a computation.
+
+The program of the second session covered 106 actions of Sp(2, q) (q = 3, 4, 5, 7 and 9), 11 actions of Sp(4, 3) and 36 actions of G_U for smaller U. Every case of section 3 occurred, but Cases A and B1 only for q = 3. It did not cover Sp(4, q) for q > 3 or Sp(6, q).
 
 ## 5. Prior work
 
