@@ -1,6 +1,6 @@
 # The straight walk: |abac| large, and generators of order 6
 
-**Status.** Theorems 1 to 3 are proved in Lean with nothing assumed ([lean/Straight](lean/Straight)). Written by AI sessions on 31 December 2026 and 1 January 2027. A second AI session re-derived an earlier draft of sections 1 to 5 before the Lean proof was written. It found no gap for Theorem 1 and Theorem 2, and asked for the line on two kinds of hexagons in section 3, which Theorem 3 needs. No human has reviewed any of this. We have not searched the literature, so do not call it new. The cases (ab)³ = 1, a² = x⁶ = 1 and two generators of order 6 remain open in general, see section 7.
+**Status.** Theorems 1 to 3 are proved in Lean with nothing assumed ([lean/Straight](lean/Straight)). Written by AI sessions on 31 December 2026 and 1 January 2027. A second AI session re-derived sections 1 to 5, compared the statements with Lean, compiled the files, and built about 550 cycles with its own program. It found no gap. It did not search the literature or check again the older pages used here. No human has reviewed any of this. We have not searched the literature, so do not call it new. The cases (ab)³ = 1, a² = x⁶ = 1 and two generators of order 6 remain open in general, see section 7.
 
 ## Results
 
@@ -107,7 +107,7 @@ There is one kind in Theorems 1 and 2, and there are two in Theorem 3. In partic
 
 **Cuts.** Let a set of points and its complement both have at least 2n/3 elements. Then at least 4n²/9 hexagons are *cut*, that is, have points in both. This is Lemma 1″ of [EVEN.md](EVEN.md) with d = 2n. For a set with fewer than about 4n/3 points one counts pairs of points. For larger sets, take a set A with the fewest cut hexagons, and among these one with the fewest points. Then every translate of A is equal to A or disjoint from it. With one kind of hexagons this means that no hexagon has exactly two points in A, and by connectedness none has three. So all hexagons on A are cut. With two kinds it can also happen that A contains every hexagon of one kind that it meets, while a hexagon of the other kind has at most one point in A. Then A contains the n neighbours of each of its points along the n/2 hexagons of the first kind. So A has at least n + 1 points, and for each of them n/2 hexagons of the second kind are cut, which is enough.
 
-**The system.** So the free triples on V satisfy: a vertex of weight 1 is on n triples, a vertex of weight 2 on 2n − 2; two vertices x and y are on at most w(x)w(y) common triples; there are n vertices of weight 2, and the total weight is at least 2n; and a set of vertices with weight at least 2n/3 inside and outside is cut by at least 4n²/9 − n triples. These are the properties used in [EXPLODE_SHARP.md](EXPLODE_SHARP.md), sections 2 to 8 (for n ≤ 12 with the exact minimum of the cuts in place of 4n²/9). They give:
+**The system.** So the free triples on V satisfy: a vertex of weight 1 is on n triples, a vertex of weight 2 on 2n − 2; two vertices x and y are on at most w(x)w(y) common triples; there are n vertices of weight 2, and the total weight is at least 2n; and a set of vertices with weight at least 2n/3 inside and outside is cut by at least 4n²/9 − n triples. These are the properties used in [EXPLODE_SHARP.md](EXPLODE_SHARP.md), sections 2 to 8 (for n ≤ 12 with the exact minimum of the cuts, 20, 33, 49 and 68 for n = 6, 8, 10 and 12, in place of 4n²/9; in the case with two kinds above at least n(n + 1)/2 hexagons are cut, that is 21, 36, 55 and 78). They give:
 
 **Tree.** If v and n are even and n ≥ 6, there is a spanning tree of free triples.
 
@@ -115,7 +115,7 @@ Here N = v − 1 − n is odd. With section 2 this proves Theorem 3 (a) for even
 
 ## 4. An odd number of points
 
-If v is odd, no walk is needed, and (H1) may fail. It is enough that the three points of every hexagon are different. In Theorems 2 and 3 this is always so, if a ≠ b and ab ≠ 1 in Theorem 3. Otherwise x would be in the dihedral group D. As its order is 6, it would be a power of ax³. Then x³ would commute with a, and D would have no element of order 6.
+If v is odd, no walk is needed, and (H1) may fail. It is enough that the three points of every hexagon are different. In Theorems 2 and 3 this is always so. Otherwise an element x of order 6, one of the generators, would be in the dihedral group D. As its order is 6, it would be a power of ax³, or of a³b³ in Theorem 3. Then x³ would commute with the other involution, and D would have no element of order 6. The conditions a ≠ b and ab ≠ 1 in Theorem 3 (b) are only needed to contract the links: without them the two edges that are left at a vertex could be the same edge.
 
 Give all hexagons the state O, so that the circles are the v points. By Theorem 2 of [NORMAL_LIFTS.md](NORMAL_LIFTS.md) an invariant set of triples on an odd number of points that connects them contains a spanning tree, if the group is transitive on the points. The two lemmas of section 2 hold without P as well. So there is a Hamilton cycle. This proves Theorem 2 (b), Theorem 3 (b), and the case of odd v in all the other parts. Two points may have many common hexagons here.
 
@@ -223,7 +223,7 @@ Before the proof, the smallest number of circles over all choices was computed f
 
 For (ab)³ = 1 let m₁ = |ac|, m₂ = |bc|, m₃ = |abac|. These are the orders of the products of c with the three involutions of ⟨a, b⟩. Suppose that the dihedral groups generated by c and one of these involutions overlap trivially in the sense of Theorem 1. By [EXPLODE_SHARP.md](EXPLODE_SHARP.md) an even m₁ or m₂ gives a Hamilton cycle. So what is left without overlap is:
 
-- m₁ and m₂ odd, and m₃ odd and at most 25, or m₃ = 2 or 4.
+- m₁ and m₂ odd, and m₃ odd and at most 25, or m₃ = 2 or 4. Here X is bipartite ([NONBIPARTITE.md](NONBIPARTITE.md)), the number of points is even (section 4), m₁ and m₂ are below the large bounds of [LARGE_DEGREE.md](LARGE_DEGREE.md), and the small orders and special relations of the other pages are excluded.
 
 In general the following is open.
 
@@ -246,5 +246,7 @@ In general the following is open.
 | Lemmas 3 and 4 | `Straight.normal_two`, `Straight.colour_one` in `CountTwo.lean`; (3) is `Straight.hsym` in `Sym.lean` |
 | Lemmas 5 and 6 | `SignedGraphic.lean` |
 | Lemmas 7 and 8, and n odd | `Odd.lean`, `Signed.lean` |
+
+`CountParts.lean` is mostly a copy. It repeats the counts of `ExplodeSharp/Count.lean` and of the files that one builds on, with a constant e where these have 3.
 
 The Lean file `Graphic` with the formula for graphs was stated for rational vectors. It is now stated over any field, because Lemma 6 needs characteristic 2. Its main theorems are unchanged.
