@@ -1,6 +1,6 @@
 import EvenSmall.Cover
 
-/-! What the parts give to the blocks, in the count for the tree on the double cover (`2n ≥ 12`). Every
+/-! What the parts give to the blocks, in the count for the tree on the double cover (`2n ≥ 10`). Every
 vertex over a pair has a credit of one. -/
 
 namespace EvenSmall
@@ -139,14 +139,22 @@ lemma two_q (Y : N.P) : 2 * cQ N Y + u * (sz N Y + ap N π w Y) ≤
 noncomputable def gD (π : V' → V) (w : V → ℕ) (n u : ℕ) (Y : N.P) : ℚ :=
   (n - 1) * ((sz N Y : ℚ) - 2) + ap N π w Y + cL N Y / u - cQ N Y / u
 
+/-- The share of the triples outside blocks for a single vertex. -/
+def r1 (n : ℕ) : ℚ := if n = 5 then 3 / 4 else 4 / 5
+/-- The share of the block triples for three vertices without pairs. -/
+def r3 (n : ℕ) : ℚ := if n = 5 then 1 / 9 else 1 / 6
+/-- The share of the block triples for four vertices without pairs. -/
+def r4 (n : ℕ) : ℚ := if n = 5 then 1 / 4 else 1 / 3
+
 /-- What a part gives to a block. -/
 structure ShD (π : V' → V) (w : V → ℕ) (n u : ℕ) (B : Finset N.P) (Y : N.P) (x : ℚ) : Prop where
-  one : sz N Y = 1 → (ap N π w Y : ℚ) + 4 / 5 * (n * sz N Y - ap N π w Y - cT N B Y / u) ≤ x
+  one : sz N Y = 1 → (ap N π w Y : ℚ) + r1 n * (n * sz N Y - ap N π w Y - cT N B Y / u) ≤ x
   light : sz N Y = 2 → ap N π w Y = 0 → (n : ℚ) - 2 ≤ x
   two : sz N Y = 2 → 1 ≤ ap N π w Y → (n : ℚ) - 1 ≤ x
-  three0 : sz N Y = 3 → ap N π w Y = 0 → (n : ℚ) - 1 + (cT N B Y / u : ℚ) / 6 ≤ x
+  three0 : sz N Y = 3 → ap N π w Y = 0 → (n : ℚ) - 1 + r3 n * (cT N B Y / u : ℚ) ≤ x
   three : sz N Y = 3 → 1 ≤ ap N π w Y → (n : ℚ) - 1 + (cT N B Y / u : ℚ) / 5 ≤ x
-  four0 : sz N Y = 4 → ap N π w Y = 0 → (n : ℚ) - 1 + (cT N B Y / u : ℚ) / 3 ≤ x
+  three5 : n = 5 → sz N Y = 3 → 2 ≤ ap N π w Y → (n : ℚ) - 1 + 2 * (cT N B Y / u : ℚ) / 5 ≤ x
+  four0 : sz N Y = 4 → ap N π w Y = 0 → (n : ℚ) - 1 + r4 n * (cT N B Y / u : ℚ) ≤ x
   four : 4 ≤ sz N Y → sz N Y = 4 → 1 ≤ ap N π w Y → (n : ℚ) - 1 + 2 * (cT N B Y / u : ℚ) / 5 ≤ x
   five : 5 ≤ sz N Y → (n : ℚ) - 1 + 2 * (cT N B Y / u : ℚ) / 5 ≤ x
 
@@ -185,7 +193,13 @@ lemma exists_shareD (Y : N.P) : ∃ x : Finset N.P → ℚ,
       gD N π w n u Y + (n - 1) * ((big N).filter fun B => Y ∈ B).card ∧
     ∀ B, ShD N π w n u B Y (x B) := by
   obtain ⟨h1, h2, h3⟩ := part_D E S N Y
-  have hn : (6 : ℚ) ≤ n := by exact_mod_cast S.hn
+  have hn : (5 : ℚ) ≤ n := by exact_mod_cast S.hn
+  have hn' : n = 5 ∨ (6 : ℚ) ≤ n ∧ n ≠ 5 := by
+    have := S.hn
+    rcases (by omega : n = 5 ∨ 6 ≤ n) with h | h
+    · exact Or.inl h
+    · exact Or.inr ⟨by exact_mod_cast h, by omega⟩
+  have hTB : ∀ B, (0 : ℚ) ≤ cT N B Y / u := fun B => by positivity
   have hT : (tt N Y / u : ℚ) = ∑ B ∈ (big N).filter (fun B => Y ∈ B), (cT N B Y / u : ℚ) := by
     rw [tt_eq, ← sum_div]; push_cast; rfl
   have hT0 : (0 : ℚ) ≤ tt N Y / u := by positivity
@@ -213,57 +227,88 @@ lemma exists_shareD (Y : N.P) : ∃ x : Finset N.P → ℚ,
       sum_eq_zero fun t _ => ite_eq_right (by have := ct_le_sz' N Y t; omega)
     have he : cE N Y = 0 :=
       sum_eq_zero fun t _ => ite_eq_right (by have := ct_le_sz' N Y t; omega)
-    refine ⟨fun B => ap N π w Y + 4 / 5 * (n * sz N Y - ap N π w Y - cT N B Y / u), ?_,
-      fun B => ⟨fun _ => le_rfl, by omega, by omega, by omega, by omega, by omega, by omega, by omega⟩⟩
+    refine ⟨fun B => ap N π w Y + r1 n * (n * sz N Y - ap N π w Y - cT N B Y / u), ?_,
+      fun B => ⟨fun _ => le_rfl, by omega, by omega, by omega, by omega, by omega, by omega, by omega,
+        by omega⟩⟩
     rw [sum_add_distrib, ← mul_sum, sum_sub_distrib, ← hT, sum_const, sum_const, nsmul_eq_mul,
       nsmul_eq_mul]
     simp only [h, hq, he, Nat.cast_one, Nat.cast_zero, zero_div, mul_zero, zero_add, mul_one] at h1 ⊢
     rw [h] at hap
-    rcases hk with ⟨h5, h6⟩ | h5
-    · rw [h5, h6]; rw [h6] at h1; push_cast
-      rcases (by omega : ap N π w Y = 0 ∨ ap N π w Y = 1) with h7 | h7 <;> rw [h7] at h1 ⊢ <;>
-        push_cast at h1 ⊢ <;> linarith
-    · rcases (by omega : ap N π w Y = 0 ∨ ap N π w Y = 1) with h7 | h7 <;> rw [h7] at h1 ⊢ <;>
-        push_cast at h1 ⊢ <;> nlinarith
+    rcases hn' with h5 | ⟨hn, h5⟩
+    · have e : (n : ℚ) = 5 := by exact_mod_cast h5
+      rw [r1, ite_eq_left h5]
+      rw [e] at h1 ⊢
+      rcases hk with ⟨h5, h6⟩ | h5
+      · rw [h5, h6]; rw [h6] at h1; push_cast
+        rcases (by omega : ap N π w Y = 0 ∨ ap N π w Y = 1) with h7 | h7 <;> rw [h7] at h1 ⊢ <;>
+          push_cast at h1 ⊢ <;> linarith
+      · rcases (by omega : ap N π w Y = 0 ∨ ap N π w Y = 1) with h7 | h7 <;> rw [h7] at h1 ⊢ <;>
+          push_cast at h1 ⊢ <;> linarith
+    · rw [r1, ite_eq_right h5]
+      rcases hk with ⟨h5, h6⟩ | h5
+      · rw [h5, h6]; rw [h6] at h1; push_cast
+        rcases (by omega : ap N π w Y = 0 ∨ ap N π w Y = 1) with h7 | h7 <;> rw [h7] at h1 ⊢ <;>
+          push_cast at h1 ⊢ <;> linarith
+      · rcases (by omega : ap N π w Y = 0 ∨ ap N π w Y = 1) with h7 | h7 <;> rw [h7] at h1 ⊢ <;>
+          push_cast at h1 ⊢ <;> nlinarith
   · have he : cE N Y = 0 :=
       sum_eq_zero fun t _ => ite_eq_right (by have := ct_le_sz' N Y t; omega)
     rw [h] at hap
     by_cases h7 : ap N π w Y = 0
     · refine ⟨fun B => n - 2, ?_, fun B => ⟨by omega, fun _ _ => le_rfl, by omega, by omega, by omega,
-        by omega, by omega, by omega⟩⟩
+        by omega, by omega, by omega, by omega⟩⟩
       simp only [h, h7, he, Nat.cast_ofNat, Nat.cast_zero, zero_div, mul_zero, add_zero] at h1 h3 ⊢
       rw [sum_const, nsmul_eq_mul]
       rcases hk with ⟨h5, h6⟩ | h5
       · rw [h5]; rw [h6] at h1; push_cast; linarith
       · linarith
     · refine ⟨fun B => n - 1 + 0 * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega, fun _ _ =>
-        by linarith, by omega, by omega, by omega, by omega, by omega⟩⟩
+        by linarith, by omega, by omega, by omega, by omega, by omega, by omega⟩⟩
       rcases (by omega : ap N π w Y = 1 ∨ ap N π w Y = 2) with h8 | h8 <;> rw [h, h8] at h3 ⊢ <;>
         push_cast at h3 ⊢ <;> linarith
   · rw [h] at hap
     by_cases h7 : ap N π w Y = 0
-    · refine ⟨fun B => n - 1 + 1 / 6 * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
-        by omega, fun _ _ => by linarith, by omega, by omega, by omega, by omega⟩⟩
-      rw [h, h7] at h1 h3 ⊢; push_cast at h1 h3 ⊢; linarith
+    · refine ⟨fun B => n - 1 + r3 n * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
+        by omega, fun _ _ => le_rfl, by omega, by omega, by omega, by omega, by omega⟩⟩
+      rw [h, h7] at h1 h3 ⊢; push_cast at h1 h3 ⊢
+      rcases hn' with h5 | ⟨hn, h5⟩
+      · have e : (n : ℚ) = 5 := by exact_mod_cast h5
+        rw [r3, ite_eq_left h5]; rw [e] at h1 ⊢; linarith
+      · rw [r3, ite_eq_right h5]; linarith
+    by_cases h9 : n = 5 ∧ 2 ≤ ap N π w Y
+    · refine ⟨fun B => n - 1 + 2 / 5 * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
+        by omega, by omega, fun _ _ => by have := hTB B; linarith, fun _ _ _ => by linarith, by omega,
+        by omega, by omega⟩⟩
+      have e : (n : ℚ) = 5 := by exact_mod_cast h9.1
+      rcases (by omega : ap N π w Y = 2 ∨ ap N π w Y = 3) with h8 | h8 <;>
+        rw [h, h8] at h1 h3 ⊢ <;> rw [e] at h1 ⊢ <;> push_cast at h1 h3 ⊢ <;> linarith
     · refine ⟨fun B => n - 1 + 1 / 5 * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
-        by omega, by omega, fun _ _ => by linarith, by omega, by omega, by omega⟩⟩
+        by omega, by omega, fun _ _ => by linarith, by omega, by omega, by omega, by omega⟩⟩
       rcases (by omega : ap N π w Y = 1 ∨ ap N π w Y = 2 ∨ ap N π w Y = 3) with h8 | h8 | h8 <;>
         rw [h, h8] at h1 h3 ⊢ <;> push_cast at h1 h3 ⊢ <;> linarith
   · rw [h] at hap
     by_cases h7 : ap N π w Y = 0
-    · refine ⟨fun B => n - 1 + 1 / 3 * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
-        by omega, by omega, by omega, fun _ _ => by linarith, by omega, by omega⟩⟩
-      rw [h, h7] at h1 h3 ⊢; push_cast at h1 h3 ⊢; linarith
+    · refine ⟨fun B => n - 1 + r4 n * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
+        by omega, by omega, by omega, by omega, fun _ _ => le_rfl, by omega, by omega⟩⟩
+      rw [h, h7] at h1 h3 ⊢; push_cast at h1 h3 ⊢
+      rcases hn' with h5 | ⟨hn, h5⟩
+      · have e : (n : ℚ) = 5 := by exact_mod_cast h5
+        rw [r4, ite_eq_left h5]; rw [e] at h1 ⊢; linarith
+      · rw [r4, ite_eq_right h5]; linarith
     · refine ⟨fun B => n - 1 + 2 / 5 * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
-        by omega, by omega, by omega, by omega, fun _ _ _ => by linarith, by omega⟩⟩
+        by omega, by omega, by omega, by omega, by omega, fun _ _ _ => by linarith, by omega⟩⟩
       rcases (by omega : ap N π w Y = 1 ∨ ap N π w Y = 2 ∨ ap N π w Y = 3 ∨ ap N π w Y = 4) with
         h8 | h8 | h8 | h8 <;>
         rw [h, h8] at h1 h3 ⊢ <;> push_cast at h1 h3 ⊢ <;> linarith
   · refine ⟨fun B => n - 1 + 2 / 5 * (cT N B Y / u), share _ ?_, fun B => ⟨by omega, by omega,
-      by omega, by omega, by omega, by omega, by omega, fun _ => by linarith⟩⟩
-    have h6 : (5 : ℚ) ≤ sz N Y := by exact_mod_cast h
+      by omega, by omega, by omega, by omega, by omega, by omega, fun _ => by linarith⟩⟩
     have h7 : (0 : ℚ) ≤ ap N π w Y := by positivity
-    nlinarith [mul_nonneg (sub_nonneg.2 h6) (sub_nonneg.2 hn)]
+    rcases (by omega : sz N Y = 5 ∨ 6 ≤ sz N Y) with h | h
+    · have h8 : (ap N π w Y : ℚ) ≤ 5 := by exact_mod_cast h ▸ hap
+      rw [h] at h1 h3 ⊢; push_cast at h1 h3 ⊢
+      nlinarith
+    · have h6 : (6 : ℚ) ≤ sz N Y := by exact_mod_cast h
+      nlinarith [mul_nonneg (sub_nonneg.2 h6) (sub_nonneg.2 hn)]
 
 end
 

@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 
-/-! Arithmetic of the cuts on the double cover, for `n ≥ 6`. -/
+/-! Arithmetic of the cuts on the double cover, for `n ≥ 5`. -/
 
 namespace EvenSmall
 
@@ -8,7 +8,7 @@ namespace EvenSmall
 def G (n p x : ℕ) : ℕ :=
   if p = 0 then
     if x = 0 then 0 else if x = 1 then n else if x = 2 then 2 * n - 1 else
-    if x = 3 then 3 * n - 3 else if x = 4 then 4 * n - 6 else 5 * n - 10
+    if x = 3 then 3 * n - 3 else if x = 4 then 4 * n - 6 else 5 * n - 11
   else if 2 * p + x = 2 then 2 * n - 2 else if 2 * p + x = 3 then 3 * n - 4 else
     if 2 * p + x = 4 then 4 * n - 8 else 5 * n - 13
 
@@ -19,18 +19,21 @@ def Gc (n p x y : ℕ) : ℕ := if 2 * p ≤ n then G n p x else G n (n - p) y
 lower bound for twice the cut. -/
 structure Facts (n a o c : ℕ) : Prop where
   A3 : 3 ≤ a + o → 10 * n ≤ 2 * c + 5 * a + 11
-  F4 : 4 ≤ a + o → 10 * n ≤ 2 * c + 5 * a + 10
+  F4 : 4 ≤ a + o → 10 * n ≤ 2 * c + 5 * a + 6
   U5 : 5 ≤ a + o → 10 * n ≤ 2 * c + 5 * a + 1
-  U6 : 6 ≤ a + o → 10 * n ≤ 2 * c + 5 * a
-  U7 : 6 ≤ a + o → 3 ≤ o → a + 2 ≤ n → 16 * n ≤ 2 * c + 5 * a + 18
+  U6 : 6 ≤ n → 6 ≤ a + o → 10 * n ≤ 2 * c + 5 * a
+  U7 : 6 ≤ a + o → 3 ≤ o → a + 2 ≤ n → 16 * n ≤ 2 * c + 5 * a + 24
   Z3 : a = 0 → 3 ≤ o → 6 * n ≤ c + 6
   Z4 : a = 0 → 4 ≤ o → 8 * n ≤ c + 12
   W : a ≤ 1 → 4 ≤ a + o → 8 * n ≤ c + 16
   X : a ≤ 2 → 2 ≤ o → 4 ≤ a + o → 7 * n ≤ c + 14
+  B1 : n = 5 → a = 1 → (2 ≤ o → 21 ≤ c) ∧ (3 ≤ o → 24 ≤ c) ∧ (4 ≤ o → 26 ≤ c)
+  B2 : n = 5 → 2 ≤ a → a ≤ 3 → 12 ≤ c ∧ (1 ≤ o → 17 ≤ c) ∧ (2 ≤ o → 21 ≤ c) ∧ (3 ≤ o → 24 ≤ c)
+  B4 : n = 5 → a = 4 → 12 ≤ c ∧ (1 ≤ o → 17 ≤ c) ∧ (2 ≤ o → 20 ≤ c)
 
 lemma G_spec (n p x : ℕ) : ∃ v, G n p x = v ∧
     (p = 0 ∧ x = 0 ∧ v = 0 ∨ p = 0 ∧ x = 1 ∧ v = n ∨ p = 0 ∧ x = 2 ∧ v = 2 * n - 1 ∨
-    p = 0 ∧ x = 3 ∧ v = 3 * n - 3 ∨ p = 0 ∧ x = 4 ∧ v = 4 * n - 6 ∨ p = 0 ∧ 5 ≤ x ∧ v = 5 * n - 10 ∨
+    p = 0 ∧ x = 3 ∧ v = 3 * n - 3 ∨ p = 0 ∧ x = 4 ∧ v = 4 * n - 6 ∨ p = 0 ∧ 5 ≤ x ∧ v = 5 * n - 11 ∨
     0 < p ∧ 2 * p + x = 2 ∧ v = 2 * n - 2 ∨ 0 < p ∧ 2 * p + x = 3 ∧ v = 3 * n - 4 ∨
     0 < p ∧ 2 * p + x = 4 ∧ v = 4 * n - 8 ∨ 0 < p ∧ 5 ≤ 2 * p + x ∧ v = 5 * n - 13) := by
   refine ⟨_, rfl, ?_⟩
@@ -50,7 +53,7 @@ lemma G_spec (n p x : ℕ) : ∃ v, G n p x = v ∧
       ⟨by omega, by omega, rfl⟩))))))))
 
 set_option maxHeartbeats 4000000 in
-theorem facts {n f m o y : ℕ} (hn : 6 ≤ n) (hfm : f ≤ m) (hm : m ≤ n) (he : 3 ≤ o + y) :
+theorem facts {n f m o y : ℕ} (hn : 5 ≤ n) (hfm : f ≤ m) (hm : m ≤ n) (he : 3 ≤ o + y) :
     Facts n (f + m) o (Gc n f o y + Gc n m o y) := by
   have go : ∀ p q : ℕ, p ≤ n → q ≤ n → (2 * f ≤ n ∧ p = f ∨ n < 2 * f ∧ p = n - f) →
       (2 * m ≤ n ∧ q = m ∨ n < 2 * m ∧ q = n - m) →
