@@ -1,7 +1,7 @@
 """Compare the public Zenodo record of the pancake paper with the files here.
 Public GET requests only: no token is used and nothing on Zenodo can change.
 Run by .github/workflows/zenodo-check.yml."""
-import hashlib, html, json, pathlib, re, sys, urllib.error, urllib.request
+import difflib, hashlib, html, json, pathlib, re, sys, urllib.error, urllib.request
 
 ID = 25875757
 DIR = pathlib.Path(__file__).resolve().parent.parent / "pancake-bounds" / "paper"
@@ -52,7 +52,12 @@ bad = [k for k, (a, b) in pairs.items() if a != b]
 note(f"DOI {rec.get('doi')} | all versions: {rec.get('conceptdoi')} | published {rec.get('created')}")
 note("Same: " + ", ".join(k for k in pairs if k not in bad))
 for k in bad:
-    print("DIFFERENT", k, "| Zenodo:", str(pairs[k][0])[:600], "| here:", str(pairs[k][1])[:600])
+    a, b = pairs[k]
+    if not (isinstance(a, str) and isinstance(b, str)):
+        a, b = str(a), str(b)
+    for op, i, j, x, y in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op != "equal":
+            print("DIFFERENT", k, "| Zenodo:", repr(a[max(0, i - 40):j + 40]), "| here:", repr(b[max(0, x - 40):y + 40]))
 if bad:
     note("Different: " + ", ".join(bad), "error")
     sys.exit(1)
