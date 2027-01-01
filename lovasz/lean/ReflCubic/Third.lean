@@ -23,6 +23,19 @@ universe u
 section
 variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G} {χ : G →* ℤˣ} {r : G} {n : ℕ}
 
+/-- **From a tree of hexagons to a Hamilton cycle** for the letters `a`, `aba`, `c`. -/
+theorem third_of_tree [Fintype G] {g : ZMod 2 → G} {i : ZMod 2 → ℕ} {neg : ZMod 2 → Prop} (H : Pts a b c D)
+    (I : Invs a b c) (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1) (E : Fl a b c D χ r n)
+    (R : Reflection.Ring a b c D χ g i neg) (hn : ∀ k, ¬ neg k) (I' : Invs a (a * b * a) c)
+    (h' : a * (a * b * a) * a = a * b * a * a * (a * b * a)) [Fintype (Cyl a b c g i neg)]
+    {S : Finset (ReflMap.TU (ManyNeighbours.trh a b D) (bagC a b c D g i neg))}
+    (hS : IsForest (ReflMap.ta (ManyNeighbours.trh a b D) (bagC a b c D g i neg)) S)
+    (hc : 2 * S.card + 1 = Fintype.card (Cyl a b c g i neg)) (v : G) :
+    ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
+  obtain ⟨st, h3, h4, h5⟩ := ThreeRefl.state_of_tree H I xa xb xc E R hn I' h' hS hc
+  exact (ThreeRefl.pat H xb xc E R hn I' h').ham h3 h5 h4 _ (fun x => Straight.adj3 I' x c (by simp))
+    (fun x => Straight.adj3 I' x a (by simp)) (fun x => Straight.adj3 I' x (a * b * a) (by simp)) v
+
 /-- **The smaller turn.** -/
 theorem third_of_fl [Fintype G] (H : Pts a b c D) (I : Invs a b c) (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
     (E : Fl a b c D χ r n) (I' : Invs a (a * b * a) c) (h2n : 2 * n < orderOf (c * b))
@@ -53,14 +66,14 @@ theorem third_of_fl [Fintype G] (H : Pts a b c D) (I : Invs a b c) (xa : χ a = 
   rw [Nat.card_eq_fintype_card] at hodd
   rcases hL with hL | ⟨hL, ho, h15⟩
   · obtain ⟨S, hS, hc⟩ := exists_forest (toBag H I xa xb xc E R hL hD hn) hodd
-    exact ThreeRefl.cycle_of_tree H I xa xb xc E R hneg I' h' hS hc v
+    exact third_of_tree H I xa xb xc E R hneg I' h' hS hc v
   · have h3κ : 3 * (i 0 + 1) ≠ orderOf (c * b) := fun h3 => by
       rw [hi0] at h3
       rw [← h3] at hn
       have h7 : n = 1 := (Nat.Coprime.coprime_mul_left_right hn).eq_one_of_dvd dvd_rfl
       omega
     obtain ⟨S, hS, hc⟩ := Four.exists_forest (toBag4 H I xa xb xc E R hL hD hn ho h15 h3κ) (by convert hodd)
-    exact ThreeRefl.cycle_of_tree H I xa xb xc E R hneg I' h' hS (by convert hc) v
+    exact third_of_tree H I xa xb xc E R hneg I' h' hS (by convert hc) v
 
 end
 
