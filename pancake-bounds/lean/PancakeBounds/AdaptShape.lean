@@ -96,7 +96,7 @@ theorem Inst.poss {j : Fin N} {S : Shape} {g : ℕ → Fin n} {dir : ℕ → Boo
       have h5 := hpc (y := g x) h2 h4 hu
       rwa [← h5]
   obtain ⟨u, rows, hM⟩ := hS (Fin n) _ a b hIn
-  have hu1 : ∀ i < S.k, (u i).1 = g i := fun i hi => by (hM.ends i hi).elim (fun h1 => by rw [h1]) fun h1 => by rw [h1]; rfl
+  have hu1 : ∀ i < S.k, (u i).1 = g i := fun i hi => (hM.ends i hi).elim (fun h1 => by rw [h1]) fun h1 => by rw [h1]; rfl
   let σ' : Fin n → Bool := fun x => if h1 : ∃ i, i < S.k ∧ g i = x then (if dir h1.choose then (u h1.choose).2 else !(u h1.choose).2) else σ x
   have hσ1 : ∀ i < S.k, σ' (g i) = if dir i then (u i).2 else !(u i).2 := fun i hi => by
     have h1 : ∃ i', i' < S.k ∧ g i' = g i := ⟨i, hi, rfl⟩
