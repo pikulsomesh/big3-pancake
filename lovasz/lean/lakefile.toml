@@ -1,5 +1,5 @@
 name = "theoremD"
-defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive", "OrderFiveSeven", "OddOrders", "BagTree", "ShortChains", "SmallTurns", "OddOverlap", "ManyNeighbours", "Reflection", "LargeOdd", "Dense", "OverlapDense", "ReflDense", "EvenOverlap", "OverlapOrder3", "NoChainLarge", "EvenRefl", "OddDegree", "Pgl2", "EvenAll", "Sparse", "DenseSharp", "FewOuter", "CReflect", "ReflTree", "ReflEven", "ReflEvenCore", "ReflDenseEven", "OddSharp", "EvenChain", "ChainsInt", "Chains", "ChainsQ", "MixedLarge", "ChainsMod", "EvenTwins", "SmallM", "FewCommon", "EvenFull", "EvenSparse", "MixedAll", "EvenHalf", "EvenLast", "AllLarge", "MixedLow", "PairLine", "ExplodeSharp", "MixedTop", "OddLow", "ReflLow", "TwoFaces", "OddTop", "EvenRot", "ReflTop", "ReflSharp", "ReflMap", "EvenSmall", "EvenEight", "SquareNormal", "Straight", "ThreeOrders", "EvenFour", "ReflEv", "ReflOdd", "ReflOddAll", "ReflFine", "ReflJoin", "ReflLift", "ReflBlow", "ReflCore", "EvenSix", "ReflSmall", "Parallel", "StraightOverlap", "StraightFour", "AnyBags", "ThreeRefl", "StraightOdd", "ReflChain", "ReflAbel", "ReflTiny"]
+defaultTargets = ["TheoremD", "Parity", "Graphic", "PathTheorem", "HardCase", "Zigzag", "Girth6", "ShortestLoop", "NoShort", "NormalCayley", "RandomSL2", "Klein", "ShortRel", "Obstructions", "NearSpanning", "OddTree", "HexMap", "Order3", "TwoPower", "ShortRings", "Order4", "Face", "Peeling", "Shifts", "Explicit", "LoopSurface", "Tutte", "GirthOther", "TwoGen", "ForestSteps", "SmallOrders", "NormalLift", "FaceAny", "HexWords", "FaceSmall", "FaceAll", "CoreLoop", "Explode", "OrderSix", "VertexLink", "FaceOverlap", "FaceCycles", "OrderFive", "OrderFiveSeven", "OddOrders", "BagTree", "ShortChains", "SmallTurns", "OddOverlap", "ManyNeighbours", "Reflection", "LargeOdd", "Dense", "OverlapDense", "ReflDense", "EvenOverlap", "OverlapOrder3", "NoChainLarge", "EvenRefl", "OddDegree", "Pgl2", "EvenAll", "Sparse", "DenseSharp", "FewOuter", "CReflect", "ReflTree", "ReflEven", "ReflEvenCore", "ReflDenseEven", "OddSharp", "EvenChain", "ChainsInt", "Chains", "ChainsQ", "MixedLarge", "ChainsMod", "EvenTwins", "SmallM", "FewCommon", "EvenFull", "EvenSparse", "MixedAll", "EvenHalf", "EvenLast", "AllLarge", "MixedLow", "PairLine", "ExplodeSharp", "MixedTop", "OddLow", "ReflLow", "TwoFaces", "OddTop", "EvenRot", "ReflTop", "ReflSharp", "ReflMap", "EvenSmall", "EvenEight", "SquareNormal", "Straight", "ThreeOrders", "EvenFour", "ReflEv", "ReflOdd", "ReflOddAll", "ReflFine", "ReflJoin", "ReflLift", "ReflBlow", "ReflCore", "EvenSix", "ReflSmall", "Parallel", "StraightOverlap", "StraightFour", "AnyBags", "ThreeRefl", "StraightOdd", "ReflChain", "ReflAbel", "ReflTiny", "OddLift", "StraightRot"]
 
 [leanOptions]
 maxSynthPendingDepth = 3
@@ -377,3 +377,9 @@ name = "AnyBags"
 
 [[lean_lib]]
 name = "StraightOdd"
+
+[[lean_lib]]
+name = "OddLift"
+
+[[lean_lib]]
+name = "StraightRot"

@@ -176,7 +176,7 @@ Two heavy vertices have no common free triple (otherwise a 3-chain with P); so q
 ## 11. What is open
 
 - |abac| = 3 with 3- or 4-chains of D″-points, D″ ∩ aD″a = 1, when |ac|, |bc| are not both < 6 and some other overlap is nontrivial. (|abac| = 2 is [HARD_CASE.md](../HARD_CASE.md), Theorem D, without any condition.)
-- D″ with overlap. See [STRAIGHT_OVERLAP.md](../STRAIGHT_OVERLAP.md) and [THREE_ORDERS.md](../THREE_ORDERS.md).
+- D″ with an overlap that contains a reflection, see [THREE_ORDERS.md](../THREE_ORDERS.md). If the overlap consists of powers of abac, only |abac| = 3|D″ ∩ aD″a| is left, see [STRAIGHT_OVERLAP.md](../STRAIGHT_OVERLAP.md).
 - The obstacle for n = 3 in general: with s(i) = i(7−i)/2 the program finds lacking blocks (two or three light vertices as a part), by 1/2.
 
 ## 12. For a checker, hardest first
