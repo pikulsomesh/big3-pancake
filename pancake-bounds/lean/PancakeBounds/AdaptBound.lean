@@ -26,7 +26,7 @@ theorem card_mod {n K : ℕ} (S : Set (Fin n)) (f : Fin n → ℕ) (hf : ∀ a �
       rw [h] at h1; omega
   rwa [Set.ncard_coe_finset, Finset.card_range] at h1
 
-theorem card_not_in {n K : ℕ} (hK : 0 < K) : {z : Fin n | ¬ In K z}.ncard ≤ 3 * (n / K + 1) + 1 := by
+theorem card_not_in {n K : ℕ} : {z : Fin n | ¬ In K z}.ncard ≤ 3 * (n / K + 1) + 1 := by
   have h1 : {z : Fin n | ¬ In K z} ⊆ ({z | (z : ℕ) % K = 0} ∪ {z | ((z : ℕ) + 1) % K = 0}) ∪
       ({z | 1 ≤ (z : ℕ) ∧ ((z : ℕ) - 1) % K = 0} ∪ {z | (z : ℕ) + 1 = n}) := by
     intro z hz
@@ -103,7 +103,7 @@ theorem wall_fit {Df K' : ℕ} (hL : L.Fair Df) : (L.wall K').Fit := by
 /-! ### Counting what is lost -/
 
 open Classical in
-theorem card_deadL {B K' : ℕ} (hK : 0 < K') (hL : ∀ x ∈ L.gl, (x : ℕ) + 1 < n)
+theorem card_deadL {B K' : ℕ} (hL : ∀ x ∈ L.gl, (x : ℕ) + 1 < n)
     (hB : ∀ i, (Finset.univ.filter fun a => L.Bl a ∧ L.own a = i).card ≤ B) : (L.deadL K').ncard ≤ 2 * (n / K' + 1) * B := by
   have h1 := card_mod {a : Fin n | L.Bl a ∧ ((d.pos a : ℕ) + 1) % K' = 0} (fun a => d.pos a + 1)
     (fun a _ b _ h => d.pos_inj (by simpa using h)) fun a ha => ⟨(d.pos a).2, ha.2⟩
@@ -127,9 +127,9 @@ theorem card_deadL {B K' : ℕ} (hK : 0 < K') (hL : ∀ x ∈ L.gl, (x : ℕ) + 
   refine h4.trans ((Finset.card_biUnion_le_card_mul _ _ B fun i _ => hB i).trans (Nat.mul_le_mul_right _ ?_))
   rw [← Set.ncard_eq_toFinset_card]; exact h3
 
-theorem card_WW {Df K' : ℕ} (hK : 0 < K') (hL : L.Fair Df) :
+theorem card_WW {Df K' : ℕ} (hL : L.Fair Df) :
     (L.WW K').ncard ≤ 2 * (3 * (n / K' + 1) + 1) + 3 * Df + 4 * (L.deadL K').ncard := by
-  have h0 := card_not_in (n := n) hK
+  have h0 := card_not_in (n := n) (K := K')
   set A1 := {a : Fin n | ¬ In K' a}
   set A2 := {a : Fin n | a ∈ d.kept ∧ ¬ In K' (d.nx a)}
   set Z := {a : Fin n | ¬ L.Bl a ∧ ∃ b : Fin n, (b : ℕ) = a + 1 ∧ ¬ L.Bl b} with hZ
@@ -192,6 +192,193 @@ theorem card_WW {Df K' : ℕ} (hK : 0 < K') (hL : L.Fair Df) :
   have u7 := Set.ncard_union_le (A6 ∪ A7) A8
   have u8 := Set.ncard_union_le A6 A7
   omega
+
+/-- the letters whose links below are lost in the first half -/
+def lose (L : Lay d N) (K' : ℕ) (X : Set (Fin n)) : Set (Fin n) :=
+  (L.deadL K' ∪ L.WW K') ∪ ({a | ((d.pos a : ℕ) + 1) % K' = 0} ∪ (L.wall K').lost X)
+
+theorem card_lose {Df K' : ℕ} (hL : L.Fair Df) (X : Finset (Fin n)) :
+    (L.lose K' X).ncard ≤ 7 * (n / K' + 1) + 2 + 3 * Df + 5 * (L.deadL K').ncard + 2 * X.card := by
+  have h1 := card_mod {a : Fin n | ((d.pos a : ℕ) + 1) % K' = 0} (fun a => d.pos a + 1)
+    (fun a _ b _ h => d.pos_inj (by simpa using h)) fun a ha => ⟨(d.pos a).2, ha⟩
+  have h2 := lost_card (L := L.wall K') (X := X)
+  have h3 := card_WW (K' := K') hL
+  have u1 := Set.ncard_union_le (L.deadL K' ∪ L.WW K') ({a | ((d.pos a : ℕ) + 1) % K' = 0} ∪ (L.wall K').lost X)
+  have u2 := Set.ncard_union_le (L.deadL K') (L.WW K')
+  have u3 := Set.ncard_union_le {a | ((d.pos a : ℕ) + 1) % K' = 0} ((L.wall K').lost (X : Set (Fin n)))
+  rw [lose]; omega
+
+/-- the layout of the plan: walls, and few contacts given up -/
+def fin (L : Lay d N) (K' : ℕ) (X : Set (Fin n)) := (L.wall K').less X fun a ha _ => ((L.wall K').kept a ha).2.2
+
+variable {K' : ℕ} {X : Finset (Fin n)}
+
+theorem fin_Bl {a : Fin n} : (L.fin K' X).Bl a ↔ L.Liv K' a := less_Bl.trans wall_Bl
+
+theorem fin_kept {a : Fin n} (h1 : a ∈ d.kept) (h2 : a ∉ L.lose K' X) :
+    a ∈ (down (down d K' (L.stay (L.dead K') (L.WW K'))) K' ((L.wall K').stay ∅ ((L.wall K').lost X))).kept := by
+  simp only [lose, Set.mem_union, not_or] at h2
+  obtain ⟨⟨h3, h4⟩, h5, h6⟩ := h2
+  refine ⟨⟨h1, ?_, h5⟩, ?_, h5⟩
+  · by_cases h7 : L.Bl a
+    · exact .inl ⟨h7, fun h8 => h3 ⟨h7, h8⟩⟩
+    · exact .inr ⟨h7, h4⟩
+  · by_cases h7 : (L.wall K').Bl a
+    · exact .inl ⟨h7, by simp⟩
+    · exact .inr ⟨h7, h6⟩
+
+theorem fin_loss {Df : ℕ} (hL : L.Fair Df) :
+    (links (lineStack d.pos fun _ => false) \ (down (down d K' (L.stay (L.dead K') (L.WW K'))) K' ((L.wall K').stay ∅ ((L.wall K').lost X))).G).ncard ≤
+      (L.lose K' X).ncard := by
+  refine le_trans (Set.ncard_le_ncard ?_ (Set.toFinite _)) (Set.ncard_image_le (f := d.lk) (Set.toFinite (L.lose K' X)))
+  rintro l ⟨h1, h2⟩
+  obtain ⟨a, b, h3, rfl⟩ := (mem_links_lineStack _ _ _).1 h1
+  have h4 : s((a, !false), (b, false)) = d.lk a := by rw [Line.lk, d.nx_eq h3]; rfl
+  rw [h4] at h2 ⊢
+  refine ⟨a, ?_, rfl⟩
+  by_contra h5
+  exact h2 ⟨a, fin_kept (hL.all a (by rw [← h3]; exact (d.pos b).2)) h5, rfl⟩
+
+theorem fin_loss2 {Df : ℕ} (hL : L.Fair Df) (τ : Fin n → Bool) :
+    (links (lineStack (Equiv.refl (Fin n)) τ) \ (L.fin K' X).GQ τ).ncard ≤ 2 * (n / K' + 1) + Df + 2 * (L.deadL K').ncard := by
+  set Z := {a : Fin n | ¬ L.Bl a ∧ ∃ b : Fin n, (b : ℕ) = a + 1 ∧ ¬ L.Bl b} with hZ
+  set A5 := {a : Fin n | ∃ y ∈ L.deadL K', (y : ℕ) = a + 1}
+  let T := ({a : Fin n | (a : ℕ) % K' = 0} ∪ {a | ((a : ℕ) + 1) % K' = 0}) ∪ (Z ∪ (L.deadL K' ∪ A5))
+  let g : Fin n → Sym2 (End (Fin n)) := fun a => s((a, !τ a), (nextT a, τ (nextT a)))
+  have h1 : links (lineStack (Equiv.refl (Fin n)) τ) \ (L.fin K' X).GQ τ ⊆ g '' T := by
+    rintro l ⟨h1, h2⟩
+    obtain ⟨a, b, h3, rfl⟩ := (mem_links_lineStack _ _ _).1 h1
+    have h3 : (b : ℕ) = a + 1 := h3
+    refine ⟨a, ?_, by simp only [g, nextT_eq h3]⟩
+    by_contra h4
+    simp only [T, Set.mem_union, not_or] at h4
+    obtain ⟨⟨h5, h6⟩, h7, h8, h9⟩ := h4
+    refine h2 (GQ_of h3 h5 (by rw [h3]; exact h6) ?_)
+    rw [fin_Bl, fin_Bl]
+    by_contra h10
+    rw [not_or] at h10
+    have nl : ∀ {x}, ¬ L.Liv K' x → ¬ L.Bl x ∨ x ∈ L.deadL K' := fun {x} h => by
+      by_cases h1 : L.Bl x
+      · right; exact ⟨h1, by by_contra h2; exact h ⟨h1, h2⟩⟩
+      · exact .inl h1
+    have h11 := (nl h10.1).resolve_right h8
+    have h12 := (nl h10.2).resolve_right fun h => h9 ⟨b, h, h3⟩
+    exact h7 ⟨h11, b, h3, h12⟩
+  have c1 := card_mod {a : Fin n | (a : ℕ) % K' = 0} (fun z => z) (fun a _ b _ h => Fin.ext h) fun a ha => ⟨a.2.le, ha⟩
+  have c2 := card_mod {a : Fin n | ((a : ℕ) + 1) % K' = 0} (fun z => z + 1) (fun a _ b _ h => Fin.ext (by simpa using h)) fun a ha => ⟨a.2, ha⟩
+  have c5 : A5.ncard ≤ (L.deadL K').ncard := by
+    choose! f hf using fun a (ha : a ∈ A5) => ha
+    exact Set.ncard_le_ncard_of_injOn f (fun a ha => (hf a ha).1) (fun a ha b hb h => Fin.ext (by
+      have h1 := (hf a ha).2; have h2 := (hf b hb).2; rw [h] at h1; omega)) (Set.toFinite _)
+  have cZ : Z.ncard ≤ Df := hL.alt
+  have u0 := (Set.ncard_le_ncard h1 (Set.toFinite _)).trans (Set.ncard_image_le (Set.toFinite T))
+  have u1 := Set.ncard_union_le ({a : Fin n | (a : ℕ) % K' = 0} ∪ {a | ((a : ℕ) + 1) % K' = 0}) (Z ∪ (L.deadL K' ∪ A5))
+  have u2 := Set.ncard_union_le {a : Fin n | (a : ℕ) % K' = 0} {a | ((a : ℕ) + 1) % K' = 0}
+  have u3 := Set.ncard_union_le Z (L.deadL K' ∪ A5)
+  have u4 := Set.ncard_union_le (L.deadL K') A5
+  have u5 : T.ncard = (({a : Fin n | (a : ℕ) % K' = 0} ∪ {a | ((a : ℕ) + 1) % K' = 0}) ∪ (Z ∪ (L.deadL K' ∪ A5))).ncard := rfl
+  omega
+
+theorem fin_gl : L.gl.ncard ≤ (L.fin K' X).gl.ncard + (L.deadL K').ncard := by
+  refine (Set.ncard_le_ncard ?_ (Set.toFinite _)).trans (Set.ncard_union_le _ _)
+  intro x hx
+  by_cases h1 : L.own x ∈ L.dead K'
+  · exact .inr ⟨.inl hx, h1⟩
+  · exact .inl ⟨⟨hx, h1⟩, by simp⟩
+
+theorem fin_F {Df : ℕ} (hL : L.Fair Df) : {a : Fin n | ¬ L.Bl a}.ncard ≤ (L.fin K' X).F.ncard + (L.lose K' X).ncard + 1 := by
+  have h0 : {a : Fin n | (d.pos a : ℕ) + 1 = n}.ncard ≤ 1 :=
+    (Set.ncard_le_one (Set.toFinite _)).2 fun a ha b hb => d.pos_inj (by
+      have h1 : (d.pos a : ℕ) + 1 = n := ha; have h2 : (d.pos b : ℕ) + 1 = n := hb; omega)
+  have h1 : d.lk '' ({a : Fin n | ¬ L.Bl a} \ (L.lose K' X ∪ {a | (d.pos a : ℕ) + 1 = n})) ⊆ (L.fin K' X).F := by
+    rintro _ ⟨a, ⟨h1, h2⟩, rfl⟩
+    rw [Set.mem_union, not_or] at h2
+    have h3 : a ∈ d.kept := hL.all a (by have h4 : (d.pos a : ℕ) + 1 ≠ n := h2.2; have := (d.pos a).2; omega)
+    exact ⟨a, fin_kept h3 h2.1, fun h4 => h1 (fin_Bl.1 h4).1, rfl⟩
+  have h2 := Set.ncard_le_ncard h1 (Set.toFinite _)
+  rw [Set.ncard_image_of_injective _ fun a b h => d.lk_inj h] at h2
+  have h3 := Set.ncard_le_ncard_sdiff_add_ncard {a : Fin n | ¬ L.Bl a} (L.lose K' X ∪ {a | (d.pos a : ℕ) + 1 = n}) (Set.toFinite _)
+  have h4 := Set.ncard_union_le (L.lose K' X) {a | (d.pos a : ℕ) + 1 = n}
+  omega
+
+theorem count_aux {c ε B q D S x g G f z Df n K : ℚ} (hc : 0 ≤ c) (hKq : 0 < K) (hn : 0 ≤ n) (hB0 : 0 ≤ B) (hq0 : 0 ≤ q) (hDf : 0 ≤ Df)
+    (hε : 0 < ε) (hK : (1 + c) * (14 * B + 13) / (ε / 2) < K) (hq : q ≤ n / K + 1) (a1 : D ≤ 2 * q * B)
+    (a2 : S ≤ 7 * q + 2 + 3 * Df + 5 * D + 2 * x) (a3 : x ≤ 2 * q) (a4 : G ≤ g + D) (a5 : z ≤ f + S + 1) :
+    2 * n - g - f + c * (S + (2 * q + Df + 2 * D) + 1) + ε / 2 * n ≤ 2 * n - G - z + (1 + c) * (14 * B + 20) * (Df + 1) + ε * n := by
+  obtain ⟨T, hT⟩ : ∃ T : ℚ, T = 13 * q + 3 + 4 * Df + 14 * (q * B) := ⟨_, rfl⟩
+  have b0 := mul_nonneg hq0 hB0
+  have b1 : D + S + 1 ≤ T := by rw [hT]; linarith
+  have b2 : S + (2 * q + Df + 2 * D) + 1 ≤ T := by rw [hT]; linarith
+  have b3 : c * (S + (2 * q + Df + 2 * D) + 1) ≤ c * T := mul_le_mul_of_nonneg_left b2 hc
+  have b4 : T ≤ (14 * B + 13) * (n / K) + (14 * B + 16 + 4 * Df) := by
+    have h1 : q * (14 * B + 13) ≤ (n / K + 1) * (14 * B + 13) := mul_le_mul_of_nonneg_right hq (by positivity)
+    rw [hT]; linarith
+  have b5 : (1 + c) * (14 * B + 13) * (n / K) ≤ ε / 2 * n := by
+    rw [div_lt_iff₀ (by positivity)] at hK
+    rw [← mul_div_assoc, div_le_iff₀ hKq]
+    have := mul_le_mul_of_nonneg_right hK.le hn
+    linarith
+  have b6 : (1 + c) * T ≤ (1 + c) * ((14 * B + 13) * (n / K) + (14 * B + 16 + 4 * Df)) := mul_le_mul_of_nonneg_left b4 (by positivity)
+  have b7 : (1 + c) * (14 * B + 16 + 4 * Df) ≤ (1 + c) * (14 * B + 20) * (Df + 1) := by
+    rw [mul_assoc]
+    refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+    have := mul_nonneg hB0 hDf
+    linarith
+  linarith
+
+open Classical in
+/-- **The plan theorem.** `L.gl` are the letters that stay together with the next one, so `2 n - |gl| - (number of kept singles)` is `n` plus
+the number of blocks. -/
+theorem plan_theorem (B : ℕ) : ∃ C : ℚ, 0 ≤ C ∧ ∀ ε : ℚ, 0 < ε → ∃ n₀ : ℕ, ∀ (n N K Df : ℕ) (d : Line (Fin n) n K) (L : Lay d N),
+    n₀ ≤ n → N ≤ n → L.Fair Df → L.Poss → (∀ i, (Finset.univ.filter fun a => L.Bl a ∧ L.own a = i).card ≤ B) →
+    ∃ m : ℕ, Reach m (List.ofFn d.pos.symm) (List.finRange n) ∧
+      (m : ℚ) ≤ 2 * n - L.gl.ncard - {a | ¬ L.Bl a}.ncard + C * (Df + 1) + ε * n := by
+  obtain ⟨c, hc, hw⟩ := win_bound batching
+  refine ⟨(1 + c) * (14 * B + 20), by positivity, fun ε hε => ?_⟩
+  obtain ⟨K₀, hK₀⟩ := exists_nat_gt ((1 + c) * (14 * B + 13) / (ε / 2))
+  have hKq : (0 : ℚ) < K₀ := lt_of_le_of_lt (by positivity) hK₀
+  have hK : 0 < K₀ := by exact_mod_cast hKq
+  obtain ⟨n₀, hn₀⟩ := hw B ((4 + 1) * K₀ + 1) K₀ (ε / 2) hK (by positivity)
+  refine ⟨n₀, fun n N K Df d L hn hN hL hP hB => ?_⟩
+  have hF₁ : (L.wall K₀).Fit := wall_fit hL
+  obtain ⟨X, lab, hX, hl, hs⟩ := chop 4 K₀ (L.wall K₀).nxt (nxt_deg hF₁)
+  rw [Fintype.card_fin] at hX
+  have hF₂ : (L.fin K₀ X).Fit := less_fit hF₁
+  have hP₁ : (L.wall K₀).Poss := Poss.red hP
+  have hP₂ : (L.fin K₀ X).Poss := Poss.red (h := fun a ha _ => ((L.wall K₀).kept a ha).2.2) hP₁
+  have hB₂ : ∀ i, (Finset.univ.filter fun a => (L.fin K₀ X).Bl a ∧ (L.fin K₀ X).own a = i).card ≤ B := fun i => by
+    refine (Finset.card_le_card fun a ha => ?_).trans (hB i)
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
+    exact ⟨(fin_Bl.1 ha.1).1, ha.2⟩
+  have e0 : (L.deadL K₀).ncard ≤ 2 * (n / K₀ + 1) * B := card_deadL hL.next hB
+  have e1 := card_lose (K' := K₀) hL X
+  have e2 := fin_gl (L := L) (K' := K₀) (X := X)
+  have e3 := fin_F (K' := K₀) (X := X) hL
+  have e4 := fin_loss (K' := K₀) (X := X) hL
+  have e5 := fin_loss2 (K' := K₀) (X := X) hL
+  have hXc : X.card ≤ 2 * (n / K₀ + 1) := by
+    have h1 : K₀ * X.card ≤ K₀ * (2 * (n / K₀ + 1)) := by
+      have h2 := Nat.div_add_mod n K₀; have h3 := Nat.mod_lt n hK
+      calc K₀ * X.card ≤ 2 * n := hX
+        _ ≤ K₀ * (2 * (n / K₀ + 1)) := by rw [show K₀ * (2 * (n / K₀ + 1)) = 2 * (K₀ * (n / K₀)) + 2 * K₀ by ring]; omega
+    exact Nat.le_of_mul_le_mul_left h1 hK
+  have hq : ((n / K₀ + 1 : ℕ) : ℚ) ≤ n / K₀ + 1 := by push_cast; exact add_le_add_left (Nat.cast_div_le) 1
+  set q := n / K₀ + 1
+  set D := (L.deadL K₀).ncard
+  set S := (L.lose K₀ X).ncard
+  obtain ⟨m, τ, hr, hm⟩ := hn₀ n N ((L.lose K₀ X).ncard + (2 * q + Df + 2 * D)) _ (L.fin K₀ X) hF₂ lab hn hN hP₂ hB₂
+    (fun i τ => lab_arrow hF₁ hl) (fun i j => lab_facing hF₁ hl) hs (e4.trans (Nat.le_add_right _ _))
+    fun τ => (e5 τ).trans (Nat.le_add_left _ _)
+  refine ⟨m, ?_, hm.trans ?_⟩
+  · have := hr.reach
+    rw [map_fst_lineStack, map_fst_lineStack] at this
+    rw [show List.finRange n = List.ofFn (Equiv.refl (Fin n)).symm from (List.ofFn_id n).symm]
+    exact this
+  · have h := count_aux (g := (L.fin K₀ X).gl.ncard) (f := (L.fin K₀ X).F.ncard) (z := {a | ¬ L.Bl a}.ncard) (G := L.gl.ncard) (n := n)
+      (Df := Df) (B := B) (x := X.card) (D := D) (S := S) (q := q) (ε := ε) hc hKq n.cast_nonneg B.cast_nonneg q.cast_nonneg Df.cast_nonneg
+      hε hK₀ hq (by exact_mod_cast e0) (by exact_mod_cast e1) (by exact_mod_cast hXc) (by exact_mod_cast e2) (by exact_mod_cast e3)
+    refine le_trans (le_of_eq ?_) h
+    push_cast; ring
 
 end Lay
 end Pancake.FT.Adapt
