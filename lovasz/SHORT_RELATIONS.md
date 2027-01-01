@@ -82,6 +82,8 @@ Leave out one c-edge at each half-hexagon. This gives six choices per piece, all
 
 **A question about digraphs, without any group:** *let Γ be connected with at least 3 vertices and all cuts at least 6. Does some choice give one cycle?* We do not know. An earlier version of this page asked it for cuts ≥ 4. That is false: another session found a digraph with 4 pieces and smallest cut 4 where all 1,296 choices leave at least two cycles, and confirmed it with a second program. With cuts ≥ 6, a search that tries to make good choices rare found no fewer than 24 of 216, 96 of 1,296 and 541 of 7,776 for 3, 4 and 5 pieces.
 
+**What is settled.** With D = ⟨b, c⟩ and D ∩ aDa = 1, [EXPLODE_SHARP.md](EXPLODE_SHARP.md) gives a Hamilton cycle whenever |bc| is even, in Lean. [TWO_FACES.md](TWO_FACES.md) settles, also in Lean, |bc| ≥ 2|ac| + 2 of either parity for D ∩ aDa = 1, if 2|ac| + 2 explicit points are different, and similar statements for |D ∩ aDa| odd and for two coincidences among the points. Both hold with a and b exchanged. Groups in Family 3 always have closed chains of four hexagons, so the theorems for groups without short chains never apply. What is open is listed in section 4 of TWO_FACES.md.
+
 ## 6. The two loop configurations of CONNECTED.md, section 7
 
 No progress here. The second one (every gap has an arm) occurs in groups of order 1008, 2160 and 8640. They have an order 3 among |ac|, |bc|, so they are settled by ORDER3_ALL.md. For the first one no example is known. Neither is a single relation, so the method above does not apply.

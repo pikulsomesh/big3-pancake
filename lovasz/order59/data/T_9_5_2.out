@@ -1,0 +1,17 @@
+abcabc	abcabc	excluded: |ac|
+abcbabcb	abcbabcb	excluded: a=b
+abcabcbc	abcabcbc	excluded: |ac|
+abcbcabcbc	abcbcabcbc	excluded: |ac|
+abcbabcbcb	abcbabcbcb	excluded: a=b
+abcbcbabcbcb	abcbcbabcbcb	excluded: |ac|
+abcabcbcbc	abcabcbcbc	excluded: |ac|
+abcbcabcbcbc	abcbcabcbcbc	excluded: |ac|
+abcbabcbcbcb	abcbabcbcbcb	excluded: a=b
+abcbcbabcbcbcb	abcbcbabcbcbcb	excluded: a=b
+abcbcbcbabcbcbcb	abcbcbcbabcbcbcb	excluded: a=b
+abcabcbcbcbc	abcabcbcbcbc	excluded: |ac|
+abcbabcbcbcbcb	abcbabcbcbcbcb	excluded: a=b
+abcbcbabcbcbcbcb	abcbcbabcbcbcbcb	excluded: a=b
+abcbcbcbabcbcbcbcb	abcbcbcbabcbcbcbcb	excluded: a=b
+abcbcbcbcbabcbcbcbcb	abcbcbcbcbabcbcbcbcb	excluded: a=b
+# excl 16

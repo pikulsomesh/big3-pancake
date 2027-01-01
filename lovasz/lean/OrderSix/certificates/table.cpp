@@ -67,9 +67,11 @@ string emit(Cert&C,int nr){ int r=nb(C.nd); vector<int> T; vector<int> S; vector
  S.push_back(C.fin.size());for(int c:C.fin)S.push_back(c); int b=1;for(int x:S)b=max(b,nb(x));
  return "⟨"+to_string(r)+","+to_string(b)+","+to_string(C.nd)+","+to_string(ns)+","+hexof(T,2*r+2)+","+hexof(S,b)+","+to_string(C.code)+"⟩";}
 
-int main(int n,char**v){ // l m rel : a table of the group, with the reasons
- l=atoi(v[1]);m=atoi(v[2]);W w;for(char*c=v[3];*c;c++)w.push_back(*c-'a');
- PF P;P.R={pw({0,1},3),pw({1,2},m),pw({0,2},l),w};P.lim=2000000;P.nw(); vector<int> od={2,3,1,0};
+int main(int n,char**v){ // l m rel : a table of the group, with the reasons. Or: words rel1 rel2 ...
+ auto wd=[](char*c){W w;for(;*c;c++)w.push_back(*c-'a');return w;}; PF P; vector<int> od={2,3,1,0};
+ if(string(v[1])=="words"){od.clear();for(int i=2;i<n;i++){P.R.push_back(wd(v[i]));od.push_back(i-2);}}
+ else{l=atoi(v[1]);m=atoi(v[2]);P.R={pw({0,1},3),pw({1,2},m),pw({0,2},l),wd(v[3])};}
+ P.lim=2000000;P.nw();
  for(size_t c=0;c<P.up.size();c++){if(P.up[c]!=(int)c)continue;for(int r:od){if(P.up[c]!=(int)c)break;P.scan(c,r,true);}if(P.up[c]==(int)c)for(int g=0;g<3;g++)if(P.t[c][g]<0)P.def(c,g);}
  // breadth-first numbering of the live rows
  vector<int> nr(P.up.size(),-1),rows{0};nr[0]=0;for(size_t i=0;i<rows.size();i++)for(int g=0;g<3;g++){int y=P.fd(P.dst(P.t[rows[i]][g]));if(nr[y]<0){nr[y]=rows.size();rows.push_back(y);}}

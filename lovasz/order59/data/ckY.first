@@ -1,0 +1,48 @@
+abcbcbcabcbcbc/bacacacabc	open
+abcbcbcabcbcbc/abacacacac	open
+abcbcbcabcbcbc/abcbacacacacabca	excluded: |ac|
+abcbcbcabcbcbc/bcbcacabcbcb	excluded: |ac|
+abcbcbcabcbcbc/bcbacacacacabcbc	excluded: |ac|
+abcbcbcabcbcbc/abcbcabacbca	excluded: |ac|
+abcbcbcabcbcbc/abcbacacabca	excluded: |ac|
+abcbcbcabcbcbc/abcbcacbca	excluded: |ac|
+abcbcbcabcbcbc/abcbacacacabca	excluded: |ac|
+abcbcbcabcbcbc/bcbacacacabcbc	excluded: |ac|
+abcbcbcabcbcbc/abcaca	open
+abcbcbcabcbcbc/bcbcacacabcbcb	excluded: |ac|
+abcbcbcbabcbcbcb/bacacacabc	excluded: a=b
+abcbcbcbabcbcbcb/abacacacac	excluded: a=b
+abcbcbcbabcbcbcb/abcbacacacacabca	excluded: few points
+abcbcbcbabcbcbcb/bcbcacabcbcb	finite, 6840 order
+abcbcbcbabcbcbcb/bcbacacacacabcbc	excluded: few points
+abcbcbcbabcbcbcb/abcbcabacbca	excluded: few points
+abcbcbcbabcbcbcb/abcbacacabca	excluded: a=b
+abcbcbcbabcbcbcb/abcbcacbca	finite, 684 points
+abcbcbcbabcbcbcb/abcbacacacabca	excluded: a=b
+abcbcbcbabcbcbcb/bcbacacacabcbc	excluded: a=b
+abcbcbcbabcbcbcb/abcaca	excluded: a=b
+abcbcbcbabcbcbcb/bcbcacacabcbcb	excluded: a=b
+abcbcbcabcbcbcbcbcbc/bacacacabc	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/abacacacac	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/abcbacacacacabca	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/bcbcacabcbcb	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/bcbacacacacabcbc	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/abcbcabacbca	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/abcbacacabca	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/abcbcacbca	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/abcbacacacabca	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/bcbacacacabcbc	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/abcaca	excluded: |ac|
+abcbcbcabcbcbcbcbcbc/bcbcacacabcbcb	excluded: |ac|
+abcbcbcbcbcbcbabcbcbcbcbcbcb/bacacacabc	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/abacacacac	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/abcbacacacacabca	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/bcbcacabcbcb	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/bcbacacacacabcbc	excluded: few points
+abcbcbcbcbcbcbabcbcbcbcbcbcb/abcbcabacbca	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/abcbacacabca	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/abcbcacbca	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/abcbacacacabca	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/bcbacacacabcbc	excluded: few points
+abcbcbcbcbcbcbabcbcbcbcbcbcb/abcaca	excluded: a=b
+abcbcbcbcbcbcbabcbcbcbcbcbcb/bcbcacacabcbcb	excluded: few points
