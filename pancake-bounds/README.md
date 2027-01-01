@@ -140,6 +140,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `SumsCount`, `Sums` | the cost of stacks on top of each other (`pile_cost`, `atop_cost`, `P_add`, `liminf_ge`), see [`SUMS.md`](SUMS.md) |
 | `Converge` | the open inequality `GroupsAdd` that is equivalent to convergence of P(n)/n (`P_converges_iff`), and what is proved of it (`groups_third`), see [`CONVERGENCE.md`](CONVERGENCE.md) |
 | `ShortBlocks`, `ShortBlocksData*`, `ShortBlocksRate` | repeating stacks with short blocks: `k` copies of any block of `n ≤ 7` pancakes are sorted in at most `(5/4) k n + 27` flips, for every `k` (`short_cost`, `short_rate`, `short_best`). One good sorting of a few copies settles a block for every number of copies (`good_cost`, by stacking copies, `cost_atop`); the 5,913 flip lists are found by [`gen_short_blocks.py`](gen_short_blocks.py) and checked by the kernel. Nothing here is about stacks that do not repeat |
+| `Shape*` | ordinary pancakes, one part of an unfinished attempt at a bound below 4n/3 (**no such bound is proved here**): 27 small sets of blocks can be made in every state of a sort, apart from listed patterns (`Shape.Good`), see [`SHAPES.md`](SHAPES.md) |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks

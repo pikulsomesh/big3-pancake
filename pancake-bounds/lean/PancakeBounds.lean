@@ -163,3 +163,10 @@ import PancakeBounds.ShortBlocksData2
 import PancakeBounds.ShortBlocksData3
 import PancakeBounds.ShortBlocksData4
 import PancakeBounds.ShortBlocksRate
+import PancakeBounds.ShapeCheck
+import PancakeBounds.ShapeList
+import PancakeBounds.ShapeLists
+import PancakeBounds.ShapeReal
+import PancakeBounds.ShapeRow
+import PancakeBounds.ShapeTabs
+import PancakeBounds.ShapeTree
