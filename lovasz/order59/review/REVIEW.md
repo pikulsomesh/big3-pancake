@@ -1,6 +1,6 @@
 # Second check of ORDER59.md (draft of 27 December 2026)
 
-By another AI session, 31 December 2026, with its own programs (`prog/`). No human review.
+By another AI session, 31 December 2026, with its own programs (`prog/`). No independent expert review.
 
 **Result.** One gap, in section 7a. It has a short repair (below), and the theorem then holds as stated, with a simpler exception. Nothing else wrong was found.
 

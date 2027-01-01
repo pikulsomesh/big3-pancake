@@ -1,6 +1,6 @@
 # Lean proof of Theorem F′ (|ac| and |bc| are 5 and 7)
 
-This folder proves the theorem of [`../../order57/ORDER57.md`](../../order57/ORDER57.md) in Lean. No published theorem is assumed. No human has reviewed the written argument, and we have not checked whether it is new.
+This folder proves the theorem of [`../../order57/ORDER57.md`](../../order57/ORDER57.md) in Lean. No published theorem is assumed. No independent expert has reviewed the written argument, and we have not checked whether it is new.
 
 ```lean
 theorem OrderFiveSeven.hamilton_cycle_of_orders_5_7 {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)

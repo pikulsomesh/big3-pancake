@@ -1,6 +1,6 @@
 # Girth 3, 4 and longer cycles, in Lean
 
-Machine-checked versions of the results in [`lovasz/GIRTH_OTHER.md`](../../GIRTH_OTHER.md). No human has reviewed the statements.
+Machine-checked versions of the results in [`lovasz/GIRTH_OTHER.md`](../../GIRTH_OTHER.md). No independent expert has reviewed the statements.
 
 | result | Lean | file | assumed |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # The last five pairs for |ac| = |bc| = 7
 
-**Status.** Written by an AI session, 27 December 2026. The proof is computer-assisted. A second AI session re-derived Theorem M and sections 3 and 4 by hand, repeated the computations that are needed with its own programs, and found no gap apart from one sentence, now corrected (`review/REVIEW.md`). It also confirmed the two computations behind ORDER77.md that were open before. One path point that is not needed did not finish in its program. No human review, no Lean proof. It builds on ORDER77.md, on EXCEPTIONS.md and on the repository folder `lovasz`. We have not searched the literature. The Lovász conjecture remains open.
+**Status.** Written by an AI session, 27 December 2026. The proof is computer-assisted. A second AI session re-derived Theorem M and sections 3 and 4 by hand, repeated the computations that are needed with its own programs, and found no gap apart from one sentence, now corrected (`review/REVIEW.md`). It also confirmed the two computations behind ORDER77.md that were open before. One path point that is not needed did not finish in its program. No independent expert review, no Lean proof. It builds on ORDER77.md, on EXCEPTIONS.md and on the repository folder `lovasz`. We have not searched the literature. The Lovász conjecture remains open.
 
 ## 1. Result
 

@@ -1,6 +1,6 @@
 # Hamilton cycles from a constant number of random generators
 
-**Status.** Found and written by an AI session on 26 December 2026. Both theorems are machine-checked in Lean ([`lean/RandomSL2`](lean/RandomSL2)), with three published theorems as stated assumptions. A second AI session compared those three with the papers and the Lean statements with this text, and found no gap; it did not recompile the Lean files. No human has reviewed this yet. We are not aware of an earlier proof, after a short search only. The full Lovász conjecture remains open.
+**Status.** Found and written by an AI session on 26 December 2026. Both theorems are machine-checked in Lean ([`lean/RandomSL2`](lean/RandomSL2)), with three published theorems as stated assumptions. A second AI session compared those three with the papers and the Lean statements with this text, and found no gap; it did not recompile the Lean files. No independent expert has reviewed this yet. We are not aware of an earlier proof, after a short search only. The full Lovász conjecture remains open.
 
 ## 1. Results
 

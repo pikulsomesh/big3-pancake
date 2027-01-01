@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = (bc)³ = 1 and |ac| even
 
-**Status.** The theorem is proved in Lean with nothing assumed, by a shorter argument that needs no condition on |ac|: [ORDER3_ALL.md](ORDER3_ALL.md), [lean/Order3](lean/Order3). The argument on this page was not itself checked in Lean. Written proof with computer checks (section 8), by an AI session. A second AI session re-derived every step and found no gap. No human has reviewed it. It takes Lovász's matroid parity theorem as given, and uses coset enumerations done by GAP (Lemma 7 and section 6). It uses Lemma 1 of ORDER3.md and follows the argument of [ZIGZAG.md](ZIGZAG.md), section 4.
+**Status.** The theorem is proved in Lean with nothing assumed, by a shorter argument that needs no condition on |ac|: [ORDER3_ALL.md](ORDER3_ALL.md), [lean/Order3](lean/Order3). The argument on this page was not itself checked in Lean. Written proof with computer checks (section 8), by an AI session. A second AI session re-derived every step and found no gap. No independent expert has reviewed it. It takes Lovász's matroid parity theorem as given, and uses coset enumerations done by GAP (Lemma 7 and section 6). It uses Lemma 1 of ORDER3.md and follows the argument of [ZIGZAG.md](ZIGZAG.md), section 4.
 
 ## 1. Result
 

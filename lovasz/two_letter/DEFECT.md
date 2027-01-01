@@ -1,6 +1,6 @@
 # When does the forest exist after a loop? An exact Tutte-type condition
 
-**Status.** Notes by an AI session, 26 December 2026. Closes the gap named in an earlier sketch. The identity was checked exactly on 20,000 random cases (`check_defect.py`). A second AI session re-derived the identity and the Corollary by hand and found them right; its corrections and its sharper form (section 3a) are included. No human has reviewed it. It does **not** show that a good loop exists.
+**Status.** Notes by an AI session, 26 December 2026. Closes the gap named in an earlier sketch. The identity was checked exactly on 20,000 random cases (`check_defect.py`). A second AI session re-derived the identity and the Corollary by hand and found them right; its corrections and its sharper form (section 3a) are included. No independent expert has reviewed it. It does **not** show that a good loop exists.
 
 ## 1. Setting
 

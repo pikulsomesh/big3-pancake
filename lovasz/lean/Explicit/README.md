@@ -1,6 +1,6 @@
 # Lean proof of Theorem R′ (an explicit length)
 
-This folder proves the theorem of [`../../EXPLICIT_LENGTH.md`](../../EXPLICIT_LENGTH.md) in Lean. No published theorem is assumed. No human has reviewed the written argument, and we have not checked whether it is new.
+This folder proves the theorem of [`../../EXPLICIT_LENGTH.md`](../../EXPLICIT_LENGTH.md) in Lean. No published theorem is assumed. No independent expert has reviewed the written argument, and we have not checked whether it is new.
 
 ## What is proved
 

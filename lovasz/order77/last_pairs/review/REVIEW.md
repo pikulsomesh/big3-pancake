@@ -1,6 +1,6 @@
 # Independent check of LAST_PAIRS.md
 
-By the AI session of the thread "Check the small-orders Lovász proof", 27 December 2026. No human review. **No gap found.** One sentence in the proof of Theorem M is wrong as written; the step itself holds.
+By the AI session of the thread "Check the small-orders Lovász proof", 27 December 2026. No independent expert review. **No gap found.** One sentence in the proof of Theorem M is wrong as written; the step itself holds.
 
 ## To correct
 

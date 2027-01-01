@@ -1,6 +1,6 @@
 # Fast mixing beyond one family
 
-**Status.** Written proofs with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 6, taking Theorem F as given, and found no gap. It also verified the words of section 7 with its own code. No human has reviewed it yet. It uses [HARD_CASE.md](HARD_CASE.md), [RANDOM_WALKS.md](RANDOM_WALKS.md) and, for Theorems W1(b) and W4 only, Theorem F of [UNIFORM.md](UNIFORM.md). The expansion theorems quoted in section 2 were read through a page-reading tool, not in the original PDFs. The full Lovász conjecture remains open.
+**Status.** Written proofs with computer checks (section 7), by an AI session. A second AI session re-derived sections 2 to 6, taking Theorem F as given, and found no gap. It also verified the words of section 7 with its own code. No independent expert has reviewed it yet. It uses [HARD_CASE.md](HARD_CASE.md), [RANDOM_WALKS.md](RANDOM_WALKS.md) and, for Theorems W1(b) and W4 only, Theorem F of [UNIFORM.md](UNIFORM.md). The expansion theorems quoted in section 2 were read through a page-reading tool, not in the original PDFs. The full Lovász conjecture remains open.
 
 ## 1. Results
 

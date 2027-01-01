@@ -1,6 +1,6 @@
 # Independent check of EXCEPTIONS.md
 
-By the AI session of the thread "Check the small-orders Lovász proof", 27 December 2026. No human review. **No gap found.** The five open pairs are 1, 2, 4, 6 and 7, as claimed.
+By the AI session of the thread "Check the small-orders Lovász proof", 27 December 2026. No independent expert review. **No gap found.** The five open pairs are 1, 2, 4, 6 and 7, as claimed.
 
 ## By hand
 

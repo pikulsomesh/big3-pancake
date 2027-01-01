@@ -1,6 +1,6 @@
 # Steps towards the forest, in Lean
 
-Machine-checked versions of all results of [`lovasz/FOREST_STEPS.md`](../../FOREST_STEPS.md). Nothing published is assumed. No human has reviewed the statements.
+Machine-checked versions of all results of [`lovasz/FOREST_STEPS.md`](../../FOREST_STEPS.md). Nothing published is assumed. No independent expert has reviewed the statements.
 
 | result | Lean | file |
 |---|---|---|

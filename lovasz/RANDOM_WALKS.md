@@ -1,6 +1,6 @@
 # Short relations from random walks
 
-**Status.** A written proof with computer checks, by an AI session. A second AI session re-derived sections 2 to 4, compared the quoted expansion theorem with its published statement, and found no gap. No human has reviewed it yet. It uses Theorem C of [HARD_CASE.md](HARD_CASE.md) and one published expansion theorem. The full Lovász conjecture remains open.
+**Status.** A written proof with computer checks, by an AI session. A second AI session re-derived sections 2 to 4, compared the quoted expansion theorem with its published statement, and found no gap. No independent expert has reviewed it yet. It uses Theorem C of [HARD_CASE.md](HARD_CASE.md) and one published expansion theorem. The full Lovász conjecture remains open.
 
 ## 1. Result
 

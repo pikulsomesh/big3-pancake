@@ -1,6 +1,6 @@
 # Beyond Cayley graphs: orthogonal and unitary groups, and the reflection groups G(m, p, n)
 
-**Status.** This continues section 5 of [SHIFTS.md](SHIFTS.md), [SHIFTS_GROUPS.md](SHIFTS_GROUPS.md) and [SHIFTS_REFLECTIONS.md](SHIFTS_REFLECTIONS.md). Everything called a theorem or a lemma below is proved in Lean with nothing assumed ([`lean/Shifts`](lean/Shifts), section 6). A second AI session re-derived sections 2 to 4 (1 January 2027), compared the statements with Lean, compiled the new files again and tested 229 small actions with its own program: a Hamilton cycle was found through each of 1,739 tested edges. It found no gap. No human has reviewed this file. The general conjecture of SHIFTS.md is still open, and so is the full Lovász conjecture.
+**Status.** This continues section 5 of [SHIFTS.md](SHIFTS.md), [SHIFTS_GROUPS.md](SHIFTS_GROUPS.md) and [SHIFTS_REFLECTIONS.md](SHIFTS_REFLECTIONS.md). Everything called a theorem or a lemma below is proved in Lean with nothing assumed ([`lean/Shifts`](lean/Shifts), section 6). A second AI session re-derived sections 2 to 4 (1 January 2027), compared the statements with Lean, compiled the new files again and tested 229 small actions with its own program: a Hamilton cycle was found through each of 1,739 tested edges. It found no gap. No independent expert has reviewed this file. The general conjecture of SHIFTS.md is still open, and so is the full Lovász conjecture.
 
 ## 1. The question and the results
 

@@ -1,6 +1,6 @@
 # Both orders even, no short extra relations, in Lean
 
-This is Theorem M of [`FACE.md`](../../FACE.md) and its Corollary. Nothing published is assumed. No human has reviewed the statements or the written proof.
+This is Theorem M of [`FACE.md`](../../FACE.md) and its Corollary. Nothing published is assumed. No independent expert has reviewed the statements or the written proof.
 
 ## The Corollary
 

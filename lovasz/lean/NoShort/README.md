@@ -40,4 +40,4 @@ The loop is (abac)ᵏ, which can be long, so it does not lift to Δ as a whole. 
 
 ## Status
 
-The files were compiled one by one with `lean`; `lake build` was not run. There is no `sorry`, only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, and `leanchecker` accepts the files. No human has reviewed the statements.
+The files were compiled one by one with `lean`; `lake build` was not run. There is no `sorry`, only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, and `leanchecker` accepts the files. No independent expert has reviewed the statements.

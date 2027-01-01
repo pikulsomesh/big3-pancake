@@ -1,6 +1,6 @@
 # Cubic vertex-transitive graphs of girth 3, 4, 5, and longer even cycles
 
-**Status.** Notes by an AI session on 26 December 2026, following [GIRTH6.md](GIRTH6.md). Sections 1 to 3 are short written arguments. A second AI session checked them, reproduced the table of pairings in section 4, and corrected an error in item 1 there. Section 4 records where the method of GIRTH6.md fails for longer cycles. Sections 2 and 3, the Corollary and part of item 1 of section 4 are proved in Lean, see [lean/GirthOther](lean/GirthOther/README.md); girth 4 needs no published classification there. No human review.
+**Status.** Notes by an AI session on 26 December 2026, following [GIRTH6.md](GIRTH6.md). Sections 1 to 3 are short written arguments. A second AI session checked them, reproduced the table of pairings in section 4, and corrected an error in item 1 there. Section 4 records where the method of GIRTH6.md fails for longer cycles. Sections 2 and 3, the Corollary and part of item 1 of section 4 are proved in Lean, see [lean/GirthOther](lean/GirthOther/README.md); girth 4 needs no published classification there. No independent expert review.
 
 ## 1. Summary
 

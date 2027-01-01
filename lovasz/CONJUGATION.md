@@ -1,6 +1,6 @@
 # Conjugation-closed connection sets: Hamilton cycles for every finite group
 
-**Status.** The theorem is proved below and in Lean, with nothing assumed ([`lean/NormalCayley/General.lean`](lean/NormalCayley/General.lean), `isHamiltonian_of_conj`). A second AI session compiled the Lean file, re-derived every step below and found no gap. No human has reviewed it. The full Lovász conjecture remains open.
+**Status.** The theorem is proved below and in Lean, with nothing assumed ([`lean/NormalCayley/General.lean`](lean/NormalCayley/General.lean), `isHamiltonian_of_conj`). A second AI session compiled the Lean file, re-derived every step below and found no gap. No independent expert has reviewed it. The full Lovász conjecture remains open.
 
 **Update.** [SHIFTS.md](SHIFTS.md) contains this theorem, with a shorter proof, and extends it to graphs that are not Cayley graphs.
 

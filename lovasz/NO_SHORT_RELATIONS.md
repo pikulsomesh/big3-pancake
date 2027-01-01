@@ -1,6 +1,6 @@
 # Groups without short extra relations, for all small orders with one of them odd
 
-**Status.** A written proof with computer checks of its tiling facts (section 7), by an AI session. A second AI session re-derived sections 2 to 6 and found no gap. No human has reviewed it. It uses PROOF.md, NONBIPARTITE.md, LOOP.md (Theorem L⁺ and the Proposition of its section 4) and Lemma 8 of SMALL_ORDERS.md, and their notation. The full Lovász conjecture remains open. Theorem R and the first sentence of its Corollary are also proved in Lean, by another argument and with an explicit (large) R: [lean/NoShort](lean/NoShort/README.md).
+**Status.** A written proof with computer checks of its tiling facts (section 7), by an AI session. A second AI session re-derived sections 2 to 6 and found no gap. No independent expert has reviewed it. It uses PROOF.md, NONBIPARTITE.md, LOOP.md (Theorem L⁺ and the Proposition of its section 4) and Lemma 8 of SMALL_ORDERS.md, and their notation. The full Lovász conjecture remains open. Theorem R and the first sentence of its Corollary are also proved in Lean, by another argument and with an explicit (large) R: [lean/NoShort](lean/NoShort/README.md).
 
 ## 1. Result
 

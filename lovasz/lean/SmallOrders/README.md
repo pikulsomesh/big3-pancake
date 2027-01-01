@@ -1,6 +1,6 @@
 # Both orders fixed, in Lean
 
-A machine-checked proof of Theorem S of [`lovasz/SMALL_ORDERS.md`](../../SMALL_ORDERS.md), by a different and shorter argument than the page. No human has reviewed the statements.
+A machine-checked proof of Theorem S of [`lovasz/SMALL_ORDERS.md`](../../SMALL_ORDERS.md), by a different and shorter argument than the page. No independent expert has reviewed the statements.
 
 | result | Lean | assumed |
 |---|---|---|

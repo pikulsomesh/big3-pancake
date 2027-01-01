@@ -1,6 +1,6 @@
 # Use a shortest ring, not one fixed loop
 
-**Status.** A lead with strong computer evidence, by an AI session. Section 2 is proved. The statement in section 3 is a **conjecture**. A second AI session re-derived the three lemmas and found no gap, and it tested the conjecture with its own code. Lemmas 1 to 3 are checked in Lean, in [`lean/ShortRings`](lean/ShortRings/README.md), and the conjecture is stated there, marked unproved. No human has reviewed this. Notation is from [PROOF.md](PROOF.md) and [LOOP.md](LOOP.md): G = ⟨a, b, c⟩ with (ab)³ = 1, X = Cay(G; a, b, c), D = ⟨b, c⟩, points are the cosets gD, d is the degree of the point graph. X is bipartite and |G|/2|bc|, |G|/2|ac| are even. This is the only case with (ab)³ = 1 that is still open.
+**Status.** A lead with strong computer evidence, by an AI session. Section 2 is proved. The statement in section 3 is a **conjecture**. A second AI session re-derived the three lemmas and found no gap, and it tested the conjecture with its own code. Lemmas 1 to 3 are checked in Lean, in [`lean/ShortRings`](lean/ShortRings/README.md), and the conjecture is stated there, marked unproved. No independent expert has reviewed this. Notation is from [PROOF.md](PROOF.md) and [LOOP.md](LOOP.md): G = ⟨a, b, c⟩ with (ab)³ = 1, X = Cay(G; a, b, c), D = ⟨b, c⟩, points are the cosets gD, d is the degree of the point graph. X is bipartite and |G|/2|bc|, |G|/2|ac| are even. This is the only case with (ab)³ = 1 that is still open.
 
 ## 1. The idea
 

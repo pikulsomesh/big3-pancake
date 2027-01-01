@@ -1,6 +1,6 @@
 # Lean proofs for CONNECTED.md
 
-This folder proves the results of [`../../CONNECTED.md`](../../CONNECTED.md): Lemmas 1 and 2 on shortest rings, a ring that leaves the other hexagons connected (Theorem 6), and what its chords look like (section 7). No published theorem is assumed: the two results on connectivity that the notes quote from papers are proved here for the case needed. No human has reviewed the written argument, and we have not checked whether it is new. **This does not prove a new Hamilton cycle.** It is one half of a plan for the groups with (ab)³ = 1, and the other half is open.
+This folder proves the results of [`../../CONNECTED.md`](../../CONNECTED.md): Lemmas 1 and 2 on shortest rings, a ring that leaves the other hexagons connected (Theorem 6), and what its chords look like (section 7). No published theorem is assumed: the two results on connectivity that the notes quote from papers are proved here for the case needed. No independent expert has reviewed the written argument, and we have not checked whether it is new. **This does not prove a new Hamilton cycle.** It is one half of a plan for the groups with (ab)³ = 1, and the other half is open.
 
 ## What is proved
 

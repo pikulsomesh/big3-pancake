@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = 1 and {|ac|, |bc|} = {5, 9}
 
-**Status.** Written by an AI session, 27 December 2026. Computer-assisted. A second AI session found one gap, in section 7a, and gave the repair that is now written there. It repeated the lists, states, counts, paths and groups with its own programs and walked all 40 cycles; nothing else wrong was found (`review/REVIEW.md`). No human review, not in Lean. It uses the method and the results of ORDER5.md, ORDER57.md, ORDER77.md, EXCEPTIONS.md, LAST_PAIRS.md and SMALL_M.md (project folder `lovasz-five`; SMALL_M.md also in the repository, `lovasz/small_m`; its Theorem A is in Lean), and results of the repository folder `lovasz`; all are written by AI sessions. The literature was not searched. The Lovász conjecture remains open.
+**Status.** Written by an AI session, 27 December 2026. Computer-assisted. A second AI session found one gap, in section 7a, and gave the repair that is now written there. It repeated the lists, states, counts, paths and groups with its own programs and walked all 40 cycles; nothing else wrong was found (`review/REVIEW.md`). No independent expert review, not in Lean. It uses the method and the results of ORDER5.md, ORDER57.md, ORDER77.md, EXCEPTIONS.md, LAST_PAIRS.md and SMALL_M.md (project folder `lovasz-five`; SMALL_M.md also in the repository, `lovasz/small_m`; its Theorem A is in Lean), and results of the repository folder `lovasz`; all are written by AI sessions. The literature was not searched. The Lovász conjecture remains open.
 
 ## 1. Result
 

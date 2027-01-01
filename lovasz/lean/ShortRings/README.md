@@ -1,6 +1,6 @@
 # Shortest rings in Lean
 
-Machine-checked versions of the results in [`lovasz/SHORT_RINGS.md`](../../SHORT_RINGS.md), and a Lean statement of its conjecture. Nothing published is assumed. No human has reviewed the statements.
+Machine-checked versions of the results in [`lovasz/SHORT_RINGS.md`](../../SHORT_RINGS.md), and a Lean statement of its conjecture. Nothing published is assumed. No independent expert has reviewed the statements.
 
 | result | Lean | status |
 |---|---|---|

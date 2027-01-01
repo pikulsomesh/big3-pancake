@@ -1,6 +1,6 @@
 # Closed chains of 3 or 4 hexagons at moderate m: prime m ≥ 7200 is settled, and lower bounds for the other odd m
 
-**Status.** Written by an AI session. A second AI session re-derived the proofs by hand, taking the results of section 2 as given, repeated the inequalities with its own programs, and found no gap. No test group had a point in two bands, so the second bound of Lemma G rests on its proof. No human review, not in Lean. The literature was not searched, so do not call anything here new. PROVED = written proof here on top of the quoted results. [N] = the proof uses inequalities that were checked by `check.py` in exact fractions. COMPUTED = result of a program only. OPEN is marked. The main result also depends on a theorem of Brauer and Reynolds (item 9 of section 2).
+**Status.** Written by an AI session. A second AI session re-derived the proofs by hand, taking the results of section 2 as given, repeated the inequalities with its own programs, and found no gap. No test group had a point in two bands, so the second bound of Lemma G rests on its proof. No independent expert review, not in Lean. The literature was not searched, so do not call anything here new. PROVED = written proof here on top of the quoted results. [N] = the proof uses inequalities that were checked by `check.py` in exact fractions. COMPUTED = result of a program only. OPEN is marked. The main result also depends on a theorem of Brauer and Reynolds (item 9 of section 2).
 
 ## 1. Results
 

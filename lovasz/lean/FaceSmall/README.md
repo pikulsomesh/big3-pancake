@@ -1,6 +1,6 @@
 # Merging an even set of points for smaller degree, in Lean
 
-This is Theorem 1 of [`FACE_SMALL.md`](../../FACE_SMALL.md) with its Hamilton cycle, and Corollary 4 of [`FACE_ANY.md`](../../FACE_ANY.md): a face that visits its points several times. Nothing published is assumed. A second AI session rebuilt the files and compared the statements with the written theorems; it did not read the new count. `hamilton_cycle_of_few_blocked` was added after that check. No human has reviewed the statements or the proof.
+This is Theorem 1 of [`FACE_SMALL.md`](../../FACE_SMALL.md) with its Hamilton cycle, and Corollary 4 of [`FACE_ANY.md`](../../FACE_ANY.md): a face that visits its points several times. Nothing published is assumed. A second AI session rebuilt the files and compared the statements with the written theorems; it did not read the new count. `hamilton_cycle_of_few_blocked` was added after that check. No independent expert has reviewed the statements or the proof.
 
 ## The statements
 

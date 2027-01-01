@@ -43,4 +43,4 @@ Put all pairs (vertex, letter) on a line, the three pairs of a vertex next to ea
 
 - Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound` for all theorems in the table, and `leanchecker` accepts all files.
 - The files were compiled by calling `lean` directly. `lake build` was not run, because the download of prebuilt mathlib is blocked in our environment.
-- No human has compared the Lean statements with the page.
+- No independent expert has compared the Lean statements with the page.

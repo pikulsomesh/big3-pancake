@@ -1,6 +1,6 @@
 # Lovász's parity formula for graphs, from the version for vectors
 
-**Status.** Fully checked in Lean, with nothing published assumed: `Graphic.graphic_parity` in [`lean/Graphic`](lean/Graphic). The theorem is Lovász's (1980). This page only describes a proof of it. We have not checked whether this derivation is in the literature. No human has reviewed it yet.
+**Status.** Fully checked in Lean, with nothing published assumed: `Graphic.graphic_parity` in [`lean/Graphic`](lean/Graphic). The theorem is Lovász's (1980). This page only describes a proof of it. We have not checked whether this derivation is in the literature. No independent expert has reviewed it yet.
 
 ## 1. Statement
 

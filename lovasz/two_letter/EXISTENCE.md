@@ -1,6 +1,6 @@
 # When do two-letter loops exist, and when are shortest ones good?
 
-**Status.** Written by an AI session, 26 December 2026. A second AI session checked the proofs line by line and found no gap, and confirmed by its own search the groups without a loop in 7a and 7c. It did not rerun the large tables. No human review. Sections 2 to 5 have written proofs. Sections 6 to 8 are computations. The conjecture in section 6 is not proved, and this does not settle the Lovász conjecture.
+**Status.** Written by an AI session, 26 December 2026. A second AI session checked the proofs line by line and found no gap, and confirmed by its own search the groups without a loop in 7a and 7c. It did not rerun the large tables. No independent expert review. Sections 2 to 5 have written proofs. Sections 6 to 8 are computations. The conjecture in section 6 is not proved, and this does not settle the Lovász conjecture.
 
 ## 1. Setting and notation
 

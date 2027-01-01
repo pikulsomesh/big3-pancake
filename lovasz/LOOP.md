@@ -1,6 +1,6 @@
 # One loop for every bipartite group: a sharp contraction criterion
 
-**Status.** Theorem L is a written proof with computer checks, by an AI session. A second AI session re-derived it and the Corollary and found no gap, taking PROOF.md (min-max formula and the inequalities of its section 7) as given. No human has reviewed it. Section 4 was added later; another session re-derived it too and found no gap. The statement for *all* bipartite groups is **not proved**; section 5 says what is missing. Notation is from [PROOF.md](PROOF.md).
+**Status.** Theorem L is a written proof with computer checks, by an AI session. A second AI session re-derived it and the Corollary and found no gap, taking PROOF.md (min-max formula and the inequalities of its section 7) as given. No independent expert has reviewed it. Section 4 was added later; another session re-derived it too and found no gap. The statement for *all* bipartite groups is **not proved**; section 5 says what is missing. Notation is from [PROOF.md](PROOF.md).
 
 ## 1. The loop
 

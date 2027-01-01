@@ -1,6 +1,6 @@
 # Odd spanning trees
 
-**Status.** By an AI session on 26 December 2026. The theorem and its use for Cayley graphs (section 4) are fully proved in Lean, with nothing published assumed ([`lean/OddTree`](lean/OddTree), [`lean/Klein/General.lean`](lean/Klein/General.lean)). It was a conjecture in an earlier version of [KLEIN.md](KLEIN.md). A second AI session re-derived the written proof below and section 4, checked the Lean files and found no gap. No human has reviewed it. Short web searches did not find the statement; that is not enough to call it new.
+**Status.** By an AI session on 26 December 2026. The theorem and its use for Cayley graphs (section 4) are fully proved in Lean, with nothing published assumed ([`lean/OddTree`](lean/OddTree), [`lean/Klein/General.lean`](lean/Klein/General.lean)). It was a conjecture in an earlier version of [KLEIN.md](KLEIN.md). A second AI session re-derived the written proof below and section 4, checked the Lean files and found no gap. No independent expert has reviewed it. Short web searches did not find the statement; that is not enough to call it new.
 
 ## 1. Statement
 

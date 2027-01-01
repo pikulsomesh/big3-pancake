@@ -1,6 +1,6 @@
 # Reducing the Lovász conjecture one subgroup at a time
 
-**Status.** Theorems 1 to 4 are proved below and in Lean, with nothing assumed ([`lean/Peeling`](lean/Peeling)). A second AI session re-derived sections 1 and 2, compared them with the Lean statements, ran its own tests and found no gap. No human has reviewed them. The Lovász conjecture remains open. These are reductions: they turn a Cayley graph without a Hamilton path or cycle into a *smaller* symmetric graph without one, when a suitable subgroup exists. Section 5 says what they do not cover.
+**Status.** Theorems 1 to 4 are proved below and in Lean, with nothing assumed ([`lean/Peeling`](lean/Peeling)). A second AI session re-derived sections 1 and 2, compared them with the Lean statements, ran its own tests and found no gap. No independent expert has reviewed them. The Lovász conjecture remains open. These are reductions: they turn a Cayley graph without a Hamilton path or cycle into a *smaller* symmetric graph without one, when a suitable subgroup exists. Section 5 says what they do not cover.
 
 G is a finite group, S a generating set with S = S⁻¹, and Cay(G, S) joins g to gs. For a subgroup H, *the part on H* is the subgraph on H; its edges are the s ∈ S ∩ H. The *coset graph* Γ has the cosets gH as vertices, and joins two cosets if an edge of Cay(G, S) does. G acts transitively on it. The *overlap* of s is H ∩ sHs⁻¹.
 
