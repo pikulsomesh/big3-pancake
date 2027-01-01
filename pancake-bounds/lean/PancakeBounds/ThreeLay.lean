@@ -485,5 +485,180 @@ theorem inst_cpair {e : ℤ} (h2 : D.XE n p e) :
     · exact key 0 (by omega) (by push_cast; omega)
     · exact key 2 (by omega) (by push_cast; omega)
 end
+
+/-! ### Every operation can be carried out -/
+
+theorem _root_.Pancake.Three.Ball.near {m x y : ℤ} {k : ℕ} (h : Ball p k m x) (h1 : x - 3 ≤ y) (h2 : y ≤ x + 3) : Ball p (k + 3) m y := by
+  have h3 : y = x ∨ y = x + 1 ∨ y = x + 1 + 1 ∨ y = x + 1 + 1 + 1 ∨ y = x - 1 ∨ y = x - 1 - 1 ∨ y = x - 1 - 1 - 1 := by omega
+  rcases h3 with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact h.mono (by omega)
+  · exact h.add1.mono (by omega)
+  · exact h.add1.add1.mono (by omega)
+  · exact h.add1.add1.add1
+  · exact h.sub1.mono (by omega)
+  · exact h.sub1.sub1.mono (by omega)
+  · exact h.sub1.sub1.sub1
+
+open Classical in
+variable (D n p) in
+/-- the group of an operation: all blocks that meet the ball of radius 16 around a centre go with this centre -/
+noncomputable def grp (j : ℤ) : ℤ := if h : ∃ m ∈ D.Cen, ∃ x, Ball p 16 m x ∧ D.Op n p j x then h.choose else j
+
+section
+variable (hF : D.Fine n p)
+include hF
+
+theorem cen_op {m x : ℤ} (hm : m ∈ D.Cen) (h : D.Op n p m x) : ∃ i < (D.S m).k, D.g m i = x := by
+  rcases h with ⟨-, h⟩ | ⟨h, -⟩
+  · exact h
+  · exact absurd hm (PP.not_cen hF h)
+theorem cen_ball {m x : ℤ} (hm : m ∈ D.Cen) (h : D.Op n p m x) : Ball p 12 m x := by
+  obtain ⟨i, hi, rfl⟩ := cen_op hF hm h; exact (hF.ins m hm).ball i hi
+
+theorem grp_eq {m j x : ℤ} (hm : m ∈ D.Cen) (hx : Ball p 16 m x) (h : D.Op n p j x) : D.grp n p j = m := by
+  have h1 : ∃ m ∈ D.Cen, ∃ x, Ball p 16 m x ∧ D.Op n p j x := ⟨m, hm, x, hx, h⟩
+  rw [grp, dite_eq_left h1]
+  obtain ⟨hm', x', hx', h'⟩ := h1.choose_spec
+  by_cases hj : j ∈ D.Cen
+  · have a1 := hF.apart _ hm' j hj x' (hx'.mono (by omega)) ((cen_ball hF hj h').mono (by omega))
+    have a2 := hF.apart _ hm j hj x (hx.mono (by omega)) ((cen_ball hF hj h).mono (by omega))
+    exact a1.trans a2.symm
+  · have key : ∀ x, D.Op n p j x → j - 1 ≤ x ∧ x ≤ j + 2 := by
+      rintro x (⟨h2, -⟩ | ⟨-, -, h2⟩)
+      · exact absurd h2 hj
+      · omega
+    have a1 := key x h; have a2 := key x' h'
+    exact hF.apart _ hm' m hm x' (hx'.mono (by omega)) ((hx.near (by omega) (by omega)).mono (by omega))
+
+theorem no_DE {m e : ℤ} (hm : m ∈ D.Cen) (he : Ball p 17 m e) : ¬ D.DE n p e := by
+  rintro ⟨⟨⟨hb, -⟩, -, -, h1, -⟩, h2, -⟩
+  have r1 : Ball p 18 m (e - 1) := he.sub1
+  have r2 : Ball p 19 m (e - 2) := by have := r1.sub1; rwa [sub_sub] at this
+  have i1 := hF.inside m hm _ (r1.mono (by omega)); have i2 := hF.inside m hm _ (r2.mono (by omega))
+  obtain ⟨i, hi, hr⟩ := (hF.ins m hm).right
+  rcases rr_cases D.ψ (e - 1) with h3 | h3 | h3
+  · have h4 := hF.reg0 m hm _ (r1.mono (by omega)) h3
+    rw [show e - 1 - 1 = e - 2 by ring] at h4
+    rcases hF.reg2 m hm _ (r2.mono (by omega)) h4 with h5 | h5
+    · refine h2.2.2 ⟨by omega, by omega, h5, by rw [sub_add_cancel]; exact h4⟩
+    · exact h2.1 ⟨m, hm, i, hi, by omega⟩
+  · have h4 := hF.reg1 m hm _ (r1.mono (by omega)) h3
+    rw [sub_add_cancel, hb.2.2.1] at h4; omega
+  · rcases hF.reg2 m hm _ (r1.mono (by omega)) h3 with h5 | h5
+    · exact h1.2.2 ⟨by omega, by omega, h5, by rw [sub_add_cancel]; exact h3⟩
+    · exact h1.1 ⟨m, hm, i, hi, by omega⟩
+
+/-- near a centre every letter that is not a single lies in a block -/
+theorem near_block {m z : ℤ} (hm : m ∈ D.Cen) (hz : Ball p 16 m z) (h : ¬ Sgl D.ψ (D.S m) (D.g m) z) :
+    ∃ j, D.Op n p j z ∧ (j = m ∨ j ∉ D.Cen) := by
+  have hI := hF.ins m hm
+  by_cases hs : ∃ i < (D.S m).k, D.g m i = z
+  · exact ⟨m, .inl ⟨hm, hs⟩, .inl rfl⟩
+  have hnR : ∀ z', Ball p 17 m z' → (∀ i < (D.S m).k, D.g m i ≠ z') → ¬ D.RL z' := by
+    rintro z' h1 h2 ⟨m', hm', i, hi, rfl⟩
+    obtain rfl := hF.apart m hm m' hm' _ (h1.mono (by omega)) (((hF.ins m' hm').ball i hi).mono (by omega))
+    exact h2 i hi rfl
+  have hs' : ∀ i < (D.S m).k, D.g m i ≠ z := fun i hi e => hs ⟨i, hi, e⟩
+  have hin := hF.inside m hm z (hz.mono (by omega))
+  rcases rr_cases D.ψ z with h1 | h1 | h1
+  · exact absurd ⟨h1, hs'⟩ h
+  · have h2 := hF.reg1 m hm z (hz.mono (by omega)) h1
+    have hP : D.PP n z := ⟨⟨by omega, by omega, h1, h2⟩, hnR z (hz.mono (by omega)) hs', hnR _ hz.add1 fun i hi e => by
+      obtain ⟨i', hi', e'⟩ := hI.two i hi (by rw [e]; exact h2)
+      exact hs' i' hi' (by omega)⟩
+    exact ⟨z, .inr ⟨hP, no_DE hF hm (hz.mono (by omega)), .inl rfl⟩, .inr (PP.not_cen hF hP)⟩
+  · rcases hF.reg2 m hm z (hz.mono (by omega)) h1 with h2 | h2
+    · have hP : D.PP n (z - 1) := ⟨⟨by omega, by omega, h2, by rw [sub_add_cancel]; exact h1⟩, hnR _ hz.sub1 fun i hi e => by
+        obtain ⟨i', hi', e'⟩ := hI.one i hi (by rw [e]; exact h2)
+        exact hs' i' hi' (by omega), by rw [sub_add_cancel]; exact hnR z (hz.mono (by omega)) hs'⟩
+      exact ⟨z - 1, .inr ⟨hP, no_DE hF hm hz.sub1, .inr (.inl (by omega))⟩, .inr (PP.not_cen hF hP)⟩
+    · obtain ⟨i, hi, hr⟩ := hI.right
+      exact absurd (show D.g m i = z by omega) (hs' i hi)
+end
+
+open Classical in
+/-- **Every group can be carried out in every state of the others.** -/
+theorem poss (hF : D.Fine n p) (hd : Stk n K d p) (h2 : Shape.pair.Good) (h4 : Shape.cpair.Good) :
+    ((D.lay hF hd).coarse fun i => fz hd.pos (D.grp n p ((i : ℕ) : ℤ))).Poss := by
+  refine Lay.coarse_poss _ (fun i => if ((i : ℕ) : ℤ) ∈ D.Cen then 1 else 0) ?_
+  rintro i ⟨a, ha, rfl⟩ P σ hσ hiP hpre
+  obtain ⟨j, hj⟩ := (lay_Bl hF hd).1 ha
+  have hjr := (Op.range hF hj).1
+  have hjv := fz_val hd.pos hjr.1 (by omega)
+  rw [lay_own hF hd hj] at hiP hpre ⊢
+  by_cases hjC : j ∈ D.Cen
+  swap
+  · rcases hj with ⟨h1, -⟩ | ⟨h1, h3, -⟩
+    · exact absurd h1 hjC
+    by_cases hX : D.XE n p j
+    · exact (inst_cpair hF hd hX).poss (by unfold Shape.Ok; decide) h4 hσ hiP fun pat hp => by simp [Shape.cpair] at hp
+    · exact (inst_pair hF hd h1 h3 hX).poss (by unfold Shape.Ok; decide) h2 hσ hiP fun pat hp => by simp [Shape.pair] at hp
+  have hI := hF.ins j hjC
+  refine (inst_cen hF hd hjC).poss hI.ok hI.good hσ hiP fun pat hp => ?_
+  obtain ⟨x, y, h5, hx, hy, hex⟩ := hI.excl pat hp
+  refine ⟨x, y, h5, hy, fun hst => ?_⟩
+  set X := D.g j x
+  set Y := D.g j y
+  have bX : Ball p 12 j X := hI.ball x hx
+  have bY : Ball p 12 j Y := hI.ball y hy
+  have v : ∀ z, Ball p 16 j z → ((fz hd.pos z : ℕ) : ℤ) = z ∧ (fz hd.pos z : ℕ) + 1 < n := fun z hz => by
+    have h6 := hF.inside j hjC z (hz.mono (by omega))
+    have h7 := fz_val hd.pos (by omega : 0 ≤ z) (by omega)
+    exact ⟨h7, by omega⟩
+  have inj : ∀ z z', Ball p 16 j z → Ball p 16 j z' → fz hd.pos z = fz hd.pos z' → z = z' := fun z z' hz hz' h => by
+    rw [← (v z hz).1, ← (v z' hz').1, h]
+  -- letters near the centre that are no singles lie in blocks that are made, or in the shape
+  have hA : ∀ z, Ball p 16 j z → ¬ Sgl D.ψ (D.S j) (D.g j) z → fz hd.pos z ∈ (D.lay hF hd).R (insert (fz hd.pos j) P) := by
+    intro z hz h
+    obtain ⟨k, hk, hk'⟩ := near_block hF hjC hz h
+    have hk2 := hk
+    rw [← (v z hz).1] at hk2
+    refine .inr ⟨(lay_Bl hF hd).2 ⟨k, hk2⟩, ?_⟩
+    rw [lay_own hF hd hk2]
+    rcases hk' with rfl | hk'
+    · exact .inl rfl
+    · have hkr := (Op.range hF hk).1
+      have hkv := fz_val hd.pos hkr.1 (by omega)
+      refine .inr (hpre _ ⟨fz hd.pos z, (lay_Bl hF hd).2 ⟨k, hk2⟩, lay_own hF hd hk2⟩ ?_ ?_)
+      · show fz hd.pos (D.grp n p _) = fz hd.pos (D.grp n p _)
+        obtain ⟨i₀, hi₀, e₀⟩ := hI.mid
+        rw [hkv, hjv, grp_eq hF hjC hz hk, grp_eq hF hjC ((Ball.zero j).mono (by omega)) (.inl ⟨hjC, i₀, hi₀, e₀⟩)]
+      · simp only [hkv, hjv, hk', hjC, ite_true, ite_false]; omega
+  have hs : ∀ z, Sgl D.ψ (D.S j) (D.g j) z → X ≠ z ∧ Y ≠ z := fun z hz => ⟨hz.2 x hx, hz.2 y hy⟩
+  have hself : ∀ z, Ball p 16 j z → ¬ Sgl D.ψ (D.S j) (D.g j) z → d.Stop ((D.lay hF hd).R (insert (fz hd.pos j) P)) (fz hd.pos z) (fz hd.pos Y) → z = Y :=
+    fun z hz h h6 => inj z Y hz (bY.mono (by omega)) ((Line.Stop.self (hA z hz h)).unique h6)
+  have hnx : ∀ a w, Ball p 16 j a → Ball p 16 j w → p w = a → d.nx (fz hd.pos a) = fz hd.pos w := fun a w ha hw h =>
+    hd.nx (v a ha).2 (by rw [(v a ha).1, (v w hw).1, h])
+  have hpos : ∀ a w, Ball p 16 j a → Ball p 16 j w → p w = a → (d.pos (fz hd.pos w) : ℕ) = d.pos (fz hd.pos a) + 1 := fun a w ha hw h =>
+    hd.pos_nx (v a ha).2 (by rw [(v a ha).1, (v w hw).1, h])
+  have bX' := bX.mono (by omega : 12 ≤ 16); have bY' := bY.mono (by omega : 12 ≤ 16)
+  rcases hex with ⟨e, ⟨h6, h7⟩, h8⟩ | ⟨e, ⟨h6, h7⟩, h8⟩
+  · rcases h7 with h7 | ⟨u, hu, h7, h9⟩
+    · have be : Ball p 13 j e := bX.step (.inr (.inr (.inr h7)))
+      rw [hnx X e bX' (be.mono (by omega)) h7] at hst
+      exact h8 (hself e (be.mono (by omega)) h6 hst)
+    · have bu : Ball p 13 j u := bX.step (.inr (.inr (.inr h7)))
+      have be : Ball p 14 j e := bu.step (.inr (.inr (.inr h9)))
+      rw [hnx X u bX' (bu.mono (by omega)) h7] at hst
+      by_cases h10 : fz hd.pos u ∈ (D.lay hF hd).R (insert (fz hd.pos j) P)
+      · exact (hs u hu).2 (inj u Y (bu.mono (by omega)) bY' ((Line.Stop.self h10).unique hst)).symm
+      · have h11 := hst.nx h10 (hd.mem_kept (v u (bu.mono (by omega))).2)
+        rw [hnx u e (bu.mono (by omega)) (be.mono (by omega)) h9] at h11
+        exact h8 (hself e (be.mono (by omega)) h6 h11)
+  · obtain ⟨-, h10, h11⟩ := hst
+    have h12 := d.pos_nx (hd.mem_kept (v X bX').2)
+    have same : ∀ z, Ball p 16 j z → (d.pos (fz hd.pos X) : ℕ) = d.pos (fz hd.pos z) → X = z := fun z hz h => inj X z bX' hz (d.pos_inj h)
+    rcases h7 with rfl | ⟨hu, rfl⟩
+    · have be : Ball p 13 j (p Y) := bY.step (.inr (.inr (.inl rfl)))
+      have h13 := hpos _ Y (be.mono (by omega)) bY' rfl
+      have h14 : (d.pos (fz hd.pos X) : ℕ) ≠ d.pos (fz hd.pos (p Y)) := fun h => h8 (same _ (be.mono (by omega)) h).symm
+      exact h11 _ (by omega) (by omega) (hA _ (be.mono (by omega)) h6)
+    · have bu : Ball p 13 j (p Y) := bY.step (.inr (.inr (.inl rfl)))
+      have be : Ball p 14 j (p (p Y)) := bu.step (.inr (.inr (.inl rfl)))
+      have h13 := hpos _ Y (bu.mono (by omega)) bY' rfl
+      have h15 := hpos _ (p Y) (be.mono (by omega)) (bu.mono (by omega)) rfl
+      have h14 : (d.pos (fz hd.pos X) : ℕ) ≠ d.pos (fz hd.pos (p (p Y))) := fun h => h8 (same _ (be.mono (by omega)) h).symm
+      have h16 : (d.pos (fz hd.pos X) : ℕ) ≠ d.pos (fz hd.pos (p Y)) := fun h => (hs _ hu).1 (same _ (bu.mono (by omega)) h)
+      exact h11 _ (by omega) (by omega) (hA _ (be.mono (by omega)) h6)
 end Dat
 end Pancake.Three
