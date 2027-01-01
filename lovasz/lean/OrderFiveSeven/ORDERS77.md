@@ -22,7 +22,7 @@ In words: if ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1
 1. `Left a b c` or `Left b a c`: one of these two relations holds, as written or with a ↔ b.
    - relation 44 of the list: (abcbcbcbcb)⁴ = 1, the same as (acbcbc)⁴ = 1;
    - relation 57: (abcbcbcbcbcb)⁴ = 1, the same as (acbc)⁴ = 1.
-2. `openK`: abcbcacbca is a power of t, one of the two relations below holds, and the same is true with a ↔ b.
+2. `openK`: abcbcacbca is a power of t, one of the two relations below holds, and the same word and the same relation also hold with a ↔ b.
    - relation 70: abcbcabcbcbcbabcbcbcbcbcabcbcbcbcbcbcb = 1;
    - relation 55: (abcbcbcbcbabcbcbcbcbcb)² = 1, the same as (acbcbcacbc)² = 1.
 
