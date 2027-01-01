@@ -778,3 +778,38 @@ Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the
 | `SquareNormal/Invert.lean` | Theorem 3 | 7 |
 
 The checks listed at the top were run for these files too.
+
+## (ab)⁴ = 1 with a power of bc of large order that commutes with ab
+
+`Parallel/` proves Theorems 1 and 2 of [`../PARALLEL.md`](../PARALLEL.md). Nothing published is assumed.
+
+```lean
+theorem Parallel.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hab : orderOf (a * b) = 4)
+    {e : ℕ} (he : 0 < e) (hcom : Commute ((b * c) ^ e) (a * b)) (hM : 48 * e < orderOf ((b * c) ^ e)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem Parallel.directed {C : Type*} [Group C] [Finite C] (x r : C)
+    (hg : Subgroup.closure ({x, r} : Set C) = ⊤) (x4 : x ^ 4 = 1)
+    (hn : x ^ 2 * r * x ^ 2 ∉ Subgroup.zpowers r) {e : ℕ} (hd : e ∣ orderOf r)
+    (hc : Commute (r ^ e) x) (hM : 48 * e ^ 2 < orderOf r) :
+    ∃ (S : Set C) (f : Perm C), (∀ g, g * x ∈ S ↔ g ∈ S) ∧ (∀ g, g ∉ S → f g = g * r) ∧
+      (∀ g ∈ S, f g = g * x * r) ∧ ∀ u v, f.SameCycle u v
+```
+
+Nothing in the statements is defined in this folder. `Parallel.hamilton'` is the first theorem with `a * c` in place of `b * c`, and `Parallel.hamilton_of_order` has the condition `48 * e ^ 2 < orderOf (b * c)`. `Parallel.hamilton_core` is the part in which (ab)² does not map ⟨b, c⟩ to itself; the rest comes from `PairLine/`.
+
+| file | content | section of `PARALLEL.md` |
+|---|---|---|
+| `Parallel/Return.lean` | first return of a permutation to marked points, and what changes at these points do | 3 |
+| `Parallel/Core.lean` | the permutation F_S (`sw`), the state (S, U) (`Good`), the general step, the free window | 2, 3 |
+| `Parallel/Table.lean` | the finite checks behind the two tables | 3 |
+| `Parallel/Lines.lean` | the four lines of an octagon, step A | 3 |
+| `Parallel/Double.lean` | the seven lines of two octagons, step B | 3 |
+| `Parallel/Grow.lean` | U can be enlarged, one cycle at the end | 3 |
+| `Parallel/Directed.lean` | Theorem 2 | 1 |
+| `Parallel/Main.lean` | from the rotations to G | 2 |
+| `Parallel/Full.lean` | Theorem 1 | 1 |
+
+The checks listed at the top were run for these files too.
