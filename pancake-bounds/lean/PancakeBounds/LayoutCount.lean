@@ -373,11 +373,11 @@ theorem nxt_deg (v : Fin t) : (Finset.univ.filter fun u => nxt K κ u = some v).
 
 variable {X : Finset (Fin t)} {lab : Fin t → Fin t}
 
-theorem lab_facing (hl : ∀ u, u ∉ X → ∀ w, nxt K κ u = some w → lab u = lab w) {i j v : Fin t}
-    (h : (target K κ X).Facing i j) (hv : (v : ℕ) = i + 1) : lab v = lab i := by
+theorem lab_facing (hl : ∀ u, u ∉ X → ∀ w, nxt K κ u = some w → lab u = lab w) {i j : Fin t}
+    (h : (target K κ X).Facing i j) : lab ((target K κ X).mid i) = lab i := by
   obtain ⟨h1, h2, h3, h4⟩ := h
   have h3 := tg_iff.1 h3; have h4 := tg_iff.1 h4
-  exact (hl i h3.2.1 v (nxt_left ⟨h1, h2, h3.1, h4.1⟩ hv)).symm
+  exact (hl i h3.2.1 _ (nxt_left ⟨h1, h2, h3.1, h4.1⟩ (nextT_val h1))).symm
 
 theorem lab_arrow (hl : ∀ u, u ∉ X → ∀ w, nxt K κ u = some w → lab u = lab w) {i : Fin t} {τ : Tg t}
     (h : (target K κ X).tg i = some τ) : lab τ.owner = lab i := by
@@ -413,7 +413,7 @@ theorem kind_bound (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, 0 ≤ C ∧ ∀ (t :
   rw [Fintype.card_fin] at hX
   obtain ⟨opsP, p1, p2⟩ := hD₁ t (Kind.input K κ X)
   obtain ⟨ch, opsQ, hch, q1, q2⟩ := hD₂ t (Kind.target K κ X) lab (fun i τ => Kind.lab_arrow hl)
-    (fun i j v => Kind.lab_facing hl) hs
+    (fun i j => Kind.lab_facing hl) hs
   have q1 := q1.tw (Kind.sg K κ ch)
   rw [Kind.twL_F, Kind.twL_E hch] at q1
   rw [Kind.input_F] at p1

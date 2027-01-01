@@ -4,7 +4,7 @@ import PancakeBounds.PlanCore4
 # The rows without trees
 
 `core_rows`: rows for the roots and the cycles of the target plan. First come single cuts: all cuts of the roots, and the
-outer cut of the left vertex of every *merged* pair, that is a facing pair `x_i`, `x_j` where `x_{i+1}` is no tree
+outer cut of the left vertex of every *merged* pair, that is a facing pair `x_i`, `x_j` where `mid i` is no tree
 vertex. Then come all cycles that are not merged pairs, and last the merged pairs from left to right.
 -/
 
@@ -46,7 +46,7 @@ theorem Facing.cyc {i j : Fin t} (h : d.Facing i j) : d.Cyc i ∧ d.Cyc j :=
 
 /-- the left vertices of merged pairs -/
 def ML (d : TargetData t K) (U : Set (Fin t)) : Set (Fin t) :=
-  {i | i ∈ U ∧ ∃ j, d.Facing i j ∧ ∃ v : Fin t, (v : ℕ) = i + 1 ∧ ¬ d.Tree v}
+  {i | i ∈ U ∧ ∃ j, d.Facing i j ∧ ¬ d.Tree (d.mid i)}
 /-- the vertices of merged pairs -/
 def MV (d : TargetData t K) (U : Set (Fin t)) : Set (Fin t) := {x | x ∈ d.ML U ∨ ∃ i ∈ d.ML U, d.Facing i x}
 /-- the vertices on cycles -/
@@ -107,7 +107,7 @@ theorem stage_cycle (hU : d.Closed U) {S : Set (Fin t)} (hS : d.Stage U S) {v : 
   have oM := out _ (fun k hk => MV.nx hk) hvM
   have oS := out _ h2 hvS
   suffices H : (∀ x ∈ d.orb v, ∀ b, (x, b) ∉ d.B0 U ∪ {c | c.1 ∈ S}) ∧
-      ∀ i j, i ∈ d.orb v → d.Facing i j → ∃ v' ∈ {v | v ∈ U ∧ d.Tree v}, (v' : ℕ) = i + 1 by
+      ∀ i j, i ∈ d.orb v → d.Facing i j → d.mid i ∈ {v | v ∈ U ∧ d.Tree v} by
     obtain ⟨ch', h5, rs', h6⟩ := one_cycle hm (fun k hk b => Or.inr hk) h2 H.1 H.2 h4
     refine ⟨d.orb v, ⟨0, rfl⟩, hO, Set.union_subset h1 hO, ?_, ch', rs', fun i hi => ?_, ?_⟩
     · rintro k (hk | hk)
@@ -121,23 +121,23 @@ theorem stage_cycle (hU : d.Closed U) {S : Set (Fin t)} (hS : d.Stage U S) {v : 
     · exact oM x hx (Or.inl h.1)
     · exact oS x hx h
   · intro i j hi hij
-    have h7 := d.notNext i j hij.2.2.1 hij.2.2.2
-    have h8 : (i : ℕ) < j := hij.1
-    refine ⟨⟨i + 1, by omega⟩, ?_, rfl⟩
     by_contra hT
-    refine oM i hi (Or.inl ⟨(hO hi).1, j, hij, ⟨i + 1, by omega⟩, rfl, fun h => hT ⟨?_, h⟩⟩)
-    exact hU.facing i j _ hij rfl (hO hi).1
+    exact oM i hi (Or.inl ⟨(hO hi).1, j, hij, fun h => hT ⟨hU.facing i j hij (hO hi).1, h⟩⟩)
 
 /-- one more merged pair, the first one -/
 theorem stage_pair (hU : d.Closed U) {S : Set (Fin t)} (hS : d.Stage U S) (hS' : d.CV U \ d.MV U ⊆ S) {i : Fin t}
     (hi : i ∈ d.ML U) (hiS : i ∉ S) (hmin : ∀ i' ∈ d.ML U, i' < i → i' ∈ S) :
     ∃ O : Set (Fin t), i ∈ O ∧ O ⊆ d.CV U ∧ d.Stage U (S ∪ O) := by
   obtain ⟨h1, h2, ch, rs, h3, h4⟩ := hS
-  obtain ⟨hiU, j, hij, v, hv, hvT⟩ := id hi
+  obtain ⟨hiU, j, hij, hvT⟩ := id hi
+  obtain ⟨hv, hv', ⟨b₀, hb₀⟩, hvm⟩ := hij.mid
+  have hvU := hU.facing i j hij hiU
+  generalize d.mid i = v at hvT hv hv' hb₀ hvm hvU
+  have hv : (i : ℕ) < v := hv
+  have hv' : (v : ℕ) < j := hv'
   have ti := hij.2.2.1
   have tj := hij.2.2.2
   have hlt : (i : ℕ) < j := hij.1
-  have hnn := d.notNext i j ti tj
   have hjS : j ∉ S := fun h => hiS (by rw [← hij.nx.2]; exact h2 j h)
   have hiC := ML_cyc hi
   have hjC : j ∈ d.CV U := by rw [← hij.nx.1]; exact hU.nx hiC
@@ -149,10 +149,8 @@ theorem stage_pair (hU : d.Closed U) {S : Set (Fin t)} (hS : d.Stage U S) (hS' :
     · refine ⟨3 * v, ⟨by omega, fun c hc _ h => d.inside c hc ?_⟩, by omega, by omega⟩
       rw [show (c.1 : ℕ) = v by simp only [ps] at h; split at h <;> omega]; exact hvK
     · obtain ⟨b, hb, hbc⟩ : ∃ b, (v, b) ∈ d.B0 U ∪ {c | c.1 ∈ S} ∧ (v, b) ∈ d.cutsIn := by
-        have hvU : v ∈ U := hU.facing i j v hij hv hiU
         by_cases ht : d.tg v = none
-        · obtain ⟨b, hb⟩ := d.someCut v hvK
-          exact ⟨b, Or.inl (Or.inl ⟨hb, hvU, ht⟩), hb⟩
+        · exact ⟨b₀, Or.inl (Or.inl ⟨hb₀, hvU, ht⟩), hb₀⟩
         · have hvC : d.Cyc v := by by_contra h; exact hvT ⟨ht, h⟩
           refine ⟨false, ?_, d.both v ht false⟩
           by_cases hvM : v ∈ d.MV U
@@ -160,11 +158,12 @@ theorem stage_pair (hU : d.Closed U) {S : Set (Fin t)} (hS : d.Stage U S) (hS' :
             · exact Or.inl (Or.inr ⟨h, rfl⟩)
             · right
               have h5 : i' < i := by
-                have h6 : (i' : ℕ) < v := h.1
-                refine Fin.lt_def.2 (lt_of_le_of_ne (by omega) fun e => ?_)
-                obtain rfl : i' = i := Fin.ext e
-                have : v = j := h.nx.1.symm.trans hij.nx.1
-                rw [this] at hv; exact hnn hv
+                have h6 : i' < v := h.1
+                by_contra h7
+                rcases lt_or_eq_of_le (not_lt.1 h7) with h7 | rfl
+                · exact (ML_cyc hi').2.tg (hvm i' h7 h6)
+                · have : v = j := h.nx.1.symm.trans hij.nx.1
+                  rw [this] at hv'; exact lt_irrefl _ hv'
               have := h2 _ (hmin i' hi' h5)
               rwa [h.nx.1] at this
           · exact Or.inr (hS' ⟨⟨hvU, hvC⟩, hvM⟩)

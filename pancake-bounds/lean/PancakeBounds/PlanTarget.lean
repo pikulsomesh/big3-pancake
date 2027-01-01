@@ -454,10 +454,10 @@ structure Ops (lab : Fin t → Fin t) (ch : Fin t → Bool) (R : Fin t → List 
   contacts : ∀ a l, l ∈ allContacts (R a) ↔ ∃ k τ, lab k = a ∧ d.tg k = some τ ∧ l = arrow ch k τ
 
 theorem exists_ops {lab : Fin t → Fin t} (h1 : ∀ i τ, d.tg i = some τ → lab τ.owner = lab i)
-    (h2 : ∀ i j v : Fin t, d.Facing i j → (v : ℕ) = i + 1 → lab v = lab i) :
+    (h2 : ∀ i j : Fin t, d.Facing i j → lab (d.mid i) = lab i) :
     ∃ ch R, (∀ i, d.tg i = none → ch i = d.ch₀ i) ∧ d.Ops lab ch R := by
   have hU : ∀ a, d.Closed {i | lab i = a} := fun a =>
-    ⟨fun i τ h => by simp [h1 i τ h], fun i j v h h' hi => (h2 i j v h h').trans hi⟩
+    ⟨fun i τ h => by simp [h1 i τ h], fun i j h hi => (h2 i j h).trans hi⟩
   choose c rs hr using fun a => closed_rows (hU a)
   choose R hR using fun a => directed (rs a) (by simpa [pairsOf] using (hr a).good) (hr a).proper.nonempty
   refine ⟨fun i => c (lab i) i, R, fun i hi => (hr _).ch_eq i hi, ⟨fun a => ?_, fun a => (hR a).2.2.2, ?_, ?_⟩⟩
@@ -666,7 +666,7 @@ end TargetData
 /-- **The target plan (Lemmas 5 to 8 of the paper).** `lab` divides the triples into the operations. -/
 theorem target_plan (K B : ℕ) (hK : 0 < K) : ∃ D : ℕ, ∀ (t : ℕ) (d : TargetData t K) (lab : Fin t → Fin t),
     (∀ i τ, d.tg i = some τ → lab τ.owner = lab i) →
-    (∀ i j v : Fin t, d.Facing i j → (v : ℕ) = i + 1 → lab v = lab i) →
+    (∀ i j : Fin t, d.Facing i j → lab (d.mid i) = lab i) →
     (∀ a, (Finset.univ.filter fun i => lab i = a).card ≤ B) →
     ∃ (ch : Fin t → Bool) (ops : List (List (Row (Lt t)))), (∀ i, d.tg i = none → ch i = d.ch₀ i) ∧
       IsPlan d.G d.E (d.F ch) ops ∧ Flexible d.G ops (2 * B) D := by
