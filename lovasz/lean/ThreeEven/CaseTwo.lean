@@ -235,4 +235,245 @@ lemma Ov.out {j : ι} {q q' : ℤ} (hq : n ∣ q - p j)
 
 end
 
+/-- The function is zero if it is zero on the hexagons at `D` and on the changed hexagons. -/
+lemma Fk.zero_of (H : Pts a b c D) (R : Ref a b c D n) {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
+    {F : Type*} [Field F] {k : F} {f : G → F} {st : G → Fin 3} (S : Fk a b c D ((c * b) ^ (2 * n)) st k f) (k0 : k ≠ 0)
+    (k1 : k ≠ 1) {O : G → Prop} (hO : ∀ x, O x → O (x * b)) (hst : ∀ x, ¬ O x → st x = 2) (z : ∀ x, O x → f x = 0)
+    (hD : ∀ e : ℤ, f ((c * b) ^ e * a * (c * b) ^ (0 : ℤ)) = 0 ∧ f ((c * b) ^ e * a * (c * b) ^ (n - 1)) = 0 ∧
+      f ((c * b) ^ e * a * (c * b) ^ n) = 0 ∧ f ((c * b) ^ e * a * (c * b) ^ (2 * n - 1)) = 0) : ∀ x, f x = 0 := by
+  have hs : ∀ i : ℤ, χ ((c * b) ^ i * a) = -1 := fun i => by simp [xa, xb, xc]
+  have h1 : ∀ e : ℤ, f ((c * b) ^ e * a * b) = 0 := fun e => by
+    have h2 := S.rz_odd k0 H R xa xb xc (hs e) (-1) 1
+    rw [show -1 + 2 * n * 1 = 2 * n - 1 by ring, (hD e).2.2.2] at h2
+    have h3 := S.sb H ((c * b) ^ e * a) 0
+    rw [zpow_zero, mul_one, zero_sub] at h3
+    rw [h3]
+    exact (mul_eq_zero.1 h2.symm).resolve_left (zpow_ne_zero _ k0)
+  have h0 : ∀ e : ℤ, f ((c * b) ^ e * a) = 0 := fun e => by
+    have := (hD e).1; rwa [zpow_zero, mul_one] at this
+  have h2 : ∀ e : ℤ, f ((c * b) ^ e * b * a) = 0 := fun e => by
+    have h3 := S.rz_odd k0 H R xa xb xc (hs (e - n)) (-n - 1) 1
+    rw [show -n - 1 + 2 * n * 1 = n - 1 by ring, (hD _).2.1] at h3
+    rw [ba' H R, ← zpow_add, S.sb H, ← sub_eq_add_neg]
+    exact (mul_eq_zero.1 h3.symm).resolve_left (zpow_ne_zero _ k0)
+  have h3 : ∀ e : ℤ, f ((c * b) ^ e * b * a * b) = 0 := fun e => by
+    have h3 := S.rz_odd k0 H R xa xb xc (hs (e - n)) (-n) 1
+    rw [show -n + 2 * n * 1 = n by ring, (hD _).2.2.1] at h3
+    rw [bab' H R, ← zpow_add, ← sub_eq_add_neg]
+    exact (mul_eq_zero.1 h3.symm).resolve_left (zpow_ne_zero _ k0)
+  have h4 : ∀ d ∈ D, f (d * a) = 0 ∧ f (d * a * b) = 0 := fun d hd => by
+    obtain ⟨j, rfl | rfl⟩ := D_form H hd
+    · exact ⟨h0 j, h1 j⟩
+    · have e := sc H (j + 1)
+      rw [add_sub_cancel_right] at e
+      rw [← e]; exact ⟨h2 _, h3 _⟩
+  intro x
+  refine S.zero_pt k0 H R xa xb xc k1 fun i => ?_
+  generalize x * (c * b) ^ i = y
+  by_cases hy : ((1 : G) : G ⧸ D) ∈ tri a b D y
+  · right
+    rcases tri_cases H hy with h | ⟨d, hd, rfl | rfl⟩
+    · exact S.zero _ (D.mul_mem h H.b_mem)
+    · exact (h4 d hd).2
+    · rw [H.bb]; exact (h4 d hd).1
+  · by_cases hy' : O y
+    · exact Or.inr (z _ (hO y hy'))
+    · exact Or.inl ⟨hy, hst y hy'⟩
+
+lemma tri_six (H : Pts a b c D) {x h : G} (hh : Six a b h) : tri a b D (x * h) = tri a b D x := by
+  rcases hh with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [← mul_assoc, mul_one, H.tri_a, H.tri_b]
+
+set_option maxHeartbeats 1000000 in
+/-- **The main family.** If no hexagon away from `D` has two neighbours of `D`, there is a state of the quotient for which
+every function with a factor `k ≠ 1` is zero. -/
+theorem case_two {Q : Type u} [Group Q] {φ : G →* Q} (D' : Subgroup Q) (hφ : Function.Surjective φ)
+    (hker : ∀ u, φ u = 1 → ∃ m : ℤ, u = (c * b) ^ (2 * n * m)) (H : Pts a b c D) (R : Ref a b c D n)
+    {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1) (h4 : 4 ≤ n) (hS : ¬ Special a b c D n) :
+    ∃ st : Q → Fin 3, Hst (φ a) (φ b) D' st ∧ ∀ {F : Type} [Field F] (k : F), k ≠ 0 → k ≠ 1 → ∀ f : G → F,
+      Fk a b c D ((c * b) ^ (2 * n)) (fun x => st (φ x)) k f → ∀ x, f x = 0 := by
+  obtain ⟨i, p, hip, hdis⟩ := exists_pick H R xa xb xc h4 hS
+  have hp : ∀ j, 0 < p j ∧ p j < n := fun j => (hip j).2
+  have hinv : ∀ (m : ℤ) x, Ov a b c n i p x → Ov a b c n i p ((c * b) ^ (2 * n * m) * x) := by
+    rintro m _ ⟨j, q, h, h1, h2, rfl⟩
+    refine ⟨j, q - 2 * n * m, h, ?_, h2, ?_⟩
+    · have := dvd_sub h1 (Dvd.intro (2 * m) (by ring) : n ∣ 2 * n * m)
+      rwa [show q - p j - 2 * n * m = q - 2 * n * m - p j by ring] at this
+    · have h3 := as H R (j := -(2 * n * m)) (dvd_neg.2 (Dvd.intro m rfl))
+      rw [neg_neg] at h3
+      have h4 : (c * b) ^ (2 * n * m) * ((c * b) ^ i j * a * (c * b) ^ q * h) =
+          (c * b) ^ i j * ((c * b) ^ (2 * n * m) * a) * (c * b) ^ q * h := by
+        rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc, ← zpow_add, ← zpow_add, add_comm]
+      rw [h4, ← h3, show q - 2 * n * m = -(2 * n * m) + q by ring, zpow_add]; simp only [mul_assoc]
+  obtain ⟨st, hst, hst'⟩ := exists_st (φ := φ) D' hφ H (O := Ov a b c n i p) 0 (fun x u hu => by
+    obtain ⟨m, rfl⟩ := hker u hu
+    refine ⟨fun h => ?_, hinv m x⟩
+    have h5 := hinv (-m) _ h
+    rwa [← mul_assoc, ← zpow_add, show 2 * n * -m + 2 * n * m = 0 by ring, zpow_zero, one_mul] at h5)
+    (fun x h => h.mul_a H) fun x h => h.mul_b H
+  refine ⟨st, hst, fun {F} _ k k0 k1 f S => ?_⟩
+  have hn := R.pos
+  have st2 : ∀ x, ¬ Ov a b c n i p x → st (φ x) = 2 := fun x h => by rw [hst', ite_eq_right h]
+  have st0 : ∀ x, Ov a b c n i p x → st (φ x) = 0 := fun x h => by rw [hst', ite_eq_left h]
+  -- the index of a class
+  have hidx : ∀ j l, n ∣ i j - i l → j = l := fun j l h => by
+    have hj := j.2
+    have hl := l.2
+    have h5 : n ∣ ((j : ℕ) : ℤ) - ((l : ℕ) : ℤ) := by
+      rcases (hip j).1 with h6 | h6 <;> rcases (hip l).1 with h7 | h7 <;> rw [h6, h7] at h
+      · exact h
+      · have := dvd_add h (dvd_refl n); rwa [show ((j : ℕ) : ℤ) - (((l : ℕ) : ℤ) + n) + n = j - l by ring] at this
+      · have := dvd_sub h (dvd_refl n); rwa [show ((j : ℕ) : ℤ) + n - ((l : ℕ) : ℤ) - n = j - l by ring] at this
+      · rwa [show ((j : ℕ) : ℤ) + n - (((l : ℕ) : ℤ) + n) = j - l by ring] at h
+    obtain ⟨t, ht⟩ := h5
+    refine Fin.ext ?_
+    have ht0 : t = 0 := by
+      rcases lt_trichotomy t 0 with h8 | h8 | h8
+      · have : n * t ≤ n * (-1) := mul_le_mul_of_nonneg_left (by omega) (by omega)
+        omega
+      · exact h8
+      · have : n * 1 ≤ n * t := mul_le_mul_of_nonneg_left (by omega) (by omega)
+        omega
+    rw [ht0] at ht; omega
+  have hsm : ∀ q : ℤ, 0 < q → q < n → ¬ n ∣ q := fun q h1 h2 h3 => by
+    have := Int.le_of_dvd h1 h3; omega
+  have hsm' : ∀ q : ℤ, n < q → q < 2 * n → ¬ n ∣ q := fun q h1 h2 h3 =>
+    hsm (q - n) (by omega) (by omega) (dvd_sub h3 (dvd_refl n))
+  -- the values at one class
+  have cls : ∀ j, (∀ q h, n ∣ q - p j → Six a b h → f ((c * b) ^ (i j) * a * (c * b) ^ q * h) = 0) ∧
+      ∀ e : ℤ, e = i j ∨ e = i j - n → f ((c * b) ^ e * a * (c * b) ^ (0 : ℤ)) = 0 ∧
+        f ((c * b) ^ e * a * (c * b) ^ (n - 1)) = 0 ∧ f ((c * b) ^ e * a * (c * b) ^ n) = 0 ∧
+          f ((c * b) ^ e * a * (c * b) ^ (2 * n - 1)) = 0 := by
+    intro j
+    obtain ⟨p0, p1⟩ := hp j
+    have hR : ∀ q : ℤ, ¬ n ∣ q → ¬ n ∣ q - p j → Pl a b D (fun x => st (φ x)) ((c * b) ^ (i j) * a * (c * b) ^ q) :=
+      fun q h1 h2 => ⟨fun h3 => h1 ((tog H R (s_mem H _) q).1 h3), st2 _ fun h3 => by
+        obtain ⟨l, h5, h6⟩ := Ov.at H R xa xb xc hS hp h3
+        obtain rfl := hidx j l ((Dvd.intro_left 2 rfl : n ∣ 2 * n).trans h5)
+        exact h2 h6⟩
+    have hR' : ∀ q : ℤ, ¬ n ∣ q → Pl a b D (fun x => st (φ x)) ((c * b) ^ (i j - n) * a * (c * b) ^ q) :=
+      fun q h1 => ⟨fun h3 => h1 ((tog H R (s_mem H _) q).1 h3), st2 _ fun h3 => by
+        obtain ⟨l, h5, h6⟩ := Ov.at H R xa xb xc hS hp h3
+        have h7 : n ∣ i j - i l := by
+          have := dvd_add ((Dvd.intro_left 2 rfl : n ∣ 2 * n).trans h5) (dvd_refl n)
+          rwa [show i j - n - i l + n = i j - i l by ring] at this
+        obtain rfl := hidx j l h7
+        obtain ⟨t, ht⟩ := h5
+        have h8 : n * (2 * t + 1) = 0 := by linear_combination -ht
+        rcases mul_eq_zero.1 h8 with h9 | h9 <;> omega⟩
+    -- the strands
+    have t1 := S.strand H (x := (c * b) ^ (i j) * a) (p := 0) (q := p j - 1) (by omega) fun q h1 h2 =>
+      hR q (hsm q h1 (by omega)) fun h3 => hsm (p j - q) (by omega) (by omega) (by
+        rw [← neg_sub]; exact dvd_neg.2 h3)
+    have t2 := S.strand H (x := (c * b) ^ (i j) * a) (p := p j) (q := n - 1) (by omega) fun q h1 h2 =>
+      hR q (hsm q (by omega) (by omega)) (hsm _ (by omega) (by omega))
+    have t3 := S.strand H (x := (c * b) ^ (i j) * a) (p := n) (q := p j + n - 1) (by omega) fun q h1 h2 =>
+      hR q (hsm' q h1 (by omega)) (hsm _ (by omega) (by omega))
+    have t4 := S.strand H (x := (c * b) ^ (i j) * a) (p := p j + n) (q := 2 * n - 1) (by omega) fun q h1 h2 =>
+      hR q (hsm' q (by omega) (by omega)) (hsm' _ (by omega) (by omega))
+    have t5 := S.strand H (x := (c * b) ^ (i j - n) * a) (p := 0) (q := n - 1) (by omega) fun q h1 h2 =>
+      hR' q (hsm q h1 (by omega))
+    have t6 := S.strand H (x := (c * b) ^ (i j - n) * a) (p := n) (q := 2 * n - 1) (by omega) fun q h1 h2 =>
+      hR' q (hsm' q h1 (by omega))
+    obtain ⟨u1, u2, u3, u4⟩ := S.ends k0 H R xa xb xc (i j)
+    -- the chosen hexagon
+    obtain ⟨w, hw⟩ : ∃ w, w = (c * b) ^ (i j) * a * (c * b) ^ (p j) := ⟨_, rfl⟩
+    have hwn : w * (c * b) ^ n = (c * b) ^ (i j) * a * (c * b) ^ (p j + n) := by rw [hw, zpow_add]; simp only [mul_assoc]
+    have hnp : ¬ n ∣ p j := hsm _ p0 p1
+    have hnp' : ¬ n ∣ p j + n := fun h => hnp (by have := dvd_sub h (dvd_refl n); rwa [add_sub_cancel_right] at this)
+    have v1 : f (w * b) = f w := by rw [hw, S.sb H, t1, u1, ← t6, ← u2, t2]
+    have v2 : f (w * (c * b) ^ n * b) = f (w * (c * b) ^ n) := by rw [hwn, S.sb H, t3, ← u3, ← t5, u4, t4]
+    have A : ∀ x, Six a b x → f (w * x * a) = f (w * x) := fun x hx => by
+      refine S.s0 _ ?_ (st0 _ ⟨j, p j, x, by simp, hx, by rw [hw]⟩)
+      rw [tri_six H hx, hw]; exact fun h3 => hnp ((tog H R (s_mem H _) _).1 h3)
+    have A' : ∀ x, Six a b x → f (w * (c * b) ^ n * x * a) = f (w * (c * b) ^ n * x) := fun x hx => by
+      rw [hwn]
+      refine S.s0 _ ?_ (st0 _ ⟨j, p j + n, x, by simp, hx, rfl⟩)
+      rw [tri_six H hx]; exact fun h3 => hnp' ((tog H R (s_mem H _) _).1 h3)
+    have cw : χ w = -1 := by rw [hw]; simp [xa, xb, xc]
+    obtain ⟨z1, z2, z3, z4⟩ := S.outer k0 H R xa xb xc k1 cw v1 v2 A A'
+      (fun q hq => by
+        have hpt : ((w * a * (c * b) ^ q : G) : G ⧸ D) = pt a b c D (i j) (p j) := by
+          rw [hw]; exact QuotientGroup.mk_mul_of_mem _ (s_mem H _)
+        refine ⟨free_out H R hS hnp hpt, st2 _ fun h3 => hq ?_⟩
+        rw [hw] at h3
+        exact Ov.out H R xa xb xc hS hp hdis (by simp) h3)
+      (fun q hq => by
+        have hnp'' : ¬ n ∣ p j - n := fun h => hnp (by have := dvd_add h (dvd_refl n); rwa [sub_add_cancel] at this)
+        have e : w * b * a * (c * b) ^ q = (c * b) ^ (i j) * a * (c * b) ^ (p j - n) * a * (c * b) ^ (-n - q) * b := by
+          rw [ba' H R, hw, mul_assoc _ b, bs H, sub_eq_add_neg (p j), sub_eq_add_neg (-n), zpow_add, zpow_add]
+          simp only [mul_assoc]
+        have hpt : ((w * b * a * (c * b) ^ q : G) : G ⧸ D) = pt a b c D (i j) (p j - n) := by
+          rw [e, mul_assoc]; exact QuotientGroup.mk_mul_of_mem _ (D.mul_mem (s_mem H _) H.b_mem)
+        refine ⟨free_out H R hS hnp'' hpt, st2 _ fun h3 => hq ?_⟩
+        have h5 := h3.mul_b H
+        rw [e, H.bb] at h5
+        have h6 := Ov.out H R xa xb xc hS hp hdis (j := j) (q := p j - n) (by simp) h5
+        have h7 := dvd_neg.2 (dvd_add h6 (dvd_refl n))
+        rwa [show -(-n - q + n) = q by ring] at h7)
+    have six0 : ∀ h, Six a b h → f (w * h) = 0 ∧ f (w * (c * b) ^ n * h) = 0 := by
+      have b1 := A 1 (Or.inl rfl)
+      have b2 := A b (Or.inr (Or.inr (Or.inl rfl)))
+      have b3 := A (a * b) (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+      have b1' := A' 1 (Or.inl rfl)
+      have b2' := A' b (Or.inr (Or.inr (Or.inl rfl)))
+      have b3' := A' (a * b) (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+      rw [mul_one] at b1 b1'
+      rw [v1] at b2
+      rw [v2] at b2'
+      rw [← mul_assoc] at b3 b3'
+      rintro h (rfl | h5 | h5 | rfl | rfl | rfl)
+      · rw [mul_one, mul_one]; exact ⟨z1, z3⟩
+      · rw [h5, b1, b1']; exact ⟨z1, z3⟩
+      · rw [h5, v1, v2]; exact ⟨z1, z3⟩
+      · rw [← mul_assoc, ← mul_assoc]; exact ⟨z2, z4⟩
+      · rw [← mul_assoc, ← mul_assoc, b2, b2']; exact ⟨z1, z3⟩
+      · rw [← mul_assoc, ← mul_assoc (w * (c * b) ^ n), ← mul_assoc w, ← mul_assoc (w * (c * b) ^ n), b3, b3']
+        exact ⟨z2, z4⟩
+    refine ⟨fun q h hq hh => ?_, ?_⟩
+    · obtain ⟨t, ht⟩ := hq
+      have hq' : q = p j + n * t := by linear_combination ht
+      have sh : ∀ (m q₀ : ℤ), f ((c * b) ^ (i j) * a * (c * b) ^ (q₀ + 2 * n * m) * h) =
+          k ^ (-m) * f ((c * b) ^ (i j) * a * (c * b) ^ q₀ * h) := fun m q₀ => by
+        rw [← S.nz k0 H (-m)]
+        congr 1
+        have h3 := as H R (j := 2 * n * m) (Dvd.intro m rfl)
+        rw [add_comm, zpow_add, ← mul_assoc, mul_assoc _ a, h3, show -(2 * n * m) = 2 * n * -m by ring,
+          ← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc, ← zpow_add, ← zpow_add, add_comm]
+      rcases Int.even_or_odd' t with ⟨m, rfl | rfl⟩
+      · rw [hq', show p j + n * (2 * m) = p j + 2 * n * m by ring, sh, ← hw, (six0 h hh).1, mul_zero]
+      · rw [hq', show p j + n * (2 * m + 1) = p j + n + 2 * n * m by ring, sh, ← hwn, (six0 h hh).2, mul_zero]
+    · have y1 : f ((c * b) ^ (i j) * a * (c * b) ^ (0 : ℤ)) = 0 := by rw [← t1, ← S.sb H, ← hw, v1, z1]
+      have y2 : f ((c * b) ^ (i j) * a * (c * b) ^ (n - 1)) = 0 := by rw [t2, ← hw, z1]
+      have y3 : f ((c * b) ^ (i j) * a * (c * b) ^ n) = 0 := by rw [← t3, ← S.sb H, ← hwn, v2, z3]
+      have y4 : f ((c * b) ^ (i j) * a * (c * b) ^ (2 * n - 1)) = 0 := by rw [t4, ← hwn, z3]
+      rintro e (rfl | rfl)
+      · exact ⟨y1, y2, y3, y4⟩
+      · rw [y1] at u1
+        rw [y2] at u2
+        exact ⟨by rw [u3, y3], by rw [u4, y4], (mul_eq_zero.1 u1.symm).resolve_left k0,
+          (mul_eq_zero.1 u2.symm).resolve_left k0⟩
+  refine S.zero_of H R xa xb xc k0 k1 (O := Ov a b c n i p) (fun x h => h.mul_b H) st2 ?_ fun e => ?_
+  · rintro _ ⟨j, q, h, h1, h2, rfl⟩
+    exact (cls j).1 q h h1 h2
+  · -- the class of `e`
+    have he0 := Int.emod_nonneg e hn.ne'
+    have he1 := Int.emod_lt_of_pos e hn
+    obtain ⟨j, hj⟩ : ∃ j : Fin n.toNat, ((j : ℕ) : ℤ) = e % n :=
+      ⟨⟨(e % n).toNat, by omega⟩, by simp only [Int.toNat_of_nonneg he0]⟩
+    have he : e = n * (e / n) + e % n := (Int.mul_ediv_add_emod e n).symm
+    obtain ⟨e', m, h1, h2⟩ : ∃ e' m : ℤ, (e' = i j ∨ e' = i j - n) ∧ e = e' + 2 * n * m := by
+      rcases (hip j).1 with h3 | h3 <;> rcases Int.even_or_odd' (e / n) with ⟨t, ht | ht⟩ <;> rw [hj] at h3 <;>
+        rw [ht] at he
+      · exact ⟨_, t, Or.inl rfl, by rw [h3]; linear_combination he⟩
+      · exact ⟨_, t + 1, Or.inr rfl, by rw [h3]; linear_combination he⟩
+      · exact ⟨_, t, Or.inr rfl, by rw [h3]; linear_combination he⟩
+      · exact ⟨_, t, Or.inl rfl, by rw [h3]; linear_combination he⟩
+    have sh : ∀ q : ℤ, f ((c * b) ^ e * a * (c * b) ^ q) = k ^ m * f ((c * b) ^ e' * a * (c * b) ^ q) := fun q => by
+      rw [← S.nz k0 H m]; congr 1
+      rw [h2, add_comm, zpow_add]; simp only [mul_assoc]
+    obtain ⟨y1, y2, y3, y4⟩ := (cls j).2 e' h1
+    rw [sh, sh, sh, sh, y1, y2, y3, y4, mul_zero]
+    exact ⟨rfl, rfl, rfl, rfl⟩
+
 end ThreeEven
