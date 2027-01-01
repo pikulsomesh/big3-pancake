@@ -46,17 +46,8 @@ def Ed (a b : G) (D : Subgroup G) (f f' : Fc a b D) : Prop := f ≠ f' ∧ ∃ p
 noncomputable instance [Fintype G] : Fintype (Fc a b D) :=
   @Fintype.ofFinite _ (Finite.of_surjective (fc a b D) fc_surj)
 
-/-- The four neighbours of a point: `K` has index two in the rotations. -/
-structure Four (a b c : G) (D : Subgroup G) : Prop extends Pts a b c D where
-  nrm : BNorm a b D
-  rot2 : a * (c * b) ^ 2 * a ∈ D
-  deg4 : (nbrs a D).ncard = 4
-
-variable (H : Four a b c D)
-include H
-
-lemma tri_K {x : G} (hx : x ∈ D) (hx' : a * x * a ∈ D) (g : G) : tri a b D (g * x) = tri a b D g := by
-  have h1 := H.nrm x hx hx'
+lemma tri_K (H : Pts a b c D) (hK : BNorm a b D) {x : G} (hx : x ∈ D) (hx' : a * x * a ∈ D) (g : G) : tri a b D (g * x) = tri a b D g := by
+  have h1 := hK x hx hx'
   have e1 : ((g * x : G) : G ⧸ D) = g := QuotientGroup.mk_mul_of_mem g hx
   have e2 : ((g * x * a : G) : G ⧸ D) = (g * a : G) := by
     rw [show g * x * a = g * a * (a * x * a) by rw [show g * a * (a * x * a) = g * (a * a) * x * a by group, H.a2]; group]
@@ -68,12 +59,25 @@ lemma tri_K {x : G} (hx : x ∈ D) (hx' : a * x * a ∈ D) (g : G) : tri a b D (
     exact QuotientGroup.mk_mul_of_mem _ h1
   rw [tri, tri, e1, e2, e3]
 
-lemma tri_y {y : G} (hy : y ∈ D) : ∀ g, tri a b D (g * y) = tri a b D g ∨ tri a b D (g * y) = tri a b D (g * c) := by
+/-- The four neighbours of a point: every point is on two hexagons. -/
+structure Four (a b c : G) (D : Subgroup G) : Prop extends Pts a b c D where
+  nrm : BNorm a b D
+  turn : ∀ g, tri a b D (g * b * c) = tri a b D (g * c)
+  deg4 : (nbrs a D).ncard = 4
+
+/-- `(bc)²` in the overlap is enough. -/
+lemma turn_of_rot2 (H : Pts a b c D) (hK : BNorm a b D) (h : a * (c * b) ^ 2 * a ∈ D) (g : G) :
+    tri a b D (g * b * c) = tri a b D (g * c) := by
   have hcb : (c * b) ^ 2 ∈ D := D.pow_mem (D.mul_mem H.c_mem H.b_mem) 2
-  have key : ∀ g, tri a b D (g * b * c) = tri a b D (g * c) := fun g => by
-    rw [show g * b * c = g * c * (c * b) ^ 2 * b by
-      rw [pow_two, show g * c * (c * b * (c * b)) * b = g * (c * c) * b * c * (b * b) by group, H.c2, H.b2]; group,
-      H.tri_b, tri_K H hcb H.rot2]
+  rw [show g * b * c = g * c * (c * b) ^ 2 * b by
+    rw [pow_two, show g * c * (c * b * (c * b)) * b = g * (c * c) * b * c * (b * b) by group, H.c2, H.b2]; group,
+    H.tri_b, tri_K H hK hcb h]
+
+variable (H : Four a b c D)
+include H
+
+lemma tri_y {y : G} (hy : y ∈ D) : ∀ g, tri a b D (g * y) = tri a b D g ∨ tri a b D (g * y) = tri a b D (g * c) := by
+  have key := H.turn
   rw [H.D_eq] at hy
   induction hy using Subgroup.closure_induction_left with
   | one => intro g; left; rw [mul_one]
