@@ -1,7 +1,7 @@
 """Groups with (ab)^4 = 1 in which (ab)^2 maps neither <b,c> nor <a,c> to itself: is there a quotient with |ab| = 4,
 |bc| >= 3 in which it maps <b,c> to itself, and does a Hamilton cycle there lift? PAIR_LINES.md, section 11.
 Usage: python3 quotients.py list.txt   (each line: order, then the images of 1..n under a, b, c, as list_groups.g writes)
-Prints the number of cases, and for the lifts: index of the quotient, direct lift or not, and whether switching more
+Every triple counts once, whatever the order of a and b. Prints the numbers, and for the lifts: index of the quotient, direct lift or not, and whether switching more
 octagons one at a time reached one cycle."""
 import sys,random,time
 from collections import Counter
@@ -64,40 +64,33 @@ def greedy(t,O,K,S,c):
             if d<c:c=d;imp=True
             else:S^={o}
     return c
-tot=Counter();lift=Counter();ex=[]
+def quotient(t):   # the largest quotient with |ab| = 4, |bc| >= 3 in which (ab)^2 maps <b,c> to itself
+    n=len(t[0]);best=0;Q=None;m=orde(t,[1,2])
+    for j in range(m):
+        wx=[0,1,0,1,2,0,1,0,1];wy=[1,2]*j+[1]
+        q,pr=sub(t,quot(t,[(act(t,g,wx),act(t,g,wy)) for g in range(n)]))
+        if len(q[0])<=8: continue
+        s=shape(q)
+        if s[0]==4 and s[1]>=3 and len(q[0])>best: best=len(q[0]);Q=(q,pr)
+    return best,Q
+tot=Counter();lift=Counter();seen=set()
 for line in open(sys.argv[1]):
-    v=eval(line) if line.startswith('[') else None
-    if v is None:
-        f=line.replace('[',' ').replace(']',' ').replace(',',' ').split();n=int(f[0]);v=[list(map(int,f[1+i*n:1+(i+1)*n])) for i in range(3)]
-    for order in ((0,1,2),(1,0,2)):
-        t=[[x-1 for x in v[s]] for s in order];n=len(t[0])
-        if orde(t,[0,1])!=4 or orde(t,[1,2])<3 or orde(t,[0,2])<3: continue
-        h=shape(t)
-        if h[2]: tot['settled' ]+=1;continue
-        if h[3]: tot['aba in D']+=1;continue
-        # also the other order may be settled
-        t2=[t[1],t[0],t[2]];h2=shape(t2)
-        if h2[2] or h2[3]: tot['settled after swapping a,b']+=1;continue
-        x=act(t,0,[0,1,0,1,2,0,1,0,1]);best=0
-        for j in range(h[1]):
-            wx=[0,1,0,1,2,0,1,0,1];wy=[1,2]*j+[1]
-            cl=quot(t,[(act(t,g,wx),act(t,g,wy)) for g in range(n)])
-            q,pr=sub(t,cl)
-            if len(q[0])<=8 : continue
-            s=shape(q)
-            if s[0]==4 and s[1]>=3 and len(q[0])>best:
-                best=len(q[0]);Q=(q,pr)
-        if not best: tot['open, no good quotient']+=1;ex.append((n,h[1],orde(t,[0,2])));continue
-        tot['open, good quotient']+=1
-        q,pr=Q;qO,qK=octs(q);O,K=octs(t);res=[]
-        mp={O[g]:qO[pr[g]] for g in range(n)}
-        for _ in range(6):
-            S={o for o in range(qK) if random.random()<.5};c=greedy(q,qO,qK,S,cyc(q,qO,S)[0])
-            if c>1: continue
-            LS={o for o in range(K) if mp[o] in S};r,_i=cyc(t,O,LS);e=greedy(t,O,K,set(LS),r)
-            res.append((r,e))
-        if not res: lift['no cycle found below']+=1;continue
-        lift[('index',n//best>12 and '>12' or n//best,'some direct lift' if any(r==1 for r,_ in res) else '', 'merging works' if any(e==1 for _,e in res) else 'merging stuck')]+=1
-print(tot)
+    if line in seen: continue
+    seen.add(line)
+    f=line.split();n=int(f[0]);v=[[int(x)-1 for x in f[1+i*n:1+(i+1)*n]] for i in range(3)]
+    pair=[v,[v[1],v[0],v[2]]]        # exchanging a and b
+    if orde(v,[0,1])!=4 or orde(v,[1,2])<3 or orde(v,[0,2])<3: continue
+    if any(h[2] or h[3] for h in map(shape,pair)): tot['settled']+=1;continue
+    best,Q,t=max(((*quotient(t),t) for t in pair),key=lambda x:x[0])
+    if not best: tot['open, no good quotient']+=1;continue
+    tot['open, good quotient']+=1
+    q,pr=Q;qO,qK=octs(q);O,K=octs(t);res=[]
+    mp={O[g]:qO[pr[g]] for g in range(n)}
+    for _ in range(12):
+        S={o for o in range(qK) if random.random()<.5};c=greedy(q,qO,qK,S,cyc(q,qO,S)[0])
+        if c>1: continue
+        LS={o for o in range(K) if mp[o] in S};r,_i=cyc(t,O,LS);res.append((r,greedy(t,O,K,set(LS),r)))
+    if not res: lift['no cycle found in the quotient']+=1;continue
+    lift[(n//best,'direct lift' if any(r==1 for r,_ in res) else 'no direct lift','merged' if any(e==1 for _,e in res) else 'stuck')]+=1
+print(dict(tot))
 for k in sorted(lift,key=str): print(k,lift[k])
-print(Counter(e[0] for e in ex).most_common(12), ex[:10])
