@@ -89,6 +89,37 @@ lemma off_band' {x₁ x : G} (h : Inner b c g i (x₁ * a)) (hC : ¬ Cm a b c D 
     rw [H.aa] at h4; exact h3 h4
   · exact off_band H xb xc E R hn h hC hx hne (Inner.inC H ((Inner.mul_b H).1 h2))
 
+/-- The two vertices next to the curve at a point in two bands. -/
+lemma cm_vertices {s : G ⧸ D} (h : Cm a b c D g i s) : ∃ v₀ v₁ : G, (v₀ : G ⧸ D) = s ∧ (v₁ : G ⧸ D) = s ∧
+    Inner b c g i (v₀ * a) ∧ Inner b c g i (v₁ * a) ∧ v₁ ≠ v₀ ∧ v₁ ≠ v₀ * b ∧
+      ∀ z : G, (z : G ⧸ D) = s → Inner b c g i (z * a) → z = v₀ ∨ z = v₁ := by
+  have hv : ∀ k, ∃ v : G, (v : G ⧸ D) = s ∧ Inner b c g i (v * a) ∧ ((v * a : G) : G ⧸ D) = g k ∧
+      ∃ j s, 0 < j ∧ j ≤ i k ∧ v = nb a b (g k * (c * b) ^ j) s := by
+    intro k
+    obtain ⟨q, j, t, h0, hj, e, -⟩ := h k
+    refine ⟨_, e.symm, ?_, ?_, j, t, h0, hj, rfl⟩
+    · cases t
+      · exact ⟨k, j, h0, hj, Or.inl (by simp [nb, H.aa])⟩
+      · exact ⟨k, j, h0, hj, Or.inr (by simp [nb, H.aa])⟩
+    · cases t
+      · simp only [nb, Bool.false_eq_true, ite_false, H.aa, p_pow H]
+      · simp only [nb, ite_true, H.aa, H.pb, p_pow H]
+  obtain ⟨v₀, e0, I0, a0, j0, t0, k0, l0, n0⟩ := hv 0
+  obtain ⟨v₁, e1, I1, a1, j1, t1, k1, l1, n1⟩ := hv 1
+  refine ⟨v₀, v₁, e0, e1, I0, I1, fun h1 => ?_, fun h1 => ?_, fun z hz hz' => ?_⟩
+  · rw [h1, a0] at a1
+    exact absurd (R.inj _ _ a1) (by decide)
+  · refine (inner_off H xb xc E R hn I0).2 (Or.inl ⟨1, ?_⟩)
+    rw [← a1, h1, H.paba]
+  · obtain ⟨k, j, t, h0, hj, rfl⟩ := inner_nb H xb xc E R hn hz'
+    rcases t2 0 k with rfl | rfl
+    · left
+      obtain ⟨rfl, rfl⟩ := mid' H xb xc E R h0 hj k0 l0 (by rw [hz, ← e0, n0])
+      exact n0.symm
+    · right
+      obtain ⟨rfl, rfl⟩ := mid' H xb xc E R h0 hj k1 l1 (by rw [hz, ← e1, n1]; rfl)
+      exact n1.symm
+
 end
 
 section
