@@ -21,26 +21,32 @@ universe u v w
 section fiber
 variable {G : Type u} {V : Type v} {Q : Type w} [Group G] [MulAction G V] [MulAction G Q] {S : Set G}
 
-/-- **Lifting from a quotient.** `q` maps `V` onto `Q` and commutes with the action of `G`. If `Q`
-has a tour and one fibre, with at least two points, has a tour, then `V` has a tour. -/
-theorem lift_fiber [Finite V] [Finite Q] (hS : ∀ s ∈ S, s⁻¹ ∈ S)
+/-- **Lifting from a quotient.** `q` maps `V` onto `Q` and commutes with the action of `G`. `Q` has a
+tour `τ`, and the fibre of `q a` has a tour `κ₀` that moves `a`. The step of `τ` at `q a` is made by
+`s₀`. Then `V` has a tour that follows `κ₀` on this fibre, except that `a` is followed by `s₀ • a`. -/
+theorem lift_fiber_edge [Finite V] [Finite Q] (hS : ∀ s ∈ S, s⁻¹ ∈ S)
     (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) (q : V → Q) (hq : ∀ (g : G) x, q (g • x) = g • q x)
-    (hQ : HasTour S Q) {β : Q} {κ₀ : Perm V} (h₀ : Tour S ⊤ {x | q x = β} κ₀)
-    (htwo : ∃ y z, q y = β ∧ q z = β ∧ y ≠ z) : HasTour S V := by
+    {τ : Perm Q} (hτ : Tour S ⊤ (Set.univ : Set Q) τ) {a : V} {κ₀ : Perm V}
+    (h₀ : Tour S ⊤ {x | q x = q a} κ₀) (ha : κ₀ a ≠ a) {s₀ : G} (hs₀ : s₀ ∈ S)
+    (hτa : τ (q a) = s₀ • q a) (hne : τ (q a) ≠ q a) :
+    ∃ σ : Perm V, Tour S ⊤ (Set.univ : Set V) σ ∧ σ a = s₀ • a ∧
+      ∀ z, q z = q a → z ≠ a → σ z = κ₀ z := by
   classical
-  obtain ⟨τ, hτ⟩ := hQ
-  have hone : ∀ a b : Q, τ.SameCycle a b := fun a b => (hτ.one a trivial b).1 trivial
+  have hone : ∀ b c : Q, τ.SameCycle b c := fun b c => (hτ.one b trivial c).1 trivial
+  let β := q a
   let m := Function.minimalPeriod τ β
   have hper : β ∈ Function.periodicPts τ := by
     refine ⟨orderOf τ, orderOf_pos τ, ?_⟩
     show τ^[orderOf τ] β = β
     rw [← Perm.coe_pow, pow_orderOf_eq_one]; rfl
-  have hm : 0 < m := Function.minimalPeriod_pos_of_mem_periodicPts hper
+  have hm0 : 0 < m := Function.minimalPeriod_pos_of_mem_periodicPts hper
+  have hm : 1 < m := by
+    by_contra h
+    have h1 : m = 1 := by omega
+    exact hne (Function.minimalPeriod_eq_one_iff_isFixedPt.1 h1)
   let D : ℕ → Set V := fun i => {x | q x = τ^[i] β}
-  have hstep : ∀ i, ∃ s ∈ S, (fun x => s • x) '' D i = D (i + 1) := by
-    intro i
-    obtain ⟨s, hs, -, h⟩ := hτ.arc (τ^[i] β) trivial
-    refine ⟨s, hs, ?_⟩
+  have himg : ∀ i, ∀ s ∈ S, τ (τ^[i] β) = s • τ^[i] β → (fun x => s • x) '' D i = D (i + 1) := by
+    intro i s hs h
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -50,72 +56,118 @@ theorem lift_fiber [Finite V] [Finite Q] (hS : ∀ s ∈ S, s⁻¹ ∈ S)
       refine ⟨s⁻¹ • x, ?_, smul_inv_smul s x⟩
       show q (s⁻¹ • x) = _
       rw [hq, show q x = _ from hx, Function.iterate_succ_apply', h, inv_smul_smul]
+  have hstep : ∀ i, ∃ s ∈ S, (fun x => s • x) '' D i = D (i + 1) := by
+    intro i
+    obtain ⟨s, hs, -, h⟩ := hτ.arc (τ^[i] β) trivial
+    exact ⟨s, hs, himg i s hs h⟩
   have two : ∀ i, ∃ y z, y ∈ D i ∧ z ∈ D i ∧ y ≠ z := by
     intro i
     induction i with
-    | zero => exact htwo
+    | zero => exact ⟨κ₀ a, a, h₀.mem rfl, rfl, ha⟩
     | succ i ih =>
       obtain ⟨y, z, hy, hz, hne⟩ := ih
       obtain ⟨s, -, h⟩ := hstep i
       exact ⟨s • y, s • z, h ▸ ⟨y, hy, rfl⟩, h ▸ ⟨z, hz, rfl⟩,
         fun e => hne (MulAction.injective s e)⟩
-  have key : ∀ k, k < m → ∃ σ κ : Perm V, Tour S ⊤ {x | ∃ i ≤ k, x ∈ D i} σ ∧
-      Tour S ⊤ (D k) κ ∧ ∃ w ∈ D k, σ w = κ w := by
+  -- putting in the next fibre at a step of the last one
+  have grow : ∀ k, k + 1 < m → ∀ (σ κ : Perm V), Tour S ⊤ {x | ∃ i ≤ k, x ∈ D i} σ →
+      Tour S ⊤ (D k) κ → ∀ w ∈ D k, σ w = κ w → ∀ s ∈ S, (fun x => s • x) '' D k = D (k + 1) →
+      ∃ σ' ν : Perm V, Tour S ⊤ {x | ∃ i ≤ k + 1, x ∈ D i} σ' ∧ Tour S ⊤ (D (k + 1)) ν ∧
+        (∃ w' ∈ D (k + 1), σ' w' = ν w') ∧ σ' w = s • w ∧
+        ∀ z, (∃ i ≤ k, z ∈ D i) → z ≠ w → σ' z = σ z := by
+    intro k hk σ κ h1 h2 w hw hwe s hs hB
+    have hν := (h2.inv hS).conj hconj s
+    rw [hB] at hν
+    set ν : Perm V := MulAction.toPerm s * κ⁻¹ * (MulAction.toPerm s)⁻¹ with hνd
+    have hap : ∀ x, ν (s • x) = s • κ⁻¹ x := fun x => by
+      have : (MulAction.toPerm s : Perm V)⁻¹ (s • x) = x := inv_smul_smul s x
+      simp only [hνd, Perm.mul_apply, this, MulAction.toPerm_apply]
+    have hd : ∀ z ∈ D (k + 1), z ∉ {x | ∃ i ≤ k, x ∈ D i} := by
+      rintro z hz ⟨i, hi, hz'⟩
+      have h3 : τ^[i] β = τ^[k + 1] β := (show q z = _ from hz').symm.trans hz
+      exact absurd (Function.iterate_injOn_Iio_minimalPeriod
+        (show i < m by omega) (show k + 1 < m from hk) h3) (by omega)
+    have hκw : κ w ∈ D k := h2.mem hw
+    have hkk : κ⁻¹ (κ w) = w := κ.symm_apply_apply w
+    have hb : s • κ w ∈ D (k + 1) := hB ▸ ⟨_, hκw, rfl⟩
+    obtain ⟨σ', g1, g2, -, g4, g5⟩ := h1.insert hν hd (e := w) (b := s • κ w)
+      ⟨k, le_rfl, hw⟩ hb ⟨s, hs, trivial, by rw [hap, hkk]⟩
+      ⟨s⁻¹, hS s hs, trivial, by rw [inv_smul_smul, hwe]⟩
+    refine ⟨σ', ν, ?_, hν, ?_, by rw [g2, hap, hkk], g4⟩
+    · have : {x | ∃ i ≤ k, x ∈ D i} ∪ D (k + 1) = {x | ∃ i ≤ k + 1, x ∈ D i} := by
+        ext x
+        constructor
+        · rintro (⟨i, hi, hx⟩ | hx)
+          · exact ⟨i, by omega, hx⟩
+          · exact ⟨k + 1, le_rfl, hx⟩
+        · rintro ⟨i, hi, hx⟩
+          rcases Nat.lt_or_ge k i with h | h
+          · obtain rfl : i = k + 1 := by omega
+            exact Or.inr hx
+          · exact Or.inl ⟨i, h, hx⟩
+      rw [← this]; exact g1
+    · obtain ⟨y, z, hy, hz, hne⟩ := two (k + 1)
+      by_cases h : y = s • κ w
+      · exact ⟨z, hz, g5 z hz fun e => hne (h.trans e.symm)⟩
+      · exact ⟨y, hy, g5 y hy h⟩
+  have key : ∀ k, k + 1 < m → ∃ σ κ : Perm V, Tour S ⊤ {x | ∃ i ≤ k + 1, x ∈ D i} σ ∧
+      Tour S ⊤ (D (k + 1)) κ ∧ (∃ w ∈ D (k + 1), σ w = κ w) ∧ σ a = s₀ • a ∧
+      ∀ z, q z = q a → z ≠ a → σ z = κ₀ z := by
     intro k
     induction k with
     | zero =>
-      intro _
-      have : {x | ∃ i ≤ 0, x ∈ D i} = D 0 := by ext x; simp
-      obtain ⟨y, z, hy, -⟩ := two 0
-      exact ⟨κ₀, κ₀, by rw [this]; exact h₀, h₀, y, hy, rfl⟩
+      intro hk
+      have e : {x | ∃ i ≤ 0, x ∈ D i} = D 0 := by ext x; simp
+      obtain ⟨σ', ν, t1, t2, t3, t4, t5⟩ := grow 0 hk κ₀ κ₀ (by rw [e]; exact h₀) h₀ a rfl rfl s₀ hs₀
+        (himg 0 s₀ hs₀ hτa)
+      exact ⟨σ', ν, t1, t2, t3, t4, fun z hz hza => t5 z ⟨0, le_rfl, hz⟩ hza⟩
     | succ k ih =>
       intro hk
-      obtain ⟨σ, κ, h1, h2, w, hw, hwe⟩ := ih (by omega)
-      obtain ⟨s, hs, hB⟩ := hstep k
-      have hν := (h2.inv hS).conj hconj s
-      rw [hB] at hν
-      set ν : Perm V := MulAction.toPerm s * κ⁻¹ * (MulAction.toPerm s)⁻¹ with hνd
-      have hap : ∀ x, ν (s • x) = s • κ⁻¹ x := fun x => by
-        have : (MulAction.toPerm s : Perm V)⁻¹ (s • x) = x := inv_smul_smul s x
-        simp only [hνd, Perm.mul_apply, this, MulAction.toPerm_apply]
-      have hd : ∀ z ∈ D (k + 1), z ∉ {x | ∃ i ≤ k, x ∈ D i} := by
-        rintro z hz ⟨i, hi, hz'⟩
-        have h3 : τ^[i] β = τ^[k + 1] β := (show q z = _ from hz').symm.trans hz
+      obtain ⟨σ, κ, h1, h2, ⟨w, hw, hwe⟩, h4, h5⟩ := ih (by omega)
+      obtain ⟨s, hs, hB⟩ := hstep (k + 1)
+      obtain ⟨σ', ν, t1, t2, t3, -, t5⟩ := grow (k + 1) hk σ κ h1 h2 w hw hwe s hs hB
+      have hw0 : ∀ z, q z = q a → z ≠ w := by
+        rintro z hz rfl
+        have h3 : τ^[k + 1] β = τ^[0] β := (show q z = _ from hw).symm.trans hz
         exact absurd (Function.iterate_injOn_Iio_minimalPeriod
-          (show i < m by omega) (show k + 1 < m from hk) h3) (by omega)
-      have hκw : κ w ∈ D k := h2.mem hw
-      have hkk : κ⁻¹ (κ w) = w := κ.symm_apply_apply w
-      have hb : s • κ w ∈ D (k + 1) := hB ▸ ⟨_, hκw, rfl⟩
-      obtain ⟨σ', g1, -, -, -, g5⟩ := h1.insert hν hd (e := w) (b := s • κ w)
-        ⟨k, le_rfl, hw⟩ hb ⟨s, hs, trivial, by rw [hap, hkk]⟩
-        ⟨s⁻¹, hS s hs, trivial, by rw [inv_smul_smul, hwe]⟩
-      refine ⟨σ', ν, ?_, hν, ?_⟩
-      · have : {x | ∃ i ≤ k, x ∈ D i} ∪ D (k + 1) = {x | ∃ i ≤ k + 1, x ∈ D i} := by
-          ext x
-          constructor
-          · rintro (⟨i, hi, hx⟩ | hx)
-            · exact ⟨i, by omega, hx⟩
-            · exact ⟨k + 1, le_rfl, hx⟩
-          · rintro ⟨i, hi, hx⟩
-            rcases Nat.lt_or_ge k i with h | h
-            · obtain rfl : i = k + 1 := by omega
-              exact Or.inr hx
-            · exact Or.inl ⟨i, h, hx⟩
-        rw [← this]; exact g1
-      · obtain ⟨y, z, hy, hz, hne⟩ := two (k + 1)
-        by_cases h : y = s • κ w
-        · exact ⟨z, hz, g5 z hz fun e => hne (h.trans e.symm)⟩
-        · exact ⟨y, hy, g5 y hy h⟩
-  obtain ⟨σ, -, h1, -⟩ := key (m - 1) (by omega)
-  have : {x | ∃ i ≤ m - 1, x ∈ D i} = Set.univ := by
+          (show k + 1 < m by omega) (show 0 < m from hm0) h3) (by omega)
+      refine ⟨σ', ν, t1, t2, t3, ?_, fun z hz hza => ?_⟩
+      · rw [t5 a ⟨0, by omega, rfl⟩ (hw0 a rfl), h4]
+      · rw [t5 z ⟨0, by omega, hz⟩ (hw0 z hz), h5 z hz hza]
+  obtain ⟨σ, -, h1, -, -, h4, h5⟩ := key (m - 2) (by omega)
+  have : {x | ∃ i ≤ m - 2 + 1, x ∈ D i} = Set.univ := by
     ext x
     obtain ⟨i, hi⟩ := (hone β (q x)).exists_nat_pow_eq
     simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
-    refine ⟨i % m, by have := Nat.mod_lt i hm; omega, ?_⟩
+    refine ⟨i % m, by have := Nat.mod_lt i hm0; omega, ?_⟩
     show q x = τ^[i % m] β
     rw [Function.iterate_mod_minimalPeriod_eq, ← hi, Perm.coe_pow]
   rw [this] at h1
-  exact ⟨σ, h1⟩
+  exact ⟨σ, h1, h4, h5⟩
+
+/-- If `Q` has a tour and one fibre, with at least two points, has a tour, then `V` has a tour. -/
+theorem lift_fiber [Finite V] [Finite Q] (hS : ∀ s ∈ S, s⁻¹ ∈ S)
+    (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S) (q : V → Q) (hq : ∀ (g : G) x, q (g • x) = g • q x)
+    (hQ : HasTour S Q) {β : Q} {κ₀ : Perm V} (h₀ : Tour S ⊤ {x | q x = β} κ₀)
+    (htwo : ∃ y z, q y = β ∧ q z = β ∧ y ≠ z) : HasTour S V := by
+  obtain ⟨τ, hτ⟩ := hQ
+  obtain ⟨y, z, rfl, hz, hyz⟩ := htwo
+  by_cases h : τ (q y) = q y
+  · refine ⟨κ₀, ?_⟩
+    have : {x | q x = q y} = Set.univ := by
+      ext x
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+      obtain ⟨i, hi⟩ := (hτ.one (q y) trivial (q x)).1 trivial
+      rw [← hi, Function.IsFixedPt.perm_zpow h i]
+    rw [← this]; exact h₀
+  · have hy : κ₀ y ≠ y := by
+      intro e
+      obtain ⟨i, hi⟩ := (h₀.one y rfl z).1 hz
+      rw [Function.IsFixedPt.perm_zpow e i] at hi
+      exact hyz hi
+    obtain ⟨s, hs, -, hsy⟩ := hτ.arc (q y) trivial
+    obtain ⟨σ, h1, -⟩ := lift_fiber_edge hS hconj q hq hτ h₀ hy hs hsy h
+    exact ⟨σ, h1⟩
 
 end fiber
 

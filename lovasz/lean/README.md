@@ -391,7 +391,7 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t �
 
 ## Graphs with a transitive group of shifts
 
-`Shifts/` proves the theorem and corollaries of [`../SHIFTS.md`](../SHIFTS.md). Nothing published is assumed, and the graphs need not be Cayley graphs.
+`Shifts/` proves the theorems of [`../SHIFTS.md`](../SHIFTS.md) and [`../SHIFTS_GROUPS.md`](../SHIFTS_GROUPS.md). The graphs need not be Cayley graphs. Nothing published is assumed, except in the last three files of the table, where the published theorems are explicit hypotheses.
 
 ```lean
 /-- The shifts of a graph: automorphisms that move every vertex to a neighbour. -/
@@ -417,6 +417,17 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/AbelianLift.lean` | lifting a tour through a commutative normal subgroup (`abelian_lift`) |
 | `Shifts/Blocks.lean` | lifting from a quotient of the action (`lift_fiber`), the block step (`tour_of_block`) |
 | `Shifts/Solvable.lean` | solvable groups (`isHamiltonian_of_solvable`), the reduction to the actions described by `Core` (`hasTour_of_core`) |
+| `Shifts/Linear.lean` | general linear groups with reflections, acting on any set (`linear_cycle_through_edge`) |
+| `Shifts/Parts.lean` | subgroups that meet every coset outside a larger subgroup (`tour_of_parts`), normal subgroups made of steps (`tour_of_normal`) |
+| `Shifts/SpecialLinear.lean` | special linear groups with transvections, acting on any set (`special_linear_cycle_through_edge`) |
+| `Shifts/Extend.lean` | from an action of a subgroup to an action of the whole group, and back |
+| `Shifts/Even.lean` | climbing from the alternating group on some points to all larger ones (`even_up`) |
+| `Shifts/Double.lean` | alternating groups with products of two disjoint transpositions (`double_transpositions`) |
+| `Shifts/Spectral.lean` | for a symmetric map on functions, a bound on eigenvalues is a bound on the norm (`sq_le_of_eigen`) |
+| `Shifts/Ratio.lean` | small character quotients bound the eigenvalues of an average over a conjugacy class (`eigen_le`), and two sets without a step between them cannot both be large (`card_mul_card_le`) |
+| `Shifts/Expander.lean` | so the graph is an expander and has tours (`tour_of_ratio`); **assumes** `PublishedExpanderConnected` |
+| `Shifts/LargeField.lean` | one conjugacy class with small character quotients (`class_cycle_of_ratio`), `SL(n, q)` for large `q` or large support; **assumes** also `PublishedGluckSL` or `PublishedSupportSL` |
+| `Shifts/LargeSupport.lean` | alternating groups with a class that moves many points (`alternating_large_support`, `alternating_one_class`); **assumes** also `PublishedFixedPointFree` |
 
 The theorem for solvable groups, where elements of S may fix vertices:
 
@@ -429,6 +440,36 @@ theorem Shifts.isHamiltonian_of_solvable {G : Type u} {V : Type v} [Group G] [Fi
 ```
 
 It uses the layer lemma from `NormalCayley/`.
+
+Special linear groups with transvections, acting on any set:
+
+```lean
+/-- The matrices `1 + u fᵀ` with `f ⬝ u = 0`, as elements of `SL(n, F)`. -/
+def matrixTransvections (n F : Type*) [Fintype n] [DecidableEq n] [Field F] :
+    Set (SpecialLinearGroup n F) :=
+  {s | ∃ u f : n → F, f ⬝ᵥ u = 0 ∧ (s : Matrix n n F) = 1 + vecMulVec u f}
+
+theorem Shifts.special_linear_cycle_through_edge {X : Type*} [Fintype X] [DecidableEq X]
+    [MulAction (SpecialLinearGroup n F) X] [MulAction.IsPretransitive (SpecialLinearGroup n F) X]
+    (h3 : 3 ≤ Fintype.card X) {Γ : SimpleGraph X}
+    (hadj : ∀ s ∈ matrixTransvections n F, ∀ x : X, s • x = x ∨ Γ.Adj x (s • x))
+    {r : SpecialLinearGroup n F} (hr : r ∈ matrixTransvections n F) {x : X} (hrx : r • x ≠ x) :
+    ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges
+```
+
+One conjugacy class with small character quotients. `RatioBound ⊤ s ε` says that `‖tr ρ(s)‖ ≤ ε dim ρ` for every irreducible complex representation `ρ` of `G` that is not trivial:
+
+```lean
+theorem Shifts.class_cycle_of_ratio (hpub : PublishedExpanderConnected) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (G : Type) [Group G] [Finite G] (s : G), RatioBound ⊤ s ε →
+      RatioBound ⊤ s⁻¹ ε → ∀ (X : Type v) [Fintype X] [DecidableEq X] [MulAction G X]
+      [MulAction.IsPretransitive G X] (Γ : SimpleGraph X), 3 ≤ Fintype.card X →
+      (∀ (g : G) (x : X), (g * s * g⁻¹) • x = x ∨ Γ.Adj x ((g * s * g⁻¹) • x)) →
+      Γ.IsHamiltonian ∧ ∀ (g : G) (x : X), (g * s * g⁻¹) • x ≠ x →
+        ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, (g * s * g⁻¹) • x) ∈ p.edges
+```
+
+**What to read to trust the last three files.** The published statements `PublishedExpanderConnected`, `PublishedGluckSL`, `PublishedSupportSL` and `PublishedFixedPointFree`, and the definitions `IsExpander`, `IsIrrep`, `RatioBound` and `SupportGe`.
 
 `Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
 
