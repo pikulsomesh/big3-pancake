@@ -1,7 +1,7 @@
 import Straight.CountNormal
 import Straight.CountColour
 
-/-! The two counts for an odd degree (`PROOF_DRAFT.md`, section 3, Lemmas 3 and 4). -/
+/-! The two counts for an odd degree (`STRAIGHT.md`, section 5, Lemmas 3 and 4). -/
 
 namespace Straight
 

@@ -1,6 +1,6 @@
 import Graphic.Main
 
-/-! The graphic matching problem of `PROOF_DRAFT.md`, section 4 (Lemmas 5 and 6): on an even number of
+/-! The graphic matching problem of `STRAIGHT.md`, section 5 (Lemmas 5 and 6): on an even number of
 vertices the min-max formula has only one optimal pair, the zero space with one colour. -/
 
 namespace Straight.Signed

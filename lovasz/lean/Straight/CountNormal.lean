@@ -1,6 +1,6 @@
 import Straight.CountParts
 
-/-! The count for an odd degree (`PROOF_DRAFT.md`, section 3, Lemma 3). -/
+/-! The count for an odd degree (`STRAIGHT.md`, section 5, Lemma 3). -/
 
 namespace Straight.Count
 

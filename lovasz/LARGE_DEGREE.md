@@ -120,6 +120,7 @@ Proof (outline).
 ## 9. What is left for (ab)³ = 1
 
 - Groups in which |bc|/|K₀| and the same number for |ac| are both below the bounds in section 1. For many of them better bounds are known: see CHAINS.md and [small_m/SMALL_M.md](small_m/SMALL_M.md).
+- [STRAIGHT.md](STRAIGHT.md) settles many of them without a condition on |ac| and |bc|: it needs |abac| ≥ 27, or even and at least 6, and ⟨aba, c⟩ ∩ a⟨aba, c⟩a = 1.
 - The 4,292,470 comes from chains of three hexagons that are all pure (CHAINS.md, Theorem 7). The 1.8 · 10⁹ is 1500 · 1.16 · 10⁶.
 
 *Computed.* Theorem 2: in 7 sets of parameters in small groups with κ ≠ 1, 3 divided v and the number of cycles after step 2 was as predicted; the lift was tried in one group, of order 720, and gave one cycle. Theorem 3: step 1 held in a small model of the elements near D and aD for 100 sets of parameters. Theorem 5: steps 1 to 3 held for about 210,000 random pairs of permutations of 6 to 10 points; E never had more than 4 elements there. Section 7: in random groups of order at most 6000 the number of cycles was always v − 1, and the tree existed in every tested case except d = 6, v = 8 with |K| = 2, 4, 8, 10; for the orders 96, 192, 384 of these four groups a random search found a Hamilton cycle, and order 480 was not tried there. Theorems 6 and 9 were not tested.

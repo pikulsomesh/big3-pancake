@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+"""Examples for STRAIGHT.md.
+
+Each example is a group given by generators. The script checks the hypotheses of the theorem by
+looking at the whole group, then carries out the construction of sections 1 and 2: the links of one
+point are left out, the hexagons on this point get their fixed state, and the other hexagons are
+switched until one circle is left. The circle is then walked as a closed walk in the Cayley graph, and
+it is checked that it visits every element exactly once.
+
+For the two groups of order 148,824 only the hypotheses are checked.
+
+usage: python3 check_straight.py            the examples of section 6 (less than a minute)
+       python3 check_straight.py random N   N random groups of permutations of each kind
+"""
+import random
+import sys
+
+STATES = {'A': (1, 0, 3, 2, 5, 4), 'B': (5, 2, 1, 4, 3, 0), 'O': (3, 4, 5, 0, 1, 2)}
+
+
+# --- two kinds of elements: permutations, and 2 x 2 matrices over Z/p up to scalars -------------------
+def perm_mul(x, y):
+    return tuple(y[i] for i in x)
+
+
+def mat_mul(p):
+    def norm(m):
+        u = next(x for x in m if x)
+        i = pow(u, -1, p)
+        return tuple(x * i % p for x in m)
+
+    def mul(x, y):
+        a, b, c, d = x
+        e, f, g, h = y
+        return norm(((a * e + b * g) % p, (a * f + b * h) % p, (c * e + d * g) % p, (c * f + d * h) % p))
+    return mul, norm
+
+
+def group(gens, mul, one, limit=10 ** 6):
+    """All elements, and for every generator the table of right multiplication."""
+    idx, els, tab = {one: 0}, [one], [[] for _ in gens]
+    i = 0
+    while i < len(els):
+        for k, g in enumerate(gens):
+            y = mul(els[i], g)
+            if y not in idx:
+                if len(els) >= limit:
+                    return None
+                idx[y] = len(els)
+                els.append(y)
+            tab[k].append(idx[y])
+        i += 1
+    return tab
+
+
+def order(t):
+    """Order of the element whose table is t."""
+    n, x = 1, t[0]
+    while x:
+        x, n = t[x], n + 1
+    return n
+
+
+# --- the three kinds of hexagon systems ---------------------------------------------------------------
+class System:
+    """Vertices, hexagons (lists of six vertices in cyclic order), links, and the element of each vertex."""
+
+    def __init__(self, kind, tab):
+        N = len(tab[0])
+        self.kind, self.size, self.tab = kind, N, tab
+        if kind == 'three':                       # a, b, c; hexagons alternate a and b, links are c
+            a, b, c = tab
+            step, self.link, self.el = [[a, b]], list(c), list(range(N))
+        elif kind == 'six':                       # a, x; hexagons are cosets of <x>, links are a
+            a, x = tab
+            step, self.link, self.el = [[x, x]], list(a), list(range(N))
+        else:                                     # a, b of order 6; two copies, links join them
+            a, b = tab
+            step = [[a, a], [b, b]]
+            self.link = [i + N for i in range(N)] + list(range(N))
+            self.el = list(range(N)) * 2
+        V = len(self.link)
+        self.hex, self.at = [], [None] * V
+        for s, st in enumerate(step):
+            for x in range(N):
+                if self.at[x + s * N] is None:
+                    h, y = [], x
+                    for k in range(6):
+                        h.append(y + s * N)
+                        y = st[k % 2][y]
+                    assert y == x and len(set(h)) == 6
+                    for k, z in enumerate(h):
+                        self.at[z] = (len(self.hex), k)
+                    self.hex.append(h)
+        # points: circles of links and diagonals
+        self.point, self.n = [None] * V, None
+        k = 0
+        for x in range(V):
+            if self.point[x] is None:
+                y = x
+                while self.point[y] is None:
+                    self.point[y] = k
+                    y = self.link[y]
+                    self.point[y] = k
+                    y = self.opp(y)
+                k += 1
+        self.points = k
+
+    def opp(self, y):
+        h, i = self.at[y]
+        return self.hex[h][(i + 3) % 6]
+
+    def bipartite(self):
+        col, todo = {0: 0}, [0]
+        while todo:
+            x = todo.pop()
+            for t in self.tab:
+                for y in (t[x],):
+                    if y not in col:
+                        col[y] = 1 - col[x]
+                        todo.append(y)
+                    elif col[y] == col[x]:
+                        return False
+        return True
+
+    def h1(self):
+        """Three different points on every hexagon, and no two points on two common hexagons.
+        Returns the number n of hexagons on a point, or None."""
+        seen, cnt = set(), {}
+        for h in self.hex:
+            P = sorted(self.point[h[i]] for i in range(3))
+            if len(set(P)) < 3:
+                return None
+            for e in ((P[0], P[1]), (P[0], P[2]), (P[1], P[2])):
+                if e in seen:
+                    return None
+                seen.add(e)
+            for x in P:
+                cnt[x] = cnt.get(x, 0) + 1
+        assert len(set(cnt.values())) == 1
+        return cnt[0]
+
+    # --- the construction -----------------------------------------------------------------------------
+    def cycle(self, rng, explode=True):
+        """A Hamilton cycle of the Cayley graph as a list of elements, by the construction."""
+        V, out = len(self.link), [False] * len(self.link)
+        state = ['O'] * len(self.hex)
+        mate = [self.opp(x) for x in range(V)]
+        if explode:
+            for x in range(V):
+                out[x] = self.point[x] == self.point[0]
+            for h, e in enumerate(self.hex):
+                i = next((i for i in range(6) if out[e[i]]), None)
+                if i is None:
+                    continue
+                e = e[i:] + e[:i]
+                two = self.kind == 'sixsix' and e[0] >= self.size
+                state[h] = 'F' if two else 'E'
+                for x, y in ((1, 2), (4, 5)) if two else ((1, 5), (2, 4)):
+                    mate[e[x]], mate[e[y]] = e[y], e[x]
+        free = [h for h, s in enumerate(state) if s == 'O']
+
+        def put(h, s):
+            state[h] = s
+            for i, j in enumerate(STATES[s]):
+                mate[self.hex[h][i]] = self.hex[h][j]
+
+        def outside(h):
+            """Which ends of h are joined outside h."""
+            r, e = {}, self.hex[h]
+            for i in range(6):
+                if i not in r:
+                    y = self.link[e[i]]
+                    while self.at[y][0] != h:
+                        y = self.link[mate[y]]
+                    j = self.at[y][1]
+                    r[i], r[j] = j, i
+            return r
+
+        def circles(r, s):
+            n, seen = 0, set()
+            for i in range(6):
+                if i not in seen:
+                    n += 1
+                    while i not in seen:
+                        seen.add(i)
+                        i = r[i]
+                        seen.add(i)
+                        i = STATES[s][i]
+            return n
+
+        # a forest: hexagons that join three different components
+        root = list(range(self.points))
+
+        def find(x):
+            while root[x] != x:
+                root[x] = root[root[x]]
+                x = root[x]
+            return x
+        comp = self.points - (1 if explode else 0)
+        for h, s in enumerate(state):
+            if s in 'EF':
+                i = next(i for i in range(6) if out[self.hex[h][i]])
+                x, y = (find(self.point[self.hex[h][(i + k) % 6]]) for k in (1, 2))
+                root[x] = y
+                comp -= 1
+        order_ = free[:]
+        rng.shuffle(order_)
+        for h in order_:
+            R = {find(self.point[self.hex[h][i]]) for i in range(3)}
+            if len(R) == 3:
+                x, y, z = R
+                root[x] = root[y] = z
+                comp -= 2
+                put(h, 'A')
+        start = comp
+        # switch single hexagons as long as the number of circles does not grow
+        steps = 0
+        while comp > 1:
+            steps += 1
+            if steps > 200000:
+                return None
+            h = rng.choice(free)
+            r = outside(h)
+            old = circles(r, state[h])
+            s = rng.choice([s for s in 'ABO' if s != state[h]])
+            new = circles(r, s)
+            if new <= old:
+                put(h, s)
+                comp += new - old
+        # Lemma 2: replace the diagonals one at a time
+        for h in free:
+            if state[h] == 'O':
+                r = outside(h)
+                put(h, next(s for s in 'AB' if circles(r, s) == 1))
+        self.info = (start, steps)
+        # the closed walk
+        w, x = [], next(x for x in range(V) if not out[x])
+        first = x
+        while True:
+            w.append(self.el[x])
+            h, i = self.at[x]
+            y = mate[x]
+            j = self.at[y][1]
+            if state[h] == 'E':
+                w.append(self.el[self.hex[h][(i + 1) % 6 if (j - i) % 6 == 2 else (i - 1) % 6]])
+            w.append(self.el[y])
+            x = self.link[y]
+            if x == first:
+                break
+        if self.kind == 'sixsix':                 # contract the links
+            w = [g for i, g in enumerate(w) if g != w[i - 1]]
+        return w
+
+    def is_hamilton(self, w):
+        nb = [set(t[x] for t in self.tab) for x in range(self.size)]
+        ok = all(w[i] in nb[w[i - 1]] or w[i - 1] in nb[w[i]] for i in range(len(w)))
+        return ok and len(w) == self.size and len(set(w)) == self.size
+
+
+def word(tab, *ks):
+    """Table of the product of the generators ks."""
+    t = list(range(len(tab[0])))
+    for k in ks:
+        t = [tab[k][x] for x in t]
+    return t
+
+
+def describe(kind, tab):
+    if kind == 'three':
+        return '|ac| = %d, |bc| = %d, |abac| = %d' % (order(word(tab, 0, 2)), order(word(tab, 1, 2)), order(word(tab, 0, 1, 0, 2)))
+    if kind == 'six':
+        return '|ax| = %d, |ax^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 1, 1, 1)))
+    return '|ab| = %d, |a^3b^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 0, 0, 1, 1, 1)))
+
+
+def run(name, kind, gens, mul, one, build=True, small=False):
+    """small: a group in which n is odd and below 27. The theorem says nothing about it."""
+    tab = group(gens, mul, one)
+    S = System(kind, tab)
+    n, bip = S.h1(), S.bipartite()
+    line = '%s, order %d: %s; n = %s, %d points, %sbipartite' % (name, S.size, describe(kind, tab), n, S.points, '' if bip else 'not ')
+    ok = n is not None and S.points % 2 == 0 and ((n >= 6 and n % 2 == 0) or n >= 27 or small)
+    line += '; n is too small for the theorem' if small else '; hypotheses hold' if ok else '; HYPOTHESES FAIL'
+    if build and ok:
+        w = S.cycle(random.Random(1))
+        good = w is not None and S.is_hamilton(w)
+        line += '; cycle %s (%d components after the first pass, %d steps)' % ('found and walked' if good else 'NOT FOUND', *S.info)
+        ok = good
+    print(line, flush=True)
+    return ok
+
+
+def rand_cycles(rng, m, orders):
+    """A random permutation of m points whose cycle lengths are drawn from orders."""
+    while True:
+        q, r, i = list(range(m)), list(range(m)), 0
+        rng.shuffle(q)
+        while i < m:
+            k = rng.choice([k for k in orders if i + k <= m])
+            for j in range(k):
+                r[q[i + j]] = q[i + (j + 1) % k]
+            i += k
+        return tuple(r)
+
+
+def perm_order(x):
+    n, y, e = 1, x, tuple(range(len(x)))
+    while y != e:
+        y, n = perm_mul(y, x), n + 1
+    return n
+
+
+def random_gens(rng, kind):
+    while True:
+        m = rng.randrange(6, 12)
+        if kind == 'three':
+            a, b, c = (rand_cycles(rng, m, [1, 2]) for _ in range(3))
+            if perm_order(perm_mul(a, b)) == 3 and {perm_order(a), perm_order(b), perm_order(c)} == {2} and c not in (a, b):
+                return a, b, c
+        else:
+            a, b = rand_cycles(rng, m, [1, 2] if kind == 'six' else [1, 2, 3, 6]), rand_cycles(rng, m, [1, 2, 3, 6])
+            if perm_order(b) == 6 and perm_order(a) == (2 if kind == 'six' else 6):
+                return a, b
+
+
+def random_main(count):
+    rng, good = random.Random(2), True
+    for kind in ('three', 'six', 'sixsix'):
+        seen = done = 0
+        while done < count:
+            gens = random_gens(rng, kind)
+            tab = group(gens, perm_mul, tuple(range(len(gens[0]))), 3000)
+            if tab is None:
+                continue
+            try:
+                S = System(kind, tab)
+            except AssertionError:
+                continue
+            n = S.h1()
+            seen += 1
+            if n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or n >= 27):
+                continue
+            done += 1
+            w = S.cycle(rng)
+            ok = w is not None and S.is_hamilton(w)
+            good &= ok
+            print('%s: order %d, %s, n = %d, %sbipartite: %s' % (kind, S.size, describe(kind, tab), n, '' if S.bipartite() else 'not ', 'cycle walked' if ok else 'NO CYCLE FOUND'), flush=True)
+        print('%s: %d groups with the hypotheses among %d' % (kind, done, seen), flush=True)
+    return good
+
+
+def perm(m, cycles):
+    """The permutation of 0, ..., m - 1 with the given cycles."""
+    r = list(range(m))
+    for c in cycles.split():
+        c = [int(k) for k in c]
+        for i, k in enumerate(c):
+            r[k] = c[(i + 1) % len(c)]
+    return tuple(r)
+
+
+def examples():
+    def pgl(p, kind, gens, build=True, small=False):
+        mul, norm = mat_mul(p)
+        return run('PGL(2,%d)' % p, kind, [norm(x) for x in gens], mul, (1, 0, 0, 1), build, small)
+
+    def sym(m, kind, *gens):
+        return run('S_%d' % m, kind, [perm(m, x) for x in gens], perm_mul, tuple(range(m)))
+
+    ok = True
+    print('Theorem 1: a, b, c')
+    ok &= pgl(11, 'three', [(1, 0, 6, 10), (1, 5, 0, 10), (1, 4, 6, 10)])
+    ok &= pgl(19, 'three', [(1, 16, 17, 18), (1, 12, 13, 18), (1, 16, 1, 18)])
+    ok &= pgl(53, 'three', [(1, 25, 5, 52), (1, 21, 20, 52), (1, 32, 31, 52)], False)
+    print('Theorem 2 (a): a, x')
+    ok &= sym(7, 'six', '03 14 26', '046 15')
+    ok &= sym(8, 'six', '07 25 46', '053 14 267')
+    ok &= pgl(53, 'six', [(1, 5, 30, 52), (1, 50, 27, 6)], False)
+    print('Theorem 3 (a): a, b')
+    ok &= sym(6, 'sixsix', '013 25', '041523')
+    ok &= sym(7, 'sixsix', '061 45', '014236')
+    ok &= sym(7, 'sixsix', '023541', '031546')
+    print('Outside the theorems: n odd and small')
+    ok &= pgl(13, 'three', [(1, 5, 8, 12), (0, 1, 5, 0), (1, 9, 5, 12)], small=True)
+    ok &= pgl(17, 'six', [(1, 6, 16, 16), (1, 4, 13, 6)], small=True)
+    return ok
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['random']:
+        sys.exit(0 if random_main(int(sys.argv[2])) else 1)
+    sys.exit(0 if examples() else 1)

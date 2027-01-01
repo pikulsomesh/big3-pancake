@@ -1,6 +1,6 @@
 import ExplodeSharp.Count
 
-/-! The count for the colours of the triples (`PROOF_DRAFT.md`, section 3, Lemma 4). -/
+/-! The count for the colours of the triples (`STRAIGHT.md`, section 5, Lemma 4). -/
 
 namespace Straight.Count
 

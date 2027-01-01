@@ -1,7 +1,7 @@
 import Straight.CountTwo
 import Straight.SignedGraphic
 
-/-! Independent signed triples for an odd degree (`PROOF_DRAFT.md`, sections 4 and 5, Lemmas 5, 6
+/-! Independent signed triples for an odd degree (`STRAIGHT.md`, section 5, Lemmas 5, 6
 and 8). -/
 
 namespace Straight
