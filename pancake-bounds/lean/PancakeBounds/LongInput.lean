@@ -6,11 +6,11 @@ import PancakeBounds.PlanTarget
 
 The start of a plan is a line of pancakes, cut at walls into intervals of at most `K` pancakes. An *operation* is a list of
 rows; a row visits the links below some pancakes. `long_plan`: if every row is a single cut, a pair row with the lower pancake
-first, or a *closed* row that can be carried out (`RowOk`), then the operations can be done in any order.
+first, an exchange row, or a *closed* row that can be carried out (`RowOk`), then the operations can be done in any order.
 
-In a closed row the pancake at every open upper end has its first cut, going down, in the same row or in an earlier
-row of the same operation. Then the pieces that join two ends of the row are the same in every state of the other operations.
-This is why one finite test for each row is enough.
+In a closed row, going down from an open upper end, the first pancake that is cut at all is cut in the same row or in an
+earlier row of the same operation. Then the pieces that join two ends of the row are the same in every state of the other
+operations. This is why one finite test for each row is enough.
 -/
 
 namespace Pancake.FT.Long
@@ -168,9 +168,9 @@ end Line
 /-- the end of a slot of a row -/
 def sEnd (d : Line α n K) (r : LRow α) (x : Fin r.length × Bool) : End α :=
   if x.2 = (r[x.1]).2 then ((r[x.1]).1, true) else (d.nx (r[x.1]).1, false)
-/-- the pancake where the piece at a slot ends: `rt a` for the slot below the link of `a` -/
-def sRoot (rt : α → α) (r : LRow α) (x : Fin r.length × Bool) : α :=
-  if x.2 = (r[x.1]).2 then (r[x.1]).1 else rt (r[x.1]).1
+/-- the colour of a slot: `φ a` at the lower end of `a`, `c a` at the upper end below the link of `a` -/
+def sCol {β : Type} (φ c : α → β) (r : LRow α) (x : Fin r.length × Bool) : β :=
+  if x.2 = (r[x.1]).2 then φ (r[x.1]).1 else c (r[x.1]).1
 
 theorem row_sEnd (d : Line α n K) (r : LRow α) : row (sEnd d r) (List.finRange r.length) = d.row r := by
   apply List.ext_getElem
@@ -179,16 +179,20 @@ theorem row_sEnd (d : Line α n K) (r : LRow α) : row (sEnd d r) (List.finRange
     simp only [row, Line.row, List.getElem_map, List.getElem_finRange, sEnd, Line.vis, Fin.cast_mk, Fin.getElem_fin]
     cases (r[i]'(by simpa [Line.row] using h2)).2 <;> simp
 
-/-- **Rows that work in every state.** `N` are the links that are never cut, `p` the earlier rows of the operation. In `long`
-`rt a` is the first pancake below the link of `a` whose link is cut, and `φ` is a colour that the contacts of the earlier rows respect. -/
+/-- **Rows that work in every state.** `N` are the pancakes whose lower link is there and is not cut before this row is
+done, `p` the earlier rows of the operation. In `long` the colour `φ` is the same at both ends of every contact of an
+earlier row, and `c a` is the colour of the first pancake below the link of `a` whose lower link is missing (if it is
+missing from the start, there is no condition). -/
 inductive RowOk (d : Line α n K) (N : Set α) (p : List (LRow α)) : LRow α → Prop
   | one (v : α × Bool) : RowOk d N p [v]
   | pair (y z : α) (h : (d.pos y : ℕ) < d.pos z) : RowOk d N p [(z, true), (y, false)]
-  | long (r : LRow α) {β : Type} (φ : α → β) (rt : α → α) (L : List (Cut (Fin r.length)))
+  | ex (x₁ w₁ x₂ w₂ : α) (h : (d.pos x₁ : ℕ) < d.pos x₂) (h1 : d.nx x₁ = w₂) (h2 : d.nx x₂ = w₁) :
+      RowOk d N p [(w₁, true), (x₁, false), (x₂, true), (w₂, false)]
+  | long (r : LRow α) {β : Type} (φ c : α → β) (L : List (Cut (Fin r.length)))
       (con : ∀ r' ∈ p, ∀ e f, s(e, f) ∈ contacts (d.row r') → φ e.1 = φ f.1)
-      (stop : ∀ a ∈ r.map Prod.fst, d.Stop Nᶜ (d.nx a) (rt a) ∧ rt a ∈ lets (p ++ [r]))
+      (stop : ∀ a ∈ r.map Prod.fst, ∀ e, d.Stop Nᶜ (d.nx a) e → e ∈ d.kept → e ∈ lets (p ++ [r]) ∧ φ e = c a)
       (run : Run (List.finRange r.length) L)
-      (face : ∀ x y : Fin r.length × Bool, x.1 ≠ y.1 → φ (sRoot rt r x) = φ (sRoot rt r y) → Facing L x y) :
+      (face : ∀ x y : Fin r.length × Bool, x.1 ≠ y.1 → sCol φ c r x = sCol φ c r y → Facing L x y) :
       RowOk d N p r
 
 /-- the operations of the first half -/
@@ -202,7 +206,7 @@ structure Ops (d : Line α n K) (ι : Type) where
   new : ∀ i, ∀ r ∈ rows i, ∀ l ∈ contacts (d.row r), l ∉ d.G
   /-- when an upper end is joined, the link below this pancake is cut, now or before -/
   low : ∀ i p r q, rows i = p ++ r :: q → ∀ b f, s((b, false), f) ∈ contacts (d.row r) → b ∈ lets (p ++ [r])
-  ok : ∀ i p r q, rows i = p ++ r :: q → RowOk d {a | a ∈ d.kept ∧ ∀ j, a ∉ lets (rows j)} p r
+  ok : ∀ i p r q, rows i = p ++ r :: q → RowOk d {a | a ∈ d.kept ∧ ((∀ j, a ∉ lets (rows j)) ∨ a ∈ lets q)} p r
 
 namespace Ops
 variable {d : Line α n K} (o : Ops d ι)
@@ -287,30 +291,47 @@ theorem lets_part {i : ι} {p q : List (LRow α)} (e : o.rows i = p ++ q) {a : �
   obtain ⟨r', h1, h2⟩ := mem_lets.1 h
   exact mem_lets.2 ⟨r', by rw [e]; simp [h1], h2⟩
 
+theorem lets_later {i : ι} {p q : List (LRow α)} (e : o.rows i = p ++ q) {a : α} (h : a ∈ lets q) :
+    a ∈ lets (o.rows i) ∧ a ∉ lets p := by
+  obtain ⟨r', h1, h2⟩ := mem_lets.1 h
+  refine ⟨mem_lets.2 ⟨r', by rw [e]; simp [h1], h2⟩, fun h' => ?_⟩
+  have := o.once i
+  rw [e] at this
+  simp only [lets, List.flatten_append, List.map_append, List.nodup_append] at this
+  exact this.2.2 a h' a h rfl
+
 /-- colours of the pieces at the cuts of a row: two ends on one piece have the same colour -/
 theorem colour {J : List ι} {i : ι} (hi : i ∉ J) {p : List (LRow α)} {r : LRow α} {q : List (LRow α)}
     (e : o.rows i = p ++ r :: q) {β : Type} (φ : α → β)
     (con : ∀ r' ∈ p, ∀ x y, s(x, y) ∈ contacts (d.row r') → φ x.1 = φ y.1) {a b u v : α}
     (h : SamePiece (afterRows d.G ((J.map o.R).flatten ++ p.map d.row) \ cuts (d.row r)) a b)
-    (ha : d.Stop (o.done J (p ++ [r])) a u) (hb : d.Stop (o.done J (p ++ [r])) b v) (hu : u ∈ lets (p ++ [r])) :
-    v ∈ lets (p ++ [r]) ∧ φ u = φ v := by
+    (ha : d.Stop (o.done J (p ++ [r])) a u) (hb : d.Stop (o.done J (p ++ [r])) b v) :
+    (u ∈ lets (p ++ [r]) → v ∈ lets (p ++ [r]) ∧ φ u = φ v) ∧ (u ∉ d.kept → u = v) := by
   classical
   have e' : o.rows i = (p ++ [r]) ++ q := by rw [e]; simp
-  let ψ : α → Option β := fun g => if g ∈ lets (p ++ [r]) then some (φ g) else none
+  have hk : ∀ g, g ∈ lets (p ++ [r]) → g ∈ d.kept := fun g hg => o.kept i g (lets_part e' hg)
+  let ψ : α → Option β ⊕ α := fun g =>
+    if g ∈ lets (p ++ [r]) then .inl (some (φ g)) else if g ∈ d.kept then .inl none else .inr g
   have h1 := Line.piece_const (d := d) (R := o.done J (p ++ [r])) (fun a ha => .inl ha) ψ (Cn := o.con J p) ?_
     (h.mono_links after_sub) ha hb
   · simp only [ψ] at h1
-    rw [ite_eq_left hu] at h1
-    by_cases hv : v ∈ lets (p ++ [r])
-    · rw [ite_eq_left hv] at h1; exact ⟨hv, Option.some.inj h1⟩
-    · rw [ite_eq_right hv] at h1; simp at h1
+    refine ⟨fun hu => ?_, fun hu => ?_⟩
+    · rw [ite_eq_left hu] at h1
+      by_cases hv : v ∈ lets (p ++ [r])
+      · rw [ite_eq_left hv] at h1
+        exact ⟨hv, Option.some.inj (Sum.inl.inj h1)⟩
+      · rw [ite_eq_right hv] at h1
+        split_ifs at h1 <;> simp at h1
+    · rw [ite_eq_right fun h => hu (hk u h), ite_eq_right hu] at h1
+      split_ifs at h1
+      exact Sum.inr.inj h1
   · rintro x y (⟨j, hj, r', hr', hl⟩ | ⟨r', hr', hl⟩)
     · obtain ⟨h2, h3⟩ := con_rows hr' hl
       have hno : ∀ g, g ∈ lets (o.rows j) → g ∉ lets (p ++ [r]) := fun g hg hg' =>
         hi (o.apart i j g (lets_part e' hg') hg ▸ hj)
       refine ⟨.inr (.inl ⟨j, hj, h2⟩), .inr (.inl ⟨j, hj, h3⟩), ?_⟩
       simp only [ψ]
-      rw [ite_eq_right (hno _ h2), ite_eq_right (hno _ h3)]
+      rw [ite_eq_right (hno _ h2), ite_eq_right (hno _ h3), ite_eq_left (o.kept j _ h2), ite_eq_left (o.kept j _ h3)]
     · obtain ⟨h2, h3⟩ := con_first e hr' hl
       have sub : ∀ g, g ∈ lets p → g ∈ lets (p ++ [r]) := fun g hg => by
         obtain ⟨r'', h4, h5⟩ := mem_lets.1 hg
@@ -318,6 +339,21 @@ theorem colour {J : List ι} {i : ι} (hi : i ∉ J) {p : List (LRow α)} {r : L
       refine ⟨.inr (.inr (sub _ h2)), .inr (.inr (sub _ h3)), ?_⟩
       simp only [ψ]
       rw [ite_eq_left (sub _ h2), ite_eq_left (sub _ h3), con r' hr' x y hl]
+
+/-- the piece at the lower end of a pancake `y` of the row stays above `y` -/
+theorem above {J : List ι} {i : ι} (hi : i ∉ J) {p : List (LRow α)} {r : LRow α} {q : List (LRow α)}
+    (e : o.rows i = p ++ r :: q) {y : α} (hy : y ∈ r.map Prod.fst) {b : α} (hb : (d.pos y : ℕ) < d.pos b) :
+    ¬ SamePiece (afterRows d.G ((J.map o.R).flatten ++ p.map d.row) \ cuts (d.row r)) y b := by
+  intro h
+  have hy' : y ∈ lets (p ++ [r]) := mem_lets.2 ⟨r, by simp, hy⟩
+  have hyp : y ∉ lets p := (lets_later e (mem_lets.2 ⟨r, by simp, hy⟩)).2
+  obtain ⟨f, hf⟩ := Line.exists_stop (d := d) (R := o.done J (p ++ [r])) (fun a ha => .inl ha) _ b rfl
+  obtain ⟨-, h1⟩ := (colour hi e (fun g => g = y) (fun r' hr' x x' hl => by
+    obtain ⟨h2, h3⟩ := con_first e hr' hl
+    exact propext ⟨fun h => absurd (h ▸ h2) hyp, fun h => absurd (h ▸ h3) hyp⟩) h (.self (.inr (.inr hy'))) hf).1 hy'
+  have h2 : f = y := by simpa using h1
+  have := hf.2.1
+  rw [h2] at this; omega
 
 theorem row_works [DecidableEq α] {J : List ι} {i : ι} (hi : i ∉ J) {p : List (LRow α)} {r : LRow α} {q : List (LRow α)}
     (e : o.rows i = p ++ r :: q) {T : Stack α} (hT : Full T)
@@ -327,56 +363,115 @@ theorem row_works [DecidableEq α] {J : List ι} {i : ι} (hi : i ∉ J) {p : Li
   have e' : o.rows i = (p ++ [r]) ++ q := by rw [e]; simp
   have own : ∀ a ∈ r.map Prod.fst, a ∈ lets (p ++ [r]) := fun a ha => mem_lets.2 ⟨r, by simp, ha⟩
   have inR : ∀ a ∈ lets (p ++ [r]), a ∈ o.done J (p ++ [r]) := fun a ha => .inr (.inr ha)
-  rcases o.ok i p r q e with v | ⟨y, z, hyz⟩ | ⟨_, φ, rt, L, con, stop, run, face⟩
+  have isk : ∀ a ∈ r.map Prod.fst, a ∈ d.kept := fun a ha => o.kept i a (lets_part e' (own a ha))
+  have hab : ∀ y ∈ r.map Prod.fst, ∀ b, (d.pos y : ℕ) < d.pos b →
+      ¬ SamePiece (afterRows d.G ((J.map o.R).flatten ++ p.map d.row) \ cuts (d.row r)) y b :=
+    fun y hy b hb => above hi e hy hb
+  rcases o.ok i p r q e with v | ⟨y, z, hyz⟩ | ⟨x₁, w₁, x₂, w₂, h12, h1, h2⟩ | ⟨_, φ, c, L, con, stop, run, face⟩
   · refine works_of_arrangement hT hG hc hn [((0 : Fin 1), true)] (.cons [] [] .nil) fun x x' hne _ => ?_
     exact absurd (Subsingleton.elim (α := Fin 1) x.1 x'.1) hne
-  · have hy := own y (by simp)
-    have hyk : y ∈ d.kept := o.kept i y (lets_part e' hy)
-    have hzk : z ∈ d.kept := o.kept i z (lets_part e' (own z (by simp)))
-    have hyp : y ∉ lets p := by
-      have := o.once i
-      rw [e] at this
-      simp only [lets, List.flatten_append, List.flatten_cons, List.map_append, List.nodup_append] at this
-      intro h
-      exact this.2.2 y h y (by simp) rfl
-    have key : ∀ b, (d.pos y : ℕ) < d.pos b → ¬ SamePiece (afterRows d.G ((J.map o.R).flatten ++ p.map d.row) \
-        cuts (d.row [(z, true), (y, false)])) y b := by
-      intro b hb h
-      obtain ⟨f, hf⟩ := Line.exists_stop (d := d) (R := o.done J (p ++ [[(z, true), (y, false)]]))
-        (fun a ha => .inl ha) _ b rfl
-      obtain ⟨-, h1⟩ := colour hi e (fun g => g = y) (fun r' hr' x x' hl => by
-        obtain ⟨h2, h3⟩ := con_first e hr' hl
-        exact propext ⟨fun h => absurd (h ▸ h2) hyp, fun h => absurd (h ▸ h3) hyp⟩) h (.self (inR y hy)) hf hy
-      have h2 : f = y := by simpa using h1
-      have := hf.2.1
-      rw [h2] at this; omega
+  · have p1 := d.pos_nx (isk y (by simp))
+    have p2 := d.pos_nx (isk z (by simp))
     refine works_ordRow hT hG y (d.nx y) z (d.nx z) hc hn ?_
-    have p1 := d.pos_nx hyk
-    have p2 := d.pos_nx hzk
     rintro ⟨x, b⟩ hx h
     fin_cases x <;> cases b
-    · exact key (d.nx z) (by omega) h
-    · exact key z hyz h
+    · exact hab y (by simp) (d.nx z) (by omega) h
+    · exact hab y (by simp) z hyz h
     · exact hx rfl
-    · exact key (d.nx y) (by omega) h
-  · have hs : ∀ x : Fin r.length × Bool, d.Stop (o.done J (p ++ [r])) (sEnd d r x).1 (sRoot rt r x) ∧
-        sRoot rt r x ∈ lets (p ++ [r]) := by
+    · exact hab y (by simp) (d.nx y) (by omega) h
+  · have p1 := d.pos_nx (isk x₁ (by simp))
+    have p2 := d.pos_nx (isk x₂ (by simp))
+    have p3 := d.pos_nx (isk w₁ (by simp))
+    have p4 := d.pos_nx (isk w₂ (by simp))
+    rw [h1] at p1
+    rw [h2] at p2
+    refine works_exRow hT hG x₁ w₁ (d.nx w₁) x₂ w₂ (d.nx w₂) (by simp [Line.row, Line.vis, exRow, h1, h2]) hc hn ?_ ?_
+    · rintro ⟨x, b⟩ hx h
+      fin_cases x <;> cases b
+      · exact hab x₁ (by simp) (d.nx w₁) (by omega) h
+      · exact hab x₁ (by simp) w₁ (by omega) h
+      · exact hx rfl
+      · exact hab x₁ (by simp) w₂ (by omega) h
+      · exact hab x₁ (by simp) w₁ (by omega) h
+      · exact hab x₁ (by simp) x₂ (by omega) h
+      · exact hab x₁ (by simp) w₂ (by omega) h
+      · exact hab x₁ (by simp) (d.nx w₂) (by omega) h
+    · exact hab x₂ (by simp) (d.nx w₁) (by omega)
+  · have hm : ∀ x : Fin r.length × Bool, (r[x.1]).1 ∈ r.map Prod.fst :=
+      fun x => List.mem_map_of_mem (List.getElem_mem _)
+    have hs : ∀ x : Fin r.length × Bool, ∃ u, d.Stop (o.done J (p ++ [r])) (sEnd d r x).1 u ∧
+        (u ∈ lets (p ++ [r]) ∧ φ u = sCol φ c r x ∨ u ∉ d.kept ∧ (sEnd d r x).1 = d.nx (r[x.1]).1) := by
       intro x
-      have hm : (r[x.1]).1 ∈ r.map Prod.fst := List.mem_map_of_mem (List.getElem_mem _)
-      unfold sEnd sRoot
+      unfold sEnd sCol
       split_ifs
-      · exact ⟨.self (inR _ (own _ hm)), own _ hm⟩
-      · obtain ⟨h1, h2⟩ := stop _ hm
-        refine ⟨h1.mono (inR _ h2) ?_, h2⟩
-        rintro a (h | ⟨j, -, h⟩ | h) h3
-        · exact h h3.1
-        · exact h3.2 j h
-        · exact h3.2 i (lets_part e' h)
+      · exact ⟨_, .self (inR _ (own _ (hm x))), .inl ⟨own _ (hm x), rfl⟩⟩
+      · obtain ⟨f, h1⟩ := Line.exists_stop (d := d)
+          (R := {a | a ∈ d.kept ∧ ((∀ j, a ∉ lets (o.rows j)) ∨ a ∈ lets q)}ᶜ) (fun a ha h => ha h.1) _
+          (d.nx (r[x.1]).1) rfl
+        obtain ⟨u, hu⟩ := Line.exists_stop (d := d) (R := o.done J (p ++ [r])) (fun a ha => .inl ha) _
+          (d.nx (r[x.1]).1) rfl
+        refine ⟨u, hu, ?_⟩
+        by_cases hk : u ∈ d.kept
+        · have hfR : f ∈ o.done J (p ++ [r]) := by
+            by_cases hf : f ∈ d.kept
+            · exact inR _ (stop _ (hm x) f h1 hf).1
+            · exact .inl hf
+          have huf : u = f := by
+            apply d.pos_inj
+            by_contra hne
+            rcases lt_or_gt_of_ne hne with h3 | h3
+            · have h4 := h1.2.2 u hu.2.1 h3
+              simp only [Set.mem_compl_iff, not_not, Set.mem_ofPred_eq] at h4
+              replace h4 := h4.2
+              rcases hu.1 with h5 | ⟨j, hj, h5⟩ | h5
+              · exact h5 hk
+              · rcases h4 with h4 | h4
+                · exact h4 j h5
+                · exact hi (o.apart i j u (lets_later e' h4).1 h5 ▸ hj)
+              · rcases h4 with h4 | h4
+                · exact h4 i (lets_part e' h5)
+                · exact (lets_later e' h4).2 h5
+            · exact hu.2.2 f h1.2.1 h3 hfR
+          subst huf
+          exact .inl (stop _ (hm x) u h1 hk)
+        · exact .inr ⟨hk, rfl⟩
     have hr := row_sEnd d r
     rw [← hr] at hc hn ⊢
     refine works_named hT hG (sEnd d r) (fun i => List.mem_finRange i) hc hn L run fun x y hxy h => face x y hxy ?_
     rw [hr] at h
-    exact (colour hi e φ con h (hs x).1 (hs y).1 (hs x).2).2
+    obtain ⟨u, h1, h2⟩ := hs x
+    obtain ⟨v, h3, h4⟩ := hs y
+    obtain ⟨c1, c2⟩ := colour hi e φ con h h1 h3
+    rcases h2 with ⟨h5, h6⟩ | ⟨h5, h6⟩
+    · obtain ⟨h7, h8⟩ := c1 h5
+      rcases h4 with ⟨-, h9⟩ | ⟨h9, -⟩
+      · rw [← h6, ← h9, h8]
+      · exact absurd (o.kept i v (lets_part e' h7)) h9
+    · obtain rfl := c2 h5
+      rcases h4 with ⟨h7, -⟩ | ⟨-, h7⟩
+      · exact absurd (o.kept i u (lets_part e' h7)) h5
+      · -- two open upper ends cannot lead to the same missing link
+        exfalso
+        rw [h6] at h1
+        rw [h7] at h3
+        have hne : (r[x.1]).1 ≠ (r[y.1]).1 := by
+          intro h
+          have hnd : (r.map Prod.fst).Nodup := by
+            have := o.once i
+            rw [e'] at this
+            simp only [lets, List.flatten_append, List.map_append, List.nodup_append, List.flatten_cons,
+              List.flatten_nil, List.append_nil] at this
+            exact this.1.2.1
+          have := (List.Nodup.getElem_inj_iff hnd (i := x.1) (j := y.1) (hi := by simp) (hj := by simp)).1 (by simpa using h)
+          exact hxy (Fin.ext this)
+        have p1 := d.pos_nx (isk _ (hm x))
+        have p2 := d.pos_nx (isk _ (hm y))
+        have q1 := h1.2.1
+        have q2 := h3.2.1
+        have hne' : (d.pos (r[x.1]).1 : ℕ) ≠ d.pos (r[y.1]).1 := fun h => hne (d.pos_inj h)
+        rcases lt_or_gt_of_ne hne' with h8 | h8
+        · exact h1.2.2 _ (by omega) (by omega) (inR _ (own _ (hm y)))
+        · exact h3.2.2 _ (by omega) (by omega) (inR _ (own _ (hm x)))
 
 theorem R_cut (i : ι) : (o.R i).flatten.map cut = (lets (o.rows i)).map d.lk := by
   have : (o.R i).flatten = (o.rows i).flatten.map d.vis := by rw [List.map_flatten]; rfl
