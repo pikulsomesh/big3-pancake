@@ -1,0 +1,29 @@
+# Read-only: says whether a Zenodo upload is a draft, published or gone.
+name: Zenodo check (read only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Number of the Zenodo upload
+        default: "25875757"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get this commit
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Look at the upload
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          DEPOSIT_ID: ${{ inputs.id }}
+        run: python3 scripts/zenodo_check.py
