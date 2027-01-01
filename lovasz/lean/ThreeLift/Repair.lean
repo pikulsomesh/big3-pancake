@@ -200,7 +200,7 @@ lemma cut_bad (hc : c ≠ 0) {v : V} {f₀ : E' → F} (hf₀ : Lw Y' π ζ P ba
   have h2 : ∀ x : E', Y'.pair (fun _ => 2) x = Y'.b x := fun x => pair_two rfl
   have hf₀b : ∀ x, bag (π x) = v → f₀ (Y'.b x) = f₀ x := fun x hx => by rw [← h2]; exact hf₀.pr x hx
   obtain ⟨D, hD⟩ := descend O B hc ft hf₀.tw
-  have h3 := cut (A := univ.filter fun y => bag y = v) (τ := Y.τ) (p := Y.b) (u := u) (f := D)
+  have h3 := cut_ends (A := univ.filter fun y => bag y = v) (τ := Y.τ) (p := Y.b) (u := u) (f := D)
     (fun y hy => by simpa [B.bτ] using hy) Y.ττ Y.τ_ne (by simpa using hu) Y.bb Y.b_ne
     (fun y hy _ _ => by simpa [B.bb] using hy) (fun y _ => ?_) fun y hy n1 n2 => ?_
   · rw [← hx, ← O.πb, hD, hD, hf₀b x (by rw [hx]; exact hu)] at h3

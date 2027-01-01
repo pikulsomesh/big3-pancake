@@ -13,7 +13,7 @@ namespace Straight
 /-- **Two cut ends.** `A` is closed under the involution `τ`, and under the involution `p` except at the two
 elements `u` and `p u`. Both have no fixed points. A function that is constant on the pairs of `τ` in `A` and on
 the other pairs of `p` in `A` has the same value at `u` and `p u`. -/
-lemma cut {E M : Type*} [Fintype E] [DecidableEq E] {A : Finset E} {τ p : E → E} (h1 : ∀ x ∈ A, τ x ∈ A)
+lemma cut_ends {E M : Type*} [Fintype E] [DecidableEq E] {A : Finset E} {τ p : E → E} (h1 : ∀ x ∈ A, τ x ∈ A)
     (h2 : ∀ x, τ (τ x) = x) (h3 : ∀ x, τ x ≠ x) {u : E} (hu : u ∈ A) (p2 : ∀ x, p (p x) = x) (p3 : ∀ x, p x ≠ x)
     (hp : ∀ x ∈ A, x ≠ u → x ≠ p u → p x ∈ A) {f : E → M} (fτ : ∀ x ∈ A, f (τ x) = f x)
     (fp : ∀ x ∈ A, x ≠ u → x ≠ p u → f (p x) = f x) : f (p u) = f u := by
@@ -119,7 +119,7 @@ theorem Bags.step (hs : Y.Inv st) (h1 : Y.One P bag st S) (h2 : Y.Sup bag st S) 
   have fb : ∀ x, x ∉ Y.hex t → bag x ∉ S → f (Y.b x) = f x := fun x hx hxS => by
     rw [← h2.pair_b hxS]; exact fo x hx
   have f4 : f (Y.b t) = f t := by
-    have h3 := cut (A := univ.filter fun x => bag x ∈ S) (τ := Y.τ) (p := Y.pair st) (u := t) (f := f)
+    have h3 := cut_ends (A := univ.filter fun x => bag x ∈ S) (τ := Y.τ) (p := Y.pair st) (u := t) (f := f)
       (fun x hx => by simpa [B.bτ] using hx) Y.ττ Y.τ_ne (by simpa using h0) (pair_pair hs) pair_ne
       (fun x hx _ _ => by simpa using B.pair_in hs h2 (by simpa using hx)) (fun x _ => fτ x) fun x hx n1 n2 => ?_
     · rwa [pair_two st2] at h3
@@ -165,7 +165,7 @@ theorem Bags.step (hs : Y.Inv st) (h1 : Y.One P bag st S) (h2 : Y.Sup bag st S) 
       rw [sum_hex ht] at e3
       simp only [F, n1, B.bb, hbα, hbβ, hv, ite_true, ite_false, s1, s2, s3, s4, f1, f2, f3, f4] at e3
       linarith
-    · have h3 := cut (A := univ.filter fun x => bag x = bag (Y.α t)) (τ := Y.τ) (p := Y.b) (u := Y.α t) (f := f)
+    · have h3 := cut_ends (A := univ.filter fun x => bag x = bag (Y.α t)) (τ := Y.τ) (p := Y.b) (u := Y.α t) (f := f)
         (fun x hx => by simpa [B.bτ] using hx) Y.ττ Y.τ_ne (by simp) Y.bb Y.b_ne
         (fun x hx _ _ => by simpa [B.bb] using hx) (fun x _ => fτ x) fun x hx n1 n2 => ?_
       · rw [Sys.bα ht, f2, f1] at h3; exact h3
