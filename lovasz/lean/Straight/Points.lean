@@ -19,18 +19,21 @@ noncomputable def tri (Z : Hexes E) (pt : E → Q) (x : E) : Finset Q :=
   {pt x, pt (Z.α x), pt (Z.β x)}
 
 /-- Points: `pt x` is the circle of links and diagonals through `x`. Every point is on `n` hexagons,
-the three points of a hexagon differ, and two points are on at most one hexagon. -/
-structure PS (Z : Hexes E) (pt : E → Q) (n : ℕ) : Prop where
+and the three points of a hexagon differ. -/
+structure Circles (Z : Hexes E) (pt : E → Q) (n : ℕ) : Prop where
   pτ : ∀ x, pt (Z.τ x) = pt x
   po : ∀ x, pt (Z.o x) = pt x
   pα : ∀ x, pt (Z.α x) ≠ pt x
   pβ : ∀ x, pt (Z.β x) ≠ pt x
   pαβ : ∀ x, pt (Z.α x) ≠ pt (Z.β x)
-  one : ∀ x y, pt x = pt y → pt (Z.α x) = pt (Z.α y) → x = y
   fib : ∀ q, (univ.filter fun x => pt x = q).card = 2 * n
   circ : ∀ (f : E → ZMod 2) (q : Q), (∀ x, pt x = q → f (Z.τ x) = f x) →
     (∀ x, pt x = q → f (Z.o x) = f x) → ∀ x y, pt x = q → pt y = q → f x = f y
   con : ∀ R : Q → Prop, (∀ x, R (pt x) → R (pt (Z.α x))) → ∀ p q, R p → R q
+
+/-- Points such that two of them are on at most one hexagon. -/
+structure PS (Z : Hexes E) (pt : E → Q) (n : ℕ) : Prop extends Circles Z pt n where
+  one : ∀ x y, pt x = pt y → pt (Z.α x) = pt (Z.α y) → x = y
 
 /-- A group of symmetries: it maps triples to triples, and it is transitive on the vertices of
 hexagons of the same kind `cr`, where the two sides at a vertex may be exchanged. All hexagons are
@@ -144,8 +147,8 @@ lemma cut_smul {cr : E → Prop} {Γ : Type*} [Group Γ] [MulAction Γ Q] (S : S
   · rw [mem_filter] at hx ⊢; exact ⟨mem_univ _, (h1 x).2 hx.2⟩
   · rw [mem_filter] at hy ⊢; refine ⟨mem_univ _, (h1 _).1 ?_⟩; rw [σ.apply_symm_apply]; exact hy.2
 
-namespace PS
-variable (H : PS Z pt n)
+namespace Circles
+variable (H : Circles Z pt n)
 include H
 
 lemma pβα (x : E) : pt (Z.β (Z.α x)) = pt (Z.β x) := by rw [← Z.oβ, H.po]
@@ -172,6 +175,12 @@ lemma tri_o (x : E) : tri Z pt (Z.o x) = tri Z pt x := by
 lemma tri_hex {x y : E} (h : y ∈ Z.hex x) : tri Z pt y = tri Z pt x := by
   rcases (Z.mem_hex).1 h with rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp only [H.tri_α, H.tri_β, H.tri_o]
+
+end Circles
+
+namespace PS
+variable (H : PS Z pt n)
+include H
 
 /-- A vertex of the hexagon for two of its points. -/
 lemma flag2 {x : E} {p q : Q} (hp : p ∈ tri Z pt x) (hq : q ∈ tri Z pt x) (h : p ≠ q) :

@@ -15,8 +15,8 @@ set_option linter.unusedSectionVars false
 variable {E Q : Type u} [Fintype E] [Fintype Q] {Z : Hexes E} {pt : E → Q} {n : ℕ} {cr : E → Prop}
   {Γ : Type*} [Group Γ] [MulAction Γ Q]
 
-namespace PS
-variable (H : PS Z pt n) (S : Symm Z pt cr n Γ)
+namespace Circles
+variable (H : Circles Z pt n) (S : Symm Z pt cr n Γ)
 include H
 
 /-- Every point has a vertex. -/
@@ -159,7 +159,12 @@ theorem oc_odd (hv : Odd (Fintype.card Q)) :
     intro x y hx hy
     rw [hfib x z (hx.trans hz.symm), hfib y w (hy.trans hw.symm), hz', hw']
 
-include S in
+end Circles
+
+namespace PS
+variable (H : PS Z pt n) (S : Symm Z pt cr n Γ)
+include H S
+
 /-- **An even number of points, each on an even number `n ≥ 6` of hexagons.** The links of one point
 are left out; some matchings of the free hexagons leave one circle. -/
 theorem oc_even (hn : 6 ≤ n) (hne : Even n) (hv : Even (Fintype.card Q)) (P₀ : Q) :
@@ -172,16 +177,22 @@ theorem oc_even (hn : 6 ≤ n) (hne : Even n) (hv : Even (Fintype.card Q)) (P₀
 end PS
 
 /-- **Hamilton cycles in a cubic graph with a symmetric system of points**, if the number of points is
-odd, or every point is on an even number `n ≥ 6` of hexagons. -/
-theorem PS.cycle (H : PS Z pt n) (S : Symm Z pt (fun _ => True) n Γ)
-    (hn : Odd (Fintype.card Q) ∨ 6 ≤ n ∧ Even n) (X : SimpleGraph E)
+odd. Two points may have several common hexagons. -/
+theorem Circles.cycle (H : Circles Z pt n) (S : Symm Z pt (fun _ => True) n Γ)
+    (hv : Odd (Fintype.card Q)) (X : SimpleGraph E)
     (hτ : ∀ x, X.Adj x (Z.τ x)) (hα : ∀ x, X.Adj x (Z.α x)) (hβ : ∀ x, X.Adj x (Z.β x)) (v : E) :
     ∃ p : X.Walk v v, p.IsHamiltonianCycle := by
+  obtain ⟨st, h1, h2, h3⟩ := H.oc_odd S hv
+  exact Hexes.Good.ham (P := fun _ => False) _ h1 (fun x _ => h3 x) h2 X hτ hα hβ v
+
+/-- **Hamilton cycles in a cubic graph with a symmetric system of points**, if every point is on an
+even number `n ≥ 6` of hexagons, and two points are on at most one hexagon. -/
+theorem PS.cycle (H : PS Z pt n) (S : Symm Z pt (fun _ => True) n Γ) (h6 : 6 ≤ n) (hne : Even n)
+    (X : SimpleGraph E) (hτ : ∀ x, X.Adj x (Z.τ x)) (hα : ∀ x, X.Adj x (Z.α x))
+    (hβ : ∀ x, X.Adj x (Z.β x)) (v : E) : ∃ p : X.Walk v v, p.IsHamiltonianCycle := by
   by_cases hv : Odd (Fintype.card Q)
-  · obtain ⟨st, h1, h2, h3⟩ := H.oc_odd S hv
-    exact Hexes.Good.ham (P := fun _ => False) _ h1 (fun x _ => h3 x) h2 X hτ hα hβ v
-  · obtain ⟨h6, hne⟩ := hn.resolve_left hv
-    obtain ⟨st, h1, h2, h3⟩ := H.oc_even S h6 hne (Nat.not_odd_iff_even.1 hv) (pt v)
+  · exact H.toCircles.cycle S hv X hτ hα hβ v
+  · obtain ⟨st, h1, h2, h3⟩ := H.oc_even S h6 hne (Nat.not_odd_iff_even.1 hv) (pt v)
     exact Hexes.Good.ham _ h1 h3 h2 X hτ hα hβ v
 
 end Straight
