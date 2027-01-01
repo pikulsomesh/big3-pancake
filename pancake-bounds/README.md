@@ -12,7 +12,7 @@ Except for the burnt pancake bound, the average, the rate of repeated stacks, an
 | `four_thirds` | for every ε > 0 there is a C with P(n) ≤ (4/3 + ε) n + C, every n | Qin, Sun and Wang, *A Four-Thirds Upper Bound for Pancake Sorting*, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200) |
 | `burnt_upper_5_3` | for every ε > 0 there is a C with burnt(n) ≤ (5/3 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
 | `average`, `average_burnt` | the average number of flips over all stacks of n pancakes is n + o(n), ordinary and burnt | ours, built on two lemmas of Qin, Sun and Wang; see [`AVERAGE.md`](AVERAGE.md) |
-| `copy_rate` | many copies of one stack have a flip rate; the best rate per pancake converges to its supremum L*, with 13/12 ≤ L* ≤ 4/3 and L* ≤ liminf P(n)/n | ours, short; the numbers 13/12 and 4/3 come from the two theorems around it; see [`COPY-RATE.md`](COPY-RATE.md) |
+| `copy_rate` | many copies of one stack have a flip rate; the best rate per pancake of a stack of n pancakes converges to its supremum L*, with 13/12 ≤ L* ≤ 4/3 and L* ≤ liminf P(n)/n | ours, short; the numbers 13/12 and 4/3 come from the two theorems around it; see [`COPY-RATE.md`](COPY-RATE.md) |
 | `P_lower` | P(n) ≥ 13 ⌊(n − 2)/12⌋, every n | Daniil Shapko, *A 13/12 Lower Bound for Pancake Sorting*, [hexagon 2612.01895](https://hexagonmath.org/2612.01895v1) |
 | `P_lower_linear` | 13n ≤ 12 P(n) + 169, every n | the same |
 | `le_P_self` | P(n) ≥ n, n ≥ 4 | folklore |
@@ -30,7 +30,7 @@ Nothing published is assumed.
 ## What is not proved here
 
 - **Any bound below 4n/3 for all stacks.** The best upper bound proved here is `four_thirds`. `theoremA` goes below it only for pairs of stacks in which a fixed share of the pancakes is far from short cycles. The files `Game*`, `Restart*`, `Layout*` and `Attach*` contain tools, and theorems of the form "if this open statement is true, then the constant is below 4/3". The open statements are not proved and may be false.
-- **Convergence of P(n)/n.** `copy_rate` is about copies of one stack. Its limit L* may be smaller than the limit inferior of P(n)/n. `P_tendsto_iff` says what would be enough; that is open.
+- **Convergence of P(n)/n.** `copy_rate` is about copies of one stack. Its limit L* may be smaller than the limit inferior of P(n)/n. `P_tendsto_iff` says when P(n)/n converges to L*; whether it does is open.
 - **An explicit constant for 4/3.** `four_thirds` only says that some C exists for each ε; the C of the proof is not computed. For an explicit bound use `P_upper`.
 - **Shapko's exact constant.** His abstract states P(n) ≥ n + ⌊(n + 17)/12⌋ for n ≥ 11, and one more for n = 30. Ours has the same 13/12 but a weaker constant.
 
@@ -133,7 +133,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `Scatter*` | ordinary pancakes: a constant below 4/3 for pairs of stacks in which a fixed share of the pancakes is far from short cycles (`theoremA`), see [`SCATTER.md`](SCATTER.md) |
 | `PieceMean`, `SparseRing`, `SparseOwn`, `SparseRows`, `Sparse` | ordinary and burnt pancakes: two stacks are at most (1 + eps) n + C u + C flips apart, where u is the number of pancakes near short cycles (`sparse`), see [`AVERAGE.md`](AVERAGE.md) |
 | `SparseCycle`, `SparseCount`, `Average` | a random stack has few short cycles (`unc_sum`); the average is n + o(n) (`average`, `average_burnt`); almost all stacks need at most (1 + eps) n flips (`almost_all`) |
-| `CopyRate` | the flip rate of repeated stacks and its supremum L* (`copy_rate`), the rate of Shapko's block is 13 (`shapko_rate`), what would give the convergence of P(n)/n (`P_tendsto_iff`), see [`COPY-RATE.md`](COPY-RATE.md) |
+| `CopyRate` | the flip rate of repeated stacks and its supremum L* (`copy_rate`), the rate of Shapko's block is 13 (`shapko_rate`), when P(n)/n converges to L* (`P_tendsto_iff`), see [`COPY-RATE.md`](COPY-RATE.md) |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks

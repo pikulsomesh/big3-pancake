@@ -14,7 +14,7 @@ import Mathlib.Analysis.Subadditive
 * `Lstar_le_liminf`, `le_Lstar`, `Lstar_le`: `Lstar` is at most the limit inferior of `P n / n`, and `13 / 12 ≤ Lstar ≤ 4 / 3`.
 
 **This does not show that `P n / n` converges.** `Lstar` may be smaller than the limit inferior of `P n / n`, because the worst stacks need not
-look like copies of one small stack. `P_tendsto_iff` states what would be enough.
+look like copies of one small stack. `P_tendsto_iff` says exactly when `P n / n` converges to `Lstar`.
 
 The bounds `13 / 12` and `4 / 3` are theorems of other people: Shapko, and Qin, Sun and Wang (`Lower.lean`, `FourThirdsProof.lean`).
 -/
@@ -289,7 +289,7 @@ theorem best_le (n : ℕ) : best n ≤ 4 / 3 * n := by
 
 /-! ### The best rate per pancake converges -/
 
-/-- `L*`: the best rate per pancake, over all stacks of all sizes -/
+/-- `L*`: the supremum of the rates per pancake, over all stacks of all sizes. It is not shown that some stack reaches it. -/
 noncomputable def Lstar : ℝ := ⨆ n : ℕ, best n / n
 
 theorem best_div_le (n : ℕ) : best n / n ≤ 4 / 3 := div_le_of_le_mul₀ (by positivity) (by positivity) (best_le n)
@@ -441,35 +441,33 @@ theorem copy_rate : ∃ L : ℝ, Tendsto (fun n : ℕ => best n / n) atTop (𝓝
     L ≤ liminf (fun n : ℕ => (P n : ℝ) / n) atTop ∧ 13 / 12 ≤ L ∧ L ≤ 4 / 3 :=
   ⟨Lstar, best_tendsto, isLUB_ciSup bdd_best, Lstar_le_liminf, le_Lstar, Lstar_le⟩
 
-/-! ### What would settle the convergence of `P n / n` -/
+/-! ### When does `P n / n` converge to `L*`? -/
 
-/-- `P n / n` converges **to `L*`** exactly when some nearly worst stacks save almost nothing by being repeated: for every `ε` there is a stack `s` of `n`
-pancakes that costs at least `(limsup - ε) n`, and whose copies cost at least `cost s - ε n` each in the long run. Neither side is proved here. -/
+/-- `P n / n` converges **to `L*`** exactly when the rates per pancake come arbitrarily close to the limit superior of `P n / n`. This is `limsup ≤ L*`,
+said with stacks; neither side is proved here. `P n / n` could also converge to a number above `L*`, and then the condition fails. -/
 theorem P_tendsto_iff : Tendsto (fun n : ℕ => (P n : ℝ) / n) atTop (𝓝 Lstar) ↔ ∀ ε : ℝ, 0 < ε → ∃ n > 0, ∃ s : List ℕ, s.Perm (List.range n) ∧
-    (limsup (fun n : ℕ => (P n : ℝ) / n) atTop - ε) * n ≤ cost n s ∧ (cost n s : ℝ) - ε * n ≤ rate n s := by
+    (limsup (fun n : ℕ => (P n : ℝ) / n) atTop - ε) * n ≤ rate n s := by
   constructor
   · intro h ε hε
     rw [h.limsup_eq]
-    have h1 := best_tendsto.eventually_const_lt (show Lstar - ε / 2 < Lstar by linarith)
-    have h2 := h.eventually_lt_const (show Lstar < Lstar + ε / 2 by linarith)
-    have h3 := (tendsto_const_div_atTop_nhds_zero_nat (4 : ℝ)).eventually_lt_const (show (0 : ℝ) < ε / 2 by linarith)
-    obtain ⟨n, h1, h2, h3, hn⟩ := (h1.and (h2.and (h3.and (eventually_gt_atTop 0)))).exists
-    have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-    rw [lt_div_iff₀ hn'] at h1
-    rw [div_lt_iff₀ hn'] at h2 h3
+    obtain ⟨n, h1, hn⟩ := ((best_tendsto.eventually_const_lt (show Lstar - ε < Lstar by linarith)).and (eventually_gt_atTop 0)).exists
     obtain ⟨s, hs, e⟩ := exists_best n
-    have h4 := rate_mul_le hs 1
-    rw [copies_one, one_mul, Nat.cast_one, one_mul] at h4
-    have h5 : (cost n s : ℝ) ≤ P n := by exact_mod_cast cost_le_P hs
-    exact ⟨n, hn, s, hs, by linarith, by linarith⟩
+    rw [lt_div_iff₀ (by exact_mod_cast hn), ← e] at h1
+    exact ⟨n, hn, s, hs, h1.le⟩
   · intro h
-    refine tendsto_of_le_liminf_of_limsup_le Lstar_le_liminf ?_ (isBoundedUnder_of ⟨2, P_div_le⟩)
+    refine tendsto_of_le_liminf_of_limsup_le Lstar_le_liminf (le_of_forall_pos_le_add fun ε hε => ?_) (isBoundedUnder_of ⟨2, P_div_le⟩)
       (isBoundedUnder_of ⟨0, fun n => by positivity⟩)
-    refine le_of_forall_pos_le_add fun ε hε => ?_
-    obtain ⟨n, hn, s, hs, h1, h2⟩ := h (ε / 2) (by linarith)
-    have h3 := (rate_le_best hs).trans (best_le_Lstar n)
-    have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-    refine le_of_mul_le_mul_right ?_ hn'
-    linarith
+    obtain ⟨n, hn, s, hs, h1⟩ := h ε hε
+    have h2 := (h1.trans (rate_le_best hs)).trans (best_le_Lstar n)
+    linarith [le_of_mul_le_mul_right h2 (by exact_mod_cast hn)]
+
+/-- It is enough that some nearly worst stacks save almost nothing by being repeated: for every `ε` there is a stack `s` of `n` pancakes that costs at
+least `(limsup - ε) n`, and whose copies cost at least `cost s - ε n` each in the long run. -/
+theorem P_tendsto_of_worst (h : ∀ ε : ℝ, 0 < ε → ∃ n > 0, ∃ s : List ℕ, s.Perm (List.range n) ∧
+    (limsup (fun n : ℕ => (P n : ℝ) / n) atTop - ε) * n ≤ cost n s ∧ (cost n s : ℝ) - ε * n ≤ rate n s) :
+    Tendsto (fun n : ℕ => (P n : ℝ) / n) atTop (𝓝 Lstar) := by
+  refine P_tendsto_iff.2 fun ε hε => ?_
+  obtain ⟨n, hn, s, hs, h1, h2⟩ := h (ε / 2) (by linarith)
+  exact ⟨n, hn, s, hs, by linarith⟩
 
 end Pancake.Rate
