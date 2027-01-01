@@ -1,0 +1,26 @@
+shares, k=3 least surplus 1/4
+shares, k=4 least surplus 0
+shares, k=5 least surplus 7/4
+shares, k=6+ least surplus 5/4
+j=1, n odd, pair least surplus 0
+j=1, n even, pair least surplus 0
+j=1, n even, size 3 least surplus 0
+j=1, n even, size 4+ least surplus 0
+j=2, n even, pair and pair least surplus 3/8
+j=2, n even, pair and 3 least surplus 3/8
+j=2, n even, pair and 4+ least surplus 3/8
+j=2, n odd / j=3: two or three burdens <= m least surplus 5/2
+shares, k=3 least surplus 3/4
+shares, k=4 least surplus 0
+shares, k=5 least surplus 15/4
+shares, k=6+ least surplus 27/4
+j=1, n odd, pair least surplus 0
+j=1, n even, pair least surplus 0
+j=1, n even, size 3 least surplus 0
+j=1, n even, size 4+ least surplus 0
+j=2, n even, pair and pair least surplus 3/8
+j=2, n even, pair and 3 least surplus 3/8
+j=2, n even, pair and 4+ least surplus 3/8
+j=2, n odd / j=3: two or three burdens <= m least surplus 13/2
+l=9 m=5: 14 sets, least b(2) 66, size estimate fails 0; 48916 cases, least sum G - n^2: 8, not contradicted 0
+step3 (second program, m=5): 14 of 14 sets contradicted in all cases

@@ -12,16 +12,16 @@ In particular |bc| ≥ 1.8 · 10⁹ |K| is enough. If K contains only powers of 
 
 | case | bound for m′ | where |
 |---|---|---|
-| K inside ⟨bc⟩, \|bc\| even | 26 (22 for \|K\| even) | Theorem 7 |
+| K inside ⟨bc⟩, \|bc\| even | 22 (8 for \|K\| odd) | Theorem 7 |
 | K inside ⟨bc⟩, \|bc\| odd | 4,292,470 | Theorem 6 |
 | K contains a reflection r, (rb)² ∈ K₀ | 44 | Theorem 8 |
 | K contains a reflection r, (rb)² ∉ K₀ | 1.8 · 10⁹ | Theorem 9 |
 | K = 1, \|bc\| odd | 4,210,850 | [CHAINS.md](CHAINS.md), Theorem 15 |
-| K = 1, \|bc\| even | 26 | [EXPLODE_SHARP.md](EXPLODE_SHARP.md) |
+| K = 1, \|bc\| even | 8 | [EXPLODE_SHARP.md](EXPLODE_SHARP.md) |
 
 Sections 2 to 5 have earlier, larger bounds. Their arguments are used again in sections 6 to 8.
 
-If K = K₀, a point has d = |D|/|K| = 2m′ neighbours. So the bounds 52 and 44 for d in Theorem 7 give those in the first row.
+If K = K₀, a point has d = |D|/|K| = 2m′ neighbours. So the bounds 16 and 44 for d in Theorem 7 give those in the first row.
 
 ## 2. (rb)² ∈ K₀
 
@@ -92,7 +92,7 @@ Proof (outline). As in section 4 it is enough to find a suitable 2-factor in G/K
 
 ## 7. |bc| even, and reflections with (rb)² ∈ K₀
 
-> **Theorem 7.** Let |bc| be even, let K contain only powers of bc, and let a point have d ≥ 52 neighbours. Then X has a Hamilton cycle. For |K| even d ≥ 44 is enough.
+> **Theorem 7.** Let |bc| be even, let K contain only powers of bc, and let a point have d ≥ 44 neighbours. Then X has a Hamilton cycle. For |K| odd d ≥ 16 is enough.
 
 > **Theorem 8.** Let K contain an element r outside ⟨bc⟩ with (rb)² ∈ K₀, and let m′ ≥ 44. Then X has a Hamilton cycle. |bc| and |K₀| may be even or odd.
 

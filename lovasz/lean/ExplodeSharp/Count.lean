@@ -1,6 +1,7 @@
 import Explode.Count
 
-/-! The tree after a point is exploded, with a count that works from degree `2n ≥ 52` on
+/-! The tree after a point is exploded, with a count that works from degree `2n ≥ 52` on.
+The system and the lemmas shared with `ExplodeSharp.Small` need only `n = 12` or `n ≥ 14`
 (`EXPLODE_SHARP.md`). The definitions for parts and blocks are those of `Explode.Count`. -/
 
 namespace ExplodeSharp
@@ -18,7 +19,7 @@ structure SysS {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (w :
     Prop where
   card3 : ∀ t, (τ t).card = 3
   upos : 0 < u
-  hn : 26 ≤ n
+  hn : 8 ≤ n
   w12 : ∀ x, w x = 1 ∨ w x = 2
   deg : ∀ x, (univ.filter fun t => x ∈ τ t).card + 2 * u * (w x - 1) = u * (n * w x)
   cod : ∀ x y, x ≠ y → (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ u * (w x * w y)
@@ -109,7 +110,7 @@ lemma exists_share (Y : N.P) : ∃ x : Finset N.P → ℚ,
     ∀ B, Sh N w n u B Y (x B) := by
   obtain ⟨h1, h2, h3⟩ := part_X H N Y
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (26 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (8 : ℚ) ≤ n := by exact_mod_cast H.hn
   have hT : (tt N Y / u : ℚ) = ∑ B ∈ (big N).filter (fun B => Y ∈ B), (cT N B Y / u : ℚ) := by
     rw [tt_eq, ← sum_div]; push_cast; rfl
   have hsz := sz_pos N Y
@@ -264,7 +265,7 @@ lemma one_ge {B S O : Finset N.P} (hSO : S ∪ O = B) (hS : ∀ Y ∈ S, sz N Y 
 
 lemma two_T {B : Finset N.P} {Z : N.P} (h : sz N Z = 2) : (cT N B Z / u : ℚ) ≤ 4 * n - 4 := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (26 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (8 : ℚ) ≤ n := by exact_mod_cast H.hn
   obtain ⟨-, h5, -⟩ := part_X H N Z
   have h6 : (cT N B Z : ℚ) ≤ (∑ t, ct N Z t : ℕ) := by
     exact_mod_cast sum_le_sum fun t _ => by split_ifs <;> simp
@@ -302,8 +303,138 @@ lemma few_F {B S O : Finset N.P} (hS : ∀ Y ∈ S, sz N Y = 1) {y : V} (hy : N.
   have h8 : (F.card : ℚ) ≤ 2 * (u * (2 * w y)) := by exact_mod_cast h6.trans h7
   rw [div_le_iff₀ hu]; linarith
 
+/-- **Blocks with few points in single vertices are paid.** Parts with two vertices pay `n - 4`. -/
+lemma pay_small (hn' : n = 12 ∨ 14 ≤ n) {B S O : Finset N.P} (hB3 : 3 ≤ B.card) (hSO : S ∪ O = B) (hdis : Disjoint S O)
+    (hS : ∀ Y ∈ S, sz N Y = 1) (hO : ∀ Y ∈ O, sz N Y ≠ 1) (hj : O.card ≤ 2) (x : N.P → ℚ)
+    (hx1 : ∀ Y ∈ S, Sh N w n u B Y (x Y)) (hx2 : ∀ Y ∈ O, (n : ℚ) - 4 ≤ x Y)
+    (hx3 : ∀ Y ∈ O, 3 ≤ sz N Y → (n : ℚ) ≤ x Y)
+    (hbig : 3 * ∑ x ∈ univ.filter (fun x => N.π x ∈ S), w x < 2 * n) :
+    (n : ℚ) * (B.card - wt B.card) ≤ ∑ Y ∈ S, x Y + ∑ Y ∈ O, x Y := by
+  have hSB : S ⊆ B := hSO ▸ subset_union_left
+  have hcard : S.card + O.card = B.card := by rw [← hSO, card_union_of_disjoint hdis]
+  have hn : (12 : ℚ) ≤ n := by exact_mod_cast (show 12 ≤ n by omega)
+  have hwt : wt B.card + 1 = B.card ∧ B.card % 2 = 1 ∨ wt B.card + 2 = B.card ∧ B.card % 2 = 0 := by
+    unfold wt; omega
+  have hδ : (B.card : ℚ) - wt B.card = 1 ∧ B.card % 2 = 1 ∨
+      (B.card : ℚ) - wt B.card = 2 ∧ B.card % 2 = 0 := by
+    refine hwt.imp (fun h => ⟨?_, h.2⟩) fun h => ⟨?_, h.2⟩
+    · have : (wt B.card : ℚ) + 1 = B.card := by exact_mod_cast h.1
+      linarith
+    · have : (wt B.card : ℚ) + 2 = B.card := by exact_mod_cast h.1
+      linarith
+  have hδ2 : (n : ℚ) * (B.card - wt B.card) ≤ 2 * n := by
+    rcases hδ with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> linarith
+  have h23 : ∀ Y ∈ O, sz N Y = 2 ∨ 3 ≤ sz N Y := fun Y hY => by
+    have := hO Y hY; have := sz_pos N Y; omega
+  have hOs : (n - 4 : ℚ) * O.card ≤ ∑ Y ∈ O, x Y := by
+    rw [mul_comm, ← nsmul_eq_mul, ← sum_const]; exact sum_le_sum hx2
+  have hSs : 0 ≤ ∑ Y ∈ S, x Y := sum_nonneg fun Y hY => by
+    have h1 := ((hx1 Y hY).one (hS Y hY)).2
+    have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
+    have h6 : (cT N B Y : ℚ) ≤ (∑ t, ct N Y t : ℕ) := by
+      exact_mod_cast sum_le_sum fun t _ => by split_ifs <;> simp
+    have := div_le_div_of_nonneg_right h6 hu.le
+    linarith
+  by_cases hbb : O.card = 2 ∧ ∀ Y ∈ O, 3 ≤ sz N Y
+  · have h1 : (n : ℚ) * O.card ≤ ∑ Y ∈ O, x Y := by
+      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
+      exact sum_le_sum fun Y hY => hx3 Y hY (hbb.2 Y hY)
+    rw [hbb.1] at h1; push_cast at h1
+    linarith
+  set A := univ.filter fun x => N.π x ∈ S with hA
+  set α := ∑ x ∈ A, w x with hα
+  have hbig' : (3 : ℚ) * (α : ℕ) + 1 ≤ 2 * n := by exact_mod_cast hbig
+  have hαS : (α : ℚ) ≤ 2 * S.card := by
+    have h1 : α ≤ 2 * S.card := by
+      have h2 : A.card ≤ S.card := by
+        refine card_le_card_of_injOn N.π (fun y hy => (mem_filter.1 hy).2) fun y hy z hz h => ?_
+        exact sz_one_inj N (hS _ (mem_filter.1 hz).2) h
+      have h3 : α ≤ A.card • 2 := sum_le_card_nsmul _ _ _ fun y _ => by
+        rcases H.w12 y with h | h <;> omega
+      rw [smul_eq_mul] at h3; omega
+    exact_mod_cast h1
+  have hα0 : (0 : ℚ) ≤ (α : ℕ) := by positivity
+  rcases (by omega : O.card ≤ 1 ∨ O.card = 2) with hj1 | hj2
+  · have hsmall : ∀ Y ∈ S, (n : ℚ) + 1 - (α : ℕ) ≤ x Y := by
+      intro Y hY
+      obtain ⟨y, rfl⟩ := N.surj Y
+      have h2 : (univ.filter fun t => In3 N B t ∧ y ∈ τ t ∧ O.card = 2 ∧ O ⊆ im N t) = ∅ :=
+        filter_eq_empty_iff.2 fun t _ h => by omega
+      have := one_ge H N hSO hS hj hY (hx1 _ hY) (f := 0) (by rw [h2]; simp)
+      linarith
+    have h1 : ((n : ℚ) + 1 - (α : ℕ)) * S.card ≤ ∑ Y ∈ S, x Y := by
+      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]; exact sum_le_sum hsmall
+    have hpos : (0 : ℚ) ≤ n + 1 - (α : ℕ) := by linarith
+    rcases (by omega : O.card = 0 ∨ O.card = 1) with h0 | h0
+    · rw [h0] at hOs; push_cast at hOs
+      rcases hδ with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
+      · have : (3 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 3 ≤ S.card)
+        nlinarith [mul_le_mul_of_nonneg_left this hpos]
+      · have h4 : (4 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 4 ≤ S.card)
+        rcases le_total (2 * ((α : ℕ) : ℚ)) n with h5 | h5
+        · nlinarith [mul_le_mul_of_nonneg_left h4 hpos]
+        · rcases Nat.lt_or_ge n 18 with h8 | h8
+          · have k1 := hn'
+            have k2 : α ≤ 2 * S.card := by exact_mod_cast hαS
+            have k3 : n ≤ 2 * α := by exact_mod_cast h5
+            have k4 : ∃ j : ℕ, j ≤ S.card ∧ 2 * n ≤ (n + 1 - α) * j := by
+              refine ⟨S.card, le_rfl, ?_⟩
+              have k5 : α ≤ 11 := by omega
+              have k6 : max 4 ((α + 1) / 2) ≤ S.card := by omega
+              refine le_trans ?_ (Nat.mul_le_mul_left _ k6)
+              clear * - k1 k3 hbig h8 k5
+              have k7 : 12 ≤ n := by omega
+              interval_cases n <;> interval_cases α <;> omega
+            obtain ⟨j, k5, k6⟩ := k4
+            have k7 : 2 * n ≤ (n + 1 - α) * S.card := k6.trans (Nat.mul_le_mul_left _ k5)
+            have k8 : ((n + 1 - α : ℕ) : ℚ) = n + 1 - (α : ℕ) := by
+              rw [Nat.cast_sub (by omega)]; push_cast; ring
+            have k9 : (2 * n : ℚ) ≤ (n + 1 - α : ℕ) * S.card := by exact_mod_cast k7
+            rw [k8] at k9
+            linarith
+          have h8' : (18 : ℚ) ≤ n := by exact_mod_cast h8
+          have h6 := mul_le_mul_of_nonneg_left hαS hpos
+          have h7 : (0 : ℚ) ≤ (2 * (α : ℕ) - n) * (2 * n - 3 * (α : ℕ)) :=
+            mul_nonneg (by linarith) (by linarith)
+          nlinarith
+    · rw [h0] at hOs; push_cast at hOs
+      rcases hδ with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
+      · have : (2 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 2 ≤ S.card)
+        nlinarith [mul_le_mul_of_nonneg_left this hpos]
+      · have : (3 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 3 ≤ S.card)
+        nlinarith [mul_le_mul_of_nonneg_left this hpos]
+  · rw [hj2] at hOs; push_cast at hOs
+    rcases hδ with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
+    · linarith
+    obtain ⟨Z, hZ, hZ2⟩ : ∃ Z ∈ O, sz N Z = 2 := by
+      by_contra hcon
+      push Not at hcon
+      exact hbb ⟨hj2, fun Y hY => (h23 Y hY).resolve_left (hcon Y hY)⟩
+    have h1 : ((n : ℚ) - 3 - (α : ℕ)) * S.card ≤ ∑ Y ∈ S, x Y := by
+      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
+      refine sum_le_sum fun Y hY => ?_
+      obtain ⟨y, rfl⟩ := N.surj Y
+      have := one_ge H N hSO hS hj hY (hx1 _ hY) (few_F H N hS hY hZ hZ2)
+      linarith
+    have k1 := hn'
+    have k2 : α ≤ 2 * S.card := by exact_mod_cast hαS
+    have k4 : 8 ≤ (n - 3 - α) * S.card := by
+      rcases Nat.lt_or_ge n 18 with h8 | h8
+      · have k6 : max 2 ((α + 1) / 2) ≤ S.card := by omega
+        refine le_trans ?_ (Nat.mul_le_mul_left _ k6)
+        have k5 : α ≤ 11 := by omega
+        clear * - k1 hbig h8 k5
+        have k7 : 12 ≤ n := by omega
+        interval_cases n <;> interval_cases α <;> omega
+      · exact Nat.mul_le_mul (show 4 ≤ n - 3 - α by omega) (show 2 ≤ S.card by omega)
+    have k8 : ((n - 3 - α : ℕ) : ℚ) = n - 3 - (α : ℕ) := by
+      rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring
+    have k9 : (8 : ℚ) ≤ (n - 3 - α : ℕ) * S.card := by exact_mod_cast k4
+    rw [k8] at k9
+    linarith
+
 /-- **The blocks are paid**, up to one exceptional block. -/
-lemma pay {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈ B, Sh N w n u B Y (x Y)) :
+lemma pay (h26 : 26 ≤ n) {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈ B, Sh N w n u B Y (x Y)) :
     (n : ℚ) * (B.card - wt B.card) - (if Exc N w n B then 2 * n else 0 : ℚ) ≤ ∑ Y ∈ B, x Y := by
   obtain ⟨hB', hB3⟩ := mem_filter.1 hB
   obtain ⟨S, O, hSO, hdis, hS, hO⟩ := split_parts' N B
@@ -312,7 +443,7 @@ lemma pay {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈ 
   have hcard : S.card + O.card = B.card := by rw [← hSO, card_union_of_disjoint hdis]
   have hsum : ∑ Y ∈ B, x Y = ∑ Y ∈ S, x Y + ∑ Y ∈ O, x Y := by rw [← hSO, sum_union hdis]
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (26 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (26 : ℚ) ≤ n := by exact_mod_cast h26
   have hwt : wt B.card + 1 = B.card ∧ B.card % 2 = 1 ∨ wt B.card + 2 = B.card ∧ B.card % 2 = 0 := by
     unfold wt; omega
   have hδ : (B.card : ℚ) - wt B.card = 1 ∧ B.card % 2 = 1 ∨
@@ -430,70 +561,16 @@ lemma pay {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y ∈ 
         · exact h
         · rwa [mem_singleton.1 hY]
   push Not at hbig
-  set α := ∑ x ∈ A, w x with hα
-  have hbig' : (3 : ℚ) * (α : ℕ) + 1 ≤ 2 * n := by exact_mod_cast hbig
-  have hαS : (α : ℚ) ≤ 2 * S.card := by
-    have h1 : α ≤ 2 * S.card := by
-      have h2 : A.card ≤ S.card := by
-        refine card_le_card_of_injOn N.π (fun y hy => (mem_filter.1 hy).2) fun y hy z hz h => ?_
-        exact sz_one_inj N (hS _ (mem_filter.1 hz).2) h
-      have h3 : α ≤ A.card • 2 := sum_le_card_nsmul _ _ _ fun y _ => by
-        rcases H.w12 y with h | h <;> omega
-      rw [smul_eq_mul] at h3; omega
-    exact_mod_cast h1
-  have hα0 : (0 : ℚ) ≤ (α : ℕ) := by positivity
-  rcases (by omega : O.card ≤ 1 ∨ O.card = 2) with hj1 | hj2
-  · have hsmall : ∀ Y ∈ S, (n : ℚ) + 1 - (α : ℕ) ≤ x Y := by
-      intro Y hY
-      obtain ⟨y, rfl⟩ := N.surj Y
-      have h2 : (univ.filter fun t => In3 N B t ∧ y ∈ τ t ∧ O.card = 2 ∧ O ⊆ im N t) = ∅ :=
-        filter_eq_empty_iff.2 fun t _ h => by omega
-      have := one_ge H N hSO hS hj hY (hx _ (hSB hY)) (f := 0) (by rw [h2]; simp)
-      linarith
-    have h1 : ((n : ℚ) + 1 - (α : ℕ)) * S.card ≤ ∑ Y ∈ S, x Y := by
-      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]; exact sum_le_sum hsmall
-    have hpos : (0 : ℚ) ≤ n + 1 - (α : ℕ) := by linarith
-    rcases (by omega : O.card = 0 ∨ O.card = 1) with h0 | h0
-    · rw [h0] at hOs; push_cast at hOs
-      rcases hδ with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
-      · have : (3 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 3 ≤ S.card)
-        nlinarith [mul_le_mul_of_nonneg_left this hpos]
-      · have h4 : (4 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 4 ≤ S.card)
-        rcases le_total (2 * ((α : ℕ) : ℚ)) n with h5 | h5
-        · nlinarith [mul_le_mul_of_nonneg_left h4 hpos]
-        · have h6 := mul_le_mul_of_nonneg_left hαS hpos
-          have h7 : (0 : ℚ) ≤ (2 * (α : ℕ) - n) * (2 * n - 3 * (α : ℕ)) :=
-            mul_nonneg (by linarith) (by linarith)
-          nlinarith
-    · rw [h0] at hOs; push_cast at hOs
-      rcases hδ with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
-      · have : (2 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 2 ≤ S.card)
-        nlinarith [mul_le_mul_of_nonneg_left this hpos]
-      · have : (3 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 3 ≤ S.card)
-        nlinarith [mul_le_mul_of_nonneg_left this hpos]
-  · rw [hj2] at hOs; push_cast at hOs
-    rcases hδ with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
-    · linarith
-    obtain ⟨Z, hZ, hZ2⟩ : ∃ Z ∈ O, sz N Z = 2 := by
-      by_contra hcon
-      push Not at hcon
-      exact hbb ⟨hj2, fun Y hY => (h23 Y hY).resolve_left (hcon Y hY)⟩
-    have h1 : ((n : ℚ) - 3 - (α : ℕ)) * S.card ≤ ∑ Y ∈ S, x Y := by
-      rw [mul_comm, ← nsmul_eq_mul, ← sum_const]
-      refine sum_le_sum fun Y hY => ?_
-      obtain ⟨y, rfl⟩ := N.surj Y
-      have := one_ge H N hSO hS hj hY (hx _ (hSB hY)) (few_F H N hS hY hZ hZ2)
-      linarith
-    have : (2 : ℚ) ≤ S.card := by exact_mod_cast (by omega : 2 ≤ S.card)
-    nlinarith [mul_le_mul_of_nonneg_left this (show (0 : ℚ) ≤ n - 3 - (α : ℕ) by linarith)]
+  exact pay_small H N (by omega) hB3 hSO hdis hS (fun Y hY => by have := hO Y hY; omega) hj x (fun Y hY => hx Y (hSB hY)) hO6
+    (fun Y hY h => by have := (hx Y (hOB hY)).three h; have := hT0 Y; linarith) hbig
 
 /-- A huge part has more than `n/3` vertices of two points, and its loss is small. -/
-lemma huge_X {Y : N.P} (h : Huge N n u Y) :
+lemma huge_X (h26 : 26 ≤ n) {Y : N.P} (h : Huge N n u Y) :
     n < 3 * pp N w Y ∧ hX N n u Y ≤ 2 * n - pp N w Y ∧
       (2 * pp N w Y ≤ n → 6 * hX N n u Y ≤ 7 * n) := by
   obtain ⟨h1, -, h3⟩ := part_X H N Y
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (26 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (26 : ℚ) ≤ n := by exact_mod_cast h26
   have hL : (0 : ℚ) ≤ cL N Y / u := by positivity
   have hE : (0 : ℚ) ≤ cE N Y / u := by positivity
   have hT : (0 : ℚ) ≤ tt N Y / u := by positivity
@@ -545,9 +622,9 @@ lemma huge_X {Y : N.P} (h : Huge N n u Y) :
     rw [e]; linarith
 
 include N in
-lemma no_normal : False := by
+lemma no_normal (h26 : 26 ≤ n) : False := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (26 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (26 : ℚ) ≤ n := by exact_mod_cast h26
   choose x hx using fun Y => exists_share H N Y
   -- the sum of all parts
   have h1 : ∑ Y : N.P, gX N n u Y ≤ n * Fintype.card V - 2 * n * Fintype.card N.P := by
@@ -583,7 +660,7 @@ lemma no_normal : False := by
   let E := (big N).filter fun B => Exc N w n B
   have h4 : n * ∑ B ∈ big N, (B.card : ℚ) - n * ∑ B ∈ big N, (wt B.card : ℚ) - E.card * (2 * n) ≤
       ∑ B ∈ big N, ∑ Y ∈ B, x Y B := by
-    have := sum_le_sum fun B hB => pay H N hB (fun Y => x Y B) fun Y _ => (hx Y).2 B
+    have := sum_le_sum fun B hB => pay H N h26 hB (fun Y => x Y B) fun Y _ => (hx Y).2 B
     refine le_trans (le_of_eq ?_) this
     rw [sum_sub_distrib, ← mul_sum, sum_sub_distrib, ← sum_filter, sum_const, nsmul_eq_mul, mul_sub]
   -- at most one exceptional block
@@ -617,7 +694,7 @@ lemma no_normal : False := by
   have hH : ∑ Y, hX N n u Y = ∑ Y ∈ 𝓗, hX N n u Y := by
     rw [sum_filter]
     exact sum_congr rfl fun Y _ => by unfold hX; split_ifs <;> rfl
-  have hhu : ∀ Y ∈ 𝓗, _ := fun Y hY => huge_X H N (mem_filter.1 hY).2
+  have hhu : ∀ Y ∈ 𝓗, _ := fun Y hY => huge_X H N h26 (mem_filter.1 hY).2
   have hpp : ∑ Y ∈ 𝓗, pp N w Y ≤ n := by
     refine le_trans ?_ H.two
     rw [show ∑ Y ∈ 𝓗, pp N w Y = (𝓗.biUnion fun Y => univ.filter fun x => N.π x = Y ∧ w x = 2).card from
@@ -685,9 +762,9 @@ lemma no_normal : False := by
 
 omit H in
 /-- **The tree.** -/
-theorem SysS.exists_forest (H : SysS τ w n u) (hodd : Odd (Fintype.card V)) :
+theorem SysS.exists_forest (H : SysS τ w n u) (h26 : 26 ≤ n) (hodd : Odd (Fintype.card V)) :
     ∃ S : Finset T, IsForest τ S ∧ 2 * S.card + 1 = Fintype.card V :=
-  (forest_or_normal Graphic.graphicParity τ H.card3 hodd).resolve_right fun ⟨N⟩ => no_normal H N
+  (forest_or_normal Graphic.graphicParity τ H.card3 hodd).resolve_right fun ⟨N⟩ => no_normal H N h26
 
 end
 

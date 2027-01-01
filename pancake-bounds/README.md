@@ -2,7 +2,7 @@
 
 `P n` is the largest number of flips that a stack of `n` different pancakes can need.
 
-Except for the burnt pancake bound and the files `Game*`, `Restart*`, `Layout*`, `Scatter*` and `Attach*`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
+Except for the burnt pancake bound and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*` and `RowLinks*`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
 
 ## What is proved
 
@@ -125,6 +125,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `LayoutWeight` | some pancakes with a fixed sign: about 4/3 flips for a pancake without a sign and 2 for one with a sign, up to eps n + C (`mixed_two`). For ordinary stacks this is again 4/3, not less |
 | `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart`, `LayoutRestart` | ordinary pancakes: one open statement that would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
 | `Attach*` | ordinary pancakes: joining a start plan to a target side that is played as a game in random order (`attach_joining`), and a proof that one **open, unproved** statement (`LocalGain`, or the weaker `PhaseGain`) would give a constant below 4/3 (`attach_restart`, `phase_restart`), see [`ATTACH.md`](ATTACH.md) |
+| `RowLinks`, `RowLinksWorks` | ordinary pancakes: when a row of cuts works although uncut pieces join some of its cuts: exactly when for one link (`one_link_iff`), any number of links with disjoint spans (`disjoint_links`), any number in any position, each fitting by itself, whose first cuts are at least three visits apart (`links_work`), and on real stacks when all linked cuts are that far apart (`spaced_works`). Tools only; no new bound follows |
 | `Scatter*` | ordinary pancakes: a constant below 4/3 for pairs of stacks in which a fixed share of the pancakes is far from short cycles (`theoremA`), see [`SCATTER.md`](SCATTER.md) |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 

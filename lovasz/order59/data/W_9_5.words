@@ -1,0 +1,216 @@
+acacacac xx:face xy:face yy:face
+acacacabcb xx:face xy:face
+abcacacacb xx:face xy:face
+abcacacb xx:face xy:face
+acacacabcbcb xx:face xy:face
+bacbcb xx:edge xx:face xx:triple xy:edge xy:face xy:triple
+ab xx:edge xx:face xx:triple xy:edge xy:equal xy:face xy:triple yy:edge yy:face yy:triple
+abacbc xx:edge xx:face xx:triple xy:edge xy:face xy:triple
+bacb xx:edge xx:face xx:triple xy:edge xy:face xy:triple
+bc xx:equal xx:face xx:triple xy:edge xy:face xy:triple
+bcbc xx:equal xx:face xx:triple xy:edge xy:face xy:triple
+abcbcbacacacabcbcb xy:face
+acacacabca xy:face yy:face
+abcbacacabcb xy:face
+abcbcbacacabcbca yy:face
+abcbcbacabcbca yy:face
+abcbacabcbcb xy:face
+abcbacacbc xy:face
+bcabca xy:edge xy:face xy:triple
+abcbacabcb xy:face
+abcbacac xy:face yy:face
+abcbcacacabc xy:face
+abcbacacabcbca yy:face
+abcacacacbca xy:face yy:face
+abacabcb xy:face
+abcbcbcacabcbc xy:face
+bacacacacb xx:face
+bacacacabc xx:face
+bacacacacbcb xx:face
+bacacacabcbc xx:face
+abacabcbcb xy:face
+bacacacacabc xx:face
+bcacacacabcb xx:face
+bacacacacabcbc xx:face
+bcbacacacbcb xx:face
+bcbacacabcbc xx:face
+acacabcb xx:face xy:face
+bcacacabcb xx:face
+bacacabcbc xx:face
+abcacacacabc xy:face
+abcbcbcacacacabc xy:face
+abacacabcbcb xy:face
+abcbcacacacabcbc xy:face
+abcbcacacacbca yy:face
+abcbacacacacabcbca yy:face
+bcacabca xy:face
+abcbcb xx:edge xx:face xx:triple xy:edge xy:equal xy:face xy:triple yy:edge yy:face yy:triple
+abacacacac xy:face yy:face
+abcbcbcacacacabcbc xy:face
+bcbcbacbca xy:edge xy:face xy:triple
+abcbcacacabcbcba yy:face
+abcabaca yy:edge yy:face yy:triple
+abcbacacacacbcba yy:face
+abcbac xy:edge xy:face xy:triple yy:face
+abcbcacacacb xy:face
+abcacacbca xy:face yy:face
+abcbcacacacbcb xy:face
+abcbcacacabcbc xy:face
+abcbcbacacacac xy:face yy:face
+bcacacabcbca xy:face
+abcbcbacacacabcb xy:face
+abcbcbacacacacbc xy:face
+acacacabcbca xy:face yy:face
+bcbcacacacabcbca xy:face
+bcacacacabcbca xy:face
+abcacb xx:face xy:edge xy:face xy:triple
+abacac xy:edge xy:face xy:triple yy:face
+abcbacacacacabca yy:face
+bcbcacabca xy:face
+acabca xy:face yy:edge yy:face yy:triple
+abcbcbcbcacabc xy:face
+bcbcbcacabca xy:face
+bcbcabcbcb xx:edge xx:face xx:triple
+bcbacbcb xx:edge xx:face xx:triple
+bcabcbcb xx:edge xx:face xx:triple
+abcbcacacb xy:face
+bcacacabca xy:face
+bcacabcbcb xx:face
+bcbacacbcb xx:face
+bcbcacabcbcb xx:face
+bacacbcb xx:face
+acabcbcb xx:face xy:edge xy:face xy:triple
+bcacabcbca xy:face
+ac xx:edge xx:face xx:triple xy:edge xy:equal xy:face xy:triple yy:edge yy:face yy:triple
+abcabacbcb xy:edge xy:face xy:triple
+abcbacbc xy:edge xy:face xy:triple
+abcabacb xy:edge xy:face xy:triple
+abacacabcb xy:face
+acbc xx:edge xx:face xx:triple xy:edge xy:equal xy:face xy:triple yy:edge yy:face yy:triple
+abacacacbc xy:face
+abacacac xy:face yy:face
+abcacacabcbc xy:face
+abcbcbcbacacacacbc xy:face
+abcacacabc xy:face
+acacbc xx:face xy:edge xy:face xy:triple
+bcacacbc xx:face
+bcacabcb xx:face
+bacacb xx:face
+bcbacacacacbcb xx:face
+bcbacacacacabcbc xx:face
+abcbcabacbca yy:edge yy:face yy:triple
+bcbcacabcbca xy:face
+acabcbca xy:face yy:edge yy:face yy:triple
+abcbcbcacabc xy:face
+abcbcbcbacacacbc xy:face
+abcacbcb xy:edge xy:face xy:triple
+abcbcabc xy:edge xy:face xy:triple
+bcabcbca xy:edge xy:face xy:triple
+bcbcbcabca xy:edge xy:face xy:triple
+bcbcabcbca xy:edge xy:face xy:triple
+abcbca xy:edge xy:face xy:triple yy:equal yy:face yy:triple
+abcbcbcabcbc xy:edge xy:face xy:triple
+abcbcbcabc xy:edge xy:face xy:triple
+abcbcacbcb xy:edge xy:face xy:triple
+abcbcabcbc xy:edge xy:face xy:triple
+abcbcacb xy:edge xy:face xy:triple
+bcbacacacbca xy:face
+abcbcbacabcbcb xy:face
+abcbcbacacabcbcb xy:face
+abcbcbacacabcb xy:face
+abcbcbacacac xy:face yy:face
+abcbcbacacacbc xy:face
+abcbacacacabcbca yy:face
+abcbacacabca yy:face
+acacacbc xx:face xy:face
+bcbacbca xy:edge xy:face xy:triple
+cacbca xy:edge xy:face xy:triple yy:face
+abcbcbcbacbc xy:edge xy:face xy:triple
+acac xx:face xy:edge xy:face xy:triple yy:face
+abcb xx:edge xx:face xx:triple xy:edge xy:equal xy:face xy:triple yy:edge yy:face yy:triple
+acabcb xx:face xy:edge xy:face xy:triple
+abcbacbcba yy:edge yy:face yy:triple
+acacabca xy:face yy:face
+bcbcacacabcbca xy:face
+acacac xx:face xy:face yy:face
+acacabcbcb xx:face xy:face
+bcbacacacacbca xy:face
+bcbcbacacbca xy:face
+abcbcbcbacacbc xy:face
+cacacbca xy:face yy:face
+bcbacacbca xy:face
+abcacacacabcbc xy:face
+bcacacabcbcb xx:face
+bcacacacbc xx:face
+bacacacb xx:face
+abcbcacbca yy:edge yy:face yy:triple
+abcbcacabcbcba yy:face
+abacacbc xy:face
+abcacacacbcb xy:face
+bacacacbcb xx:face
+bacacabc xx:face
+abcbacacacacabcb xy:face
+bcbcbcacacacabca xy:face
+abcbacacbcba yy:face
+abcbcacabc xy:face
+abcacbca xy:face yy:edge yy:face yy:triple
+abcbcacacbcb xy:face
+abcbcacabcbc xy:face
+abcbacacac xy:face yy:face
+bcabcb xx:edge xx:face xx:triple
+bcacbc xx:edge xx:face xx:triple
+abcbcbac xy:edge xy:face xy:triple yy:face
+bcacacacabca xy:face
+abcbcbcbcacacacabc xy:face
+bcbcacacacabca xy:face
+abcbcabcbcba yy:edge yy:face yy:triple
+abcbcbacac xy:face yy:face
+abcbacacacbcba yy:face
+abcbcbacacbc xy:face
+abcbcacacbca yy:face
+abcbacacacabca yy:face
+bcbacacacabcbc xx:face
+abcbacacacbc xy:face
+abacacacacabcb xy:face
+abcbacacabcbcb xy:face
+acacabcbca xy:face yy:face
+acacacacabca xy:face yy:face
+abcbacacacacbc xy:face
+abcbacacacabcb xy:face
+abcbacacacac xy:face yy:face
+abcbacacacabcbcb xy:face
+abcaca xy:face yy:edge yy:face yy:triple
+abcacabc xy:face
+abcabacbca yy:edge yy:face yy:triple
+abacacacabcbcb xy:face
+abcacaca xy:face yy:face
+abcacacbcb xy:face
+abcacabcbc xy:face
+bcbcabca xy:edge xy:face xy:triple
+abcabcbc xy:edge xy:face xy:triple
+abcabc xy:edge xy:face xy:triple
+abca xy:edge xy:face xy:triple yy:equal yy:face yy:triple
+abcbcbacabcb xy:face
+bcbcacacabca xy:face
+cacacacbca xy:face yy:face
+bcbcbacacacbca xy:face
+abcbcbcbcacacabc xy:face
+bcbcbcacacabca xy:face
+bacabc xx:face
+bacabcbc xx:face
+abcbcabacb xy:edge xy:face xy:triple
+abcbacabcbca yy:face
+abcbcabacbcb xy:edge xy:face xy:triple
+abcbcbacbc xy:edge xy:face xy:triple
+abacacacabcb xy:face
+bcbcacacabcbcb xx:face
+abcbacabca yy:face
+abcbcbacacacabcbca yy:face
+bcabacbc xx:edge xx:face xx:triple
+bcbacabcbc xx:face
+abcbcacacacabc xy:face
+abcacacaca xy:face yy:face
+abcbcbcacacabcbc xy:face
+abcbcbcacacabc xy:face
+bcbcbacacacacbca xy:face
+abacacacacbc xy:face

@@ -105,7 +105,7 @@ theorem hamilton_cycle_of_even_inter {G : Type u} [Group G] [Fintype G] [Decidab
     omega
 
 /-- **`D ∩ aDa` a group of rotations.** With the notation above, let `|bc|` be even, let `D ∩ aDa`
-contain only powers of `bc`, and let `d ≥ 52`. Then the Cayley graph for `a, b, c` has a Hamilton
+contain only powers of `bc`, and let `d ≥ 44`. Then the Cayley graph for `a, b, c` has a Hamilton
 cycle. -/
 theorem hamilton_cycle_of_rotations {G : Type u} [Group G] [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
@@ -114,13 +114,13 @@ theorem hamilton_cycle_of_rotations {G : Type u} [Group G] [Fintype G] [Decidabl
     (hm : Even (orderOf (b * c)))
     (hrot : ∀ x ∈ Subgroup.closure {b, c}, a * x * a ∈ Subgroup.closure {b, c} →
       x ∈ Subgroup.zpowers (b * c))
-    (hd : 52 ≤
+    (hd : 44 ≤
       {p : G ⧸ Subgroup.closure {b, c} | ∃ x ∈ Subgroup.closure {b, c}, p = (x * a : G)}.ncard) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   rcases Nat.even_or_odd (Nat.card (Subgroup.closure {b, c} ⊓
       (Subgroup.closure {b, c}).map (MulAut.conj a).toMonoidHom : Subgroup G)) with h | h
-  · exact hamilton_cycle_of_even_inter a b c ha hb hc hab hac hbc hgen h3 hrot h
+  · exact hamilton_cycle_of_even_inter a b c ha hb hc hab hac hbc hgen h3 hrot h hd
+  · exact ExplodeSharp.hamilton_cycle_of_even a b c ha hb hc hab hac hbc hgen h3 hm hrot h
       (le_trans (by norm_num) hd)
-  · exact ExplodeSharp.hamilton_cycle_of_even a b c ha hb hc hab hac hbc hgen h3 hm hrot h hd
 
 end EvenRot
