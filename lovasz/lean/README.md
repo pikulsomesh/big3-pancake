@@ -827,3 +827,13 @@ The checks listed at the top were run for these files too.
 | `ThreeRefl/Main.lean` | the cycle from a tree of free hexagons, and from the conditions of `ReflMap/` | 6 |
 | `ThreeRefl/Final.lean` | the smaller turn, Theorem 6 (a) | 6 |
 | `ThreeRefl/Degree.lean` | Theorem 5, Theorem 6 (b) | 6 |
+
+## The straight walk for |abac| = 2 and 4
+
+`StraightFour/` proves the theorems of [`../STRAIGHT_FOUR.md`](../STRAIGHT_FOUR.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| file | content |
+|---|---|
+| `StraightFour/Tree.lean` | the trees for `a, aba, c` are trees for `a, b, c`; the trees for 8 and 4 neighbours |
+| `StraightFour/Main.lean` | one circle when one point is left out; Theorem 1 |
+| `StraightFour/Sides.lean` | Theorem 2, the three orders without overlaps |
