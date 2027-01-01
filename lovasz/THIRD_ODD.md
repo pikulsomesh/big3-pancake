@@ -1,6 +1,6 @@
 # ⟨aba, c⟩ with any overlap, |abac|/|K₀| odd
 
-**Status.** Theorems 1 and 2 are proved in Lean with nothing assumed ([lean/ThreeSmall](lean/ThreeSmall), [lean/ThreeLift](lean/ThreeLift)). Written by an AI session on 1 January 2027. They join the lift of [THREE_ORDERS.md](THREE_ORDERS.md), section 7, with the trees of [LARGE_DEGREE.md](LARGE_DEGREE.md), sections 14 and 15. The new part is section 3, the start of the lift for small numbers. No human has reviewed this. A second AI session has not checked it yet. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see [OPEN_CASES.md](OPEN_CASES.md).
+**Status.** Theorems 1 and 2 are proved in Lean with nothing assumed ([lean/ThreeSmall](lean/ThreeSmall), [lean/ThreeLift](lean/ThreeLift)). Written by an AI session on 1 January 2027. They join the lift of [THREE_ORDERS.md](THREE_ORDERS.md), section 7, with the trees of [LARGE_DEGREE.md](LARGE_DEGREE.md), sections 14 and 15. The new part is section 3, the start of the lift for small numbers. No human has reviewed this. A second AI session checked commit 9d85209 and found no gap: it read the page, compared it with the Lean statements, compiled the files, ran the kernel check, and found a Hamilton cycle with its own program in all 74 groups that it tried (m from 3 to 19). We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see [OPEN_CASES.md](OPEN_CASES.md).
 
 ## Results
 
@@ -71,7 +71,7 @@ The only band at D″ is {R₁, R₋₁}. So the neighbours of x = R₁ are, in 
 - The neighbours of p are, in cyclic order, aD″, D″, x, z and one more. So z is two steps away from aD″, and it is not a neighbour of aD″.
 - Left multiplication by r̄ fixes D″ and aD″ and maps R_i to R_{−i}. So it exchanges x and R₋₁. These two points have two common hexagons, one with D″ and one with w. So r̄w = w. Suppose that w is a neighbour of aD″, say w = a d aD″ with d in D″. As r̄ commutes with a, r̄w = a r̄d aD″. So d⁻¹r̄d is in aD″a, and also in D″, so it is r̄. In a dihedral group of order 10 only 1 and r̄ commute with r̄. So d is 1 or r̄, and w = D″. But w and D″ are different neighbours of x.
 
-So z and w are in no band, and they are not on a circle in T₁, whose points are D″, aD″ and neighbours of D″. The hexagon H′ contains neither D″ nor aD″, so it is free. ∎
+So z and w are in no band, and each of them is the only point on its circle. The circles in T₁ are C₀ and the circles of p and x, so z and w are not on a circle in T₁. The hexagon H′ contains neither D″ nor aD″, so it is free. ∎
 
 *What the points look like.* For m = 3, Ḡ is the symmetry group of the tetrahedron, with 4 points. For m = 5 it is the symmetry group of the icosahedron, with 12 points. The group K₀ can still be any size.
 
