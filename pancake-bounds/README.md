@@ -13,7 +13,7 @@ Except for the burnt pancake bound, the average, the rate of repeated stacks, th
 | `burnt_upper_5_3` | for every ε > 0 there is a C with burnt(n) ≤ (5/3 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
 | `average`, `average_burnt` | the average number of flips over all stacks of n pancakes is n + o(n), ordinary and burnt | ours, built on two lemmas of Qin, Sun and Wang; see [`AVERAGE.md`](AVERAGE.md) |
 | `copy_rate` | many copies of one stack have a flip rate; the best rate per pancake of a stack of n pancakes converges to its supremum L*, with 13/12 ≤ L* ≤ 4/3 and L* ≤ liminf P(n)/n | ours, short; the numbers 13/12 and 4/3 come from the two theorems around it; see [`COPY-RATE.md`](COPY-RATE.md) |
-| `pile_cost`, `atop_cost`, `P_add`, `liminf_ge` | a pile of stacks wastes at least a third of what its parts waste on their own, up to small terms; P(m + n) ≥ m + n + (P₀(m) − m)/2 − o(m + n); liminf P(n)/n ≥ 1 + (limsup P₀(n)/n − 1)/3, where P₀ is the worst case over stacks without neighbours that are consecutive numbers | ours; see [`SUMS.md`](SUMS.md) |
+| `pile_cost`, `atop_cost`, `P_add`, `liminf_ge` | a pile of stacks wastes at least a third of what its parts waste on their own, up to small terms; P(m + n) ≥ m + n + (P₀(m) − m)/2 − o(m + n); liminf P(n)/n ≥ 1 + (limsup P₀(n)/n − 1)/3 (`liminf_ge` for L*, and L* ≤ liminf P(n)/n is `Lstar_le_liminf`), where P₀ is the worst case over stacks without neighbours that are consecutive numbers | ours; see [`SUMS.md`](SUMS.md) |
 | `P_lower` | P(n) ≥ 13 ⌊(n − 2)/12⌋, every n | Daniil Shapko, *A 13/12 Lower Bound for Pancake Sorting*, [hexagon 2612.01895](https://hexagonmath.org/2612.01895v1) |
 | `P_lower_linear` | 13n ≤ 12 P(n) + 169, every n | the same |
 | `le_P_self` | P(n) ≥ n, n ≥ 4 | folklore |
@@ -137,6 +137,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `CopyRate` | the flip rate of repeated stacks and its supremum L* (`copy_rate`), the rate of Shapko's block is 13 (`shapko_rate`), when P(n)/n converges to L* (`P_tendsto_iff`), see [`COPY-RATE.md`](COPY-RATE.md) |
 | `BlankBasic` to `BlankMain` | if all pancakes outside a set H are blanks, flips with a blank on top before and after are free (`free_blanks`); averages over all orders of independent pieces (`mean_many`, `schedule`), see [`SUMS.md`](SUMS.md) |
 | `SumsCount`, `Sums` | the cost of stacks on top of each other (`pile_cost`, `atop_cost`, `P_add`, `liminf_ge`), see [`SUMS.md`](SUMS.md) |
+| `ShortBlocks`, `ShortBlocksData*`, `ShortBlocksRate` | repeating stacks with short blocks: `k` copies of any block of `n ≤ 7` pancakes are sorted in at most `(5/4) k n + 27` flips, for every `k` (`short_cost`, `short_rate`, `short_best`). One good sorting of a few copies settles a block for every number of copies (`good_cost`, by stacking copies, `cost_atop`); the 5,913 flip lists are found by [`gen_short_blocks.py`](gen_short_blocks.py) and checked by the kernel. Nothing here is about stacks that do not repeat |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks

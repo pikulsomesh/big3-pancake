@@ -1,6 +1,6 @@
 # The three orders |ac|, |bc|, |abac|
 
-**Status.** Theorems 1 to 4 are proved in Lean with nothing assumed ([lean/ThreeOrders](lean/ThreeOrders)). They join two earlier results, [FACE_ALL.md](FACE_ALL.md) and [STRAIGHT.md](STRAIGHT.md), and the new part is short. Written by an AI session on 1 January 2027. A second AI session compiled the Lean, compared the statements with this page, derived sections 1 and 2 again (taking FACE_ALL.md and ONE_CYCLE.md as given) and tested the walk of section 1 in 8,613 groups with its own program; it found no gap. No human has reviewed it. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see section 4.
+**Status.** Theorems 1 to 6 are proved in Lean with nothing assumed ([lean/ThreeOrders](lean/ThreeOrders), [lean/ThreeRefl](lean/ThreeRefl)). Written by an AI session on 1 January 2027. Theorems 1 to 4 join two earlier results, [FACE_ALL.md](FACE_ALL.md) and [STRAIGHT.md](STRAIGHT.md), and the new part is short. A second AI session compiled the Lean for them, compared the statements with this page, derived sections 1 and 2 again (taking FACE_ALL.md and ONE_CYCLE.md as given) and tested the walk of section 1 in 8,613 groups with its own program; it found no gap. Theorems 5 and 6 (section 6) were added later the same day. The second session checked them in the same way, taking the tree of LARGE_DEGREE.md as given, and found no gap. Its program built and walked 52 Hamilton cycles for Theorem 6, with |abac| from 7 to 23. No human has reviewed any of this. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see section 4.
 
 ## Setting
 
@@ -32,7 +32,21 @@ Here |bc| may be even or odd, but for |bc| even the condition on D″ is not nee
 
 > **Theorem 4.** Let all three groups overlap trivially: D ∩ aDa = D′ ∩ bD′b = D″ ∩ aD″a = 1. Then X has a Hamilton cycle, unless |ac| and |bc| are odd and less than 2|abac|, and |abac| is odd and at most 25, or less than 6.
 
+The exceptions with |abac| = 2 or 4 are settled in [STRAIGHT_FOUR.md](STRAIGHT_FOUR.md), so |abac| is odd as well.
+
 So without any overlap only finitely many triples of orders (|ac|, |bc|, |abac|) are left. For each of them there can still be infinitely many groups.
+
+> **Theorem 5.** Let D″ have odd index in G. Then X has a Hamilton cycle.
+
+The orders and the overlaps may be anything. For D and D′ the same is in [PROOF.md](PROOF.md).
+
+> **Theorem 6 (one reflection).** Let D″ ∩ aD″a = {1, r}, where r is not a power of abac, and let |abac| be odd.
+>
+> (a) If |abac| ≥ 18,126, then X has a Hamilton cycle. If |abac| has ω different prime factors, |abac| ≥ 800 and |abac| ≥ 11 · 4^ω + 206 · 2^ω + 270 are enough.
+>
+> (b) If |ac| is odd and d ≥ 72,504, then X has a Hamilton cycle.
+
+Part (a) has no condition on |ac|, |bc| or the overlaps of D and D′. For ω = 1, 2, 3, 4 it needs |abac| ≥ 800, 1270, 2622, 6382.
 
 ## 1. The short loop
 
@@ -74,9 +88,9 @@ For Theorem 4, an even |ac| or |bc| gives a Hamilton cycle by EXPLODE_SHARP.md. 
 
 ## 4. What is open
 
-- **D″ overlaps.** If D″ ∩ aD″a ≠ 1, Theorem 1 still covers 4|abac| ≤ h·d. For larger |abac| we only have the large bounds of [LARGE_DEGREE.md](LARGE_DEGREE.md).
-- **Small orders, no overlap.** The exceptions in Theorem 4. Some are settled: |ac| or |bc| = 3 ([ORDER3_ALL.md](ORDER3_ALL.md)), |abac| = 2 ([HARD_CASE.md](HARD_CASE.md)), and {|ac|, |bc|} = {5, 5} or {5, 7} ([ORDER5.md](order5/ORDER5.md), [ORDER57.md](order57/ORDER57.md)).
-- **Small orders, D″ without overlap, but D or D′ with overlap.** For |ac| odd this leaves d < 100, 4|abac| > h·d, and |abac| odd and at most 25, or 4. For |bc| odd it is the same with a and b exchanged.
+- **D″ overlaps.** If D″ ∩ aD″a ≠ 1, Theorem 1 still covers 4|abac| ≤ h·d, and Theorem 6 covers one reflection if |abac| is odd and large. In the other cases we only have the large bounds of [LARGE_DEGREE.md](LARGE_DEGREE.md).
+- **Small orders, no overlap.** The exceptions in Theorem 4. Some are settled: |ac| or |bc| = 3 ([ORDER3_ALL.md](ORDER3_ALL.md)), |abac| = 2 or 4 ([STRAIGHT_FOUR.md](STRAIGHT_FOUR.md)), and {|ac|, |bc|} = {5, 5} or {5, 7} ([ORDER5.md](order5/ORDER5.md), [ORDER57.md](order57/ORDER57.md)).
+- **Small orders, D″ without overlap, but D or D′ with overlap.** For |ac| odd this leaves d < 100, 4|abac| > h·d, and |abac| odd and at most 25 ([STRAIGHT_FOUR.md](STRAIGHT_FOUR.md) settles 2 and 4). For |bc| odd it is the same with a and b exchanged.
 - **|ac| and |bc| both even** with overlaps of D and D′. Theorem 2 needs one of them odd.
 
 The constants are not the best possible. The number 27 comes from the count in STRAIGHT.md, and the condition |Z| ≤ d/2 in FACE_ALL.md holds for every set Z, not only for the points of a walk.
@@ -90,5 +104,49 @@ The constants are not the best possible. The number 27 comes from the count in S
 | Theorem 2, and with a and b exchanged | `ThreeOrders.hamilton_cycle_of_third_side`, `ThreeOrders.hamilton_cycle_of_third_side'` in `Main.lean` |
 | Theorem 3 | `ThreeOrders.hamilton_cycle_of_two_sides` in `Main.lean` |
 | Theorem 4 | `ThreeOrders.hamilton_cycle_of_three_sides` in `Main.lean` |
+| Theorem 5 | `ThreeRefl.hamilton_cycle_of_odd_index` in `ThreeRefl/Degree.lean` |
+| Theorem 6 (a), with 18,126 and with ω | `ThreeRefl.hamilton_cycle_of_third_reflection`, `ThreeRefl.hamilton_cycle_of_third_reflection_primes` in `ThreeRefl/Final.lean` |
+| Theorem 6 (b) | `ThreeRefl.hamilton_cycle_of_third_reflection_degree` in `ThreeRefl/Degree.lean` |
 
 The Lean statements use only notions of mathlib, except the set `HardCase.loopPoints` of points on the walk in Theorem 1 (b).
+
+## 6. One reflection on the third side
+
+**Setting.** Let t = aba and n = |tc| = |abac|. In this section the *points* are the cosets of D″ = ⟨t, c⟩, and v is their number. As in [STRAIGHT.md](STRAIGHT.md), the edges of c are called *links*, and a hexagon g⟨a, b⟩ lies on the three points that contain its diagonals {x, xt}. Each point lies on n hexagons.
+
+**Theorem 5.** Section 4 of STRAIGHT.md gives a Hamilton cycle if v is odd and the three points of every hexagon are different, that is if a ∉ D″. Points may have several common hexagons there. If a ∈ D″, then b = ata is in D″ as well, and G = D″ is dihedral. Then aba inverts c(ab)c, and [SHORT_RELATIONS.md](SHORT_RELATIONS.md) has a Hamilton cycle. ∎
+
+**Theorem 6 (a).** If X is not bipartite, use [NONBIPARTITE.md](NONBIPARTITE.md), and for v odd use Theorem 5. So let X be bipartite and v even. Put K = D″ ∩ aD″a = {1, r}. As aKa = K, the element r commutes with a. Two neighbouring points lie on exactly two common hexagons. Since n is odd, r = c(tc)ˢ⁻¹ for exactly one s with 1 ≤ s ≤ n.
+
+*The smaller turn.* The elements 1, ab, ba permute the three points D″, aD″, bD″ of the hexagon ⟨a, b⟩ cyclically. So r′ = (ab)r(ba) fixes D″ and bD″, and D″ ∩ bD″b = {1, r′}. If we exchange a and b, then D″ stays, r becomes r′, and s becomes n − s. So we may assume 2s < n.
+
+*The curve.* Start at 1 and use the letters c, t, c, …, c, with s letters c. This leads to r. Use a, which leads to ra = ar. Use the same letters c, t, …, c again, which leads to arr = a, and use a to return to 1. Leave out the 2s links of this curve, and let Q be the set of their 4s vertices. Call 1, r, a, ar the *ends*. A Hamilton cycle of X without these links uses both hexagon edges at every vertex of Q. This fixes the following.
+
+- On the hexagon of an end x ∈ {1, r} the path xb, x, xa, xab. We add the edge of b between the other two vertices xt and xat.
+- On each of the 2(s − 1) hexagons with two vertices q, qt in Q that are not ends, the paths qa, q, qb and qta, qt, qtb. Here the two vertices in Q are opposite, as in the straight walk.
+
+The other hexagons are *free*. First we give them their three diagonals. They are not edges of X and will be replaced at the end.
+
+*The circles.* Every point was a circle of links and diagonals. What happens to it?
+
+- D″ and aD″ lose the vertices in Q. The edges between xt and xat, for x = 1 and x = r, join the rest of them to one circle.
+- Let q, qt be as above, and let R = qaD″ and S = qbD″ be the two other points of this hexagon. Call them a *band*. The circles R and S are cut at this hexagon, and the two fixed paths join them crosswise.
+
+Now compare this with the graph Y = Cay(G; a, t, c). Since at = ba, also (at)³ = 1, and ⟨a, t⟩ = ⟨a, b⟩. So Y has the same hexagons, links and points, and there the points are the cycles made of the edges of t and c. [LARGE_DEGREE.md](LARGE_DEGREE.md), section 10, uses the same curve in Y, with t in the place of b. It leaves out the same links, and joins the same bands. The only difference is which end of R is joined to which end of S. No band has both of its points in other bands. So the bands form a forest on the points, and for both ways of joining the circles are the components of this forest. In particular a circle of X and the corresponding cycle of Y cover the same points. Their number is N = v − 1 − 2(s − 1), which is odd.
+
+*The tree.* For n as in (a), section 10 of LARGE_DEGREE.md gives (N − 1)/2 free hexagons that form a spanning tree: each has its points on three different circles, and together they connect all circles. The proof uses only which points a hexagon has and which points are on a common circle. So the tree works for X too.
+
+*One circle.* Replace the diagonals of the hexagons in the tree by their edges of a. Each time three circles become one, so one circle is left. By Lemma 2 of STRAIGHT.md we can replace the diagonals of the other free hexagons, one hexagon at a time, by its edges of a or by its edges of b so that there is still one circle. At the end no diagonal is left, and the circle is a Hamilton cycle of X. ∎
+
+**Theorem 6 (b).** If |abac| ≥ 18,126, use (a). Otherwise 4|abac| ≤ 72,500 ≤ d, and Theorem 1 (a) applies. ∎
+
+*Computed.* [`check_three_refl.py`](check_three_refl.py) carries out all steps in groups PGL(2, p). There n is far below the bound, so the tree is found by a random search. In each case the circles of X and the cycles of Y cover the same points, and the Hamilton cycle is walked.
+
+| group | order | \|abac\| | v | s | N |
+|---|---|---|---|---|---|
+| PGL(2, 23) | 12,144 | 11 | 552 | 4 | 545 |
+| PGL(2, 23) | 12,144 | 23 | 264 | 11 | 243 |
+| PGL(2, 23) | 12,144 | 11 | 552 | 1 | 551 |
+| PGL(2, 29) | 24,360 | 15 | 812 | 4 | 805 |
+
+It also checks the hypotheses of (a) for a triple in PGL(2, 811) with |abac| = 811 and one in PGL(2, 18131) with |abac| = 18,131.

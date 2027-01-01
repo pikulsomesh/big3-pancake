@@ -38,7 +38,7 @@ There is no condition on |ac|. The case aba ∈ D is [TWO_POWER.md](TWO_POWER.md
 
 *There are many such groups.* If aba ∉ D, then zρz = ρᵏ with k² ≡ 1 modulo m = |bc|. For every m ≥ 3 and every such k, the group given by a² = b² = c² = (ab)⁴ = (bc)ᵐ = 1 and zcz = bρᵏ is an amalgam of two finite groups of orders 4m and 8 over a four-group. It is infinite and residually finite, so it has infinitely many finite quotients of this kind (hand remark, not in Lean).
 
-**What is left for (ab)⁴ = 1:** the groups in which (ab)² maps neither ⟨b, c⟩ nor ⟨a, c⟩ to itself (Theorem 9 can also be used with a and b exchanged), and |ac|, |bc| ≥ 3. If |ac| = 2 or |bc| = 2, two of the generators commute and a Hamilton cycle is classical (Rapaport-Strasser 1959). In the remaining groups an octagon meets four lines that do not fall into pairs, and we have no idea for a proof. Section 11 says what we tried.
+**What is left for (ab)⁴ = 1:** the groups in which (ab)² maps neither ⟨b, c⟩ nor ⟨a, c⟩ to itself (Theorem 9 can also be used with a and b exchanged), and |ac|, |bc| ≥ 3. If |ac| = 2 or |bc| = 2, two of the generators commute and a Hamilton cycle is classical (Rapaport-Strasser 1959). In the remaining groups an octagon meets four lines that do not fall into pairs. [PARALLEL.md](PARALLEL.md) settles some of them, those in which a power of bc of large order commutes with ab. For the others we have no idea for a proof. Section 11 says what we tried.
 
 ## 2. Proof of Theorem 1
 
