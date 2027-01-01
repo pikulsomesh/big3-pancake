@@ -26,3 +26,5 @@ import Straight.Path
 import Straight.Half
 import Straight.Even
 import Straight.Transitive
+import Straight.Flags
+import Straight.ProductThree
