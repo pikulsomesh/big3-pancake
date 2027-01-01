@@ -23,7 +23,7 @@ lemma pt_one {D : Subgroup G} (x : G) : ((x : G ⧸ D) = ((1 : G) : G ⧸ D)) �
 /-- The sides as a function to `ZMod 2`. -/
 lemma side_of (χ : G →* ℤˣ) : ∃ χ' : G → ZMod 2, ∀ y, χ y = -1 → ∀ x, χ' (x * y) = χ' x + 1 := by
   refine ⟨fun x => if χ x = 1 then 0 else 1, fun y hy x => ?_⟩
-  rw [map_mul, hy]
+  simp only [map_mul, hy]
   rcases Int.units_eq_one_or (χ x) with h | h <;> simp [h]
   decide
 
@@ -197,7 +197,9 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
   have W : (hexes3 I' (braid_quot braid)).Good
       (fun x : G ⧸ N => (x : (G ⧸ N) ⧸ Subgroup.closure {(a : G ⧸ N) * b * a, (c : G ⧸ N)}) =
         ((1 : G ⧸ N) : _)) fun _ => True :=
-    H.good (fun _ _ => trivial) (fun _ _ => trivial) _
+    ⟨fun x h => (H.pτ x).trans h, fun x h => (H.po x).trans h,
+      fun x h h' => H.pα x (h'.trans h.symm), fun x h h' => H.pβ x (h'.trans h.symm),
+      fun _ _ => trivial, fun _ _ => trivial⟩
   obtain ⟨st, h5, h6, h7⟩ := circle_odd I' (braid_quot braid) (gen_quot hgen) R' hord hq (χ := χ') xa xb xc
     (Or.inl h4) hv' (fun x => pt_one x) W
   -- the lift
@@ -212,8 +214,7 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
     · left; rw [e, h]
     · right; rw [e, h, mul_inv_cancel_left]
   have hζ : ∀ x : G, (fun x => (a * b * a * c) ^ (m * q) * x)^[2 ^ i] x = x := by
-    have h7 : ∀ (j : ℕ) (x : G), (fun x => (a * b * a * c) ^ (m * q) * x)^[j] x =
-        ((a * b * a * c) ^ (m * q)) ^ j * x := fun j x => by
+    have h7 : ∀ (w : G) (j : ℕ) (x : G), (fun x => w * x)^[j] x = w ^ j * x := fun w j x => by
       induction j with
       | zero => simp
       | succ j ih => rw [Function.iterate_succ_apply', ih, pow_succ', mul_assoc]

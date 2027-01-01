@@ -25,16 +25,6 @@ namespace Geo
 variable {a b c t s z : G} {m : ℕ} {D : Subgroup G} {χ : G → ZMod 2} (g : Geo a b c t s z m D χ)
 include g
 
-/-- Every integer is a multiple of `m` plus a small number. -/
-lemma split (k : ℤ) : ∃ i : ℕ, i < m ∧ ∃ u ∈ Subgroup.zpowers z, s ^ k = s ^ i * u := by
-  have hm : (0 : ℤ) < m := by exact_mod_cast g.m0
-  refine ⟨(k % m).toNat, ?_, z ^ (k / m), Subgroup.zpow_mem _ (Subgroup.mem_zpowers z) _, ?_⟩
-  · have := Int.emod_lt_of_pos k hm
-    have := Int.emod_nonneg k hm.ne'
-    omega
-  · rw [← g.hz, ← zpow_natCast s m, ← zpow_mul, ← zpow_natCast, ← zpow_add,
-      Int.toNat_of_nonneg (Int.emod_nonneg _ hm.ne'), Int.emod_add_mul_ediv]
-
 lemma exists_rg (h : RSe D a b s) : ∃ o y y' i₁ j, Rg a b t s m o y y' i₁ j := by
   -- the hexagon of `a d`
   have h1 : ∃ d ∈ D, Fre D a b (a * d) ∧ (IsR D b s (a * d * a) ∨ IsR D b s (a * d * b)) := by

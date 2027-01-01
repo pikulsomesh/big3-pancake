@@ -170,6 +170,16 @@ lemma fre_nat (j : ℤ) {i : ℕ} (h0 : 0 < i) (h1 : i < m) : Fre D a b (s ^ j *
     omega
   rwa [zpow_natCast] at this
 
+/-- Every integer is a multiple of `m` plus a small number. -/
+lemma split (k : ℤ) : ∃ i : ℕ, i < m ∧ ∃ u ∈ Subgroup.zpowers z, s ^ k = s ^ i * u := by
+  have hm : (0 : ℤ) < m := by exact_mod_cast g.m0
+  refine ⟨(k % m).toNat, ?_, z ^ (k / m), Subgroup.zpow_mem _ (Subgroup.mem_zpowers z) _, ?_⟩
+  · have := Int.emod_lt_of_pos k hm
+    have := Int.emod_nonneg k hm.ne'
+    omega
+  · rw [← g.hz, ← zpow_natCast s m, ← zpow_mul, ← zpow_natCast, ← zpow_add,
+      Int.toNat_of_nonneg (Int.emod_nonneg _ hm.ne'), Int.emod_add_mul_ediv]
+
 end Geo
 
 end Straight
