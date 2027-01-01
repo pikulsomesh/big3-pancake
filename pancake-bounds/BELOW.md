@@ -25,7 +25,7 @@ The proof was found and written by Claude. **No person has reviewed it**, and we
 - [`BELOW-COUNT.md`](BELOW-COUNT.md): layouts, the small lists, and why there are enough places (steps 1 to 6).
 - [`BELOW-PLAN.md`](BELOW-PLAN.md): the plan theorem, that is, why a layout can be carried out when some rows are chosen late.
 
-These two texts were written before the Lean proof. Two other Claude sessions read them and found no step that breaks. Lean arranges some steps differently, and where the texts and Lean differ, Lean counts.
+Both texts were written before the Lean proof, and each says at the top who checked it. Lean arranges some steps differently, and where the texts and Lean differ, Lean counts.
 
 ## Where it is in Lean
 | part | files | main theorem |
