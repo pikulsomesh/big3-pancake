@@ -12,7 +12,7 @@ In particular |bc| ≥ 4,292,470 |K| is enough. For |bc| even m′ ≥ 2.7 · 10
 
 | case | bound for m′ | where |
 |---|---|---|
-| K inside ⟨bc⟩, \|bc\| even | 4 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
+| K inside ⟨bc⟩, \|bc\| even | none | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K inside ⟨bc⟩, \|bc\| odd | 4,292,470 | Theorem 6 |
 | K contains a reflection r, (rb)² ∈ K₀ | 8 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K contains a reflection r, (rb)² ∉ K₀ | 2.7 · 10⁶ (10⁶ for m′ odd) | Theorem 10 |
