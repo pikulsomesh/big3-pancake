@@ -77,9 +77,9 @@ lemma cr_third (hn : 5 ≤ n) (A : Finset (G ⧸ D)) (h1 : 2 * n + 1 ≤ 3 * A.c
     omega
 
 include hd in
-/-- The conditions of the abstract theorem. -/
-lemma toSysD (hn : 5 ≤ n) (hv : 2 * n + 4 ≤ Nat.card (G ⧸ D)) :
-    SysD (tv (a := a) (b := b) (D := D)) ww n un := by
+/-- The system of triples, without the bound for large cuts. -/
+lemma toSysB (hn : 4 ≤ n) (hv : 2 * n + 4 ≤ Nat.card (G ⧸ D)) :
+    SysB (tv (a := a) (b := b) (D := D)) ww n un := by
   have hu : 0 < un := by
     have h1 := deg_un H hd
     have : 0 < Nat.card D := Nat.card_pos
@@ -87,7 +87,7 @@ lemma toSysD (hn : 5 ≤ n) (hv : 2 * n + 4 ≤ Nat.card (G ⧸ D)) :
   have hmem : ∀ (A : VV a b D) (t : TT a b D), A ∈ tv t ↔ ∃ p ∈ tri a b D t.1, p ∈ A.1 :=
     fun A t => by simp [tv]
   have h2 := sum_two H hK hd
-  refine ⟨⟨tv_card H hK, hu, hn, fun A => (V_cases H hK A).imp (·.1) (·.1), ?_, ?_, ?_⟩, ?_, ?_, fun A h1 h2 => ?_⟩
+  refine ⟨⟨tv_card H hK, hu, hn, fun A => (V_cases H hK A).imp (·.1) (·.1), ?_, ?_, ?_⟩, ?_, ?_⟩
   · -- degrees
     intro A
     simp only [hmem]
@@ -153,10 +153,16 @@ lemma toSysD (hn : 5 ≤ n) (hv : 2 * n + 4 ≤ Nat.card (G ⧸ D)) :
     rw [h7, card_univ] at h6
     rw [ow]
     omega
-  · have h3 := cr_third H hd hn _ ((card_union_V H hK A).symm ▸ h1)
-      (h2.trans (Nat.mul_le_mul_left 3 (compl_V' H hK A)))
-    have h4 := cut_V' H hK hd A
-    omega
+
+include hd in
+/-- The conditions of the abstract theorem. -/
+lemma toSysD (hn : 5 ≤ n) (hv : 2 * n + 4 ≤ Nat.card (G ⧸ D)) :
+    SysD (tv (a := a) (b := b) (D := D)) ww n un := by
+  refine ⟨toSysB H hK hd (by omega) hv, hn, fun A h1 h2 => ?_⟩
+  have h3 := cr_third H hd hn _ ((card_union_V H hK A).symm ▸ h1)
+    (h2.trans (Nat.mul_le_mul_left 3 (compl_V' H hK A)))
+  have h4 := cut_V' H hK hd A
+  omega
 
 include hd in
 /-- The tree on a double cover of the vertices. -/
