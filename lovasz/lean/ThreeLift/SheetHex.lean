@@ -1,5 +1,6 @@
 import ThreeLift.SheetBag
 import ThreeLift.Five
+import ThreeLift.Short
 
 /-! The hexagons that are switched, for the pattern with one copy of the curve: lifts of those in the quotient
 (`THREE_ORDERS.md`, section 7). -/
@@ -111,6 +112,16 @@ theorem Sheet.reserve_hex {L : ℕ} (hL : ColCommon (π a) D' L) (hm : 4 * L < o
       ∀ q : Q ⧸ D', q = (π t * π a : Q) ∨ q = (π t * π b * π a : Q) → ¬ OnC (π a) (π b) (π c) D' g i neg q ∧
         (∀ q', ¬ Bd (π a) (π b) (π c) D' g i q q') ∧ ∀ k, ¬ Nb (π a) D' (g k : Q ⧸ D') q :=
   T.reserve_hex_sharp E R hn J hJ hL (by omega) hp h
+
+/-- **The hexagon in reserve, short turn.** -/
+theorem Sheet.reserve_hex_short (hi : ∀ k, i k + 1 = n) (hm : 8 * n < orderOf (π c * π b) + 2) {p : Q ⧸ D'}
+    (hp : ¬ OnC (π a) (π b) (π c) D' g i neg p) (x : Q ⧸ D') :
+    ∃ t : M, (Y₁).Fr t ∧ (π t : Q ⧸ D') = p ∧
+      ∀ q : Q ⧸ D', q = (π t * π a : Q) ∨ q = (π t * π b * π a : Q) → ¬ OnC (π a) (π b) (π c) D' g i neg q ∧
+        (∀ q', ¬ Bd (π a) (π b) (π c) D' g i q q') ∧ q ≠ p ∧ q ≠ x := by
+  obtain ⟨t, h1, h2⟩ := ThreeRefl.reserve_hex_short T.H' T.xa' T.xb' T.xc' E R hn (invs_aba T.H' T.I') (braid_aba T.H') hi hm hp x
+  obtain ⟨t, rfl⟩ := T.surj t
+  exact ⟨t, T.free_lift E R hn J hJ _ _ h1, h2⟩
 
 /-- **The hexagon in reserve for `|bc| = 5`**, at the third point of the first hexagon. -/
 theorem Sheet.reserve_five (h5 : orderOf (π c * π b) = 5) (hn2 : n = 2) (hL : ColCommon (π a) D' 2) :

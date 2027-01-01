@@ -1,5 +1,4 @@
-import ThreeSmall.Tree
-import ThreeLift.Final
+import ThreeSmall.Lift
 
 /-! A reflection and any number of rotations in `⟨aba, c⟩ ∩ a⟨aba, c⟩a`, and `|abac|/|K₀|` odd and small
 (`THIRD_ODD.md`). -/
@@ -40,115 +39,20 @@ theorem overlap_of_trees {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b
       Nat.card D' = 2 * orderOf (c' * b') → ColCommon a' D' L → Even (Nat.card (Q ⧸ D')) →
       ((orderOf (c' * b') : ℤ) ∣ n - k ∨ (orderOf (c' * b') : ℤ) ∣ n + k) → HasTree a' b' c' D' χ' n) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
-  have braid := PathTheorem.braid_of_pow I h3
-  by_cases hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite
-  swap
-  · exact PathTheorem.hamilton_cycle_of_not_bipartite a b c ha hb hc hab hac hbc hgen h3 hbip
   by_cases hv : Even (Nat.card (G ⧸ Subgroup.closure {a * b * a, c}))
   swap
   · exact hamilton_cycle_of_odd_index a b c ha hb hc hab hac hbc hgen h3 (Nat.not_even_iff_odd.1 hv)
-  obtain ⟨χ, xa, xb, xc⟩ := exists_parity I hgen hbip
-  have xt : χ (a * b * a) = -1 := by rw [map_mul, map_mul, xa, xb]; decide
-  have ata' : a * (a * b * a) * a = b := by
-    rw [show a * (a * b * a) * a = a * a * b * (a * a) by simp only [mul_assoc], I.a2, one_mul, mul_one]
-  have haD : a ∉ Subgroup.closure {a * b * a, c} := by
-    intro h
-    have h0 : b ∈ Subgroup.closure {a * b * a, c} := by
-      have := Subgroup.mul_mem _ (Subgroup.mul_mem _ h
-        (Subgroup.subset_closure (by simp) : a * b * a ∈ Subgroup.closure {a * b * a, c})) h
-      rwa [ata'] at this
-    have h1 : Subgroup.closure {a * b * a, c} = ⊤ := by
-      rw [eq_top_iff, ← hgen, Subgroup.closure_le]
-      rintro x (rfl | rfl | rfl)
-      exacts [h, h0, Subgroup.subset_closure (by simp)]
-    have h2 : Nat.card (G ⧸ Subgroup.closure {a * b * a, c}) = 1 := by
-      rw [h1]; exact Subgroup.index_top
-    rw [h2] at hv
-    exact absurd hv (by decide)
-  obtain ⟨t, ht⟩ : ∃ t, t = a * b * a := ⟨_, rfl⟩
-  rw [← ht] at xt hr hrot har hK ho hk hL h4 hT hv haD
-  have t1 : t ≠ 1 := fun h => by rw [h, map_one] at xt; exact absurd xt (by decide)
-  have tc1 : t * c ≠ 1 := fun h => by
-    -- then `D` has two elements, and `b = ata` is one of them
-    have t2 : t * t = 1 := by rw [ht, show a * b * a * (a * b * a) = a * b * (a * a) * (b * a) by simp only [mul_assoc],
-      I.a2, mul_one, show a * b * (b * a) = a * (b * b) * a by simp only [mul_assoc], I.b2, mul_one, I.a2]
-    have h2 : c = t := mul_left_cancel (h.trans t2.symm)
-    have hr' : r = c := by
-      obtain ⟨z, h5 | h5⟩ := (HardCase.mem_dihedral t2 I.c2).1 hr
-      · exact absurd (h5 ▸ Subgroup.zpow_mem _ (Subgroup.mem_zpowers _) z) hrot
-      · rw [h5, h, one_zpow, one_mul]
-    rw [hr', h2, ht, ata'] at har
-    rw [ht] at t2
-    obtain ⟨z, h5 | h5⟩ := (HardCase.mem_dihedral t2 t2).1 har <;> rw [t2, one_zpow] at h5
-    · rw [h5, orderOf_one] at hb; exact absurd hb (by decide)
-    · rw [one_mul] at h5
-      -- `b = aba` gives `(ab)² = 1`, so `ab = 1`
-      have h6 : a * b * (a * b) = 1 := by
-        calc a * b * (a * b) = a * b * a * b := by simp only [mul_assoc]
-          _ = 1 := by rw [← h5, I.b2]
-      have h7 : (a * b) ^ 3 = a * b := by rw [pow_succ, pow_two, h6, one_mul]
-      rw [h3] at h7
-      exact hab (mul_right_cancel (h7.symm.trans I.b2.symm))
-  have tc : t ≠ c := fun h => tc1 (by rw [h, I.c2])
-  obtain ⟨It, Jt, It', Jt', ata, btb, hat, hta, H, H'⟩ := third ht I braid hgen haD t1 tc
-  have t2 := It.b2
-  have tD : t ∈ Subgroup.closure {t, c} := Subgroup.subset_closure (by simp)
-  have h2 : (r * t) ^ 2 ∉ K₀ := sq_notMem_of_odd t2 I.c2 ata H'.a_notMem hr hrot har I.a2 hK ho
-  obtain ⟨Q, _, _, π, χ', n, hker, htcK, S, E, hord, hD, hcard⟩ := exists_quot H It xa xt xc hr hrot har hK h2
-  rw [hord] at h4 hT hL ho
-  rw [← hcard] at hv
-  have hK1 : ∀ x : G, π x = 1 ↔ x ∈ K₀ := fun x => by rw [← MonoidHom.mem_ker, hker]
-  rw [← hker] at htcK
-  have hLq : ColCommon (π a) ((Subgroup.closure {t, c}).map π) L := by
+  have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
+  have h2 : (r * (a * b * a)) ^ 2 ∉ K₀ := sq_notMem_of_odd (aba_sq I.a2 I.b2) I.c2
+    (by rw [show a * (a * b * a) * a = a * a * b * (a * a) by simp only [mul_assoc], I.a2, one_mul, mul_one])
+    (b_notMem (PathTheorem.braid_of_pow I h3) I.b2 hgen hv) hr hrot har I.a2 hK ho
+  refine cycle_of_trees ha hb hc hab hac hbc hgen h3 hr hrot har hK h2 hk ?_
+  intro Q _ _ a' b' c' D' χ' r' n H I xa xb xc E hm h2n hD hv' hkn hcol _
+  have hL' : ColCommon a' D' L := by
     rcases hL with hL | hL
-    · exact ReflDense.col_quot S.surj (S.ker.trans (ReflEvenCore.zpowers_le H It xa xt xc)) hL
-    · exact ReflLift.col_mono (ReflLift.col_odd S.H' S.xa' S.xb' S.xc' E ho) hL
-  -- the turn is `k` modulo `m`
-  have hnk : (orderOf (π c * π t) : ℤ) ∣ n - k := by
-    have e1 : π r * ((π c * π t) ^ k * π t) = 1 := by
-      have := (hK1 _).2 hk
-      simpa only [map_mul, map_zpow] using this
-    have e2 : (π c * π t) ^ k * π t * ((π c * π t) ^ k * π t) = 1 := by
-      have h5 : π t * (π c * π t) ^ k * π t = ((π c * π t) ^ k)⁻¹ := by
-        have h6 : π t * (π c * π t) * (π t)⁻¹ = (π c * π t)⁻¹ := by
-          rw [mul_inv_rev, inv_eq_of_mul_eq_one_left S.H'.b2, inv_eq_of_mul_eq_one_left S.H'.c2, ← mul_assoc, mul_assoc _ (π t),
-            S.H'.b2, mul_one]
-        have h7 : ∀ j : ℤ, π t * (π c * π t) ^ j * (π t)⁻¹ = ((π c * π t) ^ j)⁻¹ := fun j => by
-          rw [← conj_zpow, h6, inv_zpow]
-        have h8 := h7 k
-        rwa [inv_eq_of_mul_eq_one_left S.H'.b2] at h8
-      calc (π c * π t) ^ k * π t * ((π c * π t) ^ k * π t) = (π c * π t) ^ k * (π t * (π c * π t) ^ k * π t) := by
-            simp only [mul_assoc]
-        _ = 1 := by rw [h5, mul_inv_cancel]
-    have e3 : π r = (π c * π t) ^ k * π t := mul_right_cancel (e1.trans e2.symm)
-    have e4 : (π c * π t) ^ (n : ℤ) = (π c * π t) ^ k := by
-      rw [zpow_natCast]; exact mul_right_cancel (E.eq.symm.trans e3)
-    rw [orderOf_dvd_iff_zpow_eq_one, zpow_sub, e4, mul_inv_cancel]
-  rcases Nat.lt_or_ge (2 * n) (orderOf (π c * π t)) with h | h
-  · obtain ⟨p, hp⟩ := by
-      have := cycle_up_of_tree S E hLq (h4 n E.n0 h) hv
-        (hT Q (π a) (π t) (π c) _ χ' (π r) n S.H' S.I' S.xa' S.xb' S.xc' E rfl h hD hLq hv (Or.inl hnk)) 1
-      rw [ata] at this; exact this
-    exact ⟨1, p, by convert hp⟩
-  · have S' : Down b t c (Subgroup.closure {t, c}) χ π ((Subgroup.closure {t, c}).map π) χ' :=
-      down_of H' Jt xb xt xc S.surj S.ker htcK S.χπ
-    have tD' : π t ∈ (Subgroup.closure {t, c}).map π := Subgroup.mem_map_of_mem π tD
-    have hat' : π a * π t = π t * π b := by rw [← map_mul, hat, map_mul]
-    have hta' : π t * π a = π b * π t := by rw [← map_mul, hta, map_mul]
-    have E' := fl_swap S.H'.b2 S.H'.c2 tD' S.xb' hat' hta' E
-    have h5 := E.n2
-    have h6 := E.nm
-    have hL' : ColCommon (π b) ((Subgroup.closure {t, c}).map π) L :=
-      col_swap tD' S.H'.b2 (by rw [hta', mul_assoc, S.H'.b2, mul_one]) hLq
-    obtain ⟨p, hp⟩ := by
-      have := cycle_up_of_tree S' E' hL' (h4 _ E'.n0 (by omega)) hv
-        (hT Q (π b) (π t) (π c) _ χ' _ _ S'.H' S'.I' S'.xa' S'.xb' S'.xc' E' rfl (by omega) hD hL' hv (Or.inr (by
-          obtain ⟨j, hj⟩ := hnk
-          refine ⟨1 - j, ?_⟩
-          rw [Nat.cast_sub h6.le, mul_sub, mul_one, ← hj]; ring))) 1
-      rw [btb, Set.insert_comm] at this; exact this
-    exact ⟨1, p, by convert hp⟩
+    · exact hcol L hL
+    · exact ReflLift.col_mono (ReflLift.col_odd H xa xb xc E (by rwa [hm])) (by rwa [hm])
+  exact ⟨L, hL', by rw [hm]; exact h4 n E.n0 (by rwa [← hm]), hT Q a' b' c' D' χ' r' n H I xa xb xc E hm h2n hD hL' hv' hkn⟩
 
 /-- The theorem if every turn that can occur is prime to `m`. -/
 private theorem third_of_turn {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G}
@@ -176,7 +80,7 @@ private theorem third_of_turn {G : Type u} [Group G] [Fintype G] [DecidableEq G]
       rcases Nat.lt_or_ge j 3 with h | h
       · have : n = 1 ∨ j = 2 ∧ n = 2 := by omega
         rcases this with rfl | ⟨rfl, rfl⟩
-        exacts [Or.inr (Or.inl rfl), Or.inr (Or.inr ⟨rfl, rfl, rfl⟩)]
+        exacts [Or.inr (Or.inl rfl), Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))]
       · exact Or.inl (by omega)
     intro Q _ _ a' b' c' D' χ' r' n H I xa xb xc E hm h2n hD hL hv hkn
     rw [hm] at hkn
@@ -241,10 +145,6 @@ lemma exists_turn {G : Type u} [Group G] {t c r : G} (t2 : t * t = 1) (c2 : c * 
       calc (t * c) ^ z * c * ((t * c) ^ z * c) = (t * c) ^ z * (c * (t * c) ^ z * c) := by simp only [mul_assoc]
         _ = 1 := by rw [h4, mul_inv_cancel]
     rw [h2, ← h1, h3]; exact K₀.one_mem
-
-lemma aba_sq {G : Type u} [Group G] {a b : G} (a2 : a * a = 1) (b2 : b * b = 1) : a * b * a * (a * b * a) = 1 := by
-  calc a * b * a * (a * b * a) = a * b * (a * a) * b * a := by simp only [mul_assoc]
-    _ = 1 := by rw [a2, mul_one, mul_assoc a b b, b2, mul_one, a2]
 
 /-- **`m` is a prime.** No condition on the turn is left. -/
 theorem hamilton_cycle_of_third_prime {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G}
