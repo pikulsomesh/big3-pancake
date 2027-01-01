@@ -49,8 +49,9 @@ lemma free_of_noShort (I : TheoremD.Invs a b c) (braid : a * b * a = b * a * b) 
         rw [show a * (a * x * a) * a = a * a * x * (a * a) by simp only [mul_assoc], I.a2, one_mul, mul_one]
       rw [h3, h2, mul_one, I.a2]
     · have h2 : a * x * a = b := by rw [← inv_inv (a * x * a), h, inv_eq_of_mul_eq_one_left I.b2]
-      rw [← h2, show a * (a * x * a) * a = a * a * x * (a * a) by simp only [mul_assoc], I.a2, one_mul, mul_one]
-      exact hx
+      have h4 : a * b * a = x := by
+        rw [← h2, show a * (a * x * a) * a = a * a * x * (a * a) by simp only [mul_assoc], I.a2, one_mul, mul_one]
+      rw [h4]; exact hx
 end
 
 /-- one side -/

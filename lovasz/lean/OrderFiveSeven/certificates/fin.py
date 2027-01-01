@@ -10,7 +10,14 @@ cyc = lambda n: W(digits(n))
 num = lambda w: '[' + ', '.join(str('abc'.index(x)) for x in w) + ']'
 code = lambda w: sum(('abc'.index(x) + 1) << (2 * i) for i, x in enumerate(w))
 LIMS = (3000, 30000, 300000)
-MORE = {}
+# a word that is a power of abac and a relation: the relations itemR of Impossible.lean
+MORE = {
+    'I14': ['cabcbcbabcbcacabcbcbabcbca', 'abaabcbcbabcbcaabaabcbcbabcbca', 'abcbcbabcbcaabacacbcbabcbcbacaba', 'abcabcbcbcbcbcabcbcabcbcbcbcbcbc'],
+    'I38': ['cabcbcbcacbcbcacabcbcbcacbcbca', 'abaabcbcbcacbcbcaabaabcbcbcacbcbca', 'abcbcbcacbcbcaabacacbcbcacbcbcbacaba', 'abcbcbabcbcbcbabcbcbabcbcbcb'],
+    'I41': ['cabcbcbcacbcbcacabcbcbcacbcbca', 'abaabcbcbcacbcbcaabaabcbcbcacbcbca', 'abcbcbcacbcbcaabacacbcbcacbcbcbacaba', 'abcbcbcbabcbcbcbcbabcbcbcbabcbcbcbcb'],
+    'I45': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcabcabcabc'],
+    'I47': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcbcabcbcbcbcbcabcbcabcbcbcbcbc'],
+    'I50': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcbcbcbcbabcbcbcbcbabcbcbcbcb']}
 def tab(R):
     D = subprocess.run([BIN + '/table', '7', '7', 'b,c'] + R, capture_output=True, text=True).stdout.split('\n')
     return D
@@ -31,7 +38,7 @@ def fin(name, R, out):
     T = [t[3 * i:3 * i + 3] for i in range(N)]
     f = lambda w, x=0: x if not w else f(w[1:], T[x]['abc'.index(w[0])])
     tf = f'/tmp/fin_{name}.txt'; open(tf, 'w').write(f'{N}\n' + ' '.join(map(str, t)))
-    xs = subprocess.run([BIN + '/loops', tf, '4', '44', '1'], capture_output=True, text=True).stdout.split()[0]
+    xs = subprocess.run([BIN + '/loops', tf, '4' if N % 2 == 0 else '5', '45', '1'], capture_output=True, text=True).stdout.split()[0]
     for seed in range(1, 50):
         F = subprocess.run([BIN + '/forest', tf, xs.translate(str.maketrans('bc', '12')), str(seed)], capture_output=True, text=True)
         if F.returncode == 0: break
