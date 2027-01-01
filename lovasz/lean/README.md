@@ -967,7 +967,20 @@ The checks listed at the top were run for these files too.
 | `StraightRot/CaseOne.lean`, `EvalOne.lean` | a ring, and why only zero is left | 5 |
 | `StraightRot/Lift.lean` | one circle over an overlap of odd order | 6 |
 | `StraightRot/Two.lean` | \|abac\| = 2k and \|abac\| = k | 7 |
-| `StraightRot/Main.lean` | Theorem 2 | 6, 7 |
+| `StraightRot/Main.lean` | Theorem 2, and the case \|abac\| = 3k without a ring | 6, 7 |
+
+`StraightThree/` proves the theorem of [`../STRAIGHT_THREE.md`](../STRAIGHT_THREE.md), which has no condition on |abac|: if D ∩ aDa consists of powers of abac, there is a Hamilton cycle (`Straight.hamilton_cycle_of_rotations`). Nothing is assumed. It was compiled and checked in the same way.
+
+| File | Content | Section |
+|---|---|---|
+| `StraightThree/Groups.lean` | the free hexagons as triples, for three hexagons at every point | 1 |
+| `StraightThree/Count.lean`, `Pay.lean`, `Block.lean`, `Parts.lean` | the count: what parts pay and blocks get | 2 |
+| `StraightThree/Merge.lean`, `Normal.lean` | joining two parts, Proposition 1, Lemmas 3 and 4 | 3 |
+| `StraightThree/Cycle.lean`, `Group.lean` | one circle without overlap and without rings | 4 |
+| `StraightThree/Rainbow.lean`, `Pick.lean`, `Fifteen.lean` | three separate hexagons, or an odd number of points | 5 |
+| `StraightThree/Ring.lean` | the twelve relations of a ring | 6 |
+| `StraightThree/Abelian.lean`, `Family.lean` | the groups with these relations | 7, 8 |
+| `StraightThree/Main.lean` | the theorem | 1, 8 |
 
 ## Joining points in any way
 

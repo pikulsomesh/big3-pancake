@@ -16,16 +16,13 @@ K₀ is the group of the powers of bc in K, m′ = |bc|/|K₀|, and d = 2|bc|/|K
 
 ## 1. In short
 
-**If none of the three groups overlaps (K = K′ = K″ = 1), nothing is open** ([SHORT_ABAC.md](short_abac/SHORT_ABAC.md)).
+**If K″ contains only powers of abac, nothing is open** ([STRAIGHT_THREE.md](STRAIGHT_THREE.md)). This includes K″ = 1. There is no condition on K and K′.
 
-**What is open needs an overlap.** Suppose X has no Hamilton cycle. Then one of these holds:
-
-- K″ contains a reflection, that is an element that is not a power of abac, or
-- |abac| = 3|K″|, K″ contains only powers of abac, and if K″ = 1, then K ≠ 1 or K′ ≠ 1.
+**So in every open case K″ contains a reflection**, that is an element that is not a power of abac. Everything below is about these groups.
 
 ## 2. What else holds in an open case
 
-Suppose X has no Hamilton cycle. Then all of the following hold.
+Suppose X has no Hamilton cycle. Then K″ contains a reflection, and all of the following hold.
 
 1. X is bipartite ([NONBIPARTITE.md](NONBIPARTITE.md)), and each of D, D′, D″ has even index in G ([PROOF.md](PROOF.md), [THREE_ORDERS.md](THREE_ORDERS.md), Theorem 5).
 2. |ac| ≥ 5 and |bc| ≥ 5 ([ORDER3_ALL.md](ORDER3_ALL.md), [ORDER4.md](ORDER4.md), [GIRTH_OTHER.md](GIRTH_OTHER.md)), and |abac| ≥ 3 ([HARD_CASE.md](HARD_CASE.md), Theorem D).
@@ -47,20 +44,18 @@ Suppose X has no Hamilton cycle. Then all of the following hold.
 
 If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}, {5, 7} or {7, 7} ([order5](order5/ORDER5.md), [order57](order57/ORDER57.md), [order77](order77/ORDER77.md)). For {5, 9} there is a written proof with one exception ([order59](order59/ORDER59.md)).
 
-**K″.** This is where most of the open groups are.
+**K″.**
 
 | K″ | what is left |
 |---|---|
-| K″ = 1 | \|abac\| = 3, K ≠ 1 or K′ ≠ 1, and d < 12 if \|ac\| is odd ([SHORT_ABAC.md](short_abac/SHORT_ABAC.md), Theorem 1) |
-| K″ ≠ 1, only powers of abac | \|abac\| = 3\|K″\| ([STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md), Theorem 2) |
+| only powers of abac, or K″ = 1 | nothing ([STRAIGHT_THREE.md](STRAIGHT_THREE.md), [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md), [SHORT_ABAC.md](short_abac/SHORT_ABAC.md)) |
 | {1, r} with a reflection r, \|abac\| odd | \|abac\| < 18,126 (THREE_ORDERS.md, Theorem 6) |
 | other K″ with a reflection | open |
 
-If K″ ≠ 1, sections 2 and 3 still apply, so there is no open group in which |bc|/|K₀| or |ac|/|K′₀| is large.
+Section 2 and the first table still apply, so there is no open group in which |bc|/|K₀| or |ac|/|K′₀| is large.
 
 ## 4. Where to look next
 
-- |abac| = 3|K″|, K″ a group of powers of abac. Then K″ is normal in G, and abac has order 3 in G/K″. STRAIGHT_OVERLAP.md lifts a cycle of G/K″ if it comes from one circle with one point left out. For |abac| = 3 this circle is missing.
 - Overlaps K″ with a reflection and small |abac|.
 - Skew K with m′ even and a power of bc that commutes, modulo K₀, with its conjugate by a.
 
