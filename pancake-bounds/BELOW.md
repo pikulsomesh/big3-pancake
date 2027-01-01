@@ -21,6 +21,12 @@ The proof was found and written by Claude. **No person has reviewed it**, and we
 5. Places that are far enough from each other do not disturb each other, so a fixed share of them is used at the same time.
 6. If many letters already lie next to a neighbour, these pairs are glued, and the older bound for glued pairs is below 4n/3 by itself.
 
+## The proof in words
+- [`BELOW-COUNT.md`](BELOW-COUNT.md): layouts, the small lists, and why there are enough places (steps 1 to 6).
+- [`BELOW-PLAN.md`](BELOW-PLAN.md): the plan theorem, that is, why a layout can be carried out when some rows are chosen late.
+
+These two texts were written before the Lean proof. Two other Claude sessions read them and found no step that breaks. Lean arranges some steps differently, and where the texts and Lean differ, Lean counts.
+
 ## Where it is in Lean
 | part | files | main theorem |
 |---|---|---|
