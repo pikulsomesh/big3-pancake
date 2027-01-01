@@ -36,7 +36,7 @@ theorem np_s2tt (a e : ℤ) : NewPair .s2tt .s2ttc [⟨0, 5, a, e⟩] 5 3 [(2, 0
 section
 variable {n H top : ℤ} {p : Equiv.Perm ℤ} {φ : ℤ → ZMod 3} {m : ℤ}
 
-theorem Ball.up {x y : ℤ} {k : ℕ} (hb : Ball p k x y) : Ball p (k + 1) x (p y) := hb.step (.inr (.inr (.inl rfl)))
+theorem Ball.pup {x y : ℤ} {k : ℕ} (hb : Ball p k x y) : Ball p (k + 1) x (p y) := hb.step (.inr (.inr (.inl rfl)))
 theorem Ball.down {x y z : ℤ} {k : ℕ} (hb : Ball p k x y) (h : p z = y) : Ball p (k + 1) x z := hb.step (.inr (.inr (.inr h)))
 theorem Ball.addd {x y d : ℤ} {k : ℕ} (hd : d = 1 ∨ d = -1) (hb : Ball p k x y) : Ball p (k + 1) x (y + d) := by
   rcases hd with rfl | rfl; exacts [hb.add1, hb.sub1]
@@ -55,7 +55,7 @@ theorem Clean.ne (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) (hC : Clean n H
 /-- **Rule S0** -/
 theorem rule_s0 (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) (hC : Clean n H p top 50 m) (hcr : ¬ Cr p m) (hk : ¬ Kp H φ m (p m)) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 := b0.up
+  have b1 := b0.pup
   obtain ⟨n0, n1, n2⟩ := hC.ne hfix b0 (by omega)
   obtain ⟨δ, hN⟩ := new_rn hH hC (b1.mono (by omega)) hk n0 n2 n1
   have hM := pic_rm (φ := φ) hH hC
@@ -73,7 +73,7 @@ theorem rk_of (hH : 0 < H) (hC : Clean n H p top 50 m) {q d : ℤ} {k : ℕ} (hk
 theorem rule_s1 (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q d : ℤ} (hC : Clean n H p top 50 m) (hcr : ¬ Cr p m) (hq : p m = q) (hk : Kp H φ m q)
     (hq1 : q ≠ m - 2) (hq2 : q ≠ m + 2) (hd : Dir H m q d) (hs : ¬ Kp H φ m (p (q + d))) (hs1 : p (q + d) ≠ m - 1) (hs2 : p (q + d) ≠ m + 1) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 1 m q := hq ▸ b0.up
+  have b1 : Ball p 1 m q := hq ▸ b0.pup
   have hK := rk_of hH hC (by omega) b1 hk hq1 hq2 hd
   have b2 := b1.addd hK.dir
   have b3 := b1.add2 hK.dir
@@ -89,11 +89,11 @@ theorem rule_s1 (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q 
   · obtain ⟨dir, h⟩ := Ins.list SC.s1m_good (by decide) (by decide) (by decide) [⟨0, 3, m - 1, 1⟩, ⟨3, 3, q, d⟩] [m - 1, m, m + 1, q, q + d, q + 2 * d] rfl rfl
       fl![by lst, by lst] hdis (fun b hb => hB b hb _) (by simp) (by simp) fl![hq, hsm] ball [] fl![] (by decide)
     exact ⟨_, _, _, h⟩
-  · obtain ⟨δ, hN⟩ := new_rn hH hC (b2.up.mono (by omega)) hs hsm hs1 hs2
+  · obtain ⟨δ, hN⟩ := new_rn hH hC (b2.pup.mono (by omega)) hs hsm hs1 hs2
     have hne : p (q + d) ≠ q + 2 * d := by rcases hK.dir with rfl | rfl <;> omega
     rcases Ins.new (np_s1 (m - 1) 1 q d) [m - 1, m, m + 1, q, q + d, q + 2 * d] rfl fl![by lst, by lst] hdis hB hN
       fl![dis_MN mid3 hM.l2 hM.u2 hN, dis_KN hK hN n0 hne]
-      (by simp) (by simp) fl![hq] rfl ball (b2.up.mono (by omega)) (fun _ _ => fl![]) with ⟨dir, h⟩ | ⟨dir, h⟩
+      (by simp) (by simp) fl![hq] rfl ball (b2.pup.mono (by omega)) (fun _ _ => fl![]) with ⟨dir, h⟩ | ⟨dir, h⟩
     · exact ⟨_, _, _, h⟩
     · exact ⟨_, _, _, h⟩
 
@@ -115,9 +115,9 @@ theorem rule_s1t (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {e
   · obtain ⟨dir, h⟩ := Ins.list SC.s1tz_good (by decide) (by decide) (by decide) [⟨0, 4, m - 2 * e, e⟩] [m - 2 * e, m - e, m, m + e] rfl rfl
       fl![by lst] (List.pairwise_singleton _ _) fl![hM.blk4 he] (by simp) (by simpa using right4 (m := m) he (L := [])) fl![hq, hsz] (ball4 he) [] fl![] (by decide)
     exact ⟨_, _, _, h⟩
-  · obtain ⟨δ, hN⟩ := new_rn hH hC ((b0.subd he).up.mono (by omega)) hs (by omega) (by omega) (by omega)
+  · obtain ⟨δ, hN⟩ := new_rn hH hC ((b0.subd he).pup.mono (by omega)) hs (by omega) (by omega) (by omega)
     rcases Ins.new (np_s1t (m - 2 * e) e) [m - 2 * e, m - e, m, m + e] rfl fl![by lst] (List.pairwise_singleton _ _) fl![fun _ => hM.blk4 he] hN
-      fl![dis_MN mid4 hM.l2 hM.u2 hN] (by simp) (by simpa using right4 (m := m) he (L := [])) fl![hq] rfl (ball4 he) ((b0.subd he).up.mono (by omega)) (fun _ _ => fl![])
+      fl![dis_MN mid4 hM.l2 hM.u2 hN] (by simp) (by simpa using right4 (m := m) he (L := [])) fl![hq] rfl (ball4 he) ((b0.subd he).pup.mono (by omega)) (fun _ _ => fl![])
       with ⟨dir, h⟩ | ⟨dir, h⟩
     · exact ⟨_, _, _, h⟩
     · exact ⟨_, _, _, h⟩
@@ -136,11 +136,11 @@ theorem rule_s2 (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q�
     (h21 : q₂ ≠ m - 2) (h22 : q₂ ≠ m + 2) (hd₂ : Dir H m q₂ d₂) (hs : ¬ Kp H φ m (p (q₂ + d₂))) (hs1 : p (q₂ + d₂) ≠ m - 1) (hs2 : p (q₂ + d₂) ≠ m + 1)
     (hs3 : p (q₂ + d₂) ≠ q₁ + d₁) (hs4 : p (q₂ + d₂) ≠ q₁ + 2 * d₁) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 1 m q₁ := hq ▸ b0.up
+  have b1 : Ball p 1 m q₁ := hq ▸ b0.pup
   have hK₁ := rk_of hH hC (by omega) b1 hk₁ h11 h12 hd₁
   have b2 := b1.addd hK₁.dir
   have b3 := b1.add2 hK₁.dir
-  have b4 : Ball p 3 m q₂ := hr ▸ b2.up
+  have b4 : Ball p 3 m q₂ := hr ▸ b2.pup
   have hK₂ := rk_of hH hC (by omega) b4 hk₂ h21 h22 hd₂
   have b5 := b4.addd hK₂.dir
   have b6 := b4.add2 hK₂.dir
@@ -164,11 +164,11 @@ theorem rule_s2 (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q�
       [m - 1, m, m + 1, q₁, q₁ + d₁, q₁ + 2 * d₁, q₂, q₂ + d₂, q₂ + 2 * d₂] rfl rfl
       fl![by lst, by lst, by lst] hdis (fun b hb => hB b hb _) (by simp) (by simp) fl![hq, hr, hsm] ball [] fl![] (by decide)
     exact ⟨_, _, _, h⟩
-  · obtain ⟨δ, hN⟩ := new_rn hH hC (b5.up.mono (by omega)) hs hsm hs1 hs2
+  · obtain ⟨δ, hN⟩ := new_rn hH hC (b5.pup.mono (by omega)) hs hsm hs1 hs2
     have hne : p (q₂ + d₂) ≠ q₂ + 2 * d₂ := by rcases hK₂.dir with rfl | rfl <;> omega
     rcases Ins.new (np_s2 (m - 1) 1 q₁ d₁ q₂ d₂) [m - 1, m, m + 1, q₁, q₁ + d₁, q₁ + 2 * d₁, q₂, q₂ + d₂, q₂ + 2 * d₂] rfl fl![by lst, by lst, by lst] hdis hB hN
       fl![dis_MN mid3 hM.l2 hM.u2 hN, dis_KN hK₁ hN hs3 hs4, dis_KN hK₂ hN n0 hne]
-      (by simp) (by simp) fl![hq, hr] rfl ball (b5.up.mono (by omega)) (fun _ _ => fl![]) with ⟨dir, h⟩ | ⟨dir, h⟩
+      (by simp) (by simp) fl![hq, hr] rfl ball (b5.pup.mono (by omega)) (fun _ _ => fl![]) with ⟨dir, h⟩ | ⟨dir, h⟩
     · exact ⟨_, _, _, h⟩
     · exact ⟨_, _, _, h⟩
 
@@ -177,7 +177,7 @@ theorem rule_s2t (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q
     (hk₁ : Kp H φ m q₁) (h11 : q₁ ≠ m - 2) (h12 : q₁ ≠ m + 2) (hd₁ : Dir H m q₁ d₁) (he : e = 1 ∨ e = -1) (hr : p (q₁ + d₁) = m - 2 * e)
     (hs : ¬ Kp H φ m (p (m - e))) (hs2 : p (m - e) ≠ m + e) (hs3 : p (m - e) ≠ q₁ + d₁) (hs4 : p (m - e) ≠ q₁ + 2 * d₁) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 1 m q₁ := hq ▸ b0.up
+  have b1 : Ball p 1 m q₁ := hq ▸ b0.pup
   have hK := rk_of hH hC (by omega) b1 hk₁ h11 h12 hd₁
   have b2 := b1.addd hK.dir
   have b3 := b1.add2 hK.dir
@@ -186,10 +186,10 @@ theorem rule_s2t (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q
   refine ⟨hC, ?_⟩
   have ball : ∀ x ∈ [m - 2 * e, m - e, m, m + e] ++ [q₁, q₁ + d₁, q₁ + 2 * d₁], Ball p 12 m x := List.forall_mem_append.2
     ⟨ball4 he, fl![b1.mono (by omega), b2.mono (by omega), b3.mono (by omega)]⟩
-  obtain ⟨δ, hN⟩ := new_rn hH hC ((b0.subd he).up.mono (by omega)) hs (by omega) (by omega) (by omega)
+  obtain ⟨δ, hN⟩ := new_rn hH hC ((b0.subd he).pup.mono (by omega)) hs (by omega) (by omega) (by omega)
   rcases Ins.new (np_s2t (m - 2 * e) e q₁ d₁) [m - 2 * e, m - e, m, m + e, q₁, q₁ + d₁, q₁ + 2 * d₁] rfl fl![by lst, by lst]
     (List.pairwise_cons.2 ⟨fl![dis_MK mid4 hK], List.pairwise_singleton _ _⟩) fl![fun _ => hM.blk4 he, fun _ => hK.old.blk] hN
-    fl![dis_MN mid4 hM.l2 hM.u2 hN, dis_KN hK hN hs3 hs4] (by simp) (right4 he) fl![hq, hr] rfl ball ((b0.subd he).up.mono (by omega)) (fun _ _ => fl![])
+    fl![dis_MN mid4 hM.l2 hM.u2 hN, dis_KN hK hN hs3 hs4] (by simp) (right4 he) fl![hq, hr] rfl ball ((b0.subd he).pup.mono (by omega)) (fun _ _ => fl![])
     with ⟨dir, h⟩ | ⟨dir, h⟩
   · exact ⟨_, _, _, h⟩
   · exact ⟨_, _, _, h⟩
@@ -199,7 +199,7 @@ theorem rule_s2s (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q
     (hr : p (m - e) = q₂) (hk₂ : Kp H φ m q₂) (h2 : q₂ ≠ m + 2 * e) (hd₂ : Dir H m q₂ d₂) (hs : ¬ Kp H φ m (p (q₂ + d₂))) (hs1 : p (q₂ + d₂) ≠ m - 1)
     (hs2 : p (q₂ + d₂) ≠ m + 1) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 2 m q₂ := hr ▸ (b0.subd he).up
+  have b1 : Ball p 2 m q₂ := hr ▸ (b0.subd he).pup
   have h2' : q₂ ≠ m - 2 * e := fun h => by
     have := p.injective (hr.trans (h.trans hq.symm)); omega
   have hK := rk_of hH hC (by omega) b1 hk₂ (by omega) (by omega) hd₂
@@ -218,10 +218,10 @@ theorem rule_s2s (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {q
       [m - 2 * e, m - e, m, m + e, q₂, q₂ + d₂, q₂ + 2 * d₂] rfl rfl
       fl![by lst, by lst] hdis (fun b hb => hB b hb _) (by simp) (right4 he) fl![hq, hr, hsm] ball [] fl![] (by decide)
     exact ⟨_, _, _, h⟩
-  · obtain ⟨δ, hN⟩ := new_rn hH hC (b2.up.mono (by omega)) hs hsm hs1 hs2
+  · obtain ⟨δ, hN⟩ := new_rn hH hC (b2.pup.mono (by omega)) hs hsm hs1 hs2
     have hne : p (q₂ + d₂) ≠ q₂ + 2 * d₂ := by rcases hK.dir with rfl | rfl <;> omega
     rcases Ins.new (np_s2s (m - 2 * e) e q₂ d₂) [m - 2 * e, m - e, m, m + e, q₂, q₂ + d₂, q₂ + 2 * d₂] rfl fl![by lst, by lst] hdis hB hN
-      fl![dis_MN mid4 hM.l2 hM.u2 hN, dis_KN hK hN n0 hne] (by simp) (right4 he) fl![hq, hr] rfl ball (b2.up.mono (by omega)) (fun _ _ => fl![])
+      fl![dis_MN mid4 hM.l2 hM.u2 hN, dis_KN hK hN n0 hne] (by simp) (right4 he) fl![hq, hr] rfl ball (b2.pup.mono (by omega)) (fun _ _ => fl![])
       with ⟨dir, h⟩ | ⟨dir, h⟩
     · exact ⟨_, _, _, h⟩
     · exact ⟨_, _, _, h⟩
@@ -234,9 +234,9 @@ theorem rule_s2tt (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {
   obtain ⟨n0, n1, n2⟩ := hC.ne hfix (b0.addd he) (by omega)
   refine ⟨hC, ?_⟩
   have ball : ∀ x ∈ [m - 2 * e, m - e, m, m + e] ++ [m + 2 * e], Ball p 12 m x := List.forall_mem_append.2 ⟨ball4 he, fl![(b0.add2 he).mono (by omega)]⟩
-  obtain ⟨δ, hN⟩ := new_rn hH hC ((b0.addd he).up.mono (by omega)) hs (by omega) (by omega) (by omega)
+  obtain ⟨δ, hN⟩ := new_rn hH hC ((b0.addd he).pup.mono (by omega)) hs (by omega) (by omega) (by omega)
   rcases Ins.new (np_s2tt (m - 2 * e) e) [m - 2 * e, m - e, m, m + e, m + 2 * e] rfl fl![by lst] (List.pairwise_singleton _ _) fl![fun _ => hM.blk5 he] hN
-    fl![dis_MN mid5 hM.l2 hM.u2 hN] (by simp) (right4 he) fl![hq, hr] rfl ball ((b0.addd he).up.mono (by omega)) (fun _ _ => fl![])
+    fl![dis_MN mid5 hM.l2 hM.u2 hN] (by simp) (right4 he) fl![hq, hr] rfl ball ((b0.addd he).pup.mono (by omega)) (fun _ _ => fl![])
     with ⟨dir, h⟩ | ⟨dir, h⟩
   · exact ⟨_, _, _, h⟩
   · exact ⟨_, _, _, h⟩
