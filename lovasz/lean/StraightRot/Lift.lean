@@ -167,7 +167,8 @@ lemma fo_of [Fintype G] {F : Type*} [Field F] {κ : F} {O : G → Prop} {st : G 
   zz := hz
 
 /-- **The weights for one value `κ`.** -/
-lemma weights_of [Fintype G] {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F] (h4 : 4 ≤ m ∨ RSe D a b s)
+lemma weights_of [Fintype G] {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F]
+    (h4 : RSe D a b s ∨ ∃ w, Pick D a b s m w)
     {κ : F} (hκ : κ ≠ 0) (hκ1 : κ ≠ 1) :
     ∃ w : Set G → F × F, ∀ f ∈ Sys.eigs P (fun x => z * x) κ,
       W.sys.Sol (fun x => w (W.sys.cla (fun x => z * x) x)) (fun _ => True) f → f = 0 := by
@@ -242,7 +243,7 @@ lemma weights_of [Fintype G] {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F] (
           rw [← g.hz, h5]) 0
     refine ⟨w', fun f hf hs => hw f hf ?_⟩
     simpa only [hw'] using hs
-  · obtain ⟨v, V⟩ := g.exists_pick (h4.resolve_right hR) hR
+  · obtain ⟨v, V⟩ := h4.resolve_left hR
     obtain ⟨st, hst⟩ := state (fun x => ¬ Off (Subgroup.zpowers z) a b t v x) z g.zD
       (fun x => not_congr (forall_congr' fun j => not_congr (hexa _ _ x)))
       (fun x => not_congr (forall_congr' fun j => not_congr (hexb _ _ x)))
@@ -256,9 +257,9 @@ lemma weights_of [Fintype G] {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F] (
       rwa [Sys.pair_zero ((g.fr_iff W hP x).2 hF) (by rw [hst, ite_eq_left hx])] at h5
 
 /-- **Lifting one circle through an overlap of odd order.** Let a state leave one circle up to the powers of
-`z`. If `z^q = 1` with an odd `q`, and `m ≥ 4` or there is a ring of three hexagons, then some choice on every
-free hexagon leaves one circle. -/
-theorem lift_odd [Fintype G] (h4 : 4 ≤ m ∨ RSe D a b s) {q : ℕ} (hq : Odd q) (hzq : z ^ q = 1)
+`z`. If `z^q = 1` with an odd `q`, and there is a ring of three hexagons or a choice of separate hexagons, then
+some choice on every free hexagon leaves one circle. -/
+theorem lift_odd [Fintype G] (h4 : RSe D a b s ∨ ∃ w, Pick D a b s m w) {q : ℕ} (hq : Odd q) (hzq : z ^ q = 1)
     (hbase : ∃ st : G → Fin 3, W.sys.Inv st ∧ (∀ x, st (z * x) = st x) ∧ ∀ f : G → ZMod 2,
       (∀ x, f (W.sys.τ x) = f x) → (∀ x, f (W.sys.pair st x) = f x) → (∀ x, f (z * x) = f x) →
       ∀ x y, ¬ P x → ¬ P y → f x = f y) :

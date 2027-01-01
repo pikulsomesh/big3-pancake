@@ -368,3 +368,9 @@ name = "AnyBags"
 
 [[lean_lib]]
 name = "StraightOdd"
+
+[[lean_lib]]
+name = "OddLift"
+
+[[lean_lib]]
+name = "StraightRot"

@@ -281,6 +281,215 @@ lemma all_points (hgen : Subgroup.closure {a, b, c} = ⊤) (hfix : ∀ e, e = a 
   | mul_right x _ y hy ih => exact step x ih y hy
   | mul_inv_cancel x _ y hy ih => rw [hi y hy]; exact step x ih y hy
 
+omit h in
+/-- A conjugate of `t` in `D` is `t` up to the overlap. -/
+lemma conj_t {d : G} (hd : d ∈ D) : ∃ u ∈ Subgroup.zpowers z, d⁻¹ * t * d = u * t := by
+  have e2 : ∀ j : ℤ, s ^ (2 * j) ∈ Subgroup.zpowers z := fun j =>
+    ⟨j, by change z ^ j = _; rw [← g.hz, zpow_mul]; norm_cast⟩
+  obtain ⟨j, rfl | rfl⟩ := g.dih d hd
+  · refine ⟨s ^ (2 * -j), e2 _, ?_⟩
+    rw [mul_assoc, g.tsj, ← mul_assoc, ← zpow_neg, ← zpow_add]
+    congr 2; ring
+  · refine ⟨s ^ (2 * j), e2 _, ?_⟩
+    calc (s ^ j * t)⁻¹ * t * (s ^ j * t) = t⁻¹ * (s ^ j)⁻¹ * (t * s ^ j) * t := by group
+      _ = t * (s ^ (-j) * s ^ (-j)) * t * t := by rw [g.tsj, g.it, ← zpow_neg]; simp only [mul_assoc]
+      _ = s ^ (2 * j) * t := by
+        rw [← zpow_add, g.tsj, mul_assoc _ t t, g.t2, mul_one, ← zpow_neg]
+        congr 2; ring
+
+/-- In the case of `all_points`, `t` fixes only the point `D`. -/
+lemma fix_one (hgen : Subgroup.closure {a, b, c} = ⊤) (hfix : ∀ e, e = a ∨ e = b → ∃ r ∈ D,
+    r ∉ Subgroup.zpowers z ∧ Co D (a * s * e) (r * (a * s * e))) {x : G} (hx : Co D (t * x) x) : x ∈ D := by
+  obtain ⟨d, hd, h1⟩ := g.all_points h hgen hfix x
+  obtain ⟨u, hu, hd'⟩ := g.conj_t hd
+  have key : ∀ p, Co D (d * p) x → Co D (u * t * p) p := fun p h1 => by
+    have h2 := ((h1.left t).trans hx).trans h1.symm
+    have h3 := h2.left d⁻¹
+    rw [inv_mul_cancel_left] at h3
+    rw [← hd']
+    exact (Co.of_eq (by simp only [mul_assoc])).trans h3
+  have hv : ∀ e, e = a ∨ e = b → ¬ Co D (d * (a * s * e)) x := fun e he h1 => by
+    refine g.t_move h he ?_
+    have h2 := key _ h1
+    rw [mul_assoc] at h2
+    exact (g.co_N hu).trans h2
+  rcases h1 with h1 | h1 | h1 | h1
+  · exact h1.mem.1 hd
+  · exfalso
+    have h2 := key a h1
+    have h3 : (u * t)⁻¹ ∈ Subgroup.zpowers z := by
+      refine g.one _ (D.inv_mem (D.mul_mem (g.ND hu) g.tD)) ?_
+      unfold Co at h2
+      rwa [mul_inv_rev, g.ia] at h2
+    have h4 := g.χN h3
+    rw [g.χi, g.χm, g.χN hu, g.χt] at h4
+    exact absurd h4 (by decide)
+  · exact absurd h1 (hv a (Or.inl rfl))
+  · exact absurd h1 (hv b (Or.inr rfl))
+
+/-- **Two hexagons without a common point**, or only one point is fixed by `t`. -/
+lemma pick_two (hgen : Subgroup.closure {a, b, c} = ⊤) :
+    (∃ w, Pick D a b s 2 w) ∨ ∀ x, Co D (t * x) x → x ∈ D := by
+  have hdec : ∀ i j : Fin 2, i ≠ j → i = 0 ∧ j = 1 ∨ i = 1 ∧ j = 0 := by decide
+  -- a choice with two disjoint hexagons
+  have mk : ∀ w : Fin 2 → G, (∀ j : Fin 2, ∃ i : ℕ, 0 < i ∧ i < 2 ∧
+      (w j = s ^ ((j : ℕ) : ℤ) * a * s ^ i ∨ w j = s ^ ((j : ℕ) : ℤ) * b * s ^ i)) →
+      (∀ y y', (y = a ∨ y = b) → (y' = a ∨ y' = b) → ¬ Co D (w 0 * y) (w 1 * y')) → Pick D a b s 2 w := by
+    intro w h1 h2
+    refine ⟨h1, fun i j hij y y' hy hy' => ?_⟩
+    rcases hdec i j hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact h2 y y' hy hy'
+    · exact fun h3 => h2 y' y hy' hy h3.symm
+  have fin2 : ∀ j : Fin 2, j = 0 ∨ j = 1 := by decide
+  have hw0 : (s ^ (((0 : Fin 2) : ℕ) : ℤ) * a * s ^ 1 : G) = a * s := by simp
+  by_cases A1 : ∃ y y', (y = a ∨ y = b) ∧ (y' = a ∨ y' = b) ∧ Co D (a * s * y) (s * (a * s * y'))
+  swap
+  · refine Or.inl ⟨fun j => s ^ ((j : ℕ) : ℤ) * a * s ^ 1, mk _ (fun j => ⟨1, one_pos, one_lt_two, Or.inl rfl⟩) ?_⟩
+    intro y y' hy hy' hc
+    refine A1 ⟨y, y', hy, hy', ?_⟩
+    have e1 : (s ^ (((1 : Fin 2) : ℕ) : ℤ) * a * s ^ 1 : G) = s * (a * s) := by simp [mul_assoc]
+    simp only [hw0, e1] at hc
+    rwa [mul_assoc s] at hc
+  by_cases A2 : ∃ y y', (y = a ∨ y = b) ∧ (y' = a ∨ y' = b) ∧ Co D (a * s * y) (s * t * (a * s * y'))
+  swap
+  · refine Or.inl ⟨fun j => if j = 0 then a * s else s * b * s, mk _ (fun j => ⟨1, one_pos, one_lt_two, ?_⟩) ?_⟩
+    · rcases fin2 j with rfl | rfl
+      · left; rw [hw0]; rfl
+      · right; simp
+    · intro y y' hy hy' hc
+      obtain ⟨y₂, hy₂, hyy⟩ : ∃ y₂, (y₂ = a ∨ y₂ = b) ∧ (y' = a ∧ y₂ = b ∨ y' = b ∧ y₂ = a) := by
+        rcases hy' with rfl | rfl
+        exacts [⟨b, Or.inr rfl, Or.inl ⟨rfl, rfl⟩⟩, ⟨a, Or.inl rfl, Or.inr ⟨rfl, rfl⟩⟩]
+      obtain ⟨_, _, _, _, _, k6⟩ := g.letters hyy
+      refine A2 ⟨y, y₂, hy, hy₂, ?_⟩
+      have hc : Co D (a * s * y) (s * b * s * y') := by simpa using hc
+      refine hc.trans ?_
+      have e1 : s * t * (a * s * y₂) = s * b * s⁻¹ * (y' * t) := by
+        have h5 : t * s = s⁻¹ * t := by have := g.tsj 1; rwa [zpow_one] at this
+        calc s * t * (a * s * y₂) = s * (t * a) * s * y₂ := by simp only [mul_assoc]
+          _ = s * b * (t * s) * y₂ := by rw [g.ta', ← g.bt']; simp only [mul_assoc]
+          _ = s * b * s⁻¹ * (t * y₂) := by rw [h5]; simp only [mul_assoc]
+          _ = _ := by rw [k6]
+      have e2 : s * b * s = z⁻¹ * (s * b * s⁻¹) := by
+        have h5 : χ (s * b * s⁻¹) = 1 := by rw [g.χm, g.χm, g.χi, g.χs, g.χb]; decide
+        rw [← g.zo _ h5, ← g.ss]; group
+      rw [e1, e2, ← mul_assoc (s * b * s⁻¹), mul_assoc z⁻¹]
+      exact (g.co_N (Subgroup.inv_mem _ (Subgroup.mem_zpowers z))).symm.trans (g.co_t _)
+  right
+  obtain ⟨y₁, y₁', h1, h1', c1⟩ := A1
+  obtain ⟨y₂, y₂', h2, h2', c2⟩ := A2
+  have hst : s * t * (s * t) = 1 := by
+    have h5 : t * s * t = s⁻¹ := g.tst
+    calc s * t * (s * t) = s * (t * s * t) := by simp only [mul_assoc]
+      _ = 1 := by rw [h5, mul_inv_cancel]
+  obtain rfl := g.share_same g.sD (by rw [g.ss]; exact Subgroup.mem_zpowers z) g.s_not h1 h1' c1
+  obtain rfl := g.share_same (D.mul_mem g.sD g.tD) (by rw [hst]; exact Subgroup.one_mem _) g.st_not h2 h2' c2
+  have hne : y₁ ≠ y₂ := by
+    rintro rfl
+    refine g.t_move h h1 ?_
+    have c3 := (c1.symm.trans c2).left s⁻¹
+    rw [inv_mul_cancel_left, mul_assoc s t, inv_mul_cancel_left] at c3
+    exact c3.symm
+  refine fun x hx => g.fix_one h hgen (fun e he => ?_) hx
+  have hcov : e = y₁ ∨ e = y₂ := by
+    rcases g.letter_or h1 h2 hne with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    exacts [he, he.symm]
+  rcases hcov with rfl | rfl
+  · exact ⟨s, g.sD, g.s_not, c1⟩
+  · exact ⟨s * t, D.mul_mem g.sD g.tD, g.st_not, c2⟩
+
 end Geo
+
+/-- If all powers of `s` are in the overlap, there are only three points. -/
+lemma Geo.all_one {a b c t s z : G} {D : Subgroup G} {χ : G → ZMod 2} (g : Geo a b c t s z 1 D χ)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (x : G) : x ∈ D ∨ Co D a x ∨ Co D b x := by
+  have hz : s = z := by rw [← g.hz, pow_one]
+  have step : ∀ {a b : G}, Geo a b c t s z 1 D χ → ∀ x, (x ∈ D ∨ Co D a x ∨ Co D b x) →
+      (x * a ∈ D ∨ Co D a (x * a) ∨ Co D b (x * a)) := by
+    intro a b g x hx
+    -- a vertex of `p D`
+    have red : ∀ p, Co D p x → ∃ y, (y = a ∨ y = b) ∧ Co D (p * y) (x * a) := by
+      intro p hp
+      have e0 : x = p * (p⁻¹ * x) := by rw [mul_inv_cancel_left]
+      obtain ⟨j, hj | hj⟩ := g.dih _ hp
+      · obtain ⟨u, hu, hu'⟩ := g.zx' p (u := s ^ j) (by rw [hz]; exact Subgroup.zpow_mem _ (Subgroup.mem_zpowers z) j)
+        refine ⟨a, Or.inl rfl, ?_⟩
+        rw [e0, hj, hu', mul_assoc]; exact g.co_N hu
+      · obtain ⟨u, hu, hu'⟩ := g.zx' p (u := s ^ j) (by rw [hz]; exact Subgroup.zpow_mem _ (Subgroup.mem_zpowers z) j)
+        refine ⟨b, Or.inr rfl, ?_⟩
+        have e1 : x * a = u * (p * b) * t := by
+          rw [e0, hj, ← mul_assoc, hu']
+          calc u * p * t * a = u * p * (t * a) := by rw [mul_assoc]
+            _ = _ := by rw [g.ta', ← g.bt']; simp only [mul_assoc]
+        rw [e1]; exact (g.co_N hu).trans (g.co_t _)
+    have hab : Co D b (a * b) := by rw [← g.bt']; exact g.co_t b
+    have hba : Co D a (b * a) := by rw [← g.at']; exact g.co_t a
+    rcases hx with hx | hx | hx
+    · obtain ⟨y, hy, h1⟩ := red 1 (Co.one_iff.2 hx).symm
+      rw [one_mul] at h1
+      rcases hy with rfl | rfl
+      exacts [Or.inr (Or.inl h1), Or.inr (Or.inr h1)]
+    · obtain ⟨y, hy, h1⟩ := red a hx
+      rcases hy with rfl | rfl
+      · rw [g.a2] at h1; exact Or.inl (h1.mem.1 D.one_mem)
+      · exact Or.inr (Or.inr (hab.trans h1))
+    · obtain ⟨y, hy, h1⟩ := red b hx
+      rcases hy with rfl | rfl
+      · exact Or.inr (Or.inl (hba.trans h1))
+      · rw [g.b2] at h1; exact Or.inl (h1.mem.1 D.one_mem)
+  have all : ∀ x, (x ∈ D ∨ Co D a x ∨ Co D b x) → ∀ y ∈ ({a, b, c} : Set G),
+      (x * y ∈ D ∨ Co D a (x * y) ∨ Co D b (x * y)) := by
+    intro x h1 y hy
+    rcases hy with rfl | rfl | rfl
+    · exact step g x h1
+    · have := step g.swap x (by tauto)
+      tauto
+    · rcases h1 with h1 | h1 | h1
+      exacts [Or.inl (D.mul_mem h1 g.cD), Or.inr (Or.inl (h1.trans (Co.of_mem x g.cD))),
+        Or.inr (Or.inr (h1.trans (Co.of_mem x g.cD)))]
+  have hi : ∀ y ∈ ({a, b, c} : Set G), y⁻¹ = y := by
+    rintro y (rfl | rfl | rfl)
+    exacts [g.ia, g.ib, g.ic]
+  have hx : x ∈ Subgroup.closure ({a, b, c} : Set G) := by rw [hgen]; trivial
+  induction hx using Subgroup.closure_induction_right with
+  | one => exact Or.inl D.one_mem
+  | mul_right x _ y hy ih => exact all x ih y hy
+  | mul_inv_cancel x _ y hy ih => rw [hi y hy]; exact all x ih y hy
+
+lemma Geo.fix_one' {a b c t s z : G} {D : Subgroup G} {χ : G → ZMod 2} (g : Geo a b c t s z 1 D χ)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) {x : G} (hx : Co D (t * x) x) : x ∈ D := by
+  have key : ¬ Co D a b := fun h =>
+    g.not_RS (x := b) ⟨0, by rw [zpow_zero, one_mul]; exact h⟩ ⟨0, by rw [zpow_zero, one_mul]; exact Co.refl b⟩
+  rcases g.all_one hgen x with h | h | h
+  · exact h
+  · have h2 := h.left t
+    rw [g.ta', ← g.bt'] at h2
+    exact absurd (h.trans (((g.co_t b).trans h2).trans hx).symm) key
+  · have h2 := h.left t
+    rw [g.tb', ← g.at'] at h2
+    exact absurd ((((g.co_t a).trans h2).trans hx).trans h.symm) key
+
+/-- If an involution fixes exactly one point, the number of points is odd. -/
+lemma odd_of_fix [Fintype G] {D : Subgroup G} {t : G} (ht : t * t = 1) (htD : t ∈ D)
+    (h : ∀ x : G, Co D (t * x) x → x ∈ D) : Odd (Fintype.card (G ⧸ D)) := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let σ : Function.End (G ⧸ D) := fun q => t • q
+  have h1 : σ ^ 2 ^ 1 = 1 := by
+    funext q; change t • t • q = q; rw [smul_smul, ht, one_smul]
+  have h2 := Equiv.Perm.card_fixedPoints_modEq h1
+  have h3 : Fintype.card (Function.fixedPoints σ) = 1 := by
+    rw [Fintype.card_eq_one_iff]
+    refine ⟨⟨((1 : G) : G ⧸ D), ?_⟩, ?_⟩
+    · change ((t * 1 : G) : G ⧸ D) = _
+      rw [eq_comm, QuotientGroup.eq, inv_one, one_mul, mul_one]; exact htD
+    · rintro ⟨q, hq⟩
+      obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective q
+      have h4 : ((t * x : G) : G ⧸ D) = (x : G ⧸ D) := hq
+      refine Subtype.ext ?_
+      change (x : G ⧸ D) = ((1 : G) : G ⧸ D)
+      rw [eq_comm, QuotientGroup.eq, inv_one, one_mul]
+      exact h x (QuotientGroup.eq.1 h4)
+  rw [h3] at h2
+  exact Nat.odd_iff.2 h2
 
 end Straight

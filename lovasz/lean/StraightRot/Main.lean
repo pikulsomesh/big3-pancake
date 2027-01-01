@@ -1,4 +1,5 @@
 import StraightRot.Lift
+import StraightRot.Two
 import StraightOdd.Main
 
 /-! Hamilton cycles if the overlap of two points consists of rotations (`STRAIGHT_OVERLAP.md`, Theorem 2). -/
@@ -102,7 +103,7 @@ theorem circle_odd [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a
     (hgen : Subgroup.closure {a, b, c} = ⊤) {m q : ℕ} (R : Rot a b c m)
     (hord : orderOf (a * b * a * c) = m * q) (hq : Odd q)
     {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
-    (h4 : 4 ≤ m ∨ m = 2 ∧ RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c))
+    (h4 : 4 ≤ m ∨ m = 2)
     (hv : Even (Fintype.card (G ⧸ Subgroup.closure {a * b * a, c}))) {P : G → Prop}
     (hP : ∀ x, P x ↔ x ∈ Subgroup.closure {a * b * a, c}) (W : (hexes3 I h3).Good P fun _ => True) :
     ∃ st, W.sys.Inv st ∧ W.sys.OC P st ∧ ∀ x, (hexes3 I h3).Free P x → st x ≠ 2 := by
@@ -133,7 +134,7 @@ theorem circle_odd [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a
   let χ' : G ⧸ Subgroup.zpowers z →* ℤˣ := QuotientGroup.lift _ χ fun x hx => hker hx
   have hord' : orderOf ((a : G ⧸ Subgroup.zpowers z) * b * a * c) = m := hordq
   obtain ⟨W', st, h1, h2, -⟩ := circle_free I' (braid_quot h3) (gen_quot hgen) hfree (χ := χ')
-    xa xb xc (by rw [hord']; tauto) (by rw [card_points hND]; exact hv)
+    xa xb xc (by rw [hord']; exact h4) (by rw [card_points hND]; exact hv)
   -- the same set of vertices
   have hPP : P = fun x : G => (((x : G ⧸ Subgroup.zpowers z) : (G ⧸ Subgroup.zpowers z) ⧸
       Subgroup.closure {(a : G ⧸ Subgroup.zpowers z) * b * a, (c : G ⧸ Subgroup.zpowers z)}) =
@@ -145,7 +146,16 @@ theorem circle_odd [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a
     have h5 := Subgroup.mul_mem _ hd (hND (QuotientGroup.eq.1 h))
     rwa [mul_inv_cancel_left] at h5
   subst hPP
-  exact g.lift_odd W hP (h4.imp_right And.right) hq hzq
+  have hpick : RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c) ∨
+      ∃ w, Pick (Subgroup.closure {a * b * a, c}) a b (a * b * a * c) m w := by
+    by_cases hRS : RSe (Subgroup.closure {a * b * a, c}) a b (a * b * a * c)
+    · exact Or.inl hRS
+    · refine Or.inr ?_
+      rcases h4 with h4 | rfl
+      · exact g.exists_pick h4 hRS
+      · refine (g.pick_two hRS hgen).resolve_right fun h5 => ?_
+        exact Nat.not_odd_iff_even.2 hv (odd_of_fix g.t2 g.tD h5)
+  exact g.lift_odd W hP hpick hq hzq
     ⟨fun x => st x, C.inv W' h1, fun x => congrArg st (C.πζ x),
       fun f f1 f2 f3 x y hx hy => C.descend W' h2 f1 f2 f3 hx hy⟩
 
@@ -154,7 +164,7 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
-    {m k : ℕ} (hm : orderOf (a * b * a * c) = m * k) (R : Rot a b c m) (h4 : 4 ≤ m) :
+    {m k : ℕ} (hm : orderOf (a * b * a * c) = m * k) (R : Rot a b c m) (h4 : m ≠ 3) :
     ∃ g, ∃ w : (mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
   have braid := PathTheorem.braid_of_pow I h3
@@ -172,6 +182,13 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
   swap
   · exact PathTheorem.hamilton_cycle_of_not_bipartite a b c ha hb hc hab hac hbc hgen h3 hbip
   obtain ⟨χ, xa, xb, xc⟩ := HardCase.exists_parity I hgen hbip
+  -- three points, if `m = 1`
+  have h4 : 4 ≤ m ∨ m = 2 := by
+    have hm0 : 0 < m := Nat.pos_of_mul_pos_right (hm ▸ orderOf_pos (a * b * a * c))
+    by_contra h5
+    obtain rfl : m = 1 := by omega
+    have g := geo_of I braid R hm hgen xa xb xc
+    exact Nat.not_odd_iff_even.2 hv (odd_of_fix g.t2 g.tD fun x hx => g.fix_one' hgen hx)
   -- the quotient by the part of 2-power order
   have hk0 : k ≠ 0 := by
     rintro rfl
@@ -201,7 +218,7 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
       fun x h h' => H.pα x (h'.trans h.symm), fun x h h' => H.pβ x (h'.trans h.symm),
       fun _ _ => trivial, fun _ _ => trivial⟩
   obtain ⟨st, h5, h6, h7⟩ := circle_odd I' (braid_quot braid) (gen_quot hgen) R' hord hq (χ := χ') xa xb xc
-    (Or.inl h4) hv' (fun x => pt_one x) W
+    h4 hv' (fun x => pt_one x) W
   -- the lift
   have C := cover3 I braid I'
   have hρ : ∀ x : G, (hexes3 I braid).ρ^[m * q] x = (a * b * a * c) ^ (m * q) * x ∨
@@ -227,9 +244,29 @@ theorem hamilton_cycle_rot [Fintype G] [DecidableEq G] (a b c : G)
     (mulCayley ({a, b, c} : Set G)) (hX c (by simp)) (hX a (by simp)) (hX b (by simp)) 1
   exact ⟨1, p, by convert hp⟩
 
+/-- The order of an overlap of rotations divides the order of `abac`. -/
+lemma card_dvd [Finite G] (I : TheoremD.Invs a b c)
+    (hrot : ∀ x ∈ Subgroup.closure {a * b * a, c}, a * x * a ∈ Subgroup.closure {a * b * a, c} →
+      x ∈ Subgroup.zpowers (a * b * a * c)) :
+    ∃ m, orderOf (a * b * a * c) = m * Nat.card {x : G // x ∈ Subgroup.closure {a * b * a, c} ∧
+      a * x * a ∈ Subgroup.closure {a * b * a, c}} := by
+  have ia : a⁻¹ = a := inv_eq_of_mul_eq_one_left I.a2
+  let K : Subgroup G := Subgroup.closure {a * b * a, c} ⊓
+    (Subgroup.closure {a * b * a, c}).comap (MulAut.conj a).toMonoidHom
+  have hmem : ∀ x, x ∈ K ↔ x ∈ Subgroup.closure {a * b * a, c} ∧
+      a * x * a ∈ Subgroup.closure {a * b * a, c} := fun x => by
+    change x ∈ Subgroup.closure {a * b * a, c} ∧ a * x * a⁻¹ ∈ Subgroup.closure {a * b * a, c} ↔ _
+    rw [ia]
+  have hcard : Nat.card K = Nat.card {x : G // x ∈ Subgroup.closure {a * b * a, c} ∧
+      a * x * a ∈ Subgroup.closure {a * b * a, c}} := Nat.card_congr (Equiv.subtypeEquivRight hmem)
+  have hle : K ≤ Subgroup.zpowers (a * b * a * c) := fun x hx => hrot x ((hmem x).1 hx).1 ((hmem x).1 hx).2
+  rw [← hcard, ← Nat.card_zpowers]
+  obtain ⟨m, hm⟩ := Subgroup.card_dvd_of_le hle
+  exact ⟨m, by rw [hm, mul_comm]⟩
+
 /-- **Theorem 2** of `STRAIGHT_OVERLAP.md`. A finite group is generated by distinct involutions `a, b, c` with
 `(ab)³ = 1`. Let `D = ⟨aba, c⟩`, and let `K = D ∩ aDa` consist of rotations, that is of powers of `abac`. If
-`|abac| / |K| ≥ 4`, then the Cayley graph has a Hamilton cycle. There is no condition on `|K|` or on the
+`|abac| ≠ 3 |K|`, then the Cayley graph has a Hamilton cycle. There is no condition on `|K|` or on the
 orders of `ac` and `bc`. -/
 theorem hamilton_cycle_overlap [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
@@ -237,10 +274,12 @@ theorem hamilton_cycle_overlap [Fintype G] [DecidableEq G] (a b c : G)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (hrot : ∀ x ∈ Subgroup.closure {a * b * a, c}, a * x * a ∈ Subgroup.closure {a * b * a, c} →
       x ∈ Subgroup.zpowers (a * b * a * c))
-    {m : ℕ} (hm : orderOf (a * b * a * c) = m * Nat.card {x : G // x ∈ Subgroup.closure {a * b * a, c} ∧
-      a * x * a ∈ Subgroup.closure {a * b * a, c}}) (h4 : 4 ≤ m) :
-    ∃ g, ∃ w : (mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
-  hamilton_cycle_rot a b c ha hb hc hab hac hbc hgen h3 hm
-    (Rot.of_card hm hrot rfl (PathTheorem.invs_of_order ha hb hc hab hac hbc)) h4
+    (h4 : orderOf (a * b * a * c) ≠ 3 * Nat.card {x : G // x ∈ Subgroup.closure {a * b * a, c} ∧
+      a * x * a ∈ Subgroup.closure {a * b * a, c}}) :
+    ∃ g, ∃ w : (mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
+  have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
+  obtain ⟨m, hm⟩ := card_dvd I hrot
+  exact hamilton_cycle_rot a b c ha hb hc hab hac hbc hgen h3 hm (Rot.of_card hm hrot rfl I)
+    (by rintro rfl; exact h4 hm)
 
 end Straight
