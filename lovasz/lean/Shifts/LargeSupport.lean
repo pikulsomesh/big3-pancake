@@ -141,7 +141,7 @@ theorem large_bottom (hpub : PublishedExpanderConnected) (hls : PublishedFixedPo
     have h3 : y ∈ s.support := by rw [h2]; exact mem_univ y
     exact Perm.mem_support.1 h3 hy
 
-/-- **Theorem 11.** There is a number `m₀` with the following property. Let the alternating group of a
+/-- **Theorem 12.** There is a number `m₀` with the following property. Let the alternating group of a
 finite set act transitively on the vertices of a graph with at least three vertices, and let `σ` be an
 even permutation that moves at least `m₀` points. If every permutation with the cycle type of `σ` moves
 each vertex to a neighbour or fixes it, the graph has a Hamilton cycle, and every edge from `x` to

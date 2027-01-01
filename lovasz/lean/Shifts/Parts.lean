@@ -375,7 +375,7 @@ variable {G : Type u} {V : Type v} [Group G] [MulAction G V] {S : Set G}
 def AllEdges (S : Set G) (V : Type v) [MulAction G V] : Prop :=
   ∀ x : V, ∀ r ∈ S, r • x ≠ x → ∃ σ : Perm V, Tour S ⊤ (Set.univ : Set V) σ ∧ σ x = r • x
 
-/-- **A normal subgroup made of steps.** Every element of the normal subgroup `N` acts on `V` like an
+/-- **Lemma 4, a normal subgroup made of steps.** Every element of the normal subgroup `N` acts on `V` like an
 element of `S ∩ N`. If all transitive actions in which `N` acts trivially are full, `V` is full. -/
 theorem tour_of_normal [Finite V] [MulAction.IsPretransitive G V] (h1 : (1 : G) ∈ S)
     (hS : ∀ s ∈ S, s⁻¹ ∈ S) (hconj : ∀ g : G, ∀ s ∈ S, g * s * g⁻¹ ∈ S)
