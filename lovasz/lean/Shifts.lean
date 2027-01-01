@@ -14,3 +14,4 @@ import Shifts.Products
 import Shifts.Isometry
 import Shifts.Monomial
 import Shifts.MonomialLinear
+import Shifts.Symplectic
