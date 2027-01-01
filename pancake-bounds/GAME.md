@@ -1,6 +1,6 @@
 # A one-sided game for ordinary pancakes (a reduction; the game is open)
 
-**No bound below 4n/3 for all stacks is proved here.** Proved in Lean is a reduction: if a certain game can always be played well enough, then
+**No bound below 4n/3 for all stacks is proved here.** (A bound below 4n/3 for all stacks is proved in another way: [`BELOW.md`](BELOW.md).) Proved in Lean is a reduction: if a certain game can always be played well enough, then
 P(n) <= (4/3 - delta + eps) n + C with delta > 0. That the game can be played that well is open (`GameConjecture`).
 
 Files: `GameSigns.lean`, `Game.lean`. No `sorry`; axioms propext, Classical.choice, Quot.sound; `leanchecker` accepts both.

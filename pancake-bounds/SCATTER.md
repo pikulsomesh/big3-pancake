@@ -1,6 +1,6 @@
 # Pairs of stacks with few short cycles
 
-**This is not a bound for all stacks.** It covers pairs P, Q in which a fixed share of the pancakes is far from short cycles.
+**This is not a bound for all stacks.** It covers pairs P, Q in which a fixed share of the pancakes is far from short cycles. (A bound below 4n/3 for all stacks is proved in another way: [`BELOW.md`](BELOW.md).)
 
 `theoremA`: for every theta > 0 there are R, delta > 0 and C, such that for all full stacks P, Q of the same n pancakes: if at least theta n pancakes are clear, then at most (4/3 - delta) n + C flips lead from P to a stack with the order of Q.
 

@@ -17,7 +17,7 @@ The proof was found and written by Claude. **No person has reviewed it**, and we
 1. In the 4n/3 plan the letters are cut into triples: one single and one pair each. A pair costs one extra flip, so the plan costs `n + n/3`. Which letters are the singles is the *phase*, a number mod 3.
 2. A *group* at a letter `m` makes one block of the three letters `m - 1, m, m + 1`. Behind it the phase has moved by one. Three groups one after another bring the phase back, and the layout then has one block fewer: one flip saved.
 3. Whether the block can be made depends on what lies above `m`. Single letters in the way are released into blocks of their own, at no cost. This needs 27 small cases, checked by lists.
-4. If few letters lie next to a neighbour already, a fixed share of all letters starts a place where three such groups (or one of two special shapes) fit, for suitable phases.
+4. If few letters lie next to a neighbour already, then for suitable phases a fixed share of all letters starts a *place*. A place is either three groups one after another, or one *direct place*: a block of five letters in place of two pairs and the single between them, which saves one flip by itself. Each of the three groups may also be a *double group*: two groups of the same class with two pairs side by side between them, which together do the work of one group.
 5. Places that are far enough from each other do not disturb each other, so a fixed share of them is used at the same time.
 6. If many letters already lie next to a neighbour, these pairs are glued, and the older bound for glued pairs is below 4n/3 by itself.
 
