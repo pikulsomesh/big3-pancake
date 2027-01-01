@@ -1,4 +1,5 @@
 import ThreeLift.SheetBag
+import ThreeLift.Five
 
 /-! The hexagons that are switched, for the pattern with one copy of the curve: lifts of those in the quotient
 (`THREE_ORDERS.md`, section 7). -/
@@ -84,12 +85,22 @@ lemma Sheet.pβ (t : M) : (π ((Y₁).β t) : Q ⧸ D') = ((π t * π b * π a :
   rw [e]; simp only [map_mul]; rw [T.H'.pb]
 
 /-- **The first hexagon at the curve.** -/
-theorem Sheet.first_hex : ∃ t : M, (Y₁).Fr t ∧ (π t : Q ⧸ D') = g 0 ∧
+theorem Sheet.first_hex : ∃ t : M, π t = g 0 * π b * r ∧ (Y₁).Fr t ∧ (π t : Q ⧸ D') = g 0 ∧
     ¬ OnC (π a) (π b) (π c) D' g i neg ((π t * π a : Q) : Q ⧸ D') ∧
     (∀ q, ¬ Bd (π a) (π b) (π c) D' g i ((π t * π a : Q) : Q ⧸ D') q) ∧
     ¬ OnC (π a) (π b) (π c) D' g i neg ((π t * π b * π a : Q) : Q ⧸ D') ∧
     ∀ k, Nb (π a) D' (g k : Q ⧸ D') ((π t * π a : Q) : Q ⧸ D') := by
-  obtain ⟨t, h1, h2⟩ := ThreeRefl.first_hex T.H' T.xb' T.xc' E R hn (invs_aba T.H' T.I') (braid_aba T.H')
+  obtain ⟨t, h0, h1, h2⟩ := ThreeRefl.first_hex_eq T.H' T.xb' T.xc' E R hn (invs_aba T.H' T.I') (braid_aba T.H')
+  obtain ⟨t, rfl⟩ := T.surj t
+  exact ⟨t, h0, T.free_lift E R hn J hJ _ _ h1, h2⟩
+
+/-- **The hexagon in reserve, sharp count.** -/
+theorem Sheet.reserve_hex_sharp {L : ℕ} (hL : ColCommon (π a) D' L) (hm : 4 * L < orderOf (π c * π b) + 3) {p : Q ⧸ D'}
+    (hp : ¬ OnC (π a) (π b) (π c) D' g i neg p) (h : ∀ k, Nb (π a) D' (g k : Q ⧸ D') p) :
+    ∃ t : M, (Y₁).Fr t ∧ (π t : Q ⧸ D') = p ∧
+      ∀ q : Q ⧸ D', q = (π t * π a : Q) ∨ q = (π t * π b * π a : Q) → ¬ OnC (π a) (π b) (π c) D' g i neg q ∧
+        (∀ q', ¬ Bd (π a) (π b) (π c) D' g i q q') ∧ ∀ k, ¬ Nb (π a) D' (g k : Q ⧸ D') q := by
+  obtain ⟨t, h1, h2⟩ := ThreeRefl.reserve_hex_sharp T.H' T.xb' T.xc' E R hn (invs_aba T.H' T.I') (braid_aba T.H') hL hm hp h
   obtain ⟨t, rfl⟩ := T.surj t
   exact ⟨t, T.free_lift E R hn J hJ _ _ h1, h2⟩
 
@@ -98,8 +109,15 @@ theorem Sheet.reserve_hex {L : ℕ} (hL : ColCommon (π a) D' L) (hm : 4 * L < o
     (hp : ¬ OnC (π a) (π b) (π c) D' g i neg p) (h : ∀ k, Nb (π a) D' (g k : Q ⧸ D') p) :
     ∃ t : M, (Y₁).Fr t ∧ (π t : Q ⧸ D') = p ∧
       ∀ q : Q ⧸ D', q = (π t * π a : Q) ∨ q = (π t * π b * π a : Q) → ¬ OnC (π a) (π b) (π c) D' g i neg q ∧
+        (∀ q', ¬ Bd (π a) (π b) (π c) D' g i q q') ∧ ∀ k, ¬ Nb (π a) D' (g k : Q ⧸ D') q :=
+  T.reserve_hex_sharp E R hn J hJ hL (by omega) hp h
+
+/-- **The hexagon in reserve for `|bc| = 5`**, at the third point of the first hexagon. -/
+theorem Sheet.reserve_five (h5 : orderOf (π c * π b) = 5) (hn2 : n = 2) (hL : ColCommon (π a) D' 2) :
+    ∃ t : M, (Y₁).Fr t ∧ (π t : Q ⧸ D') = (g 0 * π b * r * π b * π a : Q) ∧
+      ∀ q : Q ⧸ D', q = (π t * π a : Q) ∨ q = (π t * π b * π a : Q) → ¬ OnC (π a) (π b) (π c) D' g i neg q ∧
         (∀ q', ¬ Bd (π a) (π b) (π c) D' g i q q') ∧ ∀ k, ¬ Nb (π a) D' (g k : Q ⧸ D') q := by
-  obtain ⟨t, h1, h2⟩ := ThreeRefl.reserve_hex T.H' T.xb' T.xc' E R hn (invs_aba T.H' T.I') (braid_aba T.H') hL hm hp h
+  obtain ⟨t, h1, h2⟩ := ThreeRefl.reserve_five T.H' T.xb' T.xc' E R hn (invs_aba T.H' T.I') (braid_aba T.H') h5 hn2 hL
   obtain ⟨t, rfl⟩ := T.surj t
   exact ⟨t, T.free_lift E R hn J hJ _ _ h1, h2⟩
 

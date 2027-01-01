@@ -47,9 +47,16 @@ local notation "bg" => (fun x : M => bagC (π (φ a)) (π (φ b)) (π (φ c)) D'
 
 include S T E R hn
 
-/-- **The start.** A part of the bags that contains the curve is good for some state. -/
-theorem start_good {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
-    (hm : 4 * L < orderOf (π (φ c) * π (φ b))) {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (k1 : k ≠ 1)
+/-- **The start.** A part of the bags that contains the curve is good for some state, if there is a hexagon in reserve: it has
+one point in common with the first hexagon, and its two other points are in no band and next to neither `P₀` nor `P₁`. -/
+theorem start_good_of (hres : ∀ t₀ : M, π t₀ = g 0 * π (φ b) * r →
+      ¬ OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg ((π t₀ * π (φ a) : Q) : Q ⧸ D') →
+      (∀ k, Nb (π (φ a)) D' (g k : Q ⧸ D') ((π t₀ * π (φ a) : Q) : Q ⧸ D')) →
+      ∃ t : M, (Yd).Fr t ∧ ((π t : Q ⧸ D') = (π t₀ * π (φ a) : Q) ∨ (π t : Q ⧸ D') = (π t₀ * π (φ b) * π (φ a) : Q)) ∧
+        ∀ q : Q ⧸ D', q = (π t * π (φ a) : Q) ∨ q = (π t * π (φ b) * π (φ a) : Q) →
+          ¬ OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg q ∧
+          (∀ q', ¬ Bd (π (φ a)) (π (φ b)) (π (φ c)) D' g i q q') ∧ ∀ k, ¬ Nb (π (φ a)) D' (g k : Q ⧸ D') q)
+    {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (k1 : k ≠ 1)
     (k2 : k * k ≠ 1) : ∃ (S₀ : Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) (st₀ : M → Fin 3), (Yd).Inv st₀ ∧
       (Yd).Sup bg st₀ S₀ ∧ Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg st₀ k S₀ ∧
         bC (g 0 : Q ⧸ D') ∈ S₀ := by
@@ -63,7 +70,7 @@ theorem start_good {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
     fun hq h1 => hq ((ReflMap.bagC_on T.H' T.I' T.xa' T.xb' T.xc' E R on0).1 h1)
   by_cases hC : Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg (fun _ => 2) k {bC (g 0 : Q ⧸ D')}
   · exact ⟨_, _, i2, s2 _, hC, rfl⟩
-  obtain ⟨t₀, hF, htp, hT, hTb, hX, hNb⟩ := T.first_hex E R hn J₁ h₁
+  obtain ⟨t₀, ht₀, hF, htp, hT, hTb, hX, hNb⟩ := T.first_hex E R hn J₁ h₁
   have eα : ∀ t : M, bg ((Yd).α t) = bC ((π t * π (φ a) : Q) : Q ⧸ D') := fun t => congrArg _ (T.pα E R hn J₁ h₁ t)
   have eβ : ∀ t : M, bg ((Yd).β t) = bC ((π t * π (φ b) * π (φ a) : Q) : Q ⧸ D') := fun t =>
     congrArg _ (T.pβ E R hn J₁ h₁ t)
@@ -81,7 +88,7 @@ theorem start_good {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
   obtain ⟨k₁, k₂, k₃⟩ := B.step i2 h1 (s2 _) hF h0 (fun h2 => hoffC hT ((eα t₀).symm.trans h2))
     (fun h2 => hoffC hX ((eβ t₀).symm.trans h2))
     fun h2 => absurd h2 (hne t₀ hTb hT)
-  obtain ⟨t₁, hF₁, ht₁, hq⟩ := T.reserve_hex E R hn J₁ h₁ hL hm hT hNb
+  obtain ⟨t₁, hF₁, ht₁, hq⟩ := hres t₀ ht₀ hT hNb
   obtain ⟨u1, u2, u3⟩ := hq _ (Or.inl rfl)
   obtain ⟨w1, w2, w3⟩ := hq _ (Or.inr rfl)
   have hnot : ∀ q : Q ⧸ D', ¬ OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg q →
@@ -99,9 +106,10 @@ theorem start_good {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
       exact h4 0 ⟨π t₀ * π (φ b), by rw [T.H'.pb, htp], h6⟩
   have h0' : bg t₁ ∈ ({bC (g 0 : Q ⧸ D')} ∪ {bg ((Yd).α t₀), bg ((Yd).β t₀)} :
       Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) := by
-    refine Or.inr (Or.inl ?_)
-    change bC (π t₁ : Q ⧸ D') = bg ((Yd).α t₀)
-    rw [eα, ht₁]
+    change bC (π t₁ : Q ⧸ D') ∈ _
+    rcases ht₁ with h5 | h5
+    · exact Or.inr (Or.inl (by rw [eα, h5]))
+    · exact Or.inr (Or.inr (by rw [Set.mem_singleton_iff, eβ, h5]))
   have cu : -χ₁ (t₁ * φ a) = χ₁ t₁ := by rw [map_mul, T.xa, mul_neg_one, neg_neg]
   have cw : -χ₁ (t₁ * φ b * φ a * φ b) = χ₁ t₁ := by simp [T.xa, T.xb]
   have pu : (π (t₁ * φ a) : Q ⧸ D') = ((π t₁ * π (φ a) : Q) : Q ⧸ D') := by rw [map_mul]
@@ -127,12 +135,67 @@ theorem start_good {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
         rwa [e1, cw] at h3
   exact ⟨_, st', k₄, k₅, k₆, Or.inl (Or.inl rfl)⟩
 
-/-- **All bags are good for some state**, for each factor other than `1`. -/
-theorem good_state {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
-    (hm : 4 * L < orderOf (π (φ c) * π (φ b))) {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (k1 : k ≠ 1)
-    (k2 : k * k ≠ 1) : ∃ st : M → Fin 3, (Yd).Inv st ∧
+/-- **The start if there are no bands.** Then the first hexagon is itself the one in reserve. -/
+theorem start_good_one (hi : ∀ k, i k = 0) {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (k1 : k ≠ 1)
+    (k2 : k * k ≠ 1) : ∃ (S₀ : Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) (st₀ : M → Fin 3), (Yd).Inv st₀ ∧
+      (Yd).Sup bg st₀ S₀ ∧ Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg st₀ k S₀ ∧
+        bC (g 0 : Q ⧸ D') ∈ S₀ := by
+  have O := over_nu S T E R hn J h J₁ h₁
+  have B := T.bags E R hn J₁ h₁
+  have i2 : (Yd).Inv fun _ => 2 := fun _ _ => ⟨rfl, rfl⟩
+  have s2 : ∀ S : Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg), (Yd).Sup bg (fun _ => 2) S := fun S x _ h3 =>
+    absurd rfl h3
+  have nB : ∀ q q', ¬ Bd (π (φ a)) (π (φ b)) (π (φ c)) D' g i q q' := by
+    rintro q q' ⟨k, j, t, h0, hj, -⟩
+    rw [hi k] at hj; omega
+  have on0 : OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg (g 0 : Q ⧸ D') := Or.inl ⟨0, rfl⟩
+  have hoffC : ∀ {q : Q ⧸ D'}, ¬ OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg q → bC q ≠ bC (g 0 : Q ⧸ D') :=
+    fun hq h1 => hq ((ReflMap.bagC_on T.H' T.I' T.xa' T.xb' T.xc' E R on0).1 h1)
+  obtain ⟨t₁, -, hF, htp, hT, hTb, hX, hNb⟩ := T.first_hex E R hn J₁ h₁
+  have eα : ∀ t : M, bg ((Yd).α t) = bC ((π t * π (φ a) : Q) : Q ⧸ D') := fun t => congrArg _ (T.pα E R hn J₁ h₁ t)
+  have eβ : ∀ t : M, bg ((Yd).β t) = bC ((π t * π (φ b) * π (φ a) : Q) : Q ⧸ D') := fun t =>
+    congrArg _ (T.pβ E R hn J₁ h₁ t)
+  have h1 : (Yd).One (InC (φ b) (φ c) s i) bg (fun _ => 2) {bC (g 0 : Q ⧸ D')} := fun f fτ fp x y hx hy hxs hys =>
+    B.const f fτ (fun z => by
+      have e : (Yd).pair (fun _ => 2) z = (Yd).b z := Sys.pair_two rfl
+      rw [← e]; exact fp z) x y hx hy (hxs.trans hys.symm)
+  have h0 : bg t₁ ∈ ({bC (g 0 : Q ⧸ D')} : Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) := by
+    change bC (π t₁ : Q ⧸ D') = _; rw [htp]
+  have hne : bg ((Yd).β t₁) ≠ bg ((Yd).α t₁) := fun h2 => by
+    rw [eα, eβ] at h2
+    exact T.H'.ne3 (π t₁) (bag_single T.H' T.I' T.xa' T.xb' T.xc' E R hn hT hTb h2).symm
+  have cu : -χ₁ (t₁ * φ a) = χ₁ t₁ := by rw [map_mul, T.xa, mul_neg_one, neg_neg]
+  have cw : -χ₁ (t₁ * φ b * φ a * φ b) = χ₁ t₁ := by simp [T.xa, T.xb]
+  have pu : (π (t₁ * φ a) : Q ⧸ D') = ((π t₁ * π (φ a) : Q) : Q ⧸ D') := by rw [map_mul]
+  have pw : (π (t₁ * φ b * φ a * φ b) : Q ⧸ D') = ((π t₁ * π (φ b) * π (φ a) : Q) : Q ⧸ D') := by
+    rw [T.pt.2 (T.H.pb _)]; simp only [map_mul]
+  obtain ⟨st', k₄, k₅, k₆⟩ := Sys.reserve O B i2 (s2 _) hF h0 (fun h2 => hoffC hT ((eα t₁).symm.trans h2))
+    (fun h2 => hoffC hX ((eβ t₁).symm.trans h2)) k0 h1 hne.symm
+    (by
+      rw [show bC (π ((Yd).α t₁) : Q ⧸ D') = _ from eα t₁]
+      exact good_single S T E R hn J h J₁ h₁ k0 k1 hT (nB _))
+    (by
+      rw [show bC (π ((Yd).β t₁) : Q ⧸ D') = _ from eβ t₁]
+      exact good_single S T E R hn J h J₁ h₁ k0 k1 hX (nB _)) (k := kap k (χ₁ t₁)) (kap_ne k0 _) (kap_sq k2 _)
+    fun u hu f fc ft fb x hx => by
+      rcases hu with hu | hu
+      · have e1 : u = t₁ * φ a := hu
+        have h3 := cut_single S T E R hn J h J₁ h₁ k0 (u := u) (by rw [e1, pu]; exact hT) (by rw [e1, pu]; exact nB _)
+          fc ft fb hx
+        rwa [e1, cu] at h3
+      · have e1 : u = t₁ * φ b * φ a * φ b := hu.trans (be J₁ h₁ T.H t₁)
+        have h3 := cut_single S T E R hn J h J₁ h₁ k0 (u := u) (by rw [e1, pw]; exact hX)
+          (by rw [e1, pw]; exact nB _) fc ft fb hx
+        rwa [e1, cw] at h3
+  exact ⟨_, st', k₄, k₅, k₆, Or.inl rfl⟩
+
+/-- **All bags are good for some state**, for each factor other than `1`, if a part that contains the curve is. -/
+theorem good_state_of {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (k1 : k ≠ 1)
+    (hst : ∃ (S₀ : Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) (st₀ : M → Fin 3), (Yd).Inv st₀ ∧
+      (Yd).Sup bg st₀ S₀ ∧ Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg st₀ k S₀ ∧
+        bC (g 0 : Q ⧸ D') ∈ S₀) : ∃ st : M → Fin 3, (Yd).Inv st ∧
       Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg st k Set.univ := by
-  obtain ⟨S₀, st₀, h1, h2, h3, h4⟩ := start_good S T E R hn J h J₁ h₁ hL hm k0 k1 k2
+  obtain ⟨S₀, st₀, h1, h2, h3, h4⟩ := hst
   have : Finite (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg) := inferInstance
   have hP : ∀ k, bC (g k : Q ⧸ D') = bC (g 0 : Q ⧸ D') := fun k =>
     (ReflMap.bagC_on T.H' T.I' T.xa' T.xb' T.xc' E R (Or.inl ⟨0, rfl⟩)).2 (Or.inl ⟨k, rfl⟩)
@@ -164,6 +227,25 @@ theorem good_state {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
     rw [← e1] at hpC hv
     rw [← e2] at hqC
     exact T.pair_hex E R hn J₁ h₁ hI hpC hqC (fun k => by rw [hP]; exact hT h4) hv
+
+/-- The pairs of numbers for which the lift can start: the count gives a hexagon in reserve, or there are no bands, or the
+points form an icosahedron. `m` is the order of `bc` in the quotient, `n` the turn, `L` the number of common neighbours. -/
+def Room (m n L : ℕ) : Prop := 4 * L < m + 3 ∨ n = 1 ∨ m = 5 ∧ n = 2 ∧ L = 2
+
+/-- **All bags are good for some state**, for each factor other than `1`. -/
+theorem good_state_sharp {L : ℕ} (hL : ColCommon (π (φ a)) D' L) (hi : ∀ k, i k + 1 = n)
+    (hm : Room (orderOf (π (φ c) * π (φ b))) n L) {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (k1 : k ≠ 1)
+    (k2 : k * k ≠ 1) : ∃ st : M → Fin 3, (Yd).Inv st ∧
+      Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg st k Set.univ := by
+  refine good_state_of S T E R hn J h J₁ h₁ k0 k1 ?_
+  rcases hm with hm | hm | ⟨h5, hn2, rfl⟩
+  · refine start_good_of S T E R hn J h J₁ h₁ (fun t₀ _ hp h5 => ?_) k0 k1 k2
+    obtain ⟨t, k₁, k₂, k₃⟩ := T.reserve_hex_sharp E R hn J₁ h₁ hL hm hp h5
+    exact ⟨t, k₁, Or.inl k₂, k₃⟩
+  · exact start_good_one S T E R hn J h J₁ h₁ (fun k => by have := hi k; omega) k0 k1 k2
+  · refine start_good_of S T E R hn J h J₁ h₁ (fun t₀ ht₀ _ _ => ?_) k0 k1 k2
+    obtain ⟨t, k₁, k₂, k₃⟩ := T.reserve_five E R hn J₁ h₁ h5 hn2 hL
+    exact ⟨t, k₁, Or.inr (by rw [ht₀]; exact k₂), k₃⟩
 
 end
 
