@@ -10,7 +10,8 @@ it is checked that it visits every element exactly once.
 For the groups PGL(2,53) and PSL(2,53) only the hypotheses are checked. In the examples of Theorem 4 (c),
 Theorem 9 (b) and Theorem 10 (b) no links are left out. The graphs for Theorem 9 are given by a group and generators t, y
 as at the end of section 6. For them the script also counts the 6-cycles on a vertex, and it gives an
-upper bound for the number of automorphisms that fix a vertex.
+upper bound for the number of automorphisms that fix a vertex. In the examples of Theorem 11 the switch
+goes along a closed walk of the graph, as in the last part of section 6.
 
 usage: python3 check_straight.py            the examples of section 7 (about four minutes)
        python3 check_straight.py 4 5        only those of Theorems 4 and 5; 0 is the last group
@@ -20,6 +21,9 @@ import random
 import sys
 
 STATES = {'A': (1, 0, 3, 2, 5, 4), 'B': (5, 2, 1, 4, 3, 0), 'O': (3, 4, 5, 0, 1, 2)}
+# the edges of a hexagon in the states A and B, and on a closed walk that goes from 0 to 1 (Theorem 11)
+EDGES = {'A': ((0, 1), (2, 3), (4, 5)), 'B': ((1, 2), (3, 4), (5, 0)),
+         'P': ((5, 0), (0, 1), (1, 2), (3, 4)), 'Q': ((2, 3), (4, 5))}
 
 
 # --- two kinds of elements: permutations, and 2 x 2 matrices over Z/p up to scalars -------------------
@@ -38,6 +42,32 @@ def mat_mul(p):
         e, f, g, h = y
         return norm(((a * e + b * g) % p, (a * f + b * h) % p, (c * e + d * g) % p, (c * f + d * h) % p))
     return mul, norm
+
+
+def sl_mul(p):
+    """2 x 2 matrices over Z/p, not up to scalars."""
+    def mul(x, y):
+        a, b, c, d = x
+        e, f, g, h = y
+        return ((a * e + b * g) % p, (a * f + b * h) % p, (c * e + d * g) % p, (c * f + d * h) % p)
+    return mul
+
+
+def line32(a, b, c, d):
+    """A 2 x 2 matrix over the field with 32 elements, as a permutation of the 33 points z = 0, ..., 31, infinity
+    of the projective line. The elements of the field are polynomials over Z/2 modulo t^5 + t^2 + 1, written in
+    binary, so 2 is t."""
+    def times(x, y):
+        r = 0
+        for i in range(5):
+            r = (r << 1) ^ (37 if r & 16 else 0) ^ (x if y >> (4 - i) & 1 else 0)
+        return r
+    inv = {x: y for x in range(32) for y in range(32) if times(x, y) == 1}
+    res = []
+    for x, y in [(z, 1) for z in range(32)] + [(1, 0)]:          # row vectors, multiplied from the right
+        u, v = times(x, a) ^ times(y, c), times(x, b) ^ times(y, d)
+        res.append(times(u, inv[v]) if v else 32)
+    return tuple(res)
 
 
 def group(gens, mul, one, limit=10 ** 6):
@@ -257,8 +287,43 @@ class System:
         assert len(set(cnt.values())) == 1
         return cnt[0]
 
+    def chain(self, word):
+        """Theorem 11: the hexagons on the closed walk 1, x, xy, xyx, ... for the word xy. The letters A
+        and B are the inverses of a and b. Every hexagon is listed from the vertex where the walk enters it
+        in the direction of the walk."""
+        x, res = 0, []
+        while x or not res or len(res) % 2:
+            c = word[len(res) % 2]
+            h, i = self.at[x + self.size * (c in 'Ab')]
+            e = self.hex[h][i:] + self.hex[h][:i]
+            res.append((h, e if c in 'ab' else e[:1] + e[:0:-1]))
+            x = self.el[res[-1][1][1]]
+        return res
+
+    def chain_apart(self, word):
+        """The points of the walk, and the third points of every second hexagon, are different."""
+        walk = self.chain(word)
+        P = [self.point[e[0]] for h, e in walk] + [self.point[e[2]] for h, e in walk[1::2]]
+        return len(set(P)) == len(P)
+
+    def short(self, mate, out, free):
+        """The free hexagons on all circles but the longest one."""
+        seen, circ = [False] * len(mate), []
+        for x in range(len(mate)):
+            if not seen[x] and not out[x]:
+                c = []
+                while not seen[x]:
+                    seen[x] = True
+                    c.append(x)
+                    x = self.link[x]
+                    seen[x] = True
+                    x = mate[x]
+                circ.append(c)
+        circ.sort(key=len)
+        return [h for c in circ[:-1] for h in {self.at[x][0] for x in c} if h in free]
+
     # --- the construction -----------------------------------------------------------------------------
-    def cycle(self, rng, explode=True):
+    def cycle(self, rng, explode=True, chain=None):
         """A Hamilton cycle of the Cayley graph as a list of elements, by the construction."""
         V, out = len(self.link), [False] * len(self.link)
         state = ['O'] * len(self.hex)
@@ -280,6 +345,12 @@ class System:
                 state[h] = 'F' if two else 'E'
                 for x, y in ((1, 2), (4, 5)) if two else ((1, 5), (2, 4)):
                     mate[e[x]], mate[e[y]] = e[y], e[x]
+        turned = {}
+        for k, (h, e) in enumerate(self.chain(chain) if chain else []):
+            state[h], turned[h] = 'PQ'[k % 2], e
+            for x, y in ((2, 3), (4, 5)) if k % 2 else ((2, 5), (3, 4)):
+                mate[e[x]], mate[e[y]] = e[y], e[x]
+            out[e[0]] = out[e[1]] = True
         free = [h for h, s in enumerate(state) if s == 'O']
 
         def put(h, s):
@@ -326,6 +397,11 @@ class System:
                 x, y = (find(self.point[self.hex[h][(i + k) % 6]]) for k in (1, 2))
                 root[x] = y
                 comp -= 1
+            if s in 'PQ':
+                for i in (1, 2) if s == 'Q' else (1,):
+                    x, y = (find(self.point[turned[h][k]]) for k in (0, i))
+                    root[x] = y
+                    comp -= x != y
         order_ = free[:]
         rng.shuffle(order_)
         for h in order_:
@@ -337,12 +413,14 @@ class System:
                 put(h, 'A')
         start = comp
         # switch single hexagons as long as the number of circles does not grow
-        steps = 0
+        steps, near = 0, []
         while comp > 1:
             steps += 1
             if steps > 200000:
                 return None
-            h = rng.choice(free)
+            if chain and (steps % 50 == 1 or not near):   # faster: most switches at circles that are not the longest
+                near = self.short(mate, out, set(free))
+            h = rng.choice(near if near and rng.random() < 0.9 else free)
             r = outside(h)
             old = circles(r, state[h])
             s = rng.choice([s for s in 'ABO' if s != state[h]])
@@ -350,6 +428,7 @@ class System:
             if new <= old:
                 put(h, s)
                 comp += new - old
+                near = near if new == old else []
         # Lemma 2: replace the diagonals one at a time
         for h in free:
             if state[h] == 'O':
@@ -357,6 +436,19 @@ class System:
                 put(h, next(s for s in 'AB' if circles(r, s) == 1))
         self.info = (start, steps)
         # the closed walk
+        if chain:
+            nb = [[] for _ in range(self.size)]
+            for h, s in enumerate(state):
+                e = [self.el[x] for x in turned.get(h, self.hex[h])]
+                for i, j in EDGES[s]:
+                    nb[e[i]].append(e[j])
+                    nb[e[j]].append(e[i])
+            assert all(len(y) == 2 for y in nb)
+            w = [0, nb[0][0]]
+            while w[-1]:
+                y = nb[w[-1]]
+                w.append(y[0] if y[0] != w[-2] else y[1])
+            return w[:-1]
         w, x = [], next(x for x in range(V) if not out[x])
         first = x
         while True:
@@ -404,12 +496,25 @@ def describe(kind, tab):
     return '|ab| = %d, |a^3b^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 0, 0, 1, 1, 1)))
 
 
-def run(name, kind, gens, mul, one, build=True, small=False, older=False, odd=False):
-    """small: a group in which n is odd and below 27. The theorem says nothing about it.
+def run(name, kind, gens, mul, one, build=True, small=False, older=False, odd=False, chain=None):
+    """small: a group in which n is odd and too small, so that the theorem says nothing about it.
     older: an example of Theorem 4 (c), with a condition on K only.
-    odd: an example of Theorem 9 (b) or 10 (b), with an odd number of points and any n."""
+    odd: an example of Theorem 9 (b) or 10 (b), with an odd number of points and any n.
+    chain: an example of Theorem 11, with this word of two letters."""
     tab = group(gens, mul, one)
     S = System(kind, tab)
+    if chain:
+        n, c, ok = S.h1(), len(S.chain(chain)) // 2, S.connected and S.points % 2 == 0 and S.chain_apart(chain)
+        ok = ok and n is not None and n % 2 == 1 and c % 2 == 0 and (n >= 12 * c) != small
+        line = '%s, order %d: %s, |%s| = %d; n = %s, %d points, %sbipartite' % (name, S.size, describe(kind, tab),
+            {'aa': 'a^2', 'aB': 'ab^-1', 'bb': 'b^2'}[chain], c, n, S.points, '' if S.bipartite() else 'not ')
+        line += '; HYPOTHESES FAIL' if not ok else '; n is too small for the theorem' if small else '; hypotheses hold'
+        if build and ok:
+            w = S.cycle(random.Random(1), False, chain)
+            ok = w is not None and S.is_hamilton(w)
+            line += '; cycle %s (%d components after the first pass, %d steps)' % ('found and walked' if ok else 'NOT FOUND', *S.info)
+        print(line, flush=True)
+        return ok
     if kind == 'coset':
         name += ', order %d; graph' % len(tab[0])
     if older:
@@ -486,19 +591,29 @@ def random_gens(rng, kind):
 
 def random_main(count):
     rng, good = random.Random(2), True
-    for kind in ('three', 'six', 'sixsix', 'even', 'evenin', 'braid', 'product'):
+    for kind in ('three', 'six', 'sixsix', 'even', 'evenin', 'braid', 'product', 'odd'):
         seen = done = 0
         while done < count:
-            gens = random_gens(rng, kind)
+            gens = random_gens(rng, 'product' if kind == 'odd' else kind)
             tab = group(gens, perm_mul, tuple(range(len(gens[0]))), 3000)
             if tab is None:
                 continue
             try:
-                S = System(kind, tab)
+                S = System('product' if kind == 'odd' else kind, tab)
             except AssertionError:
                 continue
             n = S.h1()
             seen += 1
+            if kind == 'odd':                     # as in Theorem 11, but n may be too small for it
+                if S.connected and n is not None and n % 2 and S.points % 2 == 0:
+                    words = [x for x in ('aa', 'aB', 'bb') if len(S.chain(x)) % 4 == 0 and S.chain_apart(x)]
+                    if words:
+                        done += 1
+                        w = S.cycle(rng, False, words[0])
+                        ok = w is not None and S.is_hamilton(w)
+                        good &= ok
+                        print('odd: order %d, %s, walk of length %d, n = %d: %s' % (S.size, describe('product', tab), len(S.chain(words[0])), n, 'cycle walked' if ok else 'NO CYCLE FOUND'), flush=True)
+                continue
             if not S.connected or n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or (n >= 27 and kind != 'product')):
                 continue
             done += 1
@@ -577,14 +692,21 @@ def examples(which):
         ok &= pgl(19, 'product', [(1, 2, 15, 17), (1, 11, 14, 13)], name='PSL(2,%d)')
         ok &= pgl(53, 'product', [(1, 46, 30, 9), (1, 3, 6, 42)], False, name='PSL(2,%d)')
         ok &= run('AGL(1,37)', 'product', [tuple((2 * z + 1) % 37 for z in range(37)), tuple(13 * z % 37 for z in range(37))], perm_mul, tuple(range(37)), odd=True)
+    if 11 in which:
+        print('Theorem 11 (a), (b): a, b; n is odd')
+        ok &= run('SL(2,32)', 'product', [line32(2, 1, 1, 0), line32(18, 1, 1, 0)], perm_mul, tuple(range(33)), chain='aB')
+        ok &= run('PSL(2,53)', 'product', [(1, 46, 33, 33), (1, 17, 38, 50)], mat_mul(53)[0], (1, 0, 0, 1), False, chain='aB')
+        ok &= run('PSL(2,73)', 'product', [(1, 29, 24, 40), (1, 18, 5, 42)], mat_mul(73)[0], (1, 0, 0, 1), False, chain='aa')
+        ok &= run('SL(2,71)', 'product', [(12, 1, 70, 0), (70, 1, 12, 58)], sl_mul(71), (1, 0, 0, 1), False, chain='aa')
     if 0 in which:
         print('Outside the theorems: n odd and small')
         ok &= pgl(13, 'three', [(1, 5, 8, 12), (0, 1, 5, 0), (1, 9, 5, 12)], small=True)
         ok &= pgl(17, 'six', [(1, 6, 16, 16), (1, 4, 13, 6)], small=True)
+        ok &= run('PSL(2,17)', 'product', [(1, 0, 4, 8), (1, 10, 2, 4)], mat_mul(17)[0], (1, 0, 0, 1), small=True, chain='aa')
     return ok
 
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['random']:
         sys.exit(0 if random_main(int(sys.argv[2])) else 1)
-    sys.exit(0 if examples([int(k) for k in sys.argv[1:]] or [1, 2, 3, 4, 5, 9, 10, 0]) else 1)
+    sys.exit(0 if examples([int(k) for k in sys.argv[1:]] or [1, 2, 3, 4, 5, 9, 10, 11, 0]) else 1)
