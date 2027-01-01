@@ -12,7 +12,7 @@ In particular |bc| ≥ 4,292,470 |K| is enough. For |bc| even m′ ≥ 2.7 · 10
 
 | case | bound for m′ | where |
 |---|---|---|
-| K inside ⟨bc⟩, \|bc\| even | 5 (4 for \|K\| even) | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
+| K inside ⟨bc⟩, \|bc\| even | every m′ except 3 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K inside ⟨bc⟩, \|bc\| odd | 4,292,470 | Theorem 6 |
 | K contains a reflection r, (rb)² ∈ K₀ | 8 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K contains a reflection r, (rb)² ∉ K₀ | 2.7 · 10⁶ (10⁶ for m′ odd) | Theorem 10 |
@@ -97,7 +97,7 @@ Proof (outline). As in section 4 it is enough to find a suitable 2-factor in G/K
 
 > **Theorem 8.** Let K contain an element r outside ⟨bc⟩ with (rb)² ∈ K₀, and let m′ ≥ 44. Then X has a Hamilton cycle. (|bc| is then even; |K₀| may be even or odd.)
 
-For |K| odd Theorem 7 is the theorem of [EXPLODE_SHARP.md](EXPLODE_SHARP.md). Before, 168,000 and 177,031 were needed. A sharper count lowers 44 to 8 in both theorems (10 in Theorem 7 if |K| is odd), see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
+For |K| odd Theorem 7 is the theorem of [EXPLODE_SHARP.md](EXPLODE_SHARP.md). Before, 168,000 and 177,031 were needed. A sharper count lowers 44 to 8 in both theorems, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
 
 Proof (outline). Explode the point P = D, and let d = 2n. For |K| even, and also for Theorem 8 when r commutes with ab, the 2-factor has v − 1 cycles, an odd number: one over each point that is not a neighbour of P, and two over each of n pairs of neighbours. We need a tree of hexagons away from P on these cycles.
 1. Count the hexagons in units, as in EXPLODE_SHARP.md. A cycle of the first kind has degree n, the others n − 1, and two cycles share at most 2 units. The automorphism that exchanges the two cycles over a pair gives this, and it gives lower bounds for the number of units between a set of cycles and its complement.
@@ -146,6 +146,7 @@ The same count gives a Hamilton cycle for K = {1, r}, (rb)² ≠ 1 and |bc| of e
 
 - Groups in which |bc|/|K₀| and the same number for |ac| are both below the bounds in section 1. For many of them better bounds are known: see CHAINS.md and [small_m/SMALL_M.md](small_m/SMALL_M.md).
 - [STRAIGHT.md](STRAIGHT.md) settles many of them without a condition on |ac| and |bc|: it needs |abac| ≥ 27, or even and at least 6, and ⟨aba, c⟩ ∩ a⟨aba, c⟩a = 1.
+- [THREE_ORDERS.md](THREE_ORDERS.md) uses this for |ac| odd: if ⟨aba, c⟩ ∩ a⟨aba, c⟩a = 1, 100 neighbours per point are enough. For |bc| odd the same holds if a coset of ⟨a, c⟩ has at least 100 neighbours.
 - The 4,292,470 comes from chains of three hexagons that are all pure (CHAINS.md, Theorem 7). The 2.7 · 10⁶ comes from m′ even with m′ < 96(j + 1) and many solutions.
 
 *Computed.* Theorem 2: in 7 sets of parameters in small groups with κ ≠ 1, 3 divided v and the number of cycles after step 2 was as predicted; the lift was tried in one group, of order 720, and gave one cycle. Theorem 3: step 1 held in a small model of the elements near D and aD for 100 sets of parameters. Theorem 5: steps 1 to 3 held for about 210,000 random pairs of permutations of 6 to 10 points; E never had more than 4 elements there. Section 7: in random groups of order at most 6000 the number of cycles was always v − 1, and the tree existed in every tested case except d = 6, v = 8 with |K| = 2, 4, 8, 10; for the orders 96, 192, 384 of these four groups a random search found a Hamilton cycle, and order 480 was not tried there. Theorems 6, 9 and 10 were not tested. Theorem 11: for 345 cases with |bc| from 6 to 44, in PGL(2, p) and affine groups, the number of cycles was odd, and a tree existed in the 341 cases where we looked for it; these are far below the bound, so the statement may be true for small |bc| as well.

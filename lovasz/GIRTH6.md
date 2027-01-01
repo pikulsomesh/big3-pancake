@@ -206,5 +206,5 @@ Our lemma check works over GF(2¹⁶) with random values in place of variables. 
 
 ## 10. Still open
 
-- A Hamilton cycle for bipartite X of type (c) when the number of cycles is even. No choice of the kind used here can give one. In type (b), a Hamilton cycle when the surface is orientable and n ≡ 0 (mod 4); part of this is known, see section 9.
+- A Hamilton cycle for bipartite X of type (c) when the number of cycles is even. No choice of the kind used here can give one. [STRAIGHT.md](STRAIGHT.md), Theorem 9, finds one for many of these graphs by a change along one closed walk. In type (b), a Hamilton cycle when the surface is orientable and n ≡ 0 (mod 4); part of this is known, see section 9.
 - Other girths, and longer even cycles in place of hexagons: see [GIRTH_OTHER.md](GIRTH_OTHER.md).

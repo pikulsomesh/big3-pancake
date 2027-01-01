@@ -20,3 +20,9 @@ import Straight.Three
 import Straight.Six
 import Straight.SixNB
 import Straight.SixSix
+import Straight.Haar
+import Straight.Copies
+import Straight.Path
+import Straight.Half
+import Straight.Even
+import Straight.Transitive
