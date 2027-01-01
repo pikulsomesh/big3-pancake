@@ -932,7 +932,7 @@ The checks listed at the top were run for these files too.
 | `ThreeLift/Main.lean`, `Final.lean` | from the tree to the Hamilton cycle; Theorem 7 | 7 |
 | `ThreeLift/All.lean` | Theorem 8 | 7 |
 
-`ThreeSmall/` proves the theorems of [`../THIRD_ODD.md`](../THIRD_ODD.md) and [`../THIRD_EVEN.md`](../THIRD_EVEN.md). THIRD_ODD.md: any overlap of ⟨aba, c⟩, and |abac|/|K₀| odd, except one case with 45. THIRD_EVEN.md: a reflection r in the overlap with (r·aba)² ∉ K₀, and |abac|/|K₀| even or odd. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+`ThreeSmall/` proves the theorems of [`../THIRD_ODD.md`](../THIRD_ODD.md) and [`../THIRD_EVEN.md`](../THIRD_EVEN.md). THIRD_ODD.md: any overlap of ⟨aba, c⟩, and |abac|/|K₀| odd. THIRD_EVEN.md: a reflection r in the overlap with (r·aba)² ∉ K₀, and |abac|/|K₀| even or odd. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
 
 | Lean | content | section |
 |---|---|---|
@@ -943,9 +943,10 @@ The checks listed at the top were run for these files too.
 | `ThreeSmall/Lift.lean` | a tree and a start are enough, for every ratio | ODD 2, EVEN 1 |
 | `ThreeSmall/Third.lean` | the ratio is odd: k prime to m; m prime; at most two common neighbours | ODD 1, 2 |
 | `ThreeSmall/All.lean` | every odd ratio except 9, 15, 21, 33, 35, 39 and 45 | ODD 1 |
-| `ThreeSmall/Cells.lean` | the trees of `ReflCells/` for these seven ratios; Theorems 1 and 2 | ODD 1 |
+| `ThreeSmall/Cells.lean` | the trees of `ReflCells/` for these seven ratios, 45 only in part | ODD 1 |
+| `ThreeSmall/Every.lean` | the trees of `ReflCells45/` and `ReflCellsEven/` in the same form; every odd ratio; Theorem 1 (c) and Theorem 2 (a) for m ≥ 13 | ODD 1, EVEN 3 |
 | `ThreeSmall/EvenTree.lean`, `Short.lean` | the trees of `ReflEvenCubic/`, `AnyBags/`, `ReflShift/` and `ReflCore/` in the same form | EVEN 3 |
-| `ThreeSmall/Even.lean` | Theorem 1 (a), (c) and Theorem 2 (a) | EVEN 3 |
+| `ThreeSmall/Even.lean` | Theorem 1 (a), and Theorem 1 (c) and 2 (a) for k prime to m | EVEN 3 |
 | `ThreeSmall/Few.lean` | Theorem 1 (b), Theorem 2 (b), (c) and Theorem 3 | EVEN 3 |
 
 `ThreeEven/` proves the theorem of [`../THIRD_SQUARE.md`](../THIRD_SQUARE.md): ⟨aba, c⟩ ∩ a⟨aba, c⟩a contains a reflection r with (r · aba)² in the overlap. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.

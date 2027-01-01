@@ -8,7 +8,7 @@ m = |abac| / |K0| is odd and small.
    All steps are carried out as in check_three_lift.py, and the Hamilton cycle is walked: every step is a generator and
    every element is visited exactly once. The tree and the choices in G are found by a random search.
 2. m = 5 and the turn 2: the hexagon in reserve of section 3, on the third point of the first hexagon.
-3. The list of the numbers m and k that are left, from the conditions of the theorem.
+3. Every odd m and every k belong to a case of section 1 of THIRD_ODD.md, for m below 2000.
 
 usage: python3 check_third_odd.py       (about 20 seconds)
 """
@@ -124,11 +124,10 @@ def main():
     for m in range(3, 2000, 2):
         w = sum(1 for p in range(2, m + 1) if m % p == 0 and all(p % q for q in range(2, p)))
         for k in range(1, (m + 1) // 2):
-            if not (m >= 47 or gcd(k, m) == 1 or w == 1 and m >= 23 or m in (9, 15, 21, 33, 35, 39)
-                    or m == 45 and (k % 5 == 0 or k % 9 == 0)):
+            if not (m >= 47 or gcd(k, m) == 1 or w == 1 and m >= 23 or m in (9, 15, 21, 33, 35, 39, 45)):
                 left.append((m, k))
-    print('left (m, k), only if two points on a hexagon have more than 2 common neighbours:', *left)
-    assert left == [(45, 3), (45, 6), (45, 12), (45, 21)]
+    assert not left
+    print('every odd m < 2000 and every k are in one of the cases')
 
 
 if __name__ == '__main__':
