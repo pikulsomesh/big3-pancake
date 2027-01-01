@@ -61,7 +61,7 @@ All 1,878 cases of order up to 511 were tried later, with one failure (up to exc
 
 **Why it is hard.** Glue a disc to every line and to every switched octagon. The number of cycles is the number of boundary circles of this surface. So one asks for a spanning sub-hypermap with one boundary circle, with all hyperedges of size 4. For edges (size 2) such a subgraph always exists, and for size 3 Lovász's matroid parity theorem decides. For size 4 we know no such theorem. For related notions see [Cori and Hetyei, *Spanning hypertrees, vertex tours and meanders*](https://arxiv.org/abs/2110.00176).
 
-**Proved since.** [PAIR_LINES.md](PAIR_LINES.md) gives a Hamilton cycle when (ab)² maps ⟨b, c⟩ to itself, except for some groups with 4 dividing |bc|.
+**Proved since.** [PAIR_LINES.md](PAIR_LINES.md) gives a Hamilton cycle whenever |ab| = 4, |bc| ≥ 3 and (ab)² maps ⟨b, c⟩ to itself.
 
 ## 5. Dead ends
 

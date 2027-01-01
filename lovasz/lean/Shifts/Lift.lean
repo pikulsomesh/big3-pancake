@@ -178,16 +178,16 @@ lemma closure_subtype {G : Type u} [Group G] {S : Set G} {H : Subgroup G}
   rwa [← Subtype.ext (show (y : G) = x from hyx)]
 
 /-- A tour of an orbit of `H`, seen as a set with an action of `H`, is a tour of the orbit in `V`. -/
-lemma tour_of_hasTour {G : Type u} {V : Type v} [Group G] [MulAction G V] {S : Set G}
-    {H : Subgroup G} {o : V} (h : HasTour {x : H | (x : G) ∈ S} (MulAction.orbit H o)) :
-    ∃ κ : Perm V, Tour S H (MulAction.orbit H o) κ := by
-  classical
-  obtain ⟨κ, hκ⟩ := h
+lemma Tour.ofSubtype {G : Type u} {V : Type v} [Group G] [MulAction G V] {S : Set G}
+    {H : Subgroup G} {o : V} [DecidablePred (· ∈ MulAction.orbit H o)]
+    {κ : Perm (MulAction.orbit H o)}
+    (hκ : Tour {x : H | (x : G) ∈ S} ⊤ (Set.univ : Set (MulAction.orbit H o)) κ) :
+    Tour S H (MulAction.orbit H o) (Perm.ofSubtype κ) := by
   have e1 : ∀ x : MulAction.orbit H o, Perm.ofSubtype κ (x : V) = κ x :=
     fun x => Perm.ofSubtype_apply_coe κ x
   have e2 : ∀ (i : ℤ) (x : MulAction.orbit H o), ((Perm.ofSubtype κ) ^ i) (x : V) = (κ ^ i) x :=
     fun i x => by rw [← map_zpow]; exact Perm.ofSubtype_apply_coe _ x
-  refine ⟨Perm.ofSubtype κ, fun x hx => Perm.ofSubtype_apply_of_not_mem κ hx, ?_, ?_⟩
+  refine ⟨fun x hx => Perm.ofSubtype_apply_of_not_mem κ hx, ?_, ?_⟩
   · intro x hx
     obtain ⟨t, h2, -, h3⟩ := hκ.arc ⟨x, hx⟩ trivial
     exact ⟨t, h2, t.2, by rw [e1 ⟨x, hx⟩, h3]; rfl⟩
@@ -199,6 +199,13 @@ lemma tour_of_hasTour {G : Type u} {V : Type v} [Group G] [MulAction G V] {S : S
     · rintro ⟨i, hi⟩
       rw [e2 i ⟨x, hx⟩] at hi
       rw [← hi]; exact ((κ ^ i) ⟨x, hx⟩).2
+
+lemma tour_of_hasTour {G : Type u} {V : Type v} [Group G] [MulAction G V] {S : Set G}
+    {H : Subgroup G} {o : V} (h : HasTour {x : H | (x : G) ∈ S} (MulAction.orbit H o)) :
+    ∃ κ : Perm V, Tour S H (MulAction.orbit H o) κ := by
+  classical
+  obtain ⟨κ, hκ⟩ := h
+  exact ⟨_, hκ.ofSubtype⟩
 
 /-- The conjugates of `r` are in `S`, and they generate the normal closure of `r`. -/
 lemma normalClosure_le_closure {G : Type u} [Group G] {S : Set G}
