@@ -19,7 +19,7 @@ structure SysS {V T : Type u} [Fintype V] [Fintype T] (τ : T → Finset V) (w :
     Prop where
   card3 : ∀ t, (τ t).card = 3
   upos : 0 < u
-  hn : 8 ≤ n
+  hn : 6 ≤ n
   w12 : ∀ x, w x = 1 ∨ w x = 2
   deg : ∀ x, (univ.filter fun t => x ∈ τ t).card + 2 * u * (w x - 1) = u * (n * w x)
   cod : ∀ x y, x ≠ y → (univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card ≤ u * (w x * w y)
@@ -110,7 +110,7 @@ lemma exists_share (Y : N.P) : ∃ x : Finset N.P → ℚ,
     ∀ B, Sh N w n u B Y (x B) := by
   obtain ⟨h1, h2, h3⟩ := part_X H N Y
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (8 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (6 : ℚ) ≤ n := by exact_mod_cast H.hn
   have hT : (tt N Y / u : ℚ) = ∑ B ∈ (big N).filter (fun B => Y ∈ B), (cT N B Y / u : ℚ) := by
     rw [tt_eq, ← sum_div]; push_cast; rfl
   have hsz := sz_pos N Y
@@ -265,7 +265,7 @@ lemma one_ge {B S O : Finset N.P} (hSO : S ∪ O = B) (hS : ∀ Y ∈ S, sz N Y 
 
 lemma two_T {B : Finset N.P} {Z : N.P} (h : sz N Z = 2) : (cT N B Z / u : ℚ) ≤ 4 * n - 4 := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (8 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (6 : ℚ) ≤ n := by exact_mod_cast H.hn
   obtain ⟨-, h5, -⟩ := part_X H N Z
   have h6 : (cT N B Z : ℚ) ≤ (∑ t, ct N Z t : ℕ) := by
     exact_mod_cast sum_le_sum fun t _ => by split_ifs <;> simp
