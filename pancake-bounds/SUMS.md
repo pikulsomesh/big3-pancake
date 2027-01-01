@@ -27,7 +27,7 @@ flips. So flips with a blank on top before and after are free.
 ## What this does not show
 
 - **It does not settle whether P(n)/n converges.** It only bounds how far the limit inferior can lie below the cost of stacks without consecutive neighbours.
-- **P₀ is not P.** By computer P₀(n) = P(n) for n = 4 to 10 (not in Lean). We did not prove that they agree up to o(n).
+- **P₀ is not P.** By computer P₀(n) = P(n) for n = 4 to 11 (not in Lean). We did not prove that they agree up to o(n).
 - **It gives no better number for the lower bound today.** Statement 4 beats the known 13/12 only if limsup P₀(n)/n > 5/4, which is not known. As P₀(n) ≤ P(n) ≤ (4/3 + o(1)) n, it can never give more than 10/9.
 - The factors 1/3 and 1/2 are what this proof gives. We do not know whether they are best possible.
 - C is not computed.
