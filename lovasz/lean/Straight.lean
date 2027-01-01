@@ -28,3 +28,9 @@ import Straight.Even
 import Straight.Transitive
 import Straight.Flags
 import Straight.ProductThree
+import Straight.Contract
+import Straight.Pattern
+import Straight.Chain
+import Straight.Swap
+import Straight.ProductOdd
+import Straight.SL2
