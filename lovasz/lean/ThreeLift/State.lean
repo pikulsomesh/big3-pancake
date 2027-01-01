@@ -48,14 +48,14 @@ local notation "bg" => (fun x : M => bagC (π (φ a)) (π (φ b)) (π (φ c)) D'
 include S T E R hn
 
 /-- **The start.** A part of the bags that contains the curve is good for some state, if there is a hexagon in reserve: it has
-one point in common with the first hexagon, and its two other points are in no band and next to neither `P₀` nor `P₁`. -/
+one point in common with the first hexagon, and its two other points are in no band, off the curve, and not on the first hexagon. -/
 theorem start_good_of (hres : ∀ t₀ : M, π t₀ = g 0 * π (φ b) * r →
       ¬ OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg ((π t₀ * π (φ a) : Q) : Q ⧸ D') →
       (∀ k, Nb (π (φ a)) D' (g k : Q ⧸ D') ((π t₀ * π (φ a) : Q) : Q ⧸ D')) →
       ∃ t : M, (Yd).Fr t ∧ ((π t : Q ⧸ D') = (π t₀ * π (φ a) : Q) ∨ (π t : Q ⧸ D') = (π t₀ * π (φ b) * π (φ a) : Q)) ∧
         ∀ q : Q ⧸ D', q = (π t * π (φ a) : Q) ∨ q = (π t * π (φ b) * π (φ a) : Q) →
           ¬ OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg q ∧
-          (∀ q', ¬ Bd (π (φ a)) (π (φ b)) (π (φ c)) D' g i q q') ∧ ∀ k, ¬ Nb (π (φ a)) D' (g k : Q ⧸ D') q)
+          (∀ q', ¬ Bd (π (φ a)) (π (φ b)) (π (φ c)) D' g i q q') ∧ q ≠ (π t₀ * π (φ a) : Q) ∧ q ≠ (π t₀ * π (φ b) * π (φ a) : Q))
     {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (k1 : k ≠ 1)
     (k2 : k * k ≠ 1) : ∃ (S₀ : Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) (st₀ : M → Fin 3), (Yd).Inv st₀ ∧
       (Yd).Sup bg st₀ S₀ ∧ Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg st₀ k S₀ ∧
@@ -89,21 +89,19 @@ theorem start_good_of (hres : ∀ t₀ : M, π t₀ = g 0 * π (φ b) * r →
     (fun h2 => hoffC hX ((eβ t₀).symm.trans h2))
     fun h2 => absurd h2 (hne t₀ hTb hT)
   obtain ⟨t₁, hF₁, ht₁, hq⟩ := hres t₀ ht₀ hT hNb
-  obtain ⟨u1, u2, u3⟩ := hq _ (Or.inl rfl)
-  obtain ⟨w1, w2, w3⟩ := hq _ (Or.inr rfl)
+  obtain ⟨u1, u2, u3, u4⟩ := hq _ (Or.inl rfl)
+  obtain ⟨w1, w2, w3, w4⟩ := hq _ (Or.inr rfl)
   have hnot : ∀ q : Q ⧸ D', ¬ OnC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg q →
-      (∀ q', ¬ Bd (π (φ a)) (π (φ b)) (π (φ c)) D' g i q q') → (∀ k, ¬ Nb (π (φ a)) D' (g k : Q ⧸ D') q) →
+      (∀ q', ¬ Bd (π (φ a)) (π (φ b)) (π (φ c)) D' g i q q') → q ≠ (π t₀ * π (φ a) : Q) → q ≠ (π t₀ * π (φ b) * π (φ a) : Q) →
       bC q ∉ ({bC (g 0 : Q ⧸ D')} ∪ {bg ((Yd).α t₀), bg ((Yd).β t₀)} :
         Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) := by
-    intro q h2 h3 h4 h5
+    intro q h2 h3 h4 h4' h5
     rcases h5 with h5 | h5 | h5
     · exact hoffC h2 h5
     · rw [eα] at h5
-      have h6 := bag_single T.H' T.I' T.xa' T.xb' T.xc' E R hn h2 h3 h5.symm
-      exact h4 0 (h6 ▸ hNb 0)
+      exact h4 (bag_single T.H' T.I' T.xa' T.xb' T.xc' E R hn h2 h3 h5.symm).symm
     · rw [eβ] at h5
-      have h6 := bag_single T.H' T.I' T.xa' T.xb' T.xc' E R hn h2 h3 h5.symm
-      exact h4 0 ⟨π t₀ * π (φ b), by rw [T.H'.pb, htp], h6⟩
+      exact h4' (bag_single T.H' T.I' T.xa' T.xb' T.xc' E R hn h2 h3 h5.symm).symm
   have h0' : bg t₁ ∈ ({bC (g 0 : Q ⧸ D')} ∪ {bg ((Yd).α t₀), bg ((Yd).β t₀)} :
       Set (Cyl (π (φ a)) (π (φ b)) (π (φ c)) g i neg)) := by
     change bC (π t₁ : Q ⧸ D') ∈ _
@@ -115,8 +113,8 @@ theorem start_good_of (hres : ∀ t₀ : M, π t₀ = g 0 * π (φ b) * r →
   have pu : (π (t₁ * φ a) : Q ⧸ D') = ((π t₁ * π (φ a) : Q) : Q ⧸ D') := by rw [map_mul]
   have pw : (π (t₁ * φ b * φ a * φ b) : Q ⧸ D') = ((π t₁ * π (φ b) * π (φ a) : Q) : Q ⧸ D') := by
     rw [T.pt.2 (T.H.pb _)]; simp only [map_mul]
-  obtain ⟨st', k₄, k₅, k₆⟩ := Sys.reserve O B k₁ k₃ hF₁ h0' (fun h2 => hnot _ u1 u2 u3 ((eα t₁) ▸ h2))
-    (fun h2 => hnot _ w1 w2 w3 ((eβ t₁) ▸ h2)) k0 k₂ (hne t₁ u2 u1).symm
+  obtain ⟨st', k₄, k₅, k₆⟩ := Sys.reserve O B k₁ k₃ hF₁ h0' (fun h2 => hnot _ u1 u2 u3 u4 ((eα t₁) ▸ h2))
+    (fun h2 => hnot _ w1 w2 w3 w4 ((eβ t₁) ▸ h2)) k0 k₂ (hne t₁ u2 u1).symm
     (by
       rw [show bC (π ((Yd).α t₁) : Q ⧸ D') = _ from eα t₁]
       exact good_single S T E R hn J h J₁ h₁ k0 k1 u1 u2)
@@ -229,8 +227,9 @@ theorem good_state_of {F : Type*} [Field F] [CharP F 2] {k : F} (k0 : k ≠ 0) (
     exact T.pair_hex E R hn J₁ h₁ hI hpC hqC (fun k => by rw [hP]; exact hT h4) hv
 
 /-- The pairs of numbers for which the lift can start: the count gives a hexagon in reserve, or there are no bands, or the
-points form an icosahedron. `m` is the order of `bc` in the quotient, `n` the turn, `L` the number of common neighbours. -/
-def Room (m n L : ℕ) : Prop := 4 * L < m + 3 ∨ n = 1 ∨ m = 5 ∧ n = 2 ∧ L = 2
+points form an icosahedron, or the turn is short, so that there are few bands. `m` is the order of `bc` in the quotient, `n` the
+turn, `L` the number of common neighbours. -/
+def Room (m n L : ℕ) : Prop := 4 * L < m + 3 ∨ n = 1 ∨ (m = 5 ∧ n = 2 ∧ L = 2) ∨ 8 * n < m + 2
 
 /-- **All bags are good for some state**, for each factor other than `1`. -/
 theorem good_state_sharp {L : ℕ} (hL : ColCommon (π (φ a)) D' L) (hi : ∀ k, i k + 1 = n)
@@ -238,14 +237,24 @@ theorem good_state_sharp {L : ℕ} (hL : ColCommon (π (φ a)) D' L) (hi : ∀ k
     (k2 : k * k ≠ 1) : ∃ st : M → Fin 3, (Yd).Inv st ∧
       Sys.Good Yu φ (fun x => nu b c φ * x) (InC (φ b) (φ c) s i) bg st k Set.univ := by
   refine good_state_of S T E R hn J h J₁ h₁ k0 k1 ?_
-  rcases hm with hm | hm | ⟨h5, hn2, rfl⟩
-  · refine start_good_of S T E R hn J h J₁ h₁ (fun t₀ _ hp h5 => ?_) k0 k1 k2
+  -- points next to neither `P₀` nor `P₁` are not on the first hexagon
+  have far : ∀ (t₀ : M) (q : Q ⧸ D'), π t₀ = g 0 * π (φ b) * r →
+      (∀ k, Nb (π (φ a)) D' (g k : Q ⧸ D') ((π t₀ * π (φ a) : Q) : Q ⧸ D')) → (∀ k, ¬ Nb (π (φ a)) D' (g k : Q ⧸ D') q) →
+      q ≠ (π t₀ * π (φ a) : Q) ∧ q ≠ (π t₀ * π (φ b) * π (φ a) : Q) := fun t₀ q ht₀ h1 h2 =>
+    ⟨fun h3 => h2 0 (h3 ▸ h1 0), fun h3 => h2 0 ⟨π t₀ * π (φ b), by
+      rw [T.H'.pb, ht₀, mul_assoc]; exact QuotientGroup.mk_mul_of_mem _ (D'.mul_mem T.H'.b_mem E.mem), h3.symm⟩⟩
+  rcases hm with hm | hm | ⟨h5, hn2, rfl⟩ | hm
+  · refine start_good_of S T E R hn J h J₁ h₁ (fun t₀ ht₀ hp h5 => ?_) k0 k1 k2
     obtain ⟨t, k₁, k₂, k₃⟩ := T.reserve_hex_sharp E R hn J₁ h₁ hL hm hp h5
-    exact ⟨t, k₁, Or.inl k₂, k₃⟩
+    exact ⟨t, k₁, Or.inl k₂, fun q hq => ⟨(k₃ q hq).1, (k₃ q hq).2.1, far t₀ q ht₀ h5 (k₃ q hq).2.2⟩⟩
   · exact start_good_one S T E R hn J h J₁ h₁ (fun k => by have := hi k; omega) k0 k1 k2
-  · refine start_good_of S T E R hn J h J₁ h₁ (fun t₀ ht₀ _ _ => ?_) k0 k1 k2
+  · refine start_good_of S T E R hn J h J₁ h₁ (fun t₀ ht₀ _ h6 => ?_) k0 k1 k2
     obtain ⟨t, k₁, k₂, k₃⟩ := T.reserve_five E R hn J₁ h₁ h5 hn2 hL
-    exact ⟨t, k₁, Or.inr (by rw [ht₀]; exact k₂), k₃⟩
+    exact ⟨t, k₁, Or.inr (by rw [ht₀]; exact k₂), fun q hq =>
+      ⟨(k₃ q hq).1, (k₃ q hq).2.1, far t₀ q ht₀ h6 (k₃ q hq).2.2⟩⟩
+  · refine start_good_of S T E R hn J h J₁ h₁ (fun t₀ _ hp _ => ?_) k0 k1 k2
+    obtain ⟨t, k₁, k₂, k₃⟩ := T.reserve_hex_short E R hn J₁ h₁ hi hm hp ((π t₀ * π (φ b) * π (φ a) : Q) : Q ⧸ D')
+    exact ⟨t, k₁, Or.inl k₂, k₃⟩
 
 end
 

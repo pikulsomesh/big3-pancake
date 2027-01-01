@@ -18,7 +18,7 @@ K₀ is the group of the powers of bc in K, m′ = |bc|/|K₀|, and d = 2|bc|/|K
 
 **If K″ contains only powers of abac, nothing is open** ([STRAIGHT_THREE.md](STRAIGHT_THREE.md)). This includes K″ = 1. There is no condition on K and K′.
 
-**So in every open case K″ contains a reflection**, that is an element that is not a power of abac. For every such reflection r, (r · aba)² is not in K″₀ ([THIRD_SQUARE.md](THIRD_SQUARE.md)). Also m″ is even or one of 9, 15, 21, 33, 35, 39 and 45 ([THIRD_ODD.md](THIRD_ODD.md), Theorem 1). Everything below is about these groups.
+**So in every open case K″ contains a reflection**, that is an element that is not a power of abac. For every such reflection r, (r · aba)² is not in K″₀ ([THIRD_SQUARE.md](THIRD_SQUARE.md)). Also m″ is even or 45 ([THIRD_ODD.md](THIRD_ODD.md), Theorem 1). Everything below is about these groups.
 
 ## 2. What else holds in an open case
 
@@ -49,15 +49,15 @@ If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}
 | K″ | what is left |
 |---|---|
 | only powers of abac, or K″ = 1 | nothing ([STRAIGHT_THREE.md](STRAIGHT_THREE.md), [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md), [SHORT_ABAC.md](short_abac/SHORT_ABAC.md)) |
-| K″ has a reflection, m″ odd | Write r = (c · aba)ᵏ · aba modulo K″₀. k not prime to m″, and m″ = 9, 15 or 21, or m″ = 33, 35, 39 or 45 if two cosets of D″ on a common hexagon have more than 2 common neighbours ([THIRD_ODD.md](THIRD_ODD.md), Theorem 2) |
-| K″ has a reflection r with (r · aba)² ∉ K″₀, m″ even | m″ ≤ 50, or m″ = 60 or 84, or a power of abac outside K″₀ commutes, modulo K″₀, with its conjugate by a. Less in many cases (THREE_ORDERS.md, Theorem 7 (b) and (c)) |
+| K″ has a reflection r, m″ odd | Write r = (c · aba)ᵏ · aba modulo K″₀. Only m″ = 45, 3 divides k, neither 5 nor 9 divides k, and some two points (cosets of D″) on a common hexagon have more than 2 common neighbours. No such group is known ([THIRD_ODD.md](THIRD_ODD.md), Theorem 2) |
+| K″ has a reflection r with (r · aba)² ∉ K″₀, m″ even | Write r in the same way, with \|k\| ≤ m″/2. Call g a period if g divides m″ and x = (c · aba)ᵍ has [x, axa] ∈ K″₀ and (x · ab)³ ∈ K″₀. If m″ is the only period: k is not prime to m″, and m″ ≤ 24, or m″ is 30, 36, 40, 42 or 48 and some two points on a common hexagon have more than 2 common neighbours. If there is a period below m″: k ≠ ±1, and 10\|k\| > m″ + 5 if m″ ≥ 100; and if m″ ≥ 12,896, some period is below 384 or is 420 or 660 ([THIRD_EVEN.md](THIRD_EVEN.md)). Less in many cases (THREE_ORDERS.md, Theorem 7 (b)) |
 | K″ has a reflection r with (r · aba)² ∈ K″₀ | nothing ([THIRD_SQUARE.md](THIRD_SQUARE.md)) |
 
 Section 2 and the first table still apply, so there is no open group in which |bc|/|K₀| or |ac|/|K′₀| is large.
 
 ## 4. Where to look next
 
-- Overlaps K″ with a reflection r, (r · aba)² ∉ K″₀, and m″ even.
+- Overlaps K″ with a reflection r, (r · aba)² ∉ K″₀, m″ even, and a period below m″ (THIRD_EVEN.md). For D and large m′ a closed curve through three points settles this (LARGE_DEGREE.md, Theorem 24). For D″ the lift of such a curve is missing.
 - Skew K with m′ even and a power of bc that commutes, modulo K₀, with its conjugate by a.
 - Skew K with m′ even and small, and k not prime to m′: then the hexagons at a point form several closed chains. For m′ odd this is settled (Theorem 27), by taking the chains apart.
 
