@@ -1,4 +1,5 @@
 import ThreeEven.Three
+import ThreeEven.CaseOne
 
 /-! One circle if the reflection of the overlap commutes with `ab` (`THREE_ORDERS.md`, section 8). -/
 
@@ -89,13 +90,17 @@ theorem one_first [Fintype G] (H : Pts a b c D) (I : Invs a b c) (xa : χ a = -1
   have k0 : k ≠ 0 := fun h0 => by
     rw [h0, zero_pow (Nat.card_pos (α := φ.ker)).ne'] at hk1
     exact zero_ne_one hk1
+  have hker : ∀ u, φ u = 1 → ∃ m : ℤ, u = (c * b) ^ (2 * n * m) := fun u hu => by
+    have h3 : u ∈ φ.ker := φ.mem_ker.2 hu
+    rw [hk] at h3
+    obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.1 h3
+    exact ⟨m, by rw [← hm, hpow]⟩
   by_cases hS : Special a b c D n
-  · sorry
-  · obtain ⟨st, h1, h2⟩ := case_two (D.map φ) hφ (fun u hu => by
-      have h3 : u ∈ φ.ker := φ.mem_ker.2 hu
-      rw [hk] at h3
-      obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.1 h3
-      exact ⟨m, by rw [← hm, hpow]⟩) H R xa xb xc (by omega) hS
+  · refine ⟨c * b, N, D.mul_mem H.c_mem H.b_mem, by omega, by rw [hnu, hN, zpow_natCast], fun μ hμ => ?_⟩
+    have m0 : μ ≠ 0 := fun h => k0 (by rw [← hμ, h, zero_pow (by omega)])
+    obtain ⟨st, h1, h2, h3⟩ := case_one H R xa xb xc (D.map φ) hφ hker hS m0 (by rw [hN, zpow_natCast, hμ]) k1
+    exact ⟨st, h1, h2, fun f hf fs => h3 f (by rw [← hnu]; exact hf) fs⟩
+  · obtain ⟨st, h1, h2⟩ := case_two (D.map φ) hφ hker H R xa xb xc (by omega) hS
     refine ⟨nu b c φ, 1, by rw [hnu]; exact s_mem H _, one_pos, pow_one _, fun μ hμ =>
       ⟨st, h1, fun y => by rw [π_nu, one_mul], fun f hf _ => h2 k k0 k1 f (by rw [← hnu]; exact hf)⟩⟩
 
