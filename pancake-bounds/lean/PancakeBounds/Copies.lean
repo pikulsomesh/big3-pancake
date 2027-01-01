@@ -357,7 +357,7 @@ theorem mem_comps {β : Type*} : ∀ (W : List (List β)), [] ∉ W → W ∈ co
     rw [comps, List.mem_flatMap]
     exact ⟨_, ih, by simp⟩
 
-theorem table_ok : ∀ k ∈ List.range 4, ∀ L ∈ allRuns (List.range k), ∀ W ∈ comps L,
+theorem table_covers : ∀ k ∈ List.range 4, ∀ L ∈ allRuns (List.range k), ∀ W ∈ comps L,
     ∃ f ∈ table, okFacts k W f = true := by decide +kernel
 
 /-! ### the lemma -/
@@ -367,7 +367,7 @@ theorem table_ok : ∀ k ∈ List.range 4, ∀ L ∈ allRuns (List.range k), ∀
 abbrev Row := ℕ × List (List (Cut ℕ))
 
 /-- at most three cuts, no empty piece, and the row runs when its pieces lie as listed -/
-def Good (w : Row) : Prop := w.1 ≤ 3 ∧ [] ∉ w.2 ∧ Run (List.range w.1) w.2.flatten
+def GoodRow (w : Row) : Prop := w.1 ≤ 3 ∧ [] ∉ w.2 ∧ Run (List.range w.1) w.2.flatten
 
 /-- all visits of copy `c` of a sequence of rows, numbered from `r` -/
 def visits : ℕ → List Row → ℕ → List Name
@@ -401,7 +401,7 @@ theorem can_step {w : Row} {ws : List Row} {r : ℕ} (hk : w.1 ≤ 3)
   · exact h1.neg
   · exact h1
 
-theorem can (ws : List Row) (h : ∀ w ∈ ws, Good w) : ∀ r, Can r ws (true, true) ∨
+theorem can (ws : List Row) (h : ∀ w ∈ ws, GoodRow w) : ∀ r, Can r ws (true, true) ∨
     (Can r ws (true, false) ∧ Can r ws (false, false)) := by
   induction ws with
   | nil =>
@@ -411,7 +411,7 @@ theorem can (ws : List Row) (h : ∀ w ∈ ws, Good w) : ∀ r, Can r ws (true, 
   | cons w ws ih =>
     intro r
     obtain ⟨hk, h0, hrun⟩ := h w (by simp)
-    obtain ⟨f, _, hf⟩ := table_ok w.1 (by rw [List.mem_range]; omega) _ (mem_allRuns hrun) _
+    obtain ⟨f, _, hf⟩ := table_covers w.1 (by rw [List.mem_range]; omega) _ (mem_allRuns hrun) _
       (mem_comps _ h0)
     simp only [okFacts, Bool.and_eq_true, List.all_eq_true, beq_iff_eq, Bool.or_eq_true,
       decide_eq_true_eq] at hf
@@ -437,7 +437,7 @@ theorem can (ws : List Row) (h : ∀ w ∈ ws, Good w) : ∀ r, Can r ws (true, 
 
 /-- **Copies lemma.** The pieces of all copies can be placed, each in its own zone, so that the
 copies in the list `S` run one after another. The placement of the zones does not depend on `S`. -/
-theorem copies (ws : List Row) (h : ∀ w ∈ ws, Good w) :
+theorem copies (ws : List Row) (h : ∀ w ∈ ws, GoodRow w) :
     ∃ Zs, Placed (pcs 0 ws) Zs ∧ ∀ S : List ℕ, Run (S.flatMap (visits 0 ws)) (ex Zs S) := by
   have key : ∀ v, Can 0 ws (true, v) →
       ∃ Zs, Placed (pcs 0 ws) Zs ∧ ∀ S : List ℕ, Run (S.flatMap (visits 0 ws)) (ex Zs S) := by
@@ -459,7 +459,7 @@ theorem copies (ws : List Row) (h : ∀ w ∈ ws, Good w) :
 
 /-- **Copies lemma for real stacks.** Whenever the cuts of a stack lie as in that placement, at most one flip
 per cut runs all copies and makes all contacts. Other pancakes may lie anywhere between the cuts. -/
-theorem copies_real {α : Type*} (ws : List Row) (h : ∀ w ∈ ws, Good w) :
+theorem copies_real {α : Type*} (ws : List Row) (h : ∀ w ∈ ws, GoodRow w) :
     ∃ Zs, Placed (pcs 0 ws) Zs ∧ ∀ (S : List ℕ) (i o : Name → α) (T : List α)
       (D : List (Cut Name × List α)) (x : α), D.map Prod.fst = ex Zs S → Valid i o T D →
       T.head? = some x → ∃ s, Reach (S.flatMap (visits 0 ws)).length (whole T D) s ∧
