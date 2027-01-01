@@ -164,7 +164,7 @@ theorem colour_one (H : SysO τ w n u) (p : T → C)
       rw [H.card3] at this; omega
     · rw [hpy]
       refine le_trans (le_of_eq ?_) (set_pay H A (fun t => p t = c ∧ τ t ⊆ A) (fun t ht => ht.2) h1 (hex ⟨c, q⟩)
-        (g := g) (m := m) (by norm_num [g]) (fun _ => le_rfl) hm)
+        (g := g) (m := m) (by norm_num [g]) (fun _ => Or.inl le_rfl) hm)
       split_ifs with h2
       · have : A.card = wt A.card + 1 := by unfold wt; omega
         have : (A.card : ℚ) = wt A.card + 1 := by exact_mod_cast this

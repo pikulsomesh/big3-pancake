@@ -16,3 +16,4 @@ import StraightOdd.Small
 import StraightOdd.SmallRules
 import StraightOdd.Cycle
 import StraightOdd.Main
+import StraightOdd.Sides
