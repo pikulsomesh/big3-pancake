@@ -22,5 +22,7 @@ independently. Work was stopped to save time, because another proof may cover mo
 - `Data`, `Checked`: data and certificates for the side with |bc| = 5 (names with 95), checked by the kernel (`decide +kernel`).
 - `Side95`: that side is done except for the seven words. `Main`: the theorem above.
 
-The certificates for the other side (|bc| = 9, names with 59), which are needed for the seven words, the programs that write all certificates, and the
-notes on how to go on are in the project files, folder `lovasz-five/order59-lean`.
+- Names with 59: the side with |bc| = 9. `Checked/Word7`, `Word10`, `Word11`, `Word14` have the count when one of these four words is a power of `abac`
+  (`tab59_word7` and so on). They compile, but no theorem uses them yet.
+
+The programs that write all certificates, and the notes on how to go on, are in the project files, folder `lovasz-five/order59-lean`.
