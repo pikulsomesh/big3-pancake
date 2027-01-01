@@ -418,10 +418,10 @@ name = "ReflEvenCubic"
 name = "ThreeSmall"
 
 [[lean_lib]]
-name = "ThreeEven"
-
-[[lean_lib]]
 name = "ReflCells45"
 
 [[lean_lib]]
 name = "ReflCellsEven"
+
+[[lean_lib]]
+name = "ThreeEven"
