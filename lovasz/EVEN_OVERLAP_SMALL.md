@@ -331,8 +331,7 @@ Lean: `ReflSmall.hamilton_cycle_of_sq_mem` (Theorem 9), `ReflSmall.exists_col` (
 
 ## 12. What is left
 
-For |bc| even only this is left: K contains a reflection r with (rb)² ∉ K₀. There the cycles have another shape. For |bc| odd also this is open:
-- |bc| odd and K = K₀.
+For |bc| even only this is left: K contains a reflection r with (rb)² ∉ K₀. There the cycles have another shape. For |bc| odd the case K = K₀ is open too.
 
 *Computed.* Before the proof, linear programs with the exact cuts were run for the blocks with n = 5 to 10 and n = 12. They found no block that receives too little, and the same for n = 4 with the cuts of section 6. The lists of section 4 were tested for n = 5 to 44.
 
