@@ -61,9 +61,10 @@ All 1,878 cases of order up to 511 were tried later, with one failure (up to exc
 
 **Why it is hard.** Glue a disc to every line and to every switched octagon. The number of cycles is the number of boundary circles of this surface. So one asks for a spanning sub-hypermap with one boundary circle, with all hyperedges of size 4. For edges (size 2) such a subgraph always exists, and for size 3 Lovász's matroid parity theorem decides. For size 4 we know no such theorem. For related notions see [Cori and Hetyei, *Spanning hypertrees, vertex tours and meanders*](https://arxiv.org/abs/2110.00176).
 
-**Proved since.** [PAIR_LINES.md](PAIR_LINES.md) gives a Hamilton cycle when (ab)² maps ⟨b, c⟩ to itself, except for some groups with 4 dividing |bc|.
+**Proved since.** [PAIR_LINES.md](PAIR_LINES.md) gives a Hamilton cycle whenever |ab| = 4, |bc| ≥ 3 and (ab)² maps ⟨b, c⟩ to itself.
 
 ## 5. Dead ends
 
 - **One involution a and an element x of higher order.** The group ⟨x⟩ ∩ a⟨x⟩a is normalized by a and x, so it is normal in G. No pattern as in KLEIN.md can occur, and only a lift from a quotient is left.
+- **Proved later for longer |ab|.** [SQUARE_NORMAL.md](SQUARE_NORMAL.md) has two families in which the powers of (ab)² form a normal subgroup.
 - **|ab| = 5 or 6 by switching alone.** For |ab| = 5 the search of section 4 fails in 76 of 128 cases, for |ab| = 6 in 101 of 513. For the larger groups this is a random search, so a failure there proves nothing.

@@ -391,7 +391,7 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t �
 
 ## Graphs with a transitive group of shifts
 
-`Shifts/` proves the theorem and corollaries of [`../SHIFTS.md`](../SHIFTS.md). Nothing published is assumed, and the graphs need not be Cayley graphs.
+`Shifts/` proves the theorems of [`../SHIFTS.md`](../SHIFTS.md) and [`../SHIFTS_GROUPS.md`](../SHIFTS_GROUPS.md). The graphs need not be Cayley graphs. Nothing published is assumed, except in the last three files of the table, where the published theorems are explicit hypotheses.
 
 ```lean
 /-- The shifts of a graph: automorphisms that move every vertex to a neighbour. -/
@@ -417,6 +417,17 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/AbelianLift.lean` | lifting a tour through a commutative normal subgroup (`abelian_lift`) |
 | `Shifts/Blocks.lean` | lifting from a quotient of the action (`lift_fiber`), the block step (`tour_of_block`) |
 | `Shifts/Solvable.lean` | solvable groups (`isHamiltonian_of_solvable`), the reduction to the actions described by `Core` (`hasTour_of_core`) |
+| `Shifts/Linear.lean` | general linear groups with reflections, acting on any set (`linear_cycle_through_edge`) |
+| `Shifts/Parts.lean` | subgroups that meet every coset outside a larger subgroup (`tour_of_parts`), normal subgroups made of steps (`tour_of_normal`) |
+| `Shifts/SpecialLinear.lean` | special linear groups with transvections, acting on any set (`special_linear_cycle_through_edge`) |
+| `Shifts/Extend.lean` | from an action of a subgroup to an action of the whole group, and back |
+| `Shifts/Even.lean` | climbing from the alternating group on some points to all larger ones (`even_up`) |
+| `Shifts/Double.lean` | alternating groups with products of two disjoint transpositions (`double_transpositions`) |
+| `Shifts/Spectral.lean` | for a symmetric map on functions, a bound on eigenvalues is a bound on the norm (`sq_le_of_eigen`) |
+| `Shifts/Ratio.lean` | small character quotients bound the eigenvalues of an average over a conjugacy class (`eigen_le`), and two sets without a step between them cannot both be large (`card_mul_card_le`) |
+| `Shifts/Expander.lean` | so the graph is an expander and has tours (`tour_of_ratio`); **assumes** `PublishedExpanderConnected` |
+| `Shifts/LargeField.lean` | one conjugacy class with small character quotients (`class_cycle_of_ratio`), `SL(n, q)` for large `q` or large support; **assumes** also `PublishedGluckSL` or `PublishedSupportSL` |
+| `Shifts/LargeSupport.lean` | alternating groups with a class that moves many points (`alternating_large_support`, `alternating_one_class`); **assumes** also `PublishedFixedPointFree` |
 
 The theorem for solvable groups, where elements of S may fix vertices:
 
@@ -429,6 +440,36 @@ theorem Shifts.isHamiltonian_of_solvable {G : Type u} {V : Type v} [Group G] [Fi
 ```
 
 It uses the layer lemma from `NormalCayley/`.
+
+Special linear groups with transvections, acting on any set:
+
+```lean
+/-- The matrices `1 + u fᵀ` with `f ⬝ u = 0`, as elements of `SL(n, F)`. -/
+def matrixTransvections (n F : Type*) [Fintype n] [DecidableEq n] [Field F] :
+    Set (SpecialLinearGroup n F) :=
+  {s | ∃ u f : n → F, f ⬝ᵥ u = 0 ∧ (s : Matrix n n F) = 1 + vecMulVec u f}
+
+theorem Shifts.special_linear_cycle_through_edge {X : Type*} [Fintype X] [DecidableEq X]
+    [MulAction (SpecialLinearGroup n F) X] [MulAction.IsPretransitive (SpecialLinearGroup n F) X]
+    (h3 : 3 ≤ Fintype.card X) {Γ : SimpleGraph X}
+    (hadj : ∀ s ∈ matrixTransvections n F, ∀ x : X, s • x = x ∨ Γ.Adj x (s • x))
+    {r : SpecialLinearGroup n F} (hr : r ∈ matrixTransvections n F) {x : X} (hrx : r • x ≠ x) :
+    ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges
+```
+
+One conjugacy class with small character quotients. `RatioBound ⊤ s ε` says that `‖tr ρ(s)‖ ≤ ε dim ρ` for every irreducible complex representation `ρ` of `G` that is not trivial:
+
+```lean
+theorem Shifts.class_cycle_of_ratio (hpub : PublishedExpanderConnected) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (G : Type) [Group G] [Finite G] (s : G), RatioBound ⊤ s ε →
+      RatioBound ⊤ s⁻¹ ε → ∀ (X : Type v) [Fintype X] [DecidableEq X] [MulAction G X]
+      [MulAction.IsPretransitive G X] (Γ : SimpleGraph X), 3 ≤ Fintype.card X →
+      (∀ (g : G) (x : X), (g * s * g⁻¹) • x = x ∨ Γ.Adj x ((g * s * g⁻¹) • x)) →
+      Γ.IsHamiltonian ∧ ∀ (g : G) (x : X), (g * s * g⁻¹) • x ≠ x →
+        ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, (g * s * g⁻¹) • x) ∈ p.edges
+```
+
+**What to read to trust the last three files.** The published statements `PublishedExpanderConnected`, `PublishedGluckSL`, `PublishedSupportSL` and `PublishedFixedPointFree`, and the definitions `IsExpander`, `IsIrrep`, `RatioBound` and `SupportGe`.
 
 `Shifts.AdjacencyConjecture` is only **stated**; it is not proved and nothing uses it.
 
@@ -562,6 +603,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 4,292,470 |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large_sharp`). It joins `OddTop/` (`OddTop.hamilton_cycle_of_rotations`), `EvenRot/` (`EvenRot.hamilton_cycle_of_rotations`, `EvenRot.hamilton_cycle_of_sq_mem`) and `ReflSharp/` (`ReflSharp.hamilton_cycle_of_reflection`). `ReflMap/` has the bound 18,126 for an overlap {1, r} and |bc| odd (`ReflMap.hamilton_cycle_of_odd`). `OddLow/`, `ReflLow/`, `ReflTop/`, `EvenHalf/`, `EvenLast/` and the other files of `AllLarge/` have older, larger bounds. For a trivial overlap `MixedTop/` has the bound 4,210,850 (`MixedTop.hamilton_cycle_of_free`), and `MixedLow/` an older one. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
 
+`EvenSmall/` proves [`../EVEN_OVERLAP_SMALL.md`](../EVEN_OVERLAP_SMALL.md): the statements of `EvenRot/` with 10 instead of 44 (`EvenSmall.hamilton_cycle_of_rotations`, `EvenSmall.hamilton_cycle_of_sq_mem`, `EvenSmall.hamilton_cycle_of_central_reflection`). Nothing published is assumed. Compiled and checked in the same way.
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
@@ -572,7 +615,18 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
 
-`PairLine/` proves Theorems 1 to 8 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+`PairLine/` proves Theorems 1 to 9 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed. The main result is Theorem 9:
+
+```lean
+theorem PairLine.hamilton_normal {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hab : orderOf (a * b) = 4) (hbc : 3 ≤ orderOf (b * c))
+    (hn : (a * b) ^ 2 * c * (a * b) ^ 2 ∈ Subgroup.closure ({b, c} : Set G)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+The other theorems are special cases that came first. Theorem 1:
 
 ```lean
 theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -625,4 +679,48 @@ In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closu
 | `PairLine/Loop.lean` | the extra 16-cycle |
 | `PairLine/Inv.lean` | the choice of the matching, Theorem 6 |
 | `PairLine/Ring.lean` | an odd ring of blocks, Theorem 7 |
-| `PairLine/Double.lean` | two parallel octagons, Theorem 8 (three blocks) |
+| `PairLine/Double.lean` | two parallel octagons, the case a(bc)²a ∈ E, Theorem 8 (three blocks) |
+| `PairLine/Cut.lean` | edge cuts, a matching that misses a block and two of its neighbours |
+| `PairLine/Number.lean` | three positions that come in opposite orders on the two lines |
+| `PairLine/Sign.lean` | the sign of a permutation that maps a matching to itself |
+| `PairLine/Pick.lean` | least matchings, an even ring with the right orientation |
+| `PairLine/Hang.lean` | an even ring with one more block gives a Hamilton cycle |
+| `PairLine/Free.lean` | least matchings that miss different blocks, odd rings |
+| `PairLine/Odd.lean` | an odd ring with the parity condition for this ring only |
+| `PairLine/Total.lean` | Theorem 9 |
+
+## The powers of (ab)² form a normal subgroup
+
+`SquareNormal/` proves Theorems 1 and 2 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
+
+```lean
+theorem SquareNormal.hamilton_power_of_two {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) {m : ℕ} (ho : orderOf (a * b) = 2 ^ m)
+    (hN : c * (a * b) ^ 2 * c ∈ Subgroup.zpowers ((a * b) ^ 2)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem SquareNormal.hamilton_commute_bipartite {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hcomm : Commute c ((a * b) ^ 2))
+    (hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`.
+
+| file | content | section of `SQUARE_NORMAL.md` |
+|---|---|---|
+| `SquareNormal/Split.lean` | a spanning tree with a prescribed number of edges from one of two graphs | 4 |
+| `SquareNormal/Core.lean` | the groups D and E, the number s | 2 |
+| `SquareNormal/Count.lean` | jumps along a line, the key equation | 2 |
+| `SquareNormal/Factor.lean` | the 2-factor, Lemma 1 | 2 |
+| `SquareNormal/Parity.lean` | i₀ is odd if the number of lines is odd and the order of (ab)² is even | 2 |
+| `SquareNormal/Trees.lean` | spanning trees of the lines, Lemma 2 | 2 |
+| `SquareNormal/PowerOfTwo.lean` | Theorem 1 | 3 |
+| `SquareNormal/Commute.lean` | Theorem 2 with at least two lines | 4 |
+| `SquareNormal/OneLine.lean` | Theorem 2 with one line | 5 |
+| `SquareNormal/OddOrder.lean` | \|ab\| odd | 6 |
+| `SquareNormal/Main.lean` | Theorem 2 | |
+
+The checks listed at the top were run for these files too.

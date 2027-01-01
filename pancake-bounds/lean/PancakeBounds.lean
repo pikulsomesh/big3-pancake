@@ -12,6 +12,7 @@ import PancakeBounds.AttachRestart
 import PancakeBounds.AttachRun
 import PancakeBounds.AttachSign
 import PancakeBounds.AttachTurn
+import PancakeBounds.Average
 import PancakeBounds.Basic
 import PancakeBounds.Batch
 import PancakeBounds.BatchRun
@@ -78,6 +79,7 @@ import PancakeBounds.Moves
 import PancakeBounds.Orders
 import PancakeBounds.Pattern
 import PancakeBounds.Phases
+import PancakeBounds.PieceMean
 import PancakeBounds.Pieces
 import PancakeBounds.PlanBasic
 import PancakeBounds.PlanCore
@@ -102,6 +104,9 @@ import PancakeBounds.RestartRandom
 import PancakeBounds.RestartSched
 import PancakeBounds.RowLinks
 import PancakeBounds.RowLinksWorks
+import PancakeBounds.RowLossData
+import PancakeBounds.RowLoss
+import PancakeBounds.RowSplit
 import PancakeBounds.Rows
 import PancakeBounds.ScatterClear
 import PancakeBounds.ScatterColour
@@ -124,6 +129,12 @@ import PancakeBounds.ScatterThm
 import PancakeBounds.ScatterTurn
 import PancakeBounds.ScatterWalk
 import PancakeBounds.Share
+import PancakeBounds.Sparse
+import PancakeBounds.SparseCount
+import PancakeBounds.SparseCycle
+import PancakeBounds.SparseOwn
+import PancakeBounds.SparseRing
+import PancakeBounds.SparseRows
 import PancakeBounds.Stage
 import PancakeBounds.Step
 import PancakeBounds.System

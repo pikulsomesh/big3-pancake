@@ -1,11 +1,13 @@
 import PancakeBounds.ScatterSched
 import PancakeBounds.ScatterColour
+import PancakeBounds.PieceMean
 
 /-!
-# Pieces of a random cut, also when there are rings
+# Most rows can be scheduled
 
-All links here join a lower end `(a, false)` to an upper end `(b, true)`. `walk_mean`: when every link is cut with probability `1 / K`, the piece of a
-pancake has mean length at most `2 K`. `Restart.reach_mean` needs a stack with these links; here rings are allowed.
+`exists_fine`: rows with different cuts can be put into a bounded number of classes, after a few links are cut, if rows on short pieces have their cuts
+on different pieces. The mean length of a piece is in `PieceMean.lean`. `Dir` and `same_walk` are about links that all join a lower end `(a, false)`
+to an upper end `(b, true)`.
 -/
 
 set_option linter.unusedSectionVars false
@@ -58,95 +60,6 @@ theorem same_walk {Y : Links α} (hM : Matching Y) (hD : Dir Y) {a b : α} (h : 
       · exact .inl (reflTransGen_swap.1 h)
     · exact ReflTransGen.total_of_right_unique U h1 h2
     · exact .inr (h2.trans h1)
-
-section
-variable {L : Type*} [Fintype L] [DecidableEq L]
-
-open Relation in
-theorem one_way [Fintype α] [DecidableEq α] {K : ℕ} (hK : 0 < K) (t : α → α) (lk : α → L) (hlk : Function.Injective lk) (a : α) :
-    ∑ g : L → Fin K, ∑ b, ind (ReflTransGen (fun x y => y = t x ∧ (g (lk x)).val ≠ 0) a b) ≤
-      K * Fintype.card (L → Fin K) := by
-  classical
-  let Gd : ℕ → Prop := fun d => ∀ q ≤ d, ∀ q' ≤ d, t^[q] a = t^[q'] a → q = q'
-  have g0 : Gd 0 := fun q hq q' hq' _ => by omega
-  have gn : ∀ d, Gd d → d < Fintype.card α := by
-    intro d hd
-    have := Fintype.card_le_of_injective (fun q : Fin (d + 1) => t^[q.val] a) fun q q' h =>
-      Fin.ext (hd _ (by omega) _ (by omega) h)
-    simpa using this
-  set D := Nat.findGreatest Gd (Fintype.card α) with hD
-  have hDG : Gd D := Nat.findGreatest_spec (Nat.zero_le _) g0
-  have hDm : ∀ d, Gd d → d ≤ D := fun d hd => Nat.le_findGreatest (gn d hd).le hd
-  have main := run_mean hK (fun q => lk (t^[q] a)) D fun q hq q' hq' h => hDG q hq.le q' hq'.le (hlk h)
-  refine (sum_le_sum fun g _ => ?_).trans main
-  have key : ∀ b, ind (ReflTransGen (fun x y => y = t x ∧ (g (lk x)).val ≠ 0) a b) ≤
-      ∑ d ∈ range (D + 1), ind (t^[d] a = b ∧ ∀ q < d, (g (lk (t^[q] a))).val ≠ 0) := by
-    intro b
-    refine le_trans (ind_mono fun h => ?_) (ind_ex _ _)
-    have h1 : ∃ k, t^[k] a = b ∧ ∀ q < k, (g (lk (t^[q] a))).val ≠ 0 := by
-      induction h with
-      | refl => exact ⟨0, rfl, fun q h => absurd h (Nat.not_lt_zero _)⟩
-      | tail _ h ih =>
-        obtain ⟨k, h1, h2⟩ := ih
-        refine ⟨k + 1, by rw [Function.iterate_succ_apply', h1, h.1], fun q hq => ?_⟩
-        rcases Nat.lt_succ_iff_lt_or_eq.1 hq with h3 | rfl
-        · exact h2 q h3
-        · rw [h1]; exact h.2
-    set k := Nat.find h1
-    obtain ⟨h2, h3⟩ := Nat.find_spec h1
-    refine ⟨k, mem_range.2 (Nat.lt_succ_of_le (hDm k ?_)), h2, h3⟩
-    have aux : ∀ q q', q < q' → q' ≤ k → t^[q] a ≠ t^[q'] a := by
-      intro q q' h4 h5 h6
-      refine Nat.find_min h1 (m := q + (k - q')) (by omega) ⟨?_, fun x hx => h3 x (by omega)⟩
-      rw [Nat.add_comm, Function.iterate_add_apply, h6, ← Function.iterate_add_apply]
-      rw [show k - q' + q' = k by omega]; exact h2
-    intro q hq q' hq' h
-    by_contra hne
-    rcases Nat.lt_or_gt_of_ne hne with h4 | h4
-    · exact aux q q' h4 hq' h
-    · exact aux q' q h4 hq h.symm
-  refine (sum_le_sum fun b _ => key b).trans ?_
-  rw [sum_comm]
-  refine sum_le_sum fun d _ => ?_
-  by_cases h : ∀ q < d, (g (lk (t^[q] a))).val ≠ 0
-  · rw [ind_pos h, sum_eq_single_of_mem (t^[d] a) (mem_univ _)]
-    · exact ind_le_one _
-    · intro b _ hb; exact ind_neg fun h => hb h.1.symm
-  · rw [ind_neg h, sum_eq_zero]; intro b _; exact ind_neg fun h' => h h'.2
-end
-
-open Relation in
-theorem walk_mean [Fintype α] [DecidableEq α] {Y : Links α} (hM : Matching Y) (hD : Dir Y) {K : ℕ} (hK : 0 < K) (a : α) :
-    ∑ g : Sym2 (End α) → Fin K, ∑ b, ind (SamePiece (Y \ {l | (g l).val = 0}) a b) ≤
-      2 * K * Fintype.card (Sym2 (End α) → Fin K) := by
-  classical
-  let t : α → α := fun x => if h : ∃ y, Nx Y x y then h.choose else x
-  let t' : α → α := fun x => if h : ∃ y, Nx Y y x then h.choose else x
-  have ht : ∀ x y, Nx Y x y → y = t x := by
-    intro x y h
-    have h' : ∃ y, Nx Y x y := ⟨y, h⟩
-    simp only [t, h', dite_true]; exact Nx.right hM h h'.choose_spec
-  have ht' : ∀ x y, Nx Y y x → y = t' x := by
-    intro x y h
-    have h' : ∃ y, Nx Y y x := ⟨y, h⟩
-    simp only [t', h', dite_true]; exact Nx.left hM h h'.choose_spec
-  have h1 := one_way hK t (fun x => dl x (t x)) (fun x y h => (dl_inj h).1) a
-  have h2 := one_way hK t' (fun x => dl (t' x) x) (fun x y h => (dl_inj h).2) a
-  have h3 : ∀ g : Sym2 (End α) → Fin K, ∑ b, ind (SamePiece (Y \ {l | (g l).val = 0}) a b) ≤
-      ∑ b, ind (ReflTransGen (fun x y => y = t x ∧ (g (dl x (t x))).val ≠ 0) a b) +
-      ∑ b, ind (ReflTransGen (fun x y => y = t' x ∧ (g (dl (t' x) x)).val ≠ 0) a b) := by
-    intro g
-    rw [← sum_add_distrib]
-    refine sum_le_sum fun b _ => (ind_mono fun h => ?_).trans (ind_or _ _)
-    rcases same_walk (hM.mono Set.sdiff_subset) (fun l h => hD l h.1) h with h | h
-    · refine .inl (Relation.ReflTransGen.mono (fun x y h => ?_) _ _ h)
-      have := ht x y h.1
-      exact ⟨this, this ▸ h.2⟩
-    · refine .inr (Relation.ReflTransGen.mono (fun x y h => ?_) _ _ (reflTransGen_swap.2 h))
-      have := ht' x y h.1
-      exact ⟨this, this ▸ h.2⟩
-  refine (sum_le_sum fun g _ => h3 g).trans ?_
-  rw [sum_add_distrib]; linarith
 
 variable {ι : Type} [Fintype ι] {G : Links α} {rw : ι → Row α} {B : ℕ}
 
@@ -220,7 +133,7 @@ theorem Y_dir (hD : Dir G) (hc : ∀ i, ∀ l ∈ contacts (rw i), ∃ a b, l = 
   · exact hc i l h
 
 /-- the mean number of rows that meet a given one -/
-theorem RS.meet_mean [Fintype α] [DecidableEq α] (O : RS G rw B) (hD : ∀ W, Dir (Y G rw W)) {K : ℕ} (hK : 0 < K) (W : Set ι) (i : ι) :
+theorem RS.meet_mean [Fintype α] [DecidableEq α] (O : RS G rw B) {K : ℕ} (hK : 0 < K) (W : Set ι) (i : ι) :
     ∑ g : Sym2 (End α) → Fin K, ∑ i', ind (i' ≠ i ∧ Meet (Y G rw W \ {l | (g l).val = 0}) (rw i) (rw i')) ≤
       (4 * B * K : ℚ) * Fintype.card (Sym2 (End α) → Fin K) := by
   classical
@@ -265,7 +178,7 @@ theorem RS.meet_mean [Fintype α] [DecidableEq α] (O : RS G rw B) (hD : ∀ W, 
       2 * (2 * K * Fintype.card (Sym2 (End α) → Fin K)) := by
     intro v _
     rw [← mul_sum]
-    exact mul_le_mul_of_nonneg_left (walk_mean (O.matching W) (hD W) hK v.1.1) (by norm_num)
+    exact mul_le_mul_of_nonneg_left (walk_mean (O.matching W) hK v.1.1) (by norm_num)
   refine (sum_le_sum h2).trans ?_
   rw [sum_const, nsmul_eq_mul]
   have h3 : ((rw i).toFinset.card : ℚ) ≤ B := by exact_mod_cast (List.toFinset_card_le _).trans (O.size i)
@@ -291,7 +204,7 @@ theorem long_le [Fintype α] [DecidableEq α] (Z : Links α) (r : Row α) (R : �
   · rw [ind_neg h, mul_zero]
     exact sum_nonneg fun v _ => sum_nonneg fun b _ => ind_nonneg _
 
-theorem RS.long_mean [Fintype α] [DecidableEq α] (O : RS G rw B) (hD : ∀ W, Dir (Y G rw W)) {K : ℕ} (hK : 0 < K) (R : ℕ)
+theorem RS.long_mean [Fintype α] [DecidableEq α] (O : RS G rw B) {K : ℕ} (hK : 0 < K) (R : ℕ)
     (W : Set ι) (i : ι) :
     R * ∑ g : Sym2 (End α) → Fin K, ind (Long (Y G rw W \ {l | (g l).val = 0}) (rw i) R) ≤
       (2 * B * K : ℚ) * Fintype.card (Sym2 (End α) → Fin K) := by
@@ -304,7 +217,7 @@ theorem RS.long_mean [Fintype α] [DecidableEq α] (O : RS G rw B) (hD : ∀ W, 
   rw [sum_comm]
   have h2 : ∀ v ∈ (rw i).toFinset, ∑ g : Sym2 (End α) → Fin K,
       ∑ b, ind (SamePiece (Z \ {l | (g l).val = 0}) v.1.1 b) ≤ 2 * K * Fintype.card (Sym2 (End α) → Fin K) :=
-    fun v _ => walk_mean (O.matching W) (hD W) hK v.1.1
+    fun v _ => walk_mean (O.matching W) hK v.1.1
   refine (sum_le_sum h2).trans ?_
   rw [sum_const, nsmul_eq_mul]
   have h3 : ((rw i).toFinset.card : ℚ) ≤ B := by exact_mod_cast (List.toFinset_card_le _).trans (O.size i)
@@ -314,7 +227,7 @@ theorem RS.long_mean [Fintype α] [DecidableEq α] (O : RS G rw B) (hD : ∀ W, 
 
 /-- **Most rows can be scheduled**, if rows on short pieces have their cuts on different pieces. -/
 theorem exists_fine (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m R : ℕ, ∀ (α : Type) [Fintype α] [DecidableEq α] (ι : Type) [Fintype ι] (P : Stack α)
-    (G : Links α) (rw : ι → Row α), Full P → G ⊆ links P → RS G rw B → (∀ W, Dir (Y G rw W)) →
+    (G : Links α) (rw : ι → Row α), Full P → G ⊆ links P → RS G rw B →
     (∀ (W : Set ι) (X : Links α) (i : ι), i ∉ W → ¬ Long (Y G rw W \ X) (rw i) R →
       (rw i).Pairwise fun v v' => ¬ SamePiece (Y G rw W \ X) v.1.1 v'.1.1) →
     ∃ (X : Links α) (f : ι → Fin m) (good : Set ι), Fine G X rw f good ∧
@@ -329,7 +242,7 @@ theorem exists_fine (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m R : ℕ, ∀ (α
   set m := q * m₁ + m₁ with hmdef
   obtain ⟨R, hR⟩ := exists_nat_gt (4 * (m * (2 * B * K)) / ε)
   have hR0 : (0 : ℚ) < R := lt_of_le_of_lt (by positivity) hR
-  refine ⟨m, R, fun α _ _ ι _ P G rw hP hG O hD hleg => ?_⟩
+  refine ⟨m, R, fun α _ _ ι _ P G rw hP hG O hleg => ?_⟩
   set n := Fintype.card α
   have hKp : 0 < K := by exact_mod_cast hK0
   have hcι : (Fintype.card ι : ℚ) ≤ n := by exact_mod_cast O.count hP hG
@@ -344,7 +257,7 @@ theorem exists_fine (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m R : ℕ, ∀ (α
     have h1 : ∀ c : Fin m, ∀ i, ∑ g : Sym2 (End α) → Fin K,
         ind (Long (Y G rw {k | f k < c} \ {l | (g l).val = 0}) (rw i) R) ≤ (2 * B * K : ℚ) * Γ / R := by
       intro c i
-      rw [le_div_iff₀ hR0, mul_comm]; exact O.long_mean hD hKp R _ i
+      rw [le_div_iff₀ hR0, mul_comm]; exact O.long_mean hKp R _ i
     calc _ = ∑ c : Fin m, ∑ i, ∑ g : Sym2 (End α) → Fin K,
           ind (Long (Y G rw {k | f k < c} \ {l | (g l).val = 0}) (rw i) R) := by
           rw [sum_comm]; exact sum_congr rfl fun c _ => sum_comm
@@ -366,7 +279,7 @@ theorem exists_fine (B : ℕ) (ε : ℚ) (hε : 0 < ε) : ∃ m R : ℕ, ∀ (α
       exact_mod_cast (by omega : _ ≤ 2 * B)) G.toFinite.toFinset (by
       rw [← Set.ncard_eq_toFinset_card]
       exact_mod_cast (Set.ncard_le_ncard hG (Set.toFinite _)).trans (links_card hP)) hcι (by positivity)
-    (fun W g i i' => Meet (Y G rw W \ {l | (g l).val = 0}) (rw i) (rw i')) (fun W i => O.meet_mean hD hKp W i) Ψ e₀ hΨ
+    (fun W g i i' => Meet (Y G rw W \ {l | (g l).val = 0}) (rw i) (rw i')) (fun W i => O.meet_mean hKp W i) Ψ e₀ hΨ
   set bd : Set ι := {i | Restart.Bad (q * m₁) (fun i : ι => ((rw i).map cut ++ contacts (rw i)).toFinset)
     (fun W g i i' => Meet (Y G rw W \ {l | (g l).val = 0}) (rw i) (rw i')) f g i} with hbd
   set lg : Set ι := {i | Long (Y G rw {k | f k < f i} \ {l | (g l).val = 0}) (rw i) R} with hlg
