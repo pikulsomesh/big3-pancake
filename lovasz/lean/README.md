@@ -688,3 +688,39 @@ In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closu
 | `PairLine/Free.lean` | least matchings that miss different blocks, odd rings |
 | `PairLine/Odd.lean` | an odd ring with the parity condition for this ring only |
 | `PairLine/Total.lean` | Theorem 9 |
+
+## The powers of (ab)² form a normal subgroup
+
+`SquareNormal/` proves Theorems 1 and 2 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
+
+```lean
+theorem SquareNormal.hamilton_power_of_two {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) {m : ℕ} (ho : orderOf (a * b) = 2 ^ m)
+    (hN : c * (a * b) ^ 2 * c ∈ Subgroup.zpowers ((a * b) ^ 2)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem SquareNormal.hamilton_commute_bipartite {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hcomm : Commute c ((a * b) ^ 2))
+    (hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`.
+
+| file | content | section of `SQUARE_NORMAL.md` |
+|---|---|---|
+| `SquareNormal/Split.lean` | a spanning tree with a prescribed number of edges from one of two graphs | 4 |
+| `SquareNormal/Core.lean` | the groups D and E, the number s | 2 |
+| `SquareNormal/Count.lean` | jumps along a line, the key equation | 2 |
+| `SquareNormal/Factor.lean` | the 2-factor, Lemma 1 | 2 |
+| `SquareNormal/Parity.lean` | i₀ is odd if the number of lines is odd and the order of (ab)² is even | 2 |
+| `SquareNormal/Trees.lean` | spanning trees of the lines, Lemma 2 | 2 |
+| `SquareNormal/PowerOfTwo.lean` | Theorem 1 | 3 |
+| `SquareNormal/Commute.lean` | Theorem 2 with at least two lines | 4 |
+| `SquareNormal/OneLine.lean` | Theorem 2 with one line | 5 |
+| `SquareNormal/OddOrder.lean` | \|ab\| odd | 6 |
+| `SquareNormal/Main.lean` | Theorem 2 | |
+
+The checks listed at the top were run for these files too.
