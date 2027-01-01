@@ -3,6 +3,11 @@
 **Claim.** For every eps > 0 there is C such that burnt(n) <= (5/3 + eps) n + C for every n.
 This improves the constant 27/16 of [`BURNT-27-16.md`](BURNT-27-16.md).
 
+**A better bound is known.** Y. Li, *The diameter and mean distance of the burnt pancake graph* ([Hexagon preprint 2612.10214](https://hexagonmath.org/2612.10214), 28 December 2026)
+proves that the worst case for burnt pancakes is 3n/2 + O(n/log n), which is best possible up to the error term. We found
+that preprint on 2027-01-01 and did not use it. So 5/3 is not the best known constant. What is below is a separate proof of the
+weaker bound, in Lean.
+
 **Proved in Lean** (`burnt_upper_5_3` in `BurntFiveThirds.lean`; no `sorry`; axioms propext, Classical.choice, Quot.sound;
 `leanchecker` passes on the ten new files).
 
