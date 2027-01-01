@@ -1,6 +1,6 @@
 # |bc| even with overlap: 10 neighbours are enough
 
-**Status.** The three theorems in section 1 are proved in Lean with nothing assumed ([lean/EvenSmall](lean/EvenSmall)). Written by an AI session. A second AI session checked the version for 12 neighbours (Lean, statements, sections 2 to 5, own programs) and found no gap. The step from 12 to 10 (the parts below for n = 5, and v = 12 in section 2) has not been checked by a second session yet. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
+**Status.** The three theorems in section 1 are proved in Lean with nothing assumed ([lean/EvenSmall](lean/EvenSmall)). Written by an AI session. A second AI session compiled the Lean, compared the statements with this page, re-derived section 2 and the argument for n ≥ 6, and tested sections 3 to 5, also for n = 5, with its own programs; it found no gap. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
 
 This page lowers the bound 44 of section 7 of [LARGE_DEGREE.md](LARGE_DEGREE.md) to 10. The 2-factor and its cycles are the same as there. Only the count that gives the tree is new, and step 2 there (enough points that are not neighbours) needs a new argument for small degree.
 
@@ -32,7 +32,7 @@ The hexagons that do not meet P are triples of cycles. Count them in units of th
 - As before, D fixes the other point q that is not a neighbour of P, and aq = xaD with x ∈ D. Let w = axa. Then wP = q. So D is the stabiliser of both P and q, and w normalizes D. The point wq is fixed by D, so it is P or q, and it is not wP = q. So wq = P.
 - So w² = ax²a is in D, and x² ∈ K = 1. The element w⁻¹xw of D sends aD to xaD, so w⁻¹xw = x. And x ≠ 1, as aq ≠ aD. So z = xw has order 2 (z = 1 would give x ∈ K), and χ(z) = 1.
 - z fixes no point, because the elements of a stabiliser with χ = 1 have order 1 or 5.
-- Count the involutions of G that fix at most 2 points. At most one sends P to a given neighbour, at most |D| = 10 send it to each of the 2 other points. So there are at most 10 + 20 = 30, and z is one of them. The 5 reflections in the stabiliser of a point are of this kind: an involution of D with a fixed neighbour would have a conjugate in K. So 12 · 5 ≤ 2 · (30 − 1) = 58, a contradiction.
+- Count the involutions of G that fix at most 2 points. At most one sends P to a given neighbour: two such involutions both swap P and that neighbour, so their product fixes both and lies in a conjugate of K = 1. At most |D| = 10 send P to P, and at most 10 send it to q. So there are at most 10 + 20 = 30, and z is one of them. The 5 reflections in the stabiliser of a point are of this kind: an involution of D with a fixed neighbour would have a conjugate in K. So 12 · 5 ≤ 2 · (30 − 1) = 58, a contradiction.
 
 If the triples have no spanning tree, the min-max formula gives parts and blocks as in EXPLODE_SHARP.md, section 2:
 
@@ -116,6 +116,6 @@ So there is a tree, and Theorem 1 for |K| even and Theorem 3 follow as in LARGE_
 - K contains a reflection r with (rb)² ∉ K₀. There the cycles have another shape.
 - |bc| odd and K = K₀.
 
-*Computed.* Before the proof, linear programs with the exact cuts were run for the blocks with n = 5 to 10 and n = 12. They found no block that receives too little. The first list of section 4 was tested for n = 6 to 39.
+*Computed.* Before the proof, linear programs with the exact cuts were run for the blocks with n = 5 to 10 and n = 12. They found no block that receives too little. The lists of section 4 were tested for n = 5 to 44.
 
 Lean: `EvenSmall.hamilton_cycle_of_rotations` (Theorem 1), `EvenSmall.hamilton_cycle_of_sq_mem` (2), `EvenSmall.hamilton_cycle_of_central_reflection` (3). Section 2: `far_ne_two`, `no_twelve`, `no_normalD`; section 3: `exists_shareD`; section 4: `cut_half`, `cut_two`, `facts`, `cut_cover`; section 5: `pay_D`.
