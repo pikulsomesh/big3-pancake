@@ -344,4 +344,48 @@ theorem average : Tendsto (fun n : ℕ => avg n / n) atTop (𝓝 1) := by
       exact ⟨ks, h1, by rw [flips_map, h2, range_val]⟩
     exact_mod_cast Nat.sInf_le h1
 
+/-- **Almost all stacks.** The share of the stacks that need more than `(1 + ε) n + C` flips is at most `C / n`. -/
+theorem almost_all (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, ∀ n : ℕ,
+    (((allStacks n).filter fun s => (1 + ε) * n + C < cost n s).card : ℚ) * n ≤ C * n.factorial := by
+  classical
+  obtain ⟨R, C, hC, main⟩ := sparse (ε / 2) (by linarith)
+  set D : ℚ := C * (Frm R).card / (ε / 2) with hD
+  have hD0 : 0 ≤ D := by positivity
+  refine ⟨C + D, fun n => ?_⟩
+  set bad := (allStacks n).filter fun s => (1 + ε) * n + (C + D) < cost n s with hbad
+  have h1 : bad ⊆ ((orders n).filter fun p => ε / 2 * n ≤ C * (Unc R p (List.finRange n)).ncard).image (List.map Fin.val) := by
+    intro s hs
+    obtain ⟨h2, h3⟩ := mem_filter.1 hs
+    rw [allStacks_eq] at h2
+    obtain ⟨p, hp, rfl⟩ := mem_image.1 h2
+    refine mem_image.2 ⟨p, mem_filter.2 ⟨hp, ?_⟩, rfl⟩
+    obtain ⟨k, h4, h5⟩ := main (Fin n) (sided p fun _ => true) (sorted n) (sided_full hp _) (Pancake.FT.sorted_full n)
+    have h6 : {a | ¬ Clear (sided p fun _ => true) (sorted n) R a} = Unc R p (List.finRange n) := by
+      ext a
+      rw [Set.mem_ofPred_eq, not_clear, sided_fst, sorted_fst]
+    rw [h6, Fintype.card_fin] at h5
+    have h7 : SortsIn n k (p.map Fin.val) := by
+      obtain ⟨ks, h1, h2⟩ := h4.reach
+      rw [sided_fst, sorted_fst] at h2
+      exact ⟨ks, h1, by rw [flips_map, h2, range_val]⟩
+    have h8 : (cost n (p.map Fin.val) : ℚ) ≤ k := by exact_mod_cast Nat.sInf_le h7
+    linarith
+  have h2 : (bad.card : ℚ) * (ε / 2 * n) ≤ C * ((Frm R).card * n.factorial) := by
+    have a1 : (bad.card : ℚ) ≤ ((orders n).filter fun p => ε / 2 * n ≤ C * (Unc R p (List.finRange n)).ncard).card := by
+      exact_mod_cast (card_le_card h1).trans card_image_le
+    have a2 : (((orders n).filter fun p => ε / 2 * n ≤ C * (Unc R p (List.finRange n)).ncard).card : ℚ) * (ε / 2 * n) ≤
+        ∑ p ∈ orders n, C * ((Unc R p (List.finRange n)).ncard : ℚ) := by
+      rw [← nsmul_eq_mul]
+      refine (card_nsmul_le_sum _ _ _ fun p hp => (mem_filter.1 hp).2).trans ?_
+      exact sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun _ _ _ => by positivity
+    rw [← mul_sum] at a2
+    have a3 := mul_le_mul_of_nonneg_left (unc_orders (n := n) R) hC
+    have a4 := mul_le_mul_of_nonneg_right a1 (show (0 : ℚ) ≤ ε / 2 * n by positivity)
+    linarith
+  have h3 : (bad.card : ℚ) * n ≤ D * n.factorial := by
+    rw [hD, div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
+    linarith
+  have h4 : 0 ≤ C * n.factorial := by positivity
+  linarith
+
 end Pancake.FT.Scat
