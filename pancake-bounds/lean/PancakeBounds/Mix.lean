@@ -5,8 +5,8 @@ import PancakeBounds.PlanMain
 # Plans with longer blocks
 
 The plan of Qin, Sun and Wang (arXiv 2612.29200) keeps the blocks `y_i z_i` of the target. Here more links of the target are
-kept: `g` is a set of cuts beside pancakes `x_i`. An `x_i` with such a link is *glued*; it sends no arrow.
-`mix_bound`: the plan needs at most `4 t + (glued x's) - (links in g)` flips, up to small terms, if the rows of the
+kept: `g` is a set of cuts beside pancakes `x_i`. These `x_i`, and perhaps some others, are *removed*: they send no arrow.
+`mix_bound`: the plan needs at most `4 t + (removed x's) - (links in g)` flips, up to small terms, if the rows of the
 first half exist (`Long.Ops`).
 -/
 
@@ -18,24 +18,27 @@ variable {t : ℕ}
 /-- links beside the `x_i` that are kept in the target, and how the pancakes lie in the target -/
 structure Mix (K : ℕ) (pos : Pos t) where
   g : Set (Ct t)
+  /-- the removed `x_i` -/
+  rem : Set (Fin t)
+  g_rem : ∀ i b, (i, b) ∈ g → i ∈ rem
   /-- `σ a = false`: the upper end of `a` in the input is the left end in the target -/
   σ : Lt t → Bool
   g_mod : ∀ c ∈ g, (c.1 : ℕ) % K ≠ 0
-  g_wall : ∀ c ∈ g, ¬ Wall K pos (c.1, 0)
-  arrow_w : ∀ i c, Q K pos i (.w c) → (∀ b, (i, b) ∉ g) → c ∉ g
-  arrow_y : ∀ i j, Q K pos i (.w (j, true)) → (∀ b, (i, b) ∉ g) → σ (j, 1) = false
-  arrow_z : ∀ i j k : Fin t, Q K pos i (.w (j, false)) → (∀ b, (i, b) ∉ g) → (j : ℕ) = k + 1 → σ (k, 2) = true
-  arrow_x : ∀ i j, Q K pos i (.x j) → (∀ b, (i, b) ∉ g) → (j, σ (j, 0)) ∉ g
-  facing : ∀ i j : Fin t, i < j → (i : ℕ) / K = j / K → (∀ b, (i, b) ∉ g) → (∀ b, (j, b) ∉ g) →
+  rem_wall : ∀ i ∈ rem, ¬ Wall K pos (i, 0)
+  arrow_w : ∀ i c, Q K pos i (.w c) → i ∉ rem → c ∉ g
+  arrow_y : ∀ i j, Q K pos i (.w (j, true)) → i ∉ rem → σ (j, 1) = false
+  arrow_z : ∀ i j k : Fin t, Q K pos i (.w (j, false)) → i ∉ rem → (j : ℕ) = k + 1 → σ (k, 2) = true
+  arrow_x : ∀ i j, Q K pos i (.x j) → i ∉ rem → (j, σ (j, 0)) ∉ g
+  facing : ∀ i j : Fin t, i < j → (i : ℕ) / K = j / K → i ∉ rem → j ∉ rem →
     ¬ (Self K pos i ∧ Broken K pos i) → Q K pos i (.w (j, false)) → Q K pos j (.w (i, true)) → ∃ u b, i < u ∧ u < j ∧ (u, b) ∉ g
 
 namespace Mix
 variable {K : ℕ} {pos : Pos t} (m : Mix K pos)
 
 /-- `x_i` sends an arrow to `τ` -/
-def A (i : Fin t) (τ : Tg t) : Prop := Q K pos i τ ∧ (∀ b, (i, b) ∉ m.g) ∧ ¬ (Self K pos i ∧ Broken K pos i)
-/-- `x_i` is glued -/
-def Gl (i : Fin t) : Prop := ∃ b, (i, b) ∈ m.g
+def A (i : Fin t) (τ : Tg t) : Prop := Q K pos i τ ∧ i ∉ m.rem ∧ ¬ (Self K pos i ∧ Broken K pos i)
+/-- `x_i` is removed -/
+def Gl (i : Fin t) : Prop := i ∈ m.rem
 
 open Classical in
 noncomputable def ar (i : Fin t) : Option (Tg t) := if h : ∃ τ, m.A i τ then some h.choose else none
@@ -79,8 +82,7 @@ theorem tg_Q {X : Finset (Fin t)} {i : Fin t} {τ : Tg t} (h : m.tg X i = some �
 theorem tg_none {X : Finset (Fin t)} {i : Fin t} (h : m.Gl i) : m.tg X i = none := by
   by_contra hc
   obtain ⟨τ, hc⟩ := Option.ne_none_iff_exists'.1 hc
-  obtain ⟨b, hb⟩ := h
-  exact (tg_iff.1 hc).1.2.1 b hb
+  exact (tg_iff.1 hc).1.2.1 h
 
 theorem mid_of {i u : Fin t} {b : Bool} (h : i < u) (hb : (u, b) ∉ m.g) :
     i < m.mid i ∧ m.mid i ≤ u ∧ (∃ b, (m.mid i, b) ∉ m.g) ∧ ∀ v, i < v → v < m.mid i → ∀ b, (v, b) ∈ m.g := by
@@ -114,7 +116,7 @@ noncomputable abbrev target (X : Finset (Fin t)) : TargetData t K where
     · exact m.g_mod c h
   both := fun i hi b => by
     obtain ⟨τ, h⟩ := Option.ne_none_iff_exists'.1 hi
-    exact ⟨(tg_Q h).1, (tg_iff.1 h).1.2.1 b⟩
+    exact ⟨(tg_Q h).1, fun hg => (tg_iff.1 h).1.2.1 (m.g_rem _ _ hg)⟩
   tg_w := fun i c h => ⟨(tg_Q h).2.2.1, m.arrow_w i c (tg_Q h) (tg_iff.1 h).1.2.1⟩
   tg_x := fun i j h _ => by
     refine ⟨(tg_Q h).2.2.1, ?_⟩
@@ -130,7 +132,7 @@ noncomputable abbrev target (X : Finset (Fin t)) : TargetData t K where
     obtain ⟨h4, h5, ⟨b', h6⟩, h7⟩ := mid_of (m := m) h1 h3
     have h8 : m.mid i < j := h5.trans_lt h2
     refine ⟨h4, h8, ⟨b', mod_between (i := i) (j := j) (by exact h4) (by exact h8.le) hK, h6⟩, fun v h9 h10 => ?_⟩
-    exact tg_none ⟨true, h7 v h9 h10 true⟩
+    exact tg_none (m.g_rem _ true (h7 v h9 h10 true))
 
 /-- the pancakes whose link to the next one is used -/
 def Kept (X : Finset (Fin t)) (a : Lt t) : Prop :=
@@ -151,10 +153,10 @@ theorem Cut.kept {X : Finset (Fin t)} {a : Lt t} (h : m.Cut a) : m.Kept X a := b
 theorem Kept.wall {X : Finset (Fin t)} {a : Lt t} (h : m.Kept X a) : ¬ Wall K pos a := by
   obtain ⟨i, k⟩ := a
   fin_cases k
-  · rcases kept_zero.1 h with h | ⟨b, h⟩
+  · rcases kept_zero.1 h with h | h
     · obtain ⟨τ, h⟩ := Option.ne_none_iff_exists'.1 h
       exact (tg_Q h).2.1
-    · exact m.g_wall _ h
+    · exact m.rem_wall _ h
   · exact fun w => kept_one.1 h (Or.inl w)
   · exact fun w => kept_two.1 h (Or.inr w)
 
@@ -210,8 +212,7 @@ theorem twL_F {ι : Type} (o : Long.Ops (m.line X) ι) (ho : ∀ a, (∃ i, a �
   · rintro ⟨_, ⟨i, τ, h, rfl⟩, rfl⟩
     have h1 := (tg_iff.1 h).1
     refine ⟨(i, 0), kept_zero.2 (.inl (by rw [show m.tg X i = _ from h]; simp)), fun j hj => ?_, ?_⟩
-    · obtain ⟨b, hb⟩ : m.Gl i := by simpa [Cut] using (ho _).1 ⟨j, hj⟩
-      exact h1.2.1 b hb
+    · exact h1.2.1 (show m.Gl i by simpa [Cut] using (ho _).1 ⟨j, hj⟩)
     · rw [tw_arrow h1, Long.Line.lk, Long.Line.nx_eq (d := m.line X) (b := τ.pk) h1.1.2.2.2]
   · rintro ⟨⟨i, k⟩, h, hx, rfl⟩
     have hx : ¬ m.Cut (i, k) := fun h => by obtain ⟨j, hj⟩ := (ho _).2 h; exact hx j hj
@@ -236,18 +237,18 @@ theorem twL_E (hch : ∀ i, (m.target X).tg i = none → ch i = (m.target X).ch�
         simp only at h0
         have h1 : (i : ℕ) = (⟨i - 1, by omega⟩ : Fin t) + 1 := by simp; omega
         refine .inr (.inr ⟨_, i, h1, h, ?_⟩)
-        rw [tw_cut_false h1, c1 i ⟨_, h⟩]; simp [sg]
+        rw [tw_cut_false h1, c1 i (m.g_rem _ _ h)]; simp [sg]
       · refine .inr (.inl ⟨i, h, ?_⟩)
-        rw [tw_cut_true, c1 i ⟨_, h⟩]; simp [sg]
+        rw [tw_cut_true, c1 i (m.g_rem _ _ h)]; simp [sg]
     · refine .inl ⟨i, h, ?_⟩
       rw [tw_yz]; simp [sg]
   · rintro (⟨i, h, rfl⟩ | ⟨i, h, rfl⟩ | ⟨i, j, h1, h, rfl⟩)
     · refine ⟨_, .inr ⟨i, h, rfl⟩, ?_⟩
       rw [tw_yz]; simp [sg]
     · refine ⟨_, .inl ⟨(i, true), h, rfl⟩, ?_⟩
-      rw [tw_cut_true, c1 i ⟨_, h⟩]; simp [sg]
+      rw [tw_cut_true, c1 i (m.g_rem _ _ h)]; simp [sg]
     · refine ⟨_, .inl ⟨(j, false), h, rfl⟩, ?_⟩
-      rw [tw_cut_false h1, c1 j ⟨_, h⟩]; simp [sg]
+      rw [tw_cut_false h1, c1 j (m.g_rem _ _ h)]; simp [sg]
 
 /-! ### Counting -/
 
@@ -277,7 +278,7 @@ theorem card_arrows (hK : 0 < K) (X : Finset (Fin t)) :
     obtain ⟨d1, d2⟩ := hi
     obtain ⟨b, hb⟩ := exists_next fun h => c2 (Or.inl h)
     obtain ⟨τ, hτ⟩ := exists_Q c1 c2 hb (c3 b hb)
-    have : m.tg X i = some τ := tg_iff.2 ⟨⟨hτ, fun b hb => d2 ⟨b, hb⟩, fun h => c4 h.2⟩, c5, c6⟩
+    have : m.tg X i = some τ := tg_iff.2 ⟨⟨hτ, d2, fun h => c4 h.2⟩, c5, c6⟩
     rw [d1] at this; simp at this
   refine (Set.ncard_le_ncard hs (Set.toFinite _)).trans ?_
   have u1 := Set.ncard_union_le (X : Set (Fin t)) {i | ∃ j ∈ X, m.Fc i j}
@@ -461,9 +462,9 @@ theorem fc_mid {i j : Fin t} (h : m.Fc i j) : i < m.mid i ∧ ∀ v, i < v → v
 theorem mid_inj {i j i' j' : Fin t} (h : m.Fc i j) (h' : m.Fc i' j') (e : m.mid i = m.mid i') : i = i' := by
   obtain ⟨h1, h2⟩ := fc_mid h; obtain ⟨h3, h4⟩ := fc_mid h'
   rcases lt_trichotomy i i' with h5 | h5 | h5
-  · exact absurd (h2 i' h5 (e ▸ h3) true) ((ar_iff.1 h'.2.2.1).2.1 true)
+  · exact absurd (m.g_rem _ _ (h2 i' h5 (e ▸ h3) true)) (ar_iff.1 h'.2.2.1).2.1
   · exact h5
-  · exact absurd (h4 i h5 (e ▸ h1) true) ((ar_iff.1 h.2.2.1).2.1 true)
+  · exact absurd (m.g_rem _ _ (h4 i h5 (e ▸ h1) true)) (ar_iff.1 h.2.2.1).2.1
 
 theorem nxt_deg (v : Fin t) : (Finset.univ.filter fun u => m.nxt u = some v).card ≤ 4 := by
   have key : ∀ k : Fin 4, {u : Fin t | (k = 0 ∧ (∃ j, m.Fc u j) ∧ m.mid u = v) ∨ (k = 1 ∧ m.ar u = some (.x v)) ∨
@@ -522,7 +523,7 @@ end Mix
 /-! ### The bound -/
 
 open Mix in
-/-- **Plans with longer blocks.** With the operations `Long.Ops` for the first half, each link in `g` saves a flip and each glued
+/-- **Plans with longer blocks.** With the operations `Long.Ops` for the first half, each link in `g` saves a flip and each removed
 `x` costs one. `W` are the `x` whose arrows are not used. -/
 theorem mix_bound (h : Joining) : ∃ c' : ℚ, 0 ≤ c' ∧ ∀ (B : ℕ) (ε : ℚ), 0 < ε → ∃ K₀ : ℕ, ∀ K, K₀ ≤ K → 0 < K →
     ∃ n₀, ∀ t, n₀ ≤ 3 * t → ∀ (pos : Pos t) (m : Mix K pos) (W : Finset (Fin t)),

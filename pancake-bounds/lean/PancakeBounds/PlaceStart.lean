@@ -95,8 +95,7 @@ theorem prow_con {i : Fin t} (hi : ¬ F.inT i) (l : Sym2 (End (Lt t))) : l ∈ c
   have s1 := F.σ_out (t1 1 (by simp))
   have s2 := F.σ_out (t1 2 (by simp))
   rcases F.prow_spec i with ⟨hX, j, hj, h1, h2, h⟩ | ⟨hX, h⟩
-  · have t2 : ∀ u : Fin t, ¬ F.glu u → ∀ c, ((u, 0) : Lt t) ∉ Long.lets (F.p c).rows := fun u hu c h => by
-      obtain ⟨b, hb⟩ := x_of h; exact hu ⟨c, b, hb⟩
+  · have t2 : ∀ u : Fin t, ¬ F.glu u → ∀ c, ((u, 0) : Lt t) ∉ Long.lets (F.p c).rows := fun u hu c h => hu ⟨c, x_of h⟩
     have hR : F.XR j := ⟨i, hj, hX⟩
     have s3 := F.σ_out (t2 i hX.2.2.1)
     have s4 := F.σ_out (t2 j hR.not_glu)
@@ -137,11 +136,11 @@ theorem Hld.til {i : Fin t} {a : Lt t} {c : κ} (h : F.Hld i a) (h' : a ∈ Long
   · obtain rfl : u = i := h1
     exact til_of h2 h'
   · obtain rfl : k = 0 := h2
-    obtain ⟨b, hb⟩ := x_of h'
+    have hb := x_of h'
     rcases h3 with h3 | h3
     · obtain rfl : u = i := h3
-      exact absurd ⟨c, b, hb⟩ h1.2.2.1
-    · exact absurd ⟨c, b, hb⟩ (h1.2.2.2.1 u h3)
+      exact absurd ⟨c, hb⟩ h1.2.2.1
+    · exact absurd ⟨c, hb⟩ (h1.2.2.2.1 u h3)
 
 /-- after an exchanged `x` comes a pancake of the triple -/
 theorem Hld.next {i : Fin t} {a : Lt t} (h : F.Hld i a) (ha : a.2 = 0) :
@@ -210,8 +209,8 @@ theorem mem_rows_iff (a : Lt t) : (∃ i, a ∈ Long.lets (F.rows i)) ↔ F.mix.
     · obtain rfl : k = 0 := h2
       rcases h3 with h3 | h3
       · obtain rfl : u = i := h3
-        exact cut_zero.2 ⟨true, .inr (.inl ⟨rfl, h1⟩)⟩
-      · exact cut_zero.2 ⟨false, .inr (.inr ⟨rfl, i, h3, h1⟩)⟩
+        exact cut_zero.2 (.inr (.inl h1))
+      · exact cut_zero.2 (.inr (.inr ⟨i, h3, h1⟩))
   constructor
   · rintro ⟨i | c, h⟩
     · obtain ⟨h1, h2⟩ := mem_inl.1 h
@@ -220,8 +219,7 @@ theorem mem_rows_iff (a : Lt t) : (∃ i, a ∈ Long.lets (F.rows i)) ↔ F.mix.
       · exact hH i h (not_broken' hi)
       · by_cases hk : k = 0
         · subst hk
-          obtain ⟨b, hb⟩ := x_of h
-          exact cut_zero.2 ⟨b, .inl ⟨c, hb⟩⟩
+          exact cut_zero.2 (.inl ⟨c, x_of h⟩)
         · exact (cut_ne hk).2 (not_broken (til_of hk h))
   · have key : ∀ i, F.Hld i (u, k) → ¬ Broken K pos i → ∃ i, (u, k) ∈ Long.lets (F.rows i) := by
       intro i h hb
@@ -238,8 +236,8 @@ theorem mem_rows_iff (a : Lt t) : (∃ i, a ∈ Long.lets (F.rows i)) ↔ F.mix.
     intro h
     by_cases hk : k = 0
     · subst hk
-      obtain ⟨b, ⟨c, hb⟩ | ⟨-, hX⟩ | ⟨-, i, hi, hX⟩⟩ : F.mix.Gl u := cut_zero.1 h
-      · exact ⟨.inr c, mem_inr.2 (.inr (mem_x hb))⟩
+      obtain ⟨c, hb⟩ | hX | ⟨i, hi, hX⟩ : F.mix.Gl u := cut_zero.1 h
+      · exact ⟨.inr c, mem_inr.2 (.inr (mem_rem hb))⟩
       · exact key u (.inr ⟨hX, rfl, .inl rfl⟩) hX.2.1
       · exact key i (.inr ⟨hX, rfl, .inr hi⟩) hX.2.1
     · exact key u (.inl ⟨rfl, hk⟩) ((cut_ne hk).1 h)
@@ -414,8 +412,7 @@ theorem long_ok (hK : 0 < K) (X : Finset (Fin t)) {c : κ} {p₁ q : List (Long.
                 rintro rfl
                 have h0 : u = (u.1, 0) := Prod.ext rfl hu0
                 rw [h0] at h
-                obtain ⟨b, hb⟩ := x_of h
-                exact hug b hb
+                exact hug (x_of h)
               rcases F.far c c' hne a (.inl hac) u (.inl h) with h8 | h8 <;> omega
         obtain ⟨i, hi⟩ := hH
         obtain ⟨v, hv1, hv2, hv3⟩ := hi.next hu0
@@ -486,14 +483,12 @@ theorem prow_new {i : Fin t} (hi : ¬ F.inT i) {l : Sym2 (End (Lt t))} (h : l �
   simp only [Fin.isValue, ite_true, show (2 : Fin 3) ≠ 1 by decide, ite_false] at s1 s2
   rcases (prow_con hi l).1 h with rfl | ⟨hX, rfl | ⟨j, hj, rfl⟩⟩
   · rw [s1, s2]; exact key _ _ _
-  · have t2 : ∀ c, ((i, 0) : Lt t) ∉ Long.lets (F.p c).rows := fun c h => by
-      obtain ⟨b, hb⟩ := x_of h; exact hX.2.2.1 ⟨c, b, hb⟩
+  · have t2 : ∀ c, ((i, 0) : Lt t) ∉ Long.lets (F.p c).rows := fun c h => hX.2.2.1 ⟨c, x_of h⟩
     have s3 := F.σ_out t2
     simp only [Fin.isValue, zero_ne_one, ite_false] at s3
     rw [s1, s3, Bool.not_not]; exact key _ _ _
   · have hR : F.XR j := ⟨i, hj, hX⟩
-    have t2 : ∀ c, ((j, 0) : Lt t) ∉ Long.lets (F.p c).rows := fun c h => by
-      obtain ⟨b, hb⟩ := x_of h; exact hR.not_glu ⟨c, b, hb⟩
+    have t2 : ∀ c, ((j, 0) : Lt t) ∉ Long.lets (F.p c).rows := fun c h => hR.not_glu ⟨c, x_of h⟩
     have hXj : ¬ F.Xc j := fun h => h.not_R hR
     have s3 := F.σ_out t2
     simp only [Fin.isValue, zero_ne_one, ite_false, hXj, decide_false, Bool.not_false] at s3
@@ -630,26 +625,26 @@ theorem ops_E (hK : 0 < K) (X : Finset (Fin t)) : (F.ops hK X).E = F.mix.EL := b
 /-! ### Counting -/
 
 /-- each place saves one flip -/
-theorem gain [Finite κ] (h : ∀ c, {i | ∃ b, (i, b) ∈ (F.p c).g}.ncard + 1 ≤ (F.p c).g.ncard) :
+theorem gain [Finite κ] (h : ∀ c, (F.p c).rem.ncard + 1 ≤ (F.p c).g.ncard) :
     {i | F.mix.Gl i}.ncard + Nat.card κ ≤ F.mix.g.ncard := by
   classical
   have := Fintype.ofFinite κ
   let gc : κ → Finset (Ct t) := fun c => Finset.univ.filter (· ∈ (F.p c).g)
-  let Gc : κ → Finset (Fin t) := fun c => Finset.univ.filter fun i => ∃ b, (i, b) ∈ (F.p c).g
+  let Gc : κ → Finset (Fin t) := fun c => Finset.univ.filter (· ∈ (F.p c).rem)
   let X1 : Finset (Fin t) := Finset.univ.filter F.Xc
   let X2 : Finset (Fin t) := Finset.univ.filter F.XR
   have n1 : ∀ c, (F.p c).g.ncard = (gc c).card := fun c => by
     rw [← Set.ncard_coe_finset]; congr 1; ext x; simp [gc]
-  have n2 : ∀ c, {i | ∃ b, (i, b) ∈ (F.p c).g}.ncard = (Gc c).card := fun c => by
+  have n2 : ∀ c, (F.p c).rem.ncard = (Gc c).card := fun c => by
     rw [← Set.ncard_coe_finset]; congr 1; ext x; simp [Gc]
   have h1 : ∑ c, (Gc c).card + Nat.card κ ≤ ∑ c, (gc c).card := by
     rw [Nat.card_eq_fintype_card, ← Finset.card_univ, Finset.card_eq_sum_ones, ← Finset.sum_add_distrib]
     exact Finset.sum_le_sum fun c _ => by rw [← n1, ← n2]; exact h c
   have h2 : {i | F.mix.Gl i}.ncard ≤ ∑ c, (Gc c).card + X1.card + X2.card := by
     have : {i | F.mix.Gl i} ⊆ ((Finset.univ.biUnion Gc ∪ X1 ∪ X2 : Finset (Fin t)) : Set (Fin t)) := by
-      rintro i ⟨b, ⟨c, hb⟩ | ⟨-, hX⟩ | ⟨-, hX⟩⟩
+      rintro i (⟨c, hb⟩ | hX | hX)
       · simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, Finset.mem_biUnion, Gc, Finset.mem_filter, Finset.mem_univ, true_and]
-        exact .inl (.inl ⟨c, b, hb⟩)
+        exact .inl (.inl ⟨c, hb⟩)
       · simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, X1, Finset.mem_filter, Finset.mem_univ, true_and]
         exact .inl (.inr hX)
       · simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, X2, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -671,14 +666,14 @@ theorem gain [Finite κ] (h : ∀ c, {i | ∃ b, (i, b) ∈ (F.p c).g}.ncard + 1
       obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 h'
       simp only [gc, X1, Finset.mem_biUnion, Finset.mem_filter, Finset.mem_univ, true_and] at h hi
       obtain ⟨c, h⟩ := h
-      exact hi.2.2.1 ⟨c, _, h⟩
+      exact hi.2.2.1 ⟨c, (F.p c).g_rem _ _ h⟩
     have d3 : Disjoint (Finset.univ.biUnion gc ∪ X1.image fun i => ((i, true) : Ct t)) (X2.image fun i => ((i, false) : Ct t)) := by
       rw [Finset.disjoint_left]
       rintro _ h h'
       obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 h'
       simp only [gc, X1, X2, Finset.mem_union, Finset.mem_image, Finset.mem_biUnion, Finset.mem_filter, Finset.mem_univ, true_and] at h hi
       rcases h with ⟨c, h⟩ | ⟨j, -, h⟩
-      · exact hi.not_glu ⟨c, _, h⟩
+      · exact hi.not_glu ⟨c, (F.p c).g_rem _ _ h⟩
       · simp at h
     have i1 : ∀ b : Bool, Function.Injective fun i : Fin t => ((i, b) : Ct t) := fun b i j h => congrArg Prod.fst h
     rw [← Finset.card_biUnion d1, ← Finset.card_image_of_injective X1 (i1 true), ← Finset.card_image_of_injective X2 (i1 false),
@@ -719,7 +714,7 @@ theorem size (i : Fin t ⊕ κ) {B : ℕ} (hB : ∀ c, (Long.lets (F.p c).rows).
 /-- **Places that are far apart save one flip each.** -/
 theorem bound (h : Joining) : ∃ c' : ℚ, 0 ≤ c' ∧ ∀ (B : ℕ) (ε : ℚ), 0 < ε → ∃ K₀ : ℕ, ∀ K, K₀ ≤ K → 0 < K →
     ∃ n₀, ∀ t, n₀ ≤ 3 * t → ∀ (pos : Pos t) (m : ℕ) (κ : Type) (_ : Finite κ) (F : Fam K m pos κ),
-      (∀ c, {i | ∃ b, (i, b) ∈ (F.p c).g}.ncard + 1 ≤ (F.p c).g.ncard) →
+      (∀ c, (F.p c).rem.ncard + 1 ≤ (F.p c).g.ncard) →
       (∀ c, (Long.lets (F.p c).rows).length + 4 * (F.p c).pre.length ≤ B) →
       ∃ N : ℕ, Reach N (List.ofFn pos.symm) (List.ofFn (goal t).symm) ∧ (N : ℚ) ≤ 4 * t - Nat.card κ + ε * t + c' := by
   obtain ⟨c', hc, h⟩ := mix_bound h

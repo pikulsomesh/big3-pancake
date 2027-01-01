@@ -3,7 +3,7 @@ import PancakeBounds.Mix
 /-!
 # Places with longer blocks
 
-A *place* is a small part of the plan where some `x_i` are glued to their neighbours in the target (`Place`). If the places
+A *place* is a small part of the plan where some `x_i` send no arrow and are kept beside their neighbours in the target (`Place`). If the places
 are far apart and no wall is near them, they can be used at the same time (`Fam`); everywhere else the plan is the one of
 Qin, Sun and Wang, with pairs `y_i z_i` and exchanged pairs.
 -/
@@ -23,35 +23,37 @@ def blockLinks (σ : Lt t → Bool) (g : Set (Ct t)) (til : Set (Fin t)) : Links
     ∃ i j : Fin t, (j : ℕ) = i + 1 ∧ (j, false) ∈ g ∧ l = s(((i, 2), !σ (i, 2)), ((j, 0), σ (j, 0)))}
 
 /-- a row of a place can be carried out. `p` are the earlier rows of the place and `q` the later ones. -/
-inductive PRow (K m : ℕ) (pos : Pos t) (g : Set (Ct t)) (pre : List (Fin t)) (q p : List (Long.LRow (Lt t))) :
+inductive PRow (K m : ℕ) (pos : Pos t) (rem : Set (Fin t)) (pre : List (Fin t)) (q p : List (Long.LRow (Lt t))) :
     Long.LRow (Lt t) → Prop
-  | one (v) : PRow K m pos g pre q p [v]
-  | pair (y z) (h : (pos y : ℕ) < pos z) : PRow K m pos g pre q p [(z, true), (y, false)]
+  | one (v) : PRow K m pos rem pre q p [v]
+  | pair (y z) (h : (pos y : ℕ) < pos z) : PRow K m pos rem pre q p [(z, true), (y, false)]
   | long (r : Long.LRow (Lt t)) {β : Type} (φ c : Lt t → β) (fr : Set (Lt t)) (L : List (Cut (Fin r.length)))
       (con : ∀ r' ∈ p, ∀ e f, s(e, f) ∈ contacts (pos.bare.row r') → φ e.1 = φ f.1)
       (conp : ∀ j ∈ pre, φ (j, 1) = φ (j, 2))
       (stop : ∀ a ∈ r.map Prod.fst, a ∉ fr → ∃ e, (pos a : ℕ) < pos e ∧ (pos e : ℕ) ≤ pos a + m ∧
         (e ∈ Long.lets (p ++ [r]) ∨ e.2 ≠ 0 ∧ e.1 ∈ pre) ∧ φ e = c a ∧
-        ∀ b, (pos a : ℕ) < pos b → (pos b : ℕ) < pos e → (b.2 = 0 ∧ ∀ b', (b.1, b') ∉ g) ∨ b ∈ Long.lets q)
+        ∀ b, (pos a : ℕ) < pos b → (pos b : ℕ) < pos e → (b.2 = 0 ∧ b.1 ∉ rem) ∨ b ∈ Long.lets q)
       (one : ∀ a ∈ r.map Prod.fst, ∀ b ∈ r.map Prod.fst, a ∈ fr → b ∈ fr → a = b)
       (free : ∀ a ∈ r.map Prod.fst, a ∈ fr → ∀ e, (e ∈ Long.lets (p ++ [r]) ∨ e.2 ≠ 0 ∧ e.1 ∈ pre) →
         ¬ ((pos a : ℕ) < pos e ∧ (pos e : ℕ) ≤ pos a + K))
       (run : Run (List.finRange r.length) L)
       (face : ∀ x y : Fin r.length × Bool, x.1 ≠ y.1 → (x.2 ≠ (r[x.1]).2 → (r[x.1]).1 ∉ fr) →
         (y.2 ≠ (r[y.1]).2 → (r[y.1]).1 ∉ fr) → Long.sCol φ c r x = Long.sCol φ c r y → Facing L x y) :
-      PRow K m pos g pre q p r
+      PRow K m pos rem pre q p r
 
-/-- **A place.** `g` are the links kept beside some `x_i`, `til` the triples whose `y_i`, `z_i` are cut by `rows`, and `pre` the
+/-- **A place.** `rem` are the removed `x_i`, `g` the links kept beside some of them, `til` the triples whose `y_i`, `z_i` are cut by `rows`, and `pre` the
 triples that are done before, as in the plan without places. -/
 structure Place (K m : ℕ) (pos : Pos t) where
+  rem : Set (Fin t)
   g : Set (Ct t)
+  g_rem : ∀ i b, (i, b) ∈ g → i ∈ rem
   σ : Lt t → Bool
   til : Set (Fin t)
   pre : List (Fin t)
   rows : List (Long.LRow (Lt t))
   once : (Long.lets rows).Nodup
   nonempty : [] ∉ rows
-  mem_rows : ∀ a : Lt t, a ∈ Long.lets rows ↔ (a.2 = 0 ∧ ∃ b, (a.1, b) ∈ g) ∨ (a.2 ≠ 0 ∧ a.1 ∈ til)
+  mem_rows : ∀ a : Lt t, a ∈ Long.lets rows ↔ (a.2 = 0 ∧ a.1 ∈ rem) ∨ (a.2 ≠ 0 ∧ a.1 ∈ til)
   g_til : ∀ i, (i, true) ∈ g → i ∈ til
   g_til' : ∀ i j : Fin t, (j : ℕ) = i + 1 → (j, false) ∈ g → i ∈ til
   pre_once : pre.Nodup
@@ -59,9 +61,9 @@ structure Place (K m : ℕ) (pos : Pos t) where
   con : ∀ l, (∃ r ∈ rows, l ∈ contacts (pos.bare.row r)) ↔ l ∈ blockLinks σ g til
   new : ∀ r ∈ rows, ∀ l ∈ contacts (pos.bare.row r), ∀ a, l ≠ pos.bare.lk a
   low : ∀ p r q, rows = p ++ r :: q → ∀ b f, s((b, false), f) ∈ contacts (pos.bare.row r) → b ∈ Long.lets (p ++ [r])
-  self : ∀ i j k : Fin t, i ∈ til → i < j → (∀ u b, i < u → u < j → (u, b) ∈ g) → (∀ b, (i, b) ∉ g) → (∀ b, (j, b) ∉ g) →
+  self : ∀ i j k : Fin t, i ∈ til → i < j → (∀ u b, i < u → u < j → (u, b) ∈ g) → i ∉ rem → j ∉ rem →
     (j : ℕ) = k + 1 → (pos (k, 2) : ℕ) = pos (i, 0) + 1 → (pos (i, 1) : ℕ) = pos (j, 0) + 1 → False
-  ok : ∀ p r q, rows = p ++ r :: q → PRow K m pos g pre q p r
+  ok : ∀ p r q, rows = p ++ r :: q → PRow K m pos rem pre q p r
 
 /-- the pancakes that matter for a place -/
 def Place.core {K m : ℕ} {pos : Pos t} (p : Place K m pos) : Set (Lt t) := {a | a ∈ Long.lets p.rows ∨ a.1 ∈ p.pre}
@@ -77,8 +79,8 @@ structure Fam (K m : ℕ) (pos : Pos t) (κ : Type) where
 namespace Fam
 variable {K m : ℕ} {pos : Pos t} {κ : Type} (F : Fam K m pos κ)
 
-/-- `x_i` is glued by a place -/
-def glu (i : Fin t) : Prop := ∃ c b, (i, b) ∈ (F.p c).g
+/-- `x_i` is removed by a place -/
+def glu (i : Fin t) : Prop := ∃ c, i ∈ (F.p c).rem
 def inT (i : Fin t) : Prop := ∃ c, i ∈ (F.p c).til
 def inP (i : Fin t) : Prop := ∃ c, i ∈ (F.p c).pre
 /-- `i` is the left member of an exchanged pair -/
@@ -89,6 +91,9 @@ def XR (j : Fin t) : Prop := ∃ i : Fin t, (j : ℕ) = i + 1 ∧ F.Xc i
 
 /-- all links kept beside some `x_i` -/
 def g : Set (Ct t) := {c | (∃ k, c ∈ (F.p k).g) ∨ (c.2 = true ∧ F.Xc c.1) ∨ (c.2 = false ∧ F.XR c.1)}
+
+/-- all removed `x_i` -/
+def rem : Set (Fin t) := {i | F.glu i ∨ F.Xc i ∨ F.XR i}
 
 open Classical in
 /-- how the pancakes lie in the target -/
@@ -119,15 +124,17 @@ theorem XR.not_glu {i : Fin t} (h : F.XR i) : ¬ F.glu i := by
   obtain ⟨k, hk, h'⟩ := h
   exact h'.2.2.2.1 i hk
 
+theorem mem_rem {c : κ} {i : Fin t} (h : i ∈ (F.p c).rem) : ((i, 0) : Lt t) ∈ Long.lets (F.p c).rows :=
+  ((F.p c).mem_rows _).2 (.inl ⟨rfl, h⟩)
 theorem mem_x {c : κ} {i : Fin t} {b : Bool} (h : (i, b) ∈ (F.p c).g) : ((i, 0) : Lt t) ∈ Long.lets (F.p c).rows :=
-  ((F.p c).mem_rows _).2 (.inl ⟨rfl, b, h⟩)
+  mem_rem ((F.p c).g_rem _ _ h)
 theorem mem_til {c : κ} {i : Fin t} {k : Fin 3} (hk : k ≠ 0) (h : i ∈ (F.p c).til) : ((i, k) : Lt t) ∈ Long.lets (F.p c).rows :=
   ((F.p c).mem_rows _).2 (.inr ⟨hk, h⟩)
 theorem til_of {c : κ} {i : Fin t} {k : Fin 3} (hk : k ≠ 0) (h : ((i, k) : Lt t) ∈ Long.lets (F.p c).rows) : i ∈ (F.p c).til := by
   rcases ((F.p c).mem_rows _).1 h with h | h
   · exact absurd h.1 hk
   · exact h.2
-theorem x_of {c : κ} {i : Fin t} (h : ((i, 0) : Lt t) ∈ Long.lets (F.p c).rows) : ∃ b, (i, b) ∈ (F.p c).g := by
+theorem x_of {c : κ} {i : Fin t} (h : ((i, 0) : Lt t) ∈ Long.lets (F.p c).rows) : i ∈ (F.p c).rem := by
   rcases ((F.p c).mem_rows _).1 h with h | h
   · exact h.2
   · exact absurd rfl h.1
@@ -159,14 +166,13 @@ theorem upper {c : κ} {e : Lt t} {f} (h : s((e, false), f) ∈ blockLinks (F.p 
     exact ⟨a, ha', by rw [h1, pos_nx (wall ha')]⟩
 
 theorem no_arrow {c : κ} {e : Lt t} {f} (h : s((e, false), f) ∈ blockLinks (F.p c).σ (F.p c).g (F.p c).til) {i : Fin t}
-    (hi : ∀ b, (i, b) ∉ F.g) (he : (pos e : ℕ) = pos (i, 0) + 1) : False := by
+    (hi : i ∉ F.rem) (he : (pos e : ℕ) = pos (i, 0) + 1) : False := by
   obtain ⟨a, ha, h1⟩ := upper h
   obtain rfl : a = (i, 0) := pos.injective (Fin.ext (by omega))
-  obtain ⟨b, hb⟩ := x_of ha
-  exact hi b (.inl ⟨c, hb⟩)
+  exact hi (.inl ⟨c, x_of ha⟩)
 
-theorem free_x {i : Fin t} (hi : ∀ b, (i, b) ∉ F.g) : ¬ F.glu i ∧ ¬ F.Xc i ∧ ¬ F.XR i :=
-  ⟨fun ⟨c, b, h⟩ => hi b (.inl ⟨c, h⟩), fun h => hi true (.inr (.inl ⟨rfl, h⟩)), fun h => hi false (.inr (.inr ⟨rfl, h⟩))⟩
+theorem free_x {i : Fin t} (hi : i ∉ F.rem) : ¬ F.glu i ∧ ¬ F.Xc i ∧ ¬ F.XR i :=
+  ⟨fun h => hi (.inl h), fun h => hi (.inr (.inl h)), fun h => hi (.inr (.inr h))⟩
 
 theorem to_y {i j : Fin t} (h : Q K pos i (.w (j, true))) (hj : F.Xc j) : F.XR i := by
   obtain ⟨⟨j', h1, h2, h3⟩, h4⟩ := id hj
@@ -183,18 +189,22 @@ variable (F) in
 /-- the plan with all places -/
 noncomputable def mix : Mix K pos where
   g := F.g
+  rem := F.rem
+  g_rem := by
+    rintro i b (⟨c, h⟩ | ⟨-, h⟩ | ⟨-, h⟩)
+    exacts [.inl ⟨c, (F.p c).g_rem _ _ h⟩, .inr (.inl h), .inr (.inr h)]
   σ := F.σ
   g_mod := by
     rintro ⟨i, b⟩ (⟨c, h⟩ | ⟨-, h⟩ | ⟨-, k, hk, h⟩)
     · exact (F.clean c _ (.inl (mem_x h))).1
     · exact (show L K pos i from ⟨h.1, h.2.1⟩).mod
     · exact (show R K pos i from ⟨k, hk, h.1, h.2.1⟩).mod
-  g_wall := by
-    rintro ⟨i, b⟩ (⟨c, h⟩ | ⟨-, h⟩ | ⟨-, k, hk, h⟩)
-    · exact (F.clean c _ (.inl (mem_x h))).2 0
+  rem_wall := by
+    rintro i (⟨c, h⟩ | h | ⟨k, hk, h⟩)
+    · exact (F.clean c _ (.inl (mem_rem h))).2 0
     · obtain ⟨j, _, h, _⟩ := h.1; exact h.2.1
     · obtain ⟨j, hj, _, h⟩ := h.1
-      obtain rfl : j = i := Fin.ext (by simp at hk; omega)
+      obtain rfl : j = i := Fin.ext (by omega)
       exact h.2.1
   arrow_w := by
     rintro i ⟨j, b⟩ h hi (⟨c, hc⟩ | ⟨rfl, hc⟩ | ⟨rfl, hc⟩)
@@ -254,14 +264,14 @@ noncomputable def mix : Mix K pos where
     intro i j h hi hg
     have h1 : (pos (j, 0) : ℕ) = pos (i, 0) + 1 := by simpa [Tg.pk] using h.2.2.2
     by_cases hc : F.glu j
-    · obtain ⟨c, b, hc⟩ := hc
-      rw [σ_eq (mem_x hc)] at hg
+    · obtain ⟨c, hc⟩ := hc
+      rw [σ_eq (mem_rem hc)] at hg
       have hg : (j, (F.p c).σ (j, 0)) ∈ (F.p c).g := by
         rcases hg with ⟨c', h'⟩ | ⟨-, h'⟩ | ⟨-, h'⟩
-        · rwa [own (mem_x h') (mem_x hc)] at h'
-        · exact absurd ⟨c, b, hc⟩ h'.2.2.1
-        · exact absurd ⟨c, b, hc⟩ h'.not_glu
-      have h0 := mod_pos (F.clean c _ (.inl (mem_x hc))).1
+        · rwa [own (mem_x h') (mem_rem hc)] at h'
+        · exact absurd ⟨c, hc⟩ h'.2.2.1
+        · exact absurd ⟨c, hc⟩ h'.not_glu
+      have h0 := mod_pos (F.clean c _ (.inl (mem_rem hc))).1
       simp only at h0
       cases hs : (F.p c).σ (j, 0) <;> rw [hs] at hg
       · have l1 : s(((j, 0), (F.p c).σ (j, 0)), ((⟨j - 1, by omega⟩, 2), !(F.p c).σ (⟨j - 1, by omega⟩, 2))) ∈
@@ -273,9 +283,9 @@ noncomputable def mix : Mix K pos where
           blockLinks (F.p c).σ (F.p c).g (F.p c).til := .inr (.inl ⟨j, hg, rfl⟩)
         rw [hs] at l1
         exact no_arrow l1 hi h1
-    · rw [σ_out fun c h => hc (by obtain ⟨b, hb⟩ := x_of h; exact ⟨c, b, hb⟩)] at hg
+    · rw [σ_out fun c h => hc ⟨c, x_of h⟩] at hg
       rcases hg with ⟨c', h'⟩ | ⟨h2, h'⟩ | ⟨h2, h'⟩
-      · exact hc ⟨c', _, h'⟩
+      · exact hc ⟨c', (F.p c').g_rem _ _ h'⟩
       · simp [show F.Xc j from h'] at h2
       · have : F.Xc j := by simpa using h2
         exact this.not_R h'
@@ -289,8 +299,8 @@ noncomputable def mix : Mix K pos where
     have p2 : (pos (i, 1) : ℕ) = pos (j, 0) + 1 := by simpa [Tg.pk, sw] using h'.2.2.2
     by_contra hc
     push Not at hc
-    have ui : ∀ c b, (i, b) ∉ (F.p c).g := fun c b hb => hi b (.inl ⟨c, hb⟩)
-    have uj : ∀ c b, (j, b) ∉ (F.p c).g := fun c b hb => hj b (.inl ⟨c, hb⟩)
+    have ui : ∀ c, i ∉ (F.p c).rem := fun c hb => hi (.inl ⟨c, hb⟩)
+    have uj : ∀ c, j ∉ (F.p c).rem := fun c hb => hj (.inl ⟨c, hb⟩)
     by_cases h1 : (j : ℕ) = i + 1
     · have hs : Self K pos i := ⟨j, h1, h, h'⟩
       have hT : F.inT i := by
@@ -309,9 +319,9 @@ noncomputable def mix : Mix K pos where
         intro u h3 h4 b
         have hu : F.glu u := by
           rcases hc u true h3 h4 with ⟨c, h5⟩ | ⟨-, h5⟩ | ⟨h5, -⟩
-          · exact ⟨c, _, h5⟩
+          · exact ⟨c, (F.p c).g_rem _ _ h5⟩
           · rcases hc u false h3 h4 with ⟨c, h6⟩ | ⟨h6, -⟩ | ⟨-, h6⟩
-            · exact ⟨c, _, h6⟩
+            · exact ⟨c, (F.p c).g_rem _ _ h6⟩
             · simp at h6
             · exact absurd h6 h5.not_R
           · simp at h5

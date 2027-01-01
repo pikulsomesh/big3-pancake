@@ -114,7 +114,7 @@ theorem card_bad {K : ℕ} (hK : 0 < K) : (Finset.univ.filter fun a : Lt t => Ba
 /-- **Places for a fixed share of the pancakes give a bound below `4 t`.** -/
 theorem places_bound (h : Joining) (m d B : ℕ) (η : ℚ) (hη : 0 < η) : ∃ K₀ : ℕ, ∀ K, K₀ ≤ K → 0 < K → ∃ n₀ : ℕ, ∀ t, n₀ ≤ t →
     ∀ (pos : Pos t) (C : Finset (Lt t)), η * t ≤ C.card →
-      (∀ c ∈ C, ∃ p : Place K m pos, {i | ∃ b, (i, b) ∈ p.g}.ncard + 1 ≤ p.g.ncard ∧
+      (∀ c ∈ C, ∃ p : Place K m pos, p.rem.ncard + 1 ≤ p.g.ncard ∧
         (Long.lets p.rows).length + 4 * p.pre.length ≤ B ∧ ∀ a ∈ p.core, Ball m pos d c a) →
       ∃ N : ℕ, Reach N (List.ofFn pos.symm) (List.ofFn (goal t).symm) ∧
         (N : ℚ) ≤ (4 - η / (4 * (2 * m + 4) ^ (2 * d + 2))) * t := by
