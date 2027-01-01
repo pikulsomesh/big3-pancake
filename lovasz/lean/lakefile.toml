@@ -314,3 +314,6 @@ name = "SquareNormal"
 
 [[lean_lib]]
 name = "Straight"
+
+[[lean_lib]]
+name = "StraightOverlap"
