@@ -16,12 +16,6 @@ open OrderFive (HC invRel ev_rev)
 
 /-! ### The data -/
 
-/-- the words of a case: some words of `words77` and some other words `V` -/
-def caseW (S : List ℕ) (V : List (List ℕ)) : List (List ℕ) := S.map (words77.getD · []) ++ V
-/-- the relations of a case -/
-def caseR (S : List ℕ) (V : List (List ℕ)) (r : ℕ) : List (List ℕ) :=
-  (caseW S V).flatMap tRel ++ commsW (caseW S V) ++ [cyc (dig r)]
-
 def memL (N : List (List ℕ)) (w : List ℕ) : Bool := N.any (eqL w)
 lemma memL_spec {N : List (List ℕ)} {w : List ℕ} (h : memL N w = true) : w ∈ N := by
   obtain ⟨v, hv, h⟩ := List.any_eq_true.1 h
@@ -317,16 +311,28 @@ end
 
 /-! ### The tree of cases -/
 
-/-- the words of `words77` that put two points of the loop on a hexagon -/
-def hexL : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+/-- the relations with 3 or 4 letters `a` that are possible, without those of `extra77` -/
+def rels77 : List ℕ := tab77.opens.map Prod.fst
+def relW (i : ℕ) : List ℕ := cyc (dig (rels77.getD i 0))
 
-/-- A Hamilton cycle whenever the words with numbers in `S` and the words of `V` are powers of `t`, those of `N` and of `hexL` are not, and
-the relation number `r` holds. -/
-def Good (S : List ℕ) (V N : List (List ℕ)) (r : ℕ) : Prop :=
+/-- the words of a case: some words of `words77` and some other words `V` -/
+def caseW (S : List ℕ) (V : List (List ℕ)) : List (List ℕ) := S.map (words77.getD · []) ++ V
+/-- the relations of a case -/
+def caseR (S : List ℕ) (V : List (List ℕ)) (i : ℕ) : List (List ℕ) :=
+  (caseW S V).flatMap tRel ++ commsW (caseW S V) ++ [relW i]
+
+/-- A Hamilton cycle whenever the words with numbers in `S` and the words of `V` are powers of `t`, those with numbers below `k` and those
+of `N` are not, and the relation number `i` holds. -/
+def Good (k : ℕ) (S : List ℕ) (V N : List (List ℕ)) (i : ℕ) : Prop :=
   ∀ {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {χ : G →* ℤˣ}, OkS a b c 7 7 → Loop a b c χ →
     Subgroup.closure {a, b, c} = ⊤ → (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite → NoExtra a b c extra77 extraP77 →
-    (∀ j ∈ hexL, ¬ Holds words77 a b c j) → (∀ j ∈ S, Holds words77 a b c j) → (∀ w ∈ V, ev a b c w ∈ Subgroup.zpowers (turn a b c)) →
-    (∀ w ∈ N, ev a b c w ∉ Subgroup.zpowers (turn a b c)) → ev a b c (cyc (dig r)) = 1 → HC a b c
+    (∀ j < k, ¬ Holds words77 a b c j) → (∀ j ∈ S, Holds words77 a b c j) → (∀ w ∈ V, ev a b c w ∈ Subgroup.zpowers (turn a b c)) →
+    (∀ w ∈ N, ev a b c w ∉ Subgroup.zpowers (turn a b c)) → ev a b c (relW i) = 1 → HC a b c
+
+lemma holds_rel {G : Type u} [Group G] {a b c : G} (I : TheoremD.Invs a b c) {j : ℕ} (h : Holds words77 a b c j) :
+    ∀ v ∈ tRel (words77.getD j []), ev a b c v = 1 := by
+  obtain ⟨n, hn⟩ := h
+  exact ev_mem_T I (Q := [words77.getD j []]) (fun w hw => by rw [List.mem_singleton.1 hw, hn]; exact Subgroup.zpow_mem_zpowers _ n) (by simp)
 
 lemma caseW_spec {G : Type u} [Group G] {a b c : G} {S : List ℕ} {V : List (List ℕ)} (hS : ∀ j ∈ S, Holds words77 a b c j)
     (hV : ∀ w ∈ V, ev a b c w ∈ Subgroup.zpowers (turn a b c)) : ∀ w ∈ caseW S V, ev a b c w ∈ Subgroup.zpowers (turn a b c) := by
@@ -337,21 +343,21 @@ lemma caseW_spec {G : Type u} [Group G] {a b c : G} {S : List ℕ} {V : List (Li
     rw [hn]; exact Subgroup.zpow_mem_zpowers _ n
   · exact hV w hw
 
-lemma caseR_spec {G : Type u} [Group G] {a b c : G} (I : TheoremD.Invs a b c) {S : List ℕ} {V : List (List ℕ)} {r : ℕ}
-    (hS : ∀ j ∈ S, Holds words77 a b c j) (hV : ∀ w ∈ V, ev a b c w ∈ Subgroup.zpowers (turn a b c)) (hr : ev a b c (cyc (dig r)) = 1) :
-    ∀ v ∈ caseR S V r, ev a b c v = 1 := by
+lemma caseR_spec {G : Type u} [Group G] {a b c : G} (I : TheoremD.Invs a b c) {S : List ℕ} {V : List (List ℕ)} {i : ℕ}
+    (hS : ∀ j ∈ S, Holds words77 a b c j) (hV : ∀ w ∈ V, ev a b c w ∈ Subgroup.zpowers (turn a b c)) (hr : ev a b c (relW i) = 1) :
+    ∀ v ∈ caseR S V i, ev a b c v = 1 := by
   intro v hv
   rcases List.mem_append.1 hv with hv | hv
   · exact link_rel I (caseW_spec hS hV) v hv
   · rw [List.mem_singleton.1 hv]; exact hr
 
-variable {S : List ℕ} {V N : List (List ℕ)} {r : ℕ}
+variable {k : ℕ} {S : List ℕ} {V N : List (List ℕ)} {i : ℕ}
 
-theorem Good.excl {C : CD} (h : C.ok 7 7 (caseR S V r) = true) : Good.{u} S V N r := by
+theorem Good.excl (C : CD) (h : C.ok 7 7 (caseR S V i) = true) : Good.{u} k S V N i := by
   intro G _ _ _ a b c χ O _ _ _ _ _ hS hV _ hr
   exact (excluded O.toOk h (caseR_spec O.I hS hV hr)).elim
 
-theorem Good.case (v : List ℕ) (h1 : Good.{u} S (V ++ [v]) N r) (h2 : Good.{u} S V (N ++ [v]) r) : Good.{u} S V N r := by
+theorem Good.case (v : List ℕ) (h1 : Good.{u} k S (V ++ [v]) N i) (h2 : Good.{u} k S V (N ++ [v]) i) : Good.{u} k S V N i := by
   intro G _ _ _ a b c χ O L hgen hbip hE hX hS hV hN hr
   by_cases h : ev a b c v ∈ Subgroup.zpowers (turn a b c)
   · refine h1 O L hgen hbip hE hX hS (fun w hw => ?_) hN hr
@@ -363,26 +369,18 @@ theorem Good.case (v : List ℕ) (h1 : Good.{u} S (V ++ [v]) N r) (h2 : Good.{u}
     · exact hN w hw
     · rw [List.mem_singleton.1 hw]; exact h
 
-/-- less is assumed -/
-theorem Good.mono {S' : List ℕ} {V' N' : List (List ℕ)} (h : Good.{u} S V N r) (hs : (S.all fun i => S'.any (Nat.beq i)) = true) (hv : V.all (memL V') = true)
-    (hn : N.all (memL N') = true) : Good.{u} S' V' N' r := by
-  intro G _ _ _ a b c χ O L hgen hbip hE hX hS hV hN hr
-  refine h O L hgen hbip hE hX (fun j hj => ?_) (fun w hw => hV w (memL_spec (List.all_eq_true.1 hv w hw)))
-    (fun w hw => hN w (memL_spec (List.all_eq_true.1 hn w hw))) hr
-  obtain ⟨i, hi, e⟩ := List.any_eq_true.1 (List.all_eq_true.1 hs j hj)
-  rw [Nat.eq_of_beq_eq_true e]; exact hS i hi
+/-- each word is in `Hs`, or has a number below `k`, or its number is in `J` -/
+def coverOk (k : ℕ) (Hs J : List ℕ) : Bool :=
+  allN words77.length fun j => Hs.any (Nat.beq j) || (Nat.blt j k || J.any (Nat.beq j))
 
-/-- the pairs of words that are not both powers of `t`: for each number the bits of the others -/
-def coverOk (B : List ℕ) (S Hs J : List ℕ) : Bool :=
-  allN words77.length fun j => Hs.any (Nat.beq j) || (hexL.any (Nat.beq j) || ((S.any fun i => bit (B.getD i 0) j) || J.any (Nat.beq j)))
+/-- the certificates of all paths -/
+noncomputable def linksOk (l m : ℕ) (Q R N : List (List ℕ)) (D : List (LinkD × ED × List CD)) : Bool := D.all fun x => x.1.okR l m Q R N x.2.1 x.2.2
 
-/-- the pairs in the table `B` are impossible -/
-def PairsOk (B : List ℕ) : Prop := ∀ i j, bit (B.getD i 0) j = true → ∃ C : CD, C.ok 7 7 (tRel (words77.getD i []) ++ tRel (words77.getD j [])) = true
-
-theorem Good.conn {B : List ℕ} (hB : PairsOk B) (Hs J : List ℕ) (Ls : List LinkD) (o : Bool × ℕ) (W : List (Stp × Bool)) (S2 : List Stp)
-    (hL : ∀ K ∈ Ls, ∃ E cs, K.okR 7 7 (caseW S V) (caseR S V r) N E cs = true)
-    (h : (noHex tags77 Hs && (coverOk B S Hs J && joinOk 7 7 tags77 Hs Ls o W S2)) = true)
-    (hJ : ∀ j ∈ J, Good.{u} (S ++ [j]) V N r) : Good.{u} S V N r := by
+theorem Good.conn (Hs J : List ℕ) (D : List (LinkD × ED × List CD)) (o : Bool × ℕ)
+    (W : List (Stp × Bool)) (S2 : List Stp)
+    (h : (noHex tags77 Hs && (coverOk k Hs J && (joinOk 7 7 tags77 Hs (D.map Prod.fst) o W S2 &&
+      linksOk 7 7 (caseW S V) (caseR S V i) N D))) = true)
+    (hJ : ∀ j ∈ J, Good.{u} k (S ++ [j]) V N i) : Good.{u} k S V N i := by
   intro G _ _ _ a b c χ O L hgen hbip hE hX hS hV hN hr
   by_cases hj : ∃ j ∈ J, Holds words77 a b c j
   · obtain ⟨j, hj, h1⟩ := hj
@@ -391,24 +389,23 @@ theorem Good.conn {B : List ℕ} (hB : PairsOk B) (Hs J : List ℕ) (Ls : List L
     · exact hS i hi
     · rw [List.mem_singleton.1 hi]; exact h1
   push Not at hj
-  rw [Bool.and_eq_true, Bool.and_eq_true] at h
+  rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true] at h
+  obtain ⟨h1, h2, h3, h4⟩ := h
   have X : Odd3 χ a b c := ⟨L.xa, L.xb, L.xc⟩
-  have tr : ∀ {j}, Holds words77 a b c j → ∀ v ∈ tRel (words77.getD j []), ev a b c v = 1 := fun {j} ⟨n, hn⟩ =>
-    ev_mem_T O.I (Q := [words77.getD j []]) (fun w hw => by rw [List.mem_singleton.1 hw, hn]; exact Subgroup.zpow_mem_zpowers _ n) (by simp)
-  refine side_of O L hgen hbip tags77_ok (tab77_ok O hE) (Or.inl ⟨rfl, rfl, rfl⟩) ord77_ok tags77_lt (Hs := Hs) (fun j hj1 h1 => ?_) h.1
-    (ex a b c o) fun hH Z HX p hp => connectedR HX O X tags77_ok hH (caseW_spec hS hV) (caseR_spec O.I hS hV hr) hN hL h.2.2 hp
-  have h2 := allN_spec h.2.1 hj1
-  rw [Bool.or_eq_true, Bool.or_eq_true, Bool.or_eq_true] at h2
-  have mem : ∀ {L : List ℕ}, L.any (Nat.beq j) = true → j ∈ L := fun h => by
-    obtain ⟨i, hi, e⟩ := List.any_eq_true.1 h
-    rw [Nat.eq_of_beq_eq_true e]; exact hi
-  rcases h2 with h2 | h2 | h2 | h2
-  · exact mem h2
-  · exact (hX j (mem h2) h1).elim
-  · obtain ⟨i, hi, e⟩ := List.any_eq_true.1 h2
-    obtain ⟨C, hC⟩ := hB i j e
-    exact (excluded O.toOk hC fun v hv => (List.mem_append.1 hv).elim (tr (hS i hi) v) (tr h1 v)).elim
-  · exact (hj j (mem h2) h1).elim
+  refine side_of O L hgen hbip tags77_ok (tab77_ok O hE) (Or.inl ⟨rfl, rfl, rfl⟩) ord77_ok tags77_lt (Hs := Hs) (fun j hj1 h5 => ?_) h1
+    (ex a b c o) fun hH Z HX p hp => connectedR HX O X tags77_ok hH (caseW_spec hS hV) (caseR_spec O.I hS hV hr) hN
+      (fun K hK => ?_) h3 hp
+  · have h2 := allN_spec h2 hj1
+    simp only [Bool.or_eq_true] at h2
+    have mem : ∀ {L : List ℕ}, L.any (Nat.beq j) = true → j ∈ L := fun h => by
+      obtain ⟨i, hi, e⟩ := List.any_eq_true.1 h
+      rw [Nat.eq_of_beq_eq_true e]; exact hi
+    rcases h2 with h2 | h2 | h2
+    · exact mem h2
+    · exact (hX j (Nat.le_of_ble_eq_true h2) h5).elim
+    · exact (hj j (mem h2) h5).elim
+  · obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hK
+    exact ⟨x.2.1, x.2.2, List.all_eq_true.1 h4 x hx⟩
 
 /-- Without a Hamilton cycle there is a relation with 3 or 4 letters `a`. -/
 theorem exists_relation {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {χ : G →* ℤˣ} (O : OkS a b c 7 7) (L : Loop a b c χ)
