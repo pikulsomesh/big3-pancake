@@ -1,6 +1,6 @@
 # ⟨aba, c⟩ with a reflection r in the overlap and (r·aba)² ∉ K₀
 
-**Status.** Theorems 1 to 3 are proved in Lean with nothing assumed ([lean/ThreeSmall](lean/ThreeSmall), [lean/ThreeLift](lean/ThreeLift)). Written by an AI session on 1 January 2027. They join the lift of [THREE_ORDERS.md](THREE_ORDERS.md), section 7, with the trees of [LARGE_DEGREE.md](LARGE_DEGREE.md) and [ANY_BAGS.md](ANY_BAGS.md). The new part is section 2, a start of the lift for short turns. No human has reviewed this. A second AI session checked it at commit 4cb4046 and found no gap: it compared the page with the Lean statements, compiled the files, ran the kernel check, went through section 2 and the numbers in Theorems 1 to 3 by hand, and found a Hamilton cycle with its own program for 65 sets of parameters (m from 4 to 20, 36 of them with a period below m). Its program met only one group with 8s < m + 2 and s > 1 (m = 20, s = 2), so for s > 1 section 2 rests on its proof. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see [OPEN_CASES.md](OPEN_CASES.md).
+**Status.** Theorems 1 to 3 are proved in Lean with nothing assumed ([lean/ThreeSmall](lean/ThreeSmall), [lean/ThreeLift](lean/ThreeLift)). Written by an AI session on 1 January 2027. They join the lift of [THREE_ORDERS.md](THREE_ORDERS.md), section 7, with the trees of [LARGE_DEGREE.md](LARGE_DEGREE.md) and [ANY_BAGS.md](ANY_BAGS.md). The new part is section 2, a start of the lift for short turns. No human has reviewed this. A second AI session checked it at commit 4cb4046 and found no gap: it compared the page with the Lean statements, compiled the files, ran the kernel check, went through section 2 and the numbers in Theorems 1 to 3 by hand, and found a Hamilton cycle with its own program for 65 sets of parameters (m from 4 to 20, 36 of them with a period below m). Its program met only one group with 8s < m + 2 and s > 1 (m = 20, s = 2), so for s > 1 section 2 rests on its proof. At that commit Theorem 1 (c) had the bound 25 in place of 13, and Theorem 2 (a) needed m ≥ 26 if k is not prime to m. The smaller numbers were added later. The same session checked them at commit d8f4f0a and found no gap. It took the trees for them as given, which belong to LARGE_DEGREE.md, Theorem 29. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see [OPEN_CASES.md](OPEN_CASES.md).
 
 ## Results
 
@@ -14,13 +14,13 @@ If K contains only powers of abac, then X has a Hamilton cycle ([STRAIGHT_THREE.
 >
 > (b) m ≥ 100 and 10|k| ≤ m + 5.
 >
-> (c) Two points on a common hexagon have at most 2 common neighbours, and k is prime to m or m ≥ 25.
+> (c) Two points on a common hexagon have at most 2 common neighbours, and k is prime to m or m ≥ 13.
 
 Call g > 0 a *period* if g divides m and x = (c·aba)ᵍ satisfies [x, axa] ∈ K₀ and (x·ab)³ ∈ K₀. The number m itself is always a period.
 
 > **Theorem 2.** X has a Hamilton cycle in each of these cases.
 >
-> (a) m is even, m is the only period, and k is prime to m, or m ≥ 26 and m is not one of 30, 36, 40, 42, 48.
+> (a) m is the only period, and k is prime to m, or m ≥ 13 and m is not one of 24, 30, 36, 40, 42, 48.
 >
 > (b) m ≥ 12,896, and every period is at least 384 and is not 420 or 660.
 >
@@ -28,11 +28,11 @@ Call g > 0 a *period* if g divides m and x = (c·aba)ᵍ satisfies [x, axa] ∈ 
 
 > **Theorem 3.** Let two points on a common hexagon have at most L common neighbours. X has a Hamilton cycle if m ≥ 11,532 and 52L ≤ m, or m ≥ 12,896 and 48L ≤ m, or m ≥ 1000, 20L + 21 ≤ m and 5|k| ≤ 2m.
 
-Theorem 7 (b) of THREE_ORDERS.md has such conditions for smaller m. In all these theorems |K₀|, |ac|, |bc| and the overlaps of ⟨a, c⟩ and ⟨b, c⟩ are arbitrary. For m odd [THIRD_ODD.md](THIRD_ODD.md) says more.
+Theorem 7 (b) of THREE_ORDERS.md has such conditions for smaller m. In all these theorems |K₀|, |ac|, |bc| and the overlaps of ⟨a, c⟩ and ⟨b, c⟩ are arbitrary. For m odd no condition is needed at all ([THIRD_ODD.md](THIRD_ODD.md)).
 
 **What is left for m even and (r·aba)² ∉ K₀.**
 
-1. *m is the only period.* Then k is not prime to m, and m ≤ 24, or m is one of 30, 36, 40, 42, 48 and some two points on a common hexagon have more than 2 common neighbours.
+1. *m is the only period.* Then k is not prime to m, and m is 6, 8, 10 or 12, or m is one of 24, 30, 36, 40, 42, 48 and some two points on a common hexagon have more than 2 common neighbours.
 2. *There is a period g < m.* None of Theorems 1 and 3 and Theorem 7 (b) of THREE_ORDERS.md applies. So k is not ±1 modulo m, and for m ≥ 100 we have 10|k| > m + 5. If m ≥ 12,896, then some period is below 384 or is 420 or 660.
 
 ## 1. A tree and a start are enough
@@ -66,7 +66,7 @@ The pages that we quote are about ⟨b, c⟩. The proofs of the trees use only w
 |---|---|
 | s = 1 | LARGE_DEGREE.md, Theorem 28, last sentence |
 | L ≤ 2, s prime to m | LARGE_DEGREE.md, Theorem 22, step 1 |
-| L ≤ 2, m ≥ 25 | LARGE_DEGREE.md, Theorem 19 for m ≤ 40 and Theorem 16 for m ≥ 41 |
+| L ≤ 2, m ≥ 14 even | LARGE_DEGREE.md, Theorem 29, case 1. For m ≥ 25, even or odd, also Theorem 19 for m ≤ 40 and Theorem 16 for m ≥ 41 |
 | L ≤ 4, s prime to m, m ≥ 22 even, and m/2 is not a period | LARGE_DEGREE.md, Theorem 28, step 3 |
 | m ≥ 51 and L ≤ 4, or m ≥ 105 and L ≤ 8, or m at least 85, 18L + 21 and L² + 8L + 32 | LARGE_DEGREE.md, the count of Theorem 16, as in THREE_ORDERS.md, Theorem 7 (b) |
 | m ≥ 11,532 and 52L ≤ m, or m ≥ 12,896 and 48L ≤ m | LARGE_DEGREE.md, Theorem 24 |
@@ -75,13 +75,13 @@ The pages that we quote are about ⟨b, c⟩. The proofs of the trees use only w
 
 For the last line: the circles are the bags. The circle C₀ has at most 4 points, and each of the 2(s − 1) bands joins two points. So there are at most 2(s − 1) + 3 = 2s + 1 fewer circles than points, and 5(2s + 1) ≤ m + 10.
 
-**Theorem 1.** (a) Here s = 1. So there is a start, and the first line gives the tree. (b) s ≤ |k|, so 10s ≤ m + 5 and 8s < m + 2. Section 2 gives the start, and the last line gives the tree. (c) is the second and the third line, and L ≤ 2 gives the start. ∎
+**Theorem 1.** (a) Here s = 1. So there is a start, and the first line gives the tree. (b) s ≤ |k|, so 10s ≤ m + 5 and 8s < m + 2. Section 2 gives the start, and the last line gives the tree. (c) If m is odd, this is Theorem 1 of THIRD_ODD.md. If m is even, it is the second and the third line, and L ≤ 2 gives the start. ∎
 
 **Theorem 3.** In all cases 4L < m + 3, so there is a start. ∎
 
 **Theorem 2.** By LARGE_DEGREE.md, Theorem 25, part 1, the periods are the multiples of the least period g, and we can take L = 2^q · m/g. Here q is the number of odd primes that divide g, plus 1 if 4 divides g.
 
-(a) Now g = m and L = 2^q.
+(a) For m odd see THIRD_ODD.md. Let m be even. Now g = m and L = 2^q.
 
 - *m ≤ 50.* If q ≤ 1, or if m = 12, 20, 28 or 44, then L ≤ 2, the last four by step 2 of Theorem 28 of LARGE_DEGREE.md. So Theorem 1 (c) applies. The other even numbers are 24, 30, 36, 40, 42 and 48. They have q = 2, so L ≤ 4, and if k is prime to m, the fourth line of the table applies.
 - *m ≥ 52.* If q ≤ 2, then L ≤ 4. If q = 3, then m ≥ 105 and L ≤ 8, or m is 60 or 84 and L ≤ 4 by the same step 2. If q ≥ 4, then m ≥ 420, and m is at least 18L + 21 and L² + 8L + 32. So the fifth line applies.
@@ -98,13 +98,13 @@ All theorems are in `lean/ThreeSmall`. The second condition of a period is writt
 |---|---|
 | Theorem 1 (a) | `ThreeSmall.hamilton_cycle_of_third_turn_one` in `Even.lean` |
 | Theorem 1 (b) | `ThreeSmall.hamilton_cycle_of_third_near` in `Few.lean`; with z as in ANY_BAGS.md: `hamilton_cycle_of_third_short` |
-| Theorem 1 (c) | `ThreeSmall.hamilton_cycle_of_third_two` in `Even.lean` |
-| Theorem 2 (a) | `ThreeSmall.hamilton_cycle_of_third_no_period` in `Even.lean` |
+| Theorem 1 (c) | `ThreeSmall.hamilton_cycle_of_third_two` in `Even.lean` if k is prime to m, `hamilton_cycle_of_third_two_every` in `Every.lean` for m ≥ 13 |
+| Theorem 2 (a) | `ThreeSmall.hamilton_cycle_of_third_no_period` in `Even.lean` if k is prime to m, `hamilton_cycle_of_third_no_period_every` in `Every.lean` for m ≥ 13 |
 | Theorem 2 (b), (c) | `ThreeSmall.hamilton_cycle_of_third_long` in `Few.lean`; for any periods: `hamilton_cycle_of_third_periods` |
 | Theorem 3 and Theorem 7 (b) of THREE_ORDERS.md | `ThreeSmall.hamilton_cycle_of_third_few` in `Few.lean`, with the list of conditions `ThreeSmall.Few` |
 | a tree and a start are enough | `ThreeSmall.cycle_of_trees` in `Lift.lean` |
 | section 2 | `ThreeRefl.reserve_hex_short` in `ThreeLift/Short.lean`, used in `ThreeRefl.good_state_sharp` in `ThreeLift/State.lean` |
 | the four kinds of start | `ThreeRefl.Room` in `ThreeLift/State.lean` |
-| the trees | `EvenTree.lean`, `Short.lean` and `Tree.lean`, from `ReflEvenCubic`, `ReflCubic`, `ReflMini`, `ReflTiny`, `ReflShift`, `ReflCore` and `AnyBags` |
+| the trees | `EvenTree.lean`, `Short.lean`, `Tree.lean` and `Every.lean`, from `ReflEvenCubic`, `ReflCubic`, `ReflMini`, `ReflTiny`, `ReflShift`, `ReflCore`, `ReflCellsEven` and `AnyBags` |
 
-*Computed.* [`check_third_even.py`](check_third_even.py) carries out the steps in 36 groups of order 144 to 4,320, with m even from 4 to 20 and |K₀| from 1 to 15, and walks the Hamilton cycle in each of them. 13 of the groups have a period below m. The theorems above settle 23 of the groups. The lift also worked in the other 13, where the tree was found by a random search. In the 9 groups with 8s < m + 2 the program also found the hexagon H′ of section 2. The cases with m ≥ 25 were not tested by computer.
+*Computed.* [`check_third_even.py`](check_third_even.py) carries out the steps in 36 groups of order 144 to 4,320, with m even from 4 to 20 and |K₀| from 1 to 15, and walks the Hamilton cycle in each of them. 13 of the groups have a period below m. The theorems above settle 25 of the groups. The lift also worked in the other 11, where the tree was found by a random search. Five of these have m as the only period, with (m, k) = (6, 2) and (12, 2). In the 9 groups with 8s < m + 2 the program also found the hexagon H′ of section 2. The cases with m ≥ 25 were not tested by computer.
