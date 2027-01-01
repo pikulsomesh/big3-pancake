@@ -154,9 +154,9 @@ theorem one_of_fk [Fintype G] [Fintype Q] (hv : Even (Nat.card (Q ⧸ D'))) (h1 
 end
 
 /-- One circle in the quotient by the rotations of the overlap. -/
-theorem one_base [Fintype G] (H : Pts a b c D) (I : Invs a b c) {n : ℤ} (R : Ref a b c D n) (xb : χ b = -1) (xc : χ c = -1)
-    (hz : (c * b) ^ (2 * n) = 1) (hn : 5 ≤ n) (hv : Even (Nat.card (G ⧸ D))) : One' H := fun J h => by
-  obtain ⟨st, k1, k2, -⟩ := circle_ref H I J h R xb xc hz hn hv
+theorem one_base [Fintype G] (H : Pts a b c D) (I : Invs a b c) {n : ℤ} (R : Ref a b c D n) (xa : χ a = -1) (xb : χ b = -1)
+    (xc : χ c = -1) (hz : (c * b) ^ (2 * n) = 1) (hn : 2 ≤ n) (hv : Even (Nat.card (G ⧸ D))) : One' H := fun J h => by
+  obtain ⟨st, k1, k2, -⟩ := circle_ref H I J h R xa xb xc hz hn hv
   exact ⟨st, k1, k2⟩
 
 end ThreeEven

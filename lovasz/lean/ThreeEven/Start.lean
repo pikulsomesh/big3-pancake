@@ -24,11 +24,11 @@ variable {G : Type u} [Group G] {a b c : G} {D : Subgroup G}
 /-- **One circle**, if the links of `D` are left out. -/
 theorem circle_ref [Fintype G] (H : Pts a b c D) (I : Invs a b c) (I' : Invs a (a * b * a) c)
     (h' : a * (a * b * a) * a = a * b * a * a * (a * b * a)) {n : ℤ} (R : Ref a b c D n) {χ : G →* ℤˣ}
-    (xb : χ b = -1) (xc : χ c = -1) (hz : (c * b) ^ (2 * n) = 1) (hn : 5 ≤ n) (hv : Even (Nat.card (G ⧸ D))) :
+    (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1) (hz : (c * b) ^ (2 * n) = 1) (hn : 2 ≤ n) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ st : G → Fin 3, (pat H I' h').sys.Inv st ∧ (pat H I' h').sys.OC (fun x => x ∈ D) st ∧
       ∀ x, (hexes3 I' h').Free (fun x => x ∈ D) x → st x ≠ 2 := by
   have W := pat H I' h'
-  obtain ⟨S, hS, hcard⟩ := exists_tree H R I xb xc hz hn hv
+  obtain ⟨S, hS, hcard⟩ := exists_tree H R I xa xb xc hz hn hv
   have hL : ∀ {g : G}, g ∉ D → lab a b c D n g ≠ ((1 : G) : G ⧸ D) := fun hg => lab_ne H R hg
   let fl : TT a b D → G := TT.fl
   have hfree : ∀ t, (hexes3 I' h').Free (fun x => x ∈ D) (fl t) := fun t => (free_iff H I' h').2 t.2

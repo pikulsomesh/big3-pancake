@@ -42,45 +42,7 @@ section
 variable (H : Pts a b c D) (R : Ref a b c D n)
 include H
 
-/-- A vertex of a hexagon at `D` is in `D` or at a neighbour of `D`. -/
-lemma tri_cases {x : G} (h : ((1 : G) : G ⧸ D) ∈ tri a b D x) :
-    x ∈ D ∨ ∃ d ∈ D, x = d * a ∨ x = d * a * b := by
-  rcases (one_mem_tri H).1 h with h | h | h
-  · exact Or.inl h
-  · exact Or.inr ⟨_, h, Or.inl (by rw [H.aa])⟩
-  · exact Or.inr ⟨_, h, Or.inr (by rw [H.aa, H.bb])⟩
-
 include R
-
-/-- The neighbours of `D` are `sᵉaD`. -/
-lemma nbr_form {d : G} (hd : d ∈ D) : ∃ e : ℤ, ((d * a : G) : G ⧸ D) = ((c * b) ^ e * a : G) := by
-  obtain ⟨j, rfl | rfl⟩ := D_form H hd
-  · exact ⟨j, rfl⟩
-  · refine ⟨j + 1 - n, ?_⟩
-    have e : (c * b) ^ j * c * a = (c * b) ^ (j + 1 - n) * a * ((c * b) ^ (-n) * b) := by
-      have h1 := sc H (j + 1)
-      rw [add_sub_cancel_right] at h1
-      rw [← h1, ba' H R, ← zpow_add, ← sub_eq_add_neg, mul_assoc _ _ b]
-    rw [e]
-    exact QuotientGroup.mk_mul_of_mem _ (D.mul_mem (s_mem H _) H.b_mem)
-
-/-- If no hexagon away from `D` has two neighbours of `D`, the point `sⁱa s^q aD` is not a neighbour of `D`. -/
-lemma pt_ne (hS : ¬ Special a b c D n) {i q e : ℤ} (hq : ¬ n ∣ q) :
-    pt a b c D i q ≠ ((c * b) ^ e * a : G) := fun h => by
-  have h1 := QuotientGroup.eq.1 h.symm
-  refine hS ⟨-q, e - i, fun h2 => hq (dvd_neg.1 h2), ?_⟩
-  have h2 := D.inv_mem h1
-  have e1 : (((c * b) ^ e * a)⁻¹ * ((c * b) ^ i * a * (c * b) ^ q * a))⁻¹ =
-      a * (c * b) ^ (-q) * a * (c * b) ^ (e - i) * a := by
-    rw [show e - i = -i + e by ring, zpow_add, zpow_neg, zpow_neg]
-    simp only [mul_inv_rev, ia H, inv_inv, mul_assoc]
-  rwa [e1] at h2
-
-lemma pt_ne_one {i q : ℤ} (hq : ¬ n ∣ q) : pt a b c D i q ≠ ((1 : G) : G ⧸ D) := fun h => by
-  have h1 : (c * b) ^ i * a * (c * b) ^ q * a ∈ D := by
-    have := QuotientGroup.eq.1 h.symm; rwa [inv_one, one_mul] at this
-  have h2 : (c * b) ^ i * (a * (c * b) ^ q * a) ∈ D := by simpa only [mul_assoc] using h1
-  exact hq ((Dvd.intro_left 2 rfl).trans ((R.rot q).1 ((D.mul_mem_cancel_left (s_mem H i)).1 h2)))
 
 /-- Away from `D`. -/
 lemma free_out (hS : ¬ Special a b c D n) {x : G} {i q : ℤ} (hq : ¬ n ∣ q) (hx : (x : G ⧸ D) = pt a b c D i q) :
@@ -287,12 +249,13 @@ lemma tri_six (H : Pts a b c D) {x h : G} (hh : Six a b h) : tri a b D (x * h) =
 set_option maxHeartbeats 1000000 in
 /-- **The main family.** If no hexagon away from `D` has two neighbours of `D`, there is a state of the quotient for which
 every function with a factor `k ≠ 1` is zero. -/
-theorem case_two {Q : Type u} [Group Q] {φ : G →* Q} (D' : Subgroup Q) (hφ : Function.Surjective φ)
+theorem case_two [Fintype G] {Q : Type u} [Group Q] {φ : G →* Q} (D' : Subgroup Q) (hφ : Function.Surjective φ)
     (hker : ∀ u, φ u = 1 → ∃ m : ℤ, u = (c * b) ^ (2 * n * m)) (H : Pts a b c D) (R : Ref a b c D n)
-    {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1) (h4 : 4 ≤ n) (hS : ¬ Special a b c D n) :
+    {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1) (h4 : 2 ≤ n) (hv : Even (Nat.card (G ⧸ D)))
+    (hS : ¬ Special a b c D n) :
     ∃ st : Q → Fin 3, Hst (φ a) (φ b) D' st ∧ ∀ {F : Type} [Field F] (k : F), k ≠ 0 → k ≠ 1 → ∀ f : G → F,
       Fk a b c D ((c * b) ^ (2 * n)) (fun x => st (φ x)) k f → ∀ x, f x = 0 := by
-  obtain ⟨i, p, hip, hdis⟩ := exists_pick H R xa xb xc h4 hS
+  obtain ⟨i, p, hip, hdis⟩ := exists_pick H R h4 hv hS
   have hp : ∀ j, 0 < p j ∧ p j < n := fun j => (hip j).2
   have hinv : ∀ (m : ℤ) x, Ov a b c n i p x → Ov a b c n i p ((c * b) ^ (2 * n * m) * x) := by
     rintro m _ ⟨j, q, h, h1, h2, rfl⟩

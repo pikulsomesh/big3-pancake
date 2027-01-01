@@ -48,7 +48,7 @@ lemma zpow_bc (H : Pts a b c D) (j : ℤ) : (c * b) ^ j ∈ Subgroup.zpowers (b 
 
 /-- **One circle if the reflection of the overlap commutes with `ab`.** -/
 theorem one_first [Fintype G] (H : Pts a b c D) (I : Invs a b c) (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
-    (R : Ref a b c D n) (hn : 5 ≤ n) (hv : Even (Nat.card (G ⧸ D))) : One H := by
+    (R : Ref a b c D n) (hn : 2 ≤ n) (hv : Even (Nat.card (G ⧸ D))) : One H := by
   obtain ⟨ν, hν⟩ : ∃ ν, ν = (c * b) ^ (2 * n) := ⟨_, rfl⟩
   have hpow : ∀ l : ℤ, ν ^ l = (c * b) ^ (2 * n * l) := fun l => by rw [hν, ← zpow_mul]
   have hnorm : (Subgroup.zpowers ν).Normal := ⟨fun x hx y => by
@@ -86,7 +86,7 @@ theorem one_first [Fintype G] (H : Pts a b c D) (I : Invs a b c) (xa : χ a = -1
       rw [R.rot, hN] at h1
       exact Int.natCast_dvd_natCast.1 h1
   have hnu : nu b c φ = (c * b) ^ (2 * n) := by rw [nu, ho, hN, zpow_natCast]
-  refine one_of_fk S hv' (one_base H' I' R' S.xb' S.xc' hz hn hv') fun k hk1 k1 => ?_
+  refine one_of_fk S hv' (one_base H' I' R' S.xa' S.xb' S.xc' hz hn hv') fun k hk1 k1 => ?_
   have k0 : k ≠ 0 := fun h0 => by
     rw [h0, zero_pow (Nat.card_pos (α := φ.ker)).ne'] at hk1
     exact zero_ne_one hk1
@@ -100,13 +100,13 @@ theorem one_first [Fintype G] (H : Pts a b c D) (I : Invs a b c) (xa : χ a = -1
     have m0 : μ ≠ 0 := fun h => k0 (by rw [← hμ, h, zero_pow (by omega)])
     obtain ⟨st, h1, h2, h3⟩ := case_one H R xa xb xc (D.map φ) hφ hker hS m0 (by rw [hN, zpow_natCast, hμ]) k1
     exact ⟨st, h1, h2, fun f hf fs => h3 f (by rw [← hnu]; exact hf) fs⟩
-  · obtain ⟨st, h1, h2⟩ := case_two (D.map φ) hφ hker H R xa xb xc (by omega) hS
+  · obtain ⟨st, h1, h2⟩ := case_two (D.map φ) hφ hker H R xa xb xc hn hv hS
     refine ⟨nu b c φ, 1, by rw [hnu]; exact s_mem H _, one_pos, pow_one _, fun μ hμ =>
       ⟨st, h1, fun y => by rw [π_nu, one_mul], fun f hf _ => h2 k k0 k1 f (by rw [← hnu]; exact hf)⟩⟩
 
 /-- **One circle for any reflection in the overlap with `(rb)² ∈ K₀`.** -/
 theorem one_of_half [Fintype G] (H : Pts a b c D) (I : Invs a b c) (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
-    (hh : Half a b c D n) (hn : 5 ≤ n) (hv : Even (Nat.card (G ⧸ D))) : One H := by
+    (hh : Half a b c D n) (hn : 2 ≤ n) (hv : Even (Nat.card (G ⧸ D))) : One H := by
   obtain ⟨K₀, hK⟩ : ∃ K₀ : Subgroup G, ∀ x, x ∈ K₀ ↔ x ∈ Subgroup.zpowers (b * c) ∧ a * x * a ∈ D :=
     ⟨Subgroup.zpowers (b * c) ⊓ D.comap (MulAut.conj a).toMonoidHom, fun x => by
       rw [Subgroup.mem_inf, Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, ia H]⟩

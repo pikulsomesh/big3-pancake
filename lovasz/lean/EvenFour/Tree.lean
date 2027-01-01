@@ -145,16 +145,16 @@ lemma one_nbr (hv : 8 ≤ Nat.card (G ⧸ D)) (t : T0 a b D) {p q p' q' : G ⧸ 
   rw [hR] at h5
   omega
 
-variable {π : Cy a b c D → VV a b D} {κ : Cy a b c D → Cy a b c D} {kT : TT a b D → TT a b D}
+variable {Y : Type u} [Fintype Y] {σ : TT a b D → Finset Y} {π : Y → VV a b D} {κ : Y → Y} {kT : TT a b D → TT a b D}
 
 /-- **The tree for `|D ∩ aDa|` even.** -/
-theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π κ kT)
+theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww σ π κ kT)
     (hk : ∀ t, tri a b D (kT t).1 = tri a b D t.1) (hv : Even (Nat.card (G ⧸ D))) :
-    ∃ S : Finset (TT a b D), IsForest (tcy (c := c)) S ∧ 2 * S.card + 1 = Fintype.card (Cy a b c D) := by
+    ∃ S : Finset (TT a b D), IsForest σ S ∧ 2 * S.card + 1 = Fintype.card Y := by
   have hw : ∀ A : VV a b D, ww A = 1 ∨ ww A = 2 := fun A =>
     (V_cases H.toPts H.nrm A).imp (·.1) (·.1)
-  have h3 : ∀ t, (tcy (c := c) t).card = 3 := E.card3 (tv_card H.toPts H.nrm)
-  have hcard : Fintype.card (Cy a b c D) + 1 = Nat.card (G ⧸ D) := by
+  have h3 : ∀ t, (σ t).card = 3 := E.card3 (tv_card H.toPts H.nrm)
+  have hcard : Fintype.card Y + 1 = Nat.card (G ⧸ D) := by
     rw [E.card hw]; exact sum_ww H.toPts H.nrm
   have hV := card_V H.toPts H.nrm (deg22 H)
   have hT := card_T0 H
@@ -172,7 +172,7 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
     obtain ⟨t0⟩ : Nonempty (T0 a b D) := Fintype.card_pos_iff.1 (by omega)
     obtain ⟨t, -⟩ := T0_flag H t0
     have huniv : tv t = univ := eq_univ_of_card _ (by rw [tv_card H.toPts H.nrm]; omega)
-    have hall : ∀ C : Cy a b c D, ∃ x ∈ tcy (c := c) t, C = x ∨ C = κ x := fun C => by
+    have hall : ∀ C : Y, ∃ x ∈ σ t, C = x ∨ C = κ x := fun C => by
       have h1 : π C ∈ tv t := by rw [huniv]; exact mem_univ _
       rw [E.im] at h1
       obtain ⟨x, hx, h2⟩ := mem_image.1 h1
@@ -189,7 +189,7 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
         sum_congr rfl fun A _ => (hw A).resolve_left (hcon A)
       rw [h2, sum_const, card_univ, smul_eq_mul] at h1
       omega
-    obtain ⟨x, hx, rfl⟩ : ∃ x ∈ tcy (c := c) t, π x = A := by
+    obtain ⟨x, hx, rfl⟩ : ∃ x ∈ σ t, π x = A := by
       have h1 : A ∈ tv t := by rw [huniv]; exact mem_univ _
       rw [E.im] at h1
       obtain ⟨x, hx, h2⟩ := mem_image.1 h1
@@ -205,25 +205,25 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
           sum_congr rfl fun A _ => (hw A).resolve_right (hcon A)
         rw [h2, sum_const, card_univ, smul_eq_mul] at h1
         omega
-      obtain ⟨y, hy, rfl⟩ : ∃ y ∈ tcy (c := c) t, π y = B := by
+      obtain ⟨y, hy, rfl⟩ : ∃ y ∈ σ t, π y = B := by
         have h1 : B ∈ tv t := by rw [huniv]; exact mem_univ _
         rw [E.im] at h1
         obtain ⟨x, hx, h2⟩ := mem_image.1 h1
         exact ⟨x, hx, h2⟩
-      have h1 : κ y ∈ tcy (c := c) t := by rw [h, E.tk]; exact mem_image_of_mem _ hy
-      have h2 : ((tcy (c := c) t).image π).card = (tcy (c := c) t).card := by
+      have h1 : κ y ∈ σ t := by rw [h, E.tk]; exact mem_image_of_mem _ hy
+      have h2 : ((σ t).image π).card = (σ t).card := by
         rw [← E.im, tv_card H.toPts H.nrm, h3]
       exact (E.two y (κ y) hB (E.pk y).symm).1 (card_image_iff.1 h2 (mem_coe.2 h1) (mem_coe.2 hy) (E.pk y))
     have hS : ({t, kT t} : Finset (TT a b D)).card = 2 := card_pair hne
     refine ⟨{t, kT t}, ?_, by rw [hS]; omega⟩
-    have hjoin : ∀ C, (joinS (tcy (a := a) (b := b) (c := c) (D := D))
+    have hjoin : ∀ C, (joinS σ
         (({t, kT t} : Finset (TT a b D)) : Set (TT a b D))) x C := fun C => by
       obtain ⟨y, hy, rfl | rfl⟩ := hall C
       · exact Relation.EqvGen.rel _ _ ⟨t, by simp, hx, hy⟩
       · refine Relation.EqvGen.rel _ _ ⟨kT t, by simp, ?_, ?_⟩
         · rw [E.tk]; exact mem_image.2 ⟨x, hx, hxk⟩
         · rw [E.tk]; exact mem_image_of_mem _ hy
-    have h1 : classes (joinS (tcy (a := a) (b := b) (c := c) (D := D))
+    have h1 : classes (joinS σ
         (({t, kT t} : Finset (TT a b D)) : Set (TT a b D))) = 1 := by
       rw [classes, Nat.card_eq_one_iff_unique]
       exact ⟨⟨fun p q => Quotient.inductionOn₂' p q fun p q =>
@@ -232,7 +232,7 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
   · -- at least eight points
     choose C hC using E.surj
     choose s hs using V_nonempty H.toPts H.nrm
-    let χ : G ⧸ D → Cy a b c D := fun p => if p = s (vx H p) then C (vx H p) else κ (C (vx H p))
+    let χ : G ⧸ D → Y := fun p => if p = s (vx H p) then C (vx H p) else κ (C (vx H p))
     have hπ : ∀ p, π (χ p) = vx H p := fun p => by
       simp only [χ]; split_ifs
       · exact hC _
@@ -264,24 +264,24 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
         have : (vx H p).1.card = 2 := h2
         omega
     -- a flag of every hexagon with the right cycles
-    have hflag : ∀ t : T0 a b D, ∃ r : TT a b D, tri a b D r.1 = t.1.1 ∧ tcy (c := c) r = t.1.1.image χ := by
+    have hflag : ∀ t : T0 a b D, ∃ r : TT a b D, tri a b D r.1 = t.1.1 ∧ σ r = t.1.1.image χ := by
       intro t
       have ne1 : ∀ p ∈ t.1.1, p ≠ ((1 : G) : G ⧸ D) := fun p hp h => t.2 (h ▸ hp)
       have htc : t.1.1.card = 3 := by obtain ⟨⟨f, g, rfl⟩, h⟩ := t; exact H.tri_card g
-      have good : ∀ r : TT a b D, (∀ p ∈ t.1.1, χ p ∈ tcy (c := c) r) → tcy (c := c) r = t.1.1.image χ := by
+      have good : ∀ r : TT a b D, (∀ p ∈ t.1.1, χ p ∈ σ r) → σ r = t.1.1.image χ := by
         intro r h
         symm
         refine eq_of_subset_of_card_le (fun x hx => ?_) ?_
         · obtain ⟨p, hp, rfl⟩ := mem_image.1 hx; exact h p hp
         · rw [h3, card_image_of_injOn fun p hp q hq h => hinj p q (ne1 p hp) (ne1 q hq) h, htc]
-      have ovr : ∀ r : TT a b D, tri a b D r.1 = t.1.1 → ∀ p ∈ t.1.1, ∃ x ∈ tcy (c := c) r, π x = vx H p := by
+      have ovr : ∀ r : TT a b D, tri a b D r.1 = t.1.1 → ∀ p ∈ t.1.1, ∃ x ∈ σ r, π x = vx H p := by
         intro r hr p hp
         have h1 : vx H p ∈ tv r := by rw [tv_vx H, hr]; exact mem_image_of_mem _ hp
         rw [E.im] at h1
         obtain ⟨x, hx, h2⟩ := mem_image.1 h1
         exact ⟨x, hx, h2⟩
       have single : ∀ r : TT a b D, tri a b D r.1 = t.1.1 → ∀ p ∈ t.1.1, (¬ ∃ q, Pr a b D p q) →
-          χ p ∈ tcy (c := c) r := by
+          χ p ∈ σ r := by
         intro r hr p hp hn
         obtain ⟨x, hx, h1⟩ := ovr r hr p hp
         have h2 : ww (π x) = 1 := by
@@ -292,8 +292,8 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
       obtain ⟨r, hr⟩ := T0_flag H t
       by_cases hn : ∃ p ∈ t.1.1, ∃ q, Pr a b D p q
       · obtain ⟨p, hp, q, hpq⟩ := hn
-        have others : ∀ r : TT a b D, tri a b D r.1 = t.1.1 → χ p ∈ tcy (c := c) r →
-            ∀ p' ∈ t.1.1, χ p' ∈ tcy (c := c) r := fun r hr h p' hp' => by
+        have others : ∀ r : TT a b D, tri a b D r.1 = t.1.1 → χ p ∈ σ r →
+            ∀ p' ∈ t.1.1, χ p' ∈ σ r := fun r hr h p' hp' => by
           by_cases h' : ∃ q, Pr a b D p' q
           · obtain ⟨q', h'⟩ := h'
             rwa [one_nbr H h8 t hp' hp h' hpq]
@@ -310,7 +310,7 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
       · push Not at hn
         exact ⟨r, hr, good r fun p hp => single r hr p hp fun ⟨q, h⟩ => hn p hp q h⟩
     choose ρ hρ hσ using hflag
-    have S := sys_of H (σ := fun t => tcy (c := c) (ρ t)) χ hσ (fun t => h3 _) (fun x => by
+    have S := sys_of H (σ := fun t => σ (ρ t)) χ hσ (fun t => h3 _) (fun x => by
       have hA := hs (π x)
       obtain ⟨h1, h2⟩ := (vx_iff H).1 hA
       have e1 : χ (s (π x)) = C (π x) := by simp only [χ, h2, ite_true]
@@ -330,13 +330,13 @@ theorem tree_even (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π 
           rcases h8 with h8 | h8
           · exact absurd (h4.symm.trans h8.symm) (E.two x _ h (E.pk x).symm).1
           · exact h8.symm) fun p q hp hq h hne => absurd (hinj p q hp hq h) hne
-    have hodd : Odd (Fintype.card (Cy a b c D)) := by
+    have hodd : Odd (Fintype.card Y) := by
       obtain ⟨j, hj⟩ := hv
       exact ⟨j - 1, by omega⟩
     obtain ⟨R, hR, hc⟩ := S.exists_forest hodd
     have hρi : Function.Injective ρ := fun t t' h =>
       Subtype.ext (Subtype.ext (by rw [← hρ t, ← hρ t', h]))
-    obtain ⟨h1, h2⟩ := forest_map (τ := tcy (a := a) (b := b) (c := c) (D := D)) ρ hρi (fun _ => rfl) hR
+    obtain ⟨h1, h2⟩ := forest_map (τ := σ) ρ hρi (fun _ => rfl) hR
     exact ⟨_, h1, by rw [h2]; exact hc⟩
 
 end EvenFour

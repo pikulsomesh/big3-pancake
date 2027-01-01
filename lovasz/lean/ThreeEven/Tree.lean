@@ -1,3 +1,4 @@
+import ReflSmall.Main
 import ThreeEven.Lab
 
 /-! The tree of free hexagons on the circles of `Lab.lean`. The two circles over a pair of neighbours of `D` are
@@ -134,8 +135,8 @@ lemma dbl {χ : G →* ℤˣ} (xb : χ b = -1) (xc : χ c = -1) (hz : (c * b) ^ 
     · rintro ⟨q, hq, rfl⟩
       rcases hq with h | h | h <;> simp only [h, true_or, or_true]
 
-/-- **The tree.** -/
-theorem exists_tree (I : Invs a b c) {χ : G →* ℤˣ} (xb : χ b = -1) (xc : χ c = -1)
+/-- **The tree**, for `n ≥ 5`. -/
+theorem exists_tree_five (I : Invs a b c) {χ : G →* ℤˣ} (xb : χ b = -1) (xc : χ c = -1)
     (hz : (c * b) ^ (2 * n) = 1) (hn : 5 ≤ n) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ S : Finset (TT a b D), IsForest (tl c n) S ∧ 2 * S.card + 1 = Fintype.card (Ci D) := by
   have hK := R.bnorm H
@@ -148,6 +149,49 @@ theorem exists_tree (I : Invs a b c) {χ : G →* ℤˣ} (xb : χ b = -1) (xc : 
   rw [E.card S.w12]
   obtain ⟨j, hj⟩ := hv
   exact ⟨j - 1, by omega⟩
+
+/-- **The tree**, for `n ≥ 2`. -/
+theorem exists_tree (I : Invs a b c) {χ : G →* ℤˣ} (xa : χ a = -1) (xb : χ b = -1) (xc : χ c = -1)
+    (hz : (c * b) ^ (2 * n) = 1) (hn : 2 ≤ n) (hv : Even (Nat.card (G ⧸ D))) :
+    ∃ S : Finset (TT a b D), IsForest (tl c n) S ∧ 2 * S.card + 1 = Fintype.card (Ci D) := by
+  rcases lt_or_ge n 5 with h5 | h5
+  swap
+  · exact exists_tree_five H R I xb xc hz h5 hv
+  have hK := R.bnorm H
+  have hd := R.degree H
+  have hv' := EvenSmall.far_ge H I R hv
+  have E := dbl H R xb xc hz
+  have hkt : ∀ t, tri a b D (par H R t).1 = tri a b D t.1 := fun t => by
+    refine EvenFour.tri_K H hK ?_ ((R.ref n).2 (by simp)) t.1
+    exact D.mul_mem (D.zpow_mem (D.mul_mem H.c_mem H.b_mem) _) H.b_mem
+  rcases (by omega : n = 2 ∨ n = 3 ∨ n = 4) with rfl | rfl | rfl
+  · -- four neighbours
+    have F : EvenFour.Four a b c D := by
+      refine ⟨H, hK, fun g => ?_, by rw [hd]; rfl⟩
+      have e : (c * b) ^ (2 : ℤ) * b = c * b * c := by
+        rw [zpow_ofNat, pow_two]; simp only [mul_assoc, H.b2, mul_one]
+      have h1 : a * (c * b * c) * a ∈ D := by
+        have := (R.ref 2).2 (by norm_num); rwa [e] at this
+      have h2 := EvenFour.tri_K H hK (D.mul_mem (D.mul_mem H.c_mem H.b_mem) H.c_mem) h1 (g * c)
+      rw [← h2, show g * c * (c * b * c) = g * b * c by
+        simp only [mul_assoc]; rw [← mul_assoc c c, H.c2, one_mul]]
+    exact EvenFour.tree_even F E hkt hv
+  · -- six neighbours
+    have h1 : EvenSix.One a b D := ReflSmall.one_of_adj H fun p q hpq =>
+      EvenEight.one_of_ref H I xa xb xc (n := 3) (by norm_num) R ReflSmall.rs6_ok ReflSmall.ks6_ok
+        (by rw [hd] at hv'; omega) p q hpq
+    exact EvenSix.tree_six H hK (by rw [hd]; rfl) h1 E hkt hv
+  · -- eight neighbours
+    have h8 : (nbrs a D).ncard = 2 * 4 := by rw [hd]; rfl
+    have hT : EvenEight.Two a b D := fun p q hpq =>
+      (EvenEight.one_of_ref H I xa xb xc (n := 4) (by norm_num) R EvenEight.rs8_ok EvenEight.ks8_ok
+        (by rw [hd] at hv'; omega) p q hpq).trans (by norm_num)
+    have S := EvenEight.toSysE H hK h8 ⟨EvenEight.cr_points H hK h8 hT, Or.inl hT⟩ (by omega)
+    refine EvenEight.exists_forest E S ?_
+    have h1 := sum_ww H hK
+    rw [E.card S.w12]
+    obtain ⟨j, hj⟩ := hv
+    exact ⟨j - 1, by omega⟩
 
 end
 
