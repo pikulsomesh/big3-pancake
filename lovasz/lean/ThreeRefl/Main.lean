@@ -1,10 +1,10 @@
 import ThreeRefl.Curve
-import ReflFine.Tree
+import ReflTiny.Nice
 import Graphic.Main
 import Straight.Join
 
 /-! Hamilton cycles if `D ∩ aDa = {1, r}` for `D = ⟨aba, c⟩` and a reflection `r` (`THREE_ORDERS.md`,
-section 6). The tree of hexagons is the one that `ReflFine` finds for the letters `a`, `aba`, `c`. -/
+section 6). The tree of hexagons is the one that `ReflTiny` finds for the letters `a`, `aba`, `c`. -/
 
 namespace ThreeRefl
 
@@ -165,8 +165,7 @@ theorem state_of_tree {S : Finset (TU (trh a b D) (bagC a b c D g i neg))}
 omit I' h' in
 /-- **The curve and one circle, smaller turn.** -/
 theorem state_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
-    (hD : Nat.card D = 2 * orderOf (c * b)) (h85 : 85 ≤ orderOf (c * b)) (h18 : 18 * L + 21 ≤ orderOf (c * b))
-    (hQ : L * L + 8 * L + 32 ≤ orderOf (c * b)) (hv : Even (Nat.card (G ⧸ D))) :
+    (hD : Nat.card D = 2 * orderOf (c * b)) (hN : ReflTiny.Nice (orderOf (c * b)) L) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ (g : ZMod 2 → G) (i : ZMod 2 → ℕ) (neg : ZMod 2 → Prop) (R : Ring a b c D χ g i neg) (hn : ∀ k, ¬ neg k),
       ∀ (I' : Invs a (a * b * a) c) (h' : a * (a * b * a) * a = a * b * a * a * (a * b * a)),
       ∃ st : G → Fin 3, (pat H xb xc E R hn I' h').sys.Inv st ∧
@@ -183,15 +182,14 @@ theorem state_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a 
     have := E.flip H xb xc (by omega) (by omega) h1
     omega
   have : Fintype (Cyl a b c g i neg) := Fintype.ofFinite _
-  obtain ⟨S, hS, hc⟩ := ReflFine.exists_tree H I xa xb xc E R hL hD h85 h18 hQ hv
+  obtain ⟨S, hS, hc⟩ := ReflTiny.exists_tree' H I xa xb xc E R hL hD hN hv
   exact ⟨g, i, neg, R, hn, fun I' h' => state_of_tree H I xa xb xc E R hn I' h' hS (by convert hc)⟩
 
 /-- **One reflection, letters `a`, `aba`, `c`, smaller turn.** The order of `bc` may be odd or even. -/
 theorem cycle_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
-    (hD : Nat.card D = 2 * orderOf (c * b)) (h85 : 85 ≤ orderOf (c * b)) (h18 : 18 * L + 21 ≤ orderOf (c * b))
-    (hQ : L * L + 8 * L + 32 ≤ orderOf (c * b)) (hv : Even (Nat.card (G ⧸ D))) (v : G) :
+    (hD : Nat.card D = 2 * orderOf (c * b)) (hN : ReflTiny.Nice (orderOf (c * b)) L) (hv : Even (Nat.card (G ⧸ D))) (v : G) :
     ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
-  obtain ⟨g, i, neg, R, hn, h⟩ := state_of_fl H I xa xb xc E h2n hL hD h85 h18 hQ hv
+  obtain ⟨g, i, neg, R, hn, h⟩ := state_of_fl H I xa xb xc E h2n hL hD hN hv
   obtain ⟨st, h3, h4, h5⟩ := h I' h'
   exact (pat H xb xc E R hn I' h').ham h3 h5 h4 _ (fun x => adj3 I' x c (by simp)) (fun x => adj3 I' x a (by simp))
     (fun x => adj3 I' x (a * b * a) (by simp)) v

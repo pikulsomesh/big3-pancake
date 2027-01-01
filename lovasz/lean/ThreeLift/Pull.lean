@@ -1,6 +1,6 @@
 import ThreeRefl.Pat
 import ThreeLift.Repair
-import OddLift.Main
+import ThreeLift.AnyLift
 
 /-! Patterns pulled back along a covering, and the lifting of one circle from the quotient
 (`THREE_ORDERS.md`, section 7). -/
@@ -76,8 +76,7 @@ variable [Fintype E] [DecidableEq E] [Fintype E'] [DecidableEq E'] {π : E' → 
   (ζα : ∀ x, ζ (Z'.α x) = Z'.α (ζ x)) (ζβ : ∀ x, ζ (Z'.β x) = Z'.β (ζ x))
 include πζ ζα ζβ
 
-theorem Cover.over (fib : ∀ x y, π x = π y → ∃ j : ℕ, y = ζ^[j] x) (surj : Function.Surjective π)
-    (odd : ∀ y, Odd (univ.filter fun x => π x = y).card) : Sys.Over (W.pull hπ).sys W.sys π ζ where
+theorem Cover.over (fib : ∀ x y, π x = π y → ∃ j : ℕ, y = ζ^[j] x) (surj : Function.Surjective π) : Sys.Over (W.pull hπ).sys W.sys π ζ where
   πτ := hπ.τ
   πα := hπ.α
   πβ := hπ.β
@@ -87,7 +86,6 @@ theorem Cover.over (fib : ∀ x y, π x = π y → ∃ j : ℕ, y = ζ^[j] x) (s
   ζb := base_comm ζα ζβ πζ hπ
   fib := fib
   surj := surj
-  odd := odd
 
 include ζτ in
 theorem Cover.symm : Sys.Symm (W.pull hπ).sys (fun x => Q (π x)) ζ (fun x => W.sys.hex (π x)) where
@@ -123,16 +121,23 @@ lemma exists_hexstate [Fintype E] [DecidableEq E] {Y : Sys E} {st : E → Fin 3}
   exact hs.hex hx hh.choose_spec
 
 /-- **One circle in the quotient lifts.** The pattern of the quotient has a state with one circle, and for every
-`c ≠ 1` with `c^q = 1` a state for which all bags are good. Then the pattern over the covering has a state with one
-circle, and every free hexagon is in one of its two states. -/
+`c ≠ 1` with `c^q = 1` a state for which all bags are good. No function grows by 1 along `ζ` off the left-out vertices, if
+it vanishes on them, is constant on the links and on the pairs off the free hexagons, and has sum zero on every free
+hexagon. Then the pattern over the covering has a state with one circle, and every free hexagon is in one of its two
+states. -/
 theorem lift_pattern [Fintype E] [DecidableEq E] [Fintype E'] [DecidableEq E'] {π : E' → E} {ζ : E' → E'}
     (W : Pat Z Q A) (hπ : Cover Z' Z π) (πζ : ∀ x, π (ζ x) = π x) (ζτ : ∀ x, ζ (Z'.τ x) = Z'.τ (ζ x))
     (ζα : ∀ x, ζ (Z'.α x) = Z'.α (ζ x)) (ζβ : ∀ x, ζ (Z'.β x) = Z'.β (ζ x))
-    (fib : ∀ x y, π x = π y → ∃ j : ℕ, y = ζ^[j] x) (surj : Function.Surjective π)
-    {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F] {q : ℕ} (hq : Odd q) (hζ : ∀ x, ζ^[q] x = x)
+    (fib : ∀ x y, π x = π y → ∃ j : ℕ, y = ζ^[j] x)
+    {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F] {q : ℕ} (hq : 0 < q) (hζ : ∀ x, ζ^[q] x = x)
     {V : Type*} (bag : E → V) (h1 : ∃ st, W.sys.Inv st ∧ W.sys.OC Q st)
     (hc : ∀ c : F, c ^ q = 1 → c ≠ 1 → ∃ st, W.sys.Inv st ∧
-      Sys.Good (W.pull hπ).sys π ζ Q bag st c Set.univ) :
+      Sys.Good (W.pull hπ).sys π ζ Q bag st c Set.univ)
+    (hflip : ∀ g : E' → F, (∀ x, g (Z'.τ x) = g x) →
+      (∀ x, ¬ Free Z Q (π x) → g (base Z' (fun x => Q (π x)) (fun x => A (π x)) x) = g x) →
+      (∀ x, Free Z Q (π x) →
+        g x + (g (Z'.α x) + (g (Z'.β x) + (g (Z'.α (Z'.β x)) + (g (Z'.β (Z'.α x)) + g (Z'.o x))))) = 0) →
+      (∀ x, Q (π x) → g x = 0) → ¬ ∀ x, ¬ Q (π x) → g (ζ x) = g x + 1) :
     ∃ st, (W.pull hπ).sys.Inv st ∧ (W.pull hπ).sys.OC (fun x => Q (π x)) st ∧
       ∀ x, Free Z' (fun x => Q (π x)) x → st x ≠ 2 := by
   have S := Cover.symm W hπ πζ ζτ ζα ζβ
@@ -144,7 +149,7 @@ theorem lift_pattern [Fintype E] [DecidableEq E] [Fintype E'] [DecidableEq E'] {
       unfold Sys.pair
       simp only [h _ hx']
     · rw [Sys.pair_out hx, Sys.pair_out hx]
-  refine Sys.odd_lift (F := F) S hq hζ ?_ fun c hc1 hc2 => ?_
+  refine Sys.any_lift (F := F) S hq hζ ?_ (fun c hc1 hc2 => ?_) fun g gτ gb gs gP => ?_
   · obtain ⟨st, hs, hO⟩ := h1
     obtain ⟨st', hst'⟩ := exists_hexstate hs
     refine ⟨st', fun f fτ fp fζ x y hx hy => ?_⟩
@@ -195,5 +200,10 @@ theorem lift_pattern [Fintype E] [DecidableEq E] [Fintype E'] [DecidableEq E'] {
     obtain ⟨st', hst'⟩ := exists_hexstate hs
     refine ⟨st', fun f fτ fp ft fP x => hG f ⟨fτ, fun z _ => ?_, ft, fP⟩ x trivial⟩
     rw [← hpair st st' hst']; exact fp z
+  · refine hflip g gτ (fun x hx => gb x fun h => hx ((free_pull hπ x).1 h)) (fun x hx => ?_) gP
+    have hx' : (W.pull hπ).sys.Fr x := (free_pull hπ x).2 hx
+    have h3 := gs x hx'
+    have h4 : (W.pull hπ).sys.b x = Z'.o x := (W.pull hπ).base_free ((free_pull hπ x).2 hx)
+    rw [h4] at h3; exact h3
 
 end ThreeRefl

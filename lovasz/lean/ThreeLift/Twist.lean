@@ -18,7 +18,7 @@ namespace Sys
 variable {E E' V : Type*} [Fintype E] [DecidableEq E] [Fintype E'] [DecidableEq E'] {Y : Sys E} {Y' : Sys E'}
   {P : E → Prop} {bag : E → V}
 
-/-- `Y'` lies over `Y`, and the fibres are the orbits of `ζ`, of odd size. -/
+/-- `Y'` lies over `Y`, and the fibres are the orbits of `ζ`. -/
 structure Over (Y' : Sys E') (Y : Sys E) (π : E' → E) (ζ : E' → E') : Prop where
   πτ : ∀ x, π (Y'.τ x) = Y.τ (π x)
   πα : ∀ x, π (Y'.α x) = Y.α (π x)
@@ -29,7 +29,6 @@ structure Over (Y' : Sys E') (Y : Sys E) (π : E' → E) (ζ : E' → E') : Prop
   ζb : ∀ x, ζ (Y'.b x) = Y'.b (ζ x)
   fib : ∀ x y, π x = π y → ∃ j : ℕ, y = ζ^[j] x
   surj : Function.Surjective π
-  odd : ∀ y, Odd (univ.filter fun x => π x = y).card
 
 /-- A function that is constant on the links and the pairs of a state, is multiplied by `c` under `ζ`, and
 vanishes over `P`. -/
@@ -113,24 +112,6 @@ lemma pair_upd_over {t : E} {i : Fin 3} {x : E'} (hx : π x ∉ Y.hex t) :
   have h3 : Y.upd st t i (π x) = st (π x) := upd_out hx
   unfold pair; simp only [h3]
 
-omit B in
-/-- On an orbit of `ζ` the quotient of two solutions is constant, and the orbit is odd. -/
-lemma Over.fib_sum [CharP F 2] (hc : c ≠ 0) {st' : E → Fin 3} {f f₀ : E' → F} (hf : Tw Y' π ζ P st' c f)
-    (hf₀ : Tw Y' π ζ P st c f₀) (y : E') :
-    ∑ z ∈ univ.filter (fun z => π z = π y), (if bag (π z) ∈ S then f z / f₀ z else 0) =
-      if bag (π y) ∈ S then f y / f₀ y else 0 := by
-  have h20 : (2 : F) = 0 := CharTwo.two_eq_zero
-  have h3 : ∀ z ∈ univ.filter (fun z => π z = π y), (if bag (π z) ∈ S then f z / f₀ z else 0) =
-      if bag (π y) ∈ S then f y / f₀ y else 0 := fun z hz => by
-    have hz' : π z = π y := by simpa using hz
-    obtain ⟨j, rfl⟩ := O.fib y z hz'.symm
-    simp only [hz', hf.iter, hf₀.iter]
-    rw [mul_div_mul_left _ _ (pow_ne_zero j hc)]
-  rw [sum_congr rfl h3, sum_const, nsmul_eq_mul]
-  obtain ⟨m, hm⟩ := O.odd (π y)
-  have h4 : (univ.filter fun z => π z = π y).card = 2 * m + 1 := by convert hm
-  rw [h4]; push_cast; rw [h20]; ring
-
 /-- The quotient of a solution after the switch by a solution before it has the same value at two opposite
 vertices of the hexagon. -/
 lemma Over.opp [CharP F 2] (hc : c ≠ 0) (hs : Y.Inv st) (h2 : Y.Sup bag st S) {t : E} (h0 : bag t ∈ S)
@@ -143,43 +124,55 @@ lemma Over.opp [CharP F 2] (hc : c ≠ 0) (hs : Y.Inv st) (h2 : Y.Sup bag st S) 
     have h3 := hf₀.pr x
     have h4 : Y'.pair (fun x => st (π x)) x = Y'.b x := pair_two (by change st (π x) = 2; rw [hx]; exact st2)
     rwa [h4] at h3
+  -- the quotient of the two solutions depends only on the vertex below
   let D : E' → F := fun x => if bag (π x) ∈ S then f x / f₀ x else 0
-  have e1 : ∑ x, D x = 0 := by
-    refine sum_involution (fun x _ => Y'.τ x) (fun x _ => ?_) (fun x _ _ => Y'.τ_ne x) (fun _ _ => mem_univ _)
-      fun x _ => Y'.ττ x
-    simp only [D, O.πτ, B.bτ, hf.lk, hf₀.lk]
-    exact CharTwo.add_self_eq_zero _
-  have e2 : ∑ x ∈ univ.filter (fun x => ¬ (π x = t ∨ π x = Y.b t)), D x = 0 := by
-    refine sum_involution (fun x _ => Y'.pair (fun x => st (π x)) x) (fun x hx => ?_)
-      (fun x _ _ => pair_ne x) (fun x hx => ?_) fun x _ => pair_pair (O.inv hs) x
-    · have hx' : ¬ (π x = t ∨ π x = Y.b t) := by simpa using hx
-      have h3 : D (Y'.pair (fun x => st (π x)) x) = D x := by
+  have hD : ∀ x y, π x = π y → D x = D y := fun x y h => by
+    obtain ⟨j, rfl⟩ := O.fib x y h
+    simp only [D, ← h, hf.iter, hf₀.iter]
+    rw [mul_div_mul_left _ _ (pow_ne_zero j hc)]
+  let s : E → E' := Function.surjInv O.surj
+  have hπs : ∀ y, π (s y) = y := Function.surjInv_eq O.surj
+  let C : E → F := fun y => D (s y)
+  have hC : ∀ x, C (π x) = D x := fun x => hD _ _ (hπs _)
+  have e1 : ∑ y, C y = 0 := by
+    refine sum_involution (fun y _ => Y.τ y) (fun y _ => ?_) (fun y _ _ => Y.τ_ne y) (fun _ _ => mem_univ _)
+      fun y _ => Y.ττ y
+    have h3 : C (Y.τ y) = C y := by
+      rw [← hπs y, ← O.πτ, hC, hC]
+      simp only [D, O.πτ, B.bτ, hf.lk, hf₀.lk]
+    rw [h3]; exact CharTwo.add_self_eq_zero _
+  have e2 : ∑ y ∈ univ.filter (fun y => ¬ (y = t ∨ y = Y.b t)), C y = 0 := by
+    refine sum_involution (fun y _ => Y.pair st y) (fun y hy => ?_)
+      (fun y _ _ => pair_ne y) (fun y hy => ?_) fun y _ => pair_pair hs y
+    · have hy' : ¬ (y = t ∨ y = Y.b t) := by simpa using hy
+      have h3 : C (Y.pair st y) = C y := by
+        rw [← hπs y, ← O.pair, hC, hC]
         simp only [D, O.pair]
-        by_cases hxS : bag (π x) ∈ S
-        · have hxt : π x ∉ Y.hex t := fun hxt => hx' (hSt _ hxt hxS)
-          have h4 := hf.pr x
+        by_cases hxS : bag (π (s y)) ∈ S
+        · have hxt : π (s y) ∉ Y.hex t := fun hxt => hy' (by
+            have := hSt _ hxt hxS
+            rwa [hπs] at this)
+          have h4 := hf.pr (s y)
           rw [pair_upd_over hxt] at h4
           simp only [B.pair_in hs h2 hxS, hxS, ite_true, h4, hf₀.pr]
-        · have h4 : bag (Y.pair st (π x)) ∉ S := fun h4 => hxS (by
+        · have h4 : bag (Y.pair st (π (s y))) ∉ S := fun h4 => hxS (by
             have := B.pair_in hs h2 h4; rwa [pair_pair hs] at this)
           simp only [h4, hxS, ite_false]
       rw [h3]; exact CharTwo.add_self_eq_zero _
-    · have hx' : ¬ (π x = t ∨ π x = Y.b t) := by simpa using hx
-      simp only [mem_filter, mem_univ, true_and, O.pair]
+    · have hy' : ¬ (y = t ∨ y = Y.b t) := by simpa using hy
+      simp only [mem_filter, mem_univ, true_and]
       rintro (h3 | h3)
-      · exact hx' (Or.inr (by rw [← hpt, ← h3, pair_pair hs]))
-      · exact hx' (Or.inl (by
+      · exact hy' (Or.inr (by rw [← hpt, ← h3, pair_pair hs]))
+      · exact hy' (Or.inl (by
           have h4 := congrArg (Y.pair st) h3
           rwa [pair_pair hs, ← hpt, pair_pair hs] at h4))
-  have e3 : ∑ x ∈ univ.filter (fun x => π x = t ∨ π x = Y.b t), D x = 0 := by
-    have := sum_filter_add_sum_filter_not univ (fun x => π x = t ∨ π x = Y.b t) D
+  have e3 : ∑ y ∈ univ.filter (fun y => y = t ∨ y = Y.b t), C y = 0 := by
+    have := sum_filter_add_sum_filter_not univ (fun y => y = t ∨ y = Y.b t) C
     rw [e1, e2, add_zero] at this; exact this
-  rw [filter_or, sum_union (disjoint_left.2 fun z h3 h4 => Y.b_ne t (by
-    rw [← (mem_filter.1 h4).2, (mem_filter.1 h3).2]))] at e3
-  have e4 : ∑ z ∈ univ.filter (fun z => π z = π x), D z = D x := O.fib_sum hc hf hf₀ x
-  have e5 : ∑ z ∈ univ.filter (fun z => π z = π (Y'.b x)), D z = D (Y'.b x) := O.fib_sum hc hf hf₀ (Y'.b x)
-  rw [hx] at e4
-  rw [O.πb, hx] at e5
+  rw [show univ.filter (fun y => y = t ∨ y = Y.b t) = {t, Y.b t} by ext; simp,
+    sum_pair (Y.b_ne t).symm] at e3
+  have e4 : C t = D x := by rw [← hx, hC]
+  have e5 : C (Y.b t) = D (Y'.b x) := by rw [← hx, ← O.πb, hC]
   rw [e4, e5] at e3
   have h5 : bag (π (Y'.b x)) ∈ S := by rw [O.πb, B.bb, hx]; exact h0
   have h6 : bag (π x) ∈ S := by rw [hx]; exact h0

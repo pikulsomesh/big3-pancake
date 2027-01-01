@@ -1,5 +1,7 @@
 import ThreeLift.Main
 import ReflDense.Main
+import ReflTiny.Even
+import ReflTiny.Final
 
 /-! A reflection and an odd number of rotations in `⟨aba, c⟩ ∩ a⟨aba, c⟩a`: the theorems
 (`THREE_ORDERS.md`, section 7). -/
@@ -10,7 +12,8 @@ set_option linter.unusedSectionVars false
 
 open HardCase PathTheorem CoreLoop OddOrders ShortChains
 open Dense (ColCommon)
-open ReflDense (Sol solZ)
+open ReflTiny (Nice)
+open ReflEv (kinds)
 open Reflection (Fl exists_fl mem_of_map)
 open OddOverlap (Ker least)
 open ReflEvenCore (ker_form mem_rot normal_K quot_facts)
@@ -127,17 +130,15 @@ theorem overlap_core {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c :
     {r : G} (hr : r ∈ Subgroup.closure {a * b * a, c}) (hrot : r ∉ Subgroup.zpowers (a * b * a * c))
     (har : a * r * a ∈ Subgroup.closure {a * b * a, c}) {K₀ : Subgroup G}
     (hK : ∀ x, x ∈ K₀ ↔ x ∈ Subgroup.zpowers (a * b * a * c) ∧ a * x * a ∈ Subgroup.closure {a * b * a, c})
-    (hodd : Odd (Nat.card K₀)) (h85 : 85 ≤ orderOf (a * b * a * c) / Nat.card K₀)
+    (hodd : Odd (Nat.card K₀)) (h41 : 41 ≤ orderOf (a * b * a * c) / Nat.card K₀)
     (hm : (r * (a * b * a)) ^ 2 ∉ K₀ ∧ (∃ L, ColCommon a (Subgroup.closure {a * b * a, c}) L ∧
-        18 * L + 21 ≤ orderOf (a * b * a * c) / Nat.card K₀ ∧
-        L * L + 8 * L + 32 ≤ orderOf (a * b * a * c) / Nat.card K₀) ∨
+        Nice (orderOf (a * b * a * c) / Nat.card K₀) L) ∨
       Odd (orderOf (a * b * a * c) / Nat.card K₀) ∧
-        18 * 2 ^ (orderOf (a * b * a * c) / Nat.card K₀).primeFactors.card + 21 ≤
-          orderOf (a * b * a * c) / Nat.card K₀ ∧
-        2 ^ (orderOf (a * b * a * c) / Nat.card K₀).primeFactors.card *
-            2 ^ (orderOf (a * b * a * c) / Nat.card K₀).primeFactors.card +
-          8 * 2 ^ (orderOf (a * b * a * c) / Nat.card K₀).primeFactors.card + 32 ≤
-            orderOf (a * b * a * c) / Nat.card K₀) :
+        ((orderOf (a * b * a * c) / Nat.card K₀).primeFactors.card ≤ 1 ∨ 51 ≤ orderOf (a * b * a * c) / Nat.card K₀) ∨
+      (r * (a * b * a)) ^ 2 ∉ K₀ ∧
+        (∀ x ∈ Subgroup.zpowers (a * b * a * c), a * x * a * x * (a * x * a)⁻¹ * x⁻¹ ∈ K₀ → x ∈ K₀) ∧
+        (kinds (orderOf (a * b * a * c) / Nat.card K₀) ≤ 1 ∨ 51 ≤ orderOf (a * b * a * c) / Nat.card K₀) ∧
+        orderOf (a * b * a * c) / Nat.card K₀ ≠ 60 ∧ orderOf (a * b * a * c) / Nat.card K₀ ≠ 84) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
   have braid := PathTheorem.braid_of_pow I h3
@@ -166,9 +167,9 @@ theorem overlap_core {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c :
     rw [h2] at hv
     exact absurd hv (by decide)
   obtain ⟨t, ht⟩ : ∃ t, t = a * b * a := ⟨_, rfl⟩
-  rw [← ht] at xt hr hrot har hK h85 hm hv haD
+  rw [← ht] at xt hr hrot har hK h41 hm hv haD
   have tc1 : t * c ≠ 1 := fun h => by
-    rw [h, orderOf_one] at h85
+    rw [h, orderOf_one] at h41
     have := Nat.div_le_self 1 (Nat.card K₀)
     omega
   have t1 : t ≠ 1 := fun h => by rw [h, map_one] at xt; exact absurd xt (by decide)
@@ -177,33 +178,37 @@ theorem overlap_core {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c :
   have t2 := It.b2
   have tD : t ∈ Subgroup.closure {t, c} := Subgroup.subset_closure (by simp)
   have h2 : (r * t) ^ 2 ∉ K₀ := by
-    rcases hm with ⟨h, -⟩ | ⟨ho, -⟩
+    rcases hm with ⟨h, -⟩ | ⟨ho, -⟩ | ⟨h, -⟩
+    · exact h
+    swap
     · exact h
     · exact sq_notMem_of_odd t2 I.c2 ata H'.a_notMem hr hrot har I.a2 hK ho
   obtain ⟨Q, _, _, π, χ', n, hker, htcK, S, E, hord, hD, hcard⟩ := exists_quot H It xa xt xc hr hrot har hK h2
-  rw [hord] at h85 hm
+  rw [hord] at h41 hm
   rw [← hcard] at hv
+  have hK1 : ∀ x : G, π x = 1 ↔ x ∈ K₀ := fun x => by rw [← MonoidHom.mem_ker, hker]
   rw [← hker] at hodd htcK
   -- common neighbours in the quotient
-  obtain ⟨L, hL, h18, hQ⟩ : ∃ L, ColCommon (π a) ((Subgroup.closure {t, c}).map π) L ∧
-      18 * L + 21 ≤ orderOf (π c * π t) ∧ L * L + 8 * L + 32 ≤ orderOf (π c * π t) := by
-    rcases hm with ⟨-, L, hL, h4, h5⟩ | ⟨ho, h4, h5⟩
-    · exact ⟨L, ReflDense.col_quot S.surj (S.ker.trans (ReflEvenCore.zpowers_le H It xa xt xc)) hL, h4, h5⟩
-    · have : NeZero (orderOf (π c * π t)) := ⟨(orderOf_pos _).ne'⟩
-      refine ⟨_, ReflDense.col_sol S.H' S.xa' S.xb' S.xc' E, ?_⟩
-      have hle : (solZ (π c * π t) (π a * π r) (orderOf (π c * π t))).card ≤
-          2 ^ (orderOf (π c * π t)).primeFactors.card := by
-        refine ReflMap.card_sol_odd (E.xx S.H') (fun z w h => ?_) rfl ho
-        have h1 := E.conj_a S.H' z
-        rw [h] at h1
-        have h6 := E.rot S.H' S.xa' S.xb' S.xc' (-z) (by
-          rw [← h1]; exact Subgroup.zpow_mem _ (Subgroup.mul_mem _ S.H'.c_mem S.H'.b_mem) _)
-        rwa [zpow_neg, inv_eq_one] at h6
-      have hLL := Nat.mul_le_mul hle hle
-      constructor <;> omega
+  obtain ⟨L, hL, hN⟩ : ∃ L, ColCommon (π a) ((Subgroup.closure {t, c}).map π) L ∧
+      Nice (orderOf (π c * π t)) L := by
+    rcases hm with ⟨-, L, hL, h4⟩ | ⟨ho, h4⟩ | ⟨-, hcom, h4, h60, h84⟩
+    · exact ⟨L, ReflDense.col_quot S.surj (S.ker.trans (ReflEvenCore.zpowers_le H It xa xt xc)) hL, h4⟩
+    · exact ⟨_, ReflLift.col_odd S.H' S.xa' S.xb' S.xc' E ho, (ReflTiny.odd_nums ho h41 h4).1⟩
+    · refine ⟨_, ReflTiny.col_kinds S.H' S.xa' S.xb' S.xc' E (by omega) fun d h => ?_,
+        ReflTiny.nice_kinds h41 h4 h60 h84⟩
+      have hx : (c * t) ^ d ∈ Subgroup.zpowers (t * c) := by
+        have e : c * t = (t * c)⁻¹ := by
+          rw [mul_inv_rev, inv_eq_of_mul_eq_one_left t2, inv_eq_of_mul_eq_one_left I.c2]
+        rw [e]; exact Subgroup.zpow_mem _ (Subgroup.inv_mem _ (Subgroup.mem_zpowers _)) _
+      have h1 := hcom _ hx (by
+        rw [← hK1]
+        simp only [map_mul, map_inv, map_zpow]
+        rw [h.eq]; group)
+      rw [← map_mul, ← map_zpow]
+      exact (hK1 _).2 h1
   rcases Nat.lt_or_ge (2 * n) (orderOf (π c * π t)) with h | h
   · obtain ⟨p, hp⟩ := by
-      have := cycle_up S E hodd h hL hD h85 h18 hQ hv 1
+      have := cycle_up S E hodd h hL hD hN hv 1
       rw [ata] at this; exact this
     exact ⟨1, p, by convert hp⟩
   · have S' : Down b t c (Subgroup.closure {t, c}) χ π ((Subgroup.closure {t, c}).map π) χ' :=
@@ -217,14 +222,15 @@ theorem overlap_core {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c :
     have hL' : ColCommon (π b) ((Subgroup.closure {t, c}).map π) L :=
       col_swap tD' S.H'.b2 (by rw [hta', mul_assoc, S.H'.b2, mul_one]) hL
     obtain ⟨p, hp⟩ := by
-      have := cycle_up S' E' hodd (by omega) hL' hD h85 h18 hQ hv 1
+      have := cycle_up S' E' hodd (by omega) hL' hD hN hv 1
       rw [btb, Set.insert_comm] at this; exact this
     exact ⟨1, p, by convert hp⟩
 
 /-- **A reflection and an odd number of rotations in the overlap of the third side.** A finite group is generated by
 distinct involutions `a, b, c` with `(ab)³ = 1`. Let `D = ⟨aba, c⟩`, let `K₀` be the group of all powers of `abac` in
 `D ∩ aDa`, of odd order, and let `D ∩ aDa` also contain a reflection `r` of `D` with `(r·aba)² ∉ K₀`. Two points
-(cosets of `D`) on a common hexagon have at most `L` common neighbours, and `m = |abac|/|K₀|` is at least `85`,
+(cosets of `D`) on a common hexagon have at most `L` common neighbours, and the pair of `m = |abac|/|K₀|` and `L` is one of
+those in `Nice`: `L ≤ 2` and `m ≥ 41`, or `L ≤ 4` and `m ≥ 51`, or `L ≤ 8` and `m ≥ 105`, or `m` is at least `85`,
 `18L + 21` and `L² + 8L + 32`. Then the Cayley graph has a Hamilton cycle. The number `m` may be odd or even, and there is
 no condition on `|K₀|`, `|ac|`, `|bc|` or on the overlaps of `⟨a, c⟩` and `⟨b, c⟩`. -/
 theorem hamilton_cycle_of_third_overlap_few {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G}
@@ -235,15 +241,29 @@ theorem hamilton_cycle_of_third_overlap_few {G : Type u} [Group G] [Fintype G] [
     (har : a * r * a ∈ Subgroup.closure {a * b * a, c}) {K₀ : Subgroup G}
     (hK : ∀ x, x ∈ K₀ ↔ x ∈ Subgroup.zpowers (a * b * a * c) ∧ a * x * a ∈ Subgroup.closure {a * b * a, c})
     (hodd : Odd (Nat.card K₀)) (h2 : (r * (a * b * a)) ^ 2 ∉ K₀) {L : ℕ}
-    (hL : ColCommon a (Subgroup.closure {a * b * a, c}) L) (h85 : 85 ≤ orderOf (a * b * a * c) / Nat.card K₀)
-    (h18 : 18 * L + 21 ≤ orderOf (a * b * a * c) / Nat.card K₀)
-    (hQ : L * L + 8 * L + 32 ≤ orderOf (a * b * a * c) / Nat.card K₀) :
+    (hL : ColCommon a (Subgroup.closure {a * b * a, c}) L) (hN : Nice (orderOf (a * b * a * c) / Nat.card K₀) L) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
-  overlap_core ha hb hc hab hac hbc hgen h3 hr hrot har hK hodd h85 (Or.inl ⟨h2, L, hL, h18, hQ⟩)
+  overlap_core ha hb hc hab hac hbc hgen h3 hr hrot har hK hodd
+    (by rcases hN with ⟨_, _⟩ | ⟨_, _⟩ | ⟨_, _⟩ | ⟨_, _, _⟩ <;> omega) (Or.inl ⟨h2, L, hL, hN⟩)
 
-/-- **The same with an explicit bound.** If `m = |abac|/|K₀|` is odd, at least `93` and not `105`, no other condition is
-needed: the overlap `D ∩ aDa` contains a reflection and an odd number `|K₀|` of rotations, and the Cayley graph has a
-Hamilton cycle. In particular this holds if `|abac|` is odd. -/
+/-- **The same with an explicit bound.** If `m = |abac|/|K₀|` is odd and at least `51`, or a prime power at least `41`, no
+other condition is needed: the overlap `D ∩ aDa` contains a reflection and an odd number `|K₀|` of rotations, and the
+Cayley graph has a Hamilton cycle. Both numbers are odd if `|abac|` is odd. -/
+theorem hamilton_cycle_of_third_overlap_primes {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G}
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    {r : G} (hr : r ∈ Subgroup.closure {a * b * a, c}) (hrot : r ∉ Subgroup.zpowers (a * b * a * c))
+    (har : a * r * a ∈ Subgroup.closure {a * b * a, c}) {K₀ : Subgroup G}
+    (hK : ∀ x, x ∈ K₀ ↔ x ∈ Subgroup.zpowers (a * b * a * c) ∧ a * x * a ∈ Subgroup.closure {a * b * a, c})
+    (hodd : Odd (Nat.card K₀)) (ho : Odd (orderOf (a * b * a * c) / Nat.card K₀))
+    (hm : 41 ≤ orderOf (a * b * a * c) / Nat.card K₀)
+    (h51 : (orderOf (a * b * a * c) / Nat.card K₀).primeFactors.card ≤ 1 ∨
+      51 ≤ orderOf (a * b * a * c) / Nat.card K₀) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  overlap_core ha hb hc hab hac hbc hgen h3 hr hrot har hK hodd hm (Or.inr (Or.inl ⟨ho, h51⟩))
+
+/-- **Every odd index from `47` on.** -/
 theorem hamilton_cycle_of_third_overlap {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G}
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -252,9 +272,28 @@ theorem hamilton_cycle_of_third_overlap {G : Type u} [Group G] [Fintype G] [Deci
     (har : a * r * a ∈ Subgroup.closure {a * b * a, c}) {K₀ : Subgroup G}
     (hK : ∀ x, x ∈ K₀ ↔ x ∈ Subgroup.zpowers (a * b * a * c) ∧ a * x * a ∈ Subgroup.closure {a * b * a, c})
     (hodd : Odd (Nat.card K₀)) (ho : Odd (orderOf (a * b * a * c) / Nat.card K₀))
-    (hm : 93 ≤ orderOf (a * b * a * c) / Nat.card K₀) (h105 : orderOf (a * b * a * c) / Nat.card K₀ ≠ 105) :
-    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
-  obtain ⟨k1, k2⟩ := ReflFine.odd_primes ho hm h105
-  exact overlap_core ha hb hc hab hac hbc hgen h3 hr hrot har hK hodd (by omega) (Or.inr ⟨ho, k1, k2⟩)
+    (hm : 47 ≤ orderOf (a * b * a * c) / Nat.card K₀) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  hamilton_cycle_of_third_overlap_primes ha hb hc hab hac hbc hgen h3 hr hrot har hK hodd ho (by omega)
+    (odd_from_47 ho hm)
+
+/-- **No commuting powers, odd or even index.** `D = ⟨aba, c⟩`, the overlap `D ∩ aDa` contains a reflection `r` with
+`(r·aba)² ∉ K₀` and an odd number `|K₀|` of rotations, and a power `x` of `abac` commutes modulo `K₀` with `axa` only if
+`x ∈ K₀`. If `m = |abac|/|K₀|` is at least `51` and not `60` or `84`, or if `m ≥ 41` and `kinds m ≤ 1` (the number of odd
+primes dividing `m`, plus one if `4 ∣ m`), then the Cayley graph has a Hamilton cycle. -/
+theorem hamilton_cycle_of_third_overlap_no_commuting {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G}
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
+    {r : G} (hr : r ∈ Subgroup.closure {a * b * a, c}) (hrot : r ∉ Subgroup.zpowers (a * b * a * c))
+    (har : a * r * a ∈ Subgroup.closure {a * b * a, c}) {K₀ : Subgroup G}
+    (hK : ∀ x, x ∈ K₀ ↔ x ∈ Subgroup.zpowers (a * b * a * c) ∧ a * x * a ∈ Subgroup.closure {a * b * a, c})
+    (hodd : Odd (Nat.card K₀)) (h2 : (r * (a * b * a)) ^ 2 ∉ K₀)
+    (hcom : ∀ x ∈ Subgroup.zpowers (a * b * a * c), a * x * a * x * (a * x * a)⁻¹ * x⁻¹ ∈ K₀ → x ∈ K₀)
+    (hm : 41 ≤ orderOf (a * b * a * c) / Nat.card K₀)
+    (h51 : kinds (orderOf (a * b * a * c) / Nat.card K₀) ≤ 1 ∨ 51 ≤ orderOf (a * b * a * c) / Nat.card K₀)
+    (h60 : orderOf (a * b * a * c) / Nat.card K₀ ≠ 60) (h84 : orderOf (a * b * a * c) / Nat.card K₀ ≠ 84) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle :=
+  overlap_core ha hb hc hab hac hbc hgen h3 hr hrot har hK hodd hm (Or.inr (Or.inr ⟨h2, hcom, h51, h60, h84⟩))
 
 end ThreeRefl
