@@ -127,7 +127,7 @@ theorem hamilton_cycle_of_four {G : Type u} [Group G] [Fintype G] [DecidableEq G
     have h2 : (b * c) ^ 2 ∈ K := Subgroup.mem_subgroupOf.1 h1
     have h4 := hin _ (K.inv_mem h2)
     rw [hcb, inv_pow]; exact h4.2
-  have F : Four a b c D := ⟨H, hK, hrot2, by rw [hn2, hi]⟩
+  have F : Four a b c D := ⟨H, hK, turn_of_rot2 H hK hrot2, by rw [hn2, hi]⟩
   rcases Nat.even_or_odd (Nat.card K) with heven | hodd
   · -- `ζ` has even order
     have he : Even (orderOf ((c * b) ^ k)) := by
