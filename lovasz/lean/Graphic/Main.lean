@@ -10,6 +10,10 @@ namespace Graphic
 
 universe u
 
+local notation "ed" => edF ℚ
+local notation "Z" => ZF ℚ
+local notation "res" => resF ℚ
+
 lemma joinS_eq {V T : Type u} [Fintype V] [DecidableEq V] [Fintype T] [DecidableEq T] {τ : T → Finset V} {x y z : T → V}
     (h : ∀ t, τ t = {x t, y t, z t}) (A : Finset T) : joinS τ (A : Set T) = J x y z A := by
   apply le_antisymm
@@ -28,6 +32,28 @@ lemma joinS_eq {V T : Type u} [Fintype V] [DecidableEq V] [Fintype T] [Decidable
   · refine J_le.2 fun t ht => ?_
     exact ⟨Relation.EqvGen.rel _ _ ⟨t, ht, by simp [h t], by simp [h t]⟩,
       Relation.EqvGen.rel _ _ ⟨t, ht, by simp [h t], by simp [h t]⟩⟩
+
+/-- The space spanned by the pairs `xy, xz` of a set of triples. -/
+lemma pairSpan_eq {𝕜 : Type*} [Field 𝕜] {V T : Type u} [Fintype V] [DecidableEq V] [Fintype T]
+    [DecidableEq T] (x y z : T → V) (A : Finset T) :
+    Parity.pairSpan 𝕜 (fun t => edF 𝕜 (x t) (y t)) (fun t => edF 𝕜 (x t) (z t)) (A : Set T) =
+      ZF 𝕜 (J x y z A) := by
+  apply le_antisymm
+  · exact Parity.pairSpan_le fun t ht => ZJ_le.1 (le_refl (ZF 𝕜 (J x y z A))) t ht
+  · exact ZJ_le.2 fun t ht => ⟨Parity.left_mem _ _ ht, Parity.right_mem _ _ ht⟩
+
+/-- Over every field, a set of triples is a forest exactly when the vectors `e_x - e_y`,
+`e_x - e_z` of its triples are independent. -/
+lemma isMatching_iff_isForest {𝕜 : Type*} [Field 𝕜] {V T : Type u} [Fintype V] [DecidableEq V]
+    [Fintype T] [DecidableEq T] {τ : T → Finset V} {x y z : T → V}
+    (hτ : ∀ t, τ t = {x t, y t, z t}) (S : Finset T) :
+    Parity.IsMatching 𝕜 (fun t => edF 𝕜 (x t) (y t)) (fun t => edF 𝕜 (x t) (z t)) S ↔
+      IsForest τ S := by
+  have h2 := dim_Z (𝕜 := 𝕜) (J x y z S)
+  rw [Parity.isMatching_iff, pairSpan_eq]
+  unfold IsForest classes
+  rw [joinS_eq hτ, Nat.card_eq_fintype_card (α := V)]
+  omega
 
 /-- **Lovász's matroid parity formula for graphs**, both directions: every forest `S` of triples
 and every pair of partitions satisfy `|S| ≤ |V| - |P| + ∑ᵢ ⌊rᵢ / 2⌋` (written without
@@ -59,7 +85,7 @@ theorem graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T → Finset 
     rw [show p ⁻¹' {c} = {t | p t = c} from rfl, hfib, hspan]; rfl
   have hfor : ∀ S : Finset T, Parity.IsMatching ℚ a b S ↔ IsForest τ S := by
     intro S
-    have h2 := dim_Z (J x y z S)
+    have h2 := dim_Z (𝕜 := ℚ) (J x y z S)
     rw [Parity.isMatching_iff, hspan]
     unfold IsForest classes
     rw [joinS_eq hτ, Nat.card_eq_fintype_card (α := V)]
@@ -67,12 +93,12 @@ theorem graphic_parity {V T : Type u} [Finite V] [Fintype T] (τ : T → Finset 
   have hsum : ∀ (P : Setoid V) (q : T → T), val x y z (Z P) q + classes P = Nat.card V +
       ∑ i, (classes P - classes (P ⊔ joinS τ {t | q t = i})) / 2 := by
     intro P q
-    have h1 := dim_Z P
+    have h1 := dim_Z (𝕜 := ℚ) P
     have h4 : ∀ c, rk (Z P) (Z (col x y z q c)) =
         classes P - classes (P ⊔ joinS τ {t | q t = c}) := by
       intro c
       rw [hfib, joinS_eq hτ]
-      have h6 := dim_Z (P ⊔ J x y z (Finset.univ.filter fun t => q t = c))
+      have h6 := dim_Z (𝕜 := ℚ) (P ⊔ J x y z (Finset.univ.filter fun t => q t = c))
       unfold rk classes col
       rw [← Z_sup]
       omega

@@ -10,37 +10,46 @@ set_option linter.unusedSectionVars false
 namespace Graphic
 
 universe u
-variable {V : Type u} [Fintype V] [DecidableEq V] {T : Type*} [Fintype T] [DecidableEq T]
+variable {𝕜 : Type*} [Field 𝕜] {V : Type u} [Fintype V] [DecidableEq V] {T : Type*}
+  [Fintype T] [DecidableEq T]
+
+local notation "ed" => edF 𝕜
+local notation "Z" => ZF 𝕜
+local notation "res" => resF 𝕜
 
 section Push
 variable {V' : Type u} [Fintype V'] [DecidableEq V']
 
 /-- The linear map induced by a map of points. -/
-noncomputable def push (f : V → V') : (V → ℚ) →ₗ[ℚ] (V' → ℚ) :=
-  (LinearMap.lsum ℚ (fun _ : V => ℚ) ℚ) fun v => LinearMap.single ℚ (fun _ : V' => ℚ) (f v)
+noncomputable def pushF (𝕜 : Type*) [Field 𝕜] (f : V → V') : (V → 𝕜) →ₗ[𝕜] (V' → 𝕜) :=
+  (LinearMap.lsum 𝕜 (fun _ : V => 𝕜) 𝕜) fun v => LinearMap.single 𝕜 (fun _ : V' => 𝕜) (f v)
+
+local notation "push" => pushF 𝕜
 
 lemma push_single (f : V → V') (v : V) : push f (Pi.single v 1) = Pi.single (f v) 1 := by
-  unfold push
+  unfold pushF
   rw [LinearMap.lsum_apply, LinearMap.sum_apply, Finset.sum_eq_single v]
   · simp
   · intro w _ hw; simp [Pi.single_eq_of_ne hw]
   · simp
 
 lemma push_ed (f : V → V') (v w : V) : push f (ed v w) = ed (f v) (f w) := by
-  unfold ed; rw [map_sub, push_single, push_single]
+  unfold edF; rw [map_sub, push_single, push_single]
 
-lemma basis_span {N : Submodule ℚ (V → ℚ)} (h : ∀ v, (Pi.single v 1 : V → ℚ) ∈ N) (m : V → ℚ) :
+lemma basis_span {N : Submodule 𝕜 (V → 𝕜)} (h : ∀ v, (Pi.single v 1 : V → 𝕜) ∈ N) (m : V → 𝕜) :
     m ∈ N := by
-  have : m = ∑ v, m v • (Pi.single v 1 : V → ℚ) := by
+  have : m = ∑ v, m v • (Pi.single v 1 : V → 𝕜) := by
     funext w; simp [Finset.sum_apply, Pi.single_apply]
   rw [this]
   exact Submodule.sum_mem _ fun v _ => Submodule.smul_mem _ _ (h v)
 
 end Push
 
-lemma comap_dim {V' : Type u} [Fintype V'] [DecidableEq V'] (π : (V → ℚ) →ₗ[ℚ] (V' → ℚ))
-    (hπ : Function.Surjective π) (Y : Submodule ℚ (V' → ℚ)) :
-    finrank ℚ (Y.comap π) = finrank ℚ Y + finrank ℚ (LinearMap.ker π) := by
+local notation "push" => pushF 𝕜
+
+lemma comap_dim {V' : Type u} [Fintype V'] [DecidableEq V'] (π : (V → 𝕜) →ₗ[𝕜] (V' → 𝕜))
+    (hπ : Function.Surjective π) (Y : Submodule 𝕜 (V' → 𝕜)) :
+    finrank 𝕜 (Y.comap π) = finrank 𝕜 Y + finrank 𝕜 (LinearMap.ker π) := by
   have h := LinearMap.finrank_range_add_finrank_ker (π.domRestrict (Y.comap π))
   have hle : LinearMap.ker π ≤ Y.comap π := fun m hm => by
     show π m ∈ Y
@@ -60,7 +69,7 @@ lemma push_surj (P : Setoid V) : Function.Surjective (push (Quotient.mk P)) := f
       rw [push_single, push_single, Quotient.out_eq]) m⟩
 
 open Classical in
-lemma sub_mem_Z (P : Setoid V) (m : V → ℚ) :
+lemma sub_mem_Z (P : Setoid V) (m : V → 𝕜) :
     m - push Quotient.out (push (Quotient.mk P) m) ∈ Z P := by
   have := basis_span (N := (Z P).comap (LinearMap.id - (push Quotient.out).comp (push (Quotient.mk P))))
     (fun v => by
@@ -80,7 +89,7 @@ lemma ker_push (P : Setoid V) : LinearMap.ker (push (Quotient.mk P)) = Z P := by
     rw [push_ed, show Quotient.mk P v = Quotient.mk P w from Quotient.sound hvw, ed_self]
 
 /-- The rank of a partition: number of points minus number of classes. -/
-lemma dim_Z (P : Setoid V) : finrank ℚ (Z P) + Nat.card (Quotient P) = Fintype.card V := by
+lemma dim_Z (P : Setoid V) : finrank 𝕜 (Z P) + Nat.card (Quotient P) = Fintype.card V := by
   classical
   have h := LinearMap.finrank_range_add_finrank_ker (push (Quotient.mk P))
   rw [LinearMap.range_eq_top.2 (push_surj P), finrank_top, ker_push, finrank_fintype_fun_eq_card,
@@ -89,7 +98,8 @@ lemma dim_Z (P : Setoid V) : finrank ℚ (Z P) + Nat.card (Quotient P) = Fintype
 
 /-- Some optimal subspace comes from a partition. -/
 theorem exists_partition : ∀ (n : ℕ) (V : Type u) [Fintype V] [DecidableEq V], Fintype.card V = n →
-    ∀ (x y z : T → V) (ν : ℕ), (∀ K p, ν ≤ val x y z K p) → (∃ K p, val x y z K p = ν) →
+    ∀ (x y z : T → V) (ν : ℕ), (∀ (K : Submodule 𝕜 (V → 𝕜)) p, ν ≤ val x y z K p) →
+    (∃ (K : Submodule 𝕜 (V → 𝕜)) (p : T → T), val x y z K p = ν) →
     ∃ (P : Setoid V) (q : T → T), val x y z (Z P) q = ν := by
   classical
   intro n
@@ -97,9 +107,9 @@ theorem exists_partition : ∀ (n : ℕ) (V : Type u) [Fintype V] [DecidableEq V
   | _ n ih =>
   intro V _ _ hn x y z ν hlow hex
   -- an extremal pair
-  let μ : Submodule ℚ (V → ℚ) → (T → T) → ℕ := fun K p =>
-    (Fintype.card T + 1) * finrank ℚ K + (Finset.univ.image p).card
-  let B := (Fintype.card T + 1) * finrank ℚ (V → ℚ) + Fintype.card T
+  let μ : Submodule 𝕜 (V → 𝕜) → (T → T) → ℕ := fun K p =>
+    (Fintype.card T + 1) * finrank 𝕜 K + (Finset.univ.image p).card
+  let B := (Fintype.card T + 1) * finrank 𝕜 (V → 𝕜) + Fintype.card T
   have hc : ∀ p : T → T, (Finset.univ.image p).card ≤ Fintype.card T := fun p => Finset.card_le_univ _
   have hμ : ∀ K p, μ K p ≤ B := fun K p =>
     Nat.add_le_add (Nat.mul_le_mul_left _ (Submodule.finrank_le K)) (hc p)
@@ -116,7 +126,7 @@ theorem exists_partition : ∀ (n : ℕ) (V : Type u) [Fintype V] [DecidableEq V
     refine ⟨hlow, hv, fun K' p' h' => ?_, fun p' h' => ?_⟩
     · have h1 := hmax K' p' h'
       by_contra hlt
-      have h2 : finrank ℚ K + 1 ≤ finrank ℚ K' := by omega
+      have h2 : finrank 𝕜 K + 1 ≤ finrank 𝕜 K' := by omega
       have h3 := Nat.mul_le_mul_left (Fintype.card T + 1) h2
       have h4 := hc p
       simp only [μ] at h1
@@ -152,8 +162,8 @@ theorem exists_partition : ∀ (n : ℕ) (V : Type u) [Fintype V] [DecidableEq V
       intro t ht
       have := Zcol_le.1 (le_refl (Z (col x y z p c))) t ht
       exact ⟨⟨_, this.1, push_ed _ _ _⟩, ⟨_, this.2, push_ed _ _ _⟩⟩
-  have hval : ∀ (Y : Submodule ℚ (Quotient P₀ → ℚ)) p, val x y z (Y.comap π) p =
-      val (f ∘ x) (f ∘ y) (f ∘ z) Y p + finrank ℚ (Z P₀) := by
+  have hval : ∀ (Y : Submodule 𝕜 (Quotient P₀ → 𝕜)) p, val x y z (Y.comap π) p =
+      val (f ∘ x) (f ∘ y) (f ∘ z) Y p + finrank 𝕜 (Z P₀) := by
     intro Y p
     have h1 := comap_dim π hsurj Y
     rw [hker] at h1
@@ -184,7 +194,7 @@ theorem exists_partition : ∀ (n : ℕ) (V : Type u) [Fintype V] [DecidableEq V
   have h1 := hval (K.map π) p
   rw [hKc, hv] at h1
   obtain ⟨P', q, hq⟩ := ih _ hcard (Quotient P₀) rfl (f ∘ x) (f ∘ y) (f ∘ z)
-    (ν - finrank ℚ (Z P₀)) (fun Y p => by
+    (ν - finrank 𝕜 (Z P₀)) (fun Y p => by
       have := hlow (Y.comap π) p
       rw [hval] at this; omega) ⟨K.map π, p, by omega⟩
   refine ⟨ofSub ((Z P').comap π), q, ?_⟩
