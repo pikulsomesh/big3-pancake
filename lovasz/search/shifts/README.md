@@ -27,3 +27,7 @@ The folder `/tmp/sh` is written into `graphs.g`.
     echo 'LoadPackage("transgrp");; Read("good.g"); runp(15,3000,250); QUIT;' > p.g; gap -q p.g   # degree, group order, class size
 
 It prints a line `MISS` for a case with an edge that no subgroup covers. `good_max.g` is the same for maximal subgroups only.
+
+**Theorem 14** (SHIFTS_REFLECTIONS.md), steps of the proof in 88 actions, about 15 seconds:
+
+    gap -q symplectic_type.g

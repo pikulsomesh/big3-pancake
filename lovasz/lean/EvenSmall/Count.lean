@@ -448,7 +448,7 @@ variable {V V' T : Type u} [Fintype V] [Fintype V'] [Fintype T] {σ : T → Fins
   {τ : T → Finset V'} {π : V' → V} {κ : V' → V'} {kT : T → T} {n u : ℕ}
 
 section
-variable (E : Dbl σ w τ π κ kT) (S : SysD σ w n u) (N : Normal τ)
+variable (E : Dbl σ w τ π κ kT) (S : SysB σ w n u) (N : Normal τ)
 include E S
 
 lemma av_parts (Q : Finset N.P) : av π w (univ.filter fun x => N.π x ∈ Q) = ∑ Y ∈ Q, ap N π w Y := by
@@ -479,13 +479,19 @@ lemma av_ov (Q : Finset N.P) : ov π w (univ.filter fun x => N.π x ∈ Q) +
   refine filter_congr fun x _ => ?_
   rcases S.w12 (π x) with h | h <;> simp [h]
 
+end
+
+section
+variable (E : Dbl σ w τ π κ kT) (S : SysD σ w n u) (N : Normal τ)
+include E S
+
 /-- The cut around some parts of a block. -/
 lemma cuts {B Q R : Finset N.P} (h : Q ∪ R = B) : ∃ c o : ℕ, o + ∑ Y ∈ Q, ap N π w Y = ∑ Y ∈ Q, sz N Y ∧
     Facts n (∑ Y ∈ Q, ap N π w Y) o c ∧
     (c : ℚ) ≤ 2 * (∑ Y ∈ Q, (n * sz N Y - ap N π w Y - cT N B Y / u : ℚ) + ∑ Y ∈ R, (cT N B Y / u : ℚ)) := by
   have hu : (0 : ℚ) < u := by exact_mod_cast S.upos
   obtain ⟨c, h1, h2⟩ := cut_cover E S (univ.filter fun x => N.π x ∈ Q)
-  refine ⟨c, _, by rw [← av_parts E S N]; exact av_ov E S N Q, av_parts E S N Q ▸ h1, ?_⟩
+  refine ⟨c, _, by rw [← av_parts E S.toSysB N]; exact av_ov E S.toSysB N Q, av_parts E S.toSysB N Q ▸ h1, ?_⟩
   have h3 := cutZ N h
   have h4 : cC N B Q + ∑ Y ∈ Q, cT N B Y = ∑ Y ∈ Q, ∑ t, ct N Y t := by
     simp only [cC, cT]
@@ -499,7 +505,7 @@ lemma cuts {B Q R : Finset N.P} (h : Q ∪ R = B) : ∃ c o : ℕ, o + ∑ Y ∈
   have h6 : ∑ Y ∈ Q, (n * sz N Y - ap N π w Y - cT N B Y / u : ℚ) = cC N B Q / u := by
     rw [h5, sum_div]
     refine sum_congr rfl fun Y _ => ?_
-    rw [← (part_D E S N Y).2.1, sub_div]
+    rw [← (part_D E S.toSysB N Y).2.1, sub_div]
   rw [h6, ← sum_div, ← add_div, ← mul_div_assoc, le_div_iff₀ hu]
   have h7 : u * c ≤ 2 * (cC N B Q + ∑ Y ∈ R, cT N B Y) := h2.trans (Nat.mul_le_mul_left 2 h3)
   have h8 : (u * c : ℚ) ≤ 2 * (cC N B Q + ∑ Y ∈ R, (cT N B Y : ℚ)) := by exact_mod_cast h7
@@ -533,7 +539,7 @@ lemma pay_D {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y �
   -- the single vertices
   have hs : ∑ Y ∈ P, sz N Y = P.card := by rw [card_eq_sum_ones]; exact sum_congr rfl hP
   set D : ℚ := ∑ Y ∈ P, (n * sz N Y - ap N π w Y - cT N B Y / u : ℚ) with hD
-  have hD0 : 0 ≤ D := sum_nonneg fun Y _ => sub_nonneg.2 (cT_le E S N B Y)
+  have hD0 : 0 ≤ D := sum_nonneg fun Y _ => sub_nonneg.2 (cT_le E S.toSysB N B Y)
   have hX : ((∑ Y ∈ P, ap N π w Y : ℕ) : ℚ) + r1 n * D ≤ ∑ Y ∈ P, x Y := by
     rw [hD, mul_sum, Nat.cast_sum, ← sum_add_distrib]
     exact sum_le_sum fun Y hY => (hx Y (hPB hY)).one (hP Y hY)
@@ -638,7 +644,7 @@ include N in
 lemma no_normalD : False := by
   have hu : (0 : ℚ) < u := by exact_mod_cast S.upos
   have hn : (5 : ℚ) ≤ n := by exact_mod_cast S.hn
-  choose x hx using fun Y => exists_shareD E S N Y
+  choose x hx using fun Y => exists_shareD E N S Y
   have h1 : ∑ Y : N.P, gD N π w n u Y ≤
       (n - 1) * Fintype.card V' - 2 * (n - 1) * Fintype.card N.P + 2 * n := by
     have e1 : ∑ Y : N.P, gD N π w n u Y = (n - 1) * ∑ Y : N.P, (sz N Y : ℚ) -
@@ -653,7 +659,7 @@ lemma no_normalD : False := by
     have e3 : (∑ Y : N.P, (sz N Y : ℚ)) = Fintype.card V' := by exact_mod_cast sum_sz N
     have e4 : (∑ Y : N.P, (ap N π w Y : ℚ)) = 2 * n := by
       have : ∑ Y : N.P, ap N π w Y = 2 * n := by
-        rw [← card_ge E S, ← av_parts E S N, av]
+        rw [← card_ge E S.toSysB, ← av_parts E S.toSysB N, av]
         congr 1; ext x; simp
       exact_mod_cast this
     rw [e1, e3, e4]; linarith

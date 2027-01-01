@@ -12,10 +12,12 @@ set_option linter.unusedSectionVars false
 namespace Graphic
 
 universe u
-variable {V : Type u} [Fintype V] [DecidableEq V]
+variable {𝕜 : Type*} [Field 𝕜] {V : Type u} [Fintype V] [DecidableEq V]
 
 /-- The vector `e_x - e_y`. -/
-def ed (x y : V) : V → ℚ := Pi.single x 1 - Pi.single y 1
+def edF (𝕜 : Type*) [Field 𝕜] (x y : V) : V → 𝕜 := Pi.single x 1 - Pi.single y 1
+
+local notation "ed" => edF 𝕜
 
 lemma ed_self (x : V) : ed x x = 0 := sub_self _
 lemma ed_add (x y z : V) : ed x y + ed y z = ed x z := sub_add_sub_cancel _ _ _
@@ -23,10 +25,13 @@ lemma ed_neg (x y : V) : - ed x y = ed y x := neg_sub _ _
 
 lemma ed_ne {x y : V} (h : x ≠ y) : ed x y ≠ 0 := fun h0 => by
   have := congrFun h0 x
-  simp [ed, h] at this
+  simp [edF, h] at this
 
 /-- The span of the vectors `e_x - e_y` with `x`, `y` in one class. -/
-def Z (r : Setoid V) : Submodule ℚ (V → ℚ) := Submodule.span ℚ {m | ∃ x y, r x y ∧ m = ed x y}
+def ZF (𝕜 : Type*) [Field 𝕜] (r : Setoid V) : Submodule 𝕜 (V → 𝕜) :=
+  Submodule.span 𝕜 {m | ∃ x y, r x y ∧ m = edF 𝕜 x y}
+
+local notation "Z" => ZF 𝕜
 
 lemma ed_mem {r : Setoid V} {x y : V} (h : r x y) : ed x y ∈ Z r :=
   Submodule.subset_span ⟨x, y, h, rfl⟩
@@ -35,13 +40,13 @@ lemma Z_mono {r s : Setoid V} (h : r ≤ s) : Z r ≤ Z s :=
   Submodule.span_le.2 (by rintro _ ⟨x, y, hxy, rfl⟩; exact ed_mem (h hxy))
 
 /-- Vectors `e_x - e_y` in a subspace define an equivalence relation. -/
-def ofSub (K : Submodule ℚ (V → ℚ)) : Setoid V where
+def ofSub (K : Submodule 𝕜 (V → 𝕜)) : Setoid V where
   r x y := ed x y ∈ K
   iseqv := ⟨fun x => by rw [ed_self]; exact K.zero_mem,
     fun {x y} h => by rw [← ed_neg]; exact K.neg_mem h,
     fun {x y z} h h' => by rw [← ed_add x y z]; exact K.add_mem h h'⟩
 
-lemma le_ofSub {r : Setoid V} {K : Submodule ℚ (V → ℚ)} : r ≤ ofSub K ↔ Z r ≤ K :=
+lemma le_ofSub {r : Setoid V} {K : Submodule 𝕜 (V → 𝕜)} : r ≤ ofSub K ↔ Z r ≤ K :=
   ⟨fun h => Submodule.span_le.2 (by rintro _ ⟨x, y, hxy, rfl⟩; exact h hxy),
     fun h _ _ hxy => h (ed_mem hxy)⟩
 
@@ -63,16 +68,16 @@ lemma Z_finsup {ι : Type*} (s : Finset ι) (σ : ι → Setoid V) :
   | empty => rw [Finset.sup_empty, Finset.sup_empty, Z_bot]
   | insert i s _ ih => rw [Finset.sup_insert, Finset.sup_insert, Z_sup, ih]
 
-lemma sum_class {r : Setoid V} {m : V → ℚ} (hm : m ∈ Z r) (A : V → Prop) [DecidablePred A]
+lemma sum_class {r : Setoid V} {m : V → 𝕜} (hm : m ∈ Z r) (A : V → Prop) [DecidablePred A]
     (hA : ∀ x y, r x y → (A x ↔ A y)) : ∑ x, (if A x then m x else 0) = 0 := by
   induction hm using Submodule.span_induction with
   | mem m h =>
     obtain ⟨x, y, hxy, rfl⟩ := h
     have h1 : ∀ z, (if A z then ed x y z else 0) =
-        (if z = x then (if A x then (1 : ℚ) else 0) else 0) -
-          if z = y then (if A x then (1 : ℚ) else 0) else 0 := by
+        (if z = x then (if A x then (1 : 𝕜) else 0) else 0) -
+          if z = y then (if A x then (1 : 𝕜) else 0) else 0 := by
       intro z
-      simp only [ed, Pi.sub_apply, Pi.single_apply]
+      simp only [edF, Pi.sub_apply, Pi.single_apply]
       by_cases h1 : z = x <;> by_cases h2 : z = y
       · subst h1; subst h2; simp
       · subst h1; simp [h2]
@@ -94,7 +99,7 @@ lemma sum_class {r : Setoid V} {m : V → ℚ} (hm : m ∈ Z r) (A : V → Prop)
     rw [h3, h, mul_zero]
 
 /-- A vector does not vanish at only one point of a class. -/
-lemma partner {r : Setoid V} {m : V → ℚ} (hm : m ∈ Z r) {x : V} (hx : m x ≠ 0) :
+lemma partner {r : Setoid V} {m : V → 𝕜} (hm : m ∈ Z r) {x : V} (hx : m x ≠ 0) :
     ∃ y, y ≠ x ∧ r x y ∧ m y ≠ 0 := by
   classical
   by_contra h
@@ -111,13 +116,16 @@ lemma partner {r : Setoid V} {m : V → ℚ} (hm : m ∈ Z r) {x : V} (hx : m x 
 
 open Classical in
 /-- Restriction to the class of `z`. -/
-noncomputable def res (s : Setoid V) (z : V) : (V → ℚ) →ₗ[ℚ] (V → ℚ) where
+noncomputable def resF (𝕜 : Type*) [Field 𝕜] (s : Setoid V) (z : V) :
+    (V → 𝕜) →ₗ[𝕜] (V → 𝕜) where
   toFun m x := if s z x then m x else 0
   map_add' m n := by funext x; by_cases h : s z x <;> simp [h]
   map_smul' c m := by funext x; by_cases h : s z x <;> simp [h]
 
-lemma res_in {s : Setoid V} {z x : V} (h : s z x) (m : V → ℚ) : res s z m x = m x := ite_eq_left h
-lemma res_out {s : Setoid V} {z x : V} (h : ¬ s z x) (m : V → ℚ) : res s z m x = 0 := ite_eq_right h
+local notation "res" => resF 𝕜
+
+lemma res_in {s : Setoid V} {z x : V} (h : s z x) (m : V → 𝕜) : res s z m x = m x := ite_eq_left h
+lemma res_out {s : Setoid V} {z x : V} (h : ¬ s z x) (m : V → 𝕜) : res s z m x = 0 := ite_eq_right h
 
 lemma res_ed_in {s : Setoid V} {z x y : V} (hx : s z x) (hy : s z y) :
     res s z (ed x y) = ed x y := by
@@ -127,7 +135,7 @@ lemma res_ed_in {s : Setoid V} {z x y : V} (hx : s z x) (hy : s z y) :
   · rw [res_out h]
     have h1 : w ≠ x := fun e => h (e ▸ hx)
     have h2 : w ≠ y := fun e => h (e ▸ hy)
-    simp [ed, h1, h2]
+    simp [edF, h1, h2]
 
 lemma res_ed_out {s : Setoid V} {z x y : V} (hx : ¬ s z x) (hy : ¬ s z y) :
     res s z (ed x y) = 0 := by
@@ -136,10 +144,10 @@ lemma res_ed_out {s : Setoid V} {z x y : V} (hx : ¬ s z x) (hy : ¬ s z y) :
   · rw [res_in h]
     have h1 : w ≠ x := fun e => hx (e ▸ h)
     have h2 : w ≠ y := fun e => hy (e ▸ h)
-    simp [ed, h1, h2]
+    simp [edF, h1, h2]
   · rw [res_out h]; rfl
 
-lemma res_mem {r s : Setoid V} (h : r ≤ s) (z : V) {m : V → ℚ} (hm : m ∈ Z r) :
+lemma res_mem {r s : Setoid V} (h : r ≤ s) (z : V) {m : V → 𝕜} (hm : m ∈ Z r) :
     res s z m ∈ Z r := by
   induction hm using Submodule.span_induction with
   | mem m hm =>
@@ -177,7 +185,7 @@ lemma cycle (r s : Setoid V) {X : Finset V} (hX : X.Nonempty)
     intro x y hx hy w hw
     have h1 : w ≠ x := fun e => hw (e ▸ hx)
     have h2 : w ≠ y := fun e => hw (e ▸ hy)
-    simp [ed, h1, h2]
+    simp [edF, h1, h2]
   -- a repetition at the smallest distance
   have hex : ∃ d, ∃ i, s (B i) (B (i + d + 1)) ∨ r (A i) (A (i + d + 1)) := by
     obtain ⟨i, j, hne, hij⟩ := Finite.exists_ne_map_eq_of_infinite B
@@ -200,7 +208,7 @@ lemma cycle (r s : Setoid V) {X : Finset V} (hX : X.Nonempty)
     | zero => simp
     | succ n ih =>
       rw [Finset.sum_range_succ _ (n + 1), ← ih, Finset.sum_range_succ]
-      simp only [ed, add_assoc]; abel
+      simp only [edF, add_assoc]; abel
   rcases hi with hi | hi
   · -- two equal classes of `s`
     have e0 := hsum d (i + 1)
@@ -237,9 +245,9 @@ lemma cycle (r s : Setoid V) {X : Finset V} (hX : X.Nonempty)
     · have e1 := hsum (d + 1) i
       rw [Finset.sum_range_succ _ (d + 1), ← eq_sub_iff_add_eq] at e1
       rw [e1, Finset.sum_range_succ']
-      have e2 : ∀ m : V → ℚ, m + ed (A (i + 0)) (B (i + 0)) + ed (A (i + (d + 1))) (B (i + (d + 1)))
+      have e2 : ∀ m : V → 𝕜, m + ed (A (i + 0)) (B (i + 0)) + ed (A (i + (d + 1))) (B (i + (d + 1)))
           - ed (A i) (B (i + (d + 1))) = m + ed (A (i + (d + 1))) (B i) := by
-        intro m; simp only [ed, add_zero]; abel
+        intro m; simp only [edF, add_zero]; abel
       rw [e2]
       refine Submodule.add_mem _ (Submodule.sum_mem _ fun l _ => ed_mem (hAB _)) (ed_mem ?_)
       exact r.trans (r.symm hi) (hAB i)
@@ -262,7 +270,7 @@ lemma cycle' {r s : Setoid V} (h : Z r ⊓ Z s ≠ ⊥) :
   classical
   obtain ⟨m, hm, hm0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
   obtain ⟨x, hx⟩ := Function.ne_iff.1 hm0
-  obtain ⟨m', h1, -, x, -, y, -, h2⟩ := cycle r s (X := Finset.univ.filter fun x => m x ≠ 0)
+  obtain ⟨m', h1, -, x, -, y, -, h2⟩ := cycle (𝕜 := 𝕜) r s (X := Finset.univ.filter fun x => m x ≠ 0)
     ⟨x, by simpa using hx⟩ (fun x hx => by
       obtain ⟨y, h1, h2, h3⟩ := partner hm.1 (by simpa using hx)
       exact ⟨y, by simpa using h3, h1, h2⟩) (fun x hx => by
@@ -272,7 +280,7 @@ lemma cycle' {r s : Setoid V} (h : Z r ⊓ Z s ≠ ⊥) :
 
 /-- A nonzero intersection does not lie in a subspace that is closed under restriction and
 contains no `e_x - e_y`. -/
-lemma not_le {r s : Setoid V} {N : Submodule ℚ (V → ℚ)} (h : Z r ⊓ Z s ≠ ⊥)
+lemma not_le {r s : Setoid V} {N : Submodule 𝕜 (V → 𝕜)} (h : Z r ⊓ Z s ≠ ⊥)
     (hres : ∀ z, ∀ m ∈ N, res s z m ∈ N) (hN : ∀ x y, x ≠ y → ed x y ∉ N) : ¬ Z r ⊓ Z s ≤ N := by
   intro hle
   obtain ⟨m, hm, x, y, hxy, -, he⟩ := cycle' h

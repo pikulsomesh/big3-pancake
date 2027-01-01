@@ -2,7 +2,7 @@
 
 `P n` is the largest number of flips that a stack of `n` different pancakes can need.
 
-Except for the burnt pancake bound, the average, and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*` and `RowLinks*`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
+Except for the burnt pancake bound, the average, the rate of repeated stacks, and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*`, `RowLinks*`, `RowLoss*` and `RowSplit`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
 
 ## What is proved
 
@@ -12,6 +12,7 @@ Except for the burnt pancake bound, the average, and the files `Game*`, `Restart
 | `four_thirds` | for every ε > 0 there is a C with P(n) ≤ (4/3 + ε) n + C, every n | Qin, Sun and Wang, *A Four-Thirds Upper Bound for Pancake Sorting*, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200) |
 | `burnt_upper_5_3` | for every ε > 0 there is a C with burnt(n) ≤ (5/3 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
 | `average`, `average_burnt` | the average number of flips over all stacks of n pancakes is n + o(n), ordinary and burnt | ours, built on two lemmas of Qin, Sun and Wang; see [`AVERAGE.md`](AVERAGE.md) |
+| `copy_rate` | many copies of one stack have a flip rate; the best rate per pancake of a stack of n pancakes converges to its supremum L*, with 13/12 ≤ L* ≤ 4/3 and L* ≤ liminf P(n)/n | ours, short; the numbers 13/12 and 4/3 come from the two theorems around it; see [`COPY-RATE.md`](COPY-RATE.md) |
 | `P_lower` | P(n) ≥ 13 ⌊(n − 2)/12⌋, every n | Daniil Shapko, *A 13/12 Lower Bound for Pancake Sorting*, [hexagon 2612.01895](https://hexagonmath.org/2612.01895v1) |
 | `P_lower_linear` | 13n ≤ 12 P(n) + 169, every n | the same |
 | `le_P_self` | P(n) ≥ n, n ≥ 4 | folklore |
@@ -29,6 +30,7 @@ Nothing published is assumed.
 ## What is not proved here
 
 - **Any bound below 4n/3 for all stacks.** The best upper bound proved here is `four_thirds`. `theoremA` goes below it only for pairs of stacks in which a fixed share of the pancakes is far from short cycles. The files `Game*`, `Restart*`, `Layout*` and `Attach*` contain tools, and theorems of the form "if this open statement is true, then the constant is below 4/3". The open statements are not proved and may be false.
+- **Convergence of P(n)/n.** `copy_rate` is about copies of one stack. Its limit L* may be smaller than the limit inferior of P(n)/n. `P_tendsto_iff` says when P(n)/n converges to L*; whether it does is open.
 - **An explicit constant for 4/3.** `four_thirds` only says that some C exists for each ε; the C of the proof is not computed. For an explicit bound use `P_upper`.
 - **Shapko's exact constant.** His abstract states P(n) ≥ n + ⌊(n + 17)/12⌋ for n ≥ 11, and one more for n = 30. Ours has the same 13/12 but a weaker constant.
 
@@ -127,9 +129,12 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart`, `LayoutRestart` | ordinary pancakes: one open statement that would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
 | `Attach*` | ordinary pancakes: joining a start plan to a target side that is played as a game in random order (`attach_joining`), and a proof that one **open, unproved** statement (`LocalGain`, or the weaker `PhaseGain`) would give a constant below 4/3 (`attach_restart`, `phase_restart`), see [`ATTACH.md`](ATTACH.md) |
 | `RowLinks`, `RowLinksWorks` | ordinary pancakes: when a row of cuts works although uncut pieces join some of its cuts: exactly when for one link (`one_link_iff`), any number of links with disjoint spans (`disjoint_links`), any number in any position, each fitting by itself, whose first cuts are at least three visits apart (`links_work`), and on real stacks when all linked cuts are that far apart (`spaced_works`). Tools only; no new bound follows |
+| `RowLoss`, `RowLossData`, `RowSplit` | ordinary pancakes: how many contacts a row loses to its links when the linked slots are `in` on the early visits and `out` on the late ones: cut at no more than `k / 2` places, every part of a row with `k` links works (`split_half`); two links of span three or more on four cuts never block a row (`two_far`), so `k / 3` places are enough if all links are that long and no cut has two (`split_third`). Statements about one row by itself; the finite check in `RowLoss` is done by the kernel, its data come from `gen_two_links.py`. Tools only; no new bound follows |
 | `Scatter*` | ordinary pancakes: a constant below 4/3 for pairs of stacks in which a fixed share of the pancakes is far from short cycles (`theoremA`), see [`SCATTER.md`](SCATTER.md) |
 | `PieceMean`, `SparseRing`, `SparseOwn`, `SparseRows`, `Sparse` | ordinary and burnt pancakes: two stacks are at most (1 + eps) n + C u + C flips apart, where u is the number of pancakes near short cycles (`sparse`), see [`AVERAGE.md`](AVERAGE.md) |
 | `SparseCycle`, `SparseCount`, `Average` | a random stack has few short cycles (`unc_sum`); the average is n + o(n) (`average`, `average_burnt`); almost all stacks need at most (1 + eps) n flips (`almost_all`) |
+| `CopyRate` | the flip rate of repeated stacks and its supremum L* (`copy_rate`), the rate of Shapko's block is 13 (`shapko_rate`), when P(n)/n converges to L* (`P_tendsto_iff`), see [`COPY-RATE.md`](COPY-RATE.md) |
+| `ShortBlocks`, `ShortBlocksData*`, `ShortBlocksRate` | repeating stacks with short blocks: `k` copies of any block of `n ≤ 7` pancakes are sorted in at most `(5/4) k n + 27` flips, for every `k` (`short_cost`, `short_rate`, `short_best`). One good sorting of a few copies settles a block for every number of copies (`good_cost`, by stacking copies, `cost_atop`); the 5,913 flip lists are found by [`gen_short_blocks.py`](gen_short_blocks.py) and checked by the kernel. Nothing here is about stacks that do not repeat |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks

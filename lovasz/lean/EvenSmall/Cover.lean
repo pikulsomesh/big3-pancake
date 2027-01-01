@@ -22,18 +22,22 @@ structure SysC {V T : Type u} [Fintype V] [Fintype T] (σ : T → Finset V) (w :
     Prop where
   card3 : ∀ t, (σ t).card = 3
   upos : 0 < u
-  hn : 5 ≤ n
+  hn4 : 4 ≤ n
   w12 : ∀ x, w x = 1 ∨ w x = 2
   deg : ∀ x, (univ.filter fun t => x ∈ σ t).card + 2 * u * (w x - 1) = u * (n * w x)
   cod : ∀ x y, x ≠ y → (univ.filter fun t => x ∈ σ t ∧ y ∈ σ t).card ≤ u * (w x * w y)
   two : (univ.filter fun x => w x = 2).card ≤ n
 
-/-- There are `n` vertices of weight two and three others, and large cuts are bounded
-with only those triples at the exploded point taken off that cross. -/
-structure SysD {V T : Type u} [Fintype V] [Fintype T] (σ : T → Finset V) (w : V → ℕ) (n u : ℕ) :
+/-- There are `n` vertices of weight two and three others. -/
+structure SysB {V T : Type u} [Fintype V] [Fintype T] (σ : T → Finset V) (w : V → ℕ) (n u : ℕ) :
     Prop extends SysC σ w n u where
   two' : n ≤ pw w univ
   one : 3 ≤ ow w univ
+
+/-- Large cuts are bounded, with only those triples at the exploded point taken off that cross. -/
+structure SysD {V T : Type u} [Fintype V] [Fintype T] (σ : T → Finset V) (w : V → ℕ) (n u : ℕ) :
+    Prop extends SysB σ w n u where
+  hn : 5 ≤ n
   cut' : ∀ A : Finset V, 2 * n + 1 ≤ 3 * ∑ x ∈ A, w x → 2 * n + 1 ≤ 3 * (∑ x ∈ Aᶜ, w x + 1) →
     u * (5 * n - 13 + n / 2) ≤
       (univ.filter fun t => (∃ x ∈ σ t, x ∈ A) ∧ ∃ x ∈ σ t, x ∉ A).card + u * pw w A
@@ -129,10 +133,10 @@ lemma cut_pairs (S : SysC σ w n u) (X : Finset V) :
   rw [mul_add]
   omega
 
-lemma pw_le (S : SysD σ w n u) (X : Finset V) : pw w X ≤ n :=
+lemma pw_le (S : SysB σ w n u) (X : Finset V) : pw w X ≤ n :=
   (card_le_card (filter_subset_filter _ (subset_univ _))).trans S.two
 
-lemma pw_compl (S : SysD σ w n u) (X : Finset V) : pw w X + pw w Xᶜ = n := by
+lemma pw_compl (S : SysB σ w n u) (X : Finset V) : pw w X + pw w Xᶜ = n := by
   have h := le_antisymm S.two S.two'
   unfold pw at h ⊢
   rw [← h, ← card_union_of_disjoint (disjoint_filter_filter disjoint_compl_right), ← filter_union,
@@ -150,7 +154,7 @@ lemma cut_half (S : SysD σ w n u) (X : Finset V) (h : 2 * pw w X ≤ n) :
   have h1 := cut_pairs S.toSysC X
   have h2 := wt_eq S.toSysC X
   have h3 := wt_eq S.toSysC Xᶜ
-  have h4 := pw_compl S X
+  have h4 := pw_compl S.toSysB X
   have h5 := S.cut' X
   change _ → _ → _ ≤ cutc σ X + _ at h5
   rw [h2] at h1 h5
@@ -210,7 +214,7 @@ lemma cut_any (S : SysD σ w n u) (X : Finset V) :
   unfold Gc
   split_ifs with h
   · exact cut_half S X h
-  · have h1 := pw_compl S X
+  · have h1 := pw_compl S.toSysB X
     rw [← cutc_compl, show n - pw w X = pw w Xᶜ by omega]
     exact cut_half S _ (by omega)
 
@@ -223,7 +227,7 @@ noncomputable def av (π : V' → V) (w : V → ℕ) (A : Finset V') : ℕ := (A
 noncomputable def ov (π : V' → V) (w : V → ℕ) (A : Finset V') : ℕ := (A.filter fun x => w (π x) = 1).card
 
 section
-variable (E : Dbl σ w τ π κ kT) (S : SysD σ w n u)
+variable (E : Dbl σ w τ π κ kT) (S : SysB σ w n u)
 include E S
 
 lemma kappa_cases (x y : V') (h : π y = π x) : y = x ∨ y = κ x := by
@@ -348,24 +352,25 @@ lemma ov_eq (A : Finset V') : ov π w A = ow w (full π A) ∧ ov π w A = ow w 
     by_cases h4 : x ∈ A <;> simp [h4]
   exact ⟨sum_congr rfl fun W hW => (key W hW).1, sum_congr rfl fun W hW => (key W hW).2⟩
 
+omit S in
 /-- **The cuts on the double cover.** -/
-lemma cut_cover (A : Finset V') :
+lemma cut_cover (S : SysD σ w n u) (A : Finset V') :
     ∃ c, Facts n (av π w A) (ov π w A) c ∧ u * c ≤ 2 * cutc τ A := by
-  obtain ⟨h1, h2⟩ := ov_eq E S A
+  obtain ⟨h1, h2⟩ := ov_eq E S.toSysB A
   have h3 := ow_compl (w := w) (full π A)
   have h4 := ow_compl (w := w) (A.image π)
   have h5 : pw w (full π A) ≤ pw w (A.image π) := by
     refine card_le_card (filter_subset_filter _ fun W hW => ?_)
     obtain ⟨x, rfl⟩ := E.surj W
-    exact (mem_met E S A x).2 (Or.inl ((mem_full E S A x).1 hW).1)
+    exact (mem_met E S.toSysB A x).2 (Or.inl ((mem_full E S.toSysB A x).1 hW).1)
   have h6 := cut_any S (full π A)
   have h7 := cut_any S (A.image π)
-  have h8 := cut_two E S A
+  have h8 := cut_two E S.toSysB A
   have h9 := S.one
   rw [← h1] at h3 h6
   rw [← h2] at h4 h7
   rw [show ow w (full π A)ᶜ = ow w (A.image π)ᶜ by omega] at h6
-  refine ⟨_, av_eq E S A ▸ facts (y := ow w (A.image π)ᶜ) S.hn h5 (pw_le S _) (by omega), ?_⟩
+  refine ⟨_, av_eq E S.toSysB A ▸ facts (y := ow w (A.image π)ᶜ) S.hn h5 (pw_le S.toSysB _) (by omega), ?_⟩
   rw [mul_add]
   exact (Nat.add_le_add h6 h7).trans h8
 
