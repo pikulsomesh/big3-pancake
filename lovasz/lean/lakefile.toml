@@ -328,4 +328,7 @@ name = "Straight"
 name = "ThreeOrders"
 
 [[lean_lib]]
+name = "StraightOverlap"
+
+[[lean_lib]]
 name = "Parallel"
