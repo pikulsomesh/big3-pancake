@@ -192,7 +192,7 @@ theorem orb_nx {v x : Fin t} (h : x ∈ d.orb v) : d.nx x ∈ d.orb v := by
 /-- **One cycle.** -/
 theorem one_cycle {v : Fin t} {m : ℕ} (h : d.IsCyc v m) {S : Set (Fin t)} {R₀ : Set (Ct t)}
     (hS : ∀ k ∈ S, ∀ b, (k, b) ∈ R₀) (hSc : ∀ k ∈ S, d.nx k ∈ S) (hR₀ : ∀ x ∈ d.orb v, ∀ b, (x, b) ∉ R₀)
-    (hF : ∀ i j, i ∈ d.orb v → d.Facing i j → ∃ v' ∈ T, (v' : ℕ) = i + 1)
+    (hF : ∀ i j, i ∈ d.orb v → d.Facing i j → d.mid i ∈ T)
     {rs : List (Row (Lt t))} (hI : Inv d ch T R₀ S rs) :
     ∃ ch' : Fin t → Bool, (∀ x, x ∉ d.orb v → ch' x = ch x) ∧
       ∃ rs', Inv d ch' T (R₀ ∪ {c | c.1 ∈ d.orb v}) (S ∪ d.orb v) rs' := by
@@ -394,8 +394,11 @@ theorem one_cycle {v : Fin t} {m : ℕ} (h : d.IsCyc v m) {S : Set (Fin t)} {R�
         rw [h6, hci] at tj
         rw [bi.1] at ti
         have hfac : d.Facing i (d.nx i) := ⟨bi.2, hK, ti, tj⟩
-        obtain ⟨v', hv', e⟩ := hF i _ hi hfac
-        have h7 := d.notNext _ _ ti tj
+        have hv' := hF i _ hi hfac
+        obtain ⟨h7, h8, -⟩ := hfac.mid
+        generalize d.mid i = v' at hv' h7 h8
+        have h7 : (i : ℕ) < v' := h7
+        have h8 : (v' : ℕ) < d.nx i := h8
         refine start i _ ch1 hi hch1' ti hch1 (Or.inr ⟨⟨v', hv', fun b => ?_⟩, rfl, bi.2, bi.1⟩)
         refine ⟨_, brk_of_mem rfl, Or.inl ?_⟩
         have := pos_sw_f (i := d.nx i) (by omega)

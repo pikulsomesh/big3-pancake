@@ -14,7 +14,7 @@ theorem w6a (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V 
     {e : ℤ} (he : e = 1 ∨ e = -1) :
     ∃ w, p w = m + e ∧ w / H = m / H ∧ (((w - c) % 3 = 0 ∧ ¬ Cr p w) ∨ (w = m + 4 * e ∧ Cr p (m + 3 * e))) := by
   have i1 := hZ.nb hH hm.self (d := e) (by omega) (by omega)
-  have hz := hm.go (Ball.near _ he) i1
+  have hz := hm.go (Ball.nr _ he) i1
   rcases hU _ hz.self (by rcases he with rfl | rfl <;> omega) with ⟨m', a1, a2, a3, a4⟩ | ⟨m', e₁, a1, a2, a3, a4, a5, a6⟩ | ⟨m', e₁, a1, a2, a3, a4⟩
   · exact ⟨m', a4, a3.trans i1, Or.inl ⟨a1, a2⟩⟩
   · exfalso
@@ -110,7 +110,7 @@ theorem w6 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
   have w1k : ∀ φ, ¬ Kp H φ s (m + e) := fun φ => nke iz he (by omega) (by rcases he with rfl | rfl <;> omega)
   have n2 := ks.ne he' (by rw [hy]; omega)
   have hr : Nz H p V 16 (m - 2 * e) := by
-    have h1 := (hs.go (stepP p s) ks.1).go (Ball.near _ he') (by rw [r1, hy, iy]; exact i0 (d := -2 * e) (by omega) (by omega) |> fun h => by rw [← h]; ring_nf)
+    have h1 := (hs.go (stepP p s) ks.1).go (Ball.nr _ he') (by rw [r1, hy, iy]; exact i0 (d := -2 * e) (by omega) (by omega) |> fun h => by rw [← h]; ring_nf)
     rwa [r1] at h1
   have ir : (m - 2 * e) / H = m / H := by have := i0 (d := -2 * e) (by omega) (by omega); rw [← this]; ring_nf
   have E1 : ∀ φ l Y, Y ≠ m + e → Ex p (Rl (Kp H φ s) l) (p s + -e) Y := fun φ l Y h => ex_dn' w1 (w1k φ) h
@@ -163,7 +163,7 @@ theorem w6 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
       · rcases he with rfl | rfl <;> omega
   obtain ⟨d, hd, hq2⟩ := hq2
   have isd : (s + d) / H = m / H := j0 (by omega) (by omega)
-  have hsdV := hs.go (Ball.near _ hd) (isd.trans hsi.symm)
+  have hsdV := hs.go (Ball.nr _ hd) (isd.trans hsi.symm)
   -- `t`
   have ht : p (s + d) / H = m / H ∧ (p (s + d) - m) % 3 ≠ 0 := by
     have fin : ∀ φ, A φ → ¬ Kp H φ s (p (s + d)) → p (s + d) ≠ s - d → False := by
@@ -183,7 +183,7 @@ theorem w6 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
   have hbb : (p (m + 2 * e) - m) % 3 ≠ 0 ∧ p (m + 2 * e) / H = m / H ∧ p (m + 2 * e) ≠ m + e := by
     obtain ⟨w, b1, b2, b3⟩ := a e he
     rcases b3 with ⟨b3, b4⟩ | ⟨rfl, b4⟩
-    · have hwV : Nz H p V 17 w := (hm.go (Ball.near _ he) (i0 (by omega) (by omega))).go (stepB b1) (b2.trans (i0 (by omega) (by omega)).symm)
+    · have hwV : Nz H p V 17 w := (hm.go (Ball.nr _ he) (i0 (by omega) (by omega))).go (stepB b1) (b2.trans (i0 (by omega) (by omega)).symm)
       obtain ⟨e₃, he₃, k⟩ := v1 hZ hwV.self b3 b4
       have k2 := k.2
       rw [b1] at k2

@@ -149,6 +149,13 @@ theorem not_glue {i : Fin t} {c : Ct t} (h : Q K pos i (.w c)) (hR : ¬ R K pos 
     obtain rfl := h.inj h3
     exact hS ⟨j, hj, h3, h5⟩
 
+/-- one of the two cuts beside an `x` is free -/
+theorem some_cut {i : Fin t} (hi : (i : ℕ) % K ≠ 0) :
+    ∃ b, ((i, b) : Ct t) ∈ {c : Ct t | (c.1 : ℕ) % K ≠ 0 ∧ c ∉ glue K pos} := by
+  by_cases h : L K pos i
+  · exact ⟨false, hi, by rintro (⟨h1, _⟩ | ⟨_, h2⟩); exacts [by simp at h1, h.not_R h2]⟩
+  · exact ⟨true, hi, by rintro (⟨_, h2⟩ | ⟨h1, _⟩); exacts [h h2, by simp at h1]⟩
+
 variable (K pos)
 open Classical in
 /-- the data for the target plan -/
@@ -164,10 +171,6 @@ noncomputable abbrev target (X : Finset (Fin t)) : TargetData t K where
     · exact h.1
     · exact h.mod
     · exact h.mod
-  someCut := fun i hi => by
-    by_cases h : L K pos i
-    · exact ⟨false, hi, by rintro (⟨h1, _⟩ | ⟨_, h2⟩); exacts [by simp at h1, h.not_R h2]⟩
-    · exact ⟨true, hi, by rintro (⟨_, h2⟩ | ⟨h1, _⟩); exacts [h h2, by simp at h1]⟩
   both := fun i hi b => by
     obtain ⟨τ, h⟩ := Option.ne_none_iff_exists'.1 hi
     have h1 := ar_iff.1 (tg_iff.1 h).1
@@ -192,8 +195,11 @@ noncomputable abbrev target (X : Finset (Fin t)) : TargetData t K where
   inj := fun i i' τ h h' => (tg_Q h).inj (tg_Q h')
   rank := fun i => pos (i, 0)
   rank_lt := fun i j h => by have := (tg_Q h).2.2.2; simp only [Tg.pk] at this; omega
-  notNext := fun i j h h' e =>
-    (ar_iff.1 (tg_iff.1 h).1).2.1 ⟨j, e, tg_Q h, tg_Q h'⟩
+  mid := nextT
+  mid_spec := fun i j hij hK h h' => by
+    obtain ⟨h1, h2, h3, h4⟩ := nextT_between hij hK
+      fun e => (ar_iff.1 (tg_iff.1 h).1).2.1 ⟨j, e, tg_Q h, tg_Q h'⟩
+    exact ⟨h1, h2, some_cut h3, fun u hu hu' => absurd hu' (h4 u hu)⟩
 
 /-- the exchanged pairs -/
 abbrev Ex (i j : Fin t) : Prop := (j : ℕ) = i + 1 ∧ L K pos i

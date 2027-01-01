@@ -221,8 +221,6 @@ noncomputable abbrev target (X : Finset (Fin t)) : TargetData t K where
     · exact h.mod
     · exact h.2.1
     · exact h.mod
-  someCut := fun i hi => by
-    exact some_cut hi
   both := fun i hi b => by
     obtain ⟨τ, h⟩ := Option.ne_none_iff_exists'.1 hi
     have h1 := ar_iff.1 (tg_iff.1 h).1
@@ -247,8 +245,11 @@ noncomputable abbrev target (X : Finset (Fin t)) : TargetData t K where
   inj := fun i i' τ h h' => (tg_Q h).inj (tg_Q h')
   rank := fun i => pos (i, 0)
   rank_lt := fun i j h => by have := (tg_Q h).2.2.2.2; simp only [Tg.pk] at this; omega
-  notNext := fun i j h h' e =>
-    (ar_iff.1 (tg_iff.1 h).1).2.1 ⟨j, e, tg_Q h, tg_Q h'⟩
+  mid := nextT
+  mid_spec := fun i j hij hK h h' => by
+    obtain ⟨h1, h2, h3, h4⟩ := nextT_between hij hK
+      fun e => (ar_iff.1 (tg_iff.1 h).1).2.1 ⟨j, e, tg_Q h, tg_Q h'⟩
+    exact ⟨h1, h2, some_cut h3, fun u hu hu' => absurd hu' (h4 u hu)⟩
 
 /-- the exchanged pairs -/
 abbrev Ex (i j : Fin t) : Prop := (j : ℕ) = i + 1 ∧ L K κ i

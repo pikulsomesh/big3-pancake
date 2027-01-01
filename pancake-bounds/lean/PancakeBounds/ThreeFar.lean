@@ -21,11 +21,11 @@ theorem Ball.le {p : Equiv.Perm ℤ} {k l : ℕ} {x y : ℤ} (h : Ball p k x y) 
   induction hl with
   | refl => exact h
   | step _ ih => exact ih.mono1
-theorem Ball.trans {p : Equiv.Perm ℤ} {k : ℕ} {x y : ℤ} (h : Ball p k x y) : ∀ {l : ℕ} {z : ℤ}, Ball p l y z → Ball p (k + l) x z
+theorem Ball.tr {p : Equiv.Perm ℤ} {k : ℕ} {x y : ℤ} (h : Ball p k x y) : ∀ {l : ℕ} {z : ℤ}, Ball p l y z → Ball p (k + l) x z
   | 0, _, h' => by cases h'; exact h
-  | _ + 1, _, ⟨w, h1, h2⟩ => ⟨w, h.trans h1, h2⟩
+  | _ + 1, _, ⟨w, h1, h2⟩ => ⟨w, h.tr h1, h2⟩
 theorem Ball.one {p : Equiv.Perm ℤ} {x y : ℤ} (h : Step p x y) : Ball p 1 x y := ⟨x, rfl, Or.inr h⟩
-theorem Step.symm {p : Equiv.Perm ℤ} {x y : ℤ} (h : Step p x y) : Step p y x := by
+theorem Step.sy {p : Equiv.Perm ℤ} {x y : ℤ} (h : Step p x y) : Step p y x := by
   rcases h with h | h | h | h
   · exact Or.inr (Or.inl (by omega))
   · exact Or.inl (by omega)
@@ -48,7 +48,7 @@ def Nb (p : Equiv.Perm ℤ) (V : ℤ → Prop) (k : ℕ) (x : ℤ) : Prop := ∀
 
 theorem Nb.self {p : Equiv.Perm ℤ} {V : ℤ → Prop} {k : ℕ} {x : ℤ} (h : Nb p V k x) : V x := h x (Ball.le (k := 0) rfl (Nat.zero_le _))
 theorem Nb.go {p : Equiv.Perm ℤ} {V : ℤ → Prop} {k : ℕ} {x y : ℤ} (h : Nb p V (k + 1) x) (hs : Step p x y) : Nb p V k y :=
-  fun z hz => h z (by rw [Nat.add_comm]; exact (Ball.one hs).trans hz)
+  fun z hz => h z (by rw [Nat.add_comm]; exact (Ball.one hs).tr hz)
 theorem Nb.le {p : Equiv.Perm ℤ} {V : ℤ → Prop} {k l : ℕ} {x : ℤ} (h : Nb p V l x) (hl : k ≤ l) : Nb p V k x := fun z hz => h z (hz.le hl)
 
 section
@@ -148,7 +148,7 @@ theorem two (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m x : ℤ} (hm
 /-- phases that fit to `m` -/
 theorem fits (J : ℤ → ℤ) (Φ : ℤ → ZMod 3 → ZMod 3) (m : ℤ) : ∃ φ : ℤ → ZMod 3, φ (J m) = Φ m m := ⟨fun _ => Φ m m, rfl⟩
 
-theorem Ball.near {p : Equiv.Perm ℤ} {x : ℤ} (e : ℤ) (he : e = 1 ∨ e = -1) : Step p x (x + e) := by
+theorem Ball.nr {p : Equiv.Perm ℤ} {x : ℤ} (e : ℤ) (he : e = 1 ∨ e = -1) : Step p x (x + e) := by
   rcases he with rfl | rfl
   · exact Or.inl rfl
   · exact Or.inr (Or.inl (by ring))
@@ -158,9 +158,9 @@ theorem step2 (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m : ℤ} (hm
     p m ≠ m - 2 * e := by
   intro h
   have he' : -e = 1 ∨ -e = -1 := by omega
-  have hy : Nb p V 1 (m + -e) := hm.go (Ball.near _ he')
+  have hy : Nb p V 1 (m + -e) := hm.go (Ball.nr _ he')
   obtain ⟨φ, hφ⟩ := fits J Φ m
-  have hs : Sees H J Φ m (m + -e) := hC.sees hm.self hy.self ((Ball.one (Ball.near _ he')).le (by omega))
+  have hs : Sees H J Φ m (m + -e) := hC.sees hm.self hy.self ((Ball.one (Ball.nr _ he')).le (by omega))
     (hC.nb hH hm.self (by omega) (by omega))
   refine hC.bad m hm.self φ hφ (hC.rules.s1t φ m e (hC.clean m hm.self) (not_cr hC hH (hm.le (by omega))) he h ?_)
   rw [sub_eq_add_neg]
@@ -175,10 +175,10 @@ theorem step3 (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m : ℤ} (hm
     p (p m + e) = m + e ∨ Inn H p m e := by
   obtain ⟨h1, h2, h3⟩ := h
   have hq : Nb p V 3 (p m) := hm.go (Or.inr (Or.inr (Or.inl rfl)))
-  have hr : Nb p V 2 (p m + e) := hq.go (Ball.near _ he)
+  have hr : Nb p V 2 (p m + e) := hq.go (Ball.nr _ he)
   have hri : (p m + e) / H = m / H := (hC.nb hH hq.self (by omega) (by omega)).trans h1
   have hs : Sees H J Φ m (p m + e) := hC.sees hm.self hr.self
-    (((Ball.one (Or.inr (Or.inr (Or.inl rfl)))).trans (Ball.one (Ball.near _ he))).le (by omega)) hri
+    (((Ball.one (Or.inr (Or.inr (Or.inl rfl)))).tr (Ball.one (Ball.nr _ he))).le (by omega)) hri
   obtain ⟨φ, hφ⟩ := fits J Φ m
   have s2 := step2 hC hH (hm.le (k := 2) (by omega)) he
   have s2' := step2 hC hH hr he

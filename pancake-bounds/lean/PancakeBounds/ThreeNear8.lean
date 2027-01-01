@@ -56,7 +56,7 @@ theorem w7 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
     have h1 := w5 hZ hH hU hm hc hx he h he' h'
     have hq := hm.go (stepP p m) h.1
     have hri := hZ.nb hH hq.self (d := e) (by omega) (by omega)
-    have hq2 := (hq.go (Ball.near _ he) hri).go (stepP p _) (h'.1.trans (hri.trans h.1).symm)
+    have hq2 := (hq.go (Ball.nr _ he) hri).go (stepP p _) (h'.1.trans (hri.trans h.1).symm)
     have := h'.2.2
     rcases hD _ e' hq2.self he' (by omega) with h2 | h2
     · exact q12 h2 ⟨m, e, hc, hx, he, h, h'.1.symm, rfl⟩
@@ -74,10 +74,10 @@ theorem w8 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
   obtain ⟨g, hg, h2⟩ := w7 hZ hH hU hD (hm.le (by omega)) hc hx he h
   have hq := hm.go (stepP p m) h.1
   have hri := hZ.nb hH hq.self (d := e) (by omega) (by omega)
-  have hr := hq.go (Ball.near _ he) hri
+  have hr := hq.go (Ball.nr _ he) hri
   have hfi : (p m + 2 * e) / H = p m / H := hZ.nb hH hq.self (by omega) (by omega)
   have iz : (m + g) / H = m / H := hZ.nb hH hm.self (by omega) (by omega)
-  have hz := hm.go (Ball.near _ hg) iz
+  have hz := hm.go (Ball.nr _ hg) iz
   have k := h.2
   have Q1q : Q1 H p c (p m) := ⟨m, hc, hx, h.1.symm, rfl⟩
   -- `z` is a `q₁`

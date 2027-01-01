@@ -38,17 +38,17 @@ theorem step4 (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m : ℤ} (hm
   have he' : -e = 1 ∨ -e = -1 := by omega
   have he9 : -9 ≤ e ∧ e ≤ 9 := by omega
   have hq : Nb p V 11 (p m) := hm.go (stepP p m)
-  have hr : Nb p V 10 (p m + e) := hq.go (Ball.near _ he)
+  have hr : Nb p V 10 (p m + e) := hq.go (Ball.nr _ he)
   have hq' : Nb p V 9 (p (p m + e)) := hr.go (stepP p _)
-  have hr' : Nb p V 8 (p (p m + e) + e) := hq'.go (Ball.near _ he)
+  have hr' : Nb p V 8 (p (p m + e) + e) := hq'.go (Ball.nr _ he)
   have hf' : Nb p V 7 (p (p m + e) + 2 * e) := by
-    have := hr'.go (Ball.near _ he); rwa [add_assoc, ← two_mul] at this
+    have := hr'.go (Ball.nr _ he); rwa [add_assoc, ← two_mul] at this
   have bq : Ball p 1 m (p m) := .one (stepP p m)
-  have br : Ball p 2 m (p m + e) := bq.trans (.one (Ball.near _ he))
-  have bq' : Ball p 3 m (p (p m + e)) := br.trans (.one (stepP p _))
-  have br' : Ball p 4 m (p (p m + e) + e) := bq'.trans (.one (Ball.near _ he))
+  have br : Ball p 2 m (p m + e) := bq.tr (.one (Ball.nr _ he))
+  have bq' : Ball p 3 m (p (p m + e)) := br.tr (.one (stepP p _))
+  have br' : Ball p 4 m (p (p m + e) + e) := bq'.tr (.one (Ball.nr _ he))
   have bf' : Ball p 5 m (p (p m + e) + 2 * e) := by
-    have := br'.trans (.one (Ball.near _ he)); rwa [add_assoc, ← two_mul] at this
+    have := br'.tr (.one (Ball.nr _ he)); rwa [add_assoc, ← two_mul] at this
   set q := p m with hqd
   have ri : (q + e) / H = m / H := (hC.nb hH hq.self (by omega) (by omega)).trans h1
   set q' := p (q + e) with hqd'
@@ -174,7 +174,7 @@ theorem step4 (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m : ℤ} (hm
     rintro rfl
     rw [hw] at hlf
     rcases he with rfl | rfl <;> omega
-  have bw : Ball p 5 m w := br'.trans (.one (Or.inr (Or.inr (Or.inr hw))))
+  have bw : Ball p 5 m w := br'.tr (.one (Or.inr (Or.inr (Or.inr hw))))
   by_cases hwi : w / H = m / H
   · -- `w` near
     have a1 := (kp_near he hwi).1 (hwk φ₀ hφ₀)

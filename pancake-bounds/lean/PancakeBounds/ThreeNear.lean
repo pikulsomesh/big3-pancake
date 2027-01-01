@@ -90,7 +90,7 @@ theorem v2 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) {m : ℤ} (hm : Nz
     (∃ e', (e' = 1 ∨ e' = -1) ∧ Kn H m (p (p m + e)) e') ∨ (p m ≠ m - 2 * e ∧ (p (p m + e) = m - 1 ∨ p (p m + e) = m + 1)) := by
   have hq := hm.go (stepP p m) h.1
   have hri := hZ.nb hH hq.self (d := e) (by omega) (by omega)
-  have hr := hq.go (Ball.near _ he) hri
+  have hr := hq.go (Ball.nr _ he) hri
   by_contra hcon
   rw [not_or] at hcon
   refine hcon.1 (hZ.near hr.self (hri.trans h.1) (stepP p _) fun φ hφ => ?_)
@@ -108,10 +108,10 @@ theorem v3 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) {m : ℤ} (hm : Nz
     p (p (p m + e) + e') / H = m / H ∧ ((p (p (p m + e) + e') - c) % 3 = 0 → p m ≠ m - 2 * e ∧ p (p (p m + e) + e') = p m + 2 * e) := by
   have hq := hm.go (stepP p m) h.1
   have hri := hZ.nb hH hq.self (d := e) (by omega) (by omega)
-  have hr := hq.go (Ball.near _ he) hri
+  have hr := hq.go (Ball.nr _ he) hri
   have hq2 := hr.go (stepP p _) (h'.1.trans (hri.trans h.1).symm)
   have hr2i := hZ.nb hH hq2.self (d := e') (by omega) (by omega)
-  have hr2 := hq2.go (Ball.near _ he') hr2i
+  have hr2 := hq2.go (Ball.nr _ he') hr2i
   have c0 := hZ.clean m hm.self
   have hqq : p (p m + e) ≠ p m := fun h1 => by
     have := p.injective h1; obtain ⟨-, a1, a2⟩ := h; rcases he with rfl | rfl <;> omega
@@ -183,10 +183,10 @@ theorem w3 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
   by_contra h3
   have hq := hm.go (stepP p m) h.1
   have hri := hZ.nb hH hq.self (d := e) (by omega) (by omega)
-  have hr := hq.go (Ball.near _ he) hri
+  have hr := hq.go (Ball.nr _ he) hri
   have hq2 := hr.go (stepP p _) (h'.1.trans (hri.trans h.1).symm)
   have hr2i := hZ.nb hH hq2.self (d := e') (by omega) (by omega)
-  have hr2 := hq2.go (Ball.near _ he') hr2i
+  have hr2 := hq2.go (Ball.nr _ he') hr2i
   have hT := hr2.go (stepP p _) (h1.trans (hr2i.trans h'.1).symm)
   obtain ⟨-, b1, b2⟩ := h
   obtain ⟨-, b3, b4⟩ := h'
@@ -216,7 +216,7 @@ theorem w3' (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V 
 theorem w4 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c) {l : ℤ} (hl : Nz H p V 7 l) {e : ℤ} (he : e = 1 ∨ e = -1)
     (h1 : (l - c - e) % 3 = 0) (h2 : Q1 H p c l) (h3 : Q1 H p c (l + e)) : False := by
   have hi := hZ.nb hH hl.self (d := e) (by omega) (by omega)
-  have hl' := hl.go (Ball.near _ he) hi
+  have hl' := hl.go (Ball.nr _ he) hi
   have main : ∀ l, Nz H p V 6 l → Nz H p V 6 (l + 1) → (l + 1) / H = l / H → (l - c - 1) % 3 = 0 → Q1 H p c l → Q1 H p c (l + 1) → False := by
     rintro l hl hl' hi h1 ⟨m, a1, a2, a3, a4⟩ ⟨m', b1, b2, b3, b4⟩
     have hm := hl.go (stepB a4) a3

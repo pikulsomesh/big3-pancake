@@ -1,6 +1,6 @@
 # The small lists in Lean
 
-01 Jan 2027. This is one part of an attempt to get below 4n/3 flips for **every** stack. **It does not prove such a bound.** Other parts are not in Lean yet: the plan theorem with rows that are chosen late, and the count of the places.
+01 Jan 2027. This is one part of the proof of `below_four_thirds`, see [`BELOW.md`](BELOW.md). By itself it gives no bound.
 
 ## What is proved
 A *shape* is a small set of blocks (2 to 13 letters in all), together with the letters that lie directly above the inner letters of the blocks (`Shape` in `lean/PancakeBounds/ShapeList.lean`). `Shape.Good S` says: take any state of the sort in which `S` lies, and in which none of the listed stuck patterns of `S` holds. Then there are rows of flips that make all blocks of `S`, one row after another.

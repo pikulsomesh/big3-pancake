@@ -145,7 +145,7 @@ theorem units_count (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (s : ℤ)
       rw [g2 m hm hx e he h]
       have hq := hm2.go (stepP p m) h.1
       have hri := hZ.nb hH hq.self (d := e) (by omega) (by omega)
-      have hr := hq.go (Ball.near _ he) hri
+      have hr := hq.go (Ball.nr _ he) hri
       have h3 : p (p m + e) / H = m / H ∧ (p (p m + e) - m) % 3 ≠ 0 := by
         rcases v2 hZ hH (hm2.le (by omega)) hm1 hx he h with ⟨e', he', h4, -, h5⟩ | ⟨-, h4 | h4⟩
         · exact ⟨h4, by rcases he' with rfl | rfl <;> omega⟩
