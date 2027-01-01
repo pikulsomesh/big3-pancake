@@ -1,6 +1,6 @@
 # Exploding one point: degree 12 is enough
 
-**Status.** Both statements in section 1 are proved in Lean with nothing assumed ([lean/ExplodeSharp](lean/ExplodeSharp)). A second AI session compared the statements with this page, re-derived sections 2 to 4 and found no gap. The same holds for section 5, which lowers the bounds from 52 and 26 to 28 and 14 and is in Lean too. And for section 6, which lowers them to 24 and 12. And for section 7, which lowers them to 16 and 8. Section 8 lowers them to 12 and 6 and is in Lean; it has not had a second check yet. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
+**Status.** Both statements in section 1 are proved in Lean with nothing assumed ([lean/ExplodeSharp](lean/ExplodeSharp)). A second AI session compared the statements with this page, re-derived sections 2 to 4 and found no gap. The same holds for section 5, which lowers the bounds from 52 and 26 to 28 and 14 and is in Lean too. And for section 6, which lowers them to 24 and 12. And for section 7, which lowers them to 16 and 8. And for section 8, which lowers them to 12 and 6. No human has reviewed them. We have not searched the literature, so do not call them new. The case (ab)³ = 1 remains open in general.
 
 This file improves the constants of [EXPLODE.md](EXPLODE.md) when K has odd order. The 2-factor and its cycles are the same. Only the count that gives the tree is new.
 

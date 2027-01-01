@@ -67,7 +67,7 @@ With an odd number of common points met in the same order on both faces, two cyc
 
 ## 4. What is left in Family 3
 
-Let both overlaps ⟨b, c⟩ ∩ a⟨b, c⟩a and ⟨a, c⟩ ∩ b⟨a, c⟩b be trivial. Open, apart from orders settled in other files (small ones such as 3, 4 and 6, and |bc| ≥ 3.7 · 10¹¹ by Theorem 13 of [CHAINS.md](CHAINS.md)), are
+Let both overlaps ⟨b, c⟩ ∩ a⟨b, c⟩a and ⟨a, c⟩ ∩ b⟨a, c⟩b be trivial. Open, apart from orders settled in other files (3 and every even order, and |bc| ≥ 3.7 · 10¹¹ by Theorem 13 of [CHAINS.md](CHAINS.md)), are
 
 - |ac| and |bc| both odd, and within a factor of about 2 of each other,
 - groups where the points above are not different and Theorem 3 does not apply. Here too both orders are odd, because [EXPLODE_SHARP.md](EXPLODE_SHARP.md) settles every even order.
