@@ -1,0 +1,914 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,booktabs,tikz,xcolor,listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,framesep=6pt,
+  xleftmargin=8pt,xrightmargin=8pt,showstringspaces=false,upquote=true,
+  literate={ℕ}{{$\mathbb N$}}1 {ℚ}{{$\mathbb Q$}}1 {ℝ}{{$\mathbb R$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+   {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1 {¬}{{$\neg$}}1 {≠}{{$\neq$}}1 {≤}{{$\le$}}1 {→}{{$\to$}}1 {∈}{{$\in$}}1 {∉}{{$\notin$}}1
+   {∑}{{$\sum$}}1 {⨆}{{$\bigsqcup$}}1 {·}{{$\cdot$}}1 {α}{{$\alpha$}}1 {ι}{{$\iota$}}1 {ε}{{$\varepsilon$}}1 {θ}{{$\theta$}}1
+   {δ}{{$\delta$}}1 {₀}{{$_0$}}1 {𝓝}{{$\mathcal N$}}1 {∅}{{$\emptyset$}}1 {×}{{$\times$}}1 {↔}{{$\leftrightarrow$}}1}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pancake sorting with fewer than 4n/3 flips},pdfauthor={Somesh Mohapatra}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ab}{A^{\mathrm b}}
+\newcommand{\file}[1]{\href{https://github.com/pikulsomesh/big3-pancake/blob/\commit/pancake-bounds/#1}{\texttt{#1}}}
+\newcommand{\lean}[2]{\href{https://github.com/pikulsomesh/big3-pancake/blob/\commit/pancake-bounds/lean/PancakeBounds/#1.lean}{\texttt{#2}}}
+\newcommand{\commit}{1a0affd70faf8900f3aeb7afa2d7515069800cac}
+
+\title[Pancake sorting with fewer than $4n/3$ flips]{Pancake sorting with fewer than $4n/3$ flips}
+\author{Somesh Mohapatra}
+\date{1 January 2027}
+\subjclass[2020]{68R05, 05A05, 68P10}
+\keywords{pancake problem, prefix reversal, worst case, upper bound, average case, breakpoint graph, Lean}
+
+\begin{document}
+
+\begin{abstract}
+To flip a stack of pancakes, slide a spatula under one of them and turn over everything that lies on it. How many flips are needed to sort a stack of $n$ pancakes of different sizes? We prove that $(\frac43-\delta)n+C$ flips are enough for every stack, where $\delta>0$ and $C$ are constants. The best bound that we found in the literature is $(\frac43+o(1))n$, by Qin, Sun and Wang (2026), and our proof builds on theirs. Our $\delta$ is extremely small. So the theorem does not help to sort a real stack, but it shows that $\frac43$ is not the true growth rate.
+
+We also prove a bound that depends on the given stack. A stack can need clearly more than $n$ flips only if many of its pancakes lie near short cycles of a certain graph. This gives a second proof, after Li (2026), that $n+o(n)$ flips are enough on average. Further results are about piles of different stacks and about many copies of one stack. If the copied stack has at most seven pancakes and there are $N$ pancakes in all, then $\frac54N+27$ flips are enough, which is less than $\frac43N$ as soon as $N\ge325$. This covers only these repeated stacks. For all stacks we cannot name such a size, because we did not compute $\delta$ and $C$. All theorems have been checked in the proof assistant Lean.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A stack of $n$ pancakes of different sizes has to be sorted, with the smallest pancake on top and the largest at the bottom. The only move is a \emph{flip}: slide a spatula under one of the pancakes and turn over everything that lies on it. For example, two flips sort the stack $2\,3\,1$, written from top to bottom:
+\[
+2\,3\,1\ \to\ 3\,2\,1\ \to\ 1\,2\,3 .
+\]
+How many flips are needed for $n$ pancakes? Goodman asked this in 1975 under the name Harry Dweighter \cite{Dw75}.
+
+For a stack $s$ let $d(s)$ be the least number of flips that sort it. We write $P(n)$ for the largest value of $d(s)$ over all $n!$ stacks $s$ of $n$ pancakes. It is easy to see that $P(n)\le2n$: bring the largest pancake to the top and then to the bottom, and go on with the other ones. Much better bounds are known. The best upper bound that we found in the literature is $P(n)\le(\frac43+o(1))n$, by Qin, Sun and Wang \cite{QSW26}. Our main result is that the constant $\frac43$ can be improved.
+
+\begin{theorem}\label{thm:below}
+There are constants $\delta>0$ and $C$ such that $P(n)\le(\frac43-\delta)n+C$ for all $n$.
+\end{theorem}
+
+The number $\delta$ that comes out of our proof is extremely small, and we did not compute it. So the theorem does not help to sort a real stack. What it shows is that $\frac43$ is not the true growth rate of $P(n)$. Table~\ref{tab:bounds} shows how the bounds have developed.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llll}
+\toprule
+year & lower bound & upper bound & \\
+\midrule
+1979 & $\frac{17}{16}n$ & $\frac53n$ & Gates and Papadimitriou \cite{GP79}\\
+1997 & $\frac{15}{14}n$ & & Heydari and Sudborough \cite{HS97}\\
+2009 & & $\frac{18}{11}n$ & Chitturi et al.\ \cite{Ch09}\\
+2026 & $\frac{13}{12}n$ & & Shapko \cite{Sh26}, Kondakov \cite{Ko26}\\
+2026 & & $\frac85n$ & Amano \cite{Am26}\\
+2026 & & $\frac43n$ & Qin, Sun and Wang \cite{QSW26}\\
+ & & $(\frac43-\delta)n$ & Theorem~\ref{thm:below}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Bounds for $P(n)$. Smaller terms are left out.}
+\label{tab:bounds}
+\end{table}
+
+\subsection*{The idea of the proof}
+Qin, Sun and Wang divide the pancakes by size into triples. Each triple consists of a single pancake and a pair. The pairs are put together on the way, and each single pancake stays for a while on the pancake on which it lies at the start. This costs four flips for three pancakes. We look for places where a pair can be replaced by a block of three pancakes. Three such places together save one flip.
+
+A place can be bad, because other pancakes are in the way. So we have to show that in every stack a fixed share of all places is good. For this we count. If nearly all places were bad, then the surroundings of nearly all places would be known so well that only a few cases are left, and in these cases the places turn out to be good after all. What can happen at a single place is a finite problem. Computer programs found the lists of bad cases, and Lean has checked that these lists are complete. Section~\ref{sec:below} explains the proof. The complete proof is in Lean.
+
+\subsection*{Other results}
+The other sections are about stacks that need fewer flips than the bound in Theorem~\ref{thm:below}, and about the growth of $P(n)$.
+\begin{itemize}
+\item \emph{Stacks with few short cycles} (Section~\ref{sec:sparse}). Join two pancakes by a line if they are neighbours in the given stack, and also if they are neighbours in the sorted stack. Then about $n$ flips are enough, plus a constant number for every pancake near a short cycle of lines.
+\item \emph{The average} (Section~\ref{sec:average}). A random stack has few short cycles. So $n+o(n)$ flips are enough on average. Li \cite{Li26} proved this before us, in a sharper form.
+\item \emph{Repeated stacks} (Section~\ref{sec:copies}). Put $k$ copies of a stack on top of each other. The number of flips per copy has a limit as $k$ grows. If the copied stack has at most seven pancakes and there are $N$ pancakes in all, then $\frac54N+27$ flips are enough, which is less than $\frac43N$ as soon as $N\ge325$. This covers only these repeated stacks. For all stacks we cannot name such a size, because we did not compute $\delta$ and $C$ in Theorem~\ref{thm:below}.
+\item \emph{Piles of different stacks} (Section~\ref{sec:piles}). Call the flips beyond an obvious lower bound wasted. A pile of stacks wastes at least a third of what its parts waste on their own, up to small terms.
+\end{itemize}
+
+\subsection*{What we do not prove}
+We have no value for $\delta$ in Theorem~\ref{thm:below}, and we do not know whether $P(n)/n$ converges. Our terms $o(n)$ are not explicit. Except in Theorem~\ref{thm:short} we did not compute the constants. They are very large, so the results say nothing about small stacks.
+
+\subsection*{Earlier work}
+The upper bound of Gates and Papadimitriou in Table~\ref{tab:bounds} was also found by Gy\H{o}ri and Tur\'an \cite{GT78}. Shapko and Kondakov found the bound $\frac{13}{12}n$ independently of each other. All results of 2026 in the table appeared in December. To find the least number of flips for a given stack is NP-hard, as Bulteau, Fertin and Rusu showed \cite{BFR15}.
+
+Our proofs owe most to Qin, Sun and Wang. We use two of their lemmas, their plan for the worst case, and much of their language. In Section~\ref{sec:sparse} we follow the cycles of the breakpoint graph, which goes back to Bafna and Pevzner \cite{BP96}. Labarre and Cibulka \cite{LC11} used this graph for \emph{burnt} pancakes, which have one burnt side that must be down at the end. They showed that many cycles, apart from those of length one, force many flips. Our Theorem~\ref{thm:sparse} goes in the other direction: without short cycles, about $n$ flips are enough.
+
+Li's preprint \cite{Li26} is from 28 December 2026. It is mainly about burnt pancakes. It shows that they need $\frac32n+O(n/\log n)$ flips in the worst case and $n+(1+o(1))\,n/\log_2n$ flips on average, and that the upper estimate of the average also holds for ordinary pancakes. We found this preprint when our own proofs were finished. So the theorem on the average is Li's, and Section~\ref{sec:average} gives a different proof of a weaker form of it. Before that, the best bounds on the average that we know were those of Cibulka \cite{Ci11}.
+
+We searched the literature and found no earlier proof of Theorem~\ref{thm:below}. The same is true for the other theorems, except for the parts that we attribute to others. Our search was not exhaustive, so we may have missed something. The author's earlier paper \cite{Mo26} is about a different question: it gives a rule that runs through all $n!$ stacks with only three different flips. It also reports on Lean proofs of the known bounds for $P(n)$ that we use here.
+
+\subsection*{How the results were checked}
+All theorems of this paper are proved in Lean. Section~\ref{sec:lean} says where the proofs are and what has been checked, and the appendix shows the formal statements. The paper has not been refereed.
+
+\section{Stacks, sides and links}\label{sec:words}
+
+For the proofs it helps to know which side of each pancake is up. So we mostly work with burnt stacks. The words \emph{cut}, \emph{contact}, \emph{row} and \emph{piece} below are taken from Qin, Sun and Wang \cite{QSW26}.
+
+Every pancake has two \emph{sides}. A burnt stack is an order of the pancakes together with the information which side of each pancake is up. Where one pancake lies on another, two sides touch: the lower side of the upper pancake and the upper side of the lower one. We call this pair of sides a \emph{link} of the stack. A stack of $n$ pancakes has $n-1$ links. They do not change if the whole stack is turned over.
+
+Let $\{x,y\}$ be a link, with $x$ above $y$. The flip at this link turns over everything that lies above the place where $x$ and $y$ touch; see Figure~\ref{fig:flip}. It does three things.
+\begin{itemize}
+\item It \emph{cuts} the link $\{x,y\}$.
+\item It brings the side $x$ to the top of the stack.
+\item It puts the side $z$ that was on top before onto $y$. The new link $\{z,y\}$ is called a \emph{contact}.
+\end{itemize}
+All other links stay. The only other flip is the one of the whole stack, which changes no link.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% \cake{x}{y}{half width}{offset of the burnt line}
+\newcommand{\cake}[4]{\filldraw[fill=black!5,draw=black!70,rounded corners=3pt] (#1-#3,#2) rectangle (#1+#3,#2+0.36);
+  \draw[line width=2.2pt,black!60,line cap=round] (#1-#3+0.13,#2+#4) -- (#1+#3-0.13,#2+#4);}
+\newcommand{\low}{0.065}\newcommand{\high}{0.295}
+% left: 3 1 4 | 2 5
+\cake{0}{2.0}{0.92}{\low}\cake{0}{1.6}{0.46}{\high}\cake{0}{1.2}{1.15}{\low}
+\cake{0}{0.6}{0.69}{\low}\cake{0}{0.2}{1.38}{\high}
+\draw[-,thick] (-1.9,1.08) -- (1.55,1.08); \draw[line width=2.4pt] (-2.6,1.08) -- (-1.9,1.08);
+\node[right] at (0.98,2.30) {$z$}; \node[right] at (1.2,1.30) {$x$}; \node[right] at (0.74,0.87) {$y$};
+\draw[->,thick] (2.5,1.2) -- (3.7,1.2);
+% right: 4 1 3 | 2 5
+\begin{scope}[shift={(6,0)}]
+\cake{0}{1.8}{1.15}{\high}\cake{0}{1.4}{0.46}{\low}\cake{0}{1.0}{0.92}{\high}
+\cake{0}{0.6}{0.69}{\low}\cake{0}{0.2}{1.38}{\high}
+\node[right] at (1.2,2.10) {$x$}; \node[right] at (0.98,1.10) {$z$}; \node[right] at (0.74,0.82) {$y$};
+\end{scope}
+\end{tikzpicture}
+\caption{A flip cuts the link $\{x,y\}$, makes the contact $\{z,y\}$ and brings $x$ to the top. The thick lines are the burnt sides.}
+\label{fig:flip}
+\end{figure}
+
+For two burnt stacks $S$ and $T$ of the same pancakes, let $d(S,T)$ be the least number of flips that lead from $S$ to $T$. A flip can be undone by another flip, so $d(S,T)=d(T,S)$.
+
+Let $G$ be a set of links of a stack, and imagine that these links are glued. Then the stack consists of \emph{pieces}, which are the largest parts held together by links in $G$. If there are $j$ pieces, then $G$ has $n-j$ links.
+
+\begin{lemma}\label{lem:pieces}
+Let $G$ be a set of links with $j$ pieces. If all links in $G$ are links of $S$ and also links of $T$, then $d(S,T)\le3j$.
+\end{lemma}
+
+\begin{proof}
+We build $T$ from the bottom to the top. Suppose that some pieces already lie at the bottom as they should. Take the piece that comes next in $T$. One flip brings it to the top. If it is the wrong way round, a second flip turns it over. A last flip of everything above the finished part puts it in its place. So three flips are enough for each piece.
+\end{proof}
+
+Bounds for burnt stacks also hold for ordinary ones: give the pancakes of an ordinary stack any sides, sort the burnt stack, and forget the sides.
+
+\section{Rows}\label{sec:rows}
+
+Suppose that we want to reach the stack $T$, and that a flip has just brought the side $x$ to the top. In $T$ the side $x$ touches some side $y$. The next flip can make this link. It has to be the flip just above $y$, and then $x$ lands on $y$. Now another side is on top, and we can go on in the same way. So flips that make links of $T$ come in rows.
+
+A \emph{row} is a list of pairs of sides $(y_1,x_1),\dots,(y_k,x_k)$ such that $\{x_1,y_1\},\dots,\{x_k,y_k\}$ are different links. These links are the \emph{cuts} of the row. To \emph{run} the row means to make a flip at each of them, in this order, so that the $i$-th flip brings $x_i$ to the top and leaves $y_i$ where it is. Then the second flip puts $x_1$ on $y_2$, the third one puts $x_2$ on $y_3$, and so on. So the row makes the contacts
+\[
+\{x_1,y_2\},\quad\{x_2,y_3\},\quad\dots,\quad\{x_{k-1},y_k\}.
+\]
+Its first flip makes one more contact, which we ignore. Figure~\ref{fig:row} shows a row with three cuts.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% \blk{x}{y}{height}{fill}{label}{arrow: 1 up, -1 down}
+\newcommand{\blk}[6]{\filldraw[fill=#4,draw=black!75] (#1,#2) rectangle (#1+1.0,#2+#3);
+  \node at (#1+0.40,#2+#3/2) {\small$#5$};
+  \ifnum#6>0 \draw[->,black!75] (#1+0.80,#2+0.09) -- (#1+0.80,#2+#3-0.09);\else \draw[<-,black!75] (#1+0.80,#2+0.09) -- (#1+0.80,#2+#3-0.09);\fi}
+\colorlet{ca}{black!4}\colorlet{cb}{black!17}\colorlet{cc}{black!32}
+% heights: A 0.5, B 0.5
+% start: A1 B1 A2 B2 A3 B3
+\begin{scope}
+\blk{0}{2.5}{0.5}{ca}{A_1}{1}\blk{0}{2.0}{0.5}{ca}{B_1}{1}\blk{0}{1.5}{0.5}{cb}{A_2}{1}\blk{0}{1.0}{0.5}{cb}{B_2}{1}\blk{0}{0.5}{0.5}{cc}{A_3}{1}\blk{0}{0}{0.5}{cc}{B_3}{1}
+\draw[line width=1.6pt] (-0.3,2.5) -- (1.3,2.5); \node[left] at (-0.3,2.5) {\footnotesize cut 1};
+\node at (0.5,-0.45) {\small start};
+\end{scope}
+\draw[->,thick] (1.6,0.75) -- (2.4,0.75);
+% after 1: -A1 B1 A2 | B2 A3 B3
+\begin{scope}[shift={(3.4,0)}]
+\blk{0}{2.5}{0.5}{ca}{A_1}{-1}\blk{0}{2.0}{0.5}{ca}{B_1}{1}\blk{0}{1.5}{0.5}{cb}{A_2}{1}\blk{0}{1.0}{0.5}{cb}{B_2}{1}\blk{0}{0.5}{0.5}{cc}{A_3}{1}\blk{0}{0}{0.5}{cc}{B_3}{1}
+\draw[line width=1.6pt] (-0.3,1.5) -- (1.3,1.5); \node[left] at (-0.3,1.5) {\footnotesize cut 2};
+\node at (0.5,-0.45) {\small after flip 1};
+\end{scope}
+\draw[->,thick] (5.0,2.0) -- (5.8,2.0);
+% after 2: -A2 -B1 A1 B2 A3 | B3
+\begin{scope}[shift={(6.8,0)}]
+\blk{0}{2.5}{0.5}{cb}{A_2}{-1}\blk{0}{2.0}{0.5}{ca}{B_1}{-1}\blk{0}{1.5}{0.5}{ca}{A_1}{1}\blk{0}{1.0}{0.5}{cb}{B_2}{1}\blk{0}{0.5}{0.5}{cc}{A_3}{1}\blk{0}{0}{0.5}{cc}{B_3}{1}
+\draw[line width=1.6pt] (-0.3,0.5) -- (1.3,0.5); \node[left] at (-0.3,0.5) {\footnotesize cut 3};
+\node[right] at (1.0,1.5) {\footnotesize$\{x_1,y_2\}$}; \fill (1.0,1.5) circle (2pt);
+\node at (0.5,-0.45) {\small after flip 2};
+\end{scope}
+\draw[->,thick] (8.6,0.75) -- (9.4,0.75);
+% after 3: -A3 -B2 -A1 B1 A2 B3
+\begin{scope}[shift={(10.3,0)}]
+\blk{0}{2.5}{0.5}{cc}{A_3}{-1}\blk{0}{2.0}{0.5}{cb}{B_2}{-1}\blk{0}{1.5}{0.5}{ca}{A_1}{-1}\blk{0}{1.0}{0.5}{ca}{B_1}{1}\blk{0}{0.5}{0.5}{cb}{A_2}{1}\blk{0}{0}{0.5}{cc}{B_3}{1}
+\node[right] at (1.0,2.0) {\footnotesize$\{x_1,y_2\}$}; \fill (1.0,2.0) circle (2pt);
+\node[right] at (1.0,0.5) {\footnotesize$\{x_2,y_3\}$}; \fill (1.0,0.5) circle (2pt);
+\node at (0.5,-0.45) {\small after flip 3};
+\end{scope}
+\end{tikzpicture}
+\caption{A row with three cuts, which lie on three pieces. The $i$-th cut divides its piece into $A_i$ and $B_i$. The side $x_i$ is the lower side of $A_i$, and $y_i$ is the upper side of $B_i$. An arrow points up if the part lies as at the start. Three flips make the contacts $\{x_1,y_2\}$ and $\{x_2,y_3\}$.}
+\label{fig:row}
+\end{figure}
+
+A row cannot be run from every stack, because $x_i$ has to lie above $y_i$ when the $i$-th flip comes. Let $G$ be a set of links of some stack, and let the cuts of a row be in $G$. We say that the row \emph{works} for $G$ if it can be run from at least one stack that has all the links in $G$. After the row has been run, the links that we keep track of are those of $G$ without the cuts, together with the contacts of the row.
+
+\begin{lemma}\label{lem:works}
+If the cuts of a row lie on different pieces of $G$, then the row works for $G$.
+\end{lemma}
+
+\begin{proof}
+Let the $i$-th cut lie on the piece $X_i$. Take the stack with $X_1$ on top, then $X_2$, and so on up to $X_k$, and then all other pieces. Turn each $X_i$ so that $x_i$ lies above $y_i$. The $i$-th flip moves only what lies above $y_i$. So the pieces $X_{i+1},\dots,X_k$ have not moved when their turns come.
+\end{proof}
+
+A row with $k$ cuts takes $k$ flips and makes $k-1$ contacts, so it wastes only one flip. But every row needs its pieces in a certain order, and it would cost far too much to prepare this order for each row. The next result says that this is not necessary. It is the main tool of this paper.
+
+\begin{proposition}[Batching; Qin, Sun and Wang {\cite[Proposition 9]{QSW26}}]\label{prop:batching}
+For all $M$, $B$ and $\eps>0$ there is an $n_0$ with the following property. Let $G$ be a set of links of a burnt stack of $n\ge n_0$ pancakes. Take at most $M$ classes of rows, where each row has at most $B$ cuts and the cuts of all rows are different links in $G$. Run the classes one after another. Suppose that at the beginning of each class, with the links that we have then,
+\begin{enumerate}
+\item[(i)] every row of the class works, and
+\item[(ii)] no piece contains cuts of two different rows of the class.
+\end{enumerate}
+Let $k$ be the number of all cuts, and let $G'$ be the set of links at the end. Then there are stacks $U$ and $U'$ such that $U$ has all links in $G$, $U'$ has all links in $G'$, and $d(U,U')\le k+\eps n$.
+\end{proposition}
+
+So one good order of the pieces at the start serves all rows, up to $\eps n$ extra flips. The idea of the proof in \cite{QSW26} is to follow all orders of the pieces at the same time. In a large set of orders, most have many rows of the same kind that lie so well that they can be run one after another, after a few preparing flips. Only a bounded number of orders can lead to the same new order. So the set of orders stays large, and one can go on until almost all rows are done. The paper \cite{QSW26} is a recent preprint, and so we also proved this proposition in Lean \cite{Repo}.
+
+\section{Fewer than \texorpdfstring{$\frac43n$}{4n/3} flips for every large stack}\label{sec:below}
+
+In this section we explain the proof of Theorem~\ref{thm:below}. The complete proof is in Lean. Table~\ref{tab:steps} at the end of the section says where each step is, and the files \file{BELOW-COUNT.md} and \file{BELOW-PLAN.md} in the repository give the proof in words.
+
+\subsection*{Singles and blocks}
+Number the pancakes $1,2,\dots,n$ from small to large. Let $S$ be the given stack and $T$ the sorted one. Divide the numbers into \emph{singles} and \emph{blocks}, where a block consists of two or more consecutive numbers. Such a division gives two plans.
+\begin{itemize}
+\item The first plan starts from $S$. It cuts all links of $S$ except the one below each single, and on the way it makes the links of $T$ inside the blocks.
+\item The second plan starts from $T$. It cuts all links of $T$ except those inside the blocks, and on the way it puts every single back onto the pancake that lies directly below it in $S$.
+\end{itemize}
+Now both sides have the same links. The joining lemma of Qin, Sun and Wang \cite[Lemma 3]{QSW26} says that two such plans can be joined with only $o(n)$ extra flips. Every flip of a plan cuts one link. With $s$ singles and $b$ blocks, the first plan cuts about $n-s$ links and the second one about $s+b$ links. Together this is about
+\[
+(n-s)+(s+b)=n+b
+\]
+flips, so we want few blocks.
+
+Qin, Sun and Wang take a single, a block of two, a single, a block of two, and so on. There are about $\frac n3$ blocks, and this gives about $\frac43n$ flips.
+
+Not every division can be used. To say which ones we allow, we put the blocks into \emph{groups} of bounded size. To \emph{carry out} a group means to cut the links of $S$ below all pancakes in its blocks and to join the pancakes of each block in the right order, with rows as in Section~\ref{sec:rows}. We call a pancake of a block \emph{inner} if it is not the first or the last one of its block. For an inner pancake it does not matter which side is up.
+
+\begin{proposition}[Plans]\label{prop:plan}
+For every $B$ there is a constant $C$ such that the following holds for every $\eps>0$ and every large enough $n$. Let $S$ be a stack of $n$ pancakes. Divide the pancakes into singles and $b$ blocks, and put the blocks into groups with at most $B$ pancakes each. Suppose that
+\begin{enumerate}
+\item[(i)] the bottom pancake of $S$ is a single, and directly above each inner pancake of a block there is, in $S$, a pancake that belongs to a block of the same group;
+\item[(ii)] no block $e,\dots,g$ lies between two singles $e-1$ and $g+1$ such that, in $S$, $e-1$ lies directly on $g$ and $g+1$ lies directly on $e$;
+\item[(iii)] for every group, and whichever other groups have been carried out before, there are rows that carry out this group.
+\end{enumerate}
+Let $D$ be the number of pairs of singles $a$, $a+1$. Then at most $n+b+C(D+1)+\eps n$ flips sort $S$.
+\end{proposition}
+
+Here is what the conditions mean. An inner pancake has both its sides taken by its block. So the second plan could not put a single back onto it, and (i) excludes this. The first part of (i) is no restriction, because we can add a largest pancake at the bottom. In (ii) both singles beside a block have to go to the far end of this block. This would cost one more flip. If it happens, we add both singles to the block, as Qin, Sun and Wang do, and the number of blocks stays the same.
+
+The main difference to the joining lemma of \cite{QSW26} is (iii). There all rows are fixed in advance. Here the rows of a group may depend on the pieces that are there when its turn comes. We need this freedom, because for some of the groups below no fixed rows work in every situation. And we can afford it, because neither the second plan nor the number of flips depends on the choice.
+
+The idea of the proof is as follows. We divide the time of the first plan into many windows and give every group a random window. Two groups that could touch a common piece are then almost always in different windows, and we leave out the few exceptions. So when a window begins, the pieces that matter for its groups are known, and we can choose the rows of this window. After that the two plans are joined as in \cite{QSW26}.
+
+\subsection*{Three blocks of three save one flip}
+In the division of Qin, Sun and Wang the singles are the numbers in one class modulo $3$. If we use a block of three in place of a block of two, then the singles behind it lie in a different class. After three blocks of three, whose middle pancakes are in three different classes, the singles are back in the old class, and there is one block less; see Figure~\ref{fig:three}. So it is enough to find a fixed share of places where this can be done.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.52cm,y=1cm]
+\newcommand{\sng}[2]{\draw (#1,#2) circle (0.19cm); \node at (#1,#2) {\scriptsize #1};}
+\newcommand{\blc}[4]{\filldraw[fill=#4,draw=black!70,rounded corners=3pt] (#1-0.42,#3-0.22) rectangle (#2+0.42,#3+0.22);
+  \foreach \i in {#1,...,#2} {\node at (\i,#3) {\scriptsize \i};}}
+\foreach \a in {1,4,7,10,13,16,19,22,25,28} {\sng{\a}{1}}
+\foreach \a/\b in {2/3,5/6,8/9,11/12,14/15,17/18,20/21,23/24,26/27} {\blc{\a}{\b}{1}{black!5}}
+\foreach \a in {1,4,7,11,14,18,21,25,28} {\sng{\a}{0}}
+\foreach \a/\b in {2/3,5/6,12/13,19/20,26/27} {\blc{\a}{\b}{0}{black!5}}
+\foreach \a/\b in {8/10,15/17,22/24} {\blc{\a}{\b}{0}{black!25}}
+\end{tikzpicture}
+\caption{Above: singles (circles) and nine blocks of two. Below: each of the three blocks of three (dark) moves the singles to another class. From $25$ on everything is as before, but there are only eight blocks.}
+\label{fig:three}
+\end{figure}
+
+\subsection*{When a block of three is possible}
+Let $m$ be the middle pancake of a block of three, and let $q$ be the pancake directly above $m$ in $S$. If $q$ is not a single, the block can be made. If $q$ is a single, we can \emph{release} it, which means that we add it to the block of two beside it. The number of blocks stays the same, so this is free. But then the neighbour $q'$ of $q$ becomes an inner pancake, and now the pancake $r$ directly above $q'$ must not be a single. If it is one, we release it too.
+
+In this way we never have to release more than two singles. So whether we can use a block of three at $m$ is decided by a few pancakes that we reach from $m$ in a bounded number of steps. Some of them can lie next to each other. Then the rows for the new blocks can get in each other's way, and it depends on the pieces that are there at this moment which rows work. This leaves a finite problem with $27$ small configurations. For each of them we list the bad cases, in which no choice of rows works. For $20$ of the configurations there are none, and the longest list has ten entries. Computer programs found the lists, and Lean has checked that there are no other bad cases. In a few special cases the proof uses a block of five in place of the block of three.
+
+\subsection*{Why there are enough places}
+We can choose which class of numbers the singles are in, and we can choose it separately for every interval if we cut the numbers into long intervals. At each border of two intervals we lose only a bounded number of flips.
+
+First let $S$ be a stack in which only few pancakes lie next to a pancake of the next size. Suppose that blocks of three are impossible at nearly all places, and assume first that the pancakes $q$ and $r$ always lie close to $m$. Take all $m$ in one class modulo $3$. Then $q$ has to be a single, and $r$ has to be a single or one of the two pancakes next to $m$ in $T$. So $q$ and $r$ are not in the class of $m$. One can check that all these pancakes, two for every $m$, are different from each other. But there are only two classes left for them. So nearly every pancake of these two classes occurs exactly once. This tells us so much about the surroundings of $m$ that only a few cases are left, and in all of them the lists show that the block of three is possible after all.
+
+If $q$ lies in another interval, then it is a single for only one of the three choices that we have there. So each block of three is possible for at least two of the three choices. We need three blocks of three at the same time, and it could happen that every choice spoils one of them. A second and longer count shows that this cannot be the case at nearly all places.
+
+So a fixed share of all places is good. From them we choose a fixed share so that no two of the chosen places are close to each other. Then they can all be used at the same time, and each of them saves one block. If the intervals are long enough, this is more than what we lose at the borders. Hence there are numbers $\eta>0$ and $C'$, which do not depend on $S$, such that we find a division with
+\[
+b+C(D+1)\ \le\ \bigl(\tfrac13-\eta\bigr)n+C' .
+\]
+If $n$ is large enough, Proposition~\ref{prop:plan} with $\eps=\frac\eta2$ then gives at most $(\frac43-\frac\eta2)n+C'$ flips.
+
+\subsection*{Many neighbours}
+It remains to look at stacks in which more than a small fixed share of the pancakes lie next to a pancake of the next size. Here we glue each of these pairs together. A glued piece has to end up the right way round, and so it costs about two flips, while a single pancake costs about $\frac43$. But a glued piece stands for at least two pancakes, and so we save flips in this case too. This completes the proof of Theorem~\ref{thm:below}.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lll}
+\toprule
+step & name in Lean & file\\
+\midrule
+joining two plans when rows are chosen late & \lean{JoiningW}{joining\_windows} & \texttt{JoiningW.lean}\\
+Proposition~\ref{prop:plan} & \lean{AdaptBound}{plan\_theorem} & \texttt{AdaptBound.lean}\\
+the $27$ small configurations & \lean{ShapeLists}{pair\_good} to \lean{ShapeLists}{ddc\_good} & \texttt{ShapeLists.lean}\\
+when a block of three is possible & \lean{ThreeHold}{rules\_hold} & \texttt{ThreeHold.lean}\\
+enough good places & \lean{ThreeMany}{many\_places} & \texttt{ThreeMany.lean}\\
+places that are far from each other & \lean{ThreePick}{pick\_far} & \texttt{ThreePick.lean}\\
+the number of blocks & \lean{ThreeGlob}{dat\_count}, \lean{ThreeGlob}{dat\_two} & \texttt{ThreeGlob.lean}\\
+stacks with few neighbours & \lean{ThreeBelow}{of\_few} & \texttt{ThreeBelow.lean}\\
+stacks with many neighbours & \lean{ThreeStack}{of\_common} & \texttt{ThreeStack.lean}\\
+Theorem~\ref{thm:below} & \lean{BelowFourThirds}{below\_four\_thirds} & \texttt{BelowFourThirds.lean}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The steps of the proof of Theorem~\ref{thm:below} in Lean.}
+\label{tab:steps}
+\end{table}
+\section{Stacks with few short cycles}\label{sec:sparse}
+
+This section does not depend on Section~\ref{sec:below}. Its main tool is Proposition~\ref{prop:batching}.
+
+Let $S$ and $T$ be two burnt stacks of the same $n$ pancakes. Think of $S$ as the stack that we have and of $T$ as the one that we want. Join two pancakes by a line if they are neighbours in $S$, and also if they are neighbours in $T$. We walk along these lines. There are four kinds of steps: one place down in $S$, one place up in $S$, one place down in $T$, and one place up in $T$. A \emph{step back} is a step that undoes the step just before it in the same stack, for example a step up in $S$ right after a step down in $S$.
+
+Fix a number $R$, the \emph{range}. We call a pancake \emph{clear} if no closed walk without a step back, with at least one and at most $R$ steps, starts and ends at it. We do not compare the last step with the first one. For example, if two pancakes are neighbours in $S$ and also in $T$, then they are not clear as soon as $R\ge2$: go from one to the other in $S$ and come back in $T$. On the other hand, a pancake is clear if there is no cycle of lines at all within distance $R$, where two lines between the same two pancakes also count as a cycle.
+
+\begin{theorem}\label{thm:sparse}
+For every $\eps>0$ there are numbers $R$ and $C$ such that
+\[
+d(S,T)\le(1+\eps)n+Cu+C
+\]
+for all $n$ and all burnt stacks $S$, $T$ of the same $n$ pancakes, where $u$ is the number of pancakes that are not clear within range $R$.
+\end{theorem}
+
+The proof takes the rest of this section. We choose some numbers on the way. In the end they depend only on $\eps$.
+
+\subsection*{Step 1: partners and colours}
+We add one link to $S$, which joins the top side of $S$ to its bottom side, and we do the same for $T$. These two links are called \emph{closing} links, and the others are called \emph{real}. Now every side $e$ has exactly one partner $p(e)$ in $S$ and exactly one partner $q(e)$ in $T$. Take the $2n$ sides as points and draw all these links as lines. Every side is on one link of $S$ and on one link of $T$. So the lines form cycles, on which links of $S$ and of $T$ alternate. We call them \emph{alternating cycles}. They have even length. Hence we can colour the sides red and blue so that every link joins a red side and a blue one. There are $n$ red sides, and every link has exactly one red side.
+
+For a red side $e$ put $r(e)=q(p(e))$. This is the next red side on the alternating cycle.
+
+\subsection*{Step 2: rows that follow the alternating cycles}
+Cut the link $\{e,p(e)\}$ for some red side $e$ so that $p(e)$ comes to the top. In $T$ the side $p(e)$ touches $q(p(e))=r(e)$. So the next cut should be at the side $r(e)$, and it brings $p(r(e))$ to the top. Then comes $r(r(e))$, and so on.
+
+Call a red side $e$ \emph{good} if its pancake is clear and if the links $\{e,p(e)\}$ and $\{p(e),r(e)\}$ are real. At most $2u+2$ red sides are bad, namely at most two for each pancake that is not clear, and one for each of the two closing links.
+
+Let $K$ and $B$ be numbers that we choose later. Mark every red side with probability $1/K$, independently of the others. A row starts at every marked good side $y_1$. Its sides $y_i$ are $y_1$, $y_2=r(y_1)$, $y_3=r(y_2)$ and so on, and $x_i=p(y_i)$. It stops before the first side that is bad or marked again, and at the latest after $B$ cuts; see Figure~\ref{fig:cycle}. Its contacts are $\{p(y_i),r(y_i)\}$, and these are links of $T$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1cm]
+\foreach \i in {0,...,5}{\draw[thick] (2*\i,0) -- (2*\i+1,0);}
+\foreach \i in {0,...,4}{\draw[thick,dashed] (2*\i+1,0) -- (2*\i+2,0);}
+\draw[thick,dashed] (-0.8,0) -- (0,0); \draw[thick,dashed] (11,0) -- (11.8,0);
+\foreach \i in {0,...,5}{\fill (2*\i,0) circle (2.6pt); \filldraw[fill=white] (2*\i+1,0) circle (2.6pt);}
+\node[below] at (0,-0.1) {$y_1$}; \node[below] at (1,-0.1) {$x_1$}; \node[below] at (2,-0.1) {$y_2$}; \node[below] at (3,-0.1) {$x_2$};
+\node[below] at (4,-0.1) {$y_3$}; \node[below] at (5,-0.1) {$x_3$}; \node[below] at (6,-0.1) {$y_1$}; \node[below] at (7,-0.1) {$x_1$};
+\node[below] at (8,-0.1) {$y_2$}; \node[below] at (9,-0.1) {$x_2$};
+\foreach \x in {0,6}{\draw[thick] (\x,0.18) -- (\x,0.62); \fill (\x,0.62) -- (\x+0.34,0.50) -- (\x,0.38) -- cycle;}
+\node[above] at (0,0.62) {\footnotesize mark}; \node[above] at (6,0.62) {\footnotesize mark};
+\draw (-0.1,-0.75) -- (-0.1,-0.87) -- (5.1,-0.87) -- (5.1,-0.75); \node[below] at (2.5,-0.87) {\small first row};
+\draw (11.4,-0.87) -- (5.9,-0.87) -- (5.9,-0.75); \node[below] at (8.6,-0.87) {\small next row}; \node at (11.75,-0.87) {$\cdots$};
+\end{tikzpicture}
+\caption{A part of an alternating cycle. Black points are red sides, white points are blue sides. Solid lines are links of $S$ and get cut. Dashed lines are links of $T$ and are made, except where one row ends and the next one starts.}
+\label{fig:cycle}
+\end{figure}
+
+Every red side $e$ is used by at most one row, the one that starts at the first marked side among $e,r^{-1}(e),r^{-2}(e),\dots$. So the cuts of all rows are different links of $S$, and the contacts of all rows are different links of $T$. No contact is a cut, because the two pancakes of a cut are not neighbours in $T$; otherwise the pancake of $y_i$ would not be clear.
+
+On average there are at most $n/K$ rows. How many real links $\{e,p(e)\}$ of $S$ are not cut by any row? Look at the $B$ sides $e,r^{-1}(e),\dots,r^{-(B-1)}(e)$. If all of them are good and one of them is marked, then a row cuts the link. A bad side is among these $B$ sides for at most $B$ choices of $e$. If all $B$ sides are good, then they are different, provided that $R\ge2B$. Otherwise we could go from some good side along its alternating cycle back to itself. Each application of $r$ is a step in $S$ followed by a step in $T$, so the pancake of this side would have a closed walk of at most $2B$ steps without a step back. So the probability that none of them is marked is $(1-\frac1K)^B$. Hence on average
+\begin{equation}\label{eq:lost}
+\text{at most }\ B(2u+2)+\bigl(1-\tfrac1K\bigr)^Bn\ \text{ real links of }S\text{ are not cut by any row.}
+\end{equation}
+
+\subsection*{Step 3: short pieces are safe}
+Now suppose that some of the rows have been run, and perhaps some further links have been taken away. What can go wrong for the next row?
+
+\begin{lemma}\label{lem:own}
+Let $R\ge2B+R_0$. Take a row that has not been run and whose cuts are still there. If each of its cuts lies on a piece with at most $R_0$ pancakes, then its cuts lie on different pieces.
+\end{lemma}
+
+\begin{proof}
+Suppose that the $i$-th and the $j$-th cut lie on the same piece, with $i<j$. Start at the pancake of $y_j$. Go through the piece, on the direct way, to the pancake of $x_i=p(y_i)$. This takes fewer than $R_0$ steps. Then follow the row: from $x_i$ to $y_{i+1}$ in $T$, from $y_{i+1}$ to $x_{i+1}$ in $S$, and so on until $y_j$. This takes fewer than $2B$ steps.
+
+The links of the piece are links of $S$ and contacts of rows that have been run, which are links of $T$. So we have a closed walk of at most $R$ steps. It has no step back. Inside the first part this is clear, since no pancake is visited twice. In the second part $S$ and $T$ alternate. Between the two parts, a step back would mean that the first part ends with the link $\{x_i,y_{i+1}\}$ of $T$. But only our row makes this link, and it has not been run. So the pancake of $y_j$ is not clear. This contradicts that $y_j$ is good.
+\end{proof}
+
+\subsection*{Step 4: a schedule}
+We now choose an order for the rows so that the pieces stay short. Let $K'$, $R_0$ and $N$ be numbers that we choose later. Take all links that are cuts or contacts of rows, and \emph{block} each of them with probability $1/K'$, independently. Give each row a random class from $1,\dots,N^2$, all with the same probability. We want to run the rows class by class.
+
+For $t=1,\dots,N^2$ let $G_t$ be the set of links that we would have before class $t$ if we ran all rows. These are the cuts of the rows in the classes $t,t+1,\dots$ and the contacts of the rows in the classes before $t$. Let $G_t^-$ be the set of links in $G_t$ that are not blocked. Every side is in at most one link of $G_t$. So the links in $G_t^-$ join the pancakes to pieces, some of which may be closed to rings.
+
+\begin{lemma}\label{lem:short}
+For every $t$ and every pancake $a$, the piece of $G_t^-$ that contains $a$ has on average at most $2K'$ pancakes.
+\end{lemma}
+
+\begin{proof}
+Fix the classes. Leave $a$ through one of its two sides and go on from pancake to pancake, always out at the side opposite to the one where we came in. Stop if the next link is blocked, if there is no next link, or if we are back at $a$. We use a new link in every step. So the probability that we can make $j$ steps is at most $(1-\frac1{K'})^j$, and the average number of steps is at most $\sum_{j\ge1}(1-\frac1{K'})^j=K'-1$. The same holds for the other side of $a$. So the piece has on average at most $1+2(K'-1)$ pancakes.
+\end{proof}
+
+Let us say that a row of class $t$ \emph{fails} in each of the following cases.
+\begin{enumerate}
+\item[(a)] One of its cuts or contacts is blocked.
+\item[(b)] One of its cuts lies on a piece of $G_t^-$ with more than $R_0$ pancakes.
+\item[(c)] Some piece of $G_t^-$ contains one of its cuts and also a cut of another row of class $t$.
+\end{enumerate}
+A row has at most $B$ cuts and fewer than $B$ contacts, so (a) has probability at most $2B/K'$. By Lemma~\ref{lem:short}, (b) has probability at most $2BK'/R_0$. For (c), note first that $t$ is one of the last $N$ classes with probability $1/N$. Suppose that it is not. Fix $t$, the blocked links, and the set of all rows in the classes before $t$. This determines $G_t^-$. The pieces of $G_t^-$ with cuts of our row have on average at most $2BK'$ pancakes in all. So on average at most $2BK'$ other rows have cuts on them. Each of these rows is in one of the classes $t,\dots,N^2$, with equal probabilities and independently of the others, so it is in class $t$ with probability less than $1/N$. Hence (c) has probability at most $(1+2BK')/N$. In all, a row fails with probability at most
+\[
+\eps_1=\frac{2B}{K'}+\frac{2BK'}{R_0}+\frac{1+2BK'}{N}.
+\]
+
+Drop all rows that fail. At the start, also take away all links of $S$ that are not cuts of the other rows. Run the other rows class by class. We shall see that each of them works when its turn comes, so the links that we have are always links of some stack. The links before class $t$ all belong to $G_t^-$, because we only left out rows and links, and because the remaining rows have no blocked links. So the pieces are parts of the pieces of $G_t^-$. Since (b) does not hold, Lemma~\ref{lem:own} says that the cuts of each row of class $t$ lie on different pieces, and then the row works by Lemma~\ref{lem:works}. Since (c) does not hold, no piece contains cuts of two rows of this class. So Proposition~\ref{prop:batching} applies, with $M=N^2$.
+
+\subsection*{Step 5: the count}
+Let $h$ be the number of rows that do not fail, and let $L$ be the number of real links of $S$ that are not cut by these rows. Let $G$ be the set of all cuts of these rows. It has $n-1-L$ links and therefore $L+1$ pieces. At the end, the links are the contacts of these rows. They form a set $G'$ of $n-1-L-h$ links of $T$, which has $L+1+h$ pieces. Take $U$ and $U'$ from Proposition~\ref{prop:batching}, with some $\eps_2$ in place of $\eps$. Then
+\[
+d(S,U)\le3(L+1),\qquad d(U,U')\le n-1-L+\eps_2n,\qquad d(U',T)\le3(L+1+h).
+\]
+The first and the third bound come from Lemma~\ref{lem:pieces}, because both stacks have the links in $G$ and in $G'$, respectively. So
+\begin{equation}\label{eq:count}
+d(S,T)\le n+\eps_2n+6L+3h+6 .
+\end{equation}
+On average $h\le n/K$. By \eqref{eq:lost}, and since a row that fails has at most $B$ cuts, the average of $L$ is at most $B(2u+2)+(1-\frac1K)^Bn+B\eps_1n$. So the average of $6L+3h$ is at most
+\[
+12B(u+1)+\Bigl(6\bigl(1-\tfrac1K\bigr)^B+6B\eps_1+\tfrac3K\Bigr)n .
+\]
+First choose $K$ with $3/K\le\eps/4$. Then choose $B$ with $6(1-\frac1K)^B\le\eps/4$. Then choose $K'$, after that $R_0$ and $N$, with $6B\eps_1\le\eps/4$. Finally put $\eps_2=\eps/4$ and $R=2B+R_0$. Some choice of the marks, the blocked links and the classes is at least as good as the average. For this choice, \eqref{eq:count} gives
+\[
+d(S,T)\le(1+\eps)n+12B(u+1)+6\qquad\text{if }n\ge n_0 .
+\]
+If $n<n_0$, then $d(S,T)\le3n_0$ by Lemma~\ref{lem:pieces} without any links. So $C=12B+6+3n_0$ is large enough, and Theorem~\ref{thm:sparse} is proved.\qed
+
+\section{The average}\label{sec:average}
+
+Let $A(n)$ be the average of $d(s)$ over all $n!$ stacks $s$ of $n$ pancakes. In the burnt version every pancake has one burnt side, and at the end all burnt sides must be down. Now there are $2^n\,n!$ stacks, and we write $\Ab(n)$ for the average number of flips.
+
+\begin{theorem}[Li \cite{Li26}]\label{thm:average}
+$A(n)=n+o(n)$ and $\Ab(n)=n+o(n)$.
+\end{theorem}
+
+Li's preprint gives more. Theorem~2 there says that
+\[
+\Ab(n)=n+\frac n{\log_2n}+O\Bigl(\frac{n\log\log n}{(\log n)^2}\Bigr),
+\]
+which proves a conjecture of Cibulka \cite[Conjecture 1]{Ci11}, and by Section~8 there the same upper estimate holds for $A(n)$. Before that, the best bounds that we found are due to Cibulka: $n-2\le A(n)\le\frac{17}{12}n+9$, and $n+\frac n{16\log_2n}-\frac32\le\Ab(n)\le\frac74n+5$ for $n\ge16$. We found Li's preprint when our proof was finished. We keep this proof because it is short once we have Theorem~\ref{thm:sparse}, and because it has been checked in Lean.
+
+Now let $T$ be any fixed stack of $n$ pancakes, and let $S$ be a random one. Whether a pancake is clear depends only on the order of the pancakes in $S$ and $T$, not on their sides.
+
+\begin{lemma}\label{lem:random}
+For every range $R$, the number of pancakes that are not clear, averaged over all $n!$ orders $S$, is at most $16^{R+1}$.
+\end{lemma}
+
+\begin{proof}
+Write down a walk as the list of the kinds of its steps. There are fewer than $4^{R+1}$ such lists with at most $R$ steps.
+
+Let $a$ be a pancake that is not clear, and let $a=a_0,a_1,\dots,a_m=a$ be a closed walk of at most $R$ steps without a step back. Choose $i<j$ with $a_i=a_j$ so that $j-i$ is as small as possible. Then $a_i,\dots,a_{j-1}$ are different pancakes. The steps between $a_i$ and $a_j$ are not all in $S$, because without a step back they would all go in the same direction, and $S$ is a line. For the same reason they are not all in $T$. So if we go round from $a_i$ to $a_j=a_i$ and on, then somewhere a step in $S$ is followed by a step in $T$. Let $c$ be the pancake between these two steps. We have found the following.
+\begin{enumerate}
+\item[(i)] A closed walk of at most $R$ steps starts at $c$ with a step in $T$, comes back to $c$ with a step in $S$, and does not meet $c$ in between.
+\item[(ii)] A walk of at most $R$ steps leads from $a$ to $c$.
+\end{enumerate}
+
+Fix $c$ and the two lists of steps in (i) and (ii). Given $S$, the list in (ii) determines $a$, because we can go back from $c$. How many orders $S$ have a closed walk as in (i) with the given list? Take $c$ out of $S$, and let $S'$ be the order of the other $n-1$ pancakes. We claim that $S'$ determines $S$. Follow the walk from $c$. Its first step is in $T$, which we know. All later steps except the last one go between two pancakes different from $c$, and such a step in $S$ is the same step in $S'$. So we find the last pancake $b$ before the walk returns to $c$. The last step goes from $b$ to $c$ in $S$, and its kind tells us whether $c$ lies directly below $b$ or directly above $b$. So we know where to put $c$ back. Hence there are at most $(n-1)!$ such orders $S$.
+
+Now add up over the $n$ choices of $c$ and over the pairs of lists. The number of pancakes that are not clear, added up over all $n!$ orders $S$, is at most $n\cdot4^{R+1}\cdot4^{R+1}\cdot(n-1)!=16^{R+1}\,n!$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:average}]
+Let $\eps>0$, take $R$ and $C$ from Theorem~\ref{thm:sparse}, and let $T$ be the sorted stack with all burnt sides down. By Theorem~\ref{thm:sparse} and Lemma~\ref{lem:random}, the average number of flips for burnt stacks is at most
+\[
+(1+\eps)n+C\,16^{R+1}+C .
+\]
+The same bound holds for ordinary stacks, since we can give their pancakes any sides. As $\eps$ was arbitrary, $A(n)\le n+o(n)$ and $\Ab(n)\le n+o(n)$.
+
+For the lower bound $A(n)>n-2$ we follow Cibulka \cite{Ci11}. Count the table as a neighbour of the bottom pancake. Then the sorted stack has $n$ pairs of neighbours, and a flip brings only one new pair together. In a random stack, two given pancakes are neighbours with probability $2/n$, and a given pancake lies on the table with probability $1/n$. So on average a random stack has $\frac{2(n-1)+1}n<2$ of the $n$ pairs, and the other ones have to be made. So this bound follows. Burnt stacks need at least as many flips as the same stacks without sides, so $\Ab(n)>n-2$ too.
+\end{proof}
+
+The same argument says something about almost all stacks.
+
+\begin{proposition}\label{prop:almost}
+For every $\eps>0$ there is a constant $C$ such that for every $n$ at most a share of $C/n$ of the $n!$ stacks needs more than $(1+\eps)n+C$ flips.
+\end{proposition}
+
+\begin{proof}
+Use Theorem~\ref{thm:sparse} with $\eps/2$, which gives some $R$ and $C$. If a stack needs more than $(1+\eps)n+C$ flips, then $Cu>\frac\eps2n$. By Lemma~\ref{lem:random} the average of $u$ is at most $16^{R+1}$. So this happens for a share of at most $2C\,16^{R+1}/(\eps n)$ of all stacks.
+\end{proof}
+
+For burnt stacks, Li's inequality (27) gives a much smaller share.
+
+For small $n$ one can go through all stacks with a computer. The average $A(n)$ is about $6.64$, $7.66$, $8.68$ and $9.70$ for $n=8,9,10,11$. So it is still below $n$. For burnt stacks, $\Ab(n)$ is about $6.12$, $7.40$, $8.65$ and $9.88$ for $n=5,6,7,8$.
+
+\section{Repeated stacks}\label{sec:copies}
+
+In this section and the next one all stacks are ordinary. The pancakes of a stack of $n$ pancakes have the sizes $1,\dots,n$, and we write a stack from top to bottom. For two stacks $s$ and $t$ let $s\mathbin/t$ be the stack with $s$ on top of $t$, where all pancakes of $t$ are made bigger than those of $s$: if $s$ has $m$ pancakes, add $m$ to all sizes in $t$. Let $s^k$ be the stack of $k$ copies of $s$. For example, if $s=2\,3\,1$, then $s^2=s\mathbin/s=2\,3\,1\,5\,6\,4$.
+
+Repeated stacks are interesting because lower bounds for $P(n)$ come from them. Heydari and Sudborough \cite{HS97} used copies of $1\,7\,5\,3\,6\,4\,2$, and Amano \cite{Am24} found that these stacks need no more than about $\frac{15}{14}n$ flips. Shapko used copies of a stack of twelve pancakes, which we show below.
+
+\begin{lemma}\label{lem:atop}
+$d(s\mathbin/t)\le d(s)+d(t)+4$.
+\end{lemma}
+
+\begin{proof}
+Sort $s$. Turn over the whole stack. Now $t$ is on top, upside down. Turn $t$ over, sort it, and turn it over again. Finally turn over the whole stack once more.
+\end{proof}
+
+\begin{theorem}\label{thm:rate}
+Repeated stacks have the following properties.
+\begin{enumerate}
+\item[(a)] For every stack $s$ the limit $c(s)=\lim_{k\to\infty}d(s^k)/k$ exists, and $d(s^k)\ge k\,c(s)-4$ for every $k$. We call $c(s)$ the \emph{rate} of $s$.
+\item[(b)] Let $g(n)$ be the largest rate of a stack of $n$ pancakes. Then $g(n)/n$ converges, and its limit is $L^*=\sup_{m\ge1}g(m)/m$.
+\item[(c)] $\frac{13}{12}\le L^*\le\liminf_{n\to\infty}P(n)/n$. So $L^*<\frac43$ by Theorem~\ref{thm:below}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:atop} the numbers $a_k=d(s^k)+4$ satisfy $a_{k+l}\le a_k+a_l$. By Fekete's lemma $a_k/k$ converges to its infimum.
+
+(b) If we take some pancakes out of a stack, then $d$ does not get larger, since we can do the same flips without them. Put a bigger pancake under $s$. Copies of the new stack contain copies of $s$, so the rate does not get smaller. Hence $g(n)\le g(n+1)$. Since $(s^m)^k=s^{mk}$, we have $c(s^m)=m\,c(s)$, and so $g(mn)\ge m\,g(n)$. Together this gives $g(N)\ge\lfloor N/n\rfloor\,g(n)$ for all $N$ and $n$. Divide by $N$ and let $N$ grow. Then $\liminf g(N)/N\ge g(n)/n$ for every $n$, and (b) follows.
+
+(c) Let $s$ be a stack of $n$ pancakes with rate $g(n)$, and let $k=\lfloor N/n\rfloor$. Then $P(N)\ge P(kn)\ge d(s^k)\ge k\,g(n)-4$. So $\liminf P(N)/N\ge g(n)/n$ for every $n$, which is the second inequality. For the first one, Shapko \cite[Theorem 2]{Sh26} proved that $k$ copies of the stack
+\[1\;\;9\;\;3\;\;6\;\;12\;\;4\;\;7\;\;10\;\;2\;\;8\;\;11\;\;5\]
+need exactly $13k$ flips. So the rate of this stack is $13$.
+\end{proof}
+
+The number $\frac{13}{12}$ is due to Shapko. The rest of Theorem~\ref{thm:rate} is an easy consequence of Fekete's lemma. It shows that repeated stacks have a well-defined worst case. We do not know whether they are as bad as the worst stacks.
+
+For small stacks we can say more.
+
+\begin{theorem}\label{thm:short}
+Let $s$ be a stack of $n\le7$ pancakes. Then $d(s^k)\le\frac54kn+27$ for every $k$. In particular $g(n)\le\frac54n$ for $n\le7$.
+\end{theorem}
+
+\begin{proof}
+There are $1!+2!+\dots+7!=5913$ stacks to consider. For each of them a computer search found a number $m$ with $mn\le36$ and a list of at most $\frac54mn-4$ flips that sorts $s^m$. Lean has checked all these lists. Now write $k=qm+r$ with $0\le r<m$, and put $s^k$ together from $q$ copies of $s^m$ and one copy of $s^r$. By Lemma~\ref{lem:atop} every copy of $s^m$ costs at most $\frac54mn$ flips, including the four extra ones. The other $rn\le36$ pancakes cost at most two flips each. This is at most $\frac34$ more than $\frac54$ for each of them, so at most $27$ more in all.
+\end{proof}
+
+Let $N=kn$ be the number of pancakes in $s^k$. The bound $\frac54N+27$ of Theorem~\ref{thm:short} is less than $\frac43N$ exactly when $\frac1{12}N>27$, that is, when $N\ge325$. So from $325$ pancakes on, every repeated stack of this kind can be sorted with fewer than $\frac43N$ flips. For all stacks we know no such number. Theorem~\ref{thm:below} does show that $P(n)<\frac43n$ for all large $n$, but we did not compute $\delta$ and $C$, so we cannot say how large $n$ has to be.
+
+\section{Piles of different stacks}\label{sec:piles}
+
+For a stack $s$ let $b(s)$ be the number of places where two pancakes lie on each other that are not consecutive in size. The sorted stack has no such place, and a flip changes only one pair of neighbours. So $d(s)\ge b(s)$. We call
+\[
+w(s)=d(s)-b(s)
+\]
+the \emph{waste} of $s$.
+
+Now take a \emph{pile} $s=s_1\mathbin/s_2\mathbin/\cdots\mathbin/s_k$ of different stacks. By Lemma~\ref{lem:atop} it costs at most as much as its parts, plus $4$ for each part. Can it cost much less? A flip that puts pancakes of two different parts together does not help in the end. But it can prepare something useful in both parts at the same time. The next theorem limits what can be saved in this way.
+
+Let $P_0(n)$ be the largest $d(s)$ for stacks $s$ of $n$ pancakes in which no two neighbours are consecutive in size, so that $b(s)=n-1$. For $n=2$ and $n=3$ there is no such stack, and we put $P_0(n)=0$.
+
+\begin{theorem}\label{thm:piles}
+For every $\eps>0$ there is a constant $C$ such that the following holds.
+\begin{enumerate}
+\item[(a)] If $s=s_1\mathbin/\cdots\mathbin/s_k$ is a pile with $n$ pancakes in all, then
+\[w(s)\ \ge\ \tfrac13\bigl(w(s_1)+\dots+w(s_k)\bigr)-\eps n-Ck .\]
+\item[(b)] If $s$ has $m$ pancakes and $t$ has $n$ pancakes, then
+\[d(s\mathbin/t)\ \ge\ \tfrac12\bigl(d(s)+b(s)\bigr)+b(t)-\eps(m+n)-C .\]
+\item[(c)] $P(m+n)\ge m+n+\frac12\bigl(P_0(m)-m\bigr)-\eps(m+n)-C$ for all $m$ and $n$.
+\end{enumerate}
+Moreover,
+\begin{enumerate}
+\item[(d)] $\displaystyle\liminf_{n\to\infty}\frac{P(n)}n\ \ge\ L^*\ \ge\ 1+\frac13\Bigl(\limsup_{n\to\infty}\frac{P_0(n)}n-1\Bigr)$.
+\end{enumerate}
+\end{theorem}
+
+Part (d) says the following. If for infinitely many $n$ some stack without consecutive neighbours needs $(1+w)n$ flips, then $P(n)\ge(1+\frac w3-o(1))n$ for all $n$. This does not improve the lower bound $\frac{13}{12}$ today, because one would need $\limsup P_0(n)/n>\frac54$, which is not known. And it can never give $\frac{10}9$ or more, because $P_0(n)\le P(n)\le(\frac43-\delta)n+C$ by Theorem~\ref{thm:below}. A computer search through all stacks gives $P_0(n)=P(n)$ for $4\le n\le11$. We do not know whether this is true for all $n\ge4$.
+
+All four parts follow from one statement about flips in which most of the pancakes are ignored. Take a burnt stack and a sequence of flips. Choose a set $H$ of its pancakes, and call the other pancakes \emph{blanks}. We say that a flip is \emph{free} if a blank is on top before the flip and also after it.
+
+\begin{theorem}[Free blanks]\label{thm:blanks}
+For every $\eps>0$ there is a constant $C$ with the following property. Let a sequence of flips lead from a burnt stack $W$ to a burnt stack $W'$, let $H$ be a set of its pancakes, and let $X$ be the number of flips that are not free. Let $j$ be the number of stretches in which the pancakes of $H$ lie in $W$, plus the same number for $W'$. Take all blanks out of $W$ and $W'$. Then at most
+\[X+\eps|H|+C(1+j)\]
+flips lead from what is left of $W$ to what is left of $W'$.
+\end{theorem}
+
+This is not obvious. If we carry out the same flips without the blanks, a free flip still turns over some pancakes of $H$. The theorem says that nearly all of these flips can be avoided.
+
+\begin{proof}[Proof of Theorem~\ref{thm:piles} from Theorem~\ref{thm:blanks}]
+Sort the pile $s=s_1\mathbin/\cdots\mathbin/s_k$ with $F=d(s)$ flips, and give the pancakes any sides. Let $n_i$ be the number of pancakes of $s_i$. Take these pancakes as the set $H$. They form one stretch at the start and one at the end. So
+\[
+d(s_i)\le X_i+\eps n_i+3C,
+\]
+where $X_i$ is the number of flips that have a pancake of $s_i$ on top before or after. Add this up over all parts. Every flip is counted once, and a second time if the top pancakes before and after it belong to different parts. Let $X'$ be the number of flips of the second kind. Then
+\begin{equation}\label{eq:parts}
+d(s_1)+\dots+d(s_k)\le F+X'+\eps n+3Ck .
+\end{equation}
+
+Count the table as one more part. We call a pair of neighbours \emph{mixed} if they belong to different parts. Suppose that $a$ is on top and that we make the flip between $b$ and the pancake or table $c$ below it. This flip breaks the pair $bc$ and makes the pair $ac$, and afterwards $b$ is on top. If $a$ and $b$ belong to different parts, then $bc$ or $ac$ is mixed. So every flip counted in $X'$ makes or breaks a mixed pair. There are $k$ mixed pairs at the start and also at the end. Hence the number $X$ of flips that make a mixed pair is equal to the number of flips that break one, and $X'\le2X$.
+
+Inside the part $s_i$ there are $n_i-1-b(s_i)$ consecutive pairs at the start and $n_i-1$ at the end. So at least $b(s_1)+\dots+b(s_k)$ flips make a consecutive pair inside a part, and these flips do not make a mixed pair. Hence $X\le F-\sum b(s_i)$. With \eqref{eq:parts} we get
+\begin{equation}\label{eq:three}
+3F\ \ge\ \sum_{i=1}^k\bigl(d(s_i)+2b(s_i)\bigr)-\eps n-3Ck .
+\end{equation}
+Since $b(s)\le\sum b(s_i)+k-1$, this gives (a), with other constants.
+
+(b) Now there are two parts $s$ and $t$, and $F=d(s\mathbin/t)$. Let $f$ be the number of flips with a pancake of $t$ on top before and after. They are free if $H$ is the set of pancakes of $s$, so $d(s)\le F-f+\eps m+3C$. Let $N_t$ be the number of flips that make a consecutive pair inside $t$, so $N_t\ge b(t)$. At least $N_t-f$ of these flips have a pancake of $s$ on top afterwards, and then they break a mixed pair. So at least $N_t-f$ flips make a mixed pair. Adding the flips that make a consecutive pair inside $s$, we get
+\[
+F\ \ge\ b(s)+N_t+(N_t-f)\ \ge\ b(s)+2b(t)-f .
+\]
+This bounds $f$ from below, and so $d(s)\le2F-b(s)-2b(t)+\eps m+3C$. This is (b).
+
+(c) Take for $s$ a stack with $b(s)=m-1$ and $d(s)=P_0(m)$, and for $t$ a stack with $b(t)=n-1$, and use (b). If $m$ or $n$ is $2$ or $3$, there is no such stack, but then (c) is easy to see with a larger constant.
+
+(d) The first inequality is Theorem~\ref{thm:rate}(c). For the second one, let $s$ be a stack with $b(s)=n-1$ and $d(s)=P_0(n)$. Use \eqref{eq:three} for $s^k$, divide by $k$, and let $k$ grow. This gives $3c(s)\ge P_0(n)+2(n-1)-\eps n-3C$. Divide by $n$. Since $c(s)/n\le L^*$, we get $3L^*\ge\limsup P_0(n)/n+2-\eps$ for every $\eps>0$.
+\end{proof}
+
+\subsection*{The idea of the proof of Theorem~\ref{thm:blanks}}
+Cut the stack at its blanks. Between two blanks there is a gap, which holds some pancakes of $H$ or nothing. A free flip moves gaps and turns them over, but it does not change what is in them. The other flips come in \emph{runs}, which last as long as a pancake of $H$ is on top. A run looks only at the gaps that it cuts. It can be carried out in the same way if these gaps are mixed with other gaps, as long as the gaps of the run have the right order among themselves.
+
+So we want to carry out the runs alone, without the free flips. Then the gaps of a run may be in the wrong order when the run begins. There is no order that is right for all runs. But we can look at the average over all orders. Let $D$ be the distance of a stack from a fixed goal, so that one flip changes $D$ by at most one. Take many runs that use different gaps. Then for almost all of them the average of $D$ over the orders that are right for this run is nearly equal to the average of $D$ over all orders. So on average a run costs only its own flips and a small $\eps$.
+
+This works for many runs at once if they use different gaps. So the runs are divided into levels, where runs of the same level use different gaps, and the levels respect the order in time. Every level costs a constant, so there should be few levels. We get this by giving up a small share of the pancakes of $H$, with an idea that Valiant \cite{Va77} used to make circuits less deep. The pancakes that were given up are put back at the end, for a bounded number of flips each. The complete proof is in Lean, and the file \file{SUMS.md} has a longer outline. It does not use Proposition~\ref{prop:batching}.
+
+\subsection*{Does \texorpdfstring{$P(n)/n$}{P(n)/n} converge?}
+Qin, Sun and Wang ask this, and we do not know. Piles are closely related to the question.
+
+\begin{proposition}\label{prop:converge}
+$P(n)/n$ converges if and only if for every $\eps>0$ there is a constant $C$ such that
+\begin{equation}\label{eq:groups}
+k\,P(m)\le P(km)+\eps km+Ck\qquad\text{for all $k$ and $m$.}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $P(n)/n$ converges to $a$, then $|P(n)-an|\le\frac\eps2n+C'$ for all $n$ with some $C'$, and \eqref{eq:groups} follows with $C=2C'$. Now assume \eqref{eq:groups}. Fix $m$, and put $k=\lfloor N/m\rfloor$. Since $P(N)\ge P(km)$, we get $\liminf P(N)/N\ge P(m)/m-\eps-C/m$. This is true for every $m$. So $\liminf P(N)/N\ge\limsup P(m)/m-\eps$ for every $\eps>0$.
+\end{proof}
+
+So the question is whether $k$ groups of $m$ pancakes can cost almost as much in one stack as in $k$ separate stacks. Theorem~\ref{thm:piles}(a) gives \eqref{eq:groups} with $\frac13(P_0(m)+2m)$ in place of $P(m)$: only a third of the waste, and only for stacks without consecutive neighbours.
+
+\section{The proofs in Lean}\label{sec:lean}
+
+All theorems of this paper have been formalised in Lean~4 with the library mathlib. Lean checks every step. So a reader who wants to rely on the formal proofs only has to check that the definitions and the statements say the right thing. The appendix shows them for all theorems, and Table~\ref{tab:lean} shows where the proofs are.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lll}
+\toprule
+result & name in Lean & file\\
+\midrule
+Theorem~\ref{thm:below} & \lean{BelowFourThirds}{below\_four\_thirds} & \texttt{BelowFourThirds.lean}\\
+Proposition~\ref{prop:batching} \cite{QSW26} & \lean{BatchingProof}{batching} & \texttt{BatchingProof.lean}\\
+Proposition~\ref{prop:plan} & \lean{AdaptBound}{plan\_theorem} & \texttt{AdaptBound.lean}\\
+Theorem~\ref{thm:sparse} & \lean{Sparse}{sparse} & \texttt{Sparse.lean}\\
+Theorem~\ref{thm:average} \cite{Li26} & \lean{Average}{average}, \lean{Average}{average\_burnt} & \texttt{Average.lean}\\
+Lemma~\ref{lem:random} & \lean{SparseCount}{unc\_sum} & \texttt{SparseCount.lean}\\
+Proposition~\ref{prop:almost} & \lean{Average}{almost\_all} & \texttt{Average.lean}\\
+Theorem~\ref{thm:rate} & \lean{CopyRate}{rate\_tendsto}, \lean{CopyRate}{rate\_mul\_le}, \lean{CopyRate}{copy\_rate} & \texttt{CopyRate.lean}\\
+Theorem~\ref{thm:short} & \lean{ShortBlocksRate}{short\_cost}, \lean{ShortBlocksRate}{short\_best} & \texttt{ShortBlocksRate.lean}\\
+Theorem~\ref{thm:piles} & \lean{Sums}{pile\_cost}, \lean{Sums}{atop\_cost}, \lean{Sums}{P\_add}, \lean{Sums}{liminf\_ge} & \texttt{Sums.lean}\\
+Theorem~\ref{thm:blanks} & \lean{BlankMain}{free\_blanks} & \texttt{BlankMain.lean}\\
+Proposition~\ref{prop:converge} & \lean{Converge}{P\_converges\_iff} & \texttt{Converge.lean}\\
+\midrule
+$P(n)\le(\frac43+o(1))n$ \cite{QSW26} & \lean{FourThirdsProof}{four\_thirds} & \texttt{FourThirdsProof.lean}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The results of this paper in Lean. All files are in the folder \texttt{pancake-bounds/lean/PancakeBounds} of \cite{Repo}.}
+\label{tab:lean}
+\end{table}
+
+The proofs of these results use 194 files of the folder, with about 68,500 lines. Nothing is assumed. The results of Qin, Sun and Wang and of Shapko that we use are proved in the same folder. Our Lean proofs of their results were written from notes on their papers, so details may differ. We have not checked the sharper results of Li. There are no unproved steps, and the theorems use only Lean's three standard axioms. The code compiles with Lean~4.35.0 and mathlib commit \texttt{56a005855}.
+
+For Theorem~\ref{thm:below}, Proposition~\ref{prop:plan} and Theorem~\ref{thm:blanks} this paper explains only the main ideas, and the details are in Lean. The other formal proofs follow this paper, with a few small differences.
+\begin{itemize}
+\item In Proposition~\ref{prop:plan}, Lean writes $n+b$ as $2n$ minus the number of singles and minus the number of links inside the blocks.
+\item In the last step of Theorem~\ref{thm:sparse}, the formal proof uses the joining lemma of Qin, Sun and Wang, while Step~5 above uses only Proposition~\ref{prop:batching}.
+\item In Lemma~\ref{lem:random}, the constant in Lean is the size of a finite set of pairs of lists. This number is smaller than $16^{R+1}$.
+\item Theorem~\ref{thm:piles}(a) is stated in Lean as the inequality~\eqref{eq:three}.
+\item The stacks that we call $S$ and $T$ are called \texttt{P} and \texttt{Q} in the code.
+\end{itemize}
+
+\subsection*{What has been checked}
+For this paper we compiled the whole folder again from scratch, listed the axioms of every theorem in Table~\ref{tab:lean}, and ran the program \texttt{leanchecker} on all files, which checks the compiled proofs a second time. We also compared the statements in this paper with those in Lean. Before that, each result had been checked by a second session of the AI tool that we used (Claude). This session had not written the proof. It read the definitions and the statements, compiled the files and went through the argument.
+
+The check of Theorem~\ref{thm:below} was of a different kind, because its proof is long. The second session read the definitions, the statement and the last step of the proof, and compiled and rechecked all files. It also stated the theorem once more in its own words in Lean and derived this version from ours. But it did not read most of the Lean proof line by line. Two other sessions read the proof in words, which they had not written, and their corrections are in. Still, for this theorem we rely mainly on Lean.
+
+These checks were made by an AI tool. The author has also reviewed the material. No independent expert or referee has read the proofs yet.
+
+\section{Questions}\label{sec:questions}
+
+The following questions are open as far as we know.
+\begin{enumerate}
+\item What is the smallest constant $c$ with $P(n)\le cn+o(n)$? It is at least $\frac{13}{12}$, and by Theorem~\ref{thm:below} it is less than $\frac43$. Can one prove an explicit bound well below it?
+\item Does $P(n)/n$ converge? This is a question of Qin, Sun and Wang \cite{QSW26}. Proposition~\ref{prop:converge} says what is missing. If the limit exists, is it equal to $L^*$? In other words, are repeated stacks as bad as the worst stacks?
+\item How large is $A(n)-n$ for ordinary stacks? It is larger than $-2$, and by Li \cite{Li26} it is at most about $n/\log_2n$. For $n\le11$ it is negative.
+\item Is $P_0(n)=P(n)$ for all $n\ge4$? Here $P_0$ is the worst case for stacks without consecutive neighbours.
+\item Are the factors $\frac13$ and $\frac12$ in Theorem~\ref{thm:piles} best possible?
+\end{enumerate}
+
+\section*{Use of AI tools}
+AI tools were used to find and prove the results, write code, and draft the manuscript; all materials were reviewed and authorized by the author.
+
+\appendix
+\section{The statements in Lean}\label{sec:statements}
+
+The listings are copied from the files named in Table~\ref{tab:lean} and from other files of the same folder. We left out proofs and some comments, and we changed line breaks.
+
+\subsection*{Ordinary stacks}
+The pancakes are $0,\dots,n-1$, and a stack is a list with the top pancake first. So the sorted stack is \lstinline|List.range n|, and \lstinline|s.Perm (List.range n)| says that \texttt{s} is a stack of these $n$ pancakes.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+def flip (k : ℕ) (s : List α) : List α := (s.take k).reverse ++ s.drop k
+
+def flips : List ℕ → List α → List α
+  | [], s => s
+  | k :: ks, s => flips ks (flip k s)
+
+def SortsIn (n m : ℕ) (s : List ℕ) : Prop :=
+  ∃ ks : List ℕ, ks.length ≤ m ∧ flips ks s = List.range n
+
+noncomputable def P (n : ℕ) : ℕ :=
+  sInf {m | ∀ s : List ℕ, s.Perm (List.range n) → SortsIn n m s}
+
+theorem below_four_thirds : ∃ δ : ℚ, 0 < δ ∧ ∃ C : ℚ, ∀ n : ℕ,
+    (P n : ℚ) ≤ (4 / 3 - δ) * n + C
+
+noncomputable def cost (n : ℕ) (s : List ℕ) : ℕ := sInf {m | SortsIn n m s}
+def allStacks (n : ℕ) : Finset (List ℕ) := (List.range n).permutations.toFinset
+noncomputable def avg (n : ℕ) : ℝ :=
+  (∑ s ∈ allStacks n, (cost n s : ℝ)) / (allStacks n).card
+
+theorem average : Tendsto (fun n : ℕ => avg n / n) atTop (𝓝 1)
+theorem almost_all (ε : ℚ) (hε : 0 < ε) : ∃ C : ℚ, ∀ n : ℕ,
+    (((allStacks n).filter fun s => (1 + ε) * n + C < cost n s).card : ℚ) * n
+      ≤ C * n.factorial
+\end{lstlisting}
+Here \texttt{cost n s} is $d(s)$. Lean's \texttt{sInf} gives the least element of a set of natural numbers, or $0$ if the set is empty. The theorems \lstinline|sortsIn_P| and \lstinline|exists_worst| confirm that \texttt{P n} flips are enough for every stack and that some stack needs them. Two more theorems, \lstinline|mem_allStacks| and \lstinline|card_allStacks|, confirm that \texttt{allStacks n} consists of all $n!$ stacks.
+
+\subsection*{Burnt stacks}
+A side of a pancake \texttt{a} is a pair \texttt{(a, false)} or \texttt{(a, true)}. A burnt stack is the list of the sides that are up. The function \texttt{rv} turns a part of a stack over, and \texttt{SReach m T T'} says that \texttt{m} flips lead from \texttt{T} to \texttt{T'}.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+abbrev End (α : Type) := α × Bool
+abbrev Stack (α : Type) := List (End α)
+
+/-- every pancake occurs exactly once -/
+def Full (T : Stack α) : Prop := (T.map Prod.fst).Nodup ∧ ∀ a, a ∈ T.map Prod.fst
+
+abbrev Cut (ι : Type*) := ι × Bool
+def rv (A : List (Cut ι)) : List (Cut ι) := (A.map fun x => (x.1, !x.2)).reverse
+
+inductive SReach : ℕ → Stack α → Stack α → Prop
+  | refl (T) : SReach 0 T T
+  | step {m T'} (A B : Stack α) (h : SReach m (rv A ++ B) T') :
+      SReach (m + 1) (A ++ B) T'
+def sorted (n : ℕ) : Stack (Fin n) := (List.finRange n).map fun a => (a, true)
+
+noncomputable def burntCost (n : ℕ) (T : Stack (Fin n)) : ℕ :=
+  sInf {k | SReach k T (sorted n)}
+noncomputable def burntAvg (n : ℕ) : ℝ :=
+  (∑ T ∈ burntStacks n, (burntCost n T : ℝ)) / (burntStacks n).card
+
+theorem average_burnt : Tendsto (fun n : ℕ => burntAvg n / n) atTop (𝓝 1)
+\end{lstlisting}
+By the theorems \lstinline|mem_burntStacks| and \lstinline|card_burntStacks|, the finite set \texttt{burntStacks n} consists of all $2^n\,n!$ full stacks.
+
+\subsection*{Clear pancakes}
+A step is a pair of truth values. The first one says whether it is a step in \texttt{P}, and the second one whether it goes down.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+/-- `b` comes directly below `a` in the stack `T` -/
+def Below (T : Stack α) (a b : α) : Prop :=
+  ∃ A B, T.map Prod.fst = A ++ a :: b :: B
+
+def Step {α : Type} (P Q : Stack α) (x : Bool × Bool) (a b : α) : Prop :=
+  if x.2 then Below (if x.1 then P else Q) a b else Below (if x.1 then P else Q) b a
+
+def Walk {α : Type} (P Q : Stack α) : List (Bool × Bool) → α → α → Prop
+  | [], a, b => a = b
+  | x :: w, a, b => ∃ c, Step P Q x a c ∧ Walk P Q w c b
+
+def Clear {α : Type} (P Q : Stack α) (R : ℕ) (a : α) : Prop :=
+  ∀ w : List (Bool × Bool), w ≠ [] → w.length ≤ R →
+    (w.IsChain fun x y => x.1 = y.1 → x.2 = y.2) → ¬ Walk P Q w a a
+
+theorem sparse (ε : ℚ) (hε : 0 < ε) : ∃ (R : ℕ) (C : ℚ), 0 ≤ C ∧
+  ∀ (α : Type) [Fintype α] (P Q : Stack α), Full P → Full Q →
+    ∃ k : ℕ, SReach k P Q ∧
+      (k : ℚ) ≤ (1 + ε) * Fintype.card α + C * {a | ¬ Clear P Q R a}.ncard + C
+\end{lstlisting}
+
+\subsection*{Repeated stacks and piles}
+Here \texttt{atop m s t} is $s\mathbin/t$ for a stack $s$ of $m$ pancakes, \texttt{copies n s k} is $s^k$, \texttt{rate n s} is $c(s)$, \texttt{best n} is $g(n)$, and \texttt{breaks s} is $b(s)$.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+def atop (m : ℕ) (A B : List ℕ) : List ℕ := A ++ B.map (m + ·)
+def copies (n : ℕ) (s : List ℕ) (k : ℕ) : List ℕ :=
+  (List.range k).flatMap fun i => s.map (i * n + ·)
+noncomputable def rate (n : ℕ) (s : List ℕ) : ℝ :=
+  limUnder atTop fun k : ℕ => (cost (k * n) (copies n s k) : ℝ) / k
+noncomputable def best (n : ℕ) : ℝ := sSup (rate n '' {s | s.Perm (List.range n)})
+noncomputable def Lstar : ℝ := ⨆ n : ℕ, best n / n
+
+theorem rate_tendsto (hs : s.Perm (List.range n)) :
+    Tendsto (fun k : ℕ => (cost (k * n) (copies n s k) : ℝ) / k) atTop (𝓝 (rate n s))
+theorem rate_mul_le (hs : s.Perm (List.range n)) (k : ℕ) :
+    k * rate n s ≤ cost (k * n) (copies n s k) + 4
+theorem copy_rate : ∃ L : ℝ, Tendsto (fun n : ℕ => best n / n) atTop (𝓝 L) ∧
+    IsLUB (Set.range fun n : ℕ => best n / n) L ∧
+    L ≤ liminf (fun n : ℕ => (P n : ℝ) / n) atTop ∧ 13 / 12 ≤ L ∧ L ≤ 4 / 3
+
+theorem short_cost {n : ℕ} (h7 : n ≤ 7) {s : List ℕ} (hs : s.Perm (List.range n))
+    (k : ℕ) : 4 * cost (k * n) (copies n s k) ≤ 5 * (k * n) + 108
+theorem short_best {n : ℕ} (h7 : n ≤ 7) : best n ≤ 5 / 4 * n
+
+/-- number of neighbours in `s` that are not consecutive numbers -/
+def breaks (s : List ℕ) : ℕ :=
+  ((s.zip s.tail).filter fun p => !(p.1 + 1 == p.2 || p.2 + 1 == p.1)).length
+def pile : List (List ℕ) → List ℕ
+  | [] => []
+  | s :: l => atop s.length s (pile l)
+
+theorem pile_cost {ε : ℚ} (hε : 0 < ε) : ∃ C : ℚ, ∀ l : List (List ℕ),
+    (∀ s ∈ l, s.Perm (List.range s.length)) →
+    (l.map fun s => (cost s.length s : ℚ) + 2 * breaks s).sum
+      ≤ 3 * cost (pile l).length (pile l) + ε * (pile l).length + C * l.length
+theorem atop_cost {ε : ℚ} (hε : 0 < ε) : ∃ C : ℚ, ∀ (m n : ℕ) (s t : List ℕ),
+    s.Perm (List.range m) → t.Perm (List.range n) →
+    (cost m s : ℚ) + breaks s + 2 * breaks t
+      ≤ 2 * cost (m + n) (atop m s t) + ε * (m + n) + C
+
+noncomputable def P₀ (n : ℕ) : ℕ :=
+  sSup (cost n '' {s | s.Perm (List.range n) ∧ breaks s + 1 = n})
+theorem P_add {ε : ℚ} (hε : 0 < ε) : ∃ C : ℚ, ∀ m n : ℕ,
+    (P₀ m : ℚ) + m + 2 * n ≤ 2 * P (m + n) + ε * (m + n) + C
+theorem liminf_ge :
+    1 + (limsup (fun n : ℕ => (P₀ n : ℝ) / n) atTop - 1) / 3 ≤ Lstar
+
+def GroupsAdd : Prop := ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ k m : ℕ,
+    k * (P m : ℝ) ≤ P (k * m) + ε * (k * m) + C * k
+theorem P_converges_iff :
+    (∃ a : ℝ, Tendsto (fun n : ℕ => (P n : ℝ) / n) atTop (𝓝 a)) ↔ GroupsAdd
+\end{lstlisting}
+The statement \texttt{GroupsAdd} is the inequality \eqref{eq:groups}. It is open, and nothing in the code proves it or assumes it.
+
+\subsection*{Free blanks}
+In Theorem~\ref{thm:blanks}, \texttt{T i} is the stack after \texttt{i} flips, and \texttt{H} is the set of the pancakes that are not blanks. The function \texttt{res H} takes the blanks out of a stack, \texttt{price} counts the flips that are not free, and \texttt{blocks H} counts the stretches of pancakes of \texttt{H}.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize]
+noncomputable def res (X : Finset S) (W : Stack S) : Stack S :=
+  W.filter fun x => decide (x.1 ∈ X)
+noncomputable def dist (T T' : Stack α) : ℕ := sInf {m | SReach m T T'}
+def top (T : Stack α) : Option α := (T.map Prod.fst).head?
+def Flips (F : ℕ) (T : ℕ → Stack α) : Prop :=
+  ∀ i < F, ∃ A B, T i = A ++ B ∧ T (i + 1) = rv A ++ B
+def Priced (H : Finset α) (T : ℕ → Stack α) (i : ℕ) : Prop :=
+  (∃ a ∈ H, top (T i) = some a) ∨ ∃ a ∈ H, top (T (i + 1)) = some a
+noncomputable def price (H : Finset α) (T : ℕ → Stack α) (F : ℕ) : ℕ :=
+  ((range F).filter (Priced H T)).card
+noncomputable def blocks (H : Finset α) : Stack α → ℕ
+  | [] => 0
+  | [x] => if x.1 ∈ H then 1 else 0
+  | x :: y :: T => (if x.1 ∈ H ∧ y.1 ∉ H then 1 else 0) + blocks H (y :: T)
+
+theorem free_blanks {ε : ℚ} (hε : 0 < ε) : ∃ C : ℚ, ∀ (α : Type) (H : Finset α)
+    (F : ℕ) (T : ℕ → Stack α), ((T 0).map Prod.fst).Nodup →
+    (∀ a ∈ H, a ∈ (T 0).map Prod.fst) → Flips F T →
+    (dist (res H (T 0)) (res H (T F)) : ℚ)
+      ≤ price H T F + ε * H.card + C * (blocks H (T 0) + blocks H (T F) + 1 : ℕ)
+\end{lstlisting}
+\subsection*{The two propositions about rows}
+The statement of Proposition~\ref{prop:batching} is called \texttt{Batching} and is in \texttt{FourThirds.lean}. The one of Proposition~\ref{prop:plan} is \texttt{plan\_theorem} in \texttt{AdaptBound.lean}. Both are steps inside the proofs, and the theorems do not mention them. So we do not copy them here.
+
+\begin{thebibliography}{99}
+\bibitem{Am24} K. Amano, $(15/14)n$ flips are (almost) sufficient to sort Heydari and Sudborough's pancake stack, \emph{IEICE Trans. Inf. Syst.}, advance publication, 5 August 2024, \url{https://doi.org/10.1587/transinf.2024FCL0002}.
+
+\bibitem{Am26} K. Amano, An $(8/5)n$ upper bound for pancake sorting, Hexagon preprint 2612.02308v1, 15 December 2026, \url{https://hexagonmath.org/2612.02308v1}.
+
+\bibitem{BP96} V. Bafna and P.~A. Pevzner, Genome rearrangements and sorting by reversals, \emph{SIAM J. Comput.} \textbf{25}(2) (1996), 272--289.
+
+\bibitem{BFR15} L. Bulteau, G. Fertin and I. Rusu, Pancake flipping is hard, \emph{J. Comput. System Sci.} \textbf{81}(8) (2015), 1556--1574.
+
+\bibitem{Ch09} B. Chitturi, W. Fahle, Z. Meng, L. Morales, C.~O. Shields, I.~H. Sudborough and W. Voit, An $(18/11)n$ upper bound for sorting by prefix reversals, \emph{Theoret. Comput. Sci.} \textbf{410}(36) (2009), 3372--3390.
+
+\bibitem{Ci11} J. Cibulka, On average and highest number of flips in pancake sorting, \emph{Theoret. Comput. Sci.} \textbf{412}(8--10) (2011), 822--834. arXiv:0901.3119.
+
+\bibitem{Dw75} H. Dweighter (pseudonym of J.~E. Goodman), Problem E2569, \emph{Amer. Math. Monthly} \textbf{82} (1975), 1010.
+
+\bibitem{GP79} W.~H. Gates and C.~H. Papadimitriou, Bounds for sorting by prefix reversal, \emph{Discrete Math.} \textbf{27} (1979), 47--57.
+
+\bibitem{GT78} E. Gy\H{o}ri and G. Tur\'an, Stack of pancakes, \emph{Studia Sci. Math. Hungar.} \textbf{13} (1978), 133--137.
+
+\bibitem{HS97} M.~H. Heydari and I.~H. Sudborough, On the diameter of the pancake network, \emph{J. Algorithms} \textbf{25}(1) (1997), 67--94.
+
+\bibitem{Ko26} I. Kondakov, An improved lower bound for ordinary pancake sorting, 14 December 2026, \url{https://github.com/somethingnew179/pancake-sorting}.
+
+\bibitem{LC11} A. Labarre and J. Cibulka, Polynomial-time sortable stacks of burnt pancakes, \emph{Theoret. Comput. Sci.} \textbf{412}(8--10) (2011), 695--702. arXiv:1010.0219.
+
+\bibitem{Li26} Y. Li, The diameter and mean distance of the burnt pancake graph, Hexagon preprint 2612.10214v1, 28 December 2026, \url{https://hexagonmath.org/2612.10214v1}.
+
+\bibitem{Mo26} S. Mohapatra, An explicit flip rule for the Big-3 pancake network, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25805758}.
+
+\bibitem{Repo} S. Mohapatra, \texttt{big3-pancake}, programs and Lean proofs, commit \href{https://github.com/pikulsomesh/big3-pancake/tree/\commit/pancake-bounds}{\texttt{1a0affd}}, 2027, \url{https://github.com/pikulsomesh/big3-pancake}.
+
+\bibitem{QSW26} C. Qin, X. Sun and C. Wang, A four-thirds upper bound for pancake sorting, arXiv:2612.29200 (2026).
+
+\bibitem{Sh26} D. Shapko, A 13/12 lower bound for pancake sorting, Hexagon preprint 2612.01895v1, 14 December 2026, \url{https://hexagonmath.org/2612.01895v1}.
+
+\bibitem{Va77} L.~G. Valiant, Graph-theoretic arguments in low-level complexity, in \emph{Mathematical Foundations of Computer Science 1977}, Lecture Notes in Comput. Sci. \textbf{53}, Springer, 1977, pp.~162--176.
+\end{thebibliography}
+
+\end{document}
