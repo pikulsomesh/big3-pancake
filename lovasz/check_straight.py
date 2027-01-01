@@ -7,9 +7,11 @@ point are left out, the hexagons on this point get their fixed state, and the ot
 switched until one circle is left. The circle is then walked as a closed walk in the Cayley graph, and
 it is checked that it visits every element exactly once.
 
-For the two groups of order 148,824 only the hypotheses are checked.
+For the groups of order 148,824 only the hypotheses are checked. The examples of Theorem 4 (c) use the
+older method: no links are left out.
 
-usage: python3 check_straight.py            the examples of section 6 (less than a minute)
+usage: python3 check_straight.py            the examples of section 7 (about four minutes)
+       python3 check_straight.py 4 5        only those of Theorems 4 and 5; 0 is the last group
        python3 check_straight.py random N   N random groups of permutations of each kind
 """
 import random
@@ -61,7 +63,19 @@ def order(t):
     return n
 
 
-# --- the three kinds of hexagon systems ---------------------------------------------------------------
+# --- the kinds of hexagon systems ---------------------------------------------------------------------
+def parity(tab, vals):
+    """The homomorphism to Z/2 with these values on the generators, or None."""
+    par, todo = {0: 0}, [0]
+    while todo:
+        x = todo.pop()
+        for t, v in zip(tab, vals):
+            if t[x] not in par:
+                par[t[x]] = par[x] ^ v
+                todo.append(t[x])
+    return par if all(par[t[x]] == par[x] ^ v for t, v in zip(tab, vals) for x in par) else None
+
+
 class System:
     """Vertices, hexagons (lists of six vertices in cyclic order), links, and the element of each vertex."""
 
@@ -74,6 +88,18 @@ class System:
         elif kind == 'six':                       # a, x; hexagons are cosets of <x>, links are a
             a, x = tab
             step, self.link, self.el = [[x, x]], list(a), list(range(N))
+        elif kind in ('even', 'evenin', 'braid'):
+            # a, b and a subgroup K of index two without b; links go from x in K to xb.
+            # even: |a| = 6, a not in K. evenin: |a| = 6, a in K. braid: (ab)^3 = 1, a not in K;
+            # the hexagons are x, xa, xab, ..., for x in K
+            a, b = tab
+            self.out = parity(tab, (0 if kind == 'evenin' else 1, 1))
+            assert self.out is not None
+            step, back = [[a, b] if kind == 'braid' else [a, a]], [0] * N
+            for x in range(N):
+                back[b[x]] = x
+            self.link = [back[x] if self.out[x] else b[x] for x in range(N)]
+            self.el = list(range(N))
         else:                                     # a, b of order 6; two copies, links join them
             a, b = tab
             step = [[a, a], [b, b]]
@@ -83,7 +109,7 @@ class System:
         self.hex, self.at = [], [None] * V
         for s, st in enumerate(step):
             for x in range(N):
-                if self.at[x + s * N] is None:
+                if self.at[x + s * N] is None and not (kind == 'braid' and self.out[x]):
                     h, y = [], x
                     for k in range(6):
                         h.append(y + s * N)
@@ -105,6 +131,15 @@ class System:
                     y = self.opp(y)
                 k += 1
         self.points = k
+        # the graph of hexagons and links
+        seen, todo = {0}, [0]
+        while todo:
+            x = todo.pop()
+            for y in self.hex[self.at[x][0]] + [self.link[x]]:
+                if y not in seen:
+                    seen.add(y)
+                    todo.append(y)
+        self.connected = len(seen) == V
 
     def opp(self, y):
         h, i = self.at[y]
@@ -122,6 +157,12 @@ class System:
                     elif col[y] == col[x]:
                         return False
         return True
+
+    def no_sign(self):
+        """Theorem 4 (c): no homomorphism from K to Z/2 sends both a and bab^-1 to 1."""
+        a, b = self.tab
+        c = [self.link[a[b[x]]] if not self.out[x] else None for x in range(self.size)]
+        return parity([a, c], (1, 1)) is None
 
     def h1(self):
         """Three different points on every hexagon, and no two points on two common hexagons.
@@ -271,16 +312,30 @@ def describe(kind, tab):
         return '|ac| = %d, |bc| = %d, |abac| = %d' % (order(word(tab, 0, 2)), order(word(tab, 1, 2)), order(word(tab, 0, 1, 0, 2)))
     if kind == 'six':
         return '|ax| = %d, |ax^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 1, 1, 1)))
+    if kind in ('even', 'evenin'):
+        return '|a| = %d, |b| = %d, |ab| = %d, a %s K' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 1)), 'not in' if kind == 'even' else 'in')
+    if kind == 'braid':
+        return '|a| = %d, |b| = %d, |ab| = %d' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 1)))
     return '|ab| = %d, |a^3b^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 0, 0, 1, 1, 1)))
 
 
-def run(name, kind, gens, mul, one, build=True, small=False):
-    """small: a group in which n is odd and below 27. The theorem says nothing about it."""
+def run(name, kind, gens, mul, one, build=True, small=False, older=False):
+    """small: a group in which n is odd and below 27. The theorem says nothing about it.
+    older: an example of Theorem 4 (c), with a condition on K only."""
     tab = group(gens, mul, one)
     S = System(kind, tab)
+    if older:
+        ok = S.connected and S.no_sign()
+        line = '%s, order %d: %s; %s' % (name, S.size, describe(kind, tab), 'hypothesis of (c) holds' if ok else 'HYPOTHESIS FAILS')
+        if ok:
+            w = S.cycle(random.Random(1), False)
+            ok = w is not None and S.is_hamilton(w)
+            line += '; cycle %s' % ('found and walked' if ok else 'NOT FOUND')
+        print(line, flush=True)
+        return ok
     n, bip = S.h1(), S.bipartite()
     line = '%s, order %d: %s; n = %s, %d points, %sbipartite' % (name, S.size, describe(kind, tab), n, S.points, '' if bip else 'not ')
-    ok = n is not None and S.points % 2 == 0 and ((n >= 6 and n % 2 == 0) or n >= 27 or small)
+    ok = S.connected and n is not None and S.points % 2 == 0 and ((n >= 6 and n % 2 == 0) or n >= 27 or small)
     line += '; n is too small for the theorem' if small else '; hypotheses hold' if ok else '; HYPOTHESES FAIL'
     if build and ok:
         w = S.cycle(random.Random(1))
@@ -314,6 +369,13 @@ def perm_order(x):
 def random_gens(rng, kind):
     while True:
         m = rng.randrange(6, 12)
+        if kind in ('even', 'evenin', 'braid'):
+            a, b = rand_cycles(rng, m, [1, 2, 3, 6] if kind != 'braid' else list(range(1, 9))), rand_cycles(rng, m, list(range(1, 9)))
+            if kind == 'braid':                   # make ab an element of order 3
+                b = perm_mul(tuple(sorted(range(m), key=lambda i: a[i])), rand_cycles(rng, m, [1, 3]))
+            if perm_order(b) % 2 == 0 and perm_order(b) > 2 and (perm_order(perm_mul(a, b)) == 3 if kind == 'braid' else perm_order(a) == 6):
+                return a, b
+            continue
         if kind == 'three':
             a, b, c = (rand_cycles(rng, m, [1, 2]) for _ in range(3))
             if perm_order(perm_mul(a, b)) == 3 and {perm_order(a), perm_order(b), perm_order(c)} == {2} and c not in (a, b):
@@ -326,7 +388,7 @@ def random_gens(rng, kind):
 
 def random_main(count):
     rng, good = random.Random(2), True
-    for kind in ('three', 'six', 'sixsix'):
+    for kind in ('three', 'six', 'sixsix', 'even', 'evenin', 'braid'):
         seen = done = 0
         while done < count:
             gens = random_gens(rng, kind)
@@ -339,7 +401,7 @@ def random_main(count):
                 continue
             n = S.h1()
             seen += 1
-            if n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or n >= 27):
+            if not S.connected or n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or n >= 27):
                 continue
             done += 1
             w = S.cycle(rng)
@@ -360,34 +422,58 @@ def perm(m, cycles):
     return tuple(r)
 
 
-def examples():
+def examples(which):
     def pgl(p, kind, gens, build=True, small=False):
         mul, norm = mat_mul(p)
         return run('PGL(2,%d)' % p, kind, [norm(x) for x in gens], mul, (1, 0, 0, 1), build, small)
 
-    def sym(m, kind, *gens):
-        return run('S_%d' % m, kind, [perm(m, x) for x in gens], perm_mul, tuple(range(m)))
+    def sym(m, kind, *gens, name='S_%d', older=False):
+        m = m + 2 if 'Z' in name else m
+        return run(name % (m - 2 if 'Z' in name else m), kind, [perm(m, x) for x in gens], perm_mul, tuple(range(m)), older=older)
 
     ok = True
-    print('Theorem 1: a, b, c')
-    ok &= pgl(11, 'three', [(1, 0, 6, 10), (1, 5, 0, 10), (1, 4, 6, 10)])
-    ok &= pgl(19, 'three', [(1, 16, 17, 18), (1, 12, 13, 18), (1, 16, 1, 18)])
-    ok &= pgl(53, 'three', [(1, 25, 5, 52), (1, 21, 20, 52), (1, 32, 31, 52)], False)
-    print('Theorem 2 (a): a, x')
-    ok &= sym(7, 'six', '03 14 26', '046 15')
-    ok &= sym(8, 'six', '07 25 46', '053 14 267')
-    ok &= pgl(53, 'six', [(1, 5, 30, 52), (1, 50, 27, 6)], False)
-    print('Theorem 3 (a): a, b')
-    ok &= sym(6, 'sixsix', '013 25', '041523')
-    ok &= sym(7, 'sixsix', '061 45', '014236')
-    ok &= sym(7, 'sixsix', '023541', '031546')
-    print('Outside the theorems: n odd and small')
-    ok &= pgl(13, 'three', [(1, 5, 8, 12), (0, 1, 5, 0), (1, 9, 5, 12)], small=True)
-    ok &= pgl(17, 'six', [(1, 6, 16, 16), (1, 4, 13, 6)], small=True)
+    if 1 in which:
+        print('Theorem 1: a, b, c')
+        ok &= pgl(11, 'three', [(1, 0, 6, 10), (1, 5, 0, 10), (1, 4, 6, 10)])
+        ok &= pgl(19, 'three', [(1, 16, 17, 18), (1, 12, 13, 18), (1, 16, 1, 18)])
+        ok &= pgl(53, 'three', [(1, 25, 5, 52), (1, 21, 20, 52), (1, 32, 31, 52)], False)
+    if 2 in which:
+        print('Theorem 2 (a): a, x')
+        ok &= sym(7, 'six', '03 14 26', '046 15')
+        ok &= sym(8, 'six', '07 25 46', '053 14 267')
+        ok &= pgl(53, 'six', [(1, 5, 30, 52), (1, 50, 27, 6)], False)
+    if 3 in which:
+        print('Theorem 3 (a): a, b')
+        ok &= sym(6, 'sixsix', '013 25', '041523')
+        ok &= sym(7, 'sixsix', '061 45', '014236')
+        ok &= sym(7, 'sixsix', '023541', '031546')
+    if 4 in which:
+        print('Theorem 4 (i), (a): a, b; K has the even permutations, or the matrices whose determinant is a square')
+        ok &= sym(7, 'even', '15 364', '03145 26')
+        ok &= sym(7, 'even', '016453', '061 2534')
+        ok &= sym(8, 'even', '142537', '02351647')
+        ok &= pgl(53, 'even', [(1, 43, 27, 28), (1, 19, 6, 40)], False)
+        print('Theorem 4 (ii), (a): a, b; Z/2 permutes two more symbols; K = S_m')
+        ok &= sym(6, 'evenin', '042 15', '04523 67', name='S_%d x Z/2')
+        ok &= sym(7, 'evenin', '153426', '0412653 78', name='S_%d x Z/2')
+        ok &= sym(7, 'evenin', '143562', '012 3546 78', name='S_%d x Z/2')
+        ok &= sym(7, 'evenin', '034621', '01534 78', name='S_%d x Z/2')
+        print('Theorem 4 (ii), (c): a, b; K has the even permutations')
+        ok &= sym(7, 'evenin', '054 16 23', '03214 56', older=True)
+        ok &= sym(7, 'evenin', '045 13 26', '0426 135', older=True)
+    if 5 in which:
+        print('Theorem 5 (a): a, b')
+        ok &= sym(7, 'braid', '06 14235', '04316 25')
+        ok &= sym(7, 'braid', '045126', '0163 254')
+        ok &= pgl(53, 'braid', [(1, 32, 48, 33), (1, 35, 12, 47)], False)
+    if 0 in which:
+        print('Outside the theorems: n odd and small')
+        ok &= pgl(13, 'three', [(1, 5, 8, 12), (0, 1, 5, 0), (1, 9, 5, 12)], small=True)
+        ok &= pgl(17, 'six', [(1, 6, 16, 16), (1, 4, 13, 6)], small=True)
     return ok
 
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['random']:
         sys.exit(0 if random_main(int(sys.argv[2])) else 1)
-    sys.exit(0 if examples() else 1)
+    sys.exit(0 if examples([int(k) for k in sys.argv[1:]] or [1, 2, 3, 4, 5, 0]) else 1)

@@ -37,6 +37,7 @@ import PancakeBounds.BurntRounds
 import PancakeBounds.Copies
 import PancakeBounds.CopiesCheck
 import PancakeBounds.CopiesData
+import PancakeBounds.CopyRate
 import PancakeBounds.Drop
 import PancakeBounds.FourThirds
 import PancakeBounds.FourThirdsProof
