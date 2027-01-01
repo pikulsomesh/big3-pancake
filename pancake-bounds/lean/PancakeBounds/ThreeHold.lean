@@ -46,9 +46,9 @@ theorem rule_dg (hH : 0 < H) {x t x' : ℤ} (hC : Clean n H p top 50 x) (hC' : C
   have r1 : rr (pic₂ H φ x t x') (t + 1) = 2 := by rw [hr _ (by omega) (by omega)]; split_ifs <;> omega
   have r2 : rr (pic₂ H φ x t x') (t + 2) = 1 := by rw [hr _ (by omega) (by omega)]; split_ifs <;> omega
   have r3 : rr (pic₂ H φ x t x') (t + 3) = 2 := by rw [hr _ (by omega) (by omega)]; split_ifs <;> omega
-  have b1 : Ball p 1 x (t + 2) := h6 ▸ b0.up
+  have b1 : Ball p 1 x (t + 2) := h6 ▸ b0.pup
   have b2 : Ball p 2 x (t + 3) := by have := b1.add1; rwa [show t + 2 + 1 = t + 3 by ring] at this
-  have b1' : Ball p 1 x' (t + 1) := h7 ▸ b0'.up
+  have b1' : Ball p 1 x' (t + 1) := h7 ▸ b0'.pup
   have b2' : Ball p 2 x' t := by have := b1'.sub1; rwa [show t + 1 - 1 = t by ring] at this
   obtain ⟨dir, h⟩ := Ins.list (p := p) (ψ := pic₂ H φ x t x') (m := x) SC.s0_good (by decide) (by decide) (by decide) [⟨0, 3, x - 1, 1⟩, ⟨3, 2, t + 2, 1⟩] [x - 1, x, x + 1, t + 2, t + 3] rfl rfl
     fl![by lst, by lst] (List.pairwise_cons.2 ⟨fl![fun z a b => by unfold Bk.In at a b; norm_num at a b; omega], List.pairwise_singleton _ _⟩)
@@ -109,10 +109,10 @@ theorem rule_dp (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) {e 
     (ht4 : p (q + d) ≠ m + 2 * e) (hb : ((p (m + 2 * e) : ℤ) : ZMod 3) ≠ m) (hbn : p (m + 2 * e) / H = m / H) (hb1 : p (m + 2 * e) ≠ m + e) : Dp n H p top m := by
   refine ⟨hC, fun φ hφ => ?_⟩
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 1 m q := hq ▸ b0.up
+  have b1 : Ball p 1 m q := hq ▸ b0.pup
   have b2 := b1.addd hd
   have b3 := b1.add2 hd
-  have b4 := b2.up
+  have b4 := b2.pup
   have z0 : (m - ((φ (m / H)).val : ℤ)) % 3 = 0 := (zm _ _).1 (by rw [zv, hφ])
   have hψ : ∀ x, x / H = m / H → pic₀ H φ x = ((φ (m / H)).val : ℤ) := fun x h => by unfold pic₀; rw [h]
   have hr : ∀ x, x / H = m / H → rr (pic₀ H φ) x = (x - m) % 3 := fun x h => by unfold rr; rw [hψ x h]; omega

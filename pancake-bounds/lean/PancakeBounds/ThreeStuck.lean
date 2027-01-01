@@ -40,7 +40,7 @@ theorem rule_y (hH : 0 < H) {q d e : ℤ} (hC : Clean n H p top 50 m) (hcr : ¬ 
     (hR : ∀ r ∈ R, Ex p (Rl (Kp H φ m) [q]) ([m - e, m, m + e, q, q + d, q + 2 * d].getD r.1 0) ([m - e, m, m + e, q, q + d, q + 2 * d].getD r.2 0))
     (hst : ∀ pat ∈ Shape.s1y.stuck, ∃ r ∈ R, (r.1, r.2, true) ∈ pat ∧ r.1 < Shape.s1y.k ∧ r.2 < Shape.s1y.k) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 1 m q := hq ▸ b0.up
+  have b1 : Ball p 1 m q := hq ▸ b0.pup
   have hK := rk_of hH hC (by omega) b1 hk hq1 hq2 hd
   have hM := pic_rm (φ := φ) hH hC
   have ball : ∀ x ∈ [m - e, m, m + e, q, q + d, q + 2 * d], Ball p 12 m x :=
@@ -62,11 +62,11 @@ theorem rule_f (hH : 0 < H) {q₁ d₁ q₂ d₂ : ℤ} (hC : Clean n H p top 50
       ([m - 1, m, m + 1, q₁, q₁ + d₁, q₁ + 2 * d₁, q₂, q₂ + d₂, q₂ + 2 * d₂].getD r.2 0))
     (hst : ∀ pat ∈ Shape.s2f.stuck, ∃ r ∈ R, (r.1, r.2, true) ∈ pat ∧ r.1 < Shape.s2f.k ∧ r.2 < Shape.s2f.k) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 1 m q₁ := hq ▸ b0.up
+  have b1 : Ball p 1 m q₁ := hq ▸ b0.pup
   have hK₁ := rk_of hH hC (by omega) b1 hk₁ h11 h12 hd₁
   have b2 := b1.addd hK₁.dir
   have b3 := b1.add2 hK₁.dir
-  have b4 : Ball p 3 m q₂ := hr ▸ b2.up
+  have b4 : Ball p 3 m q₂ := hr ▸ b2.pup
   have hK₂ := rk_of hH hC (by omega) b4 hk₂ h21 h22 hd₂
   have b5 := b4.addd hK₂.dir
   have b6 := b4.add2 hK₂.dir
@@ -97,7 +97,7 @@ theorem rule_g (hH : 0 < H) {q₁ d₁ e : ℤ} (hC : Clean n H p top 50 m) (hq 
       ([m - 2 * e, m - e, m, m + e, q₁, q₁ + d₁, q₁ + 2 * d₁].getD r.2 0))
     (hst : ∀ pat ∈ Shape.s2tf.stuck, ∃ r ∈ R, (r.1, r.2, true) ∈ pat ∧ r.1 < Shape.s2tf.k ∧ r.2 < Shape.s2tf.k) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 : Ball p 1 m q₁ := hq ▸ b0.up
+  have b1 : Ball p 1 m q₁ := hq ▸ b0.pup
   have hK := rk_of hH hC (by omega) b1 hk₁ h11 h12 hd₁
   have b2 := b1.addd hK.dir
   have b3 := b1.add2 hK.dir
@@ -121,7 +121,7 @@ theorem np_s0x (a e : ℤ) : NewPair .s0x .s0xc [⟨0, 5, a, e⟩] 5 2 [(1, 4), 
 theorem rule_s0x (hH : 0 < H) (hfix : ∀ x, 0 ≤ x → x < n → p x ≠ x) (hC : Clean n H p top 50 m) (hcr : Cr p m) (hk : ¬ Kp H φ m (p m))
     (hy : ∀ x, p x = m - 1 → ¬ Kp H φ m x ∧ x ≠ p m) (hz : ∀ x, p x = m + 1 → ¬ Kp H φ m x ∧ x ≠ p m) : Gd n H p top φ m := by
   have b0 := Ball.zero (p := p) m
-  have b1 := b0.up
+  have b1 := b0.pup
   obtain ⟨n0, n1, n2⟩ := hC.ne hfix b0 (by omega)
   obtain ⟨δ, hN⟩ := new_rn hH hC (b1.mono (by omega)) hk n0 n2 n1
   have hM := pic_rm (φ := φ) hH hC
