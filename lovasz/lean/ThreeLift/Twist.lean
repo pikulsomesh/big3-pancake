@@ -3,7 +3,7 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
-/-! Functions that are multiplied by `c ≠ 1` under a symmetry: one hexagon in reserve is enough
+/-! Functions that are multiplied by `c ≠ 1` under a symmetry, before and after a hexagon is switched
 (`THREE_ORDERS.md`, section 7). -/
 
 open Finset
@@ -26,6 +26,7 @@ structure Over (Y' : Sys E') (Y : Sys E) (π : E' → E) (ζ : E' → E') : Prop
   πb : ∀ x, π (Y'.b x) = Y.b (π x)
   πF : ∀ x, Y'.Fr x ↔ Y.Fr (π x)
   πζ : ∀ x, π (ζ x) = π x
+  ζb : ∀ x, ζ (Y'.b x) = Y'.b (ζ x)
   fib : ∀ x y, π x = π y → ∃ j : ℕ, y = ζ^[j] x
   surj : Function.Surjective π
   odd : ∀ y, Odd (univ.filter fun x => π x = y).card
@@ -234,84 +235,6 @@ lemma Over.hex_zero [CharP F 2] {t : E} (ht : Y.Fr t) {f : E' → F} (hf : Tw Y'
     rwa [Y'.αα _ (Y'.Frβ _ hxF), Y'.ββ _ hxF] at h4
   · have h4 := (aux (Y'.b x) (by rw [O.πb, h3, Y.bb])).2.2.2.2.2
     rwa [Y'.bb] at h4
-
-/-- **One hexagon in reserve.** The bags of `S` are on one circle of the state `st`, and a hexagon has one point
-on it and its two other points in untouched bags. Assume that a function that is multiplied by `c` has to vanish on an
-untouched bag, and that on a bag that is cut at one of the two other points of the hexagon it is multiplied by `k`
-across the cut, where `k ≠ 0` and `k² ≠ 1`. Then for one of two states, `st` and `st` with this hexagon switched,
-every solution that is multiplied by `c` is zero. -/
-theorem Over.reserve [CharP F 2] (hc : c ≠ 0) (hs : Y.Inv st) (h1 : Y.One P bag st S) (h2 : Y.Sup bag st S) {t : E}
-    (ht : Y.Fr t) (h0 : bag t ∈ S) (ha : bag (Y.α t) ∉ S) (hb : bag (Y.β t) ∉ S)
-    (hab : bag (Y.α t) ≠ bag (Y.β t))
-    (hZ : ∀ v, v ∉ S → ∀ f : E' → F, (∀ x, f (Y'.τ x) = f x) → (∀ x, f (ζ x) = c * f x) →
-      (∀ x, bag (π x) = v → f (Y'.b x) = f x) → ∀ x, bag (π x) = v → f x = 0)
-    {k : F} (k0 : k ≠ 0) (k2 : k * k ≠ 1)
-    (hK : ∀ u, u = Y.α t ∨ u = Y.β t → ∀ f : E' → F, (∀ x, f (Y'.τ x) = f x) → (∀ x, f (ζ x) = c * f x) →
-      (∀ x, bag (π x) = bag u → π x ≠ u → π x ≠ Y.b u → f (Y'.b x) = f x) → ∀ x, π x = u → f (Y'.b x) = k * f x) :
-    ∃ st' : E → Fin 3, Y.Inv st' ∧ ∀ f : E' → F, Tw Y' π ζ P st' c f → ∀ x, f x = 0 := by
-  have hbα := B.bα ht
-  have hbβ := B.bβ ht
-  have st2 : st t = 2 := by_contra fun h3 => ha (h2 _ (Y.Frα _ ht) (by rwa [(hs _ ht).1]))
-  -- solutions for `st` vanish off the circle
-  have hout : ∀ f : E' → F, Tw Y' π ζ P st c f → ∀ x, bag (π x) ∉ S → f x = 0 := fun f hf x hx =>
-    hZ _ hx f hf.lk hf.tw (fun y hy => by
-      have h3 := hf.pr y
-      rwa [O.pair_b h2 (hy ▸ hx)] at h3) x rfl
-  by_cases hall : ∀ f : E' → F, Tw Y' π ζ P st c f → ∀ x, f x = 0
-  · exact ⟨st, hs, hall⟩
-  push Not at hall
-  obtain ⟨f₀, hf₀, x₀, hx₀⟩ := hall
-  have hx₀S : bag (π x₀) ∈ S := by_contra fun h3 => hx₀ (hout f₀ hf₀ x₀ h3)
-  refine ⟨Y.upd st t 0, inv_upd hs ht 0, fun f hf => ?_⟩
-  have hSt : ∀ x ∈ Y.hex t, bag x ∈ S → x = t ∨ x = Y.b t := by
-    intro x hx hxS
-    rcases Y.mem_hex.1 hx with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact Or.inl rfl
-    · exact absurd hxS ha
-    · exact absurd hxS hb
-    · exact absurd (hbα ▸ hxS) ha
-    · exact absurd (hbβ ▸ hxS) hb
-    · exact Or.inr rfl
-  have hcut : ∀ u, u = Y.α t ∨ u = Y.β t → ∀ x, π x = u → f (Y'.b x) = k * f x := by
-    intro u hu
-    refine hK u hu f hf.lk hf.tw fun x hx n1 n2 => ?_
-    have huS : bag u ∉ S := by rcases hu with rfl | rfl; exacts [ha, hb]
-    have hxt : π x ∉ Y.hex t := by
-      intro hxt
-      rcases Y.mem_hex.1 hxt with h3 | h3 | h3 | h3 | h3 | h3
-      · rw [h3] at hx; exact huS (hx ▸ h0)
-      · rcases hu with rfl | rfl
-        exacts [n1 h3, hab (h3 ▸ hx)]
-      · rcases hu with rfl | rfl
-        exacts [hab (h3 ▸ hx).symm, n1 h3]
-      · rcases hu with rfl | rfl
-        · exact n2 (by rw [h3, Sys.bα ht])
-        · rw [h3, hbα] at hx; exact hab hx
-      · rcases hu with rfl | rfl
-        · rw [h3, hbβ] at hx; exact hab hx.symm
-        · exact n2 (by rw [h3, Sys.bβ ht])
-      · rw [h3, B.bb] at hx; exact huS (hx ▸ h0)
-    have h3 := hf.pr x
-    rwa [pair_upd_over hxt, O.pair_b h2 (hx ▸ huS)] at h3
-  have hopp : ∀ x, π x = t → f (Y'.b x) = f x := fun x hx =>
-    O.opp B hc hs h2 h0 st2 hSt hf hf₀ hx
-      (O.nowhere B hs h1 hf₀ hx₀ hx₀S (by rw [hx]; exact B.PF _ ht) (by rw [hx]; exact h0))
-  have hzh := O.hex_zero B ht hf k0 k2 hcut hopp
-  -- so `f` is a solution for `st`
-  have hfs : Tw Y' π ζ P st c f := by
-    refine ⟨hf.lk, fun x => ?_, hf.tw, hf.out⟩
-    by_cases hx : π x ∈ Y.hex t
-    · rw [hzh x hx]
-      refine hzh _ ?_
-      rw [O.pair, pair_two ((hs.hex ht hx).trans st2), Y.b_eq _ (hex_Fr ht hx)]
-      exact hex_α ht (hex_β ht (hex_α ht hx))
-    · rw [← pair_upd_over (i := 0) hx]; exact hf.pr x
-  obtain ⟨y, hy⟩ := O.surj t
-  intro x
-  by_contra hx
-  have hxS : bag (π x) ∈ S := by_contra fun h3 => hx (hout f hfs x h3)
-  exact O.nowhere B hs h1 hfs hx hxS (x := y) (by rw [hy]; exact B.PF _ ht) (by rw [hy]; exact h0)
-    (hzh y (by rw [hy]; exact Y.self_mem t))
 
 end
 
