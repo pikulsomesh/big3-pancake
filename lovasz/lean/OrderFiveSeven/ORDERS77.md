@@ -70,4 +70,4 @@ Outside programs find the certificates. Lean checks each one in its kernel (`dec
 
 ## Checks
 
-Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. CHECKSLINE Compiled by calling `lean` directly with `-DmaxSynthPendingDepth=3`, not through `lake`.
+Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly with `-DmaxSynthPendingDepth=3`, not through `lake`.
