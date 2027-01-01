@@ -642,6 +642,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `EvenFour/` proves Theorem 7 of the same page: |bc| even, D ∩ aDa a group of rotations, and a number of neighbours other than 6 (`EvenFour.hamilton_cycle_of_ne_six`; `EvenFour.hamilton_cycle_of_four` is the part with at most 4 neighbours). Nothing is assumed. `Cut.lean` has cuts of cubic arc-transitive graphs and `Count.lean` the count for systems of triples in which every vertex is in at most two triples; both can be used elsewhere.
 
+`EvenSix/` proves Theorem 8 of the same page: |bc| even and D ∩ aDa a group of rotations, with no other condition (`EvenSix.hamilton_cycle_of_rotations`). Nothing is assumed. `Count.lean` has the count for systems of triples of degree three with one wrong triple, `Cuts.lean` the cuts, `Tree.lean` the labels and the tree, and `Walk.lean` a criterion for a closed walk modulo a cyclic normal subgroup. `Data.lean` holds coset tables written by [`../make_six_certs.py`](../make_six_certs.py), and the kernel checks them. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
