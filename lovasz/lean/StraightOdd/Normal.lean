@@ -120,7 +120,7 @@ lemma two_parts {Y₁ Y₂ : N.P} (hne : Y₁ ≠ Y₂) (hp : pp N w Y₁ + pp N
 /-- There is a big part. -/
 lemma normal_big {g b θ : ℚ} (h5 : 5 ≤ n) (hodd : n % 2 = 1) (g1 : 1 ≤ g) (g2 : g ≤ 2) (b0 : 0 ≤ b)
     (t0 : 0 ≤ θ) (t1 : θ ≤ 1 / 2)
-    (hp : (7 ≤ n ∧ g = 1 ∧ b = 2 ∧ θ ≤ 3 / 10) ∨ (n = 5 ∧ g = 149 / 100 ∧ b = 3 ∧ θ ≤ 2 / 5))
+    (hp : (7 ≤ n ∧ g = 1 ∧ b = 2 ∧ θ ≤ 3 / 10) ∨ (n = 5 ∧ g = 7 / 5 ∧ b = 3 ∧ θ ≤ 2 / 5))
     (R : Rules n (sch2 n g b θ h5 hodd g1 g2 b0 t0 t1) True)
     (hb : ∃ Y : N.P, 3 ≤ sz N Y ∧ n < 2 * pp N w Y)
     (hsym : ∑ x ∈ univ.filter (fun x => w x = 2), ∑ y ∈ (univ.filter fun x => w x = 2).erase x,
@@ -188,7 +188,7 @@ lemma normal_big {g b θ : ℚ} (h5 : 5 ≤ n) (hodd : n % 2 = 1) (g1 : 1 ≤ g)
           norm_num [qm] at h5
           rw [un, ite_eq_right (by omega), ite_eq_left h, e2, h2, hρ'] at h4
           have h6 := (le_max_right _ _).trans h4
-          have h7 : max 0 (cQ N Y / u - (if (2 : ℕ) = 2 then (3 : ℚ) else 149 / 100 * (2 : ℕ))) ≤ 1 :=
+          have h7 : max 0 (cQ N Y / u - (if (2 : ℕ) = 2 then (3 : ℚ) else 7 / 5 * (2 : ℕ))) ≤ 1 :=
             max_le (by norm_num) (by norm_num; linarith)
           rw [he, Nat.cast_zero, zero_div]; linarith
       · left; rw [ite_eq_right h2]
@@ -293,7 +293,7 @@ lemma normal_big {g b θ : ℚ} (h5 : 5 ≤ n) (hodd : n % 2 = 1) (g1 : 1 ≤ g)
 theorem normal_of {g g' b θ : ℚ} (h5 : 5 ≤ n) (hodd : n % 2 = 1) (g1 : 1 ≤ g) (g2 : g < 2)
     (R : Rules n (sch1 n g h5 hodd g1 g2.le) False) (g1' : 1 ≤ g') (g2' : g' ≤ 2) (b0 : 0 ≤ b)
     (t0 : 0 ≤ θ) (t1 : θ ≤ 1 / 2)
-    (hp : (7 ≤ n ∧ g' = 1 ∧ b = 2 ∧ θ ≤ 3 / 10) ∨ (n = 5 ∧ g' = 149 / 100 ∧ b = 3 ∧ θ ≤ 2 / 5))
+    (hp : (7 ≤ n ∧ g' = 1 ∧ b = 2 ∧ θ ≤ 3 / 10) ∨ (n = 5 ∧ g' = 7 / 5 ∧ b = 3 ∧ θ ≤ 2 / 5))
     (R' : Rules n (sch2 n g' b θ h5 hodd g1' g2' b0 t0 t1) True)
     (hsym : ∑ x ∈ univ.filter (fun x => w x = 2), ∑ y ∈ (univ.filter fun x => w x = 2).erase x,
       ((univ.filter fun t => x ∈ τ t ∧ y ∈ τ t).card - 2 * u) ≤

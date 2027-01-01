@@ -45,7 +45,7 @@ def manyPay (n : ℕ) (σ : Scheme n) (sY pY : ℕ) (t : ℚ) : ℚ :=
 /-- No block lacks anything. `G` says that there is a big part. -/
 structure Rules (n : ℕ) (σ : Scheme n) (G : Prop) : Prop where
   γ1 : 1 ≤ σ.γ
-  γ5 : n = 5 → 19 / 10 ≤ σ.γ
+  γ5 : n = 5 → 19 / 10 ≤ σ.γ ∨ G
   pair : ∀ pY Q t, pY ≤ 2 → 0 ≤ Q → Q ≤ qm pY → 0 ≤ t → (2 * n : ℚ) ≤ 3 * pairPay n σ pY Q t
   one_two : ∀ s p pY r q : ℕ, ∀ cl ch P Q t c₁ c₂ : ℚ, pY ≤ 2 → 2 ≤ s + p → 2 * q ≤ r → p + pY + q = n →
     (s + p + 2 + r + q) % 2 = 0 → 2 * n + 1 ≤ s + 2 * p + (2 + pY) + r → (G → n < 2 * q) →
@@ -229,7 +229,7 @@ theorem block_paid (R : Rules n σ (∃ Y : N.P, 3 ≤ sz N Y ∧ n < 2 * pp N w
     have hSB' : S = B := by rw [← hSO, union_empty]
     subst hSB'
     have hsp := set_pay H (fb N S) (fun t => In3 N S t)
-      (fun t ht y hy => mem_filter.2 ⟨mem_univ _, ht.2 ((mem_im N).2 ⟨y, hy, rfl⟩)⟩) ?_ ?_ R.γ1 R.γ5 σ.hμ
+      (fun t ht y hy => mem_filter.2 ⟨mem_univ _, ht.2 ((mem_im N).2 ⟨y, hy, rfl⟩)⟩) ?_ ?_ R.γ1 (fun h5 => (R.γ5 h5).imp id ?_) σ.hμ
     have e0 : ∀ Y ∈ S, ∀ y ∈ univ.filter (fun y => N.π y = Y), univ.filter (fun z => N.π z = Y) = {y} := by
       intro Y hY y hy
       obtain rfl := (mem_filter.1 hy).2
@@ -246,6 +246,13 @@ theorem block_paid (R : Rules n σ (∃ Y : N.P, 3 ≤ sz N Y ∧ n < 2 * pp N w
         have := pp_le (w := w) N Y
         unfold ss; omega
       omega
+    rotate_right
+    · rintro ⟨Y, h1, h2⟩
+      have h3 : Y ∈ Sᶜ := mem_compl.2 fun h => by have := hS Y h; omega
+      have h4 := single_le_sum (f := pp N w) (fun _ _ => Nat.zero_le _) h3
+      have h6 := pw_compl (w := w) (fb N S)
+      rw [H.two, fb_compl, pw_fb, pw_fb] at h6
+      rw [pw_fb]; omega
     · rw [ecard] at hsp
       refine hsp.trans ?_
       rw [fb, ← sum_fiberwise_of_maps_to (s := univ.filter fun y => N.π y ∈ S) (t := S) (g := N.π)

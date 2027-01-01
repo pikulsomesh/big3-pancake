@@ -33,7 +33,7 @@ lemma cutOk_four : CutOk 5 4 14 :=
 
 /-- The arithmetic of a set of single vertices. -/
 lemma zero_arith {n s p r q : ℕ} {cl ch c c' g m : ℚ} (hn : n = 5 ∨ n = 7 ∨ 9 ≤ n)
-    (hg : 1 ≤ g) (hg5 : n = 5 → 19 / 10 ≤ g) (hm : m * (2 * n - 2) = n - g)
+    (hg : 1 ≤ g) (hg5 : n = 5 → 19 / 10 ≤ g ∨ p ≤ 2) (hm : m * (2 * n - 2) = n - g)
     (hT : ch ≤ (2 * n - 2) * p) (h3 : 3 ≤ s + p)
     (hr : 1 ≤ r) (hq : 2 * q ≤ r) (hp : p + q = n) (ht : 2 * n + 1 ≤ s + 2 * p + r)
     (hl : 0 ≤ cl) (hh : 0 ≤ ch)
@@ -79,24 +79,37 @@ lemma zero_arith {n s p r q : ℕ} {cl ch c c' g m : ℚ} (hn : n = 5 ∨ n = 7 
   push Not at h6 h7
   rcases hn with rfl | rfl | h9
   · -- n = 5
-    right
-    have mono2 := mono (19 / 10) (31 / 80) (hg5 rfl) (by norm_num)
     have k1 := C.kl 4 14 cutOk_four (by omega) (by omega)
     have k2 := C.kr 4 14 cutOk_four (by omega) (by omega)
-    clear mono mono1 A1 A2 D
-    rw [add_assoc]
-    refine le_trans ?_ (add_le_add_right mono2 cl)
-    refine need.trans ?_
-    have hp5 : p ≤ 5 := by omega
-    obtain rfl : q = 5 - p := by omega
-    by_cases hs : 4 ≤ s
-    · have k3 := L.kl 4 14 cutOk_four hs (by omega)
-      clear C L
-      interval_cases p <;> norm_num at k1 k2 k3 hc hc' ⊢ <;> linarith
-    · have k3 := L.sl
-      clear C L
-      interval_cases p <;> first | omega | skip
-      all_goals interval_cases s <;> first | omega | (norm_num at k1 k2 k3 hc hc' ⊢; linarith)
+    rcases hg5 rfl with hg5 | hg5
+    · right
+      have mono2 := mono (19 / 10) (31 / 80) hg5 (by norm_num)
+      clear mono mono1 A1 A2 D
+      rw [add_assoc]
+      refine le_trans ?_ (add_le_add_right mono2 cl)
+      refine need.trans ?_
+      have hp5 : p ≤ 5 := by omega
+      obtain rfl : q = 5 - p := by omega
+      by_cases hs : 4 ≤ s
+      · have k3 := L.kl 4 14 cutOk_four hs (by omega)
+        clear C L
+        interval_cases p <;> norm_num at k1 k2 k3 hc hc' ⊢ <;> linarith
+      · have k3 := L.sl
+        clear C L
+        interval_cases p <;> first | omega | skip
+        all_goals interval_cases s <;> first | omega | (norm_num at k1 k2 k3 hc hc' ⊢; linarith)
+    · left
+      clear mono mono1 A1 A2 D
+      refine need.trans ?_
+      obtain rfl : q = 5 - p := by omega
+      by_cases hs : 4 ≤ s
+      · have k3 := L.kl 4 14 cutOk_four hs (by omega)
+        clear C L
+        interval_cases p <;> norm_num at k1 k2 k3 hc hc' ⊢ <;> linarith
+      · have k3 := L.sl
+        clear C L
+        interval_cases p <;> first | omega | skip
+        all_goals interval_cases s <;> first | omega | (norm_num at k1 k2 k3 hc hc' ⊢; linarith)
   · left
     have k1 := C.kl 5 25 cutOk_five (by omega) (by omega)
     have k2 := C.kr 5 25 cutOk_five (by omega) (by omega)
@@ -131,7 +144,7 @@ noncomputable def py (τ : T → Finset V) (w : V → ℕ) (u : ℕ) (g m : ℚ)
 
 /-- **Sets of single vertices are paid.** -/
 lemma set_pay (A : Finset V) (I : T → Prop) (hI : ∀ t, I t → τ t ⊆ A) (h3 : 3 ≤ A.card) (hA : A ≠ univ)
-    {g m : ℚ} (hg : 1 ≤ g) (hg5 : n = 5 → 19 / 10 ≤ g) (hm : m * (2 * n - 2) = n - g) :
+    {g m : ℚ} (hg : 1 ≤ g) (hg5 : n = 5 → 19 / 10 ≤ g ∨ pw w A ≤ 2) (hm : m * (2 * n - 2) = n - g) :
     (if A.card % 2 = 1 then (n : ℚ) else 2 * n) ≤ ∑ x ∈ A, py τ w u g m I x := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
   have hn5 := H.hn

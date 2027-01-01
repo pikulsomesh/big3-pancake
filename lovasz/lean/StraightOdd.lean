@@ -9,5 +9,10 @@ import StraightOdd.Arith
 import StraightOdd.Scheme
 import StraightOdd.Normal
 import StraightOdd.Nine
+import StraightOdd.Table
+import StraightOdd.Loop
+import StraightOdd.Fast
+import StraightOdd.Small
+import StraightOdd.SmallRules
 import StraightOdd.Cycle
 import StraightOdd.Main
