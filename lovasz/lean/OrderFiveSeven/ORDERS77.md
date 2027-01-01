@@ -19,9 +19,16 @@ In words: if ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1
 
 ## Open cases
 
-OPENCASES
+1. `Left a b c` or `Left b a c`: one of these two relations holds, as written or with a ↔ b.
+   - relation 44 of the list: (abcbcbcbcb)⁴ = 1, the same as (acbcbc)⁴ = 1;
+   - relation 57: (abcbcbcbcbcb)⁴ = 1, the same as (acbc)⁴ = 1.
+2. `openK`: abcbcacbca is a power of t, one of the two relations below holds, and the same is true with a ↔ b.
+   - relation 70: abcbcabcbcbcbabcbcbcbcbcabcbcbcbcbcbcb = 1;
+   - relation 55: (abcbcbcbcbabcbcbcbcbcb)² = 1, the same as (acbcbcacbc)² = 1.
 
-`a ↔ b` means that a and b are exchanged in the word. t = abac.
+`openK` also names the word abcbcbcacbcbca with relation 57 on both sides, but that is contained in 1.
+
+Here a ↔ b means that a and b are exchanged in the word, and t = abac.
 
 ## How this compares with the written proof
 

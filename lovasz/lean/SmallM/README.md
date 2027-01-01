@@ -8,6 +8,8 @@ This folder proves Theorem A of [`../../small_m/SMALL_M.md`](../../small_m/SMALL
 
 **|bc| = 5**, `SmallM.hamilton_cycle_of_five`: the same with |bc| = 5, (bc)⁵ = 1, |ac| ≥ 5 and at most 28 letters a. The page has 38 letters.
 
+**Few letters**, `SmallM.hamilton_cycle_of_four_letters` in `FourLetters.lean`: |ac|, |bc| ≥ 3, and every relation with at most four letters a, or with at most four letters b, holds in the Coxeter group with the same orders of ab, bc and ac. Then there is a Hamilton cycle. It uses the theorem above, `../ExplodeSharp` and the theorems for orders 3, 4 and (5, 5).
+
 Theorem B is not here but in [`../FewCommon`](../FewCommon/README.md), with 400 J instead of 100 J.
 
 **What to read to trust it.** The statement and `OddOrders.NoShort` (`../OddOrders/Chain.lean`), the condition on relations. Everything else in the statement is mathlib's own.
@@ -39,6 +41,7 @@ Theorem B is not here but in [`../FewCommon`](../FewCommon/README.md), with 400 
 | `Cut.lean` | few edges leave a large set, and it is dense |
 | `Large.lean`, `Many.lean` | the numbers for large sets, and many hexagons leave a large set |
 | `Main.lean` | the theorems |
+| `FourLetters.lean` | the version with few letters |
 
 In `../Explicit` and `../Sparse` some lemmas were stated for more cases, so that they can be used here. The main theorems of those folders are the same as before; some inner lemmas ask for less or have an extra condition.
 

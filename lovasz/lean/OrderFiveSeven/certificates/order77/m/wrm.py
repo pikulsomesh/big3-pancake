@@ -55,6 +55,7 @@ LEV={}
 for f in _g.glob('m/lev*.json'): LEV[int(f[5:-5].replace('lev',''))]=json.load(open(f))
 wcall=lambda c:f"{'ok2_spec' if '⟩, ⟨' in c else 'WD.spec'} B.O ⟨{c}, by decide +kernel⟩"
 
+LVF=[]
 for k in TONE:
     if k in (46,47): continue
     j,i=it(k); s+=f'theorem {nmi(k)} (B : Both a b c χ) (h : Item a b c {j} {i}) : OrderFive.HC a b c := '
@@ -63,8 +64,11 @@ for k in TONE:
         f=f"Fin_I{k} B.O B.O' B.L" if k in QF else f'Fin_I{k} B.O ⟨B.L.xa, B.L.xb, B.L.xc⟩ B.L.gen'
         lev=LEV.get(k,[]); t=f'  have h0 := h.rel B.O.I\n'; rr=f'itemR {j} {i}'
         for z,L in enumerate(lev):
-            ws='['+', '.join(nu(w) for w,_ in L)+']'; rr+=f' ++ {ws}'
-            cl=', '.join(f"({wcall(c)}) h{z}" for _,c in L)
+            ws='['+', '.join(nu(w) for w,_ in L)+']'; rr0=rr; rr+=f' ++ {ws}'
+            for q,(w,c) in enumerate(L):
+                st=f'∃ E F : ED, ok2 ({rr0}) {nu(w)} E F = true' if '⟩, ⟨' in c else f'∃ C : WD, C.ok ({rr0}) {nu(w)} = true'
+                LVF.append(f'theorem lev{k}_{z}_{q} : {st} := ⟨{c}, by decide +kernel⟩\n\n')
+            cl=', '.join(f"({'ok2_spec' if '⟩, ⟨' in c else 'WD.spec'} B.O lev{k}_{z}_{q}) h{z}" for q,(_,c) in enumerate(L))
             t+=f"  have s{z} : ∀ v ∈ {ws}, ev a b c v = 1 := by\n    simp only [List.mem_cons, List.not_mem_nil, or_false]\n    rintro v ({' | '.join(['rfl']*len(L))})\n    exacts [{cl}]\n"
             t+=f'  have h{z+1} := rel_app h{z} s{z}\n'
         s+=f'by\n  have e : Fin_I{k}_R = {rr} := by decide +kernel\n{t}  exact {f} (by rw [e]; exact h{len(lev)})\n\n'
@@ -93,12 +97,14 @@ theorem loop_pairs (B : Both a b c χ) {{k : (ℕ × ℕ) × (ℕ × ℕ)}} (hk 
   exacts [{', '.join(f"pair{k}_{l} B h h'" for k,l in spk)}]
 
 '''
-imp='import OrderFiveSeven.Coset\n'+'\n'.join(f'import OrderFiveSeven.Checked.{x}' for x in ['LoopB3','LoopB4','LoopC2','LoopC4','LoopB7','LoopD4']+[f'Item{k}' for k in (46,47) if k in TONE]+[f'FinI{k}' for k in FIN+QF]+list(SF))
+imp='import OrderFiveSeven.Coset\n'+'\n'.join(f'import OrderFiveSeven.Checked.{x}' for x in ['ItemLev','LoopB3','LoopB4','LoopC2','LoopC4','LoopB7','LoopD4']+[f'Item{k}' for k in (46,47) if k in TONE]+[f'FinI{k}' for k in FIN+QF]+list(SF))
 h=H('Combinations of a word and a relation that are settled on one side, and pairs of them with a short loop.','items77.py').replace('import OrderFiveSeven.Impossible',imp)
 for n,x in SF.items():
     im='import OrderFiveSeven.Coset\n'+'\n'.join(f'import OrderFiveSeven.Checked.Loop{l}' for l in ('B3','B4','C2','B7') if f' loop{l}\n' in x)
     open(C_+n+'.lean','w').write(compact(H('Pairs of combinations with a short loop.','items77.py').replace('import OrderFiveSeven.Impossible',im)+'open OrderSix PathTheorem HardCase\n\nuniverse u\n\nvariable {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {χ : G →* ℤˣ}\n\n'+x+'end OrderFiveSeven\n')); print(n,len(x))
 
+LEVS=''.join(LVF)
+open(C_+'ItemLev.lean','w').write(compact(H('Relations that follow from a word and a relation.','items77.py').replace('import OrderFiveSeven.Impossible','import OrderFiveSeven.Coset\nimport OrderFiveSeven.Impossible').replace('set_option maxRecDepth 100000','set_option maxRecDepth 100000\nset_option maxHeartbeats 0')+LEVS+'end OrderFiveSeven\n'))
 open(C_+'Items77.lean','w').write(compact(h+'open OrderSix PathTheorem HardCase\n\n'+s+'end OrderFiveSeven\n')); print('items',len(s))
 # all relations, all keys
 last=[]

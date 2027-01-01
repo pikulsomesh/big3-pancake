@@ -13,7 +13,7 @@ for r,(c,z) in [(k,v) for k,v in Z.items() if isinstance(k,tuple)]:
     Rs=f'.one {r[0]}' if len(r)==1 else f'.two ({r[0]}, {r[1]})'
     if c=='one': s+=f'famOne_ok O L (R := {Rs}) (by simp [famOne]) h'
     elif c=='two': s+=f'famTwo_ok O L L.gen (R := {Rs}) (by simp [famTwo]) h'
-    elif z is None: s+=call(c,'fun v hv => h v (by simpa [Fin_%s_R] using hv)'%c if 0 else f'by have e : Fin_{c}_R = {R} := by decide +kernel\n             rw [e]; exact h')
+    elif z is None: s+=call(c,'fun v hv => h v (by simpa [Fin_%s_R] using hv)'%c if 0 else f'by\n    rw [show Fin_{c}_R = {R} from by decide +kernel]; exact h')
     else: s+=call(c,f'dr_spec O ⟨{z}, by decide +kernel⟩ h')
     s+='\n\n'
 r1=[r for r in Z if isinstance(r,tuple) and len(r)==1]; one=[(n,) for n in ct.extra]; two=[tuple(p) for p in ct.extraP]

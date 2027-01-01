@@ -350,6 +350,8 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `OrderFiveSeven/` proves Theorem F′ of [`../order57/ORDER57.md`](../order57/ORDER57.md) (`OrderFiveSeven.hamilton_cycle_of_orders_5_7`): if (ab)³ = 1, one of |ac|, |bc| is 5 and the other one 7, and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle. Nothing published is assumed. See [its own page](OrderFiveSeven/README.md).
 
+`OrderFiveSeven/Final77.lean` is about |ac| = |bc| = 7 (`OrderFiveSeven.hamilton_cycle_or_open_7_7`): if (ab)³ = 1, ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1, the Cayley graph has a Hamilton cycle, or one of a few named relations holds. These open cases are in the statement. Nothing published is assumed. See [its page](OrderFiveSeven/ORDERS77.md).
+
 ## A ring that leaves the other hexagons connected
 
 `Tutte/` proves Lemmas 1 and 2, Theorem 6 and section 7 of [`../CONNECTED.md`](../CONNECTED.md). Theorem 6 says: for bipartite graphs with (ab)³ = 1, outside finitely many short relations, some ring of hexagons with a letter aba leaves the other hexagons connected, and its chords are described. Nothing published is assumed. This is one half of a plan and gives no new Hamilton cycle by itself. `Tutte/Connectivity.lean` has Hamidoune's theorem that a connected arc-transitive digraph has connectivity equal to its degree. The statements and the proof, which is shorter than the written one, are on [its own page](Tutte/README.md).
@@ -681,6 +683,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
 
 `SmallM/` proves Theorem A of [`../small_m/SMALL_M.md`](../small_m/SMALL_M.md). For |bc| ≥ 7 it is the statement of `Sparse/` with 7 instead of 21 (`SmallM.hamilton_cycle_of_noShort`); for |bc| = 6 and 5 one needs |ac| ≥ 5 and no extra relation with at most 18 and 28 letters a (`SmallM.hamilton_cycle_of_six`, `SmallM.hamilton_cycle_of_five`). Nothing published is assumed. See [its page](SmallM/README.md).
+
+`SmallM/FourLetters.lean` combines this with the theorems for even |bc| and for orders 3, 4 and 5 (`SmallM.hamilton_cycle_of_four_letters`): if (ab)³ = 1, |ac|, |bc| ≥ 3 and every relation with at most four letters a, or with at most four letters b, holds in the Coxeter group with the same orders of ab, bc and ac, the Cayley graph has a Hamilton cycle.
 
 `FewCommon/` proves Theorem B of the same page with the constant 400 instead of 100: D ∩ aDa = 1, two points have at most J common neighbours, |bc| ≥ 400 J. Nothing published is assumed. The main statement is `FewCommon.hamilton_cycle_of_common`. See [its page](FewCommon/README.md).
 

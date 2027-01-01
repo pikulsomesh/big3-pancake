@@ -2243,8 +2243,8 @@ a4682979a477206c156e000100040ab70003b04eb0612a182a162a1428a728a928ab761e761c761a
 L 0 15 a08e0020001e001c001a0018bfb2bfafaadb0a120a100a0e0a0cbfa0a3270151a0a1a09d003800020000")], by decide +kernel⟩ h)
 
 theorem re_15163_40349 (O : OkS a b c 7 7) (O' : OkS b a c 7 7) (L : HardCase.Loop a b c χ) (h : ∀ v ∈ [cyc (dig 15163), cyc (dig 40349)], OrderSix.ev a b c v = 1) : OrderFive.HC a b c :=
-  Fin_15163_40349 O ⟨L.xa, L.xb, L.xc⟩ L.gen (by have e : Fin_15163_40349_R = [cyc (dig 15163), cyc (dig 40349)] := by decide +kernel
-             rw [e]; exact h)
+  Fin_15163_40349 O ⟨L.xa, L.xb, L.xc⟩ L.gen (by
+    rw [show Fin_15163_40349_R = [cyc (dig 15163), cyc (dig 40349)] from by decide +kernel]; exact h)
 
 theorem re_26505_9165 (O : OkS a b c 7 7) (O' : OkS b a c 7 7) (L : HardCase.Loop a b c χ) (h : ∀ v ∈ [cyc (dig 26505), cyc (dig 9165)], OrderSix.ev a b c v = 1) : OrderFive.HC a b c :=
   Fin_26505_9165 O ⟨L.xa, L.xb, L.xc⟩ L.gen (dr_spec O ⟨[(tab% "E F 6 7 23 25 N L 7e05e7e75e5c766dc5a6c65a58665d8565e55654564d4524c45290453d08e3d08e8c352cc8a2d24a88251c8861d14684140c4420c0424004 L 2334140628e8626086
