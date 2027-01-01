@@ -605,7 +605,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `EvenSmall/` proves [`../EVEN_OVERLAP_SMALL.md`](../EVEN_OVERLAP_SMALL.md): the statements of `EvenRot/` with 10 instead of 44 (`EvenSmall.hamilton_cycle_of_rotations`, `EvenSmall.hamilton_cycle_of_sq_mem`, `EvenSmall.hamilton_cycle_of_central_reflection`). Nothing published is assumed. Compiled and checked in the same way.
 
-`EvenEight/` proves Theorems 4 to 6 of the same page: 8 neighbours are enough if D ∩ aDa is a group of rotations of even order (`EvenEight.hamilton_cycle_of_even_inter`) or contains a reflection r with (rb)² in it (`EvenEight.hamilton_cycle_of_sq_mem`, `EvenEight.hamilton_cycle_of_central_reflection`). Nothing is assumed. `CertData.lean` and `TurnData.lean` hold coset tables written by [`../make_eight_certs.py`](../make_eight_certs.py), and the kernel checks them.
+`EvenEight/` proves Theorems 4 to 6 of the same page: 8 neighbours are enough if |bc| is even and D ∩ aDa is a group of rotations (`EvenEight.hamilton_cycle_of_rotations`; `EvenEight.hamilton_cycle_of_even_inter` is the part of even order) or contains a reflection r with (rb)² in it (`EvenEight.hamilton_cycle_of_sq_mem`, `EvenEight.hamilton_cycle_of_central_reflection`). Nothing is assumed. `CertData.lean` and `TurnData.lean` hold coset tables written by [`../make_eight_certs.py`](../make_eight_certs.py), and the kernel checks them.
 
 ## A face that is the set of all neighbours of a point
 
