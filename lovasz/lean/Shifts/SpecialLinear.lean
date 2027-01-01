@@ -432,19 +432,6 @@ theorem transv_full [FiniteDimensional F W] (U : Submodule F W) :
       rw [← hsu]; exact (s : W ≃ₗ[F] W).symm_apply_apply u
     · rw [hH, hf, h0, zero_smul, add_zero]
 
-/-- From tours to Hamilton cycles, with a prescribed edge. -/
-theorem AllEdges.cycle {G X : Type*} [Group G] [MulAction G X] [Fintype X] [DecidableEq X]
-    [MulAction.IsPretransitive G X] {S : Set G} (hfull : AllEdges S X) (h3 : 3 ≤ Fintype.card X)
-    {Γ : SimpleGraph X} (hadj : ∀ s ∈ S, ∀ x : X, s • x = x ∨ Γ.Adj x (s • x)) {r : G} (hr : r ∈ S)
-    {x : X} (hrx : r • x ≠ x) : ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges := by
-  refine EdgeFull.cycle (S := S) h3 (fun y t ht _ hty => ?_) hadj hr hrx
-  have : MulAction.orbit (⊤ : Subgroup G) y = Set.univ := by
-    ext z
-    simp only [Set.mem_univ, iff_true]
-    obtain ⟨g, rfl⟩ := MulAction.exists_smul_eq G y z
-    exact ⟨⟨g, trivial⟩, rfl⟩
-  rw [this]; exact hfull y t ht hty
-
 section matrix
 open Matrix
 
