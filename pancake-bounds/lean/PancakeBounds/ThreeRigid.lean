@@ -110,7 +110,7 @@ theorem inj3 (F : ZMod 3 → ZMod 3) (h : ∀ f, F (f - 1) ≠ F f) : Function.I
 theorem rigid (S : ℕ → ZMod 3 → (ℤ → ZMod 3) → Prop) (k : ℕ) (hk : 5 ≤ k) (I : ℤ)
     (h1 : ∀ j < k, ∀ c, ∃ J, J ≠ I ∧ ∃ α : ZMod 3, ∀ φ, S j c φ → φ J = α)
     (h2 : ∀ f φ, φ I = f → ∀ j₁ j₂ j₃, j₁ < j₂ → j₂ < j₃ → j₃ < k → S j₁ (f - 1) φ ∨ S j₂ f φ ∨ S j₃ (f + 1) φ)
-    (h3 : ∀ j c φ φ', S j c φ → (∀ i, i ≠ I → φ' i = φ i) → S j c φ') :
+    (h3 : ∀ j < k, ∀ c φ φ', S j c φ → (∀ i, i ≠ I → φ' i = φ i) → S j c φ') :
     ∃ J, J ≠ I ∧ ∃ Φ : ZMod 3 → ZMod 3, Function.Injective Φ ∧ ∀ j, 0 < j → j + 1 < k → ∀ c φ, φ J = Φ c → S j c φ := by
   have h1' : ∀ j c, ∃ J, J ≠ I ∧ ∃ α : ZMod 3, j < k → ∀ φ, S j c φ → φ J = α := fun j c => by
     by_cases hj : j < k
@@ -149,5 +149,5 @@ theorem rigid (S : ℕ → ZMod 3 → (ℤ → ZMod 3) → Prop) (k : ℕ) (hk :
   have h4 : S j c (Function.update φ I c) := by
     refine g _ (Function.update_self _ _ _) ?_
     rw [Function.update_of_ne (hJ j c), (e1 c j a b).1, (e1 c j a b).2, e3 c, h]
-  exact h3 j c _ φ h4 fun i hi => (Function.update_of_ne hi _ _).symm
+  exact h3 j (by omega) c _ φ h4 fun i hi => (Function.update_of_ne hi _ _).symm
 end Pancake.Three
