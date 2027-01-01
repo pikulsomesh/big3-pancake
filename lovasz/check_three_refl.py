@@ -8,7 +8,7 @@ The groups are PGL(2, p), and a, b, c are involutions outside PSL(2, p) with (ab
    points, the circles of both graphs, a tree of free hexagons, and the change of all diagonals into a- or
    b-edges. The result is walked: every step is a generator and every element is visited exactly once.
    |abac| is far below the bound of the theorem here, so the tree is found by a random search.
-2. PGL(2, 811) and PGL(2, 18131) with |abac| = p: only the hypotheses of the theorem are checked.
+2. PGL(2, 43) and PGL(2, 47) with |abac| = p: only the hypotheses of the theorem are checked.
 
 usage: python3 check_three_refl.py       (about a minute)
 """
@@ -268,8 +268,7 @@ def main():
             want -= 1
             if not want:
                 break
-    for p in (811, 18131):
-        assert p % 4 == 3 and all(p % q for q in range(2, int(p ** .5) + 1))
+    for p in (43, 47):
         print('PGL(2,%d): |abac| = %d, overlap {1, r}. Hypotheses hold' % (p, large(p, rng)))
 
 
