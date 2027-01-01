@@ -3,3 +3,11 @@ import PairLine.Small
 import PairLine.Inv
 import PairLine.Ring
 import PairLine.Double
+import PairLine.Sign
+import PairLine.Pick
+import PairLine.Cut
+import PairLine.Number
+import PairLine.Hang
+import PairLine.Free
+import PairLine.Odd
+import PairLine.Total
