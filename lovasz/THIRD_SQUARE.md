@@ -1,6 +1,6 @@
 # ⟨aba, c⟩ with a reflection r in the overlap and (r · aba)² in the overlap
 
-**Status.** The theorem is proved in Lean with nothing assumed ([lean/ThreeEven](lean/ThreeEven)). Written by an AI session on 1 January 2027. It joins the trees of [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) with the lift of [THREE_ORDERS.md](THREE_ORDERS.md), section 7. The steps that are on no other page are sections 2 and 3, the lemma in section 5, and sections 6 to 8. No human has reviewed this. A second AI session has not checked it yet. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see [OPEN_CASES.md](OPEN_CASES.md).
+**Status.** The theorem is proved in Lean with nothing assumed ([lean/ThreeEven](lean/ThreeEven)). Written by an AI session on 1 January 2027. It joins the trees of [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) with the lift of [THREE_ORDERS.md](THREE_ORDERS.md), section 7. The steps that are on no other page are sections 2 and 3, the lemma in section 5, and sections 6 to 8. No human has reviewed this. A second AI session found no gap: it checked sections 2, 3 and 5 to 8 line by line and read section 4, compiled the Lean files and ran the proof checker on them, and tried section 7 with its own program in about 150 cases. It walked no Hamilton cycle for section 7, and it left the counts for the trees to Lean. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see [OPEN_CASES.md](OPEN_CASES.md).
 
 ## The result
 
