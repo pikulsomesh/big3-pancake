@@ -16,7 +16,7 @@ variable {V V' T : Type u} [Fintype V] [Fintype V'] [Fintype T] {σ : T → Fins
   {τ : T → Finset V'} {π : V' → V} {κ : V' → V'} {kT : T → T} {n u : ℕ}
 
 section
-variable (E : Dbl σ w τ π κ kT) (S : SysD σ w n u)
+variable (E : Dbl σ w τ π κ kT) (S : SysB σ w n u)
 include E S
 
 /-- The degree of a vertex of the cover. -/
@@ -187,12 +187,13 @@ lemma cT_le (B : Finset N.P) (Y : N.P) : (cT N B Y / u : ℚ) ≤ n * sz N Y - a
     exact_mod_cast sum_le_sum fun t _ => by split_ifs <;> simp
   exact div_le_div_of_nonneg_right h6 (by positivity)
 
+omit S in
 /-- Every part pays the blocks that contain it. -/
-lemma exists_shareD (Y : N.P) : ∃ x : Finset N.P → ℚ,
+lemma exists_shareD (S : SysD σ w n u) (Y : N.P) : ∃ x : Finset N.P → ℚ,
     ∑ B ∈ (big N).filter (fun B => Y ∈ B), x B ≤
       gD N π w n u Y + (n - 1) * ((big N).filter fun B => Y ∈ B).card ∧
     ∀ B, ShD N π w n u B Y (x B) := by
-  obtain ⟨h1, h2, h3⟩ := part_D E S N Y
+  obtain ⟨h1, h2, h3⟩ := part_D E S.toSysB N Y
   have hn : (5 : ℚ) ≤ n := by exact_mod_cast S.hn
   have hn' : n = 5 ∨ (6 : ℚ) ≤ n ∧ n ≠ 5 := by
     have := S.hn

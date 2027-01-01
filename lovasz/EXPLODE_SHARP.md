@@ -189,4 +189,4 @@ Let K = 1 and let |bc| be even. **Then X has a Hamilton cycle, whatever |ac| is*
 
 With a and b exchanged, the same holds for |ac| even and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1. So if both overlaps are trivial, what remains has |ac| and |bc| odd.
 
-For |bc| odd see [CHAINS.md](CHAINS.md) and [ODD_SHARP.md](ODD_SHARP.md). For |K| even 10 neighbours are enough, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
+For |bc| odd see [CHAINS.md](CHAINS.md) and [ODD_SHARP.md](ODD_SHARP.md). For |K| even 8 neighbours are enough, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).

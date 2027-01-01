@@ -159,4 +159,4 @@ All groups here are far below the bounds of the theorems. The programs are not i
 
 ## 8. What is left for |bc| even
 
-Better bounds are in [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) and [LARGE_DEGREE.md](LARGE_DEGREE.md): nothing is left if K contains only powers of bc and d ≥ 10, if K contains a reflection r with (rb)² ∈ K₀ and m′ ≥ 10, or for m′ ≥ 2.7 · 10⁶. So in an open case with m′ ≥ 10, K contains a reflection r = sⁿb modulo K₀ with (rb)² ∉ K₀, m′ < 32·10¹² (J + 1), and 10³² min(n, m′ − n) > m′.
+Better bounds are in [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) and [LARGE_DEGREE.md](LARGE_DEGREE.md): nothing is left if K contains only powers of bc and d ≥ 10 (d ≥ 8 for |K| even), if K contains a reflection r with (rb)² ∈ K₀ and m′ ≥ 8, or for m′ ≥ 2.7 · 10⁶. So in an open case with m′ ≥ 10, K contains a reflection r = sⁿb modulo K₀ with (rb)² ∉ K₀, m′ < 32·10¹² (J + 1), and 10³² min(n, m′ − n) > m′.
