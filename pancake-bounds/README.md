@@ -2,7 +2,7 @@
 
 `P n` is the largest number of flips that a stack of `n` different pancakes can need.
 
-Except for the burnt pancake bound, the average, and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*` and `RowLinks*`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
+Except for the burnt pancake bound, the average, and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*`, `RowLinks*`, `RowLoss*` and `RowSplit`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
 
 ## What is proved
 
@@ -127,6 +127,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `RestartGlue`, `RestartRandom`, `RestartSched`, `Restart`, `LayoutRestart` | ordinary pancakes: one open statement that would give a constant below 4/3, see [`RESTART.md`](RESTART.md) |
 | `Attach*` | ordinary pancakes: joining a start plan to a target side that is played as a game in random order (`attach_joining`), and a proof that one **open, unproved** statement (`LocalGain`, or the weaker `PhaseGain`) would give a constant below 4/3 (`attach_restart`, `phase_restart`), see [`ATTACH.md`](ATTACH.md) |
 | `RowLinks`, `RowLinksWorks` | ordinary pancakes: when a row of cuts works although uncut pieces join some of its cuts: exactly when for one link (`one_link_iff`), any number of links with disjoint spans (`disjoint_links`), any number in any position, each fitting by itself, whose first cuts are at least three visits apart (`links_work`), and on real stacks when all linked cuts are that far apart (`spaced_works`). Tools only; no new bound follows |
+| `RowLoss`, `RowLossData`, `RowSplit` | ordinary pancakes: how many contacts a row loses to its links when the linked slots are `in` on the early visits and `out` on the late ones: cut at no more than `k / 2` places, every part of a row with `k` links works (`split_half`); two links of span three or more on four cuts never block a row (`two_far`), so `k / 3` places are enough if all links are that long and no cut has two (`split_third`). Statements about one row by itself; the finite check in `RowLoss` is done by the kernel, its data come from `gen_two_links.py`. Tools only; no new bound follows |
 | `Scatter*` | ordinary pancakes: a constant below 4/3 for pairs of stacks in which a fixed share of the pancakes is far from short cycles (`theoremA`), see [`SCATTER.md`](SCATTER.md) |
 | `PieceMean`, `SparseRing`, `SparseOwn`, `SparseRows`, `Sparse` | ordinary and burnt pancakes: two stacks are at most (1 + eps) n + C u + C flips apart, where u is the number of pancakes near short cycles (`sparse`), see [`AVERAGE.md`](AVERAGE.md) |
 | `SparseCycle`, `SparseCount`, `Average` | a random stack has few short cycles (`unc_sum`); the average is n + o(n) (`average`, `average_burnt`); almost all stacks need at most (1 + eps) n flips (`almost_all`) |
