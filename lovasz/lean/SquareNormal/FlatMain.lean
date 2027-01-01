@@ -1,7 +1,7 @@
 import SquareNormal.Flat
 
-/-! The fifth theorem: `c` inverts `(a * b) ^ 2`, the order of `(a * b) ^ 2` is a power of an odd prime, and
-`(a * c) ^ 2` is a power of `(a * b) ^ 2`. Nothing is assumed about the order of `b * c`. -/
+/-! The fifth theorem for `a * b` of even order: `c` inverts `(a * b) ^ 2`, the order of `(a * b) ^ 2` is a power of an
+odd prime, and `(a * c) ^ 2` is a power of `(a * b) ^ 2`. Nothing is assumed about the order of `b * c`. -/
 
 set_option linter.unusedSectionVars false
 

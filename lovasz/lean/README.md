@@ -762,7 +762,7 @@ In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closu
 
 ## The powers of (ab)² form a normal subgroup
 
-`SquareNormal/` proves Theorems 1 to 4 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
+`SquareNormal/` proves Theorems 1 to 5 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
 
 ```lean
 theorem SquareNormal.hamilton_power_of_two {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -790,9 +790,16 @@ theorem SquareNormal.hamilton_commute {G : Type u} [Group G] [Fintype G] (a b c 
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
     (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hcomm : Commute c ((a * b) ^ 2)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem SquareNormal.hamilton_invert_two {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hinv : c * (a * b) ^ 2 * c = ((a * b) ^ 2)⁻¹)
+    {p y : ℕ} (hp : p.Prime) (h2 : p ≠ 2) (hk : orderOf ((a * b) ^ 2) = p ^ y)
+    (hflat : (a * c) ^ 2 ∈ Subgroup.zpowers ((a * b) ^ 2)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
 
-Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`. In the third theorem the indices are the numbers n′, n and m of the page, so `hE` says 2ʳ ≤ γ + 1.
+Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`. In the third theorem the indices are the numbers n′, n and m of the page, so `hE` says 2ʳ ≤ γ + 1. `hamilton_invert_odd` (|ab| a power of an odd prime, c inverts ab) is part of a known theorem on honeycomb toroidal graphs.
 
 | file | content | section of `SQUARE_NORMAL.md` |
 |---|---|---|
@@ -821,6 +828,13 @@ Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the
 | `SquareNormal/Pattern.lean` | at least five lines: the word, and that it meets every coset | 9 |
 | `SquareNormal/Tiny.lean` | A = n = 3: the two words with 36 letters | 9 |
 | `SquareNormal/Full.lean` | Theorem 4 | 9 |
+| `SquareNormal/Strip.lean` | the coordinates A(x, e) and B(x, β), walks along a line | 11 |
+| `SquareNormal/Detour.lean` | the detours T_r and the three kinds of rounds | 11 |
+| `SquareNormal/Tour.lean` | the word W and where it ends | 11 |
+| `SquareNormal/Cover.lean` | W passes every coset of ⟨tᵖ⟩ | 11 |
+| `SquareNormal/Flat.lean` | \|G\| = 4μk, the two short words, the exchange of b and c | 11 |
+| `SquareNormal/FlatMain.lean` | Theorem 5 for even \|ab\| | 11 |
+| `SquareNormal/OddInvert.lean` | \|ab\| odd and c inverts ab; Theorem 5 | 10, 11 |
 
 The checks listed at the top were run for these files too.
 
