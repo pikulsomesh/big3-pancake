@@ -603,6 +603,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 1.8 · 10⁹ |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large_top`). It joins `OddTop/` (`OddTop.hamilton_cycle_of_rotations`), `EvenRot/` (`EvenRot.hamilton_cycle_of_rotations`, `EvenRot.hamilton_cycle_of_sq_mem`) and `ReflTop/` (`ReflTop.hamilton_cycle_of_reflection`). `OddLow/`, `ReflLow/`, `EvenHalf/`, `EvenLast/` and the other two files of `AllLarge/` have older, larger bounds. For a trivial overlap `MixedTop/` has the bound 4,210,850 (`MixedTop.hamilton_cycle_of_free`), and `MixedLow/` an older one. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
 
+`EvenSmall/` proves [`../EVEN_OVERLAP_SMALL.md`](../EVEN_OVERLAP_SMALL.md): the statements of `EvenRot/` with 12 instead of 44 (`EvenSmall.hamilton_cycle_of_rotations`, `EvenSmall.hamilton_cycle_of_sq_mem`, `EvenSmall.hamilton_cycle_of_central_reflection`). Nothing published is assumed. Compiled and checked in the same way.
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
