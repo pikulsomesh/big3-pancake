@@ -1,6 +1,6 @@
 import ThreeEven.Pick
 
-/-! The case in which no hexagon away from `D` has two neighbours of `D` (`THREE_ORDERS.md`, section 8). -/
+/-! The case in which no hexagon away from `D` has two neighbours of `D` (`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 

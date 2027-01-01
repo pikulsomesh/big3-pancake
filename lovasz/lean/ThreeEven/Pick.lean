@@ -2,7 +2,7 @@ import ThreeEven.Strand
 import StraightThree.Rainbow
 
 /-! The other points of the hexagons at the neighbours of `D`, and one hexagon for every pair of neighbours
-(`THREE_ORDERS.md`, section 8). -/
+(`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 

@@ -1,6 +1,6 @@
 import ThreeEven.CaseTwo
 
-/-! The quotient by the commutator of `ab` and the reflection of the overlap (`THREE_ORDERS.md`, section 8). -/
+/-! The quotient by the commutator of `ab` and the reflection of the overlap (`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 

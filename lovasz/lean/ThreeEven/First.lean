@@ -1,7 +1,7 @@
 import ThreeEven.Three
 import ThreeEven.CaseOne
 
-/-! One circle if the reflection of the overlap commutes with `ab` (`THREE_ORDERS.md`, section 8). -/
+/-! One circle if the reflection of the overlap commutes with `ab` (`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 

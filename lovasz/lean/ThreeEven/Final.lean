@@ -2,7 +2,7 @@ import ThreeEven.First
 import ThreeRefl.Final
 
 /-! A reflection `r` and any number of rotations in `⟨aba, c⟩ ∩ a⟨aba, c⟩a`, with `(r·aba)²` in the overlap: the theorem
-(`THREE_ORDERS.md`, section 8). -/
+(`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 

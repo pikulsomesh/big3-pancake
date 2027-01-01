@@ -1,7 +1,7 @@
 import EvenSmall.Refl
 
 /-! The circles that are left if the links of the point `D` are left out and `D ∩ aDa` contains a reflection
-that commutes with `a` and `b` (`THREE_ORDERS.md`, section 8). A point that is not a neighbour of `D` is one
+that commutes with `a` and `b` (`THIRD_SQUARE.md`). A point that is not a neighbour of `D` is one
 circle. The neighbours of `D` come in pairs, and over each pair there are two circles. Every circle is named
 by a point: a circle over a pair is named by the point that contains its first half. -/
 

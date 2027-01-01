@@ -1,6 +1,6 @@
 import ThreeEven.Cycle
 
-/-! Functions for a factor `k` along the points (`THREE_ORDERS.md`, section 8). The rotation is `s = cb`, `ν = s²ⁿ`, and
+/-! Functions for a factor `k` along the points (`THIRD_SQUARE.md`). The rotation is `s = cb`, `ν = s²ⁿ`, and
 `r = sⁿb` is the reflection of the overlap, `ara = brb`. -/
 
 namespace ThreeEven

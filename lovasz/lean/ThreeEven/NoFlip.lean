@@ -2,7 +2,7 @@ import ThreeEven.Const
 import ThreeLift.NoFlip
 
 /-! No function grows by 1 under one turn around the points, if it vanishes on one whole point: a count modulo 2
-(`THREE_ORDERS.md`, section 8). -/
+(`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 

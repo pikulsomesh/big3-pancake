@@ -932,6 +932,20 @@ The checks listed at the top were run for these files too.
 | `ThreeLift/Main.lean`, `Final.lean` | from the tree to the Hamilton cycle; Theorem 7 | 7 |
 | `ThreeLift/All.lean` | Theorem 8 | 7 |
 
+`ThreeEven/` proves the theorem of [`../THIRD_SQUARE.md`](../THIRD_SQUARE.md): ⟨aba, c⟩ ∩ a⟨aba, c⟩a contains a reflection r with (r · aba)² in the overlap. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| file | content | section of THIRD_SQUARE.md |
+|---|---|---|
+| `ThreeEven/Lab.lean`, `Const.lean` | the circles in G/K₀ and their names | 4 |
+| `ThreeEven/Tree.lean` | the tree of free hexagons, from `EvenSmall/`, `EvenEight/`, `EvenSix/` and `EvenFour/` | 4 |
+| `ThreeEven/Start.lean` | one circle in G/K₀ | 4 |
+| `ThreeEven/Up.lean`, `NoFlip.lean` | the lemma on a larger symmetry; condition 3 | 5 |
+| `ThreeEven/Pick.lean`, `Strand.lean`, `CaseTwo.lean` | condition 2 if no free hexagon contains two neighbours of D″ | 6 |
+| `ThreeEven/Spec.lean`, `CaseOne.lean` | condition 2 if some free hexagon does | 7 |
+| `ThreeEven/Three.lean` | condition 2 for the last step | 8 |
+| `ThreeEven/Cycle.lean`, `First.lean` | the lifts, and the Hamilton cycle from one circle | 5 to 7 |
+| `ThreeEven/Final.lean` | the theorem | all |
+
 ## The straight walk for |abac| = 2 and 4
 
 `StraightFour/` proves the theorems of [`../STRAIGHT_FOUR.md`](../STRAIGHT_FOUR.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.

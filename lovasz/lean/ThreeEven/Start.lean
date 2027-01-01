@@ -4,7 +4,7 @@ import Graphic.Main
 import Straight.Join
 
 /-! One circle if `D ∩ aDa = {1, r}` for a reflection `r` that commutes with `a` and `b`
-(`THREE_ORDERS.md`, section 8). -/
+(`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 

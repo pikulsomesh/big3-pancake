@@ -3,7 +3,7 @@ import StraightOverlap.Lift
 import StraightRot.Weights
 
 /-! Lifting one circle from the quotient by the rotations of the overlap, if one whole point is left out
-(`THREE_ORDERS.md`, section 8). -/
+(`THIRD_SQUARE.md`). -/
 
 namespace Straight
 

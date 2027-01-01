@@ -3,7 +3,7 @@ import ThreeEven.Up
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-! From the quotient by the rotations of the overlap to a Hamilton cycle, if for every factor `k ≠ 1` there is a
-state of the quotient without functions (`THREE_ORDERS.md`, section 8). -/
+state of the quotient without functions (`THIRD_SQUARE.md`). -/
 
 namespace ThreeEven
 
