@@ -31,6 +31,9 @@ lemma WD.spec (O : OkS a b c 7 7) {R : List (List ℕ)} {w : List ℕ} (h : ∃ 
   refine O.free _ h1 ?_
   simpa [ev_cons, ev_append, mul_assoc] using big_coset O.toOk h2 hR
 
+lemma rel_app {R E : List (List ℕ)} (h : ∀ v ∈ R, ev a b c v = 1) (h' : ∀ v ∈ E, ev a b c v = 1) : ∀ v ∈ R ++ E, ev a b c v = 1 :=
+  fun v hv => (List.mem_append.1 hv).elim (h v) (h' v)
+
 /-- several words, each with its own table -/
 lemma WD.spec2 (O : OkS a b c 7 7) {R : List (List ℕ)} {v w : List ℕ} (h : ∃ C : WD, C.ok R v = true) (h' : ∃ C : WD, C.ok R w = true)
     (hR : ∀ v ∈ R, ev a b c v = 1) : ∀ x ∈ [v, w], ev a b c x = 1 := by

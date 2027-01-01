@@ -3,6 +3,7 @@
 A name is a list of relations of Checked/Short77.lean, as in 819_1911, or a name in MORE."""
 import os, subprocess, sys
 from certs import *
+from compact import compact, split_runs
 dw = lambda y: 'bc' * (y // 2) + 'b' * (y % 2)
 def digits(n):
     s = '%x' % n; return tuple(int(x, 16) for x in s.zfill(3 if len(s) < 4 else 4))
@@ -14,7 +15,7 @@ LIMS = (3000, 30000, 300000)
 MORE = {
     'I14': ['cabcbcbabcbcacabcbcbabcbca', 'abaabcbcbabcbcaabaabcbcbabcbca', 'abcbcbabcbcaabacacbcbabcbcbacaba', 'abcabcbcbcbcbcabcbcabcbcbcbcbcbc'],
     'I38': ['cabcbcbcacbcbcacabcbcbcacbcbca', 'abaabcbcbcacbcbcaabaabcbcbcacbcbca', 'abcbcbcacbcbcaabacacbcbcacbcbcbacaba', 'abcbcbabcbcbcbabcbcbabcbcbcb'],
-    'I41': ['cabcbcbcacbcbcacabcbcbcacbcbca', 'abaabcbcbcacbcbcaabaabcbcbcacbcbca', 'abcbcbcacbcbcaabacacbcbcacbcbcbacaba', 'abcbcbcbabcbcbcbcbabcbcbcbabcbcbcbcb'],
+    'I41': ['cabcbcbcacbcbcacabcbcbcacbcbca', 'abaabcbcbcacbcbcaabaabcbcbcacbcbca', 'abcbcbcacbcbcaabacacbcbcacbcbcbacaba', 'abcbcbcbabcbcbcbcbabcbcbcbabcbcbcbcb', 'acbcbcbacbcbcbacbcbcbacbcbcbacbcbcbacbcbcb', 'abcbcbcabcbcbcabcbcbcabcbcbcabcbcbcabcbcbc', 'acbcbacbcbacbcbacbcbacbcbacbcb', 'abcbcbacbacacabcbcbacbacac', 'abcbcabcbcabcbcabcbcabcbcabcbc', 'abcabcbcbacacabcabcbcbacac', 'acbcacbcacbcbacbcacbcacbcb', 'abcbcacbcacbcabcbcacbcacbc', 'abcbcabcbcbacabcbcabcbcbac', 'abcbcbacbcbacabcbcbacbcbac'],
     'I45': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcabcabcabc', 'abcabcabcbcabcabcabcbc', 'abcbacbacbacabcbacbacbacabcbacbacbac', 'acacbacbacbacacbacbacb', 'acbacbacbcbacbacbacbcb', 'abcabcbacabcabcbac', 'abcbacabcbacabcbac'],
     'I47': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcbcabcbcbcbcbcabcbcabcbcbcbcbc'],
     'I50': ['cabcbcbcbabcbcbcacabcbcbcbabcbcbca', 'abaabcbcbcbabcbcbcaabaabcbcbcbabcbcbca', 'abcbcbcbabcbcbcaabacacbcbcbabcbcbcbacaba', 'abcbcbcbcbabcbcbcbcbabcbcbcbcb']}
@@ -90,11 +91,12 @@ theorem Fin_{name}_rep : ∃ cs, runL 7 7 Fin_{name}_R (((repW Fin_{name}_reps).
 def write(name):
     R = MORE[name] if name in MORE else [cyc(int(n)) for n in name.split('_')]
     out = []; fin(name, R, out)
-    open(f'{OUT}/Checked/Fin{name}.lean', 'w').write('''import OrderFiveSeven.FinLoop
+    open(f'{OUT}/Checked/Fin{name}.lean', 'w').write(compact(split_runs('''import OrderFiveSeven.FinLoop
 
 /-! Tables for the cosets of `⟨b, c⟩` in finite groups, and forests around closed walks. Written by `certificates/fin.py`. -/
 
 set_option maxRecDepth 100000
+set_option maxHeartbeats 0
 set_option linter.unusedSimpArgs false
 
 namespace OrderFiveSeven
@@ -103,7 +105,7 @@ universe u
 
 open OrderFive
 
-''' + '\n'.join(out) + '\nend OrderFiveSeven\n')
+''' + '\n'.join(out) + '\nend OrderFiveSeven\n')))
 if __name__ == '__main__':
     BIN, OUT = sys.argv[1:3]; GEN[0] = BIN + '/gen'
     for n in sys.argv[3:]: write(n)

@@ -174,6 +174,7 @@ if __name__ == "__main__":
 /-! A closed walk that generates a normal subgroup of a finite group, and tables for the quotient. Written by `certificates/finq.py`. -/
 
 set_option maxRecDepth 100000
+set_option maxHeartbeats 0
 
 namespace OrderFiveSeven
 
