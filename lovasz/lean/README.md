@@ -391,7 +391,7 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t �
 
 ## Graphs with a transitive group of shifts
 
-`Shifts/` proves the theorems of [`../SHIFTS.md`](../SHIFTS.md), [`../SHIFTS_GROUPS.md`](../SHIFTS_GROUPS.md), [`../SHIFTS_REFLECTIONS.md`](../SHIFTS_REFLECTIONS.md) and [`../SHIFTS_FORMS.md`](../SHIFTS_FORMS.md). The graphs need not be Cayley graphs. Nothing published is assumed, except in `Expander.lean`, `LargeField.lean` and `LargeSupport.lean`, where the published theorems are explicit hypotheses.
+`Shifts/` proves the theorems of [`../SHIFTS.md`](../SHIFTS.md), [`../SHIFTS_GROUPS.md`](../SHIFTS_GROUPS.md), [`../SHIFTS_REFLECTIONS.md`](../SHIFTS_REFLECTIONS.md), [`../SHIFTS_FORMS.md`](../SHIFTS_FORMS.md) and [`../SHIFTS_SYMPLECTIC.md`](../SHIFTS_SYMPLECTIC.md). The graphs need not be Cayley graphs. Nothing published is assumed, except in `Expander.lean`, `LargeField.lean` and `LargeSupport.lean`, where the published theorems are explicit hypotheses.
 
 ```lean
 /-- The shifts of a graph: automorphisms that move every vertex to a neighbour. -/
@@ -436,6 +436,15 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/Isometry.lean` | orthogonal groups (characteristic not 2) and unitary groups with all reflections (`isometry_cycle_through_edge`, `isHamiltonian_of_isometry`, `isHamiltonian_of_orthogonal_reflections`) |
 | `Shifts/Monomial.lean` | groups of monomial maps with all reflections (`monomial_cycle_through_edge`, `isHamiltonian_of_monomial`) |
 | `Shifts/MonomialLinear.lean` | the same for groups of matrices, among them the reflection groups `G(m, p, n)` (`monoLin_cycle_through_edge`, `isHamiltonian_of_monoLin`) |
+| `Shifts/JoinTypes.lean` | joining orbits of three kinds (`tour_of_types`), an abstract form of `main_case` |
+| `Shifts/Fibre.lean` | blocks made by a subgroup that the stabilizer of a point normalizes (`tour_of_normalized`) |
+| `Shifts/SpCount.lean` | a group has as many orbits on a space as on its dual, as a comparison of two sets (`card_le_of_dual`) |
+| `Shifts/SpGroup.lean` | symplectic groups of subspaces (`grp`) and their transvections (`trv`, `move_one`, `move_two`) |
+| `Shifts/SpRad.lean` | subspaces with a radical (`good_of_rad`) |
+| `Shifts/SpPoints.lean` | subspaces invariant under the stabilizer of a point: blocks (`block_red`), adjacent orbits (`adj_of_gen`), insertion (`insert_orbit`) |
+| `Shifts/SpFamily.lean` | minimal invariant subspaces at all points (`Fam`) |
+| `Shifts/SpMain.lean` | nondegenerate subspaces (`tour_red`, `tour_irr`, `good_of_nondeg`) and the induction (`sp_good`) |
+| `Shifts/Symplectic.lean` | symplectic groups over finite fields with all transvections (`symplectic_cycle_through_edge`, `isHamiltonian_of_symplectic_group`) |
 | `Shifts/Spectral.lean` | for a symmetric map on functions, a bound on eigenvalues is a bound on the norm (`sq_le_of_eigen`) |
 | `Shifts/Ratio.lean` | small character quotients bound the eigenvalues of an average over a conjugacy class (`eigen_le`), and two sets without a step between them cannot both be large (`card_mul_card_le`) |
 | `Shifts/Expander.lean` | so the graph is an expander and has tours (`tour_of_ratio`); **assumes** `PublishedExpanderConnected` |
@@ -503,6 +512,18 @@ theorem Shifts.isometry_cycle_through_edge {F W : Type*} [Field F] [AddCommGroup
     [DecidableEq X] [MulAction (isoms B) X] [MulAction.IsPretransitive (isoms B) X]
     (h3 : 3 ≤ Fintype.card X) {Γ : SimpleGraph X}
     (hadj : ∀ s ∈ isomReflections B, ∀ x : X, s • x = x ∨ Γ.Adj x (s • x))
+    {r : isoms B} (hr : r ∈ isomReflections B) {x : X} (hrx : r • x ≠ x) :
+    ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges
+```
+
+Symplectic groups over finite fields. Here `isomReflections B` is the set of all transvections (`symplectic_reflection`):
+
+```lean
+theorem Shifts.symplectic_cycle_through_edge {F W : Type*} [Field F] [AddCommGroup W] [Module F W]
+    {B : LinearMap.BilinForm F W} [Finite F] [FiniteDimensional F W] (hB : B.IsAlt)
+    (hnd : ∀ x, (∀ y, B x y = 0) → x = 0) {X : Type v} [Fintype X] [DecidableEq X]
+    [MulAction (isoms B) X] [MulAction.IsPretransitive (isoms B) X] (h3 : 3 ≤ Fintype.card X)
+    {Γ : SimpleGraph X} (hadj : ∀ s ∈ isomReflections B, ∀ x : X, s • x = x ∨ Γ.Adj x (s • x))
     {r : isoms B} (hr : r ∈ isomReflections B) {x : X} (hrx : r • x ≠ x) :
     ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges
 ```
