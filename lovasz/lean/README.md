@@ -932,6 +932,16 @@ The checks listed at the top were run for these files too.
 | `ThreeLift/Main.lean`, `Final.lean` | from the tree to the Hamilton cycle; Theorem 7 | 7 |
 | `ThreeLift/All.lean` | Theorem 8 | 7 |
 
+`ThreeSmall/` proves the theorems of [`../THIRD_ODD.md`](../THIRD_ODD.md): any overlap of ⟨aba, c⟩, and |abac|/|K₀| odd and not 9, 15, 21, 33, 35, 39 or 45. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| Lean | content | section of THIRD_ODD.md |
+|---|---|---|
+| `ThreeLift/Five.lean` | the hexagon in reserve for m = 5 | 3 |
+| `ThreeLift/State.lean` | the start of the lift in three cases: by counting, no bands, m = 5 | 3 |
+| `ThreeSmall/Tree.lean` | the trees of `ReflCubic/`, `ReflMini/` and `ReflTiny/` in one form | 2 |
+| `ThreeSmall/Third.lean` | a tree and a start are enough; k prime to m; m prime; at most two common neighbours | 1, 2 |
+| `ThreeSmall/All.lean` | Theorems 1 and 2 | 1 |
+
 ## The straight walk for |abac| = 2 and 4
 
 `StraightFour/` proves the theorems of [`../STRAIGHT_FOUR.md`](../STRAIGHT_FOUR.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.

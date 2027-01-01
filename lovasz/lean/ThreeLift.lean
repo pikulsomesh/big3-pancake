@@ -4,6 +4,7 @@ import ThreeLift.Repair
 import ThreeLift.AnyLift
 import ThreeLift.Pull
 import ThreeLift.Circle
+import ThreeLift.Five
 import ThreeLift.Turn
 import ThreeLift.Sheet
 import ThreeLift.SheetBag

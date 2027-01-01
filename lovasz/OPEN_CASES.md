@@ -18,7 +18,7 @@ K₀ is the group of the powers of bc in K, m′ = |bc|/|K₀|, and d = 2|bc|/|K
 
 **If K″ contains only powers of abac, nothing is open** ([STRAIGHT_THREE.md](STRAIGHT_THREE.md)). This includes K″ = 1. There is no condition on K and K′.
 
-**So in every open case K″ contains a reflection**, that is an element that is not a power of abac. Also m″ is even or at most 45 ([THREE_ORDERS.md](THREE_ORDERS.md), Theorem 7). Everything below is about these groups.
+**So in every open case K″ contains a reflection**, that is an element that is not a power of abac. Also m″ is even or one of 9, 15, 21, 33, 35, 39 and 45 ([THIRD_ODD.md](THIRD_ODD.md), Theorem 1). Everything below is about these groups.
 
 ## 2. What else holds in an open case
 
@@ -26,7 +26,7 @@ Suppose X has no Hamilton cycle. Then K″ contains a reflection, and all of the
 
 1. X is bipartite ([NONBIPARTITE.md](NONBIPARTITE.md)), and each of D, D′, D″ has even index in G ([PROOF.md](PROOF.md), [THREE_ORDERS.md](THREE_ORDERS.md), Theorem 5).
 2. |ac| ≥ 5 and |bc| ≥ 5 ([ORDER3_ALL.md](ORDER3_ALL.md), [ORDER4.md](ORDER4.md), [GIRTH_OTHER.md](GIRTH_OTHER.md)), and |abac| ≥ 3 ([HARD_CASE.md](HARD_CASE.md), Theorem D).
-3. |bc|/|K₀| < 4,292,470, and the same for |ac| ([LARGE_DEGREE.md](LARGE_DEGREE.md), Theorem 1). If |bc| is even, then |bc|/|K₀| < 19,708, and the same for |ac| (Theorem 20 there).
+3. |bc|/|K₀| < 4,292,470, and the same for |ac| ([LARGE_DEGREE.md](LARGE_DEGREE.md), Theorem 1). If |bc| is even, then |bc|/|K₀| < 14,482 or it is one of 14,760, 15,120, 15,480, 15,840, 16,200, and the same for |ac| (Theorem 24 there).
 4. |bc| is odd, or K is skew. |ac| is odd, or K′ is skew ([EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md), Theorems 8 and 9).
 5. If |ac| is odd, then 4|abac| > h·d, where h is the number of powers of abac in D. If |bc| is odd, the same holds with a and b exchanged ([THREE_ORDERS.md](THREE_ORDERS.md), Theorem 1).
 
@@ -39,8 +39,8 @@ Suppose X has no Hamilton cycle. Then K″ contains a reflection, and all of the
 | K = 1 | \|bc\| odd and below 4,210,850 ([CHAINS.md](CHAINS.md), Theorem 15). For \|bc\| ≥ 7 there is a relation a x₁ a x₂ ⋯ a x_r = 1 with r = 3 or 4 and all xᵢ in D other than 1 and b ([SMALL_M.md](small_m/SMALL_M.md)). By a written proof \|bc\| is not a prime ≥ 7,200 ([MIDDLE.md](middle/MIDDLE.md)). |
 | K ≠ 1, only powers of bc | \|bc\| odd, d ≥ 6 (EVEN_OVERLAP_SMALL.md, Theorem 7), m′ < 4,292,470 |
 | K has a reflection r with (rb)² ∈ K₀ | nothing (EVEN_OVERLAP_SMALL.md, Theorem 9) |
-| K skew, m′ odd | m′ = 7, 9, 11, 13, 15, 17, 19 or 21; and m′ = 33, 35, 39 or 45 if two points on a common hexagon have more than 2 common neighbours (LARGE_DEGREE.md, Theorems 16 and 19) |
-| K skew, m′ even | m′ < 19,708, and m′ < 15,238 if \|K₀\| is odd (Theorem 20), less in many cases (Theorems 13 to 16, 18 and 21). If no power of bc outside K₀ commutes, modulo K₀, with its conjugate by a: m′ ≤ 44, 48, 60, 84, and up to 420 if 3 divides \|K₀\| (Theorem 16) |
+| K skew, m′ odd | Write r = (cb)ᵏb modulo K₀. k not prime to m′, and m′ = 9, 15 or 21, or m′ = 33, 35, 39 or 45 if two points on a common hexagon have more than 2 common neighbours. Also one corner with k prime to m′ ∈ {15, 21, 33, 35, 39, 45}: 3 divides \|K₀\|, 6 divides the number v of cosets of D, and v < 3m′ − 3; no such group is known (LARGE_DEGREE.md, Theorems 16, 19 and 22) |
+| K skew, m′ even | m′ < 14,482 or one of 14,760, 15,120, 15,480, 15,840, 16,200; if \|K₀\| is odd, m′ < 11,532 or m′ = 11,880 (Theorem 24). Less in many cases (Theorems 13 to 16, 18, 21, 22, 25 and 26). If no power x of bc outside K₀ has both [x, axa] ∈ K₀ and (xba)³ ∈ K₀: m′ ≤ 44, 48, 60, 84, and up to 420 if 3 divides \|K₀\| (Theorem 25) |
 
 If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}, {5, 7} or {7, 7} ([order5](order5/ORDER5.md), [order57](order57/ORDER57.md), [order77](order77/ORDER77.md)). For {5, 9} there is a written proof with one exception ([order59](order59/ORDER59.md)).
 
@@ -49,7 +49,7 @@ If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}
 | K″ | what is left |
 |---|---|
 | only powers of abac, or K″ = 1 | nothing ([STRAIGHT_THREE.md](STRAIGHT_THREE.md), [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md), [SHORT_ABAC.md](short_abac/SHORT_ABAC.md)) |
-| K″ has a reflection, m″ odd | m″ ≤ 45 and m″ is not 41 or 43 (THREE_ORDERS.md, Theorem 7) |
+| K″ has a reflection, m″ odd | Write r = (c · aba)ᵏ · aba modulo K″₀. k not prime to m″, and m″ = 9, 15 or 21, or m″ = 33, 35, 39 or 45 if two cosets of D″ on a common hexagon have more than 2 common neighbours ([THIRD_ODD.md](THIRD_ODD.md), Theorem 2) |
 | K″ has a reflection r with (r · aba)² ∉ K″₀, m″ even | m″ ≤ 50, or m″ = 60 or 84, or a power of abac outside K″₀ commutes, modulo K″₀, with its conjugate by a. Less in many cases (THREE_ORDERS.md, Theorem 7 (b) and (c)) |
 | K″ has a reflection r with (r · aba)² ∈ K″₀ | open, m″ is even |
 
@@ -57,7 +57,8 @@ Section 2 and the first table still apply, so there is no open group in which |b
 
 ## 4. Where to look next
 
-- Overlaps K″ with a reflection and m″ even, or m″ odd and at most 45.
+- Overlaps K″ with a reflection and m″ even.
 - Skew K with m′ even and a power of bc that commutes, modulo K₀, with its conjugate by a.
+- Skew K with m′ = 9, 15 or 21 and k not prime to m′: then the hexagons at a point form several closed chains. Hamilton cycles were found in all 186 groups tried. The case m″ = 9, 15 or 21 for K″ is the same question: one theorem about trees of hexagons would settle both (THIRD_ODD.md, section 2).
 
 No group in this list without a Hamilton cycle is known.

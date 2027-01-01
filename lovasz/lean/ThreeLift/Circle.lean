@@ -344,7 +344,7 @@ theorem pair_hex {x₁ : G} (h : Inner b c g i (x₁ * a)) (hC : ¬ Cm a b c D g
 omit I xa [Fintype G] in
 /-- **The first hexagon at the curve.** A free hexagon contains `P₀`, a point in no band that is next to `P₀` and
 `P₁`, and a third point off the curve. -/
-theorem first_hex : ∃ t : G, (pat H xb xc E R hn I' h').sys.Fr t ∧ (t : G ⧸ D) = g 0 ∧
+theorem first_hex_eq : ∃ t : G, t = g 0 * b * r ∧ (pat H xb xc E R hn I' h').sys.Fr t ∧ (t : G ⧸ D) = g 0 ∧
     ¬ OnC a b c D g i neg ((t * a : G) : G ⧸ D) ∧ (∀ q, ¬ Bd a b c D g i ((t * a : G) : G ⧸ D) q) ∧
     ¬ OnC a b c D g i neg ((t * b * a : G) : G ⧸ D) ∧ ∀ k, Nb a D (g k : G ⧸ D) ((t * a : G) : G ⧸ D) := by
   have rD := E.mem
@@ -384,7 +384,7 @@ theorem first_hex : ∃ t : G, (pat H xb xc E R hn I' h').sys.Fr t ∧ (t : G �
           have := Nat.mul_le_mul_left (orderOf (c * b)) (not_lt.1 h5)
           omega
         interval_cases d <;> omega
-  refine ⟨g 0 * b * r, ⟨fun h => ?_, ?_, ?_, fun h => ?_⟩, hP, offC H R hn hTP, hTB, offC H R hn hX, fun k => ?_⟩
+  refine ⟨g 0 * b * r, rfl, ⟨fun h => ?_, ?_, ?_, fun h => ?_⟩, hP, offC H R hn hTP, hTB, offC H R hn hX, fun k => ?_⟩
   · rcases (inC_split H xb xc E R hn).1 h with h1 | h1
     · obtain ⟨k, -, h2⟩ := ends_pt H xb xc E R hn h1
       exact hTP _ h2
@@ -401,20 +401,121 @@ theorem first_hex : ∃ t : G, (pat H xb xc E R hn I' h').sys.Fr t ∧ (t : G �
     · exact ⟨_, hP, rfl⟩
     · exact ⟨g 0 * a * b, by rw [H.pb, h1a]; rfl, by rw [H.paba, hT]⟩
 
+omit I xa [Fintype G] xb xc hn R in
+/-- Two elements with the same point and the same hexagon as `x` and `x * r`. -/
+lemma flags_ne {x y : G} (hxy : (x : G ⧸ D) = y) (hne : ((x * a : G) : G ⧸ D) ≠ (y * a : G))
+    (h1 : hx a b y = hx a b x ∨ hx a b y = hx a b (x * r)) :
+    ¬ (hx a b (y * r) = hx a b x ∨ hx a b (y * r) = hx a b (x * r)) := by
+  have pr : ∀ z : G, ((z * r : G) : G ⧸ D) = z := fun z => QuotientGroup.mk_mul_of_mem z E.mem
+  have par : ∀ z : G, ((z * r * a : G) : G ⧸ D) = (z * a : G) := fun z => by
+    rw [mul_assoc, ← E.com, ← mul_assoc]; exact pr _
+  have hbr : b * r ≠ r * b := fun h => by
+    have h2 : r * b = (c * b) ^ n := by rw [E.eq, H.bb]
+    have h3 : (c * b) ^ (2 * n) = 1 := by
+      rw [two_mul, pow_add, ← h2, show r * b * (r * b) = r * (b * r) * b by simp only [mul_assoc], h,
+        ← mul_assoc, E.sq, one_mul, H.b2]
+    have h4 := orderOf_dvd_of_pow_eq_one h3
+    have := E.n0
+    have := E.nm
+    have := E.n2
+    obtain ⟨d, hd⟩ := h4
+    have : d < 2 := by
+      by_contra h5
+      have := Nat.mul_le_mul_left (orderOf (c * b)) (not_lt.1 h5)
+      omega
+    interval_cases d <;> omega
+  have e1 : y = x * b ∨ y = x * r * b := by
+    rcases h1 with h1 | h1
+    · rcases same H h1.symm hxy with h2 | h2
+      · exact absurd (by rw [h2]) hne
+      · exact Or.inl h2
+    · rcases same H h1.symm ((pr x).trans hxy) with h2 | h2
+      · exact absurd (by rw [h2, par]) hne
+      · exact Or.inr h2
+  have hy : ((y * r : G) : G ⧸ D) = x := (pr y).trans hxy.symm
+  have hne' : ((x * a : G) : G ⧸ D) ≠ (y * r * a : G) := by rw [par]; exact hne
+  have e2 : ∀ h : hx a b (y * r) = hx a b x ∨ hx a b (y * r) = hx a b (x * r), y * r = x * b ∨ y * r = x * r * b := by
+    rintro (h | h)
+    · rcases same H h.symm hy.symm with h2 | h2
+      · exact absurd (by rw [h2]) hne'
+      · exact Or.inl h2
+    · rcases same H h.symm ((pr x).trans hy.symm) with h2 | h2
+      · exact absurd (by rw [h2, par]) hne'
+      · exact Or.inr h2
+  intro h
+  have r1 : r ≠ 1 := fun h => hbr (by rw [h, mul_one, one_mul])
+  rcases e1 with rfl | rfl <;> rcases e2 h with h3 | h3
+  · exact r1 (mul_left_cancel (h3.trans (mul_one _).symm))
+  · exact hbr (mul_left_cancel (a := x) (by simpa only [mul_assoc] using h3))
+  · refine hbr ?_
+    have h4 : r * b * r = b := mul_left_cancel (a := x) (by simpa only [mul_assoc] using h3)
+    calc b * r = r * b * r * r := by rw [h4]
+      _ = r * b := by rw [mul_assoc, E.sq, mul_one]
+  · exact r1 (mul_left_cancel (h3.trans (mul_one _).symm))
+
 omit I xa in
-/-- **The hexagon in reserve.** A point `p` off the curve that is next to `P₀` and `P₁` is on a hexagon whose two other
-points are in no band and next to neither `P₀` nor `P₁`. -/
-theorem reserve_hex {L : ℕ} (hL : ColCommon a D L) (hm : 4 * L < orderOf (c * b)) {p : G ⧸ D}
+/-- **The hexagon in reserve, sharp count.** A point `p` off the curve that is next to `P₀` and `P₁` is on a hexagon
+whose two other points are in no band and next to neither `P₀` nor `P₁`. -/
+theorem reserve_hex_sharp {L : ℕ} (hL : ColCommon a D L) (hm : 4 * L < orderOf (c * b) + 3) {p : G ⧸ D}
     (hp : ¬ OnC a b c D g i neg p) (h : ∀ k, Nb a D (g k : G ⧸ D) p) :
     ∃ t : G, (pat H xb xc E R hn I' h').sys.Fr t ∧ (t : G ⧸ D) = p ∧
       ∀ q : G ⧸ D, q = (t * a : G) ∨ q = (t * b * a : G) → ¬ OnC a b c D g i neg q ∧
         (∀ q', ¬ Bd a b c D g i q q') ∧ ∀ k, ¬ Nb a D (g k : G ⧸ D) q := by
   let X : ZMod 2 → Finset (G ⧸ D) := fun k => Finset.univ.filter fun q => Nb a D (g k : G ⧸ D) q
-  have h1 : ∀ k, lnk (trh a b D) (X k) p ≤ 2 * L := fun k =>
+  let A : ZMod 2 → Finset (Hx a b) := fun k => (At (trh a b D) p).filter fun t => ∃ q ∈ trh a b D t, q ≠ p ∧ q ∈ X k
+  have h1 : ∀ k, (A k).card ≤ 2 * L := fun k =>
     ReflMap.lnk_nb H xb xc E hL (ReflMap.nb_symm H (h k)) (X k) fun x hx => (Finset.mem_filter.1 hx).2
-  have h2 : lnk (trh a b D) (X 0 ∪ X 1) p < (At (trh a b D) p).card := by
-    have h3 := ReflMap.lnk_union (tr := trh a b D) (X 0) (X 1) p
+  have hpP : ∀ k, p ≠ g k := fun k hk => hp (Or.inl ⟨k, hk⟩)
+  -- three hexagons are counted twice
+  have h3 : 3 ≤ (A 0 ∩ A 1).card := by
+    have pr : ∀ z : G, ((z * r : G) : G ⧸ D) = z := fun z => QuotientGroup.mk_mul_of_mem z E.mem
+    have par : ∀ z : G, ((z * r * a : G) : G ⧸ D) = (z * a : G) := fun z => by
+      rw [mul_assoc, ← E.com, ← mul_assoc]; exact pr _
+    -- a hexagon with `p` and `P_k`
+    have key : ∀ (k : ZMod 2) (x : G), (x : G ⧸ D) = p → ((x * a : G) : G ⧸ D) = g k → hx a b x ∈ A 0 ∩ A 1 := by
+      intro k x hxp hxa
+      have m1 : p ∈ trh a b D (hx a b x) := by rw [trh_hx H]; simp [tri, hxp]
+      have m2 : (g k : G ⧸ D) ∈ trh a b D (hx a b x) := by rw [trh_hx H]; simp [tri, hxa]
+      have m3 : ((x * b * a : G) : G ⧸ D) ∈ trh a b D (hx a b x) := by rw [trh_hx H]; simp [tri]
+      have a1 : hx a b x ∈ A (k + 1) := Finset.mem_filter.2 ⟨ReflMap.mem_At.2 m1, _, m2, (hpP k).symm,
+        Finset.mem_filter.2 ⟨Finset.mem_univ _, by
+          have := adj_P H R (k + 1)
+          rwa [(u1 k).2] at this⟩⟩
+      have a2 : hx a b x ∈ A k := Finset.mem_filter.2 ⟨ReflMap.mem_At.2 m1, _, m3, by rw [← hxp]; exact (H.ne2 x).symm,
+        Finset.mem_filter.2 ⟨Finset.mem_univ _, nb_of_on H (by rw [← hxa]; exact H.ne3 x) (mem_trh.1 m2) (mem_trh.1 m3)⟩⟩
+      rcases t2 0 k with rfl | rfl
+      · exact Finset.mem_inter.2 ⟨a2, a1⟩
+      · exact Finset.mem_inter.2 ⟨by rw [(u1 0).2] at a1; exact a1, by rw [zero_add] at a2; exact a2⟩
+    obtain ⟨x, x1, x2⟩ := ReflMap.nb_symm H (h 0)
+    obtain ⟨y, y1, y2⟩ := ReflMap.nb_symm H (h 1)
+    have hne : ((x * a : G) : G ⧸ D) ≠ (y * a : G) := by rw [x2, y2]; exact (pne H R 0).symm
+    have kx := key 0 x x1 x2
+    have kx' := key 0 (x * r) ((pr x).trans x1) ((par x).trans x2)
+    have ky := key 1 y y1 y2
+    have ky' := key 1 (y * r) ((pr y).trans y1) ((par y).trans y2)
+    have hxx : hx a b x ≠ hx a b (x * r) := fun h5 => by
+      rcases same H h5 (pr x).symm with h6 | h6
+      · have : r = 1 := mul_left_cancel (h6.trans (mul_one _).symm)
+        have h7 := E.sg
+        rw [this, map_one] at h7
+        exact absurd h7 (by decide)
+      · have h7 : r = b := mul_left_cancel h6
+        have h8 := E.eq
+        rw [h7] at h8
+        have h9 : (c * b) ^ n = 1 := mul_right_cancel (h8.symm.trans (one_mul _).symm)
+        have := Nat.le_of_dvd E.n0 (orderOf_dvd_of_pow_eq_one h9)
+        have := E.nm
+        omega
+    rw [Nat.succ_le_iff, Finset.two_lt_card]
+    by_cases h5 : hx a b y = hx a b x ∨ hx a b y = hx a b (x * r)
+    · have h6 := flags_ne H E (x1.trans y1.symm) hne h5
+      push Not at h6
+      exact ⟨_, kx, _, kx', _, ky', hxx, h6.1.symm, h6.2.symm⟩
+    · push Not at h5
+      exact ⟨_, kx, _, kx', _, ky, hxx, h5.1.symm, h5.2.symm⟩
+  have h2 : (A 0 ∪ A 1).card < (At (trh a b D) p).card := by
     have h4 : (At (trh a b D) p).card = orderOf (c * b) := deg_hx H xb xc p
+    have := Finset.card_union_add_card_inter (A 0) (A 1)
     have := h1 0
     have := h1 1
     omega
@@ -422,21 +523,19 @@ theorem reserve_hex {L : ℕ} (hL : ColCommon a D L) (hm : 4 * L < orderOf (c * 
   obtain ⟨t, rfl, ht⟩ := mem_trh.1 (ReflMap.mem_At.1 he)
   have hq : ∀ q : G ⧸ D, q = (t * a : G) ∨ q = (t * b * a : G) → ∀ k, ¬ Nb a D (g k : G ⧸ D) q := by
     intro q hq k hk
-    refine he' (Finset.mem_filter.2 ⟨he, q, ?_, ?_, ?_⟩)
-    · rw [trh_hx H]
-      rcases hq with rfl | rfl <;> simp [tri]
-    · rw [← ht]
+    have h5 : hx a b t ∈ A k := Finset.mem_filter.2 ⟨he, q, by
+      rw [trh_hx H]
+      rcases hq with rfl | rfl <;> simp [tri], by
+      rw [← ht]
       rcases hq with rfl | rfl
-      exacts [(H.ne1 t).symm, (H.ne2 t).symm]
-    · rcases t2 0 k with rfl | rfl
-      exacts [Finset.mem_union_left _ (Finset.mem_filter.2 ⟨Finset.mem_univ _, hk⟩),
-        Finset.mem_union_right _ (Finset.mem_filter.2 ⟨Finset.mem_univ _, hk⟩)]
+      exacts [(H.ne1 t).symm, (H.ne2 t).symm], Finset.mem_filter.2 ⟨Finset.mem_univ _, hk⟩⟩
+    rcases t2 0 k with rfl | rfl
+    exacts [he' (Finset.mem_union_left _ h5), he' (Finset.mem_union_right _ (by simpa using h5))]
   have hoff : ∀ q : G ⧸ D, q = (t * a : G) ∨ q = (t * b * a : G) → ∀ k, q ≠ g k := by
     intro q hq' k hk
     have h3 := adj_P H R (k + 1)
     rw [(u1 k).2, ← hk] at h3
     exact hq q hq' (k + 1) h3
-  have hpP : ∀ k, p ≠ g k := fun k hk => hp (Or.inl ⟨k, hk⟩)
   refine ⟨t, ⟨not_inC H xb xc E R hn fun k => by rw [ht]; exact hpP k, ?_, ?_, ?_⟩, ht, fun q hq' =>
     ⟨offC H R hn (hoff q hq'), fun q' hb => ?_, hq q hq'⟩⟩
   · exact not_inC H xb xc E R hn (hoff _ (Or.inl rfl))
@@ -446,6 +545,15 @@ theorem reserve_hex {L : ℕ} (hL : ColCommon a D L) (hm : 4 * L < orderOf (c * 
     exact not_inC H xb xc E R hn fun k => by rw [H.pb, ht]; exact hpP k
   · obtain ⟨k, hb⟩ := hb
     exact hq q hq' k (hb.nbr H xb xc E R)
+
+omit I xa in
+/-- The same with a simpler condition. -/
+theorem reserve_hex {L : ℕ} (hL : ColCommon a D L) (hm : 4 * L < orderOf (c * b)) {p : G ⧸ D}
+    (hp : ¬ OnC a b c D g i neg p) (h : ∀ k, Nb a D (g k : G ⧸ D) p) :
+    ∃ t : G, (pat H xb xc E R hn I' h').sys.Fr t ∧ (t : G ⧸ D) = p ∧
+      ∀ q : G ⧸ D, q = (t * a : G) ∨ q = (t * b * a : G) → ¬ OnC a b c D g i neg q ∧
+        (∀ q', ¬ Bd a b c D g i q q') ∧ ∀ k, ¬ Nb a D (g k : G ⧸ D) q :=
+  reserve_hex_sharp H xb xc E R hn I' h' hL (by omega) hp h
 
 end
 

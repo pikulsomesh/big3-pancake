@@ -35,7 +35,8 @@ curve closes up in the middle group `M`, and in `G` it closes up to `u`. -/
 theorem cycle_of_sheet [Fintype G] [Fintype M] [Fintype Q] (S : Down a b c D χ φ D₁ χ₁)
     (T : Sheet (φ a) (φ b) (φ c) D₁ χ₁ π D' χ' g i s)
     (E : Fl (π (φ a)) (π (φ b)) (π (φ c)) D' χ' r n) (R : Ring (π (φ a)) (π (φ b)) (π (φ c)) D' χ' g i neg)
-    (hn : ∀ k, ¬ neg k) {L : ℕ} (hL : ColCommon (π (φ a)) D' L) (hm : 4 * L < orderOf (π (φ c) * π (φ b)))
+    (hn : ∀ k, ¬ neg k) (hi : ∀ k, i k + 1 = n) {L : ℕ} (hL : ColCommon (π (φ a)) D' L)
+    (hm : Room (orderOf (π (φ c) * π (φ b))) n L)
     (hv : Even (Nat.card (M ⧸ D₁))) {x₀ x₁ u : G} (hx₀ : φ x₀ = s 0)
     (hx₁ : x₀ * (c * b) ^ (i 0 + 1) * b * a = x₁) (hx₂ : x₁ * (c * b) ^ (i 1 + 1) * b * a = u * x₀)
     (hu : φ.ker ≤ Subgroup.zpowers u)
@@ -51,7 +52,7 @@ theorem cycle_of_sheet [Fintype G] [Fintype M] [Fintype Q] (S : Down a b c D χ 
     (T.pat E R hn J₁ h₁) (cov J h J₁ h₁) (fun x => by rw [map_mul, π_nu, one_mul])
     (fun _ => (mul_assoc _ _ _).symm) (fun _ => (mul_assoc _ _ _).symm) (fun _ => (mul_assoc _ _ _).symm)
     S.fib hq nu_card (fun x : M => bagC (π (φ a)) (π (φ b)) (π (φ c)) D' g i neg (π x : Q ⧸ D')) (hst J₁ h₁)
-    (fun k hk hk1 => good_state S T E R hn J h J₁ h₁ hL hm
+    (fun k hk hk1 => good_state_sharp S T E R hn J h J₁ h₁ hL hi hm
       (fun h0 => by
         rw [h0, zero_pow hq.ne'] at hk
         exact zero_ne_one hk) hk1 fun h8 => hk1 (by
@@ -75,14 +76,17 @@ section
 variable {G Q : Type u} [Group G] [Group Q] {a b c : G} {D : Subgroup G} {χ : G →* ℤˣ} {ψ : G →* Q}
   {D' : Subgroup Q} {χ' : Q →* ℤˣ} {r : Q} {n : ℕ}
 
-/-- **From the quotient to the group.** `ψ` divides out the rotations of the overlap, any number of them, and in the
-quotient the overlap is `{1, r}`. -/
-theorem cycle_up [Fintype G] [Fintype Q] (S : Down a b c D χ ψ D' χ') (E : Fl (ψ a) (ψ b) (ψ c) D' χ' r n)
-    (h2n : 2 * n < orderOf (ψ c * ψ b)) {L : ℕ} (hL : ColCommon (ψ a) D' L)
-    (hD : Nat.card D' = 2 * orderOf (ψ c * ψ b)) (hN : ReflTiny.Nice (orderOf (ψ c * ψ b)) L)
-    (hv : Even (Nat.card (Q ⧸ D'))) (v : G) :
+/-- **From a tree in the quotient to the group.** `ψ` divides out the rotations of the overlap, any number of them, and in
+the quotient the overlap is `{1, r}`. Any tree of hexagons for the closed curve will do. -/
+theorem cycle_up_of_tree [Fintype G] [Fintype Q] (S : Down a b c D χ ψ D' χ') (E : Fl (ψ a) (ψ b) (ψ c) D' χ' r n)
+    {L : ℕ} (hL : ColCommon (ψ a) D' L) (hm : Room (orderOf (ψ c * ψ b)) n L) (hv : Even (Nat.card (Q ⧸ D')))
+    (hT : ∃ (g : ZMod 2 → Q) (i : ZMod 2 → ℕ) (neg : ZMod 2 → Prop), Ring (ψ a) (ψ b) (ψ c) D' χ' g i neg ∧
+      (∀ k, ¬ neg k) ∧ (∀ k, i k + 1 = n) ∧ ∃ (_ : Fintype (Cyl (ψ a) (ψ b) (ψ c) g i neg))
+        (F : Finset (ReflMap.TU (ManyNeighbours.trh (ψ a) (ψ b) D') (bagC (ψ a) (ψ b) (ψ c) D' g i neg))),
+        IsForest (ReflMap.ta (ManyNeighbours.trh (ψ a) (ψ b) D') (bagC (ψ a) (ψ b) (ψ c) D' g i neg)) F ∧
+          2 * F.card + 1 = Fintype.card (Cyl (ψ a) (ψ b) (ψ c) g i neg)) (v : G) :
     ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
-  obtain ⟨g, i, neg, R, hn, hi, _, F, hF, hcF⟩ := tree_of_fl S.H' S.I' S.xa' S.xb' S.xc' E h2n hL hD hN hv
+  obtain ⟨g, i, neg, R, hn, hi, _, F, hF, hcF⟩ := hT
   -- the lift of the reflection, and the middle group
   obtain ⟨r₀, hr₀⟩ : ∃ r₀, r₀ = (c * b) ^ n * b := ⟨_, rfl⟩
   have er : ψ r₀ = r := by rw [hr₀, map_mul, map_pow, map_mul, ← E.eq]
@@ -152,8 +156,17 @@ theorem cycle_up [Fintype G] [Fintype Q] (S : Down a b c D χ ψ D' χ') (E : Fl
       rw [T₀.map_D]
       exact Subgroup.index_map_eq _ hπ (T₀.ker.trans (ReflEvenCore.zpowers_le T₀.H T₀.I T₀.xa T₀.xb T₀.xc))
     rwa [← h3]
-  exact cycle_of_sheet S₁ T E R hn hL (four_lt hN) hv₁ (x₀ := x₀) (x₁ := x₀ * r₀ * a) (u := u) s0.symm (el 0 x₀)
+  exact cycle_of_sheet S₁ T E R hn hi hL hm hv₁ (x₀ := x₀) (x₁ := x₀ * r₀ * a) (u := u) s0.symm (el 0 x₀)
     (by rw [el 1, eu]) hkφ.le (fun J₁ h₁ => T.state_of_tree E R hn J₁ h₁ hF (hcF.trans (Fintype.card_congr (Equiv.refl _)))) v
+
+/-- **From the quotient to the group**, for all pairs of numbers in `Nice`. -/
+theorem cycle_up [Fintype G] [Fintype Q] (S : Down a b c D χ ψ D' χ') (E : Fl (ψ a) (ψ b) (ψ c) D' χ' r n)
+    (h2n : 2 * n < orderOf (ψ c * ψ b)) {L : ℕ} (hL : ColCommon (ψ a) D' L)
+    (hD : Nat.card D' = 2 * orderOf (ψ c * ψ b)) (hN : ReflTiny.Nice (orderOf (ψ c * ψ b)) L)
+    (hv : Even (Nat.card (Q ⧸ D'))) (v : G) :
+    ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle :=
+  cycle_up_of_tree S E hL (Or.inl (by have := four_lt hN; omega)) hv
+    (tree_of_fl S.H' S.I' S.xa' S.xb' S.xc' E h2n hL hD hN hv) v
 
 end
 
