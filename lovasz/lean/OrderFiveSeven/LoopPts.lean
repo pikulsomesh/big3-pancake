@@ -40,12 +40,18 @@ def shapeB (xs : List ℕ) : Bool :=
     ((!isC xs 0 && isC xs (xs.length - 1)) && ((Nat.blt 3 xs.length && Nat.blt xs.length 17) && (Nat.beq (xs.length % 2) 0 &&
       (Nat.blt (outI xs).length 9 && !Nat.beq (outI xs).length 1))))
 
-/-- The certificates: the relations `R` contain the loop; the words of `X` are the exceptions. -/
-structure LoopC (R X : List (List ℕ)) (xs : List ℕ) : Prop where
+/-- the word has the period `p` -/
+def perB (xs : List ℕ) (p : ℕ) : Bool := (List.range (xs.length - p)).all fun i => isC xs (i + p) == isC xs i
+
+/-- The certificates: the relations `R` contain the loop; the words of `X` are the exceptions. If the word has the period `p`,
+the edges from the first `p` points are enough. -/
+structure LoopC (R X : List (List ℕ)) (xs : List ℕ) (p : ℕ) : Prop where
   mem : wL xs ∈ R
   shape : shapeB xs = true
+  pos : Nat.blt 0 p = true
+  per : perB xs p = true
   pair : ∃ cs, runL 7 7 R (((pairsU (lptA xs)).filter (okP X)).map fun w => [w]) cs = true
-  edge : ∀ i < xs.length, ∃ cs, runL 7 7 R (((edgeU xs i).filter (okP X)).map fun w => [w]) cs = true
+  edge : ∀ i < p, ∃ cs, runL 7 7 R (((edgeU xs i).filter (okP X)).map fun w => [w]) cs = true
 
 section
 variable {G : Type u} [Group G] {a b c : G} {χ : G →* ℤˣ}
@@ -167,7 +173,25 @@ structure LoopF (a b c : G) (xs : List ℕ) (P : ℕ → G) : Prop where
 lemma outI_lt {xs : List ℕ} {e : ℕ} (h : e ∈ outI xs) : e < xs.length ∧ 0 < e ∧ isC xs (e - 1) = true ∧ isC xs e = true := by
   simpa [outI, Nat.blt_eq] using h
 
-theorem loop_facts (O : OkS a b c 7 7) (X3 : Odd3 χ a b c) {R X : List (List ℕ)} {xs : List ℕ} (C : LoopC R X xs)
+lemma walk_shift {xs : List ℕ} {p : ℕ} (h : perB xs p = true) : ∀ i, i + p ≤ xs.length →
+    HardCase.walk a (lx b c xs) (i + p) = HardCase.walk a (lx b c xs) p * HardCase.walk a (lx b c xs) i
+  | 0, _ => by simp [HardCase.walk]
+  | i + 1, hi => by
+    have h1 := List.all_eq_true.1 h i (List.mem_range.2 (by omega))
+    have h2 : lx b c xs (i + p) = lx b c xs i := by rw [lx, lx, beq_iff_eq.1 h1]
+    rw [show i + 1 + p = i + p + 1 by omega, HardCase.walk, walk_shift h i (by omega), h2, HardCase.walk, mul_assoc, mul_assoc, mul_assoc]
+
+lemma isE_shift {xs : List ℕ} {p : ℕ} (h : perB xs p = true) {i j y : ℕ} (hj : j + p < xs.length) (hp : 0 < p) (hij : i < j)
+    (hE : isE xs i j y = true) : isE xs (i + p) (j + p) y = true := by
+  have h1 := beq_iff_eq.1 (List.all_eq_true.1 h i (List.mem_range.2 (by omega)))
+  simp only [isE, Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq] at hE ⊢
+  rw [h1]
+  rcases hE with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨-, h1, -⟩
+  · exact Or.inl ⟨by omega, h2⟩
+  · exact Or.inr (Or.inl ⟨by omega, h2⟩)
+  · omega
+
+theorem loop_facts (O : OkS a b c 7 7) (X3 : Odd3 χ a b c) {R X : List (List ℕ)} {xs : List ℕ} {p : ℕ} (C : LoopC R X xs p)
     (hR : ∀ v ∈ R, ev a b c v = 1) (hX : ∀ w ∈ X, ev a b c w ≠ 1) : LoopF a b c xs (HardCase.walk a (lx b c xs)) := by
   have S := shape_spec C.shape
   have hP := fun i hi => walk_lpt (a := a) (b := b) (c := c) S i hi
@@ -195,7 +219,17 @@ theorem loop_facts (O : OkS a b c 7 7) (X3 : Odd3 χ a b c) {R X : List (List �
   · rw [hO e he, hO f hf]
     have : Std.Symm fun i j : ℕ => ((ev a b c (lpt xs i ++ [1, 0]) : G) : G ⧸ 𝔻) ≠ (ev a b c (lpt xs j ++ [1, 0]) : G) := ⟨fun _ _ h => h.symm⟩
     exact p2.forall he hf hne
-  · by_contra hE
+  · have hp0 : 0 < p := by simpa [Nat.blt_eq] using C.pos
+    induction i using Nat.strong_induction_on generalizing j with | _ i ih => ?_
+    rcases Nat.lt_or_ge i p with hip | hip
+    swap
+    · obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le' hip
+      obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' (show p ≤ j by omega)
+      refine isE_shift C.per hj hp0 (by omega) (ih i (by omega) j (by omega) (by omega) ?_)
+      rw [walk_shift C.per i (by omega), walk_shift C.per j (by omega)] at h
+      have h := congrArg (fun q : G ⧸ 𝔻 => (HardCase.walk a (lx b c xs) p)⁻¹ • q) h
+      simpa [MulAction.Quotient.smul_mk, mul_assoc] using h
+    by_contra hE
     rw [hP i (by omega), hP j hj.le] at h
     obtain ⟨z, hz, e⟩ := exists_dw O.I (by rw [O.hm]; norm_num) (QuotientGroup.eq.1 h.symm)
     rw [O.hm] at hz
@@ -203,7 +237,7 @@ theorem loop_facts (O : OkS a b c 7 7) (X3 : Odd3 χ a b c) {R X : List (List �
       rw [ev_append, ev_append, ev_cons, ev_append, OrderFive.ev_rev O.I, OrderFive.ev_rev O.I, e]
       change ev a b c (lpt xs i) * (ev a b c (dw y) * (a * _)) = 1
       group
-    refine not_words O X3 hR hX (C.edge i (by omega)) ?_ (fun g hg => ?_) e1
+    refine not_words O X3 hR hX (C.edge i hip) ?_ (fun g hg => ?_) e1
     · refine List.mem_flatMap.2 ⟨j, List.mem_filter.2 ⟨List.mem_range.2 hj, blt_true hij⟩, List.mem_flatMap.2 ⟨y, List.mem_filter.2
         ⟨List.mem_range.2 hy, by simpa using hE⟩, List.mem_map.2 ⟨z, List.mem_range.2 hz, rfl⟩⟩⟩
     · simp only [List.mem_append, List.mem_reverse, List.mem_cons] at hg
@@ -432,7 +466,7 @@ end
 
 /-- **Short loops.** -/
 theorem loop_hamilton {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {χ : G →* ℤˣ} (O : OkS a b c 7 7) (L : Loop a b c χ)
-    (hno : NoExtra a b c extra77 extraP77) {R X : List (List ℕ)} {xs : List ℕ} (C : LoopC R X xs) (hR : ∀ v ∈ R, ev a b c v = 1)
+    (hno : NoExtra a b c extra77 extraP77) {R X : List (List ℕ)} {xs : List ℕ} {p : ℕ} (C : LoopC R X xs p) (hR : ∀ v ∈ R, ev a b c v = 1)
     (hX : ∀ w ∈ X, ev a b c w ≠ 1) : HC a b c := by
   have I := O.I
   have X3 : Odd3 χ a b c := ⟨L.xa, L.xb, L.xc⟩
