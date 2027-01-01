@@ -14,7 +14,7 @@ For odd |K| it is enough that d ≥ 42,000. The most important case is K = 1, wh
 
 > **Corollary.** If ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 and |bc| is even and at least 21,000, X has a Hamilton cycle.
 
-For odd |K| the bounds were later lowered to d ≥ 24 and |bc| ≥ 12, see [EXPLODE_SHARP.md](EXPLODE_SHARP.md).
+For odd |K| the bounds were later lowered to d ≥ 12, and for K = 1 to every even |bc|, see [EXPLODE_SHARP.md](EXPLODE_SHARP.md).
 
 There is no condition on |ac| and none on relations. The same holds with a and b exchanged; d, v and K are then those of ⟨a, c⟩.
 
@@ -47,5 +47,5 @@ The tree exists by the min-max formula of [PROOF.md](PROOF.md), section 5. A fai
 
 - |bc| odd. The explosion does not change the parity there. [ODD_DEGREE.md](ODD_DEGREE.md) settles very large |bc|/|K₀| in another way, K₀ = K ∩ ⟨bc⟩.
 - K contains a reflection. Then the explosion joins long chains of points, and the tree often does not exist. See [EVEN_REFLECTION.md](EVEN_REFLECTION.md) for a different choice of hexagons.
-- |K| even and v < 1.02 d: settled for d ≥ 168,000 by Theorem 1 of [EVEN_CASES.md](EVEN_CASES.md).
+- |K| even and v < 1.02 d: settled for d ≥ 44 by Theorem 7 of [LARGE_DEGREE.md](LARGE_DEGREE.md).
 - Small d.
