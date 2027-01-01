@@ -107,7 +107,7 @@ For G = Sₙ and K = Aₙ the condition holds often: for n = 7, in 96 of 120 ran
 
 ## 7. What is still open
 
-- **Orders 6 and 6, X bipartite, even number of cycles.** The parity rules out every choice of this kind. A Hamilton cycle would have to use other edges in some hexagons. We have no proof.
+- **Orders 6 and 6, X bipartite, even number of cycles.** The parity rules out every choice of this kind. A Hamilton cycle would have to use other edges in some hexagons. [STRAIGHT.md](STRAIGHT.md) does this along one closed walk. It settles the case |a³b³| ≥ 3 in which two cosets of ⟨a³, b³⟩ never meet two common cosets of ⟨a⟩ or ⟨b⟩. The rest is open.
 - **One involution x and one element y with (xy)⁴ = 1.** We have no proof. The natural method is to choose a set S of faces, where the faces are the cycles of y and the 8-cycles of xy, and to take the edges with exactly one of their two faces in S. This is a 2-factor if no vertex has its three faces all in S or all outside. A computer search over random groups of order at most 120 found an S that gives a single cycle in 49 of 52 groups. In the other three (|G| = 20, 48, 72 with |y| = 4, 6, 9) **no** S does; all were tried. So a proof along these lines has to exclude some groups or use other 2-factors. For |y| = 4 a Hamilton cycle is known to exist by other means (section 1).
 
 ## 8. Checks
