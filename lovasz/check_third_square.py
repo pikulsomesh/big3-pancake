@@ -337,7 +337,7 @@ def small(tabs, rng, text):
         [[p] for p in range(v) if p not in near and p != G0.point[0]]
         + 2 * [sorted((p, w)) for p in near for w in near if near[p] < n and near[w] == near[p] + n])
     for x, l in enumerate(lab):                         # the exchange
-        if l >= 0:
+        if G0.of[x] >= 0:
             other = lab[G0.word('ct' * n + 't', x)]
             assert over[other] == over[l] and (other == l) == (G0.point[x] not in near)
     triples = [tuple(lab[x] for x in h[:3]) for h in G0.hexes]
