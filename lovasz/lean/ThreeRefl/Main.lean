@@ -1,10 +1,10 @@
 import ThreeRefl.Curve
-import ReflMap.Main
+import ReflFine.Tree
 import Graphic.Main
 import Straight.Join
 
 /-! Hamilton cycles if `D ∩ aDa = {1, r}` for `D = ⟨aba, c⟩` and a reflection `r` (`THREE_ORDERS.md`,
-section 6). The tree of hexagons is the one that `ReflMap` finds for the letters `a`, `aba`, `c`. -/
+section 6). The tree of hexagons is the one that `ReflFine` finds for the letters `a`, `aba`, `c`. -/
 
 namespace ThreeRefl
 
@@ -163,12 +163,10 @@ theorem cycle_of_tree {S : Finset (TU (trh a b D) (bagC a b c D g i neg))}
       (Quotient.mk _ (bagC a b c D g i neg (x : G ⧸ D)))
       (Quotient.mk _ (bagC a b c D g i neg (y : G ⧸ D))))) x y hx' hy' rfl rfl
 
-/-- **One reflection, letters `a`, `aba`, `c`, smaller turn.** -/
+/-- **One reflection, letters `a`, `aba`, `c`, smaller turn.** The order of `bc` may be odd or even. -/
 theorem cycle_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
-    (hD : Nat.card D = 2 * orderOf (c * b)) (h8 : 800 ≤ orderOf (c * b))
-    (hm : 8 * (L * L) + 192 * L + 352 ≤ orderOf (c * b)) (hv : Even (Nat.card (G ⧸ D)))
-    (h : 4 * n + 8 * L + 47 ≤ 2 * orderOf (c * b) ∨
-      Odd (orderOf (c * b)) ∧ 11 * (L * L) + 206 * L + 270 ≤ orderOf (c * b)) (v : G) :
+    (hD : Nat.card D = 2 * orderOf (c * b)) (h85 : 85 ≤ orderOf (c * b)) (h18 : 18 * L + 21 ≤ orderOf (c * b))
+    (hQ : L * L + 8 * L + 32 ≤ orderOf (c * b)) (hv : Even (Nat.card (G ⧸ D))) (v : G) :
     ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
   obtain ⟨g, i, neg, R, hi⟩ := ReflMap.exists_ring' H xa xb xc E
   have w := R.wide 0
@@ -180,18 +178,8 @@ theorem cycle_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a 
     have h1 := (next_n H R hk).trans (prev_n H R hk).1.symm
     have := E.flip H xb xc (by omega) (by omega) h1
     omega
-  have HS := ReflMap.toSys H I xa xb xc E R hL hD h8 hm
   have : Fintype (Cyl a b c g i neg) := Fintype.ofFinite _
-  have hodd := odd_cycles H I xa xb xc E R hv
-  rw [Nat.card_eq_fintype_card] at hodd
-  obtain ⟨S, hS, hc⟩ := ReflMap.exists_forest HS (by convert hodd) (by
-    rcases h with h | ⟨h1, h2⟩
-    · left
-      rw [ReflMap.card_Mf H xa xb xc E R, ReflMap.card_Mf H xa xb xc E R]
-      have := R.si 0
-      rw [zero_add] at this
-      omega
-    · exact Or.inr ⟨fun A p _ => ReflMap.odd_par H xb xc E h1 A p, h2⟩)
+  obtain ⟨S, hS, hc⟩ := ReflFine.exists_tree H I xa xb xc E R hL hD h85 h18 hQ hv
   exact cycle_of_tree H I xa xb xc E R hn I' h' hS (by convert hc) v
 
 end
