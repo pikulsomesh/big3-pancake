@@ -33,7 +33,7 @@ def In4 (H : ℤ) (p : Equiv.Perm ℤ) (m e : ℤ) : Prop := Nr H p m e ∧ Inn 
 set_option maxHeartbeats 2000000 in
 /-- **Step 4**: an interior arrow has two interior children in the other direction. -/
 theorem step4 (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m : ℤ} (hm : Nb p V 12 m) {e : ℤ} (he : e = 1 ∨ e = -1) (h : In4 H p m e) :
-    In4 H p (p m + e) (-e) ∧ (In4 H p (p (p m + e) + e) (-e) ∨ In4 H p (p (p m + e) + 2 * e) (-e)) := by
+    In4 H p (p m + e) (-e) ∧ (In4 H p (p (p m + e) + e) (-e) ∨ (In4 H p (p (p m + e) + 2 * e) (-e) ∧ ∃ w, p w = p (p m + e) + e ∧ w / H ≠ m / H)) := by
   obtain ⟨⟨h1, h2, h3⟩, h4, h5, h6, h7⟩ := h
   have he' : -e = 1 ∨ -e = -1 := by omega
   have he9 : -9 ≤ e ∧ e ≤ 9 := by omega
@@ -240,7 +240,7 @@ theorem step4 (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m : ℤ} (hm
           refine rw1 _ ui ?_
           rw [← b5]
           exact (hC.nb hH (hf'.go (stepP p _)).self (by omega) (by omega)).symm
-        · exact hc3 ⟨n3, b4⟩
+        · exact hc3 ⟨⟨n3, b4⟩, w, hw, hwi⟩
     · rw [sf'.J, ← a1] at b1
       have b3 : ((p (q' + 2 * e) : ℤ) : ZMod 3) = w := by
         rw [b2, sf'.Φ, a2]; congr 1; rw [cast_eq]; rcases he with rfl | rfl <;> omega

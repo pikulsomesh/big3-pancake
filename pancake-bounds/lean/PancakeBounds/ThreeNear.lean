@@ -16,7 +16,7 @@ structure Zn (n H : ℤ) (p : Equiv.Perm ℤ) (top : ℤ) (Gd : (ℤ → ZMod 3)
   ne : ∃ φ, A φ
   far : ∀ x w, V x → Step p x w → w / H ≠ x / H → ∃ φ, A φ ∧ (w : ZMod 3) ≠ φ (w / H)
   bad : ∀ x, V x → (x - c) % 3 = 0 → ∀ φ, A φ → ¬ Gd φ x
-  bad2 : ∀ x x', V x → V x' → (x - c) % 3 = 0 → (x' - c) % 3 = 0 → ¬ Gd₂ x x'
+  bad2 : ∀ x x', V x → V x' → (x - c) % 3 = 0 → (x' - c) % 3 = 0 → x < x' → ¬ Gd₂ x x'
   dp : ∀ x, V x → (x - c) % 3 = 0 → ¬ Dp x
 
 /-- all letters reached by at most `k` near steps are in `V` -/
@@ -229,7 +229,7 @@ theorem w4 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
     obtain ⟨-, k5, k6⟩ := k2
     rw [a4] at n1 k3 k4
     rw [b4] at n2 k5 k6
-    refine hZ.bad2 m' m hm'.self hm.self b1 a1 (hZ.rules.dg m' (l - 1) m (hZ.clean _ hm'.self) (hZ.clean _ hm.self) b2 a2
+    refine hZ.bad2 m' m hm'.self hm.self b1 a1 (by rcases he₁ with rfl | rfl <;> rcases he₂ with rfl | rfl <;> omega) (hZ.rules.dg m' (l - 1) m (hZ.clean _ hm'.self) (hZ.clean _ hm.self) b2 a2
       ((cast_eq _ _).2 (by omega)) ((cast_eq _ _).2 (by omega)) ?_ ?_ (by rw [b3, hi, a3]) (by rw [b4]; ring) (by rw [a4]; ring))
     · rcases he₂ with rfl | rfl <;> omega
     · rcases he₁ with rfl | rfl <;> omega
