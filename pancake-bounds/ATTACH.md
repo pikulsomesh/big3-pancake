@@ -1,6 +1,6 @@
 # The target side as a game
 
-*The bound below 4n/3 for all stacks is proved elsewhere, by another route: see [`BELOW.md`](BELOW.md). This file describes an earlier attempt that is not used there.*
+*The bound below 4n/3 for all stacks is proved elsewhere, by another route: see [`BELOW.md`](BELOW.md). This file describes an earlier attempt; its open statement is not used there.*
 
 **No bound below 4n/3 that holds for all stacks is proved in this part.** The statement that is missing, `LocalGain` (or the weaker `PhaseGain`), is open and may be false.
 
