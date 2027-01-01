@@ -136,6 +136,8 @@ Proof (outline). The proof is that of Theorem 9 with sharper tree counts.
 
 For ω = 1, 2, 3, 4 this means m ≥ 800, 1270, 2622, 6382.
 
+In Lean (rb)² ≠ 1 is assumed. This holds here: |bc| is odd, so (rb)² = 1 gives r = b, and then aba ∈ K = {1, b} gives aba = b, which contradicts (ab)³ = 1 and a ≠ b.
+
 Proof (outline). Take the curve through D and aD with the smaller turn. The number of cycles is odd. A cycle covers one point, or two points of one band, or three points of two bands with a common point, apart from one cycle near D and aD. At most L points lie on two bands, and L ≤ 2^ω as in step 3 above. Suppose that the hexagons with points on three different cycles contain no spanning tree. In the partition of the min-max formula only a part that contains almost all points of the bands receives too little. At most two parts do. For m odd the hexagons at a point p of a band, taken in the order in which consecutive ones are linked through the bands, form a closed circle of odd length. So for every set of points some hexagon at p has both other points in it or both outside. This gives back a little at each of these points, and together it is enough if 11L² + 206L + 270 ≤ m. ∎
 
 The same count gives a Hamilton cycle for K = {1, r}, (rb)² ≠ 1 and |bc| of either parity, if 8L² + 192L + 352 ≤ m, m ≥ 800 and r = sᵏb with 4|k| + 8L + 47 ≤ 2m, where L bounds the common neighbours of two points on a common hexagon.
