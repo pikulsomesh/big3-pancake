@@ -36,6 +36,7 @@ structure In (G : Links α) (a b : ℕ → End α) : Prop where
   full : ∃ T, Full T ∧ Realizes T G
   cut : ∀ i < S.k, s(a i, b i) ∈ G
   inj : ∀ i < S.k, ∀ j < S.k, (a i).1 = (a j).1 → i = j
+  apart : ∀ i < S.k, ∀ j < S.k, a i ≠ b j
   up : ∀ q ∈ S.up, b q.2 = lower (a q.1)
   /-- a piece that goes up from a letter does not come down to another one -/
   turn : ∀ i < S.k, ∀ j < S.k, i ≠ j → ¬ SamePiece (G \ S.cutSet a b) (a i).1 (a j).1
