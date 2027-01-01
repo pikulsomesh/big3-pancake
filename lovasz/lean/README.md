@@ -946,6 +946,7 @@ The checks listed at the top were run for these files too.
 | `ThreeSmall/Cells.lean` | the trees of `ReflCells/` for these seven ratios, 45 only in part | ODD 1 |
 | `ThreeSmall/Every.lean` | the trees of `ReflCells45/` and `ReflCellsEven/` in the same form; every odd ratio; Theorem 1 (c) and Theorem 2 (a) for m ≥ 13 | ODD 1, EVEN 3 |
 | `ThreeSmall/EvenTree.lean`, `Short.lean` | the trees of `ReflEvenCubic/`, `AnyBags/`, `ReflShift/` and `ReflCore/` in the same form | EVEN 3 |
+| `ThreeSmall/Small.lean` | the trees of `ReflCellsSmall/` in the same form; Theorem 1 (c), (d) and Theorem 2 (a) | EVEN 3 |
 | `ThreeSmall/Even.lean` | Theorem 1 (a), and Theorem 1 (c) and 2 (a) for k prime to m | EVEN 3 |
 | `ThreeSmall/Few.lean` | Theorem 1 (b), Theorem 2 (b), (c) and Theorem 3 | EVEN 3 |
 
