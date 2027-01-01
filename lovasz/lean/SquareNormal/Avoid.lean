@@ -3,8 +3,9 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic
 
 /-! Among `2 ^ r` consecutive terms of a progression with difference 2, one is not divisible by any of `r`
-given odd primes. The proof with roots of unity is the one of Crittenden and Vanden Eynden for covering
-congruences. -/
+given odd primes. This is a case of a theorem of Crittenden and Vanden Eynden (Proc. Amer. Math. Soc. 24, 1970):
+if `r` arithmetic progressions cover `2 ^ r` consecutive integers, they cover all integers. For different primes
+there is a short proof with roots of unity and a Vandermonde determinant. -/
 
 namespace SquareNormal
 open Finset
