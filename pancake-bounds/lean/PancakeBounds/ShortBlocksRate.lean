@@ -8,7 +8,7 @@ import PancakeBounds.ShortBlocksData4
 # Every block of at most 7 pancakes, repeated any number of times, needs at most `5/4` flips per pancake
 
 `short_cost`: for every stack `s` of `n ≤ 7` pancakes and every `k`, the stack of `k` copies of `s` (each on larger pancakes than the one
-before) is sorted in at most `(5/4) k n + 27` flips. So these stacks stay below `4/3` per pancake by a fixed share. `short_best` says the
+before) is sorted in at most `(5/4) k n + 27` flips. So for large `k` these stacks stay below `4/3` per pancake by a fixed share. `short_best` says the
 same for the largest rate `best n`.
 
 This is about repeating stacks with short blocks only. It says nothing about other stacks, and a bound below `4/3` for all stacks is open.

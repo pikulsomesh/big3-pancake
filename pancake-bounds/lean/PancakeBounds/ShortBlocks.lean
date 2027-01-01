@@ -4,7 +4,7 @@ import PancakeBounds.CopyRate
 # Short blocks: what is checked
 
 `perms n` lists all stacks of `n` pancakes. `chk n S E` says that the list `E` has a good entry `(k, ks)` for every block in `S`: the
-flips `ks` sort `k` copies of the block, and there are at most `(5 / 4) k n - 4` of them. `chk_rate` and `chk_cost` say what follows for every
+flips `ks` sort `k` copies of the block, and there are at most `(5 / 4) k n - 4` of them. `chk_mem` takes an entry out of the list, and `good_cost` says what follows for every
 number of copies. The results are in `ShortBlocksRate.lean`.
 -/
 
