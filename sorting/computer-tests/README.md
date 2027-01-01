@@ -4,7 +4,7 @@ Question (Sawada and Williams 2016): can the **minimum** number of flips that so
 
 The bounds that are proved are in [../THEOREM.md](../THEOREM.md) (plain) and [../BURNT_BOUNDS.md](../BURNT_BOUNDS.md) (burnt). This folder tests what is left, the exact minimum.
 
-**This does not settle either conjecture.** We found no polynomial formula that survives testing, and no hardness proof. Each statement below is marked *proved* (short argument here, checked by a second Claude, not by a person), *computed* (exact, for the sizes listed) or *lead* (an idea, not checked).
+**This does not settle either conjecture.** We found no polynomial formula that survives testing, and no hardness proof. Each statement below is marked *proved* (short argument here, checked by a second Claude and reviewed by the author of this repository, not by an independent expert), *computed* (exact, for the sizes listed) or *lead* (an idea, not checked).
 
 The statements marked *proved* in sections 2, 4 and 5 are also machine-checked in Lean, see [../lean/](../lean/README.md).
 

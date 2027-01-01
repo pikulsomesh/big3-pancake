@@ -9,7 +9,7 @@ Except for the burnt pancake bound, the average, the rate of repeated stacks, th
 | Lean theorem | Statement | Source |
 |---|---|---|
 | `P_upper` | 3 P(n) ≤ 5n + 5, every n | W. H. Gates and C. H. Papadimitriou, *Bounds for sorting by prefix reversal*, 1979 |
-| `below_four_thirds` | there are δ > 0 and C with P(n) ≤ (4/3 − δ) n + C, every n; δ is not computed and is extremely small | ours, built on the joining lemma and the plan of Qin, Sun and Wang; **no person has reviewed it**; see [`BELOW.md`](BELOW.md) |
+| `below_four_thirds` | there are δ > 0 and C with P(n) ≤ (4/3 − δ) n + C, every n; δ is not computed and is extremely small | ours, built on the joining lemma and the plan of Qin, Sun and Wang; reviewed by the author of this repository, not by an independent expert or referee; see [`BELOW.md`](BELOW.md) |
 | `four_thirds` | for every ε > 0 there is a C with P(n) ≤ (4/3 + ε) n + C, every n | Qin, Sun and Wang, *A Four-Thirds Upper Bound for Pancake Sorting*, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200) |
 | `burnt_upper_5_3` | for every ε > 0 there is a C with burnt(n) ≤ (5/3 + ε) n + C, every n | our proof, built on the joining lemma of Qin, Sun and Wang; **a better bound is known**, 3n/2 + O(n/log n) by Y. Li, [Hexagon 2612.10214](https://hexagonmath.org/2612.10214); see [Burnt pancakes](#burnt-pancakes) |
 | `average`, `average_burnt` | the average number of flips over all stacks of n pancakes is n + o(n), ordinary and burnt | Y. Li, [Hexagon 2612.10214](https://hexagonmath.org/2612.10214), with a sharper error term; the proof here is separate and builds on two lemmas of Qin, Sun and Wang; see [`AVERAGE.md`](AVERAGE.md) |

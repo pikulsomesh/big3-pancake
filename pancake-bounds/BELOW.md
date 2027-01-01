@@ -11,7 +11,7 @@ theorem below_four_thirds : ∃ δ : ℚ, 0 < δ ∧ ∃ C : ℚ, ∀ n : ℕ, (
 
 What it does not give: `δ` is not computed, and the proof only gives an extremely small one (balls with up to 6^50 letters occur in it). It says nothing about whether `P n / n` converges, and it is not a fast sorting method.
 
-The proof was found and written by Claude. **No person has reviewed it.** A search on 2027-01-01 (arXiv listings through OpenAlex, Hexagon, Zenodo, GitHub, and the papers that cite Qin, Sun and Wang) found no other bound below 4n/3. That does not show that there is none. It builds on the joining lemma and the plan of Qin, Sun and Wang, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200), whose bound is 4n/3 + o(n).
+The proof was found and written by Claude. The author of this repository has reviewed it; no independent expert or referee has. A search on 2027-01-01 (arXiv listings through OpenAlex, Hexagon, Zenodo, GitHub, and the papers that cite Qin, Sun and Wang) found no other bound below 4n/3. That does not show that there is none. It builds on the joining lemma and the plan of Qin, Sun and Wang, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200), whose bound is 4n/3 + o(n).
 
 ## Idea
 1. In the 4n/3 plan the letters are cut into triples: one single and one pair each. A pair costs one extra flip, so the plan costs `n + n/3`. Which letters are the singles is the *phase*, a number mod 3.

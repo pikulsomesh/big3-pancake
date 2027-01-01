@@ -1,6 +1,6 @@
 # Hamilton cycles with the flips n, n − 1 and 2
 
-**Status.** A written proof for every n ≥ 10 that uses a finite computer check (one base case and four small cases, section 7), and explicit cycles for n = 4 to 9. By an AI session, 26 December 2026. A second AI session re-derived sections 1 to 5, rewrote the finite checks independently, and found no gap. The theorem is also fully checked in Lean, for every n ≥ 4 and with nothing assumed ([`lean`](lean/README.md)). No human mathematician has reviewed it yet.
+**Status.** A written proof for every n ≥ 10 that uses a finite computer check (one base case and four small cases, section 7), and explicit cycles for n = 4 to 9. By an AI session, 26 December 2026. A second AI session re-derived sections 1 to 5, rewrote the finite checks independently, and found no gap. The theorem is also fully checked in Lean, for every n ≥ 4 and with nothing assumed ([`lean`](lean/README.md)). The author of this repository has reviewed it; no independent expert or referee has.
 
 Write r_k for the flip of the top k pancakes.
 
