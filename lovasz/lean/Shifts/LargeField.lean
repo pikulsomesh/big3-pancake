@@ -105,11 +105,10 @@ theorem class_cycle_of_ratio (hpub : PublishedExpanderConnected) :
 open Matrix
 
 /-- **Published** (D. Gluck, *Sharper character value estimates for groups of Lie type*, J. Algebra 174
-(1995), 229–266, in the form quoted in the introduction of Bezrukavnikov, Liebeck, Shalev and Tiep,
-*Character bounds for finite groups of Lie type*, 2018), stated for the groups `SL(n, q)`: there is an
-absolute constant `c` such that `|χ(s)| ≤ c q^(-1/2) χ(1)` for every `s` that is not central and every
-irreducible character `χ` that is not trivial. (For `q ≥ 4` the trivial character is the only one of
-degree 1.) Not proved here. -/
+(1995), 229–266, as quoted in Liebeck's survey *Character ratios for finite groups of Lie type, and
+applications*, Theorem 2.4), stated for the groups `SL(n, q)`: there is an absolute constant `c` such
+that `|χ(s)| ≤ c q^(-1/2) χ(1)` for every `s` that is not central and every irreducible character `χ`
+that is not trivial. The survey has explicit bounds, which give this with `c = 3`. Not proved here. -/
 def PublishedGluckSL : Prop :=
   ∃ c : ℝ, ∀ (F : Type) [Field F] [Fintype F] (n : Type) [Fintype n] [DecidableEq n],
     4 ≤ Fintype.card F → 2 ≤ Fintype.card n → ∀ s : SpecialLinearGroup n F,
@@ -123,8 +122,8 @@ def SupportGe {F n : Type} [Field F] [Fintype n] [DecidableEq n] (k : ℕ)
     k ≤ ((s : Matrix n n F).map (algebraMap F K) - c • (1 : Matrix n n K)).rank
 
 /-- **Published** (M. Larsen, A. Shalev and P. H. Tiep, *The Waring problem for finite simple groups*,
-Ann. of Math. 174 (2011), 1885–1950, Theorem 4.3.6, as quoted in Liebeck's survey *Character ratios for
-finite groups of Lie type, and applications*), stated for the groups `SL(n, q)`. They prove
+Ann. of Math. 174 (2011), 1885–1950, Theorem 4.3.6 and its proof), stated for the groups `SL(n, q)`.
+They prove
 `|χ(s)| < q^(-√k / 481) χ(1)` for every `s` of support at least `k` and every irreducible character `χ`
 that is not trivial. So the quotient is as small as we like if the support is large, for all `q` at
 once. Not proved here. -/

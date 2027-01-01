@@ -203,11 +203,13 @@ theorem alternating_one_class (hpub : PublishedExpanderConnected) (hls : Publish
       (Γ : SimpleGraph X) (σ : alternatingGroup α), m₀ ≤ (σ : Perm α).support.card →
       (σ : Perm α).support.card + 2 ≤ Fintype.card α → 3 ≤ Fintype.card X →
       (∀ g : alternatingGroup α, ∀ x : X,
-        (g * σ * g⁻¹) • x = x ∨ Γ.Adj x ((g * σ * g⁻¹) • x)) → Γ.IsHamiltonian := by
+        (g * σ * g⁻¹) • x = x ∨ Γ.Adj x ((g * σ * g⁻¹) • x)) →
+      Γ.IsHamiltonian ∧ ∀ τ : alternatingGroup α, IsConj (σ : Perm α) τ → ∀ x : X, τ • x ≠ x →
+        ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, τ • x) ∈ p.edges := by
   obtain ⟨m₀, h⟩ := alternating_large_support.{v} hpub hls
   refine ⟨m₀, ?_⟩
   intro α _ _ X _ _ _ _ Γ σ hσ hfix h3 hadj
-  refine (h α X Γ σ hσ h3 fun τ hτ x => ?_).1
+  refine h α X Γ σ hσ h3 fun τ hτ x => ?_
   -- two points that `σ` fixes
   have hc : 1 < ((σ : Perm α).support)ᶜ.card := by rw [card_compl]; omega
   obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.1 hc
