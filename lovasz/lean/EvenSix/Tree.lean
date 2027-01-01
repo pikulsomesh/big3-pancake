@@ -127,16 +127,16 @@ lemma choose_signs {V T : Type u} [Fintype V] [Fintype T] (S : Finset T) (hS : S
   have h6 := Nat.mul_le_mul_right (Fintype.card (V → Bool)) hS
   omega
 
-variable {π : Cy a b c D → VV a b D} {κ : Cy a b c D → Cy a b c D} {kT : TT a b D → TT a b D}
+variable {Y : Type u} [Fintype Y] {σ : TT a b D → Finset Y} {π : Y → VV a b D} {κ : Y → Y} {kT : TT a b D → TT a b D}
 
 /-- **The tree for six neighbours.** -/
 theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
-    (E : Dbl (tv (a := a) (b := b) (D := D)) ww (tcy (c := c)) π κ kT)
+    (E : Dbl (tv (a := a) (b := b) (D := D)) ww σ π κ kT)
     (hk : ∀ t, tri a b D (kT t).1 = tri a b D t.1) (hv : Even (Nat.card (G ⧸ D))) :
-    ∃ S : Finset (TT a b D), IsForest (tcy (c := c)) S ∧ 2 * S.card + 1 = Fintype.card (Cy a b c D) := by
+    ∃ S : Finset (TT a b D), IsForest σ S ∧ 2 * S.card + 1 = Fintype.card Y := by
   have hw : ∀ A : VV a b D, ww A = 1 ∨ ww A = 2 := fun A => (V_cases H hK A).imp (·.1) (·.1)
-  have h3 : ∀ t, (tcy (c := c) t).card = 3 := E.card3 (tv_card H hK)
-  have hcard : Fintype.card (Cy a b c D) + 1 = Nat.card (G ⧸ D) := by
+  have h3 : ∀ t, (σ t).card = 3 := E.card3 (tv_card H hK)
+  have hcard : Fintype.card Y + 1 = Nat.card (G ⧸ D) := by
     rw [E.card hw]; exact sum_ww H hK
   have hT := card_T6 H hK h6
   have hv7 : 7 ≤ Nat.card (G ⧸ D) := by
@@ -150,7 +150,7 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
   choose C hC using E.surj
   choose s hs using V_nonempty H hK
   let v := vx H
-  let χ : (VV a b D → Bool) → G ⧸ D → Cy a b c D := fun β p =>
+  let χ : (VV a b D → Bool) → G ⧸ D → Y := fun β p =>
     if (p = s (v p)) = (β (v p) = true) then C (v p) else κ (C (v p))
   have hπ : ∀ β p, π (χ β p) = v p := fun β p => by
     simp only [χ]; split_ifs
@@ -210,20 +210,20 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
     simp only [χ, Function.update_of_ne h.symm]
   have ne1 : ∀ (t : T0 a b D), ∀ p ∈ t.1.1, p ≠ ((1 : G) : G ⧸ D) := fun t p hp h => t.2 (h ▸ hp)
   have ovr : ∀ (t : T0 a b D) (r : TT a b D), tri a b D r.1 = t.1.1 → ∀ p ∈ t.1.1,
-      ∃ x ∈ tcy (c := c) r, π x = v p := by
+      ∃ x ∈ σ r, π x = v p := by
     intro t r hr p hp
     have h1 : v p ∈ tv r := by rw [tv_vx H hK, hr]; exact mem_image_of_mem _ hp
     rw [E.im] at h1
     obtain ⟨x, hx, h2⟩ := mem_image.1 h1
     exact ⟨x, hx, h2⟩
   have single : ∀ β (t : T0 a b D) (r : TT a b D), tri a b D r.1 = t.1.1 → ∀ p ∈ t.1.1, p ∉ nbrs a D →
-      χ β p ∈ tcy (c := c) r := by
+      χ β p ∈ σ r := by
     intro β t r hr p hp hn
     obtain ⟨x, hx, h1⟩ := ovr t r hr p hp
     rwa [E.one x (χ β p) (by rw [h1]; exact w1 (ne1 t p hp) hn) (by rw [h1, hπ])]
   -- a flag that is right at one given neighbour
   have right1 : ∀ β (t : T0 a b D), ∀ p ∈ t.1.1, ∃ r : TT a b D, tri a b D r.1 = t.1.1 ∧
-      χ β p ∈ tcy (c := c) r := by
+      χ β p ∈ σ r := by
     intro β t p hp
     obtain ⟨r, hr⟩ := T0_flag t
     by_cases hn : p ∈ nbrs a D
@@ -233,7 +233,7 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
       · exact ⟨kT r, (hk r).trans hr, by rw [h, E.tk]; exact mem_image_of_mem _ hx⟩
     · exact ⟨r, hr, single β t r hr p hp hn⟩
   let bad : (VV a b D → Bool) → T0 a b D → Prop := fun β t =>
-    ¬ ∃ r : TT a b D, tri a b D r.1 = t.1.1 ∧ ∀ p ∈ t.1.1, χ β p ∈ tcy (c := c) r
+    ¬ ∃ r : TT a b D, tri a b D r.1 = t.1.1 ∧ ∀ p ∈ t.1.1, χ β p ∈ σ r
   have vne : ∀ (t : T0 a b D), ∀ p ∈ t.1.1, ∀ q ∈ t.1.1, p ≠ q → v p ≠ v q := by
     intro t p hp q hq hne h
     obtain ⟨⟨f, g, rfl⟩, ho⟩ := t
@@ -290,8 +290,8 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
       exacts [⟨hbadSp β t hb, hb⟩, ⟨hbadSp β f hf, hf⟩]
     · push Not at h; exact ⟨t0, fun t _ => h t⟩
   have hflag : ∀ t : T0 a b D, ∃ r : TT a b D, tri a b D r.1 = t.1.1 ∧
-      (t ≠ f → tcy (c := c) r = t.1.1.image (χ β)) ∧
-      ∀ A : Finset (Cy a b c D), ((tcy (c := c) r).filter fun x => x ∈ A).card ≤
+      (t ≠ f → σ r = t.1.1.image (χ β)) ∧
+      ∀ A : Finset Y, ((σ r).filter fun x => x ∈ A).card ≤
         (t.1.1.filter fun p => χ β p ∈ A).card + 1 := by
     intro t
     have htc : t.1.1.card = 3 := fc_card H t.1
@@ -301,7 +301,7 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
     · obtain ⟨p, hp, q, hq, np, nq, hpq⟩ := hbadSp β t hb
       obtain ⟨r, hr, hrp⟩ := right1 β t p hp
       refine ⟨r, hr, fun h => absurd hb (hf t h), fun A => ?_⟩
-      have rest : ∀ o ∈ t.1.1.erase q, χ β o ∈ tcy (c := c) r := fun o ho => by
+      have rest : ∀ o ∈ t.1.1.erase q, χ β o ∈ σ r := fun o ho => by
         obtain ⟨o2, ho⟩ := mem_erase.1 ho
         by_cases o1 : o = p
         · rw [o1]; exact hrp
@@ -310,11 +310,11 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
       have hI : I.card = 2 := by
         rw [card_image_of_injOn fun p hp q hq h =>
           hinj β p q (ne1 t p (mem_erase.1 hp).2) (ne1 t q (mem_erase.1 hq).2) h, card_erase_of_mem hq, htc]
-      have hsub : I ⊆ tcy (c := c) r := fun x hx => by
+      have hsub : I ⊆ σ r := fun x hx => by
         obtain ⟨o, ho, rfl⟩ := mem_image.1 hx; exact rest o ho
-      have hd : (tcy (c := c) r \ I).card = 1 := by rw [card_sdiff_of_subset hsub, h3, hI]
-      have h4 : (tcy (c := c) r).filter (fun x => x ∈ A) ⊆
-          (t.1.1.filter fun p => χ β p ∈ A).image (χ β) ∪ (tcy (c := c) r \ I) := by
+      have hd : (σ r \ I).card = 1 := by rw [card_sdiff_of_subset hsub, h3, hI]
+      have h4 : (σ r).filter (fun x => x ∈ A) ⊆
+          (t.1.1.filter fun p => χ β p ∈ A).image (χ β) ∪ (σ r \ I) := by
         intro x hx
         obtain ⟨x1, x2⟩ := mem_filter.1 hx
         by_cases h : x ∈ I
@@ -324,7 +324,7 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
       refine (card_le_card h4).trans ((card_union_le _ _).trans ?_)
       rw [hd]; exact Nat.add_le_add_right card_image_le _
     · obtain ⟨r, hr, h⟩ := not_not.1 hb
-      have hI : tcy (c := c) r = t.1.1.image (χ β) := by
+      have hI : σ r = t.1.1.image (χ β) := by
         symm
         refine eq_of_subset_of_card_le (fun x hx => ?_) (by rw [h3, himg])
         obtain ⟨p, hp, rfl⟩ := mem_image.1 hx; exact h p hp
@@ -333,7 +333,7 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
       exact card_image_le.trans (Nat.le_succ _)
   choose ρ hρ hσ hσ' using hflag
   have hsurj : ∀ x, ∃ p, p ≠ ((1 : G) : G ⧸ D) ∧ χ β p = x := by
-    have hc : ((univ.erase ((1 : G) : G ⧸ D)).image (χ β)).card = Fintype.card (Cy a b c D) := by
+    have hc : ((univ.erase ((1 : G) : G ⧸ D)).image (χ β)).card = Fintype.card Y := by
       rw [card_image_of_injOn fun p hp q hq h => hinj β p q (mem_erase.1 hp).1 (mem_erase.1 hq).1 h,
         card_erase_of_mem (mem_univ _), card_univ, ← Nat.card_eq_fintype_card]
       omega
@@ -355,11 +355,11 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
         exact card_pos.2 ⟨fc a b D g, mem_filter.2 ⟨mem_univ _, by
           change p ∈ tri a b D g ∧ ¬ ((1 : G) : G ⧸ D) ∉ tri a b D g; rw [hg]; simp⟩⟩
       · exact Nat.zero_le _
-  have mσ : ∀ {t p}, t ≠ f → p ≠ ((1 : G) : G ⧸ D) → (χ β p ∈ tcy (c := c) (ρ t) ↔ p ∈ t.1.1) := by
+  have mσ : ∀ {t p}, t ≠ f → p ≠ ((1 : G) : G ⧸ D) → (χ β p ∈ σ (ρ t) ↔ p ∈ t.1.1) := by
     intro t p ht hp
     rw [hσ t ht, mem_image]
     exact ⟨fun ⟨q, hq, h⟩ => hinj β q p (ne1 t q hq) hp h ▸ hq, fun h => ⟨p, h, rfl⟩⟩
-  have S : Sys6 (fun t => tcy (c := c) (ρ t)) f := by
+  have S : Sys6 (fun t => σ (ρ t)) f := by
     refine ⟨fun t => h3 _, fun x => ?_, fun x y hxy => ?_, fun A R hA => ?_, by omega⟩
     · obtain ⟨p, hp, rfl⟩ := hsurj x
       have hd := deg0 p
@@ -368,7 +368,7 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
         by_cases htf : t = f
         · rw [htf]; exact mem_filter.2 ⟨mem_univ _, hpf⟩
         · exact mem_filter.2 ⟨mem_univ _, (mσ htf hp).1 (mem_filter.1 ht).2⟩
-      · by_cases hx : χ β p ∈ tcy (c := c) (ρ f)
+      · by_cases hx : χ β p ∈ σ (ρ f)
         · -- then `p` is a neighbour of `P`
           have hn : p ∈ nbrs a D := by
             by_contra hn
@@ -413,7 +413,7 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
         refine filter_congr fun p hp => ?_
         exact ⟨fun h => (mem_filter.1 h).2.2, fun h => mem_filter.2 ⟨mem_univ _, ne1 t p hp, h⟩⟩
       rw [sum_congr rfl fun t _ => h5 t] at h4
-      have h7 : ∑ t ∈ R, ((tcy (c := c) (ρ t)).filter fun x => x ∈ A).card ≤
+      have h7 : ∑ t ∈ R, ((σ (ρ t)).filter fun x => x ∈ A).card ≤
           ∑ t ∈ R, ((t.1.1.filter fun p => χ β p ∈ A).card + if t = f then 1 else 0) := by
         refine sum_le_sum fun t _ => ?_
         split_ifs with htf
@@ -421,12 +421,12 @@ theorem tree_six (h6 : (nbrs a D).ncard = 6) (h1 : One a b D)
         · rw [hσ t htf, filter_image]; exact card_image_le
       rw [sum_add_distrib, sum_ite_eq' R f] at h7
       split_ifs at h7 ⊢ <;> omega
-  have hodd : Odd (Fintype.card (Cy a b c D)) := by
+  have hodd : Odd (Fintype.card Y) := by
     obtain ⟨j, hj⟩ := hv
     exact ⟨j - 1, by omega⟩
   obtain ⟨R, hR, hc⟩ := S.exists_forest hodd
   have hρi : Function.Injective ρ := fun t t' h => Subtype.ext (Subtype.ext (by rw [← hρ t, ← hρ t', h]))
-  obtain ⟨k1, k2⟩ := forest_map (τ := tcy (a := a) (b := b) (c := c) (D := D)) ρ hρi (fun _ => rfl) hR
+  obtain ⟨k1, k2⟩ := forest_map (τ := σ) ρ hρi (fun _ => rfl) hR
   exact ⟨_, k1, by rw [k2]; exact hc⟩
 
 end EvenSix

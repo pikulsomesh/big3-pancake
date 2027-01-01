@@ -17,16 +17,14 @@ variable {H : Type*} [Fintype H] {P : E → Prop} {ζ : E → E} {κ : E → H} 
   {F : Type*} [Field F] [CharP F 2]
 include S
 
-/-- **Lifting one circle through a symmetry of any order.** As `odd_lift`, but `q` may be even. Then it is also
-assumed that no function grows by 1 along `ζ` off `P`, if it vanishes on `P`, is constant on the links and on the
-pairs off the free hexagons, and has sum zero on every free hexagon. -/
-theorem any_lift [IsAlgClosed F] {q : ℕ} (hq0 : 0 < q) (hζ : ∀ x, ζ^[q] x = x)
+/-- **Lifting one circle through a symmetry of any order, with weights.** As `any_lift` below, with weights in place of
+states in the second condition. -/
+theorem any_lift_wt [IsAlgClosed F] {q : ℕ} (hq0 : 0 < q) (hζ : ∀ x, ζ^[q] x = x)
     (h1 : ∃ st : H → Fin 3, ∀ f : E → F, (∀ x, f (Y.τ x) = f x) →
       (∀ x, f (Y.pair (fun x => st (κ x)) x) = f x) → (∀ x, f (ζ x) = f x) →
       ∀ x y, ¬ P x → ¬ P y → f x = f y)
-    (hc : ∀ c : F, c ^ q = 1 → c ≠ 1 → ∃ st : H → Fin 3, ∀ f : E → F, (∀ x, f (Y.τ x) = f x) →
-      (∀ x, f (Y.pair (fun x => st (κ x)) x) = f x) → (∀ x, f (ζ x) = c * f x) → (∀ x, P x → f x = 0) →
-      ∀ x, f x = 0)
+    (hc : ∀ c : F, c ^ q = 1 → c ≠ 1 → ∃ w : H → F × F, ∀ f : E → F,
+      Y.Sol (fun x => w (κ x)) (fun _ => True) f → (∀ x, f (ζ x) = c * f x) → (∀ x, P x → f x = 0) → ∀ x, f x = 0)
     (hflip : ∀ g : E → F, (∀ x, g (Y.τ x) = g x) → (∀ x, ¬ Y.Fr x → g (Y.b x) = g x) →
       (∀ x, Y.Fr x → g x + (g (Y.α x) + (g (Y.β x) + (g (Y.α (Y.β x)) + (g (Y.β (Y.α x)) + g (Y.b x))))) = 0) →
       (∀ x, P x → g x = 0) → ¬ ∀ x, ¬ P x → g (ζ x) = g x + 1) :
@@ -67,27 +65,25 @@ theorem any_lift [IsAlgClosed F] {q : ℕ} (hq0 : 0 < q) (hζ : ∀ x, ζ^[q] x 
           simp only [Pi.smul_apply, smul_eq_mul, hf.1]; ring, fun x hx => by
           simp only [Pi.smul_apply, smul_eq_mul, hf.2.1 x hx, mul_zero], fun h => by
           simp only [Pi.smul_apply, smul_eq_mul, hf.2.2 h, mul_zero]⟩ }
-  have hst : ∀ c : F, c ^ q = 1 → ∃ st : H → Fin 3, ∀ f ∈ W c,
-      Y.Sol (fun x => wt F (st (κ x))) (fun _ => True) f → f = 0 := by
+  have hst : ∀ c : F, c ^ q = 1 → ∃ w : H → F × F, ∀ f ∈ W c,
+      Y.Sol (fun x => w (κ x)) (fun _ => True) f → f = 0 := by
     intro c hcq
     by_cases hc1 : c = 1
     · obtain ⟨st, hst⟩ := h1
-      refine ⟨st, fun f hf hs => funext fun x => ?_⟩
+      refine ⟨fun h => wt F (st h), fun f hf hs => funext fun x => ?_⟩
       obtain ⟨s1, s2⟩ := (sol_state (hinv st)).1 hs
       by_cases hx : P x
       · exact hf.2.1 x hx
       · rw [hst f s1 s2 (fun x => by rw [hf.1, hc1, one_mul]) x x₀ hx hx₀, hf.2.2 hc1]; rfl
-    · obtain ⟨st, hst⟩ := hc c hcq hc1
-      refine ⟨st, fun f hf hs => funext fun x => ?_⟩
-      obtain ⟨s1, s2⟩ := (sol_state (hinv st)).1 hs
-      exact hst f s1 s2 hf.1 hf.2.1 x
+    · obtain ⟨w, hw⟩ := hc c hcq hc1
+      exact ⟨w, fun f hf hs => funext fun x => hw f hs hf.1 hf.2.1 x⟩
   have hfin : Finite {c : F // c ^ q = 1} := by
     refine Set.Finite.to_subtype (s := {c : F | c ^ q = 1}) ?_
     refine ((Polynomial.nthRoots q (1 : F)).toFinset.finite_toSet).subset fun c hc => ?_
     simpa [Polynomial.mem_nthRoots hq0] using hc
   choose st hst using hst
   obtain ⟨l, hl⟩ := generic (Y := Y) (F := F) κ (fun c : {c : F // c ^ q = 1} => W c.1)
-    (fun c h => wt F (st c.1 c.2 h)) fun c => hst c.1 c.2
+    (fun c h => st c.1 c.2 h) fun c => hst c.1 c.2
   let w : H → F × F := fun h => (1, l h)
   -- solutions that are constant along `ζ` are constant off `P`
   have hcst : ∀ f : E → F, Y.Sol (fun x => w (κ x)) (fun _ => True) f → (∀ x, P x → f x = 0) → (∀ x, f (ζ x) = f x) →
@@ -175,6 +171,27 @@ theorem any_lift [IsAlgClosed F] {q : ℕ} (hq0 : 0 < q) (hζ : ∀ x, ζ^[q] x 
     (fun x _ h => one_ne_zero (congrArg Prod.fst h)) fun f hf fP x y hx hy => ?_
   have hζf : ∀ x, f (ζ x) = f x := fun x => congrFun (congrArg Subtype.val (hT1 ⟨f, hf, fP⟩)) x
   rw [hcst f hf fP hζf x hx, hcst f hf fP hζf y hy]
+
+/-- **Lifting one circle through a symmetry of any order.** As `odd_lift`, but `q` may be even. Then it is also
+assumed that no function grows by 1 along `ζ` off `P`, if it vanishes on `P`, is constant on the links and on the
+pairs off the free hexagons, and has sum zero on every free hexagon. -/
+theorem any_lift [IsAlgClosed F] {q : ℕ} (hq0 : 0 < q) (hζ : ∀ x, ζ^[q] x = x)
+    (h1 : ∃ st : H → Fin 3, ∀ f : E → F, (∀ x, f (Y.τ x) = f x) →
+      (∀ x, f (Y.pair (fun x => st (κ x)) x) = f x) → (∀ x, f (ζ x) = f x) →
+      ∀ x y, ¬ P x → ¬ P y → f x = f y)
+    (hc : ∀ c : F, c ^ q = 1 → c ≠ 1 → ∃ st : H → Fin 3, ∀ f : E → F, (∀ x, f (Y.τ x) = f x) →
+      (∀ x, f (Y.pair (fun x => st (κ x)) x) = f x) → (∀ x, f (ζ x) = c * f x) → (∀ x, P x → f x = 0) →
+      ∀ x, f x = 0)
+    (hflip : ∀ g : E → F, (∀ x, g (Y.τ x) = g x) → (∀ x, ¬ Y.Fr x → g (Y.b x) = g x) →
+      (∀ x, Y.Fr x → g x + (g (Y.α x) + (g (Y.β x) + (g (Y.α (Y.β x)) + (g (Y.β (Y.α x)) + g (Y.b x))))) = 0) →
+      (∀ x, P x → g x = 0) → ¬ ∀ x, ¬ P x → g (ζ x) = g x + 1) :
+    ∃ st, Y.Inv st ∧ Y.OC P st ∧ ∀ x, Y.Fr x → st x ≠ 2 := by
+  refine any_lift_wt S hq0 hζ h1 (fun c h2 h3 => ?_) hflip
+  obtain ⟨st, hst⟩ := hc c h2 h3
+  refine ⟨fun h => wt F (st h), fun f hs => ?_⟩
+  obtain ⟨s1, s2⟩ := (sol_state (st := fun x => st (κ x)) fun x hx => by
+    simp only [S.κα x hx, S.κβ x hx, and_self]).1 hs
+  exact hst f s1 s2
 
 end Sys
 
