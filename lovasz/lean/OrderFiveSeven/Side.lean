@@ -110,18 +110,18 @@ lemma exF {x : W} (hx : x ∈ F cs) : ∃ d ∈ D cs, ∃ e ∈ D cs, ∃ i < (l
   suffices h : ∃ d, (d = 1 ∨ d = s2) ∧ ∃ e ∈ D cs, ∃ i < (l + 1) / 2, x = d * (E[mid i] * e) by
     obtain ⟨d, hd, e, he, i, hi, h⟩ := h
     exact ⟨d, hd.elim (fun h => h ▸ h1) (fun h => h ▸ hc), e, he, i, hi, by rw [h, mul_assoc]⟩
-  have hl2 : 3 ≤ (l + 1) / 2 := by rcases O.nm with h | h <;> omega
+  have hl2 : 3 ≤ (l + 1) / 2 := by rcases O.l57 with h | h <;> omega
   have ka : ∀ x, (∃ d, (d = 1 ∨ d = s2) ∧ ∃ e ∈ D cs, ∃ i < (l + 1) / 2, x = d * (E[mid i] * e)) →
       ∃ d, (d = 1 ∨ d = s2) ∧ ∃ e ∈ D cs, ∃ i < (l + 1) / 2, s0 * x = d * (E[mid i] * e) := by
     rintro x ⟨d, hd, e, he, i, hi, rfl⟩
-    have hi4 : i < 4 := by rcases O.nm with h | h <;> omega
+    have hi4 : i < 4 := by rcases O.l57 with h | h <;> omega
     rcases hd with rfl | rfl
     · interval_cases i
       · exact ⟨1, Or.inl rfl, e, he, 1, by omega, by simp [mid, ev_cons]⟩
       · exact ⟨1, Or.inl rfl, e, he, 0, by omega, by simp [mid, ev_cons, a2]⟩
       · exact ⟨s2, Or.inr rfl, e, he, 1, by omega, by simp [mid, ev_cons, a2, mul_assoc]⟩
       · exact ⟨s2, Or.inr rfl, e, he, 2, by omega, by simp [mid, ev_cons, a2, mul_assoc]⟩
-    · rcases O.nm with ⟨hl', -⟩ | ⟨hl', -⟩
+    · rcases O.l57 with hl' | hl'
       · -- `|ac| = 5`
         replace h5 := orderOf_dvd_iff_pow_eq_one.1 (dvd_of_eq (h2.trans hl'))
         have hi3 : i < 3 := by omega
@@ -232,7 +232,7 @@ theorem pwT (hr : ∀ r, Holds P a b c r → ∀ i < 2, ∀ u v, r + 2 ∉ tg i 
   obtain ⟨U, hU⟩ := aifs hu
   obtain ⟨V, hV⟩ := aifs hu'
   obtain ⟨p, hp, q, hq, i, hi, e⟩ := exT hπ O hx
-  exact core' hP hπ O X (by rcases O.nm with h | h <;> omega) hU hV (fun r h => hr r h i hi U V) hd hd' ⟨p, hp, q, hq, e⟩ h1
+  exact core' hP hπ O X (by rcases O.l57 with h | h <;> omega) hU hV (fun r h => hr r h i hi U V) hd hd' ⟨p, hp, q, hq, e⟩ h1
 
 /-- points on an `ac`-cycle -/
 theorem pwF (hr : ∀ r, Holds P a b c r → ∀ i u v, r + 2 ∉ tg i u v)

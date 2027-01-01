@@ -122,7 +122,7 @@ lemma card_le_image {α β : Type*} [LinearOrder α] [DecidableEq β] (I : Finse
 end
 
 section
-variable (O : OkS a b c l m) {T : Tab} {V E : ℕ} (hT : TabOk l m T V E) {χ : G →* ℤˣ} (X : Odd3 χ a b c)
+variable (O : OkS a b c l m) {T : Tab} {V E : ℕ} (hT : TabH a b c m T V E) {χ : G →* ℤˣ} (X : Odd3 χ a b c)
 include O hT X
 
 /-- the reason for equal ends of two paths -/
@@ -218,8 +218,7 @@ theorem equal_pairs [DecidableEq (G ⧸ 𝔻)] (g : G) {S : Finset ℕ} (hS : �
       x.1 ≠ x.2 ∧ pt m a b c g x.1 = pt m a b c g x.2).card ≤ S.card * min (S.card - 1 + E) V := by
   classical
   have hm7 : m ≤ 7 := by rcases O.h57 with h | h <;> omega
-  obtain ⟨M, hM, hM'⟩ := clique O hT
-  have hc := hT.cl M hM
+  obtain ⟨M, hM', hc⟩ := hT.clique
   simp only [cliqueOk, Bool.and_eq_true] at hc
   obtain ⟨⟨c1, c2⟩, c3⟩ := hc
   replace c1 := Nat.le_of_ble_eq_true c1

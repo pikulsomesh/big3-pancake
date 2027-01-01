@@ -14,7 +14,7 @@ A row is written as the list of its cuts in the order of the visits, each with i
 joins the `out` slot of every cut to the `in` slot of the next one. Performing a row removes its cuts
 and makes these contacts. Two slots of a row are *linked* if they are the two ends of a piece without
 another cut of this row in between. `plan_good`: at any time, the links of the next row allow it to be
-carried out, and the row is `Good` in the sense of the copies lemma.
+carried out, and the row is `GoodRow` in the sense of the copies lemma.
 -/
 
 namespace Pancake.Plans
@@ -455,7 +455,7 @@ row `r` not yet performed the pieces of its cuts can be arranged so that `r` run
 cut and in the fixed direction. The pieces `Ws` have exactly the links that the stack has at that
 time, and `(r.length, Ws)` is a row as in the copies lemma. -/
 theorem plan_good (hX : p.Stage X) {r : PRow} (hr : r ∈ p.rows) (hrX : r ∉ X) :
-    ∃ Ws : List (List (Cut ℕ)), Good (r.length, Ws) ∧
+    ∃ Ws : List (List (Cut ℕ)), GoodRow (r.length, Ws) ∧
       ∀ s t : Slot ℕ, s.1 < r.length → t.1 < r.length →
         (Linked p X (cutsOf r) (sl r s) (sl r t) ↔ ∃ q ∈ Ws, Facing q s t) := by
   have ha := p.allowed r hr
