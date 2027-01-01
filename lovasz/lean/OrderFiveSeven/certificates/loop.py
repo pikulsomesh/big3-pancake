@@ -9,7 +9,7 @@ W1 = lambda xs: ''.join('a' + x for x in xs)
 # name: (period, repetitions, more relations, exceptions)
 LOOPS = {
     'B3': ('bc', 3, [], []), 'B4': ('bc', 4, [], []), 'C2': ('bcbcc', 2, [], []), 'C4': ('bcc', 4, [], []), 'D3': ('bccc', 3, [], []),
-    'E2': ('bcbcccc', 2, [], []), 'F2': ('bccbccc', 2, [], []), 'G2': ('bccbcccc', 2, [], []), 'D4': ('bccc', 4, [], []), 'B7': ('bc', 7, [], [])}
+    'E2': ('bcbcccc', 2, [], []), 'F2': ('bccbccc', 2, [], []), 'G2': ('bccbcccc', 2, [], []), 'D4': ('bccc', 4, [], []), 'E4': ('bcccc', 4, [], []), 'F4': ('bccccc', 4, [], []), 'B7': ('bc', 7, [], [])}
 def words(per, n):
     xs = per * n; L = len(xs); p = len(per); C = lambda i: i >= L or xs[i] == 'c'
     out = [i for i in range(1, L) if C(i - 1) and C(i)]

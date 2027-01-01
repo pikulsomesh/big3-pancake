@@ -33,3 +33,14 @@ def ct(R, Q, lims=(3000, 30000, 300000), rs=True):
         if rs:
             x = reason(R, L)
             if x: return x
+
+def wd(R, w, lims=(3000, 30000, 100000, 300000, 1000000, 3000000)):
+    """a table of cosets of <b,c> with paths for w and for a w a (`WD`); two tables where that is shorter or needed"""
+    for L in lims:
+        x = tr(R, w, 's', L, ['b', 'c'])
+        if not x: continue
+        y = tr(R, 'a' + w + 'a', 's', L, ['b', 'c'])
+        if not y: continue
+        A, n, S, _ = parts(x); A1, n1, S1, _ = parts(y)
+        if A == A1: return f'⟨{A}, {n}, {S}, {n1}, {S1}⟩'
+        return f'{ed(x)}, {ed(y)}'
