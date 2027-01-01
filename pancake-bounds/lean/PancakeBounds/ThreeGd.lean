@@ -39,7 +39,8 @@ def Dp (n H : ℤ) (p : Equiv.Perm ℤ) (top : ℤ) (m : ℤ) : Prop :=
   Clean n H p top 50 m ∧ ∀ φ : ℤ → ZMod 3, φ (m / H) = m → ∃ S g dir, Ins p (pic₀ H φ) m S g dir ∧ Two (pic₀ H φ) S g dir
 
 /-- **The rules follow from the lists** (statement; to be proved in `ThreeRule.lean`) -/
-def RulesHold : Prop := ∀ (n H : ℤ) (p : Equiv.Perm ℤ) (top : ℤ), 0 < H → Rules n H p top (Gd n H p top) (Gd₂ n H p top) (Dp n H p top)
+def RulesHold : Prop := ∀ (n H : ℤ) (p : Equiv.Perm ℤ) (top : ℤ), 0 < H → (∀ x, 0 ≤ x → x < n → p x ≠ x) →
+  Rules n H p top (Gd n H p top) (Gd₂ n H p top) (Dp n H p top)
 
 /-- **The goal** -/
 def Below : Prop := ∃ δ : ℚ, 0 < δ ∧ ∃ C : ℚ, ∀ n : ℕ, (P n : ℚ) ≤ (4 / 3 - δ) * n + C
