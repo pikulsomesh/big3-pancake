@@ -1,7 +1,7 @@
-"""Certificates for lean/EvenEight/CertData.lean and TurnData.lean (EVEN_OVERLAP_SMALL.md, sections 6, 7).
+"""Certificates for lean/EvenEight/CertData.lean, TurnData.lean and lean/ReflSmall/Data.lean (EVEN_OVERLAP_SMALL.md, sections 6, 7, 11).
 
 Coset enumeration for <b, c> with a log of every deduction. Letters: 0 = a, 1 = b, 2 = c.
-Run: python3 make_eight_certs.py   (writes both Lean files; Lean checks the certificates itself)
+Run: python3 make_eight_certs.py   (writes the three Lean files; Lean checks the certificates itself)
 """
 import itertools
 import os
@@ -231,14 +231,16 @@ def emit(m,b):
         else: out.append(f"def k{m}_{i} : List (List ℕ) := [\n"+",\n".join(wrap([r[1:-1]],"    [").replace("    [","    [")+"]" if len(r)<90 else "    ["+wrap(r[1:-1].split(", "),"      ").lstrip()+"]" for r in rows)+"]\n")
     out.append(f"/-- which certificate settles which relation, for `|bc| = {m}` -/\ndef ks{m} : List (List (List ℕ)) := [\n"+wrap([f"k{m}_{i}" for i in range(N)])+"]\n")
     return "\n".join(out)
-def write(ms,path):
+def write(ms,path,lean='EvenEight/Turn.lean',ns='EvenEight',op=''):
     head='''import EvenEight.Cert
 
 /-! Certificates for a reflection in `D ∩ aDa`, written by `lovasz/make_eight_certs.py`. Lean checks them in
-`EvenEight/Turn.lean`, so nothing here has to be trusted. -/
+`%s`, so nothing here has to be trusted. -/
 
-namespace EvenEight
+namespace %s
 
-'''
-    open(path,'w').write(head+"\n".join(emit(m,b) for m,b in ms)+"\nend EvenEight\n")
+%s''' % (lean,ns,op)
+    open(path,'w').write(head+"\n".join(emit(m,b) for m,b in ms)+f"\nend {ns}\n")
 write([(8, 1)], os.path.join(os.path.dirname(OUT), 'TurnData.lean'))
+write([(6, 9)], os.path.join(os.path.dirname(OUT), '..', 'ReflSmall', 'Data.lean'), 'ReflSmall/Main.lean', 'ReflSmall',
+    'open EvenEight (Cert)\n\n')
