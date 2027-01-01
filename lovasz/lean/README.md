@@ -913,3 +913,4 @@ The checks listed at the top were run for these files too.
 | `StraightFour/Tree.lean` | the trees for `a, aba, c` are trees for `a, b, c`; the trees for 8 and 4 neighbours |
 | `StraightFour/Main.lean` | one circle when one point is left out; Theorem 1 |
 | `StraightFour/Sides.lean` | Theorem 2, the three orders without overlaps |
+| `StraightFour/Even.lean` | Theorem 3, what is left when \|bc\| is even |
