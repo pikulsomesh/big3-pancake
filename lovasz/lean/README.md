@@ -813,3 +813,17 @@ Nothing in the statements is defined in this folder. `Parallel.hamilton'` is the
 | `Parallel/Full.lean` | Theorem 1 | 1 |
 
 The checks listed at the top were run for these files too.
+
+## The three orders |ac|, |bc|, |abac|
+
+`ThreeOrders/` and `ThreeRefl/` prove the theorems of [`../THREE_ORDERS.md`](../THREE_ORDERS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| file | content | section |
+|---|---|---|
+| `ThreeOrders/Loop.lean` | Theorem 1, the short loop | 1 |
+| `ThreeOrders/Main.lean` | Theorems 2 to 4 | 2 |
+| `ThreeRefl/Pat.lean` | leaving out the links of a closed curve that uses two kinds of hexagons, and the Hamilton cycle from one circle | 6 |
+| `ThreeRefl/Curve.lean` | the curve through D″ and aD″; its circles cover the same points as in Cay(G; a, aba, c) | 6 |
+| `ThreeRefl/Main.lean` | the cycle from a tree of free hexagons, and from the conditions of `ReflMap/` | 6 |
+| `ThreeRefl/Final.lean` | the smaller turn, Theorem 6 (a) | 6 |
+| `ThreeRefl/Degree.lean` | Theorem 5, Theorem 6 (b) | 6 |
