@@ -41,11 +41,11 @@ The tree exists by the min-max formula of [PROOF.md](PROOF.md), section 5. A fai
 
 - `check_explode.py` explodes a point in random bipartite groups of order at most 3,000 and counts the cycles. It stops after 40 seconds, so the counts vary. In one run the number was as stated in 52 of 52 groups. In the 34 of them with order at most 1,000 it then completed a Hamilton cycle by switching hexagons away from P, and walked it. In all of these d is tiny.
 - In another test the tree existed in all 1,622 groups with K = 1 that were tried, for any d (random groups, some may repeat). So the large bound may not be needed for K = 1. This is not proved.
-- For |K| even there are failures with small d: for d = 6, v = 8 and |K| = 2, 4, 8, 10 (orders 96, 192, 384, 480) the tree does not exist.
+- For |K| even there are failures with small d: for d = 6, v = 8 and |K| = 2, 4, 8, 10 (orders 96, 192, 384, 480) the tree does not exist. There a closed walk of length 48 modulo K gives a Hamilton cycle, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md), section 10.
 
 ## 4. What is left
 
 - |bc| odd. The explosion does not change the parity there. [ODD_DEGREE.md](ODD_DEGREE.md) settles very large |bc|/|K₀| in another way, K₀ = K ∩ ⟨bc⟩.
 - K contains a reflection. Then the explosion joins long chains of points, and the tree often does not exist. See [EVEN_REFLECTION.md](EVEN_REFLECTION.md) for a different choice of hexagons.
-- |K| even and v < 1.02 d: settled for d ≠ 6 by [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
+- |K| even and v < 1.02 d: settled by [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
 - Small d.
