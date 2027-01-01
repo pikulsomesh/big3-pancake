@@ -180,50 +180,25 @@ lemma PS.tv_eq (t : TT Z pt P₀) : ∃ h0 h1 h2, tv t = {vt (Z := Z) (pt := pt)
   rw [key _ (h _ (by simp [tri])), key _ (h (pt (Z.α t.fl)) (by simp [tri])),
     key _ (h (pt (Z.β t.fl)) (by simp [tri]))]
 
-/-- **From a tree to one circle.** A spanning tree of free hexagons gives matchings of all free
-hexagons with one circle off `P₀`. -/
-theorem PS.oc_of_tree (W : Z.Good (fun x => pt x = P₀) cr) {S : Finset (TT Z pt P₀)}
-    (hS : IsForest tv S) (hcard : 2 * S.card + 1 = Fintype.card (VV Z pt P₀)) :
+/-- **From independent hexagons to one circle.** If free hexagons are independent and connect all
+vertices, some matchings of all free hexagons leave one circle off `P₀`. -/
+theorem PS.oc_of_indep (W : Z.Good (fun x => pt x = P₀) cr) {χ : E → ZMod 2}
+    {S : Finset (TT Z pt P₀)} (hcl : classes (joinS tv (S : Set (TT Z pt P₀))) = 1)
+    (hind : ∀ R : Finset E, R ⊆ S.image TT.fl → W.sys.Indep χ R) :
     ∃ st, W.sys.Inv st ∧ W.sys.OC (fun x => pt x = P₀) st ∧
       ∀ x, Z.Free (fun x => pt x = P₀) x → st x ≠ 2 := by
   choose h0 h1 h2 htv using fun t => H.tv_eq (P₀ := P₀) t
-  have hm := (Graphic.isMatching_iff_isForest (𝕜 := ZMod 2) htv S).2 hS
   have hFr : ∀ t ∈ S.image TT.fl, W.sys.Fr t := by
     intro t ht
     obtain ⟨s, -, rfl⟩ := mem_image.1 ht
     exact ⟨h0 s, h1 s, h2 s⟩
   obtain ⟨R, hR1, hR2, hR3⟩ := W.sys.exists_reps (S.image TT.fl) hFr
   have hRF : ∀ t ∈ R, W.sys.Fr t := fun t ht => hFr t (hR1 ht)
-  have htest : ∀ A : VV Z pt P₀, W.sys.Test (fun _ => 0) 0 fun x => if pt x ∈ A.1 then 1 else 0 := by
-    refine fun A => ⟨fun x => ?_, fun x => ?_, fun x _ => by simp⟩
-    · change (if pt (Z.τ x) ∈ A.1 then (1 : ZMod 2) else 0) + _ = _
-      rw [H.pτ]; simp
-    · change (if pt (Z.base (fun x => pt x = P₀) cr x) ∈ A.1 then (1 : ZMod 2) else 0) + _ = _
-      simp only [H.base_mem x W]; simp
-  have hsingle : ∀ (A : VV Z pt P₀) (p : Q) (hp : p ≠ P₀), (Pi.single (vt (Z := Z) (pt := pt) hp) 1 :
-      VV Z pt P₀ → ZMod 2) A = if p ∈ A.1 then 1 else 0 := by
-    intro A p hp
-    rw [Pi.single_apply]
-    have : A = vt (Z := Z) (pt := pt) hp ↔ p ∈ A.1 :=
-      ⟨fun h' => h' ▸ mem_vt hp, fun h' => V_eq H h' (mem_vt hp)⟩
-    simp only [this]
-  have hsub : ∀ x y : ZMod 2, x - y = x + y := fun x y => CharTwo.sub_eq_add x y
-  have hind : W.sys.Indep (fun _ => 0) R := by
-    refine indep_of_matching (RingHom.id (ZMod 2)) hm (fun _ _ _ _ h => TT.ext h)
-      (fun A : VV Z pt P₀ => LinearMap.proj A) (fun u hu => funext hu)
-      (fun A x => if pt x ∈ A.1 then 1 else 0) (fun _ => 0) htest (fun t _ A => ?_)
-      (fun t _ A => ?_) hR1
-    · simp only [LinearMap.proj_apply, Graphic.edF, Pi.sub_apply, hsingle, hsub, RingHom.id_apply]
-      rfl
-    · simp only [LinearMap.proj_apply, Graphic.edF, Pi.sub_apply, hsingle, hsub, RingHom.id_apply]
-      rfl
   have hP : ∀ x, W.sys.Fr x → ¬ pt x = P₀ := fun x h => h.1
-  have hone := Sys.oc_on hRF hR3 hind (P := fun x => pt x = P₀) fun f hτ hb hf x y hx hy => ?_
+  have hone := Sys.oc_on hRF hR3 (hind R hR1) (P := fun x => pt x = P₀) fun f hτ hb hf x y hx hy => ?_
   · obtain ⟨st, h3, h4, h5⟩ := Sys.exists_state hP (Sys.inv_on hRF) hone
     exact ⟨st, h3, h4, h5⟩
-  · -- the tree connects all vertices
-    have hcl : classes (joinS tv (S : Set (TT Z pt P₀))) = 1 := by
-      rw [IsForest, Nat.card_eq_fintype_card] at hS; omega
+  · -- the hexagons connect all vertices
     have hsubs := (Nat.card_eq_one_iff_unique.1 hcl).1
     let Rl : Setoid (VV Z pt P₀) :=
       { r := fun A B => ∀ x y, pt x ∈ A.1 → pt y ∈ B.1 → f x = f y
@@ -285,6 +260,44 @@ theorem PS.oc_of_tree (W : Z.Good (fun x => pt x = P₀) cr) {S : Finset (TT Z p
       rw [hself, hself', hz', hw']
     exact hle (Quotient.exact (Subsingleton.elim (Quotient.mk _ (vt (Z := Z) (pt := pt) hx))
       (Quotient.mk _ (vt (Z := Z) (pt := pt) hy)))) x y (mem_vt hx) (mem_vt hy)
+
+omit H in
+/-- The coordinates of a unit vector, by points. -/
+lemma single_vt (H : PS Z pt n) {F : Type*} [Field F] (A : VV Z pt P₀) (p : Q) (hp : p ≠ P₀) :
+    (Pi.single (vt (Z := Z) (pt := pt) hp) 1 : VV Z pt P₀ → F) A = if p ∈ A.1 then 1 else 0 := by
+  rw [Pi.single_apply]
+  have : A = vt (Z := Z) (pt := pt) hp ↔ p ∈ A.1 :=
+    ⟨fun h' => h' ▸ mem_vt hp, fun h' => V_eq H h' (mem_vt hp)⟩
+  simp only [this]
+
+/-- The points of a vertex give a test function. -/
+lemma PS.test_V (W : Z.Good (fun x => pt x = P₀) cr) (χ : E → ZMod 2) (A : VV Z pt P₀) :
+    W.sys.Test χ 0 fun x => if pt x ∈ A.1 then 1 else 0 := by
+  refine ⟨fun x => ?_, fun x => ?_, fun x _ => by simp⟩
+  · change (if pt (Z.τ x) ∈ A.1 then (1 : ZMod 2) else 0) + _ = _
+    rw [H.pτ]; simp
+  · change (if pt (Z.base (fun x => pt x = P₀) cr x) ∈ A.1 then (1 : ZMod 2) else 0) + _ = _
+    simp only [H.base_mem x W]; simp
+
+/-- **From a tree to one circle.** A spanning tree of free hexagons gives matchings of all free
+hexagons with one circle off `P₀`. -/
+theorem PS.oc_of_tree (W : Z.Good (fun x => pt x = P₀) cr) {S : Finset (TT Z pt P₀)}
+    (hS : IsForest tv S) (hcard : 2 * S.card + 1 = Fintype.card (VV Z pt P₀)) :
+    ∃ st, W.sys.Inv st ∧ W.sys.OC (fun x => pt x = P₀) st ∧
+      ∀ x, Z.Free (fun x => pt x = P₀) x → st x ≠ 2 := by
+  choose h0 h1 h2 htv using fun t => H.tv_eq (P₀ := P₀) t
+  have hm := (Graphic.isMatching_iff_isForest (𝕜 := ZMod 2) htv S).2 hS
+  have hsub : ∀ x y : ZMod 2, x - y = x + y := fun x y => CharTwo.sub_eq_add x y
+  refine H.oc_of_indep W (χ := fun _ => 0) (S := S) ?_ fun R hR => ?_
+  · rw [IsForest, Nat.card_eq_fintype_card] at hS; omega
+  · refine indep_of_matching (RingHom.id (ZMod 2)) hm (fun _ _ _ _ h => TT.ext h)
+      (fun A : VV Z pt P₀ => LinearMap.proj A) (fun u hu => funext hu)
+      (fun A x => if pt x ∈ A.1 then 1 else 0) (fun _ => 0) (H.test_V W _) (fun t _ A => ?_)
+      (fun t _ A => ?_) hR
+    · simp only [LinearMap.proj_apply, Graphic.edF, Pi.sub_apply, single_vt H, hsub, RingHom.id_apply]
+      rfl
+    · simp only [LinearMap.proj_apply, Graphic.edF, Pi.sub_apply, single_vt H, hsub, RingHom.id_apply]
+      rfl
 
 end Circles
 
