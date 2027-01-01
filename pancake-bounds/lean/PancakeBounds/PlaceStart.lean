@@ -77,15 +77,16 @@ theorem prow_nodup (i : Fin t) : ((F.prow i).map Prod.fst).Nodup := by
   · rcases h with ⟨-, h⟩ | ⟨-, h⟩ <;> rw [h] <;> simp
 
 theorem prow_ok {K' : ℕ} {d : Long.Line (Lt t) (3 * t) K'} (hd : d.pos = pos) (N : Set (Lt t)) (p : List (Long.LRow (Lt t)))
+    (cut : ∀ r' ∈ p, ∀ b f, s((b, false), f) ∈ contacts (d.row r') → b ∈ Long.lets p)
     (i : Fin t) : Long.RowOk d N p (F.prow i) := by
   subst hd
   rcases F.prow_spec i with ⟨hX, j, hj, h1, h2, h⟩ | ⟨hX, h⟩
   · rcases h with ⟨h3, h⟩ | ⟨h3, h⟩ <;> rw [h]
-    · exact .ex _ _ _ _ h3 (d.nx_eq h1) (d.nx_eq h2)
-    · exact .ex _ _ _ _ h3 (d.nx_eq h2) (d.nx_eq h1)
+    · exact .ex _ _ _ _ h3 (d.nx_eq h1) (d.nx_eq h2) cut
+    · exact .ex _ _ _ _ h3 (d.nx_eq h2) (d.nx_eq h1) cut
   · rcases h with ⟨h3, h⟩ | ⟨h3, h⟩ <;> rw [h]
-    · exact .pair _ _ h3
-    · exact .pair _ _ h3
+    · exact .pair _ _ h3 cut
+    · exact .pair _ _ h3 cut
 
 /-- the contacts of the row for `i` -/
 theorem prow_con {i : Fin t} (hi : ¬ F.inT i) (l : Sym2 (End (Lt t))) : l ∈ contacts (pos.bare.row (F.prow i)) ↔
@@ -351,30 +352,38 @@ theorem long_ok (hK : 0 < K) (X : Finset (Fin t)) {c : κ} {p₁ q : List (Long.
   have hlet : ∀ a, a ∈ Long.lets ((F.p c).pre.map F.prow ++ p₁ ++ [r]) ↔
       (∃ i ∈ (F.p c).pre, F.Hld i a) ∨ a ∈ Long.lets (p₁ ++ [r]) := fun a => by
     rw [List.append_assoc, lets_append, List.mem_append, mem_pre]
+  have hH : ∀ g, ∀ r' ∈ (F.p c).pre.map F.prow ++ p₁, ∀ f, s((g, false), f) ∈ contacts ((F.mix.line X).row r') →
+      (∃ i ∈ (F.p c).pre, F.Hld i g) ∨ ∃ r' ∈ p₁, ∃ f, s((g, false), f) ∈ contacts (pos.bare.row r') := by
+    intro g r' hr' f h
+    rcases List.mem_append.1 hr' with hr' | hr'
+    · obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr'
+      exact .inl ⟨i, hi, (prow_hld (hnT i hi) h).1⟩
+    · exact .inr ⟨r', hr', f, h⟩
+  have hcut : (∀ r' ∈ p₁, ∀ b f, s((b, false), f) ∈ contacts (pos.bare.row r') → b ∈ Long.lets p₁) →
+      ∀ r' ∈ (F.p c).pre.map F.prow ++ p₁, ∀ b f, s((b, false), f) ∈ contacts ((F.mix.line X).row r') →
+        b ∈ Long.lets ((F.p c).pre.map F.prow ++ p₁) := by
+    intro cut r' hr' b f h
+    rw [lets_append, List.mem_append]
+    rcases hH b r' hr' f h with ⟨i, hi, h⟩ | ⟨r', hr', f, h⟩
+    · exact .inl (mem_pre.2 ⟨i, hi, h⟩)
+    · exact .inr (cut r' hr' b f h)
   cases (F.p c).ok p₁ r q e with
   | one v => exact .one v
-  | pair y z h => exact .pair y z h
-  | long _ φ cc fr L con conp stop one free run face =>
-    refine .long r (F.col c φ) cc fr L ?_ ?_ one ?_ run ?_
-    · intro r' hr' u v h
-      rcases List.mem_append.1 hr' with hr' | hr'
-      · obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr'
-        obtain ⟨h1, h2⟩ := prow_hld (hnT i hi) h
-        rw [col_pre hi h1, col_pre hi h2]
-      · have hl : s(u, v) ∈ blockLinks (F.p c).σ (F.p c).g (F.p c).til :=
-          ((F.p c).con _).1 ⟨r', by rw [e]; exact List.mem_append_left _ hr', h⟩
-        obtain ⟨h1, h2⟩ := block_mem hl
-        rw [col_rows h1, col_rows h2]
-        exact con r' hr' u v h
-    · intro a ha hfr u hu hk
-      have hac := sub1 a (sub3 a ha)
-      have hnx : (pos ((F.mix.line X).nx a) : ℕ) = pos a + 1 := (F.mix.line X).pos_nx (hkept a hac)
-      obtain ⟨w, h1, h2, h3, h4, h5⟩ := stop a ha hfr
+  | pair y z h cut => exact .pair y z h (hcut cut)
+  | long _ φ cc fr L con conp opn stop one free run face =>
+    -- going down from `s`, near the pancake `a` of the place, to the pancake `w` that the place knows
+    have walk : ∀ a ∈ Long.lets (F.p c).rows, ∀ s w : Lt t, (pos a : ℕ) ≤ pos s → (pos s : ℕ) ≤ pos w → (pos w : ℕ) ≤ pos a + m →
+        (w ∈ Long.lets (p₁ ++ [r]) ∨ w.2 ≠ 0 ∧ w.1 ∈ (F.p c).pre) →
+        (∀ b, (pos s : ℕ) ≤ pos b → (pos b : ℕ) < pos w → (b.2 = 0 ∧ b.1 ∉ (F.p c).rem) ∨ b ∈ Long.lets q) →
+        ∀ u, (F.mix.line X).Stop {a | a ∈ (F.mix.line X).kept ∧ ((∀ j, a ∉ Long.lets (F.rows j)) ∨ a ∈ Long.lets q)}ᶜ s u →
+        u ∈ (F.mix.line X).kept →
+        u ∈ Long.lets ((F.p c).pre.map F.prow ++ p₁ ++ [r]) ∧ F.col c φ u = φ w := by
+      intro a hac s w has hsw h2 h3 h5 u hu hk
       -- `w` is the pancake that the place knows
       have hw : w ∈ {a | a ∈ (F.mix.line X).kept ∧ ((∀ j, a ∉ Long.lets (F.rows j)) ∨ a ∈ Long.lets q)}ᶜ ∧
-          w ∈ Long.lets ((F.p c).pre.map F.prow ++ p₁ ++ [r]) ∧ F.col c φ w = cc a := by
+          w ∈ Long.lets ((F.p c).pre.map F.prow ++ p₁ ++ [r]) ∧ F.col c φ w = φ w := by
         rcases h3 with h3 | ⟨h3, h6⟩
-        · refine ⟨?_, (hlet w).2 (.inr h3), by rw [col_rows (sub1 w h3), h4]⟩
+        · refine ⟨?_, (hlet w).2 (.inr h3), by rw [col_rows (sub1 w h3)]⟩
           rintro ⟨-, h7 | h7⟩
           · exact h7 (.inr c) (mem_inr.2 (.inr (sub1 w h3)))
           · exact dis w h3 h7
@@ -383,25 +392,24 @@ theorem long_ok (hK : 0 < K) (X : Finset (Fin t)) {c : κ} {p₁ q : List (Long.
           · rintro ⟨-, h7 | h7⟩
             · exact h7 (.inr c) (mem_inr.2 (.inl ⟨_, h6, h8⟩))
             · exact hpq _ h6 w h8 h7
-          · rw [col_pre h6 h8, ← h4]
+          · rw [col_pre h6 h8]
             obtain ⟨i, k⟩ := w
             obtain rfl | rfl | rfl : k = 0 ∨ k = 1 ∨ k = 2 := by fin_cases k <;> simp
             · exact absurd rfl h3
             · rfl
             · exact conp i h6
-      have hu2 : (pos ((F.mix.line X).nx a) : ℕ) ≤ pos u := hu.2.1
+      have hu2 : (pos s : ℕ) ≤ pos u := hu.2.1
       have huw : (pos u : ℕ) ≤ pos w := by
         by_contra hlt
-        have h6 : (pos ((F.mix.line X).nx a) : ℕ) ≤ pos w := by omega
         have h7 : (pos w : ℕ) < pos u := by omega
-        exact hu.2.2 w h6 h7 hw.1
+        exact hu.2.2 w hsw h7 hw.1
       rcases Nat.lt_or_ge (pos u) (pos w) with hlt | hge
       · -- `u` is an exchanged `x` of a triple in `pre`
-        have hau : (pos a : ℕ) < pos u := by omega
+        have hau : (pos a : ℕ) ≤ pos u := by omega
         have hu1 := hu.1
         simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_and, not_or, not_forall, not_not] at hu1
         obtain ⟨⟨j, hj⟩, hq⟩ := hu1 hk
-        obtain ⟨hu0, hug⟩ := (h5 u hau hlt).resolve_right hq
+        obtain ⟨hu0, hug⟩ := (h5 u hu2 hlt).resolve_right hq
         have hH : ∃ i, F.Hld i u := by
           rcases j with i | c'
           · exact ⟨i, (mem_inl.1 hj).2⟩
@@ -437,6 +445,39 @@ theorem long_ok (hK : 0 < K) (X : Finset (Fin t)) {c : κ} {p₁ q : List (Long.
         rw [← hw.2.2, col_pre hip hi, col_pre hip (.inl ⟨hv1, hv2⟩)]
       · obtain rfl : u = w := pos.injective (Fin.ext (by omega))
         exact hw.2
+    refine .long r (F.col c φ) cc fr L ?_ ?_ ?_ one ?_ run ?_
+    · intro r' hr' u v h
+      rcases List.mem_append.1 hr' with hr' | hr'
+      · obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hr'
+        obtain ⟨h1, h2⟩ := prow_hld (hnT i hi) h
+        rw [col_pre hi h1, col_pre hi h2]
+      · have hl : s(u, v) ∈ blockLinks (F.p c).σ (F.p c).g (F.p c).til :=
+          ((F.p c).con _).1 ⟨r', by rw [e]; exact List.mem_append_left _ hr', h⟩
+        obtain ⟨h1, h2⟩ := block_mem hl
+        rw [col_rows h1, col_rows h2]
+        exact con r' hr' u v h
+    · rintro b ⟨⟨r', hr', f, hl⟩, hb⟩ u hu hk
+      have hb' : ∃ r' ∈ p₁, ∃ f, s((b, false), f) ∈ contacts (pos.bare.row r') :=
+        (hH b r' hr' f hl).resolve_left fun h => hb ((hlet b).2 (.inl h))
+      have hbr : b ∈ Long.lets (F.p c).rows := by
+        obtain ⟨r', hr', f, h⟩ := hb'
+        exact (block_mem (((F.p c).con _).1 ⟨r', by rw [e]; exact List.mem_append_left _ hr', h⟩)).1
+      have hb1 : b ∉ Long.lets (p₁ ++ [r]) := fun h => hb ((hlet b).2 (.inr h))
+      have hbq : b ∈ Long.lets q := by
+        rw [e', lets_append, List.mem_append] at hbr
+        exact hbr.resolve_left hb1
+      obtain ⟨w, h1, h2, h3, h4, h5⟩ := opn b hb' hb1
+      have h6 := walk b hbr b w le_rfl h1.le h2 h3 (fun g h7 h8 => by
+        rcases h7.eq_or_lt with h7 | h7
+        · exact .inr (pos.injective (Fin.ext h7) ▸ hbq)
+        · exact h5 g h7 h8) u hu hk
+      rw [col_rows hbr, ← h4]; exact h6
+    · intro a ha hfr u hu hk
+      have hac := sub1 a (sub3 a ha)
+      have hnx : (pos ((F.mix.line X).nx a) : ℕ) = pos a + 1 := (F.mix.line X).pos_nx (hkept a hac)
+      obtain ⟨w, h1, h2, h3, h4, h5⟩ := stop a ha hfr
+      have h6 := walk a hac _ w (by omega) (by omega) h2 h3 (fun g h7 h8 => h5 g (by omega) h8) u hu hk
+      rw [← h4]; exact h6
     · intro a ha hfr u hu hk
       have hac := sub1 a (sub3 a ha)
       have hnx : (pos ((F.mix.line X).nx a) : ℕ) = pos a + 1 := (F.mix.line X).pos_nx (hkept a hac)
@@ -497,7 +538,7 @@ theorem prow_new {i : Fin t} (hi : ¬ F.inT i) {l : Sym2 (End (Lt t))} (h : l �
 
 /-- a row of the operation of a place belongs to a triple in `pre` or is a row of the place -/
 theorem split_row {c : κ} {P Q : List (Long.LRow (Lt t))} {r : Long.LRow (Lt t)}
-    (e : F.rows (.inr c) = P ++ r :: Q) : (∃ i ∈ (F.p c).pre, r = F.prow i) ∨
+    (e : F.rows (.inr c) = P ++ r :: Q) : (∃ i ∈ (F.p c).pre, r = F.prow i ∧ ∀ r' ∈ P, ∃ j ∈ (F.p c).pre, r' = F.prow j) ∨
       ∃ p₁, P = (F.p c).pre.map F.prow ++ p₁ ∧ (F.p c).rows = p₁ ++ r :: Q := by
   rw [rows] at e
   rcases List.append_eq_append_iff.1 e with ⟨p₁, h1, h2⟩ | ⟨Q', h1, h2⟩
@@ -508,7 +549,10 @@ theorem split_row {c : κ} {P Q : List (Long.LRow (Lt t))} {r : Long.LRow (Lt t)
       have h3 : r = r' := by simpa using congrArg List.head? h2
       have h4 : r ∈ (F.p c).pre.map F.prow := by rw [h1, h3]; simp
       obtain ⟨i, hi, h5⟩ := List.mem_map.1 h4
-      exact .inl ⟨i, hi, h5.symm⟩
+      refine .inl ⟨i, hi, h5.symm, fun r' hr' => ?_⟩
+      have h6 : r' ∈ (F.p c).pre.map F.prow := by rw [h1]; exact List.mem_append_left _ hr'
+      obtain ⟨j, hj, h7⟩ := List.mem_map.1 h6
+      exact ⟨j, hj, h7.symm⟩
 theorem split_inl {i : Fin t} {P Q : List (Long.LRow (Lt t))} {r : Long.LRow (Lt t)}
     (e : F.rows (.inl i) = P ++ r :: Q) : r = F.prow i ∧ ¬ (Broken K pos i ∨ F.inT i ∨ F.inP i) := by
   have hr : r ∈ F.rows (.inl i) := by rw [e]; simp
@@ -529,7 +573,7 @@ noncomputable def ops (hK : 0 < K) (X : Finset (Fin t)) : Long.Ops (F.mix.line X
     · obtain ⟨P, Q, h⟩ := List.append_of_mem h
       exact prow_ne i (split_inl h).1.symm
     · obtain ⟨P, Q, h⟩ := List.append_of_mem h
-      rcases split_row h with ⟨i, -, h⟩ | ⟨p₁, -, h⟩
+      rcases split_row h with ⟨i, -, h, -⟩ | ⟨p₁, -, h⟩
       · exact prow_ne i h.symm
       · exact (F.p c).nonempty (by rw [h]; simp)
   new := by
@@ -538,25 +582,36 @@ noncomputable def ops (hK : 0 < K) (X : Finset (Fin t)) : Long.Ops (F.mix.line X
       obtain ⟨rfl, h⟩ := split_inl e
       exact prow_new (fun h' => h (.inr (.inl h'))) hl a rfl
     · obtain ⟨P, Q, e⟩ := List.append_of_mem hr
-      rcases split_row e with ⟨i, hi, rfl⟩ | ⟨p₁, -, h⟩
+      rcases split_row e with ⟨i, hi, rfl, -⟩ | ⟨p₁, -, h⟩
       · exact prow_new (inP_not ⟨c, hi⟩) hl a rfl
       · exact (F.p c).new r (by rw [h]; simp) _ hl a rfl
   low := by
-    rintro (i | c) P r Q e b f hl
-    · obtain ⟨rfl, h⟩ := split_inl e
+    rintro (i | c) r hr b f hl
+    · obtain ⟨P, Q, e⟩ := List.append_of_mem hr
+      obtain ⟨rfl, h⟩ := split_inl e
       have := (prow_hld (fun h' => h (.inr (.inl h'))) hl).1
-      exact Long.mem_lets.2 ⟨_, by simp, mem_prow.2 this⟩
-    · rcases split_row e with ⟨i, hi, rfl⟩ | ⟨p₁, rfl, h⟩
+      exact Long.mem_lets.2 ⟨_, hr, mem_prow.2 this⟩
+    · obtain ⟨P, Q, e⟩ := List.append_of_mem hr
+      rcases split_row e with ⟨i, hi, rfl, -⟩ | ⟨p₁, rfl, h⟩
       · have := (prow_hld (inP_not ⟨c, hi⟩) hl).1
-        exact Long.mem_lets.2 ⟨_, by simp, mem_prow.2 this⟩
-      · rw [List.append_assoc, lets_append]
-        exact List.mem_append_right _ ((F.p c).low p₁ r Q h b f hl)
+        exact Long.mem_lets.2 ⟨_, hr, mem_prow.2 this⟩
+      · exact mem_inr.2 (.inr (block_mem (((F.p c).con _).1 ⟨r, by rw [h]; simp, hl⟩)).1)
   ok := by
     rintro (i | c) P r Q e
-    · obtain ⟨rfl, h⟩ := split_inl e
-      exact prow_ok rfl _ _ i
-    · rcases split_row e with ⟨i, hi, rfl⟩ | ⟨p₁, rfl, h⟩
-      · exact prow_ok rfl _ _ i
+    · have hP : P = [] := by
+        rw [rows] at e
+        split_ifs at e with h
+        · simp at e
+        · rcases P with _ | ⟨r', P⟩
+          · rfl
+          · simpa using congrArg List.length e
+      obtain ⟨rfl, h⟩ := split_inl e
+      exact prow_ok rfl _ _ (by simp [hP]) i
+    · rcases split_row e with ⟨i, hi, rfl, hP⟩ | ⟨p₁, rfl, h⟩
+      · refine prow_ok rfl _ _ ?_ i
+        intro r' hr' b f hl
+        obtain ⟨j, hj, rfl⟩ := hP r' hr'
+        exact Long.mem_lets.2 ⟨_, hr', mem_prow.2 (prow_hld (inP_not ⟨c, hj⟩) hl).1⟩
       · exact long_ok hK X h
 
 theorem prow_in {i : Fin t} (hb : ¬ Broken K pos i) (hT : ¬ F.inT i) : ∃ j, F.prow i ∈ F.rows j := by
@@ -594,7 +649,7 @@ theorem ops_E (hK : 0 < K) (X : Finset (Fin t)) : (F.ops hK X).E = F.mix.EL := b
       obtain ⟨rfl, h⟩ := split_inl h
       exact pr i (by tauto) (by tauto) l hl
     · obtain ⟨P, Q, h⟩ := List.append_of_mem hr
-      rcases split_row h with ⟨i, hi, rfl⟩ | ⟨p₁, -, h⟩
+      rcases split_row h with ⟨i, hi, rfl, -⟩ | ⟨p₁, -, h⟩
       · exact pr i (not_broken' hi) (inP_not ⟨c, hi⟩) l hl
       · rcases (pl c l).1 ⟨r, by rw [h]; simp, hl⟩ with ⟨i, hi, h⟩ | ⟨i, hi, h⟩ | ⟨i, j, hj, hi, h⟩
         · exact .inl ⟨i, not_broken hi, h⟩

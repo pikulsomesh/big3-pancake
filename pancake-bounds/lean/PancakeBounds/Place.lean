@@ -26,10 +26,16 @@ def blockLinks (σ : Lt t → Bool) (g : Set (Ct t)) (til : Set (Fin t)) : Links
 inductive PRow (K m : ℕ) (pos : Pos t) (rem : Set (Fin t)) (pre : List (Fin t)) (q p : List (Long.LRow (Lt t))) :
     Long.LRow (Lt t) → Prop
   | one (v) : PRow K m pos rem pre q p [v]
-  | pair (y z) (h : (pos y : ℕ) < pos z) : PRow K m pos rem pre q p [(z, true), (y, false)]
+  | pair (y z) (h : (pos y : ℕ) < pos z)
+      (cut : ∀ r' ∈ p, ∀ b f, s((b, false), f) ∈ contacts (pos.bare.row r') → b ∈ Long.lets p) :
+      PRow K m pos rem pre q p [(z, true), (y, false)]
   | long (r : Long.LRow (Lt t)) {β : Type} (φ c : Lt t → β) (fr : Set (Lt t)) (L : List (Cut (Fin r.length)))
       (con : ∀ r' ∈ p, ∀ e f, s(e, f) ∈ contacts (pos.bare.row r') → φ e.1 = φ f.1)
       (conp : ∀ j ∈ pre, φ (j, 1) = φ (j, 2))
+      (opn : ∀ b, (∃ r' ∈ p, ∃ f, s((b, false), f) ∈ contacts (pos.bare.row r')) → b ∉ Long.lets (p ++ [r]) →
+        ∃ e, (pos b : ℕ) < pos e ∧ (pos e : ℕ) ≤ pos b + m ∧
+        (e ∈ Long.lets (p ++ [r]) ∨ e.2 ≠ 0 ∧ e.1 ∈ pre) ∧ φ e = φ b ∧
+        ∀ g, (pos b : ℕ) < pos g → (pos g : ℕ) < pos e → (g.2 = 0 ∧ g.1 ∉ rem) ∨ g ∈ Long.lets q)
       (stop : ∀ a ∈ r.map Prod.fst, a ∉ fr → ∃ e, (pos a : ℕ) < pos e ∧ (pos e : ℕ) ≤ pos a + m ∧
         (e ∈ Long.lets (p ++ [r]) ∨ e.2 ≠ 0 ∧ e.1 ∈ pre) ∧ φ e = c a ∧
         ∀ b, (pos a : ℕ) < pos b → (pos b : ℕ) < pos e → (b.2 = 0 ∧ b.1 ∉ rem) ∨ b ∈ Long.lets q)
@@ -60,7 +66,6 @@ structure Place (K m : ℕ) (pos : Pos t) where
   pre_til : ∀ i ∈ pre, i ∉ til
   con : ∀ l, (∃ r ∈ rows, l ∈ contacts (pos.bare.row r)) ↔ l ∈ blockLinks σ g til
   new : ∀ r ∈ rows, ∀ l ∈ contacts (pos.bare.row r), ∀ a, l ≠ pos.bare.lk a
-  low : ∀ p r q, rows = p ++ r :: q → ∀ b f, s((b, false), f) ∈ contacts (pos.bare.row r) → b ∈ Long.lets (p ++ [r])
   self : ∀ i j k : Fin t, i ∈ til → i < j → (∀ u b, i < u → u < j → (u, b) ∈ g) → i ∉ rem → j ∉ rem →
     (j : ℕ) = k + 1 → (pos (k, 2) : ℕ) = pos (i, 0) + 1 → (pos (i, 1) : ℕ) = pos (j, 0) + 1 → False
   ok : ∀ p r q, rows = p ++ r :: q → PRow K m pos rem pre q p r
