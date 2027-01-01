@@ -1,7 +1,7 @@
-"""Certificates for lean/EvenEight/CertData.lean (EVEN_OVERLAP_SMALL.md, section 6).
+"""Certificates for lean/EvenEight/CertData.lean and TurnData.lean (EVEN_OVERLAP_SMALL.md, sections 6, 7).
 
 Coset enumeration for <b, c> with a log of every deduction. Letters: 0 = a, 1 = b, 2 = c.
-Run: python3 make_eight_certs.py   (writes the Lean file; Lean checks the certificates itself)
+Run: python3 make_eight_certs.py   (writes both Lean files; Lean checks the certificates itself)
 """
 import itertools
 import os
@@ -171,3 +171,74 @@ namespace EvenEight
 '''
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lean', 'EvenEight', 'CertData.lean')
 open(OUT, 'w').write(head+"\n".join(out)+"\n/-- one relation with three letters `a` -/\ndef one : List Cert := ["+", ".join(names)+"]\n\n/-- two relations -/\ndef pairs : List Cert := ["+", ".join(pn)+"]\n\nend EvenEight\n")
+
+# --- a reflection r in D ∩ aDa that commutes with a and b, |bc| = m even ---
+def setup(m):
+    N=2*m
+    def st(i,g): return (i+1)%N if g==1+i%2 else (i+N-1)%N
+    def nf(w):
+        i=0
+        for g in w:i=st(i,g)
+        return i
+    R=D(m+1)  # (bc)^{m/2} b
+    return N,nf,R
+def run(m,bound):
+    N,nf,R=setup(m)
+    base=[(0,1)*3,(1,2)*m,(0,)+R+(0,)+R]
+    good={0,1,m,m+1}
+    def var(t,e):
+        e1,e2,e3=e&1,e>>1&1,e>>2&1
+        return (nf(R*e3+D(t[0])+R*e1),nf(R*e1+D(t[1])+R*e2),nf(R*e2+D(t[2])+R*e3))
+    cs=[];index={};codes=[]
+    for t in itertools.product(range(N),repeat=3):
+        if t[0] in good or (sum(t))%2==0: codes.append(0);continue
+        vs=[var(t,e) for e in range(8)]
+        hit=None
+        for e,v in enumerate(vs):
+            w=word(v)
+            if w in index: hit=(e,)+index[w];break
+        if hit is None:
+            best=None
+            for e,v in enumerate(vs):
+                try:
+                    T=TC(base+[word(v)],limit=2000);L=T.run();c=T.cert(L);k=check(c,base+[word(v)])
+                    if best is None or len(c[1])<best[0]: best=(len(c[1]),k,e,v,c)
+                except OverflowError: pass
+            assert best and best[1]<=bound,(t,best and best[:4])
+            ci=len(cs);w=word(best[3]);cs.append((best[3],best[4],base+[w]))
+            for k in range(len(w)):
+                index.setdefault(w[k:]+w[:k],(ci,k,0))
+                r=w[::-1];index.setdefault(r[k:]+r[:k],(ci,k,1))
+            hit=(best[2],)+index[w]
+        e,ci,k,rev=hit
+        codes.append(e+8*(rev+2*(k+64*ci)))
+    print(m,len(cs),sum(len(c[1][1]) for c in cs),len(codes))
+    return cs,codes
+def wrap(items,ind="    "):
+    cur=ind;ls=[]
+    for r in items:
+        if len(cur)+len(r)>97: ls.append(cur.rstrip());cur=ind
+        cur+=r+", "
+    ls.append(cur.rstrip().rstrip(","));return "\n".join(ls)
+def emit(m,b):
+    cs,codes=run(m,b);N=2*m;out=[]
+    for i,(t,(W,F,L),rels) in enumerate(cs):
+        out.append(f"def r{m}_{i} : Cert where\n  rels := [{', '.join(lst(r) for r in rels)}]\n  words := [\n{wrap([lst(w) for w in W])}]\n  facts := [\n"+wrap([f"({i}, {g}, {j}, {'none' if p is None else 'some '+lst([n-1-h for h in p])})" for n,(i,g,j,p) in enumerate(F)])+f"]\n  live := {lst(L)}\n")
+    out.append(f"/-- the certificates for `|bc| = {m}` -/\ndef rs{m} : List Cert := [\n"+wrap([f"r{m}_{i}" for i in range(len(cs))])+"]\n")
+    for i in range(N):
+        rows=[lst(codes[(i*N+j)*N:(i*N+j+1)*N]) for j in range(N)]
+        if i in(0,1,m,m+1): out.append(f"def k{m}_{i} : List (List ℕ) := []\n")
+        else: out.append(f"def k{m}_{i} : List (List ℕ) := [\n"+",\n".join(wrap([r[1:-1]],"    [").replace("    [","    [")+"]" if len(r)<90 else "    ["+wrap(r[1:-1].split(", "),"      ").lstrip()+"]" for r in rows)+"]\n")
+    out.append(f"/-- which certificate settles which relation, for `|bc| = {m}` -/\ndef ks{m} : List (List (List ℕ)) := [\n"+wrap([f"k{m}_{i}" for i in range(N)])+"]\n")
+    return "\n".join(out)
+def write(ms,path):
+    head='''import EvenEight.Cert
+
+/-! Certificates for a reflection in `D ∩ aDa`, written by `lovasz/make_eight_certs.py`. Lean checks them in
+`EvenEight/Turn.lean`, so nothing here has to be trusted. -/
+
+namespace EvenEight
+
+'''
+    open(path,'w').write(head+"\n".join(emit(m,b) for m,b in ms)+"\nend EvenEight\n")
+write([(8, 1)], os.path.join(os.path.dirname(OUT), 'TurnData.lean'))
