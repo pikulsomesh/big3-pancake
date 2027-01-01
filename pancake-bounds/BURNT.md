@@ -3,7 +3,8 @@
 **Claim.** For every eps > 0 there is C such that every stack of n burnt pancakes can be sorted, all burnt sides
 down, with at most (148/81 + eps) n + C signed prefix flips. So delta = 14/81 = 0.1728..., 148/81 = 1.8271...
 
-A better constant, 27/16, is in [`BURNT-27-16.md`](BURNT-27-16.md).
+Better constants: 27/16 in [`BURNT-27-16.md`](BURNT-27-16.md), 5/3 in [`BURNT-5-3.md`](BURNT-5-3.md), and 3/2, which is best possible, in a
+preprint of Y. Li that is cited there.
 
 Status: see the end of this file (what is proved in Lean, what is only computed). We make no claim of novelty.
 It uses the joining lemma of Qin, Sun and Wang (arXiv 2612.29200), which this project has proved in Lean (`joining`).

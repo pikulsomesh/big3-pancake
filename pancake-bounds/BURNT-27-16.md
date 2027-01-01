@@ -2,6 +2,7 @@
 
 **Claim.** For every eps > 0 there is C such that burnt(n) <= (27/16 + eps) n + C for every n. Here 27/16 = 1.6875.
 This improves the constant 148/81 of [`BURNT.md`](BURNT.md), whose sections 0, 1 (the order of the two cuts), 6 and 7 are used without a change.
+Better constants: 5/3 in [`BURNT-5-3.md`](BURNT-5-3.md), and 3/2, which is best possible, in a preprint of Y. Li that is cited there.
 
 **Proved in Lean** (`burnt_upper_27_16` in `BurntBetter.lean`; no `sorry`; axioms propext, Classical.choice, Quot.sound;
 `leanchecker` passes).
