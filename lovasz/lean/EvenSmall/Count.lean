@@ -1,6 +1,6 @@
 import EvenSmall.Share
 
-/-! The tree on the double cover, for degree `2n ≥ 12`: every block is paid in full, and the credits
+/-! The tree on the double cover, for degree `2n ≥ 10`: every block is paid in full, and the credits
 of the vertices over pairs add up to `2n`, less than `3(n - 1)`. -/
 
 namespace EvenSmall
@@ -69,12 +69,12 @@ lemma arith_odd {n a o a' z o2 c1 c2 : ℕ} {D T X x : ℚ} (hn : 6 ≤ n) (hT :
     rcases (by omega : z = 2 ∨ z = 3 ∨ z = 4 ∨ 5 ≤ z) with h1 | h1 | h1 | h1
     · exact absurd ⟨h1, h0⟩ hl
     · have := sh.three0 h1 h0
-      have f3 : (16 * n : ℚ) ≤ 2 * c2 + 5 * (a + a') + 18 := by
+      have f3 : (16 * n : ℚ) ≤ 2 * c2 + 5 * (a + a') + 24 := by
         exact_mod_cast F2.U7 (by omega) (by omega) (by omega)
       rw [h0] at f3
       rw [h1] at hc2; push_cast at hc2 f3; linarith
     · have := sh.four0 h1 h0
-      have f3 : (16 * n : ℚ) ≤ 2 * c2 + 5 * (a + a') + 18 := by
+      have f3 : (16 * n : ℚ) ≤ 2 * c2 + 5 * (a + a') + 24 := by
         exact_mod_cast F2.U7 (by omega) (by omega) (by omega)
       rw [h0] at f3
       rw [h1] at hc2; push_cast at hc2 f3; linarith
@@ -85,7 +85,7 @@ lemma arith_odd {n a o a' z o2 c1 c2 : ℕ} {D T X x : ℚ} (hn : 6 ≤ n) (hT :
       · have h3 : (1 : ℚ) ≤ a := by exact_mod_cast h3
         linarith
   · have f4 : 3 ≤ z → (10 * n : ℚ) ≤ 2 * c2 + 5 * (a + a') := fun h => by
-      exact_mod_cast F2.U6 (by omega)
+      exact_mod_cast F2.U6 hn (by omega)
     have h5 : (a' : ℚ) ≤ z := by exact_mod_cast ha'
     have h6 : (1 : ℚ) ≤ a' := by exact_mod_cast h0
     rcases (by omega : z = 2 ∨ z = 3 ∨ z = 4 ∨ 5 ≤ z) with h1 | h1 | h1 | h1
@@ -158,6 +158,292 @@ lemma arith_two {n a o a' z o1 o2 c1 c2 : ℕ} {D T T' X x x' : ℚ} (hn : 6 ≤
         · have := sh.five h1; linarith
     linarith
 
+/-- The same with the shares for `n ≥ 5`. -/
+structure ShM (n z a : ℕ) (T x : ℚ) : Prop where
+  light : z = 2 → a = 0 → (n : ℚ) - 2 ≤ x
+  two : z = 2 → 1 ≤ a → (n : ℚ) - 1 ≤ x
+  three0 : z = 3 → a = 0 → (n : ℚ) - 1 + r3 n * T ≤ x
+  three : z = 3 → 1 ≤ a → (n : ℚ) - 1 + T / 5 ≤ x
+  three5 : n = 5 → z = 3 → 2 ≤ a → (n : ℚ) - 1 + 2 * T / 5 ≤ x
+  four0 : z = 4 → a = 0 → (n : ℚ) - 1 + r4 n * T ≤ x
+  four : 4 ≤ z → z = 4 → 1 ≤ a → (n : ℚ) - 1 + 2 * T / 5 ≤ x
+  five : 5 ≤ z → (n : ℚ) - 1 + 2 * T / 5 ≤ x
+
+lemma ShM.toN {n z a : ℕ} {T x : ℚ} (h : ShM n z a T x) (hn : n ≠ 5) : ShN n z a T x := by
+  refine ⟨h.light, h.two, fun h1 h2 => ?_, h.three, fun h1 h2 => ?_, h.four, h.five⟩
+  · have := h.three0 h1 h2; rw [r3, ite_eq_right hn] at this; linarith
+  · have := h.four0 h1 h2; rw [r4, ite_eq_right hn] at this; linarith
+
+lemma ShM.full {n z a : ℕ} {T x : ℚ} (h : ShM n z a T x) (hT : 0 ≤ T) (hz : 2 ≤ z)
+    (hl : ¬ (z = 2 ∧ a = 0)) : (n : ℚ) - 1 ≤ x := by
+  by_cases h5 : n = 5
+  · have e3 : r3 n = 1 / 9 := ite_eq_left h5
+    have e4 : r4 n = 1 / 4 := ite_eq_left h5
+    rcases Nat.eq_zero_or_pos a with h0 | h0
+    · rcases (by omega : z = 3 ∨ z = 4 ∨ 5 ≤ z) with h1 | h1 | h1
+      · have := h.three0 h1 h0; rw [e3] at this; linarith
+      · have := h.four0 h1 h0; rw [e4] at this; linarith
+      · have := h.five h1; linarith
+    · rcases (by omega : z = 2 ∨ z = 3 ∨ z = 4 ∨ 5 ≤ z) with h1 | h1 | h1 | h1
+      · exact h.two h1 h0
+      · have := h.three h1 h0; linarith
+      · have := h.four h1.ge h1 h0; linarith
+      · have := h.five h1; linarith
+  · exact (h.toN h5).full hT hz hl
+
+lemma ShM.ge {n z a : ℕ} {T x : ℚ} (h : ShM n z a T x) (hT : 0 ≤ T) (hz : 2 ≤ z) :
+    (n : ℚ) - 2 ≤ x := by
+  by_cases hl : z = 2 ∧ a = 0
+  · exact h.light hl.1 hl.2
+  · have := h.full hT hz hl; linarith
+
+lemma first5 {a o c : ℕ} (F : Facts 5 a o c) (h : 3 ≤ a + o) (ha : a ≤ 4) :
+    a = 0 ∧ 24 ≤ c ∨ a = 1 ∧ 21 ≤ c ∨ a = 2 ∧ 17 ≤ c ∨ (a = 3 ∨ a = 4) ∧ 12 ≤ c := by
+  have h0 := F.Z3
+  have h1 := F.B1 rfl
+  have h2 := F.B2 rfl
+  have h4 := F.B4 rfl
+  omega
+
+/-- `arith_odd` for `n = 5`. -/
+lemma arith_odd5 {a o a' z o2 c1 c2 : ℕ} {D T X x : ℚ} (hT : 0 ≤ T) (hD : 0 ≤ D)
+    (hX : a + 3 / 4 * D ≤ X) (F1 : Facts 5 a o c1) (F2 : Facts 5 (a + a') o2 c2)
+    (h2 : o2 + (a + a') = a + o + z) (ha' : a' ≤ z) (hz : 2 ≤ z) (hc1 : (c1 : ℚ) ≤ 2 * (D + T))
+    (hc2 : (c2 : ℚ) ≤ 2 * (D + (5 * z - a' - T))) (sh : ShM 5 z a' T x) (hs : 3 ≤ a + o) :
+    (8 : ℚ) ≤ X + x := by
+  have e3 : r3 5 = 1 / 9 := ite_eq_left rfl
+  have e4 : r4 5 = 1 / 4 := ite_eq_left rfl
+  have b1 := F2.B1 rfl
+  have b2 := F2.B2 rfl
+  have b4 := F2.B4 rfl
+  have b0 := F2.Z4
+  have b5 := F2.U5
+  have hx := sh.ge hT hz
+  push_cast at hx
+  by_cases ha5 : 5 ≤ a
+  · have : (5 : ℚ) ≤ a := by exact_mod_cast ha5
+    linarith
+  have f1 := first5 F1 hs (by omega)
+  by_cases hl : z = 2 ∧ a' = 0
+  · obtain ⟨rfl, rfl⟩ := hl
+    push_cast at hc2
+    have f2 : a = 0 ∧ 28 ≤ c2 ∨ a = 1 ∧ 26 ≤ c2 ∨ a = 2 ∧ 24 ≤ c2 ∨ a = 3 ∧ 21 ≤ c2 ∨
+        a = 4 ∧ 20 ≤ c2 := by omega
+    rcases f2 with ⟨rfl, f2⟩ | ⟨rfl, f2⟩ | ⟨rfl, f2⟩ | ⟨rfl, f2⟩ | ⟨rfl, f2⟩
+    · have f1 : (24 : ℚ) ≤ c1 := by exact_mod_cast (by omega : 24 ≤ c1)
+      have f2 : (28 : ℚ) ≤ c2 := by exact_mod_cast f2
+      push_cast at hX; linarith
+    · have f1 : (21 : ℚ) ≤ c1 := by exact_mod_cast (by omega : 21 ≤ c1)
+      have f2 : (26 : ℚ) ≤ c2 := by exact_mod_cast f2
+      push_cast at hX; linarith
+    · have f1 : (17 : ℚ) ≤ c1 := by exact_mod_cast (by omega : 17 ≤ c1)
+      have f2 : (24 : ℚ) ≤ c2 := by exact_mod_cast f2
+      push_cast at hX; linarith
+    · have f1 : (12 : ℚ) ≤ c1 := by exact_mod_cast (by omega : 12 ≤ c1)
+      have f2 : (21 : ℚ) ≤ c2 := by exact_mod_cast f2
+      push_cast at hX; linarith
+    · have f1 : (12 : ℚ) ≤ c1 := by exact_mod_cast (by omega : 12 ≤ c1)
+      have f2 : (20 : ℚ) ≤ c2 := by exact_mod_cast f2
+      push_cast at hX; linarith
+  have hx := sh.full hT hz hl
+  push_cast at hx
+  by_cases ha4 : 4 ≤ a
+  · have : (4 : ℚ) ≤ a := by exact_mod_cast ha4
+    linarith
+  -- the numbers for the two cuts
+  have g1 : a = 0 ∧ (24 : ℚ) ≤ c1 ∨ a = 1 ∧ (21 : ℚ) ≤ c1 ∨ a = 2 ∧ (17 : ℚ) ≤ c1 ∨
+      a = 3 ∧ (12 : ℚ) ≤ c1 := by
+    rcases f1 with ⟨h, h'⟩ | ⟨h, h'⟩ | ⟨h, h'⟩ | ⟨h, h'⟩
+    · exact Or.inl ⟨h, by exact_mod_cast h'⟩
+    · exact Or.inr (Or.inl ⟨h, by exact_mod_cast h'⟩)
+    · exact Or.inr (Or.inr (Or.inl ⟨h, by exact_mod_cast h'⟩))
+    · exact Or.inr (Or.inr (Or.inr ⟨by omega, by exact_mod_cast h'⟩))
+  have big : (4 : ℚ) + 2 * T / 5 ≤ x → (8 : ℚ) ≤ X + x := by
+    intro h
+    rcases g1 with ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ <;> push_cast at hX <;> linarith
+  rcases (by omega : z = 2 ∨ z = 3 ∨ z = 4 ∨ 5 ≤ z) with rfl | rfl | rfl | h1
+  · rcases (by omega : a' = 1 ∨ a' = 2) with rfl | rfl
+    · have f2 : (17 : ℚ) ≤ c2 ∧ (a = 2 → (21 : ℚ) ≤ c2) ∧ (a = 1 → (24 : ℚ) ≤ c2) ∧
+          (a = 0 → (26 : ℚ) ≤ c2) := by
+        refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> norm_cast <;> omega
+      obtain ⟨q1, q2, q3, q4⟩ := f2
+      rcases g1 with ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ <;> push_cast at hX hc2
+      · have := q4 rfl; linarith
+      · have := q3 rfl; linarith
+      · have := q2 rfl; linarith
+      · linarith
+    · have f2 : (12 : ℚ) ≤ c2 ∧ (a = 2 → (17 : ℚ) ≤ c2) ∧ (a = 1 → (21 : ℚ) ≤ c2) ∧
+          (a = 0 → (24 : ℚ) ≤ c2) := by
+        refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> norm_cast <;> omega
+      obtain ⟨q1, q2, q3, q4⟩ := f2
+      rcases g1 with ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ <;> push_cast at hX hc2
+      · have := q4 rfl; linarith
+      · have := q3 rfl; linarith
+      · have := q2 rfl; linarith
+      · linarith
+  · rcases (by omega : a' = 0 ∨ a' = 1 ∨ 2 ≤ a') with rfl | rfl | h3
+    · have h4 := sh.three0 rfl rfl
+      rw [e3] at h4
+      have f2 : (24 : ℚ) ≤ c2 ∧ (a = 1 → (26 : ℚ) ≤ c2) ∧ (a = 0 → (28 : ℚ) ≤ c2) := by
+        refine ⟨?_, ?_, ?_⟩ <;> intros <;> norm_cast <;> omega
+      obtain ⟨q1, q2, q3⟩ := f2
+      rcases g1 with ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ <;> push_cast at hX hc2 h4
+      · have := q3 rfl; linarith
+      · have := q2 rfl; linarith
+      · linarith
+      · linarith
+    · have h4 := sh.three rfl le_rfl
+      have f2 : (20 : ℚ) ≤ c2 ∧ (a = 2 → (24 : ℚ) ≤ c2) ∧ (a = 1 → (24 : ℚ) ≤ c2) ∧
+          (a = 0 → (26 : ℚ) ≤ c2) := by
+        refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> norm_cast <;> omega
+      obtain ⟨q1, q2, q3, q4⟩ := f2
+      rcases g1 with ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ <;> push_cast at hX hc2 h4
+      · have := q4 rfl; linarith
+      · have := q3 rfl; linarith
+      · have := q2 rfl; linarith
+      · linarith
+    · have h4 := sh.three5 rfl rfl h3
+      push_cast at h4
+      exact big (by linarith)
+  · rcases Nat.eq_zero_or_pos a' with rfl | h3
+    · have h4 := sh.four0 rfl rfl
+      rw [e4] at h4
+      have f2 : (24 : ℚ) ≤ c2 ∧ (a = 1 → (26 : ℚ) ≤ c2) ∧ (a = 0 → (28 : ℚ) ≤ c2) := by
+        refine ⟨?_, ?_, ?_⟩ <;> intros <;> norm_cast <;> omega
+      obtain ⟨q1, q2, q3⟩ := f2
+      rcases g1 with ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ | ⟨rfl, g⟩ <;> push_cast at hX hc2 h4
+      · have := q3 rfl; linarith
+      · have := q2 rfl; linarith
+      · linarith
+      · linarith
+    · have h4 := sh.four le_rfl rfl h3
+      push_cast at h4
+      exact big (by linarith)
+  · have h4 := sh.five h1
+    push_cast at h4
+    exact big (by linarith)
+
+/-- `arith_two` for `n = 5`. -/
+lemma arith_two5 {a o a' z o1 o2 c1 c2 : ℕ} {D T T' X x x' : ℚ} (hT : 0 ≤ T)
+    (hT' : 0 ≤ T') (hD : 0 ≤ D) (hX : a + 3 / 4 * D ≤ X) (F1 : Facts 5 a o1 c1)
+    (F2 : Facts 5 (a + a') o2 c2) (h1 : o1 + a = a + o + 2) (h2 : o2 + (a + a') = a + o + z)
+    (ha' : a' ≤ z) (hz : 2 ≤ z) (hc1 : (c1 : ℚ) ≤ 2 * (D + (5 * 2 - T) + T'))
+    (hc2 : (c2 : ℚ) ≤ 2 * (D + (5 * z - a' - T') + T)) (hx : (3 : ℚ) ≤ x)
+    (sh : ShM 5 z a' T' x') (hs : 2 ≤ a + o) : (8 : ℚ) ≤ X + (x + x') := by
+  have e3 : r3 5 = 1 / 9 := ite_eq_left rfl
+  have e4 : r4 5 = 1 / 4 := ite_eq_left rfl
+  have hx' := sh.ge hT' hz
+  push_cast at hx'
+  have b1 := F2.B1 rfl
+  have b2 := F2.B2 rfl
+  have b0 := F2.Z4
+  have bX := F2.X
+  by_cases ha : 2 ≤ a
+  · have : (2 : ℚ) ≤ a := by exact_mod_cast ha
+    linarith
+  by_cases hl : z = 2 ∧ a' = 0
+  · obtain ⟨rfl, rfl⟩ := hl
+    push_cast at hc2
+    rcases (by omega : a = 0 ∨ a = 1) with rfl | rfl
+    · have f1 : (28 : ℚ) ≤ c1 := by
+        have := F1.Z4 rfl (by omega); norm_cast; omega
+      have f2 : (28 : ℚ) ≤ c2 := by norm_cast; omega
+      push_cast at hX; linarith
+    · have f1 : (24 : ℚ) ≤ c1 := by
+        have := F1.W le_rfl (by omega); norm_cast; omega
+      have f2 : (24 : ℚ) ≤ c2 := by
+        have := F2.W le_rfl (by omega); norm_cast; omega
+      push_cast at hX; linarith
+  have hx' := sh.full hT' hz hl
+  push_cast at hx'
+  rcases (by omega : a = 0 ∨ a = 1) with rfl | rfl
+  swap
+  · push_cast at hX; linarith
+  have f1 : (28 : ℚ) ≤ c1 := by
+    have := F1.Z4 rfl (by omega); norm_cast; omega
+  push_cast at hX
+  have big : (4 : ℚ) + 2 * T' / 5 ≤ x' → (8 : ℚ) ≤ X + (x + x') := fun h => by linarith
+  rcases (by omega : z = 2 ∨ z = 3 ∨ z = 4 ∨ 5 ≤ z) with rfl | rfl | rfl | h3
+  · have f2 : (21 : ℚ) ≤ c2 := by norm_cast; omega
+    have h4 : (1 : ℚ) ≤ a' := by exact_mod_cast (by omega : 1 ≤ a')
+    push_cast at hc2; linarith
+  · rcases (by omega : a' = 0 ∨ a' = 1 ∨ 2 ≤ a') with rfl | rfl | h3
+    · have h4 := sh.three0 rfl rfl
+      rw [e3] at h4
+      have f2 : (28 : ℚ) ≤ c2 := by norm_cast; omega
+      push_cast at hc2 h4; linarith
+    · have h4 := sh.three rfl le_rfl
+      have f2 : (26 : ℚ) ≤ c2 := by norm_cast; omega
+      push_cast at hc2 h4; linarith
+    · have h4 := sh.three5 rfl rfl h3
+      push_cast at h4
+      exact big (by linarith)
+  · rcases Nat.eq_zero_or_pos a' with rfl | h3
+    · have h4 := sh.four0 rfl rfl
+      rw [e4] at h4
+      push_cast at h4; linarith
+    · have h4 := sh.four le_rfl rfl h3
+      push_cast at h4
+      exact big (by linarith)
+  · have h4 := sh.five h3
+    push_cast at h4
+    exact big (by linarith)
+
+/-! The three lemmas for all `n ≥ 5`. -/
+
+lemma arith_odd' {n a o a' z o2 c1 c2 : ℕ} {D T X x : ℚ} (hn : 5 ≤ n) (hT : 0 ≤ T) (hD : 0 ≤ D)
+    (hX : a + r1 n * D ≤ X) (F1 : Facts n a o c1) (F2 : Facts n (a + a') o2 c2)
+    (h2 : o2 + (a + a') = a + o + z) (ha' : a' ≤ z) (hz : 2 ≤ z) (hc1 : (c1 : ℚ) ≤ 2 * (D + T))
+    (hc2 : (c2 : ℚ) ≤ 2 * (D + (n * z - a' - T))) (sh : ShM n z a' T x) (hs : 3 ≤ a + o) :
+    2 * ((n : ℚ) - 1) ≤ X + x := by
+  by_cases h5 : n = 5
+  · subst h5
+    have e1 : r1 5 = 3 / 4 := ite_eq_left rfl
+    rw [e1] at hX
+    push_cast at hc2
+    have := arith_odd5 hT hD hX F1 F2 h2 ha' hz hc1 hc2 sh hs
+    push_cast; linarith
+  · have e1 : r1 n = 4 / 5 := ite_eq_right h5
+    rw [e1] at hX
+    exact arith_odd (by omega) hT hD hX F1 F2 h2 ha' hz hc1 hc2 (sh.toN h5) hs
+
+lemma arith_even' {n a o o2 c2 : ℕ} {D T X x : ℚ} (hn : 5 ≤ n) (hT : 0 ≤ T) (hD : 0 ≤ D)
+    (hX : a + r1 n * D ≤ X) (F2 : Facts n a o2 c2) (h2 : o2 + a = a + o + 2)
+    (hc2 : (c2 : ℚ) ≤ 2 * (D + (n * 2 - T))) (hx : (n : ℚ) - 2 ≤ x) (hs : 2 ≤ a + o) :
+    (n : ℚ) - 1 ≤ X + x := by
+  by_cases h5 : n = 5
+  · subst h5
+    have e1 : r1 5 = 3 / 4 := ite_eq_left rfl
+    rw [e1] at hX
+    push_cast at hc2 hx ⊢
+    rcases Nat.eq_zero_or_pos a with rfl | h3
+    · have f2 : (28 : ℚ) ≤ c2 := by
+        have := F2.Z4 rfl (by omega); norm_cast; omega
+      push_cast at hX; linarith
+    · have h3 : (1 : ℚ) ≤ a := by exact_mod_cast h3
+      linarith
+  · have e1 : r1 n = 4 / 5 := ite_eq_right h5
+    rw [e1] at hX
+    exact arith_even (by omega) hT hD hX F2 h2 hc2 hx hs
+
+lemma arith_two' {n a o a' z o1 o2 c1 c2 : ℕ} {D T T' X x x' : ℚ} (hn : 5 ≤ n) (hT : 0 ≤ T)
+    (hT' : 0 ≤ T') (hD : 0 ≤ D) (hX : a + r1 n * D ≤ X) (F1 : Facts n a o1 c1)
+    (F2 : Facts n (a + a') o2 c2) (h1 : o1 + a = a + o + 2) (h2 : o2 + (a + a') = a + o + z)
+    (ha' : a' ≤ z) (hz : 2 ≤ z) (hc1 : (c1 : ℚ) ≤ 2 * (D + (n * 2 - T) + T'))
+    (hc2 : (c2 : ℚ) ≤ 2 * (D + (n * z - a' - T') + T)) (hx : (n : ℚ) - 2 ≤ x)
+    (sh : ShM n z a' T' x') (hs : 2 ≤ a + o) : 2 * ((n : ℚ) - 1) ≤ X + (x + x') := by
+  by_cases h5 : n = 5
+  · subst h5
+    have e1 : r1 5 = 3 / 4 := ite_eq_left rfl
+    rw [e1] at hX
+    push_cast at hc1 hc2 hx
+    norm_num at hx
+    have := arith_two5 hT hT' hD hX F1 F2 h1 h2 ha' hz hc1 hc2 hx sh hs
+    push_cast; linarith
+  · have e1 : r1 n = 4 / 5 := ite_eq_right h5
+    rw [e1] at hX
+    exact arith_two (by omega) hT hT' hD hX F1 F2 h1 h2 ha' hz hc1 hc2 hx (sh.toN h5) hs
+
 variable {V V' T : Type u} [Fintype V] [Fintype V'] [Fintype T] {σ : T → Finset V} {w : V → ℕ}
   {τ : T → Finset V'} {π : V' → V} {κ : V' → V'} {kT : T → T} {n u : ℕ}
 
@@ -229,7 +515,7 @@ lemma pay_D {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y �
   have hcard : P.card + O.card = B.card := by rw [← hPO, card_union_of_disjoint hdis]
   have hsum : ∑ Y ∈ B, x Y = ∑ Y ∈ P, x Y + ∑ Y ∈ O, x Y := by rw [← hPO, sum_union hdis]
   have hn6 := S.hn
-  have hn : (6 : ℚ) ≤ n := by exact_mod_cast S.hn
+  have hn : (5 : ℚ) ≤ n := by exact_mod_cast S.hn
   have hδ : (B.card : ℚ) - wt B.card = 1 ∧ B.card % 2 = 1 ∨
       (B.card : ℚ) - wt B.card = 2 ∧ B.card % 2 = 0 := by
     have hwt : wt B.card + 1 = B.card ∧ B.card % 2 = 1 ∨ wt B.card + 2 = B.card ∧ B.card % 2 = 0 := by
@@ -241,17 +527,20 @@ lemma pay_D {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y �
       linarith
   have hT0 : ∀ Y, (0 : ℚ) ≤ cT N B Y / u := fun Y => by positivity
   have hz : ∀ Y ∈ O, 2 ≤ sz N Y := fun Y hY => by have := hO Y hY; have := sz_pos N Y; omega
-  have hsh : ∀ Y ∈ O, ShN n (sz N Y) (ap N π w Y) (cT N B Y / u) (x Y) := fun Y hY => by
+  have hsh : ∀ Y ∈ O, ShM n (sz N Y) (ap N π w Y) (cT N B Y / u) (x Y) := fun Y hY => by
     have h := hx Y (hOB hY)
-    exact ⟨h.light, h.two, h.three0, h.three, h.four0, h.four, h.five⟩
+    exact ⟨h.light, h.two, h.three0, h.three, h.three5, h.four0, h.four, h.five⟩
   -- the single vertices
   have hs : ∑ Y ∈ P, sz N Y = P.card := by rw [card_eq_sum_ones]; exact sum_congr rfl hP
   set D : ℚ := ∑ Y ∈ P, (n * sz N Y - ap N π w Y - cT N B Y / u : ℚ) with hD
   have hD0 : 0 ≤ D := sum_nonneg fun Y _ => sub_nonneg.2 (cT_le E S N B Y)
-  have hX : ((∑ Y ∈ P, ap N π w Y : ℕ) : ℚ) + 4 / 5 * D ≤ ∑ Y ∈ P, x Y := by
+  have hX : ((∑ Y ∈ P, ap N π w Y : ℕ) : ℚ) + r1 n * D ≤ ∑ Y ∈ P, x Y := by
     rw [hD, mul_sum, Nat.cast_sum, ← sum_add_distrib]
     exact sum_le_sum fun Y hY => (hx Y (hPB hY)).one (hP Y hY)
-  have hX0 : 0 ≤ ∑ Y ∈ P, x Y := le_trans (by positivity) hX
+  have hr : (3 / 4 : ℚ) ≤ r1 n := by unfold r1; split_ifs <;> norm_num
+  have hX1 : ((∑ Y ∈ P, ap N π w Y : ℕ) : ℚ) + 3 / 4 * D ≤ ∑ Y ∈ P, x Y :=
+    le_trans (add_le_add_right (mul_le_mul_of_nonneg_right hr hD0) _) hX
+  have hX0 : 0 ≤ ∑ Y ∈ P, x Y := le_trans (by positivity) hX1
   rw [hsum]
   rcases (by omega : O.card = 0 ∨ O.card = 1 ∨ O.card = 2 ∨ 3 ≤ O.card) with h0 | h0 | h0 | h0
   · -- only single vertices
@@ -264,9 +553,14 @@ lemma pay_D {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y �
     · have f : (10 * n : ℚ) ≤ 2 * c + 5 * (∑ Y ∈ P, ap N π w Y : ℕ) + 11 := by
         exact_mod_cast F.A3 (by omega)
       linarith
-    · have f : (10 * n : ℚ) ≤ 2 * c + 5 * (∑ Y ∈ P, ap N π w Y : ℕ) + 10 := by
+    · have f : (10 * n : ℚ) ≤ 2 * c + 5 * (∑ Y ∈ P, ap N π w Y : ℕ) + 6 := by
         exact_mod_cast F.F4 (by omega)
-      linarith
+      by_cases h5 : n = 5
+      · have : (n : ℚ) = 5 := by exact_mod_cast h5
+        rw [this] at f ⊢
+        linarith
+      · rw [show r1 n = 4 / 5 from ite_eq_right h5] at hX
+        linarith
   · -- one other part
     obtain ⟨Y, rfl⟩ := card_eq_one.1 h0
     have hYP : Y ∉ P := fun h => disjoint_left.1 hdis h (mem_singleton_self _)
@@ -285,19 +579,19 @@ lemma pay_D {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y �
       · rw [hl.1, hl.2] at h4 h3
         rw [hl.2, add_zero] at F2
         push_cast at h4
-        have := arith_even (o := o1) hn6 (hT0 Y) hD0 hX F2 (by omega) (by linarith)
+        have := arith_even' (o := o1) hn6 (hT0 Y) hD0 hX F2 (by omega) (by linarith)
           ((hsh Y hY).light hl.1 hl.2) (by omega)
         linarith
       · have := (hsh Y hY).full (hT0 Y) (hz Y hY) hl
         linarith
-    · have := arith_odd hn6 (hT0 Y) hD0 hX F1 F2 (by omega) (ap_le N Y) (hz Y hY) h2 (by linarith)
+    · have := arith_odd' hn6 (hT0 Y) hD0 hX F1 F2 (by omega) (ap_le N Y) (hz Y hY) h2 (by linarith)
         (hsh Y hY) (by omega)
       linarith
   · -- two other parts
     obtain ⟨Y, Z, hne, rfl⟩ := card_eq_two.1 h0
     have key : ∀ Y Z, Y ≠ Z → P ∪ {Y, Z} = B → Y ∉ P → Z ∉ P → Y ∈ ({Y, Z} : Finset N.P) →
-        2 ≤ sz N Y → 2 ≤ sz N Z → ShN n (sz N Y) (ap N π w Y) (cT N B Y / u) (x Y) →
-        ShN n (sz N Z) (ap N π w Z) (cT N B Z / u) (x Z) → 2 ≤ P.card →
+        2 ≤ sz N Y → 2 ≤ sz N Z → ShM n (sz N Y) (ap N π w Y) (cT N B Y / u) (x Y) →
+        ShM n (sz N Z) (ap N π w Z) (cT N B Z / u) (x Z) → 2 ≤ P.card →
         sz N Y = 2 → ap N π w Y = 0 → 2 * ((n : ℚ) - 1) ≤ ∑ Y ∈ P, x Y + (x Y + x Z) := by
       intro Y Z hne hPO hYP hZP _ hzY hzZ shY shZ hP2 k1 k2
       have e1 : insert Y P ∪ {Z} = B := by rw [← hPO]; ext W; simp
@@ -313,7 +607,7 @@ lemma pay_D {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y �
       push_cast at h2
       have h5 : ∑ Y ∈ P, ap N π w Y ≤ P.card := hs ▸ sum_le_sum fun Y _ => ap_le N Y
       obtain ⟨o, ho⟩ := Nat.exists_eq_add_of_le h5
-      exact arith_two (o := o) hn6 (hT0 Y) (hT0 Z) hD0 hX F1 F2 (by omega) (by omega) (ap_le N Z) hzZ
+      exact arith_two' (o := o) hn6 (hT0 Y) (hT0 Z) hD0 hX F1 F2 (by omega) (by omega) (ap_le N Z) hzZ
         (by linarith) (by linarith) (shY.light k1 k2) shZ (by omega)
     have hY : Y ∈ ({Y, Z} : Finset N.P) := by simp
     have hZ : Z ∈ ({Y, Z} : Finset N.P) := by simp
@@ -343,7 +637,7 @@ lemma pay_D {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ) (hx : ∀ Y �
 include N in
 lemma no_normalD : False := by
   have hu : (0 : ℚ) < u := by exact_mod_cast S.upos
-  have hn : (6 : ℚ) ≤ n := by exact_mod_cast S.hn
+  have hn : (5 : ℚ) ≤ n := by exact_mod_cast S.hn
   choose x hx using fun Y => exists_shareD E S N Y
   have h1 : ∑ Y : N.P, gD N π w n u Y ≤
       (n - 1) * Fintype.card V' - 2 * (n - 1) * Fintype.card N.P + 2 * n := by
