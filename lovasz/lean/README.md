@@ -393,7 +393,7 @@ theorem Peeling.counterexample_involution ... (hs2 : s * s = 1) (hone : ∀ t �
 
 ## Graphs with a transitive group of shifts
 
-`Shifts/` proves the theorems of [`../SHIFTS.md`](../SHIFTS.md), [`../SHIFTS_GROUPS.md`](../SHIFTS_GROUPS.md), [`../SHIFTS_REFLECTIONS.md`](../SHIFTS_REFLECTIONS.md) and [`../SHIFTS_FORMS.md`](../SHIFTS_FORMS.md). The graphs need not be Cayley graphs. Nothing published is assumed, except in `Expander.lean`, `LargeField.lean` and `LargeSupport.lean`, where the published theorems are explicit hypotheses.
+`Shifts/` proves the theorems of [`../SHIFTS.md`](../SHIFTS.md), [`../SHIFTS_GROUPS.md`](../SHIFTS_GROUPS.md), [`../SHIFTS_REFLECTIONS.md`](../SHIFTS_REFLECTIONS.md), [`../SHIFTS_FORMS.md`](../SHIFTS_FORMS.md) and [`../SHIFTS_SYMPLECTIC.md`](../SHIFTS_SYMPLECTIC.md). The graphs need not be Cayley graphs. Nothing published is assumed, except in `Expander.lean`, `LargeField.lean` and `LargeSupport.lean`, where the published theorems are explicit hypotheses.
 
 ```lean
 /-- The shifts of a graph: automorphisms that move every vertex to a neighbour. -/
@@ -438,6 +438,15 @@ theorem Shifts.isHamiltonian_of_shifts (X : SimpleGraph V) (h3 : 3 ≤ Fintype.c
 | `Shifts/Isometry.lean` | orthogonal groups (characteristic not 2) and unitary groups with all reflections (`isometry_cycle_through_edge`, `isHamiltonian_of_isometry`, `isHamiltonian_of_orthogonal_reflections`) |
 | `Shifts/Monomial.lean` | groups of monomial maps with all reflections (`monomial_cycle_through_edge`, `isHamiltonian_of_monomial`) |
 | `Shifts/MonomialLinear.lean` | the same for groups of matrices, among them the reflection groups `G(m, p, n)` (`monoLin_cycle_through_edge`, `isHamiltonian_of_monoLin`) |
+| `Shifts/JoinTypes.lean` | joining orbits of three kinds (`tour_of_types`), an abstract form of `main_case` |
+| `Shifts/Fibre.lean` | blocks made by a subgroup that the stabilizer of a point normalizes (`tour_of_normalized`) |
+| `Shifts/SpCount.lean` | a group has as many orbits on a space as on its dual, as a comparison of two sets (`card_le_of_dual`) |
+| `Shifts/SpGroup.lean` | symplectic groups of subspaces (`grp`) and their transvections (`trv`, `move_one`, `move_two`) |
+| `Shifts/SpRad.lean` | subspaces with a radical (`good_of_rad`) |
+| `Shifts/SpPoints.lean` | subspaces invariant under the stabilizer of a point: blocks (`block_red`), adjacent orbits (`adj_of_gen`), insertion (`insert_orbit`) |
+| `Shifts/SpFamily.lean` | minimal invariant subspaces at all points (`Fam`) |
+| `Shifts/SpMain.lean` | nondegenerate subspaces (`tour_red`, `tour_irr`, `good_of_nondeg`) and the induction (`sp_good`) |
+| `Shifts/Symplectic.lean` | symplectic groups over finite fields with all transvections (`symplectic_cycle_through_edge`, `isHamiltonian_of_symplectic_group`) |
 | `Shifts/Spectral.lean` | for a symmetric map on functions, a bound on eigenvalues is a bound on the norm (`sq_le_of_eigen`) |
 | `Shifts/Ratio.lean` | small character quotients bound the eigenvalues of an average over a conjugacy class (`eigen_le`), and two sets without a step between them cannot both be large (`card_mul_card_le`) |
 | `Shifts/Expander.lean` | so the graph is an expander and has tours (`tour_of_ratio`); **assumes** `PublishedExpanderConnected` |
@@ -505,6 +514,18 @@ theorem Shifts.isometry_cycle_through_edge {F W : Type*} [Field F] [AddCommGroup
     [DecidableEq X] [MulAction (isoms B) X] [MulAction.IsPretransitive (isoms B) X]
     (h3 : 3 ≤ Fintype.card X) {Γ : SimpleGraph X}
     (hadj : ∀ s ∈ isomReflections B, ∀ x : X, s • x = x ∨ Γ.Adj x (s • x))
+    {r : isoms B} (hr : r ∈ isomReflections B) {x : X} (hrx : r • x ≠ x) :
+    ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges
+```
+
+Symplectic groups over finite fields. Here `isomReflections B` is the set of all transvections (`symplectic_reflection`):
+
+```lean
+theorem Shifts.symplectic_cycle_through_edge {F W : Type*} [Field F] [AddCommGroup W] [Module F W]
+    {B : LinearMap.BilinForm F W} [Finite F] [FiniteDimensional F W] (hB : B.IsAlt)
+    (hnd : ∀ x, (∀ y, B x y = 0) → x = 0) {X : Type v} [Fintype X] [DecidableEq X]
+    [MulAction (isoms B) X] [MulAction.IsPretransitive (isoms B) X] (h3 : 3 ≤ Fintype.card X)
+    {Γ : SimpleGraph X} (hadj : ∀ s ∈ isomReflections B, ∀ x : X, s • x = x ∨ Γ.Adj x (s • x))
     {r : isoms B} (hr : r ∈ isomReflections B) {x : X} (hrx : r • x ≠ x) :
     ∃ p : Γ.Walk x x, p.IsHamiltonianCycle ∧ s(x, r • x) ∈ p.edges
 ```
@@ -666,7 +687,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## |bc| large, even or odd
 
-`AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 4,292,470 |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large_sharp`). It joins `OddTop/` (`OddTop.hamilton_cycle_of_rotations`), `EvenRot/` (`EvenRot.hamilton_cycle_of_rotations`, `EvenRot.hamilton_cycle_of_sq_mem`) and `ReflSharp/` (`ReflSharp.hamilton_cycle_of_reflection`). `ReflMap/` has the bound 18,126 for an overlap {1, r} and |bc| odd (`ReflMap.hamilton_cycle_of_odd`). `OddLow/`, `ReflLow/`, `ReflTop/`, `EvenHalf/`, `EvenLast/` and the other files of `AllLarge/` have older, larger bounds. For a trivial overlap `MixedTop/` has the bound 4,210,850 (`MixedTop.hamilton_cycle_of_free`), and `MixedLow/` an older one. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
+`AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 4,292,470 |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large_sharp`). It joins `OddTop/` (`OddTop.hamilton_cycle_of_rotations`), `EvenRot/` (`EvenRot.hamilton_cycle_of_rotations`, `EvenRot.hamilton_cycle_of_sq_mem`) and `ReflSharp/` (`ReflSharp.hamilton_cycle_of_reflection`). For an overlap with a reflection r, (rb)² ∉ K₀, and m′ = |bc|/|K₀| odd, `ReflJoin/` has the bound 93, except 105 (`ReflJoin.hamilton_cycle_of_odd`); it uses the tree of `ReflFine/` and the lifts of `ReflOddAll/` and `ReflOdd/`. For m′ even `ReflLift/` needs few common neighbours (`ReflLift.hamilton_cycle_of_few`), and `ReflEv/`, `ReflBlow/` and `ReflCore/` have bounds that depend on the number of primes dividing m′. `ReflMap/` has the older bound 18,126 for an overlap {1, r} and |bc| odd. `OddLow/`, `ReflLow/`, `ReflTop/`, `EvenHalf/`, `EvenLast/` and the other files of `AllLarge/` have older, larger bounds. For a trivial overlap `MixedTop/` has the bound 4,210,850 (`MixedTop.hamilton_cycle_of_free`), and `MixedLow/` an older one. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
 
 `EvenSmall/` proves [`../EVEN_OVERLAP_SMALL.md`](../EVEN_OVERLAP_SMALL.md): the statements of `EvenRot/` with 10 instead of 44 (`EvenSmall.hamilton_cycle_of_rotations`, `EvenSmall.hamilton_cycle_of_sq_mem`, `EvenSmall.hamilton_cycle_of_central_reflection`). Nothing published is assumed. Compiled and checked in the same way.
 
@@ -766,7 +787,7 @@ In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closu
 
 ## The powers of (ab)² form a normal subgroup
 
-`SquareNormal/` proves Theorems 1 to 4 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
+`SquareNormal/` proves Theorems 1 to 5 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
 
 ```lean
 theorem SquareNormal.hamilton_power_of_two {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -794,9 +815,16 @@ theorem SquareNormal.hamilton_commute {G : Type u} [Group G] [Fintype G] (a b c 
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
     (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hcomm : Commute c ((a * b) ^ 2)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem SquareNormal.hamilton_invert_two {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hinv : c * (a * b) ^ 2 * c = ((a * b) ^ 2)⁻¹)
+    {p y : ℕ} (hp : p.Prime) (h2 : p ≠ 2) (hk : orderOf ((a * b) ^ 2) = p ^ y)
+    (hflat : (a * c) ^ 2 ∈ Subgroup.zpowers ((a * b) ^ 2)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
 
-Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`. In the third theorem the indices are the numbers n′, n and m of the page, so `hE` says 2ʳ ≤ γ + 1.
+Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`. In the third theorem the indices are the numbers n′, n and m of the page, so `hE` says 2ʳ ≤ γ + 1. `hamilton_invert_odd` (|ab| a power of an odd prime, c inverts ab) is part of a known theorem on honeycomb toroidal graphs.
 
 | file | content | section of `SQUARE_NORMAL.md` |
 |---|---|---|
@@ -825,6 +853,13 @@ Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the
 | `SquareNormal/Pattern.lean` | at least five lines: the word, and that it meets every coset | 9 |
 | `SquareNormal/Tiny.lean` | A = n = 3: the two words with 36 letters | 9 |
 | `SquareNormal/Full.lean` | Theorem 4 | 9 |
+| `SquareNormal/Strip.lean` | the coordinates A(x, e) and B(x, β), walks along a line | 11 |
+| `SquareNormal/Detour.lean` | the detours T_r and the three kinds of rounds | 11 |
+| `SquareNormal/Tour.lean` | the word W and where it ends | 11 |
+| `SquareNormal/Cover.lean` | W passes every coset of ⟨tᵖ⟩ | 11 |
+| `SquareNormal/Flat.lean` | \|G\| = 4μk, the two short words, the exchange of b and c | 11 |
+| `SquareNormal/FlatMain.lean` | Theorem 5 for even \|ab\| | 11 |
+| `SquareNormal/OddInvert.lean` | \|ab\| odd and c inverts ab; Theorem 5 | 10, 11 |
 
 The checks listed at the top were run for these files too.
 
@@ -896,3 +931,17 @@ The checks listed at the top were run for these files too.
 | `StraightFour/Tree.lean` | the trees for `a, aba, c` are trees for `a, b, c`; the trees for 8 and 4 neighbours |
 | `StraightFour/Main.lean` | one circle when one point is left out; Theorem 1 |
 | `StraightFour/Sides.lean` | Theorem 2, the three orders without overlaps |
+| `StraightFour/Even.lean` | Theorem 3, what is left when \|bc\| is even |
+
+## Joining points in any way
+
+`AnyBags/` proves the theorems of [`../ANY_BAGS.md`](../ANY_BAGS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| File | Content |
+|---|---|
+| `AnyBags/Basic.lean`, `AnyBags/Parts.lean` | triples of points, and how they meet the parts of a partition |
+| `AnyBags/Pay.lean`, `AnyBags/Many.lean` | what the parts pay to a block; many joined points |
+| `AnyBags/Few.lean` | few joined points |
+| `AnyBags/Tree.lean` | Theorem 1, a spanning tree after joining points in any way |
+| `AnyBags/Group.lean` | the hexagons satisfy the conditions of Theorem 1 |
+| `AnyBags/Curve.lean` | Theorem 2, a reflection near `b` |
