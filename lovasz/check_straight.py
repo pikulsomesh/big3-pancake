@@ -7,8 +7,8 @@ point are left out, the hexagons on this point get their fixed state, and the ot
 switched until one circle is left. The circle is then walked as a closed walk in the Cayley graph, and
 it is checked that it visits every element exactly once.
 
-For the groups of order 148,824 only the hypotheses are checked. In the examples of Theorem 4 (c) and
-Theorem 9 (b) no links are left out. The graphs for Theorem 9 are given by a group and generators t, y
+For the groups PGL(2,53) and PSL(2,53) only the hypotheses are checked. In the examples of Theorem 4 (c),
+Theorem 9 (b) and Theorem 10 (b) no links are left out. The graphs for Theorem 9 are given by a group and generators t, y
 as at the end of section 6. For them the script also counts the 6-cycles on a vertex, and it gives an
 upper bound for the number of automorphisms that fix a vertex.
 
@@ -130,6 +130,18 @@ class System:
                 back[b[x]] = x
             self.link = [back[x] if self.out[x] else b[x] for x in range(N)]
             self.el = list(range(N))
+        elif kind == 'product':
+            # a, b with (ab)^3 = 1; the hexagons are x, xa, xab, ... Two copies of every element: the
+            # first is on the hexagon with xa and xb^-1, the second on the one with xa^-1 and xb
+            def around(x):
+                z, h = x, []
+                for k in range(6):
+                    h.append(z + k % 2 * N)
+                    z = tab[k % 2][z]
+                assert z == x
+                return h
+            self.link = [i + N for i in range(N)] + list(range(N))
+            self.el = list(range(N)) * 2
         else:                                     # a, b of order 6; two copies, links join them
             a, b = tab
             step = [[a, a], [b, b]]
@@ -254,12 +266,17 @@ class System:
         if explode:
             for x in range(V):
                 out[x] = self.point[x] == self.point[0]
+            second, y, s = set(), 0, 0            # every other hexagon around the point
+            while self.kind in ('sixsix', 'product') and (y or not s):
+                if s % 2:
+                    second.add(self.at[y][0])
+                y, s = self.link[self.opp(y)], s + 1
             for h, e in enumerate(self.hex):
                 i = next((i for i in range(6) if out[e[i]]), None)
                 if i is None:
                     continue
                 e = e[i:] + e[:i]
-                two = self.kind == 'sixsix' and e[0] >= self.size
+                two = h in second
                 state[h] = 'F' if two else 'E'
                 for x, y in ((1, 2), (4, 5)) if two else ((1, 5), (2, 4)):
                     mate[e[x]], mate[e[y]] = e[y], e[x]
@@ -353,7 +370,7 @@ class System:
             x = self.link[y]
             if x == first:
                 break
-        if self.kind == 'sixsix':                 # contract the links
+        if self.kind in ('sixsix', 'product'):    # contract the links
             w = [g for i, g in enumerate(w) if g != w[i - 1]]
         return w
 
@@ -382,13 +399,15 @@ def describe(kind, tab):
         return '|t| = %d, |y| = %d, |t^2y| = %d, |ty| = %d' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 0, 1)), order(word(tab, 0, 1)))
     if kind == 'braid':
         return '|a| = %d, |b| = %d, |ab| = %d' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 1)))
+    if kind == 'product':
+        return '|a| = %d, |b| = %d, |aba| = %d' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 1, 0)))
     return '|ab| = %d, |a^3b^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 0, 0, 1, 1, 1)))
 
 
 def run(name, kind, gens, mul, one, build=True, small=False, older=False, odd=False):
     """small: a group in which n is odd and below 27. The theorem says nothing about it.
     older: an example of Theorem 4 (c), with a condition on K only.
-    odd: an example of Theorem 9 (b), with an odd number of points and any n."""
+    odd: an example of Theorem 9 (b) or 10 (b), with an odd number of points and any n."""
     tab = group(gens, mul, one)
     S = System(kind, tab)
     if kind == 'coset':
@@ -404,7 +423,7 @@ def run(name, kind, gens, mul, one, build=True, small=False, older=False, odd=Fa
         return ok
     n, bip = S.h1(odd), S.bipartite()
     line = '%s, order %d: %s; n = %s, %d points, %sbipartite' % (name, S.size, describe(kind, tab), n, S.points, '' if bip else 'not ')
-    ok = S.connected and n is not None and (S.points % 2 == 1 if odd else S.points % 2 == 0 and ((n >= 6 and n % 2 == 0) or n >= 27 or small))
+    ok = S.connected and n is not None and (S.points % 2 == 1 if odd else S.points % 2 == 0 and ((n >= 6 and n % 2 == 0) or (n >= 27 and kind != 'product') or small))
     if kind == 'coset':
         c = S.six_cycles()
         ok &= c == 1
@@ -442,6 +461,12 @@ def perm_order(x):
 def random_gens(rng, kind):
     while True:
         m = rng.randrange(6, 12)
+        if kind == 'product':                     # a has any order, and ab has order 3
+            a = rand_cycles(rng, m, list(range(1, 9)))
+            b = perm_mul(tuple(sorted(range(m), key=lambda i: a[i])), rand_cycles(rng, m, [1, 3]))
+            if perm_order(perm_mul(a, b)) == 3 and perm_order(a) > 2 and perm_order(b) > 2:
+                return a, b
+            continue
         if kind in ('even', 'evenin', 'braid'):
             a, b = rand_cycles(rng, m, [1, 2, 3, 6] if kind != 'braid' else list(range(1, 9))), rand_cycles(rng, m, list(range(1, 9)))
             if kind == 'braid':                   # make ab an element of order 3
@@ -461,7 +486,7 @@ def random_gens(rng, kind):
 
 def random_main(count):
     rng, good = random.Random(2), True
-    for kind in ('three', 'six', 'sixsix', 'even', 'evenin', 'braid'):
+    for kind in ('three', 'six', 'sixsix', 'even', 'evenin', 'braid', 'product'):
         seen = done = 0
         while done < count:
             gens = random_gens(rng, kind)
@@ -474,7 +499,7 @@ def random_main(count):
                 continue
             n = S.h1()
             seen += 1
-            if not S.connected or n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or n >= 27):
+            if not S.connected or n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or (n >= 27 and kind != 'product')):
                 continue
             done += 1
             w = S.cycle(rng)
@@ -496,9 +521,9 @@ def perm(m, cycles):
 
 
 def examples(which):
-    def pgl(p, kind, gens, build=True, small=False):
+    def pgl(p, kind, gens, build=True, small=False, name='PGL(2,%d)'):
         mul, norm = mat_mul(p)
-        return run('PGL(2,%d)' % p, kind, [norm(x) for x in gens], mul, (1, 0, 0, 1), build, small)
+        return run(name % p, kind, [norm(x) for x in gens], mul, (1, 0, 0, 1), build, small)
 
     def sym(m, kind, *gens, name='S_%d', older=False):
         m = m + 2 if 'Z' in name else m
@@ -544,6 +569,14 @@ def examples(which):
         ok &= sym(7, 'coset', '0213 56 78', '06 13 24 78', name='S_%d x Z/2')
         t, y = ([5 + (c - z) % 25 for z in range(25)] for c in (0, 1))
         ok &= run('S_5 and D_25 with the same sign', 'coset', [(1, 2, 3, 0, 4, *t), (4, 1, 2, 3, 0, *y)], perm_mul, tuple(range(30)), odd=True)
+    if 10 in which:
+        print('Theorem 10 (a), (b): a, b. In (b) a and b are z -> 2z + 1 and z -> 13z modulo 37')
+        ok &= sym(7, 'product', '05 1463', '05324', name='A_%d')
+        ok &= sym(7, 'product', '0514263', '0341562', name='A_%d')
+        ok &= run('M_11', 'product', [(3, 2, 9, 10, 0, 4, 6, 1, 7, 8, 5), (3, 7, 4, 6, 10, 8, 2, 5, 9, 0, 1)], perm_mul, tuple(range(11)))
+        ok &= pgl(19, 'product', [(1, 2, 15, 17), (1, 11, 14, 13)], name='PSL(2,%d)')
+        ok &= pgl(53, 'product', [(1, 46, 30, 9), (1, 3, 6, 42)], False, name='PSL(2,%d)')
+        ok &= run('AGL(1,37)', 'product', [tuple((2 * z + 1) % 37 for z in range(37)), tuple(13 * z % 37 for z in range(37))], perm_mul, tuple(range(37)), odd=True)
     if 0 in which:
         print('Outside the theorems: n odd and small')
         ok &= pgl(13, 'three', [(1, 5, 8, 12), (0, 1, 5, 0), (1, 9, 5, 12)], small=True)
@@ -554,4 +587,4 @@ def examples(which):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['random']:
         sys.exit(0 if random_main(int(sys.argv[2])) else 1)
-    sys.exit(0 if examples([int(k) for k in sys.argv[1:]] or [1, 2, 3, 4, 5, 9, 0]) else 1)
+    sys.exit(0 if examples([int(k) for k in sys.argv[1:]] or [1, 2, 3, 4, 5, 9, 10, 0]) else 1)
