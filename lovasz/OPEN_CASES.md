@@ -40,7 +40,7 @@ Suppose X has no Hamilton cycle. Then K″ contains a reflection r, with (r · a
 | K ≠ 1, only powers of bc | \|bc\| odd, d ≥ 6 (EVEN_OVERLAP_SMALL.md, Theorem 7), m′ < 4,292,470 |
 | K has a reflection r with (rb)² ∈ K₀ | nothing (EVEN_OVERLAP_SMALL.md, Theorem 9) |
 | K has a reflection, m′ odd | nothing (LARGE_DEGREE.md, Theorem 27) |
-| K skew, m′ even | m′ < 14,482 or one of 14,760, 15,120, 15,480, 15,840, 16,200; if \|K₀\| is odd, m′ < 11,532 or m′ = 11,880 (Theorem 24). Less in many cases (Theorems 13 to 16, 18, 21, 22, 25, 26, 28 and 29). If no power x of bc outside K₀ has both [x, axa] ∈ K₀ and (xba)³ ∈ K₀: k is not prime to m′ (with r = (cb)ᵏb modulo K₀), and m′ is 6, 8, 10, 12, 24, 30, 36, 40, 42 or 48, or one of eleven more values up to 210 if 3 divides \|K₀\| (Theorems 25, 28 and 29) |
+| K skew, m′ even | m′ < 14,482 or one of 14,760, 15,120, 15,480, 15,840, 16,200; if \|K₀\| is odd, m′ < 11,532 or m′ = 11,880 (Theorem 24). Less in many cases (Theorems 13 to 16, 18, 21, 22, 25, 26, 28 and 29). If no power x of bc outside K₀ has both [x, axa] ∈ K₀ and (xba)³ ∈ K₀: k is not prime to m′ (with r = (cb)ᵏb modulo K₀), and m′ is 8, 24, 30, 36, 40, 42 or 48, or one of eleven more values up to 210 if 3 divides \|K₀\| (Theorems 25, 28, 29 and 30) |
 
 If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}, {5, 7} or {7, 7} ([order5](order5/ORDER5.md), [order57](order57/ORDER57.md), [order77](order77/ORDER77.md)). For {5, 9} there is a written proof with one exception ([order59](order59/ORDER59.md)).
 
@@ -59,6 +59,6 @@ Section 2 and the first table still apply, so there is no open group in which |b
 
 - Overlaps K″ with a reflection r, (r · aba)² ∉ K″₀, m″ even, and a period below m″ (THIRD_EVEN.md). For D and large m′ a closed curve through three points settles this (LARGE_DEGREE.md, Theorem 24). For D″ the lift of such a curve is missing.
 - Skew K with m′ even and a power of bc that commutes, modulo K₀, with its conjugate by a.
-- Skew K with m′ even and small, and k not prime to m′: then the hexagons at a point form several closed chains. For m′ odd, and for m′ ≥ 14 with at most 2 common neighbours, this is settled (Theorems 27 and 29).
+- Skew K with m′ even and small, and k not prime to m′: then the hexagons at a point form several closed chains. For m′ odd, and for m′ even except 8 with at most 2 common neighbours, this is settled (Theorems 27 to 30).
 
 No group in this list without a Hamilton cycle is known.
