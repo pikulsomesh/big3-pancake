@@ -1,12 +1,12 @@
 # The counting part (`many_places`)
 
-**No bound below 4n/3 is proved here.** This is one of several parts of an attempt at such a bound.
+This is one part of the proof of `below_four_thirds`, see [`BELOW.md`](BELOW.md). By itself it gives no bound.
 
 ## Statement
 `lean/PancakeBounds/ThreeRules.lean` states it as `ManyPlaces`. `ThreeMany.lean` proves it: `theorem many_places : ManyPlaces`.
 
 Letters are the integers `0 ≤ x < n`, and `p x` is the letter directly above `x`. The line is cut into intervals of length `H`, and each interval has a phase in Z/3.
-`Rules` lists when a group of three letters, a double group or a direct place can be made. It is a **hypothesis** of `many_places`, not a theorem of these files.
+`Rules` lists when a group of three letters, a double group or a direct place can be made. It is a hypothesis of `many_places`, and it is proved in `ThreeHold.lean` (`rules_hold`).
 Assume that few letters lie directly above a neighbour, and that `p` has no cycles of length at most 100. Then there are phases for which a fixed share of the letters starts a *place*.
 A place is three groups of consecutive classes, one after another in one window, or one direct place. The window length is bounded, and `H` is as large as we like compared with it.
 
@@ -25,8 +25,3 @@ A place is three groups of consecutive classes, one after another in one window,
 ## Checks
 Each file was compiled, and `leanchecker` passes on each module. `#print axioms many_places` lists only `propext`, `Classical.choice` and `Quot.sound`.
 There is no `sorry` and no `native_decide`. A full `lake build` was not run, and no person has reviewed the proof.
-
-## What is missing for a bound
-- `Rules` from the finite lists (`ShapeLists.lean`, see [`SHAPES.md`](SHAPES.md)).
-- The theorem that turns many places into saved flips.
-- The assembly of these parts.

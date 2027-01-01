@@ -2,13 +2,14 @@
 
 `P n` is the largest number of flips that a stack of `n` different pancakes can need.
 
-Except for the burnt pancake bound, the average, the rate of repeated stacks, the cost of piles of stacks, and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*`, `RowLinks*`, `RowLoss*` and `RowSplit`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
+Except for the burnt pancake bound, the average, the rate of repeated stacks, the cost of piles of stacks, and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*`, `RowLinks*`, `RowLoss*`, `RowSplit`, `Shape*`, `Adapt*`, `Transfer*`, `Three*` and `BelowFourThirds`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new.
 
 ## What is proved
 
 | Lean theorem | Statement | Source |
 |---|---|---|
 | `P_upper` | 3 P(n) ≤ 5n + 5, every n | W. H. Gates and C. H. Papadimitriou, *Bounds for sorting by prefix reversal*, 1979 |
+| `below_four_thirds` | there are δ > 0 and C with P(n) ≤ (4/3 − δ) n + C, every n; δ is not computed and is extremely small | ours, built on the joining lemma and the plan of Qin, Sun and Wang; **no person has reviewed it**; see [`BELOW.md`](BELOW.md) |
 | `four_thirds` | for every ε > 0 there is a C with P(n) ≤ (4/3 + ε) n + C, every n | Qin, Sun and Wang, *A Four-Thirds Upper Bound for Pancake Sorting*, [arXiv 2612.29200](https://arxiv.org/abs/2612.29200) |
 | `burnt_upper_5_3` | for every ε > 0 there is a C with burnt(n) ≤ (5/3 + ε) n + C, every n | ours, built on the joining lemma of Qin, Sun and Wang; see [Burnt pancakes](#burnt-pancakes) |
 | `average`, `average_burnt` | the average number of flips over all stacks of n pancakes is n + o(n), ordinary and burnt | ours, built on two lemmas of Qin, Sun and Wang; see [`AVERAGE.md`](AVERAGE.md) |
@@ -31,7 +32,7 @@ Nothing published is assumed.
 
 ## What is not proved here
 
-- **Any bound below 4n/3 for all stacks.** The best upper bound proved here is `four_thirds`. `theoremA` goes below it only for pairs of stacks in which a fixed share of the pancakes is far from short cycles. The files `Game*`, `Restart*`, `Layout*` and `Attach*` contain tools, and theorems of the form "if this open statement is true, then the constant is below 4/3". The open statements are not proved and may be false.
+- **A useful constant below 4/3.** `below_four_thirds` only says that some δ > 0 exists. The files `Game*`, `Restart*`, `Layout*` and `Attach*` contain tools, and theorems of the form "if this open statement is true, then the constant is below 4/3", from earlier attempts. Those open statements are not proved, may be false, and are not used in `below_four_thirds`.
 - **Convergence of P(n)/n.** `copy_rate` is about copies of one stack. Its limit L* may be smaller than the limit inferior of P(n)/n. `P_tendsto_iff` says when P(n)/n converges to L*; whether it does is open. `liminf_ge` bounds the limit inferior from below by the cost of stacks without consecutive neighbours, but leaves a gap; see [`SUMS.md`](SUMS.md). [`CONVERGENCE.md`](CONVERGENCE.md) says exactly what is missing.
 - **An explicit constant for 4/3.** `four_thirds` only says that some C exists for each ε; the C of the proof is not computed. For an explicit bound use `P_upper`.
 - **Shapko's exact constant.** His abstract states P(n) ≥ n + ⌊(n + 17)/12⌋ for n ≥ 11, and one more for n = 30. Ours has the same 13/12 but a weaker constant.
@@ -140,8 +141,10 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `SumsCount`, `Sums` | the cost of stacks on top of each other (`pile_cost`, `atop_cost`, `P_add`, `liminf_ge`), see [`SUMS.md`](SUMS.md) |
 | `Converge` | the open inequality `GroupsAdd` that is equivalent to convergence of P(n)/n (`P_converges_iff`), and what is proved of it (`groups_third`), see [`CONVERGENCE.md`](CONVERGENCE.md) |
 | `ShortBlocks`, `ShortBlocksData*`, `ShortBlocksRate` | repeating stacks with short blocks: `k` copies of any block of `n ≤ 7` pancakes are sorted in at most `(5/4) k n + 27` flips, for every `k` (`short_cost`, `short_rate`, `short_best`). One good sorting of a few copies settles a block for every number of copies (`good_cost`, by stacking copies, `cost_atop`); the 5,913 flip lists are found by [`gen_short_blocks.py`](gen_short_blocks.py) and checked by the kernel. Nothing here is about stacks that do not repeat |
-| `Shape*` | ordinary pancakes, one part of an unfinished attempt at a bound below 4n/3 (**no such bound is proved here**): 27 small sets of blocks can be made in every state of a sort, apart from listed patterns (`Shape.Good`), see [`SHAPES.md`](SHAPES.md) |
-| `Three*` | ordinary pancakes, another part of the same unfinished attempt (**no bound below 4n/3 is proved here**): if groups of three can be made under the listed rules (`Rules`, a hypothesis here), then a fixed share of the pancakes starts a place that saves a flip (`many_places`), see [`COUNTING.md`](COUNTING.md) |
+| `Shape*` | small lists for `below_four_thirds`: 27 small sets of blocks can be made in every state of a sort, apart from listed patterns (`Shape.Good`), see [`SHAPES.md`](SHAPES.md) |
+| `LongInput`, `Mix`, `JoinWindow`, `JoinWinClock`, `JoiningW`, `Transfer*`, `Adapt*` | joining when the rows of an operation are chosen late, and the plan theorem for it, see [`BELOW.md`](BELOW.md) |
+| `Three*`, `BelowFourThirds` | layouts with groups of three (`Dat.plan`), the rules (`rules_hold`), the count ([`COUNTING.md`](COUNTING.md)), the assembly and `below_four_thirds`, see [`BELOW.md`](BELOW.md) |
+| `Place*` | an earlier version, not used |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks
