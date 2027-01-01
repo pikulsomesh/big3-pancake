@@ -10,3 +10,8 @@ import Shifts.LargeSupport
 import Shifts.Transpositions
 import Shifts.Weyl
 import Shifts.Transvections
+import Shifts.Products
+import Shifts.Isometry
+import Shifts.Monomial
+import Shifts.MonomialLinear
+import Shifts.Symplectic

@@ -12,9 +12,9 @@ In particular |bc| ≥ 4,292,470 |K| is enough. For |bc| even m′ ≥ 2.7 · 10
 
 | case | bound for m′ | where |
 |---|---|---|
-| K inside ⟨bc⟩, \|bc\| even | every m′ except 3 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
+| K inside ⟨bc⟩, \|bc\| even | none | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K inside ⟨bc⟩, \|bc\| odd | 4,292,470 | Theorem 6 |
-| K contains a reflection r, (rb)² ∈ K₀ | 8 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
+| K contains a reflection r, (rb)² ∈ K₀ | none | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K contains a reflection r, (rb)² ∉ K₀, m′ odd | 93, except m′ = 105 | Theorem 12 |
 | K contains a reflection r, (rb)² ∉ K₀, m′ even | 2.7 · 10⁶, less in many cases | Theorems 10 and 13 to 15 |
 | K = 1, \|bc\| odd | 4,210,850 | [CHAINS.md](CHAINS.md), Theorem 15 |
@@ -200,6 +200,7 @@ Proof (outline). If the smallest pure number j > 0 is small against m′, take t
 - Groups in which |bc|/|K₀| and the same number for |ac| are both below the bounds in section 1. For many of them better bounds are known: see CHAINS.md and [small_m/SMALL_M.md](small_m/SMALL_M.md).
 - [STRAIGHT.md](STRAIGHT.md) settles many of them without a condition on |ac| and |bc|: it needs |abac| ≥ 27, or even and at least 6, and ⟨aba, c⟩ ∩ a⟨aba, c⟩a = 1.
 - [THREE_ORDERS.md](THREE_ORDERS.md) uses this for |ac| odd: if ⟨aba, c⟩ ∩ a⟨aba, c⟩a = 1, 100 neighbours per point are enough. For |bc| odd the same holds if a coset of ⟨a, c⟩ has at least 100 neighbours.
+- THREE_ORDERS.md, Theorem 6, moves Theorem 11 to ⟨aba, c⟩: if ⟨aba, c⟩ ∩ a⟨aba, c⟩a = {1, r} with a reflection r, and |abac| is odd and at least 18,126, there is a Hamilton cycle, with no condition on |ac| and |bc|.
 - The 4,292,470 comes from chains of three hexagons that are all pure (CHAINS.md, Theorem 7). The 2.7 · 10⁶ comes from m′ even with m′ < 96(j + 1) and many solutions.
 - Reflections r with (rb)² ∉ K₀: m′ odd and at most 91 except 89, or 105; m′ even below the bounds of section 12. There the main case is that of commuting powers.
 
