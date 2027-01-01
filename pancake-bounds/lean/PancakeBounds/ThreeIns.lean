@@ -68,7 +68,7 @@ theorem Ins.of {p : Equiv.Perm ℤ} {ψ : ℤ → ℤ} {m : ℤ} {S : Shape} (bk
     exact ⟨b, hb, i - b.i₀, by omega, by omega⟩
   have hd : ∀ b ∈ bks, ∀ b' ∈ bks, ∀ x, b.In x → b'.In x → b = b' := fun b hb b' hb' x h h' => by
     by_contra hne
-    haveI : Std.Symm fun b b' : Bk => ∀ x, b.In x → b'.In x → False := ⟨fun b b' h x h1 h2 => h x h2 h1⟩
+    have : Std.Symm fun b b' : Bk => ∀ x, b.In x → b'.In x → False := ⟨fun b b' h x h1 h2 => h x h2 h1⟩
     exact hdis.forall hb hb' hne x h h'
   have hin : ∀ b ∈ bks, ∀ j < b.len, b.In (g (b.i₀ + j)) := fun b hb j hj => by rw [hg b hb j hj]; exact Bk.at_in (hB b hb).dir hj
   have hsame : ∀ b ∈ bks, ∀ b' ∈ bks, ∀ i, b.i₀ ≤ i → i < b.i₀ + b.len → b'.i₀ ≤ i → i < b'.i₀ + b'.len → b = b' := fun b hb b' hb' i h1 h2 h3 h4 => by
