@@ -26,7 +26,7 @@ Suppose X has no Hamilton cycle. Then K″ contains a reflection, and all of the
 
 1. X is bipartite ([NONBIPARTITE.md](NONBIPARTITE.md)), and each of D, D′, D″ has even index in G ([PROOF.md](PROOF.md), [THREE_ORDERS.md](THREE_ORDERS.md), Theorem 5).
 2. |ac| ≥ 5 and |bc| ≥ 5 ([ORDER3_ALL.md](ORDER3_ALL.md), [ORDER4.md](ORDER4.md), [GIRTH_OTHER.md](GIRTH_OTHER.md)), and |abac| ≥ 3 ([HARD_CASE.md](HARD_CASE.md), Theorem D).
-3. |bc|/|K₀| < 4,292,470, and the same for |ac| ([LARGE_DEGREE.md](LARGE_DEGREE.md), Theorem 1).
+3. |bc|/|K₀| < 4,292,470, and the same for |ac| ([LARGE_DEGREE.md](LARGE_DEGREE.md), Theorem 1). If |bc| is even, then |bc|/|K₀| < 19,708, and the same for |ac| (Theorem 20 there).
 4. |bc| is odd, or K is skew. |ac| is odd, or K′ is skew ([EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md), Theorems 8 and 9).
 5. If |ac| is odd, then 4|abac| > h·d, where h is the number of powers of abac in D. If |bc| is odd, the same holds with a and b exchanged ([THREE_ORDERS.md](THREE_ORDERS.md), Theorem 1).
 
@@ -39,8 +39,8 @@ Suppose X has no Hamilton cycle. Then K″ contains a reflection, and all of the
 | K = 1 | \|bc\| odd and below 4,210,850 ([CHAINS.md](CHAINS.md), Theorem 15). For \|bc\| ≥ 7 there is a relation a x₁ a x₂ ⋯ a x_r = 1 with r = 3 or 4 and all xᵢ in D other than 1 and b ([SMALL_M.md](small_m/SMALL_M.md)). By a written proof \|bc\| is not a prime ≥ 7,200 ([MIDDLE.md](middle/MIDDLE.md)). |
 | K ≠ 1, only powers of bc | \|bc\| odd, d ≥ 6 (EVEN_OVERLAP_SMALL.md, Theorem 7), m′ < 4,292,470 |
 | K has a reflection r with (rb)² ∈ K₀ | nothing (EVEN_OVERLAP_SMALL.md, Theorem 9) |
-| K skew, m′ odd | m′ ≤ 91 and m′ ≠ 89, or m′ = 105 (LARGE_DEGREE.md, Theorem 12) |
-| K skew, m′ even | m′ < 2.7 · 10⁶ (Theorem 10), less in many cases (Theorems 13 to 15) |
+| K skew, m′ odd | m′ = 7, 9, 11, 13, 15, 17, 19 or 21; and m′ = 33, 35, 39 or 45 if two points on a common hexagon have more than 2 common neighbours (LARGE_DEGREE.md, Theorems 16 and 19) |
+| K skew, m′ even | m′ < 19,708, and m′ < 15,238 if \|K₀\| is odd (Theorem 20), less in many cases (Theorems 13 to 16, 18 and 21). If no power of bc outside K₀ commutes, modulo K₀, with its conjugate by a: m′ ≤ 44, 48, 60, 84, and up to 420 if 3 divides \|K₀\| (Theorem 16) |
 
 If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}, {5, 7} or {7, 7} ([order5](order5/ORDER5.md), [order57](order57/ORDER57.md), [order77](order77/ORDER77.md)). For {5, 9} there is a written proof with one exception ([order59](order59/ORDER59.md)).
 

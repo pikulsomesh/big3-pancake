@@ -1,6 +1,6 @@
 # Every overlap of rotations: the last case |abac| = 3|K|
 
-**Status.** The theorem is proved in Lean with nothing assumed ([lean/StraightThree](lean/StraightThree)). Written by an AI session on 1 January 2027. No human has reviewed it. We have not searched the literature, so do not call it new.
+**Status.** The theorem is proved in Lean with nothing assumed ([lean/StraightThree](lean/StraightThree)). Written by an AI session on 1 January 2027. A second Claude checked commit 89764ab and found no gap. It took the Cut Lemma, section 5 of STRAIGHT.md and the three theorems of EVEN_OVERLAP_SMALL.md as given. Its own program found a Hamilton cycle in 92 of 92 groups. No human has reviewed it. We have not searched the literature, so do not call it new.
 
 ## 1. Result
 
@@ -74,7 +74,7 @@ cut(A) + p(A) + Σ_{T_B} β(j), where β(0) = 3, β(1) = 1 and β(2) = β(3) = 0
 
 If A has weight at least 3 and the rest has weight at least 2, this is at least 6 by fact 5. If the rest is one vertex of weight 1, then cut(A) = 3 and p(A) = 3. If there is no rest, every part is as claimed. Otherwise A has weight at most 2. If A is empty, we get at least 3|T_B| ≥ 6. If A is one vertex x, then cut(A) + p(A) ≥ 3. If x is on all triples of T_B, then there are at least 3 of them by (∗), and each gives β = 1. Otherwise one of them gives β = 3. If A has two vertices, they have weight 1. Then cut(A) ≥ 3 + 3 − 1 by fact 2. One of the two or more triples of T_B does not contain both, and it gives β ≥ 1. ∎
 
-**The end.** By (3) some block B gets less than 6. By (4) every part satisfies l + i + q + p < 2q_B for this block. Two blocks cannot both have this property, since q_B + q_B′ ≤ q. So every other block with T ≠ ∅ gets at least 6, and by (3) the block B gets at most 3. It gets Σ_Y (l + i + q + p − q_B), and the sum of the numbers p is 3. So l + i + q = q_B for every part Y. So all triples that leave a part are in T_B, and there is only one block with T ≠ ∅. Since q_B > 0 for every part, P_B is the set of all parts. Let M be the number of parts. It is even, so N + 2 + (M − 2) ≤ 2M, and N ≤ M. So every part is one vertex. This proves Proposition 1 under the condition (∗).
+**The end.** By (3) n is not 0, since the left side is at least 0. So by (3) some block B gets less than 6. By (4) every part satisfies l + i + q + p < 2q_B for this block. Two blocks cannot both have this property, since q_B + q_B′ ≤ q. So every other block with T ≠ ∅ gets at least 6, and by (3) the block B gets at most 3. It gets Σ_Y (l + i + q + p − q_B), and the sum of the numbers p is 3. So l + i + q = q_B for every part Y. So all triples that leave a part are in T_B, and there is only one block with T ≠ ∅. Since q_B > 0 for every part, P_B is the set of all parts. Let M be the number of parts. It is even, so N + 2 + (M − 2) ≤ 2M, and N ≤ M. So every part is one vertex. This proves Proposition 1 under the condition (∗).
 
 ## 3. Joining two parts
 
