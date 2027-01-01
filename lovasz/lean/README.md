@@ -350,6 +350,8 @@ Checked with Lean 4.35.0 and `leanchecker`. No `sorry`, and `#print axioms` list
 
 `OrderFiveSeven/` proves Theorem F′ of [`../order57/ORDER57.md`](../order57/ORDER57.md) (`OrderFiveSeven.hamilton_cycle_of_orders_5_7`): if (ab)³ = 1, one of |ac|, |bc| is 5 and the other one 7, and ⟨b, c⟩ ∩ a⟨b, c⟩a = 1, the Cayley graph has a Hamilton cycle. Nothing published is assumed. See [its own page](OrderFiveSeven/README.md).
 
+`OrderFiveSeven/Final77.lean` is about |ac| = |bc| = 7 (`OrderFiveSeven.hamilton_cycle_or_open_7_7`): if (ab)³ = 1, ⟨b, c⟩ ∩ a⟨b, c⟩a = 1 and ⟨a, c⟩ ∩ b⟨a, c⟩b = 1, the Cayley graph has a Hamilton cycle, or one of a few named relations holds. These open cases are in the statement. Nothing published is assumed. See [its page](OrderFiveSeven/ORDERS77.md).
+
 ## A ring that leaves the other hexagons connected
 
 `Tutte/` proves Lemmas 1 and 2, Theorem 6 and section 7 of [`../CONNECTED.md`](../CONNECTED.md). Theorem 6 says: for bipartite graphs with (ab)³ = 1, outside finitely many short relations, some ring of hexagons with a letter aba leaves the other hexagons connected, and its chords are described. Nothing published is assumed. This is one half of a plan and gives no new Hamilton cycle by itself. `Tutte/Connectivity.lean` has Hamidoune's theorem that a connected arc-transitive digraph has connectivity equal to its degree. The statements and the proof, which is shorter than the written one, are on [its own page](Tutte/README.md).
@@ -685,7 +687,7 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## |bc| large, even or odd
 
-`AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 4,292,470 |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large_sharp`). It joins `OddTop/` (`OddTop.hamilton_cycle_of_rotations`), `EvenRot/` (`EvenRot.hamilton_cycle_of_rotations`, `EvenRot.hamilton_cycle_of_sq_mem`) and `ReflSharp/` (`ReflSharp.hamilton_cycle_of_reflection`). For an overlap with a reflection r, (rb)² ∉ K₀, and m′ = |bc|/|K₀| odd, `ReflJoin/` has the bound 93, except 105 (`ReflJoin.hamilton_cycle_of_odd`); it uses the tree of `ReflFine/` and the lifts of `ReflOddAll/` and `ReflOdd/`. For m′ even `ReflLift/` needs few common neighbours (`ReflLift.hamilton_cycle_of_few`), and `ReflEv/`, `ReflBlow/` and `ReflCore/` have bounds that depend on the number of primes dividing m′. `ReflMap/` has the older bound 18,126 for an overlap {1, r} and |bc| odd. `OddLow/`, `ReflLow/`, `ReflTop/`, `EvenHalf/`, `EvenLast/` and the other files of `AllLarge/` have older, larger bounds. For a trivial overlap `MixedTop/` has the bound 4,210,850 (`MixedTop.hamilton_cycle_of_free`), and `MixedLow/` an older one. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
+`AllLarge/` proves Theorem 1 of [`../LARGE_DEGREE.md`](../LARGE_DEGREE.md): (ab)³ = 1 and |bc| ≥ 4,292,470 |K₀|, with no other condition (`AllLarge.hamilton_cycle_of_large_sharp`). It joins `OddTop/` (`OddTop.hamilton_cycle_of_rotations`), `EvenRot/` (`EvenRot.hamilton_cycle_of_rotations`, `EvenRot.hamilton_cycle_of_sq_mem`) and `ReflSharp/` (`ReflSharp.hamilton_cycle_of_reflection`). For an overlap with a reflection r, (rb)² ∉ K₀, and m′ = |bc|/|K₀| odd, `ReflTiny/` has the bound 47 (`ReflTiny.hamilton_cycle_of_odd_large`), and `ReflJoin/` the bound 93, except 105, by a shorter count; they use the tree of `ReflFine/` and the lifts of `ReflOddAll/` and `ReflOdd/`. For m′ even `ReflLift/` needs few common neighbours (`ReflLift.hamilton_cycle_of_few`), and `ReflEv/`, `ReflBlow/` and `ReflCore/` have bounds that depend on the number of primes dividing m′. `ReflChain/` has the bound 150,000 for every m′ (`ReflChain.hamilton_cycle_of_reflection`), and `ReflAbel/` settles the overlap {1, r} if a power of bc of order at least |bc|/2 commutes with its conjugate by a (`ReflAbel.hamilton_cycle_of_half`). `ReflMap/` has the older bound 18,126 for an overlap {1, r} and |bc| odd. `OddLow/`, `ReflLow/`, `ReflTop/`, `EvenHalf/`, `EvenLast/` and the other files of `AllLarge/` have older, larger bounds. For a trivial overlap `MixedTop/` has the bound 4,210,850 (`MixedTop.hamilton_cycle_of_free`), and `MixedLow/` an older one. Nothing published is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
 
 `EvenSmall/` proves [`../EVEN_OVERLAP_SMALL.md`](../EVEN_OVERLAP_SMALL.md): the statements of `EvenRot/` with 10 instead of 44 (`EvenSmall.hamilton_cycle_of_rotations`, `EvenSmall.hamilton_cycle_of_sq_mem`, `EvenSmall.hamilton_cycle_of_central_reflection`). Nothing published is assumed. Compiled and checked in the same way.
 
@@ -702,6 +704,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
 
 `SmallM/` proves Theorem A of [`../small_m/SMALL_M.md`](../small_m/SMALL_M.md). For |bc| ≥ 7 it is the statement of `Sparse/` with 7 instead of 21 (`SmallM.hamilton_cycle_of_noShort`); for |bc| = 6 and 5 one needs |ac| ≥ 5 and no extra relation with at most 18 and 28 letters a (`SmallM.hamilton_cycle_of_six`, `SmallM.hamilton_cycle_of_five`). Nothing published is assumed. See [its page](SmallM/README.md).
+
+`SmallM/FourLetters.lean` combines this with the theorems for even |bc| and for orders 3, 4 and 5 (`SmallM.hamilton_cycle_of_four_letters`): if (ab)³ = 1, |ac|, |bc| ≥ 3 and every relation with at most four letters a, or with at most four letters b, holds in the Coxeter group with the same orders of ab, bc and ac, the Cayley graph has a Hamilton cycle.
 
 `FewCommon/` proves Theorem B of the same page with the constant 400 instead of 100: D ∩ aDa = 1, two points have at most J common neighbours, |bc| ≥ 400 J. Nothing published is assumed. The main statement is `FewCommon.hamilton_cycle_of_common`. See [its page](FewCommon/README.md).
 
@@ -928,6 +932,18 @@ The checks listed at the top were run for these files too.
 | `StraightFour/Main.lean` | one circle when one point is left out; Theorem 1 |
 | `StraightFour/Sides.lean` | Theorem 2, the three orders without overlaps |
 | `StraightFour/Even.lean` | Theorem 3, what is left when \|bc\| is even |
+
+`StraightOdd/` proves Theorems 1 and 3 of [`../short_abac/SHORT_ABAC.md`](../short_abac/SHORT_ABAC.md): with (ab)³ = 1 and no overlap of ⟨aba, c⟩ the order |abac| only has to be at least 4, and with no overlap of any of the three dihedral groups there is always a Hamilton cycle. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three. `Small.lean` needs several GB of memory.
+
+| File | Content |
+|---|---|
+| `StraightOdd/System.lean` | the system of triples with exact cuts, for odd n ≥ 5 |
+| `StraightOdd/Pay.lean`, `Block.lean`, `Zero.lean` | payments of parts, inequalities for blocks |
+| `StraightOdd/Colour.lean` | Lemma 4 for odd n ≥ 5 |
+| `StraightOdd/Nine.lean` | the inequalities for all n ≥ 9 |
+| `StraightOdd/Table.lean`, `Loop.lean`, `Fast.lean`, `Small.lean` | n = 5 and 7 by lists of multipliers that the kernel checks |
+| `StraightOdd/Main.lean` | Lemma 3, and the Hamilton cycle for every \|abac\| ≥ 4 |
+| `StraightOdd/Sides.lean` | three sides without overlap, no exception |
 
 ## Joining points in any way
 

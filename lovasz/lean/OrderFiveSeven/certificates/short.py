@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The relations with 3 or 4 letters a (Short.lean), from the list relations.txt.
-Usage: python3 short.py BIN OUT, where BIN has the program `gen`, and OUT is the folder OrderFiveSeven."""
+Usage: python3 short.py BIN OUT [SIDE], where BIN has the program `gen`, OUT is the folder OrderFiveSeven, and SIDE is 57, 75 or 77
+(without it all three)."""
 import itertools, sys
 BIN, OUT = sys.argv[1:3]
 from certs import *
@@ -22,7 +23,8 @@ def digits(n):
 def data(side):
     f = {L.split()[1]: L.split()[2:] for L in open(HERE + '/relations.txt') if L.startswith(side)}
     live = [digits(int(x)) for x in f['open']]
-    return [digits(int(x)) for x in f['excluded']], live, [tuple(live[int(i)] for i in p.split('-')) for p in f['pairs']]
+    pairs = lambda k: [tuple(live[int(i)] for i in p.split('-')) for p in f.get(k, [])]
+    return [digits(int(x)) for x in f['excluded']], live, pairs('pairs'), [digits(int(x)) for x in f.get('assumed', [])], pairs('assumed-pairs')
 def find(l, m, rs):                   # small tables first
     for lim in (1500, 8000, 30000, 200000):
         try: return gen(l, m, rs, None, 'd', lim)
@@ -63,11 +65,12 @@ def cliques(live, two):               # the largest sets of open relations witho
         u = max(sorted(P | X, key=ix.get), key=lambda v: len(adj[v] & P))
         for v in sorted(P - adj[u], key=ix.get): bk(R | {v}, P & adj[v], X & adj[v]); P = P - {v}; X = X | {v}
     bk(frozenset(), set(live), set()); return C
-for side,l,m in(('75',7,5),('57',5,7)):
-    one, live, two = data(side); hit = hits(m, live)
+for side,l,m in(('75',7,5),('57',5,7),('77',7,7)):
+    if sys.argv[3:] and side not in sys.argv[3:]: continue
+    one, live, two, one0, two0 = data(side); hit = hits(m, live)
     one = dict(zip(one, many(lambda r: find(l, m, [W(r)]), one)))
     two = dict(zip(two, many(lambda p: find(l, m, [W(p[0]), W(p[1])]), two)))
-    C = cliques(live, two)
+    C = cliques(live, two) if not two0 else []
     # chunks
     ch=[];cur=[];sz=0
     for r in sorted(one,key=lambda r:(len(r),r)):
@@ -91,6 +94,70 @@ for side,l,m in(('75',7,5),('57',5,7)):
         s+=f'def two{side}_{i} : List (ℕ × ℕ) := [{wrap(["(%d, %d)"%(num(p[0]),num(p[1])) for p in c])}]\n\ntheorem two{side}_{i}_ok : ∃ cs, runL {l} {m} [] (codes2 two{side}_{i}) cs = true := ⟨[\n'
         s+=',\n'.join(cd(two[r]) for r in c)+'], by decide +kernel⟩\n\nend OrderFiveSeven\n'
         open(D+f'Checked/Two{side}_{i}.lean','w').write(s)
+    if side == '77':                  # some relations and pairs are assumed not to hold (Assume.lean)
+        opens = wrap(["(%d, [%s])"%(num(r),", ".join(str(key(m,h)) for h in sorted(hit[r]))) for r in live])
+        no = lambda P: wrap(["[%s]"%", ".join(str(ix[p[0]]) for p in P if p[1]==r) for r in live])
+        P0 = sorted(two0, key=lambda p: (ix[p[1]], ix[p[0]])); pn = lambda P: wrap(["(%d, %d)"%(num(p[0]),num(p[1])) for p in P])
+        adj = [0] * len(live)
+        for p in P + P0: i, j = ix[p[0]], ix[p[1]]; adj[i] |= 1 << j; adj[j] |= 1 << i
+        def tree77(c):                # split at the relation with the most conflicts, until none is left
+            d, i = max((bin(adj[i] & c).count('1'), i) for i in range(len(live)) if c >> i & 1)
+            return f'.node {i} ({tree77(c & ~adj[i])}) ({tree77(c & ~(1 << i))})' if d else f'.leaf {[i for i in range(len(live)) if c >> i & 1]}'
+        names = [f'ex77_{i}' for i in range(len(ch))], [f'two77_{i}' for i in range(len(ch2))]
+        app = lambda L: ' ++ ('.join(L) + ')' * (len(L) - 1)
+        mem = lambda k, L: ''.join(f'(List.forall_mem_append.2 ⟨certs_{k} {x}_ok, ' for x in L[:-1]) + f'certs_{k} {L[-1]}_ok' + '⟩)' * (len(L) - 1)
+        s = 'import OrderFiveSeven.Assume\n' + ''.join(f'import OrderFiveSeven.Checked.One77_{i}\n' for i in range(len(ch))) + ''.join(f'import OrderFiveSeven.Checked.Two77_{i}\n' for i in range(len(ch2)))
+        s += f'''
+/-! The relations with 3 or 4 letters `a` for |ac| = |bc| = 7. Written by `certificates/short.py`. -/
+
+set_option maxRecDepth 100000
+
+namespace OrderFiveSeven
+
+/-- the relations that are assumed not to hold -/
+def extra77 : List ℕ := [{wrap([str(num(r)) for r in one0])}]
+/-- the pairs of relations that are assumed not to hold together -/
+def extraP77 : List (ℕ × ℕ) := [{pn(P0)}]
+
+/-- for each open relation the relations with smaller number that are assumed not to hold together with it -/
+def noA77 : List (List ℕ) := [{no(P0)}]
+
+def tab77 : Tab where
+  ex := {sum(1<<num(r) for r in list(one)+one0):#x}
+  opens := [{opens}]
+  no := [{no(P)}]
+  cliques := []
+
+/-- for each open relation the bits of those that cannot hold with it, and a search tree for the sets that can hold together -/
+def nb77 : List ℕ := [{wrap([hex(x) for x in adj])}]
+/-- for each open relation the numbers of pairs of paths, for each first difference -/
+def cnt77 : List (List ℕ) := [{wrap([str([sum(h[0] == z for h in hit[r]) for z in range(2*m)]) for r in live])}]
+def tree77 : Br := {tree77((1 << len(live)) - 1)}
+
+/-- the impossible relations and pairs -/
+def one77 : List ℕ := {app(names[0])}
+def two77 : List (ℕ × ℕ) := {app(names[1])}
+
+theorem one77_ok : ∀ n ∈ one77, ∃ C, CD.ok 7 7 [cyc (dig n)] C = true :=
+  {mem('one', names[0])}
+theorem two77_ok : ∀ p ∈ two77, ∃ C, CD.ok 7 7 [cyc (dig p.1), cyc (dig p.2)] C = true :=
+  {mem('two', names[1])}
+theorem ex77_eq : tab77.ex = bits (one77 ++ extra77) := by decide +kernel
+theorem pairs77_eq : pairsOf tab77.opens tab77.no = two77 := by decide +kernel
+theorem pairsA77_eq : pairsOf tab77.opens noA77 = extraP77 := by decide +kernel
+theorem tab77_tab : allN 14 (tabOk 7 tab77) = true := by decide +kernel
+theorem cnt77_ok : cnt77 = (List.range tab77.opens.length).map fun i => (List.range (2 * 7)).map (cnt tab77 i) := by decide +kernel
+theorem nb77_ok : nbOk (List.zipWith (· ++ ·) tab77.no noA77) nb77 tab77.opens.length = true := by decide +kernel
+theorem tree77_ok : tree77.ok (setOk cnt77 7 10 2) nb77 (Nat.sub (Nat.shiftLeft 1 tab77.opens.length) 1) = true := by decide +kernel
+
+/-- The table for the count, if none of the relations `extra77` and of the pairs `extraP77` holds. -/
+theorem tab77_ok {{G : Type*}} [Group G] {{a b c : G}} (O : OkS a b c 7 7) (h : NoExtra a b c extra77 extraP77) :
+    TabH a b c 7 tab77 10 2 :=
+  tabH_of (hK := cnt77_ok) O.toOk one77_ok two77_ok ex77_eq pairs77_eq pairsA77_eq (fun _ hz => allN_spec tab77_tab hz) nb77_ok tree77_ok h
+
+end OrderFiveSeven
+'''
+        open(D+'Checked/Short77.lean','w').write(s); print(side,len(ch),len(ch2)); continue
     V,E={7:(10,2),5:(4,2)}[m]
     mask=lambda c:sum(1<<ix[r] for r in c)
     s='import OrderFiveSeven.Short\n'+''.join(f'import OrderFiveSeven.Checked.One{side}_{i}\n' for i in range(len(ch)))+''.join(f'import OrderFiveSeven.Checked.Two{side}_{i}\n' for i in range(len(ch2)))

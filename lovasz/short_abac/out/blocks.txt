@@ -1,0 +1,14 @@
+n=3 case 5 credit 199/100: 35418 checks, 0 bad, least margin 1.0000
+n=4 case 4 credit 299/100: 13948 checks, 0 bad, least margin 0.0000
+n=5 case 1 credit 199/100: 41322 checks, 0 bad, least margin 0.4850
+n=5 case 2 credit 149/100: 34355 checks, 0 bad, least margin 0.0000
+n=5 case 3 credit 0/1: 3903 checks, 0 bad, least margin 0.0000
+n=7 case 1 credit 199/100: 173598 checks, 0 bad, least margin 1.5475
+n=7 case 2 credit 13/10: 171918 checks, 0 bad, least margin 1.4000
+n=7 case 3 credit 0/1: 2946 checks, 0 bad, least margin 0.5000
+n=9 case 1 credit 19/10: 528118 checks, 0 bad, least margin 4.6562
+n=9 case 2 credit 12/10: 579163 checks, 0 bad, least margin 5.2000
+n=9 case 3 credit 0/1: 5598 checks, 0 bad, least margin 3.6000
+n=11 case 1 credit 19/10: 1312155 checks, 0 bad, least margin 8.6400
+n=11 case 2 credit 11/10: 1530065 checks, 0 bad, least margin 8.2000
+n=11 case 3 credit 0/1: 9450 checks, 0 bad, least margin 7.0000

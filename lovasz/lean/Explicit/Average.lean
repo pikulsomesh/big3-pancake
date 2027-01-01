@@ -50,8 +50,9 @@ lemma card_pts {D : Subgroup G} (B : Finset (G ⧸ D)) :
   simp only [mem_filter, mem_univ, true_and, and_iff_right_iff_imp]
   rintro rfl; exact hp
 
-namespace Ps
-variable (S : Ps cs a b c χ π)
+namespace Qu
+open Ps
+variable (S : Qu cs a b c π)
 include S
 
 lemma esc_few (B : Finset (G ⧸ 𝔻)) {r : ℕ} {w : W} (hw : Few cs r w) : esc 𝔻 B (π w) ≤ r * esc 𝔻 B a := by
@@ -75,6 +76,21 @@ lemma esc_few (B : Finset (G ⧸ 𝔻)) {r : ℕ} {w : W} (hw : Few cs r w) : es
       rw [S.πb, hz b (Subgroup.subset_closure (by simp)), List.count_cons_of_ne (by decide)]; omega
     · change esc 𝔻 B (π (cs.simple 2)) + _ ≤ ((2 : Fin 3) :: ω).count 0 * _
       rw [S.πc, hz c (Subgroup.subset_closure (by simp)), List.count_cons_of_ne (by decide)]; omega
+
+lemma ball_grow (H : Pts a b c 𝔻) {r : ℕ} (h : Ball cs b c π r ≠ univ) :
+    ∃ p ∈ Ball cs b c π (r + 1), p ∉ Ball cs b c π r := by
+  by_contra hcon
+  push Not at hcon
+  refine h (eq_univ_iff_forall.2 fun q => ?_)
+  refine H.all_of_closed (fun p => p ∈ Ball cs b c π r) (fun g hg => ?_) (S.one_ball r) q
+  obtain ⟨w, hw, rfl⟩ := S.mem_ball.1 hg
+  exact hcon _ (S.mem_ball.2 ⟨w * cs.simple 0, hw.mul Few.s0', by rw [map_mul, S.πa]⟩)
+
+end Qu
+
+namespace Ps
+variable (S : Ps cs a b c χ π)
+include S
 
 /-- Averaging over a ball with at least `2|B|` points. -/
 lemma average (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻)) {r : ℕ} (hr : 2 * B.card ≤ (Ball cs b c π r).card) :
@@ -118,15 +134,6 @@ lemma average (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻)) {r : ℕ} (
     calc _ = 2 * m * B.card * (m * (Ball cs b c π r).card) := by ring
       _ ≤ _ := h6
   exact Nat.le_of_mul_le_mul_left h7 (by positivity)
-
-lemma ball_grow (H : Pts a b c 𝔻) {r : ℕ} (h : Ball cs b c π r ≠ univ) :
-    ∃ p ∈ Ball cs b c π (r + 1), p ∉ Ball cs b c π r := by
-  by_contra hcon
-  push Not at hcon
-  refine h (eq_univ_iff_forall.2 fun q => ?_)
-  refine H.all_of_closed (fun p => p ∈ Ball cs b c π r) (fun g hg => ?_) (S.one_ball r) q
-  obtain ⟨w, hw, rfl⟩ := S.mem_ball.1 hg
-  exact hcon _ (S.mem_ball.2 ⟨w * cs.simple 0, hw.mul Few.s0', by rw [map_mul, S.πa]⟩)
 
 /-- Far away there is room for another ball. -/
 lemma ball_add (H : Pts a b c 𝔻) {r : ℕ} (h : Ball cs b c π (r + 9) ≠ univ) :

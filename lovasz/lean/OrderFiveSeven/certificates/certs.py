@@ -25,8 +25,8 @@ def parts(line):                      # facts, length of the path, path, code
 def cd(line):
     A, n, S, y = parts(line); return f'⟨{A}, {n}, {S}, {y}⟩'
 GEN = [None]
-def gen(l, m, rels, target=None, mode='d', lim=3000, orders=''):
-    s = ' , '.join(rels) + (f' > {target}' if target is not None else '')
+def gen(l, m, rels, target=None, mode='d', lim=3000, sub=()):
+    s = ' , '.join(rels) + (f' > {target}' if target is not None else '') + (' >> ' + ' , '.join(sub) if sub else '')
     r = subprocess.run([GEN[0], str(lim), mode, str(l), str(m)], input=s + '\n', capture_output=True, text=True).stdout.strip()
     assert r and r != 'FAIL', (l, m, rels, target)
     return r
