@@ -69,6 +69,25 @@ theorem Ball.zero {p : Equiv.Perm ℤ} (x : ℤ) : Ball p 0 x x := rfl
 theorem Ball.add1 {p : Equiv.Perm ℤ} {x y : ℤ} {k : ℕ} (hb : Ball p k x y) : Ball p (k + 1) x (y + 1) := hb.step (.inl rfl)
 theorem Ball.sub1 {p : Equiv.Perm ℤ} {x y : ℤ} {k : ℕ} (hb : Ball p k x y) : Ball p (k + 1) x (y - 1) := hb.step (.inr (.inl rfl))
 
+theorem Step.symm {p : Equiv.Perm ℤ} {x y : ℤ} (h : Step p x y) : Step p y x := by
+  rcases h with h | h | h | h
+  · exact .inr (.inl (by omega))
+  · exact .inl (by omega)
+  · exact .inr (.inr (.inr h.symm))
+  · exact .inr (.inr (.inl h.symm))
+theorem Ball.trans {p : Equiv.Perm ℤ} {x y z : ℤ} {k l : ℕ} (h : Ball p k x y) (h' : Ball p l y z) : Ball p (k + l) x z := by
+  induction l generalizing z with
+  | zero => obtain rfl : y = z := h'; exact h
+  | succ l ih => obtain ⟨w, h1, h2⟩ := h'; exact ⟨w, ih h1, h2⟩
+theorem Ball.symm {p : Equiv.Perm ℤ} {x y : ℤ} {k : ℕ} (h : Ball p k x y) : Ball p k y x := by
+  induction k generalizing y with
+  | zero => exact Eq.symm h
+  | succ k ih =>
+    obtain ⟨w, h1, h2⟩ := h
+    have h3 : Ball p 1 y w := ⟨y, rfl, h2.imp Eq.symm Step.symm⟩
+    have := h3.trans (ih h1)
+    rwa [Nat.add_comm] at this
+
 /-- the centres with their shapes -/
 structure Dat where
   ψ : ℤ → ℤ
@@ -80,14 +99,16 @@ structure Dat where
 namespace Dat
 variable (D : Dat) (n : ℕ) (p : Equiv.Perm ℤ)
 
-/-- What is asked of the centres: the balls of radius 20 are disjoint, do not reach the ends of the line, and the phase is regular in them. -/
+/-- What is asked of the centres: the shapes are disjoint, the ball of radius 20 around a centre with a stuck pattern meets no other ball, no ball
+reaches the ends of the line, and the phase is regular in the balls. -/
 structure Fine : Prop where
   ins : ∀ m ∈ D.Cen, Ins p D.ψ m (D.S m) (D.g m) (D.dir m)
-  apart : ∀ m ∈ D.Cen, ∀ m' ∈ D.Cen, ∀ x, Ball p 20 m x → Ball p 20 m' x → m = m'
+  disj : ∀ m ∈ D.Cen, ∀ m' ∈ D.Cen, ∀ i < (D.S m).k, ∀ i' < (D.S m').k, D.g m i = D.g m' i' → m = m'
+  apart : ∀ m ∈ D.Cen, (D.S m).stuck ≠ [] → ∀ m' ∈ D.Cen, ∀ x, Ball p 20 m x → Ball p 20 m' x → m = m'
   inside : ∀ m ∈ D.Cen, ∀ x, Ball p 20 m x → 2 ≤ x ∧ x + 4 < n
   reg0 : ∀ m ∈ D.Cen, ∀ x, Ball p 20 m x → rr D.ψ x = 0 → rr D.ψ (x - 1) = 2
   reg1 : ∀ m ∈ D.Cen, ∀ x, Ball p 20 m x → rr D.ψ x = 1 → rr D.ψ (x + 1) = 2
-  reg2 : ∀ m ∈ D.Cen, ∀ x, Ball p 20 m x → rr D.ψ x = 2 → rr D.ψ (x - 1) = 1 ∨ x - 1 = m
+  reg2 : ∀ m ∈ D.Cen, ∀ x, Ball p 20 m x → rr D.ψ x = 2 → rr D.ψ (x - 1) = 1 ∨ x - 1 ∈ D.Cen
 
 /-- a letter of a shape -/
 def RL (x : ℤ) : Prop := ∃ m ∈ D.Cen, ∃ i < (D.S m).k, D.g m i = x
@@ -116,7 +137,7 @@ include hF
 
 theorem Op.uniq {j j' x : ℤ} (h : D.Op n p j x) (h' : D.Op n p j' x) : j = j' := by
   rcases h with ⟨h1, i, h2, h3⟩ | ⟨h1, h2, h3⟩ <;> rcases h' with ⟨g1, i', g2, g3⟩ | ⟨g1, g2, g3⟩
-  · exact hF.apart j h1 j' g1 x (((hF.ins j h1).ball i h2).mono (by omega) |> (h3 ▸ ·)) (((hF.ins j' g1).ball i' g2).mono (by omega) |> (g3 ▸ ·))
+  · exact hF.disj j h1 j' g1 i h2 i' g2 (h3.trans g3.symm)
   · have hr : D.RL x := ⟨j, h1, i, h2, h3⟩
     rcases g3 with rfl | rfl | ⟨g3, rfl | rfl⟩
     · exact absurd hr g1.2.1
@@ -515,65 +536,74 @@ theorem cen_op {m x : ℤ} (hm : m ∈ D.Cen) (h : D.Op n p m x) : ∃ i < (D.S 
 theorem cen_ball {m x : ℤ} (hm : m ∈ D.Cen) (h : D.Op n p m x) : Ball p 12 m x := by
   obtain ⟨i, hi, rfl⟩ := cen_op hF hm h; exact (hF.ins m hm).ball i hi
 
-theorem grp_eq {m j x : ℤ} (hm : m ∈ D.Cen) (hx : Ball p 16 m x) (h : D.Op n p j x) : D.grp n p j = m := by
+omit hF in
+theorem op_near {j x y : ℤ} (hj : j ∉ D.Cen) (h : D.Op n p j x) (h' : D.Op n p j y) : x - 3 ≤ y ∧ y ≤ x + 3 := by
+  have key : ∀ x, D.Op n p j x → j - 1 ≤ x ∧ x ≤ j + 2 := by
+    rintro x (⟨h2, -⟩ | ⟨-, -, h2⟩)
+    · exact absurd h2 hj
+    · omega
+  have a1 := key x h; have a2 := key y h'
+  omega
+
+theorem grp_eq {m j x : ℤ} (hm : m ∈ D.Cen) (hs : (D.S m).stuck ≠ []) (hx : Ball p 16 m x) (h : D.Op n p j x) : D.grp n p j = m := by
   have h1 : ∃ m ∈ D.Cen, ∃ x, Ball p 16 m x ∧ D.Op n p j x := ⟨m, hm, x, hx, h⟩
   rw [grp, dite_eq_left h1]
   obtain ⟨hm', x', hx', h'⟩ := h1.choose_spec
+  refine (?_ : m = h1.choose).symm
   by_cases hj : j ∈ D.Cen
-  · have a1 := hF.apart _ hm' j hj x' (hx'.mono (by omega)) ((cen_ball hF hj h').mono (by omega))
-    have a2 := hF.apart _ hm j hj x (hx.mono (by omega)) ((cen_ball hF hj h).mono (by omega))
-    exact a1.trans a2.symm
-  · have key : ∀ x, D.Op n p j x → j - 1 ≤ x ∧ x ≤ j + 2 := by
-      rintro x (⟨h2, -⟩ | ⟨-, -, h2⟩)
-      · exact absurd h2 hj
-      · omega
-    have a1 := key x h; have a2 := key x' h'
-    exact hF.apart _ hm' m hm x' (hx'.mono (by omega)) ((hx.near (by omega) (by omega)).mono (by omega))
+  · obtain rfl := hF.apart m hm hs j hj x (hx.mono (by omega)) ((cen_ball hF hj h).mono (by omega))
+    exact hF.apart m hm hs _ hm' x' ((cen_ball hF hj h').mono (by omega)) (hx'.mono (by omega))
+  · have := op_near hj h h'
+    exact hF.apart m hm hs _ hm' x' ((hx.near (by omega) (by omega)).mono (by omega)) (hx'.mono (by omega))
+
+/-- a base pair that meets a shape lies in it -/
+theorem BE.rl {e : ℤ} (h : D.BE n e) : D.RL e ↔ D.RL (e + 1) := by
+  constructor
+  · rintro ⟨m, hm, i, hi, rfl⟩
+    obtain ⟨i', hi', h1⟩ := (hF.ins m hm).one i hi h.2.2.1
+    exact ⟨m, hm, i', hi', h1⟩
+  · rintro ⟨m, hm, i, hi, h1⟩
+    obtain ⟨i', hi', h2⟩ := (hF.ins m hm).two i hi (by rw [h1]; exact h.2.2.2)
+    exact ⟨m, hm, i', hi', by omega⟩
+
+theorem cen_right {m : ℤ} (hm : m ∈ D.Cen) : D.RL (m + 1) := by
+  obtain ⟨i, hi, hr⟩ := (hF.ins m hm).right; exact ⟨m, hm, i, hi, hr⟩
 
 theorem no_DE {m e : ℤ} (hm : m ∈ D.Cen) (he : Ball p 17 m e) : ¬ D.DE n p e := by
   rintro ⟨⟨⟨hb, -⟩, -, -, h1, -⟩, h2, -⟩
   have r1 : Ball p 18 m (e - 1) := he.sub1
   have r2 : Ball p 19 m (e - 2) := by have := r1.sub1; rwa [sub_sub] at this
   have i1 := hF.inside m hm _ (r1.mono (by omega)); have i2 := hF.inside m hm _ (r2.mono (by omega))
-  obtain ⟨i, hi, hr⟩ := (hF.ins m hm).right
   rcases rr_cases D.ψ (e - 1) with h3 | h3 | h3
   · have h4 := hF.reg0 m hm _ (r1.mono (by omega)) h3
     rw [show e - 1 - 1 = e - 2 by ring] at h4
     rcases hF.reg2 m hm _ (r2.mono (by omega)) h4 with h5 | h5
     · refine h2.2.2 ⟨by omega, by omega, h5, by rw [sub_add_cancel]; exact h4⟩
-    · exact h2.1 ⟨m, hm, i, hi, by omega⟩
+    · exact h2.1 (by have := cen_right hF h5; rwa [sub_add_cancel] at this)
   · have h4 := hF.reg1 m hm _ (r1.mono (by omega)) h3
     rw [sub_add_cancel, hb.2.2.1] at h4; omega
   · rcases hF.reg2 m hm _ (r1.mono (by omega)) h3 with h5 | h5
     · exact h1.2.2 ⟨by omega, by omega, h5, by rw [sub_add_cancel]; exact h3⟩
-    · exact h1.1 ⟨m, hm, i, hi, by omega⟩
+    · exact h1.1 (by have := cen_right hF h5; rwa [sub_add_cancel] at this)
 
 /-- near a centre every letter that is not a single lies in a block -/
 theorem near_block {m z : ℤ} (hm : m ∈ D.Cen) (hz : Ball p 16 m z) (h : ¬ Sgl D.ψ (D.S m) (D.g m) z) :
-    ∃ j, D.Op n p j z ∧ (j = m ∨ j ∉ D.Cen) := by
-  have hI := hF.ins m hm
-  by_cases hs : ∃ i < (D.S m).k, D.g m i = z
-  · exact ⟨m, .inl ⟨hm, hs⟩, .inl rfl⟩
-  have hnR : ∀ z', Ball p 17 m z' → (∀ i < (D.S m).k, D.g m i ≠ z') → ¬ D.RL z' := by
-    rintro z' h1 h2 ⟨m', hm', i, hi, rfl⟩
-    obtain rfl := hF.apart m hm m' hm' _ (h1.mono (by omega)) (((hF.ins m' hm').ball i hi).mono (by omega))
-    exact h2 i hi rfl
-  have hs' : ∀ i < (D.S m).k, D.g m i ≠ z := fun i hi e => hs ⟨i, hi, e⟩
+    ∃ j, D.Op n p j z ∧ (j ∈ D.Cen → (D.S m).stuck ≠ [] → j = m) := by
+  by_cases hs : D.RL z
+  · obtain ⟨m', hm', i, hi, rfl⟩ := hs
+    exact ⟨m', .inl ⟨hm', i, hi, rfl⟩, fun _ h1 => (hF.apart m hm h1 m' hm' _ (hz.mono (by omega)) (((hF.ins m' hm').ball i hi).mono (by omega))).symm⟩
+  have hs' : ∀ i < (D.S m).k, D.g m i ≠ z := fun i hi e => hs ⟨m, hm, i, hi, e⟩
   have hin := hF.inside m hm z (hz.mono (by omega))
   rcases rr_cases D.ψ z with h1 | h1 | h1
   · exact absurd ⟨h1, hs'⟩ h
-  · have h2 := hF.reg1 m hm z (hz.mono (by omega)) h1
-    have hP : D.PP n z := ⟨⟨by omega, by omega, h1, h2⟩, hnR z (hz.mono (by omega)) hs', hnR _ hz.add1 fun i hi e => by
-      obtain ⟨i', hi', e'⟩ := hI.two i hi (by rw [e]; exact h2)
-      exact hs' i' hi' (by omega)⟩
-    exact ⟨z, .inr ⟨hP, no_DE hF hm (hz.mono (by omega)), .inl rfl⟩, .inr (PP.not_cen hF hP)⟩
+  · have hB : D.BE n z := ⟨by omega, by omega, h1, hF.reg1 m hm z (hz.mono (by omega)) h1⟩
+    have hP : D.PP n z := ⟨hB, hs, fun h2 => hs ((BE.rl hF hB).2 h2)⟩
+    exact ⟨z, .inr ⟨hP, no_DE hF hm (hz.mono (by omega)), .inl rfl⟩, fun h2 => absurd h2 (PP.not_cen hF hP)⟩
   · rcases hF.reg2 m hm z (hz.mono (by omega)) h1 with h2 | h2
-    · have hP : D.PP n (z - 1) := ⟨⟨by omega, by omega, h2, by rw [sub_add_cancel]; exact h1⟩, hnR _ hz.sub1 fun i hi e => by
-        obtain ⟨i', hi', e'⟩ := hI.one i hi (by rw [e]; exact h2)
-        exact hs' i' hi' (by omega), by rw [sub_add_cancel]; exact hnR z (hz.mono (by omega)) hs'⟩
-      exact ⟨z - 1, .inr ⟨hP, no_DE hF hm hz.sub1, .inr (.inl (by omega))⟩, .inr (PP.not_cen hF hP)⟩
-    · obtain ⟨i, hi, hr⟩ := hI.right
-      exact absurd (show D.g m i = z by omega) (hs' i hi)
+    · have hB : D.BE n (z - 1) := ⟨by omega, by omega, h2, by rw [sub_add_cancel]; exact h1⟩
+      have hP : D.PP n (z - 1) := ⟨hB, fun h3 => hs (by have := (BE.rl hF hB).1 h3; rwa [sub_add_cancel] at this), by rwa [sub_add_cancel]⟩
+      exact ⟨z - 1, .inr ⟨hP, no_DE hF hm hz.sub1, .inr (.inl (by omega))⟩, fun h2 => absurd h2 (PP.not_cen hF hP)⟩
+    · exact absurd (cen_right hF h2) (by rwa [sub_add_cancel])
 end
 
 open Classical in
@@ -595,6 +625,7 @@ theorem poss (hF : D.Fine n p) (hd : Stk n K d p) (h2 : Shape.pair.Good) (h4 : S
     · exact (inst_pair hF hd h1 h3 hX).poss (by unfold Shape.Ok; decide) h2 hσ hiP fun pat hp => by simp [Shape.pair] at hp
   have hI := hF.ins j hjC
   refine (inst_cen hF hd hjC).poss hI.ok hI.good hσ hiP fun pat hp => ?_
+  have hne : (D.S j).stuck ≠ [] := List.ne_nil_of_mem hp
   obtain ⟨x, y, h5, hx, hy, hex⟩ := hI.excl pat hp
   refine ⟨x, y, h5, hy, fun hst => ?_⟩
   set X := D.g j x
@@ -610,19 +641,19 @@ theorem poss (hF : D.Fine n p) (hd : Stk n K d p) (h2 : Shape.pair.Good) (h4 : S
   -- letters near the centre that are no singles lie in blocks that are made, or in the shape
   have hA : ∀ z, Ball p 16 j z → ¬ Sgl D.ψ (D.S j) (D.g j) z → fz hd.pos z ∈ (D.lay hF hd).R (insert (fz hd.pos j) P) := by
     intro z hz h
-    obtain ⟨k, hk, hk'⟩ := near_block hF hjC hz h
+    obtain ⟨k, hk, hk''⟩ := near_block hF hjC hz h
     have hk2 := hk
     rw [← (v z hz).1] at hk2
     refine .inr ⟨(lay_Bl hF hd).2 ⟨k, hk2⟩, ?_⟩
     rw [lay_own hF hd hk2]
-    rcases hk' with rfl | hk'
-    · exact .inl rfl
+    by_cases hk' : k ∈ D.Cen
+    · rw [hk'' hk' hne]; exact .inl rfl
     · have hkr := (Op.range hF hk).1
       have hkv := fz_val hd.pos hkr.1 (by omega)
       refine .inr (hpre _ ⟨fz hd.pos z, (lay_Bl hF hd).2 ⟨k, hk2⟩, lay_own hF hd hk2⟩ ?_ ?_)
       · show fz hd.pos (D.grp n p _) = fz hd.pos (D.grp n p _)
         obtain ⟨i₀, hi₀, e₀⟩ := hI.mid
-        rw [hkv, hjv, grp_eq hF hjC hz hk, grp_eq hF hjC ((Ball.zero j).mono (by omega)) (.inl ⟨hjC, i₀, hi₀, e₀⟩)]
+        rw [hkv, hjv, grp_eq hF hjC hne hz hk, grp_eq hF hjC hne ((Ball.zero j).mono (by omega)) (.inl ⟨hjC, i₀, hi₀, e₀⟩)]
       · simp only [hkv, hjv, hk', hjC, ite_true, ite_false]; omega
   have hs : ∀ z, Sgl D.ψ (D.S j) (D.g j) z → X ≠ z ∧ Y ≠ z := fun z hz => ⟨hz.2 x hx, hz.2 y hy⟩
   have hself : ∀ z, Ball p 16 j z → ¬ Sgl D.ψ (D.S j) (D.g j) z → d.Stop ((D.lay hF hd).R (insert (fz hd.pos j) P)) (fz hd.pos z) (fz hd.pos Y) → z = Y :=

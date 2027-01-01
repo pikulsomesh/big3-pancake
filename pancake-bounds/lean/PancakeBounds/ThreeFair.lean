@@ -15,16 +15,6 @@ section
 variable (hF : D.Fine n p)
 include hF
 
-/-- a base pair that meets a shape lies in it -/
-theorem BE.rl {e : ℤ} (h : D.BE n e) : D.RL e ↔ D.RL (e + 1) := by
-  constructor
-  · rintro ⟨m, hm, i, hi, rfl⟩
-    obtain ⟨i', hi', h1⟩ := (hF.ins m hm).one i hi h.2.2.1
-    exact ⟨m, hm, i', hi', h1⟩
-  · rintro ⟨m, hm, i, hi, h1⟩
-    obtain ⟨i', hi', h2⟩ := (hF.ins m hm).two i hi (by rw [h1]; exact h.2.2.2)
-    exact ⟨m, hm, i', hi', by omega⟩
-
 /-- the letters that are in no block -/
 theorem no_block {z : ℤ} (h : ¬ ∃ j, D.Op n p j z) : D.Fr n z ∨ ∃ e, D.DE n p e ∧ (z = e ∨ z = e + 1) := by
   have h0 : ¬ D.RL z := by rintro ⟨m, hm, i, hi, e⟩; exact h ⟨m, .inl ⟨hm, i, hi, e⟩⟩
@@ -380,8 +370,8 @@ theorem _root_.Pancake.Three.ball_card (p : Equiv.Perm ℤ) (x : ℤ) : ∀ k : 
 open Classical in
 theorem op_size (hF : D.Fine n p) (hd : Stk n K d p) (i : Fin n) :
     (Finset.univ.filter fun a => ((D.lay hF hd).coarse fun i => fz hd.pos (D.grp n p ((i : ℕ) : ℤ))).Bl a ∧
-      ((D.lay hF hd).coarse fun i => fz hd.pos (D.grp n p ((i : ℕ) : ℤ))).own a = i).card ≤ 5 ^ 19 + 4 := by
-  obtain ⟨s, h1, h2⟩ := ball_card p ((i : ℕ) : ℤ) 19
+      ((D.lay hF hd).coarse fun i => fz hd.pos (D.grp n p ((i : ℕ) : ℤ))).own a = i).card ≤ 5 ^ 40 + 4 := by
+  obtain ⟨s, h1, h2⟩ := ball_card p ((i : ℕ) : ℤ) 40
   have h3 : (Finset.Icc (((i : ℕ) : ℤ) - 1) ((i : ℕ) + 2)).card = 4 := by rw [Int.card_Icc]; omega
   refine (Finset.card_le_card_of_injOn (t := s ∪ Finset.Icc (((i : ℕ) : ℤ) - 1) ((i : ℕ) + 2)) (fun a : Fin n => ((a : ℕ) : ℤ)) ?_ ?_).trans
     ((Finset.card_union_le _ _).trans (by omega))
@@ -396,22 +386,18 @@ theorem op_size (hF : D.Fine n p) (hd : Stk n K d p) (i : Fin n) :
     suffices h : ((a : ℕ) : ℤ) ∈ s ∪ Finset.Icc (((i : ℕ) : ℤ) - 1) ((i : ℕ) + 2) from h
     rw [Finset.mem_union]
     by_cases h7 : ∃ m ∈ D.Cen, ∃ x, Ball p 16 m x ∧ D.Op n p j x
-    · obtain ⟨m, hm, x, hx, hjx⟩ := h7
-      rw [grp_eq hF hm hx hjx] at h6
+    · rw [grp, dite_eq_left h7] at h6
+      obtain ⟨hm, x, hx, hjx⟩ := h7.choose_spec
+      set m := h7.choose
       have hmr := hF.inside m hm m ((Ball.zero m).mono (by omega))
       have h8 := fz_val hd.pos (by omega : 0 ≤ m) (by omega)
       rw [h6] at h8
       refine .inl (h2 _ ?_)
       rw [h8]
       by_cases hjC : j ∈ D.Cen
-      · obtain rfl := hF.apart m hm j hjC x (hx.mono (by omega)) ((cen_ball hF hjC hjx).mono (by omega))
-        exact (cen_ball hF hjC hj).mono (by omega)
-      · have key : ∀ x, D.Op n p j x → j - 1 ≤ x ∧ x ≤ j + 2 := by
-          rintro x (⟨h2, -⟩ | ⟨-, -, h2⟩)
-          · exact absurd h2 hjC
-          · omega
-        have a1 := key x hjx; have a2 := key _ hj
-        exact hx.near (by omega) (by omega)
+      · exact ((hx.trans (cen_ball hF hjC hjx).symm).trans (cen_ball hF hjC hj)).mono (by omega)
+      · have a1 := op_near hjC hjx hj
+        exact (hx.near (by omega) (by omega)).mono (by omega)
     · rw [grp, dite_eq_right h7] at h6
       have h8 := fz_val hd.pos hjr.1 (by omega : j < n)
       rw [h6] at h8
@@ -444,7 +430,7 @@ theorem IsB.uniq {m m' : ℤ} (hm : m ∈ D.Cen) (hm' : m' ∈ D.Cen) {B B' : Li
   have hI := hF.ins m hm
   have hik := hI.ok.1 B hB i hi
   have hik' := (hF.ins m' hm').ok.1 B' hB' i' hi'
-  obtain rfl := hF.apart m hm m' hm' e (((e1 ▸ hI.ball i hik : Ball p 12 m e)).mono (by omega)) ((e2 ▸ (hF.ins m' hm').ball i' hik' : Ball p 12 m' e).mono (by omega))
+  obtain rfl := hF.disj m hm m' hm' i hik i' hik' (e1.trans e2.symm)
   obtain rfl := hI.inj i hik i' hik' (e1.trans e2.symm)
   exact ⟨rfl, hI.inn.2.2.1 B hB B' hB' i hi hi'⟩
 end
@@ -581,5 +567,26 @@ theorem count (hF : D.Fine n p) (hd : Stk n K d p) (C₂ : Finset ℤ)
   rw [Set.ncard_union_eq hdis (Set.toFinite _) ((Finset.finite_toSet _).image _), hinj.ncard_image, hOinj.ncard_image,
     Set.ncard_coe_finset] at h5
   omega
+
+/-- **The plan for a layout with groups.** `n` plus the number of base pairs, minus one for each block with two base pairs. -/
+theorem plan (h2 : Shape.pair.Good) (h4 : Shape.cpair.Good) : ∃ C : ℚ, 0 ≤ C ∧ ∀ ε : ℚ, 0 < ε → ∃ n₀ : ℕ, ∀ (n K : ℕ) (d : Line (Fin n) n K)
+    (p : Equiv.Perm ℤ) (D : Dat) (C₂ : Finset ℤ), n₀ ≤ n → Stk n K d p → D.Fine n p →
+    (∀ m ∈ C₂, m ∈ D.Cen ∧ ∃ B ∈ (D.S m).blk, ∃ e e', e ≠ e' ∧ D.IsB m B e ∧ D.IsB m B e') →
+    ∃ m : ℕ, Reach m (List.ofFn d.pos.symm) (List.finRange n) ∧
+      (m : ℚ) ≤ n + {e : ℤ | 0 ≤ e ∧ e < n ∧ rr D.ψ e = 1}.ncard - C₂.card + C * ({x : ℤ | 0 ≤ x ∧ x < n ∧ ¬ D.Rg x}.ncard + 1) + ε * n := by
+  obtain ⟨C, hC, h⟩ := Lay.plan_theorem (5 ^ 40 + 4)
+  refine ⟨10 * C, by positivity, fun ε hε => ?_⟩
+  obtain ⟨n₀, hn₀⟩ := h ε hε
+  refine ⟨n₀, fun n K d p D C₂ hn hd hF h₂ => ?_⟩
+  obtain ⟨m, h5, h6⟩ := hn₀ n n K _ d _ hn le_rfl (fair hF hd fun i => fz hd.pos (D.grp n p ((i : ℕ) : ℤ))) (poss hF hd h2 h4) (op_size hF hd)
+  refine ⟨m, h5, h6.trans ?_⟩
+  have h7 : ((n + C₂.card : ℕ) : ℚ) ≤ ((D.lay hF hd).gl.ncard + {a | ¬ (D.lay hF hd).Bl a}.ncard + {e : ℤ | 0 ≤ e ∧ e < n ∧ rr D.ψ e = 1}.ncard : ℕ) := by
+    exact_mod_cast count hF hd C₂ h₂
+  push_cast at h7 ⊢
+  have e1 : ((D.lay hF hd).coarse fun i => fz hd.pos (D.grp n p ((i : ℕ) : ℤ))).gl.ncard = (D.lay hF hd).gl.ncard := rfl
+  have e2 : {a | ¬ ((D.lay hF hd).coarse fun i => fz hd.pos (D.grp n p ((i : ℕ) : ℤ))).Bl a}.ncard = {a | ¬ (D.lay hF hd).Bl a}.ncard := rfl
+  rw [e1, e2]
+  have h8 : (0 : ℚ) ≤ C * {x : ℤ | 0 ≤ x ∧ x < n ∧ ¬ D.Rg x}.ncard := by positivity
+  linarith
 end Dat
 end Pancake.Three
