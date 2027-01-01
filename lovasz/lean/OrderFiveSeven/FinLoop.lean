@@ -1,5 +1,5 @@
 import OrderFiveSeven.LoopPts
-import OrderFiveSeven.FinForest
+import OrderFiveSeven.SixForest
 
 /-! |ac| = |bc| = 7: a Hamilton cycle in a finite group that is given by relations, from a table for the cosets of `⟨b, c⟩`, a closed
 walk `a x₀ a x₁ ⋯ = 1` and a forest around its points. (`FinForest.lean` is the same for the walk with six points; the checks are faster
@@ -153,8 +153,7 @@ theorem loop_table [Fintype G] (hA : A.Ok (base 7 7 ++ R) [[1], [2]]) (F : finL 
     (I : TheoremD.Invs a b c) (hB : ∀ w ∈ base 7 7, ev a b c w = 1)
     (hR : ∀ w ∈ R, ev a b c w = 1) (hgen : Subgroup.closure {a, b, c} = ⊤) (hw : ev a b c (wL xs) = 1) {D : Subgroup G}
     (hD : D = Subgroup.closure {b, c}) (hreps : ∀ w ∈ reps, ev a b c (undig w) ∉ D) :
-    ShortWalk a b c D xs.length (lx b c xs) ∧ 4 ≤ xs.length ∧ ∃ T : Finset G, JoinsAll a b (walkPoints a D xs.length (lx b c xs) : Set (G ⧸ D)) T ∧
-      2 * T.card + (walkPoints a D xs.length (lx b c xs)).card = Nat.card (G ⧸ D) := by
+    LoopForest a b c D xs := by
   classical
   simp only [finL, Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, Nat.blt_eq, Nat.beq_eq, force_eq] at F
   obtain ⟨⟨f1, f2, f3, f4⟩, ⟨f5, f6⟩, f7⟩ := F
@@ -299,18 +298,81 @@ theorem loop_table [Fintype G] (hA : A.Ok (base 7 7 ++ R) [[1], [2]]) (F : finL 
 
 end
 
-/-- **A Hamilton cycle from the table.** -/
-theorem fin_hamilton {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {R : List (List ℕ)} {xs S reps : List ℕ}
-    (hA : A.Ok (base 7 7 ++ R) [[1], [2]]) (F : finL A xs S reps = true) (I : TheoremD.Invs a b c) (h3 : (a * b) ^ 3 = 1)
-    (hB : ∀ w ∈ base 7 7, ev a b c w = 1) (hR : ∀ w ∈ R, ev a b c w = 1) (hgen : Subgroup.closure {a, b, c} = ⊤)
-    (hw : ev a b c (wL xs) = 1) (hreps : ∀ w ∈ reps, ev a b c (undig w) ∉ Subgroup.closure {b, c}) : HC a b c := by
-  have two : ∀ {x : G}, x * x = 1 → x ≠ 1 → orderOf x = 2 := fun h h' => orderOf_eq_prime (by rwa [pow_two]) h'
-  have hm : (Subgroup.closure {b, c}).map (MonoidHom.id G) = Subgroup.closure {b, c} := Subgroup.map_id _
-  obtain ⟨W, h4, T, hT, hT'⟩ := loop_table hA F I hB hR hgen hw hm (by rwa [hm])
-  refine NormalLift.hamilton_of_loop_forest (two I.a2 I.a1) (two I.b2 I.b1) (two I.c2 I.c1) I.ab I.ac I.bc h3 (MonoidHom.id G)
-    Function.surjective_id (fun n hn _ => hn) xs.length (lx b c xs) (fun i => lx_mem xs i) W ?_ h4 hT hT'
-  have h := W.closed
-  rw [h]; ext x; simp
+/-- the words that are 1 if a word of `reps` is in `⟨b, c⟩` -/
+def repW (reps : List ℕ) : List (List ℕ) := reps.flatMap fun w => (List.range 14).map fun y => undig w ++ (dw y).reverse
+lemma rel_snoc {G : Type u} [Group G] {a b c : G} {R : List (List ℕ)} {w : List ℕ} (h : ∀ v ∈ R, ev a b c v = 1) (e : ev a b c w = 1) :
+    ∀ v ∈ R ++ [w], ev a b c v = 1 := fun v hv => by
+  rcases List.mem_append.1 hv with hv | hv
+  exacts [h v hv, by rw [List.mem_singleton.1 hv]; exact e]
+/-- the walk fixes the points `⟨b, c⟩` and `a⟨b, c⟩` -/
+noncomputable def closeB (A : Data) (xs : List ℕ) : Bool :=
+  Nat.beq (A.follow (wL xs) 0) 0 && Nat.beq (A.follow (wL xs) (A.follow [0] 0)) (A.follow [0] 0)
+
+/-- **A finite group with exceptions.** There is a forest around the loop, or one of the words of `X` is 1. -/
+theorem fin_loop {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} (O : OkS a b c 7 7) (X3 : Odd3 χ a b c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) {D : Subgroup G} (hD : D = Subgroup.closure {b, c}) {R X : List (List ℕ)} {xs S reps : List ℕ}
+    (hA : A.Ok (base 7 7 ++ R) [[1], [2]]) (F : finL A xs S reps = true) (hw : closeB A xs = true)
+    (hC : ∃ cs, runL 7 7 R (((repW reps).filter (okP X)).map fun w => [w]) cs = true) (hR : ∀ w ∈ R, ev a b c w = 1) :
+    LoopForest a b c D xs ∨ ∃ x ∈ X, ev a b c x = 1 := by
+  subst hD
+  have I := O.I
+  have hB := base_ok I O.h3 O.hl O.hm
+  by_cases hX : ∀ w ∈ X, ev a b c w ≠ 1
+  swap
+  · push Not at hX; exact Or.inr hX
+  left
+  have hlt : ∀ g ∈ wL xs, g < 3 := by
+    have F' := F
+    simp only [finL, Bool.and_eq_true, List.all_eq_true, Bool.or_eq_true, Nat.beq_eq] at F'
+    intro g hg
+    simp only [wL, List.mem_flatMap, List.mem_cons, List.not_mem_nil, or_false] at hg
+    obtain ⟨x, hx, rfl | rfl⟩ := hg
+    · norm_num
+    · rcases F'.1.1 _ hx with h | h <;> omega
+  have f3 : 0 < A.N := by
+    simp only [finL, Bool.and_eq_true, Nat.blt_eq] at F; exact F.1.2.2.1
+  have hw1 : ev a b c (wL xs) = 1 := by
+    have fixD : ∀ d ∈ Subgroup.closure {b, c}, ac (((1 : G) : G ⧸ Subgroup.closure {b, c})) d = ((1 : G) : G ⧸ Subgroup.closure {b, c}) := fun d hd => by
+      rw [ac, Pts.smul_mk, mul_one]; exact QuotientGroup.eq.2 (by simpa using hd)
+    obtain ⟨V, h0, H⟩ := hA.spec I.a2 I.b2 I.c2 (fun w hw => (List.mem_append.1 hw).elim (hB w) (hR w)) (((1 : G) : G ⧸ Subgroup.closure {b, c})) (by
+      intro w hw
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
+      rcases hw with rfl | rfl
+      · exact fixD _ (by simpa [ev_cons] using Subgroup.subset_closure (show b ∈ ({b, c} : Set G) by simp))
+      · exact fixD _ (by simpa [ev_cons] using Subgroup.subset_closure (show c ∈ ({b, c} : Set G) by simp)))
+    simp only [closeB, Bool.and_eq_true, Nat.beq_eq] at hw
+    have l0 : ∀ g ∈ [0], g < 3 := by simp
+    have e1 := H.follow hA hlt f3
+    have e2 := H.follow hA hlt (hA.follow_lt l0 f3)
+    have e3 := H.follow hA l0 f3
+    rw [hw.1, h0, ac, Pts.smul_mk, mul_one] at e1
+    rw [hw.2, e3, h0, ac, ac, Pts.smul_mk, Pts.smul_mk, mul_one] at e2
+    have e1 := QuotientGroup.eq.1 e1
+    have e2 := QuotientGroup.eq.1 e2
+    rw [inv_one, one_mul] at e1
+    have e1 := inv_mem_iff.1 e1
+    have ia := inv_eq_of_mul_eq_one_left I.a2
+    rw [show ev a b c [0] = a by simp [ev_cons], ia, ia] at e2
+    have e2 := inv_mem_iff.2 e2
+    rw [mul_inv_rev, mul_inv_rev, inv_inv, ia] at e2
+    exact O.free _ e1 e2
+  refine loop_table hA F I hB hR hgen hw1 rfl fun w hw h => ?_
+  obtain ⟨y, hy, e⟩ := exists_dw I (by rw [O.hm]; norm_num) h
+  rw [O.hm] at hy
+  refine not_words O X3 hR hX hC (w := undig w ++ (dw y).reverse) ?_ (fun g hg => ?_) ?_
+  · exact List.mem_flatMap.2 ⟨w, hw, List.mem_map.2 ⟨y, List.mem_range.2 hy, rfl⟩⟩
+  · rcases List.mem_append.1 hg with hg | hg
+    exacts [undig_lt w g hg, dw_lt3 y hy g (List.mem_reverse.1 hg)]
+  · rw [ev_append, OrderFive.ev_rev I, e, mul_inv_cancel]
+
+/-- the same for a Hamilton cycle -/
+theorem fin_side {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {χ : G →* ℤˣ} (O : OkS a b c 7 7) (X3 : Odd3 χ a b c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) {R X : List (List ℕ)} {xs S reps : List ℕ}
+    (hA : A.Ok (base 7 7 ++ R) [[1], [2]]) (F : finL A xs S reps = true) (hw : closeB A xs = true)
+    (hC : ∃ cs, runL 7 7 R (((repW reps).filter (okP X)).map fun w => [w]) cs = true) (hR : ∀ w ∈ R, ev a b c w = 1) :
+    HC a b c ∨ ∃ x ∈ X, ev a b c x = 1 :=
+  (fin_loop O X3 hgen rfl hA F hw hC hR).imp_left fun h => h.hamilton O.I O.h3
+
 end OrderFiveSeven
 
-#print axioms OrderFiveSeven.fin_hamilton
+#print axioms OrderFiveSeven.fin_side

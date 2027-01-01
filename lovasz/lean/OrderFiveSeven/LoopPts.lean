@@ -29,7 +29,8 @@ def pairsU : List (List ℕ) → List (List ℕ)
 def okP (X : List (List ℕ)) (w : List ℕ) : Bool := evenL w && !X.contains w
 /-- the edges of the loop, from `i` to `j > i` -/
 def isE (xs : List ℕ) (i j y : ℕ) : Bool :=
-  (Nat.beq j (i + 1) && Nat.beq y 0) || ((Nat.beq j (i + 2) && (Nat.beq y 1 && !isC xs i)) || (Nat.beq i 0 && (Nat.beq (j + 1) xs.length && Nat.beq y 13)))
+  (Nat.beq j (i + 1) && Nat.beq y 0) || ((Nat.beq j (i + 2) && (Nat.beq y 1 && !isC xs i)) || (Nat.beq i 0 &&
+    ((Nat.beq (j + 1) xs.length && Nat.beq y 13) || (Nat.beq (j + 2) xs.length && (Nat.beq y 12 && !isC xs j)))))
 def edgeU (xs : List ℕ) (i : ℕ) : List (List ℕ) :=
   ((List.range xs.length).filter fun j => Nat.blt i j).flatMap fun j => ((List.range 14).filter fun y => !isE xs i j y).flatMap fun y =>
     (List.range 14).map fun z => lpt xs i ++ (dw y ++ 0 :: ((dw z).reverse ++ (lpt xs j).reverse))
@@ -48,7 +49,7 @@ the edges from the first `p` points are enough. -/
 structure LoopC (R X : List (List ℕ)) (xs : List ℕ) (p : ℕ) : Prop where
   mem : wL xs ∈ R
   shape : shapeB xs = true
-  pos : Nat.blt 0 p = true
+  pos : Nat.blt 1 p = true
   per : perB xs p = true
   pair : ∃ cs, runL 7 7 R (((pairsU (lptA xs)).filter (okP X)).map fun w => [w]) cs = true
   edge : ∀ i < p, ∃ cs, runL 7 7 R (((edgeU xs i).filter (okP X)).map fun w => [w]) cs = true
@@ -181,14 +182,15 @@ lemma walk_shift {xs : List ℕ} {p : ℕ} (h : perB xs p = true) : ∀ i, i + p
     have h2 : lx b c xs (i + p) = lx b c xs i := by rw [lx, lx, beq_iff_eq.1 h1]
     rw [show i + 1 + p = i + p + 1 by omega, HardCase.walk, walk_shift h i (by omega), h2, HardCase.walk, mul_assoc, mul_assoc, mul_assoc]
 
-lemma isE_shift {xs : List ℕ} {p : ℕ} (h : perB xs p = true) {i j y : ℕ} (hj : j + p < xs.length) (hp : 0 < p) (hij : i < j)
+lemma isE_shift {xs : List ℕ} {p : ℕ} (h : perB xs p = true) {i j y : ℕ} (hj : j + p < xs.length) (hp : 1 < p) (hij : i < j)
     (hE : isE xs i j y = true) : isE xs (i + p) (j + p) y = true := by
   have h1 := beq_iff_eq.1 (List.all_eq_true.1 h i (List.mem_range.2 (by omega)))
   simp only [isE, Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq] at hE ⊢
   rw [h1]
-  rcases hE with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨-, h1, -⟩
+  rcases hE with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨-, ⟨h1, -⟩ | ⟨h1, -⟩⟩
   · exact Or.inl ⟨by omega, h2⟩
   · exact Or.inr (Or.inl ⟨by omega, h2⟩)
+  · omega
   · omega
 
 theorem loop_facts (O : OkS a b c 7 7) (X3 : Odd3 χ a b c) {R X : List (List ℕ)} {xs : List ℕ} {p : ℕ} (C : LoopC R X xs p)
@@ -219,7 +221,7 @@ theorem loop_facts (O : OkS a b c 7 7) (X3 : Odd3 χ a b c) {R X : List (List �
   · rw [hO e he, hO f hf]
     have : Std.Symm fun i j : ℕ => ((ev a b c (lpt xs i ++ [1, 0]) : G) : G ⧸ 𝔻) ≠ (ev a b c (lpt xs j ++ [1, 0]) : G) := ⟨fun _ _ h => h.symm⟩
     exact p2.forall he hf hne
-  · have hp0 : 0 < p := by simpa [Nat.blt_eq] using C.pos
+  · have hp0 : 1 < p := by simpa [Nat.blt_eq] using C.pos
     induction i using Nat.strong_induction_on generalizing j with | _ i ih => ?_
     rcases Nat.lt_or_ge i p with hip | hip
     swap
@@ -302,7 +304,7 @@ lemma two_P (H : Pts a b c 𝔻) {g : G} (hg : g ∈ twoZ (tri a b 𝔻) (ptsZ b
     have e' : P i * ev a b c (dw y) = h := by rw [e, mul_inv_cancel_left]
     have hE := F.edge i j y hj hij hy (by rw [e']; exact h2.symm)
     simp only [isE, Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq] at hE
-    rcases hE with ⟨-, rfl⟩ | ⟨-, rfl, -⟩ | ⟨rfl, h3, rfl⟩
+    rcases hE with ⟨-, rfl⟩ | ⟨-, rfl, -⟩ | ⟨rfl, ⟨h3, rfl⟩ | ⟨h3, rfl, hb⟩⟩
     · exact ⟨i, by omega, by rw [← e']; simp [ev_dw]⟩
     · refine ⟨i, by omega, ?_⟩
       rw [← e', inv_mul_cancel_left]; simpa [ev_dw] using mb
@@ -321,6 +323,28 @@ lemma two_P (H : Pts a b c 𝔻) {g : G} (hg : g ∈ twoZ (tri a b 𝔻) (ptsZ b
         rw [← e', F.zero, one_mul, h4]
         exact ((eq_inv_of_mul_eq_one_left h5).trans (inv_eq_of_mul_eq_one_left I.c2)).symm
       rw [h6, inv_mul_cancel_left]; exact ma
+    · -- the last letter `b`
+      have bb := inv_eq_of_mul_eq_one_left I.b2
+      have cc := inv_eq_of_mul_eq_one_left I.c2
+      have aa := inv_eq_of_mul_eq_one_left I.a2
+      have h4 : ev a b c (dw 12) = c * b := by
+        have h3 : (b * c) ^ 7 = 1 := by rw [← O.hm]; exact pow_orderOf_eq_one _
+        have h4 : ev a b c (dw 12) = (b * c) ^ 6 := by rw [ev_dw]; simp
+        rw [h4, eq_inv_of_mul_eq_one_left (show (b * c) ^ 6 * (b * c) = 1 by rw [← pow_succ, h3]), mul_inv_rev, bb, cc]
+      have h5 : P j * a * b * a * c = 1 := by
+        have h7 := F.succ j
+        have h8 := F.succ (j + 1)
+        rw [show j + 1 + 1 = xs.length by omega, F.closed, lx, show j + 1 = xs.length - 1 by omega, S.last, if_pos rfl,
+          show xs.length - 1 = j + 1 by omega, h7, lx] at h8
+        simp only [Bool.not_eq_true'] at hb
+        rw [hb] at h8
+        simpa using h8.symm
+      refine ⟨j, hj, ?_⟩
+      have h6 : (P j)⁻¹ = a * b * a * c := by
+        refine inv_eq_of_mul_eq_one_right ?_
+        rw [← h5]; simp only [mul_assoc]
+      rw [← e', F.zero, one_mul, h4, h6, show a * b * a * c * (c * b) = a * b * a * (c * c) * b by simp only [mul_assoc], I.c2, mul_one]
+      exact mul_mem (mul_mem (mul_mem ma mb) ma) mb
   refine two_gen I H (Q := fun h => ∃ e < xs.length, (P e)⁻¹ * h ∈ 𝕋) (fun h h1 h2 => ?_) qa qb hg
   have hne := H.ne1 h
   obtain ⟨i, hi, e1⟩ := mem_ptsZ.1 h1
@@ -464,12 +488,18 @@ theorem loopZ (H : Pts a b c 𝔻) : LoopZ a b 𝔻 (ptsZ b c xs P) := by
     omega
 end
 
-/-- **Short loops.** -/
-theorem loop_hamilton {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {χ : G →* ℤˣ} (O : OkS a b c 7 7) (L : Loop a b c χ)
+/-- The walk `a x₀ a x₁ ⋯` is closed, its points are different, and a forest of triples joins them with all other points. -/
+def LoopForest {G : Type u} [Group G] [Fintype G] (a b c : G) (D : Subgroup G) (xs : List ℕ) : Prop :=
+  ShortWalk a b c D xs.length (lx b c xs) ∧ 4 ≤ xs.length ∧ ∃ T : Finset G, JoinsAll a b (walkPoints a D xs.length (lx b c xs) : Set (G ⧸ D)) T ∧
+    2 * T.card + (walkPoints a D xs.length (lx b c xs)).card = Nat.card (G ⧸ D)
+
+/-- **The forest around a short loop.** -/
+theorem loop_forest {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} (O : OkS a b c 7 7) (X3 : Odd3 χ a b c)
+    (hgen : Subgroup.closure {a, b, c} = ⊤) {D : Subgroup G} (hD : D = Subgroup.closure {b, c}) (hv : Even (Nat.card (G ⧸ D)))
     (hno : NoExtra a b c extra77 extraP77) {R X : List (List ℕ)} {xs : List ℕ} {p : ℕ} (C : LoopC R X xs p) (hR : ∀ v ∈ R, ev a b c v = 1)
-    (hX : ∀ w ∈ X, ev a b c w ≠ 1) : HC a b c := by
+    (hX : ∀ w ∈ X, ev a b c w ≠ 1) : LoopForest a b c D xs := by
+  subst hD
   have I := O.I
-  have X3 : Odd3 χ a b c := ⟨L.xa, L.xb, L.xc⟩
   have S := shape_spec C.shape
   have F := loop_facts O X3 C hR hX
   have hm := O.hm
@@ -478,7 +508,7 @@ theorem loop_hamilton {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c 
   obtain ⟨π, hπ⟩ := exists_map (l := 7) (m := 7) (by norm_num) (by norm_num) cs I.a2 I.b2 I.c2 h3
     (by rw [← hm]; exact pow_orderOf_eq_one _) (by rw [← O.hl]; exact pow_orderOf_eq_one _)
   have S' : Qu cs a b c π := ⟨hπ 0, hπ 1, hπ 2⟩
-  have H : Pts a b c (Subgroup.closure {b, c}) := ⟨⟨I.a2, I.b2, braid_of_pow I h3, Subgroup.subset_closure (by simp)⟩, I.c2, rfl, L.gen, a_not O⟩
+  have H : Pts a b c (Subgroup.closure {b, c}) := ⟨⟨I.a2, I.b2, braid_of_pow I h3, Subgroup.subset_closure (by simp)⟩, I.c2, rfl, hgen, a_not O⟩
   have hN : Nat.card (Subgroup.closure {b, c} : Subgroup G) = 14 := (card_dihedral I).trans (by rw [hm])
   have hd : (nbrs a (Subgroup.closure {b, c})).ncard = 14 := by
     have h1 : nbrs a (Subgroup.closure {b, c}) = (fun d : G => ((d * a : G) : G ⧸ (Subgroup.closure {b, c} : Subgroup G))) '' ((Subgroup.closure {b, c} : Subgroup G) : Set G) := by
@@ -504,20 +534,30 @@ theorem loop_hamilton {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c 
     have h2 := H.tri_card g
     have h3 := (card_le_card (t := (tri a b (Subgroup.closure {b, c}) g).filter fun p => p ∈ ptsZ b c xs P) fun p hp => mem_filter.2 ⟨hp, h p hp⟩).trans h1.le
     omega
-  obtain ⟨T, hT, hT'⟩ := forest_of_cuts H (by rw [hd]; norm_num) L.even (Z := ptsZ b c xs P) (by rw [hc, Nat.even_iff]; exact S.even)
+  obtain ⟨T, hT, hT'⟩ := forest_of_cuts H (by rw [hd]; norm_num) hv (Z := ptsZ b c xs P) (by rw [hc, Nat.even_iff]; exact S.even)
     (by rw [hc]; exact S.three.le) (by
       rw [hd, hN]
       have := (card_le_card hsub).trans (out_card O S F H)
       omega) fun B hB1 hB2 hB3 => loop_cut O S' (tab77_ok O hno) (Or.inl ⟨rfl, rfl, rfl⟩) X3 H hZ B hB1 hB2 hB3
+  exact ⟨W, S.three, T, by rw [e]; exact hT, by rw [e]; exact hT'⟩
+
+/-- a forest around a loop gives a Hamilton cycle -/
+theorem LoopForest.hamilton {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} (I : TheoremD.Invs a b c) (h3 : (a * b) ^ 3 = 1)
+    {xs : List ℕ} (h : LoopForest a b c (Subgroup.closure {b, c}) xs) : HC a b c := by
   have two : ∀ {x : G}, x * x = 1 → x ≠ 1 → orderOf x = 2 := fun h h' => orderOf_eq_prime (by rwa [pow_two]) h'
-  have hD : (Subgroup.closure {b, c} : Subgroup G).map (MonoidHom.id G) = Subgroup.closure {b, c} := Subgroup.map_id _
-  have hk : (MonoidHom.id G).ker = ⊥ := (MonoidHom.ker_eq_bot_iff _).2 Function.injective_id
-  refine NormalLift.hamilton_of_loop_forest (two I.a2 I.a1) (two I.b2 I.b1) (two I.c2 I.c1) I.ab I.ac I.bc h3 (MonoidHom.id G) Function.surjective_id
-    (fun n hn _ => by rw [hk] at hn; exact Subgroup.mem_bot.1 hn) xs.length (lx b c xs) (lx_mem xs) ?_ ?_ S.three ?_ (S := T) ?_
-  · rw [hD]; exact W
-  · rw [hk, W.closed, Subgroup.zpowers_one_eq_bot]
-  · rw [hD]; change JoinsAll a b ((walkPoints a (Subgroup.closure {b, c}) xs.length (lx b c xs) : Finset (G ⧸ (Subgroup.closure {b, c} : Subgroup G))) : Set (G ⧸ (Subgroup.closure {b, c} : Subgroup G))) T; rw [e]; exact hT
-  · rw [hD]; change 2 * T.card + (walkPoints a _ _ (lx b c xs)).card = _; rw [e]; exact hT'
+  have hm : (Subgroup.closure {b, c} : Subgroup G).map (MonoidHom.id G) = Subgroup.closure {b, c} := Subgroup.map_id _
+  rw [← hm] at h
+  obtain ⟨W, h4, T, hT, hT'⟩ := h
+  refine NormalLift.hamilton_of_loop_forest (two I.a2 I.a1) (two I.b2 I.b1) (two I.c2 I.c1) I.ab I.ac I.bc h3 (MonoidHom.id G)
+    Function.surjective_id (fun n hn _ => hn) xs.length (lx b c xs) (fun i => lx_mem xs i) W ?_ h4 hT hT'
+  have h := W.closed
+  rw [h]; ext x; simp
+
+/-- **Short loops.** -/
+theorem loop_hamilton {G : Type u} [Group G] [Fintype G] [DecidableEq G] {a b c : G} {χ : G →* ℤˣ} (O : OkS a b c 7 7) (L : Loop a b c χ)
+    (hno : NoExtra a b c extra77 extraP77) {R X : List (List ℕ)} {xs : List ℕ} {p : ℕ} (C : LoopC R X xs p) (hR : ∀ v ∈ R, ev a b c v = 1)
+    (hX : ∀ w ∈ X, ev a b c w ≠ 1) : HC a b c :=
+  (loop_forest O ⟨L.xa, L.xb, L.xc⟩ L.gen rfl L.even hno C hR hX).hamilton O.I O.h3
 
 end OrderFiveSeven
 
