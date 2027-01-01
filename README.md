@@ -144,6 +144,8 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/STRAIGHT_FOUR.md`](lovasz/STRAIGHT_FOUR.md) adds |abac| = 2 and 4 to the straight walk. So if (ab)³ = 1 and none of the three dihedral groups overlaps, there is a Hamilton cycle, unless |ac|, |bc| and |abac| are all odd, |ac| and |bc| are less than 2|abac|, and |abac| ≤ 25. It also lists what is left when |bc| is even: each of the three dihedral groups must be exceptional at the same time. In Lean, nothing assumed. No human has reviewed it.
 
+[`lovasz/short_abac/SHORT_ABAC.md`](lovasz/short_abac/SHORT_ABAC.md) lowers the bound 27 for odd |abac| to 5. So if (ab)³ = 1 and none of the three dihedral groups overlaps, there is always a Hamilton cycle. This is a written proof with a computer check of finitely many inequalities for |abac| = 5, 7 and 9. It is not in Lean yet, and no human has reviewed it.
+
 [`lovasz/FACE_OVERLAP.md`](lovasz/FACE_OVERLAP.md) has partial results when ⟨b, c⟩ and a⟨b, c⟩a overlap, or when the face visits points several times, and lists which groups are left. Everything it marks as proved is proved in Lean with nothing assumed ([`lovasz/lean/FaceOverlap`](lovasz/lean/FaceOverlap/README.md)).
 
 [`lovasz/VERTEX_LINK.md`](lovasz/VERTEX_LINK.md) treats the class left open there in which a face is the set of all neighbours of a point: a Hamilton cycle if two points never have too many common neighbours. The same holds for every group that has a normal subgroup inside ⟨bc⟩ with such a quotient. Its Theorems A, B, C and D are proved in Lean with nothing assumed ([`lovasz/lean/VertexLink`](lovasz/lean/VertexLink/README.md)).
