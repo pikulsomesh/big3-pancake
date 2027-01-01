@@ -182,17 +182,22 @@ theorem row_sEnd (d : Line α n K) (r : LRow α) : row (sEnd d r) (List.finRange
 /-- **Rows that work in every state.** `N` are the pancakes whose lower link is there and is not cut before this row is
 done, `p` the earlier rows of the operation. In `long` the colour `φ` is the same at both ends of every contact of an
 earlier row, and `c a` is the colour of the first pancake below the link of `a` whose lower link is missing (if it is
-missing from the start, there is no condition). -/
+missing from the start, there is no condition). At most one pancake `a` of the row is *free*: there the next pancake of
+the operation is behind a link that is missing from the start, and the upper end below the link of `a` is not joined to
+any other end of the row. -/
 inductive RowOk (d : Line α n K) (N : Set α) (p : List (LRow α)) : LRow α → Prop
   | one (v : α × Bool) : RowOk d N p [v]
   | pair (y z : α) (h : (d.pos y : ℕ) < d.pos z) : RowOk d N p [(z, true), (y, false)]
   | ex (x₁ w₁ x₂ w₂ : α) (h : (d.pos x₁ : ℕ) < d.pos x₂) (h1 : d.nx x₁ = w₂) (h2 : d.nx x₂ = w₁) :
       RowOk d N p [(w₁, true), (x₁, false), (x₂, true), (w₂, false)]
-  | long (r : LRow α) {β : Type} (φ c : α → β) (L : List (Cut (Fin r.length)))
+  | long (r : LRow α) {β : Type} (φ c : α → β) (fr : Set α) (L : List (Cut (Fin r.length)))
       (con : ∀ r' ∈ p, ∀ e f, s(e, f) ∈ contacts (d.row r') → φ e.1 = φ f.1)
-      (stop : ∀ a ∈ r.map Prod.fst, ∀ e, d.Stop Nᶜ (d.nx a) e → e ∈ d.kept → e ∈ lets (p ++ [r]) ∧ φ e = c a)
+      (stop : ∀ a ∈ r.map Prod.fst, a ∉ fr → ∀ e, d.Stop Nᶜ (d.nx a) e → e ∈ d.kept → e ∈ lets (p ++ [r]) ∧ φ e = c a)
+      (one : ∀ a ∈ r.map Prod.fst, ∀ b ∈ r.map Prod.fst, a ∈ fr → b ∈ fr → a = b)
+      (free : ∀ a ∈ r.map Prod.fst, a ∈ fr → ∀ e, d.Stop {b | b ∉ d.kept ∨ b ∈ lets (p ++ [r])} (d.nx a) e → e ∉ d.kept)
       (run : Run (List.finRange r.length) L)
-      (face : ∀ x y : Fin r.length × Bool, x.1 ≠ y.1 → sCol φ c r x = sCol φ c r y → Facing L x y) :
+      (face : ∀ x y : Fin r.length × Bool, x.1 ≠ y.1 → (x.2 ≠ (r[x.1]).2 → (r[x.1]).1 ∉ fr) →
+        (y.2 ≠ (r[y.1]).2 → (r[y.1]).1 ∉ fr) → sCol φ c r x = sCol φ c r y → Facing L x y) :
       RowOk d N p r
 
 /-- the operations of the first half -/
@@ -321,7 +326,7 @@ theorem colour {J : List ι} {i : ι} (hi : i ∉ J) {p : List (LRow α)} {r : L
       · rw [ite_eq_left hv] at h1
         exact ⟨hv, Option.some.inj (Sum.inl.inj h1)⟩
       · rw [ite_eq_right hv] at h1
-        split_ifs at h1 <;> simp at h1
+        split_ifs at h1; simp at h1
     · rw [ite_eq_right fun h => hu (hk u h), ite_eq_right hu] at h1
       split_ifs at h1
       exact Sum.inr.inj h1
@@ -367,7 +372,7 @@ theorem row_works [DecidableEq α] {J : List ι} {i : ι} (hi : i ∉ J) {p : Li
   have hab : ∀ y ∈ r.map Prod.fst, ∀ b, (d.pos y : ℕ) < d.pos b →
       ¬ SamePiece (afterRows d.G ((J.map o.R).flatten ++ p.map d.row) \ cuts (d.row r)) y b :=
     fun y hy b hb => above hi e hy hb
-  rcases o.ok i p r q e with v | ⟨y, z, hyz⟩ | ⟨x₁, w₁, x₂, w₂, h12, h1, h2⟩ | ⟨_, φ, c, L, con, stop, run, face⟩
+  rcases o.ok i p r q e with v | ⟨y, z, hyz⟩ | ⟨x₁, w₁, x₂, w₂, h12, h1, h2⟩ | ⟨_, φ, c, fr, L, con, stop, one, free, run, face⟩
   · refine works_of_arrangement hT hG hc hn [((0 : Fin 1), true)] (.cons [] [] .nil) fun x x' hne _ => ?_
     exact absurd (Subsingleton.elim (α := Fin 1) x.1 x'.1) hne
   · have p1 := d.pos_nx (isk y (by simp))
@@ -399,11 +404,12 @@ theorem row_works [DecidableEq α] {J : List ι} {i : ι} (hi : i ∉ J) {p : Li
     · exact hab x₂ (by simp) (d.nx w₁) (by omega)
   · have hm : ∀ x : Fin r.length × Bool, (r[x.1]).1 ∈ r.map Prod.fst :=
       fun x => List.mem_map_of_mem (List.getElem_mem _)
-    have hs : ∀ x : Fin r.length × Bool, ∃ u, d.Stop (o.done J (p ++ [r])) (sEnd d r x).1 u ∧
+    have hs : ∀ x : Fin r.length × Bool, (x.2 ≠ (r[x.1]).2 → (r[x.1]).1 ∉ fr) →
+        ∃ u, d.Stop (o.done J (p ++ [r])) (sEnd d r x).1 u ∧
         (u ∈ lets (p ++ [r]) ∧ φ u = sCol φ c r x ∨ u ∉ d.kept ∧ (sEnd d r x).1 = d.nx (r[x.1]).1) := by
-      intro x
+      intro x hx
       unfold sEnd sCol
-      split_ifs
+      split_ifs with h0
       · exact ⟨_, .self (inR _ (own _ (hm x))), .inl ⟨own _ (hm x), rfl⟩⟩
       · obtain ⟨f, h1⟩ := Line.exists_stop (d := d)
           (R := {a | a ∈ d.kept ∧ ((∀ j, a ∉ lets (o.rows j)) ∨ a ∈ lets q)}ᶜ) (fun a ha h => ha h.1) _
@@ -414,7 +420,7 @@ theorem row_works [DecidableEq α] {J : List ι} {i : ι} (hi : i ∉ J) {p : Li
         by_cases hk : u ∈ d.kept
         · have hfR : f ∈ o.done J (p ++ [r]) := by
             by_cases hf : f ∈ d.kept
-            · exact inR _ (stop _ (hm x) f h1 hf).1
+            · exact inR _ (stop _ (hm x) (hx h0) f h1 hf).1
             · exact .inl hf
           have huf : u = f := by
             apply d.pos_inj
@@ -433,14 +439,72 @@ theorem row_works [DecidableEq α] {J : List ι} {i : ι} (hi : i ∉ J) {p : Li
                 · exact (lets_later e' h4).2 h5
             · exact hu.2.2 f h1.2.1 h3 hfR
           subst huf
-          exact .inl (stop _ (hm x) u h1 hk)
+          exact .inl (stop _ (hm x) (hx h0) u h1 hk)
         · exact .inr ⟨hk, rfl⟩
+    have hfree : ∀ x : Fin r.length × Bool, ¬ (x.2 ≠ (r[x.1]).2 → (r[x.1]).1 ∉ fr) →
+        ∃ u, d.Stop (o.done J (p ++ [r])) (sEnd d r x).1 u ∧ u ∉ lets (p ++ [r]) ∧
+          (sEnd d r x).1 = d.nx (r[x.1]).1 := by
+      intro x hx
+      push Not at hx
+      have h0 : (sEnd d r x).1 = d.nx (r[x.1]).1 := by rw [sEnd, ite_eq_right hx.1]
+      obtain ⟨u, hu⟩ := Line.exists_stop (d := d) (R := o.done J (p ++ [r])) (fun a ha => .inl ha) _
+        (sEnd d r x).1 rfl
+      refine ⟨u, hu, fun h1 => ?_, h0⟩
+      rw [h0] at hu
+      refine free _ (hm x) hx.2 u (hu.mono (.inr h1) ?_) (o.kept i u (lets_part e' h1))
+      rintro g (hg | hg)
+      · exact .inl hg
+      · exact .inr (.inr hg)
+    have hnd : (r.map Prod.fst).Nodup := by
+      have := o.once i
+      rw [e'] at this
+      simp only [lets, List.flatten_append, List.map_append, List.nodup_append, List.flatten_cons,
+        List.flatten_nil, List.append_nil] at this
+      exact this.1.2.1
+    have hlet : ∀ x y : Fin r.length × Bool, x.1 ≠ y.1 → (r[x.1]).1 ≠ (r[y.1]).1 := by
+      intro x y hxy h
+      have := (List.Nodup.getElem_inj_iff hnd (i := x.1) (j := y.1) (hi := by simp) (hj := by simp)).1 (by simpa using h)
+      exact hxy (Fin.ext this)
+    -- two open upper ends cannot lead to the same missing link
+    have htwo : ∀ (x y : Fin r.length × Bool) (u : α), x.1 ≠ y.1 → (sEnd d r x).1 = d.nx (r[x.1]).1 →
+        (sEnd d r y).1 = d.nx (r[y.1]).1 → d.Stop (o.done J (p ++ [r])) (sEnd d r x).1 u →
+        d.Stop (o.done J (p ++ [r])) (sEnd d r y).1 u → False := by
+      intro x y u hxy h6 h7 h1 h3
+      rw [h6] at h1
+      rw [h7] at h3
+      have p1 := d.pos_nx (isk _ (hm x))
+      have p2 := d.pos_nx (isk _ (hm y))
+      have q1 := h1.2.1
+      have q2 := h3.2.1
+      have hne' : (d.pos (r[x.1]).1 : ℕ) ≠ d.pos (r[y.1]).1 := fun h => hlet x y hxy (d.pos_inj h)
+      rcases lt_or_gt_of_ne hne' with h8 | h8
+      · exact h1.2.2 _ (by omega) (by omega) (inR _ (own _ (hm y)))
+      · exact h3.2.2 _ (by omega) (by omega) (inR _ (own _ (hm x)))
+    -- a free end is not joined to another end
+    have hno : ∀ x y : Fin r.length × Bool, x.1 ≠ y.1 → ¬ (x.2 ≠ (r[x.1]).2 → (r[x.1]).1 ∉ fr) →
+        ¬ SamePiece (afterRows d.G ((J.map o.R).flatten ++ p.map d.row) \ cuts (d.row r)) (sEnd d r x).1 (sEnd d r y).1 := by
+      intro x y hxy hx h
+      obtain ⟨u, h1, h2, h3⟩ := hfree x hx
+      by_cases hy : y.2 ≠ (r[y.1]).2 → (r[y.1]).1 ∉ fr
+      · obtain ⟨v, h4, h5⟩ := hs y hy
+        obtain ⟨c1, c2⟩ := colour hi e φ con h.symm h4 h1
+        rcases h5 with ⟨h5, -⟩ | ⟨h5, h6⟩
+        · exact h2 (c1 h5).1
+        · obtain rfl := c2 h5
+          exact htwo x y v hxy h3 h6 h1 h4
+      · push Not at hx hy
+        exact hlet x y hxy (one _ (hm x) _ (hm y) hx.2 hy.2)
     have hr := row_sEnd d r
     rw [← hr] at hc hn ⊢
-    refine works_named hT hG (sEnd d r) (fun i => List.mem_finRange i) hc hn L run fun x y hxy h => face x y hxy ?_
+    refine works_named hT hG (sEnd d r) (fun i => List.mem_finRange i) hc hn L run fun x y hxy h => ?_
     rw [hr] at h
-    obtain ⟨u, h1, h2⟩ := hs x
-    obtain ⟨v, h3, h4⟩ := hs y
+    have hx : x.2 ≠ (r[x.1]).2 → (r[x.1]).1 ∉ fr := by
+      by_contra hx; exact hno x y hxy hx h
+    have hy : y.2 ≠ (r[y.1]).2 → (r[y.1]).1 ∉ fr := by
+      by_contra hy; exact hno y x hxy.symm hy h.symm
+    refine face x y hxy hx hy ?_
+    obtain ⟨u, h1, h2⟩ := hs x hx
+    obtain ⟨v, h3, h4⟩ := hs y hy
     obtain ⟨c1, c2⟩ := colour hi e φ con h h1 h3
     rcases h2 with ⟨h5, h6⟩ | ⟨h5, h6⟩
     · obtain ⟨h7, h8⟩ := c1 h5
@@ -450,28 +514,7 @@ theorem row_works [DecidableEq α] {J : List ι} {i : ι} (hi : i ∉ J) {p : Li
     · obtain rfl := c2 h5
       rcases h4 with ⟨h7, -⟩ | ⟨-, h7⟩
       · exact absurd (o.kept i u (lets_part e' h7)) h5
-      · -- two open upper ends cannot lead to the same missing link
-        exfalso
-        rw [h6] at h1
-        rw [h7] at h3
-        have hne : (r[x.1]).1 ≠ (r[y.1]).1 := by
-          intro h
-          have hnd : (r.map Prod.fst).Nodup := by
-            have := o.once i
-            rw [e'] at this
-            simp only [lets, List.flatten_append, List.map_append, List.nodup_append, List.flatten_cons,
-              List.flatten_nil, List.append_nil] at this
-            exact this.1.2.1
-          have := (List.Nodup.getElem_inj_iff hnd (i := x.1) (j := y.1) (hi := by simp) (hj := by simp)).1 (by simpa using h)
-          exact hxy (Fin.ext this)
-        have p1 := d.pos_nx (isk _ (hm x))
-        have p2 := d.pos_nx (isk _ (hm y))
-        have q1 := h1.2.1
-        have q2 := h3.2.1
-        have hne' : (d.pos (r[x.1]).1 : ℕ) ≠ d.pos (r[y.1]).1 := fun h => hne (d.pos_inj h)
-        rcases lt_or_gt_of_ne hne' with h8 | h8
-        · exact h1.2.2 _ (by omega) (by omega) (inR _ (own _ (hm y)))
-        · exact h3.2.2 _ (by omega) (by omega) (inR _ (own _ (hm x)))
+      · exact (htwo x y u hxy h6 h7 h1 h3).elim
 
 theorem R_cut (i : ι) : (o.R i).flatten.map cut = (lets (o.rows i)).map d.lk := by
   have : (o.R i).flatten = (o.rows i).flatten.map d.vis := by rw [List.map_flatten]; rfl

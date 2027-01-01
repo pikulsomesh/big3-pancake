@@ -27,13 +27,13 @@ structure Mix (K : ℕ) (pos : Pos t) where
   arrow_z : ∀ i j k : Fin t, Q K pos i (.w (j, false)) → (∀ b, (i, b) ∉ g) → (j : ℕ) = k + 1 → σ (k, 2) = true
   arrow_x : ∀ i j, Q K pos i (.x j) → (∀ b, (i, b) ∉ g) → (j, σ (j, 0)) ∉ g
   facing : ∀ i j : Fin t, i < j → (i : ℕ) / K = j / K → (∀ b, (i, b) ∉ g) → (∀ b, (j, b) ∉ g) →
-    Q K pos i (.w (j, false)) → Q K pos j (.w (i, true)) → ∃ u b, i < u ∧ u < j ∧ (u, b) ∉ g
+    ¬ (Self K pos i ∧ Broken K pos i) → Q K pos i (.w (j, false)) → Q K pos j (.w (i, true)) → ∃ u b, i < u ∧ u < j ∧ (u, b) ∉ g
 
 namespace Mix
 variable {K : ℕ} {pos : Pos t} (m : Mix K pos)
 
 /-- `x_i` sends an arrow to `τ` -/
-def A (i : Fin t) (τ : Tg t) : Prop := Q K pos i τ ∧ ∀ b, (i, b) ∉ m.g
+def A (i : Fin t) (τ : Tg t) : Prop := Q K pos i τ ∧ (∀ b, (i, b) ∉ m.g) ∧ ¬ (Self K pos i ∧ Broken K pos i)
 /-- `x_i` is glued -/
 def Gl (i : Fin t) : Prop := ∃ b, (i, b) ∈ m.g
 
@@ -80,7 +80,7 @@ theorem tg_none {X : Finset (Fin t)} {i : Fin t} (h : m.Gl i) : m.tg X i = none 
   by_contra hc
   obtain ⟨τ, hc⟩ := Option.ne_none_iff_exists'.1 hc
   obtain ⟨b, hb⟩ := h
-  exact (tg_iff.1 hc).1.2 b hb
+  exact (tg_iff.1 hc).1.2.1 b hb
 
 theorem mid_of {i u : Fin t} {b : Bool} (h : i < u) (hb : (u, b) ∉ m.g) :
     i < m.mid i ∧ m.mid i ≤ u ∧ (∃ b, (m.mid i, b) ∉ m.g) ∧ ∀ v, i < v → v < m.mid i → ∀ b, (v, b) ∈ m.g := by
@@ -114,19 +114,19 @@ noncomputable abbrev target (X : Finset (Fin t)) : TargetData t K where
     · exact m.g_mod c h
   both := fun i hi b => by
     obtain ⟨τ, h⟩ := Option.ne_none_iff_exists'.1 hi
-    exact ⟨(tg_Q h).1, (tg_iff.1 h).1.2 b⟩
-  tg_w := fun i c h => ⟨(tg_Q h).2.2.1, m.arrow_w i c (tg_Q h) (tg_iff.1 h).1.2⟩
+    exact ⟨(tg_Q h).1, (tg_iff.1 h).1.2.1 b⟩
+  tg_w := fun i c h => ⟨(tg_Q h).2.2.1, m.arrow_w i c (tg_Q h) (tg_iff.1 h).1.2.1⟩
   tg_x := fun i j h _ => by
     refine ⟨(tg_Q h).2.2.1, ?_⟩
-    have := m.arrow_x i j (tg_Q h) (tg_iff.1 h).1.2
+    have := m.arrow_x i j (tg_Q h) (tg_iff.1 h).1.2.1
     rwa [Bool.not_not]
-  tg_x' := fun i j h => ⟨m.σ (j, 0), (tg_Q h).2.2.1, m.arrow_x i j (tg_Q h) (tg_iff.1 h).1.2⟩
+  tg_x' := fun i j h => ⟨m.σ (j, 0), (tg_Q h).2.2.1, m.arrow_x i j (tg_Q h) (tg_iff.1 h).1.2.1⟩
   inj := fun i i' τ h h' => (tg_Q h).inj (tg_Q h')
   rank := fun i => pos (i, 0)
   rank_lt := fun i j h => by have := (tg_Q h).2.2.2; simp only [Tg.pk] at this; omega
   mid := m.mid
   mid_spec := fun i j hij hK h h' => by
-    obtain ⟨u, b, h1, h2, h3⟩ := m.facing i j hij hK (tg_iff.1 h).1.2 (tg_iff.1 h').1.2 (tg_Q h) (tg_Q h')
+    obtain ⟨u, b, h1, h2, h3⟩ := m.facing i j hij hK (tg_iff.1 h).1.2.1 (tg_iff.1 h').1.2.1 (tg_iff.1 h).1.2.2 (tg_Q h) (tg_Q h')
     obtain ⟨h4, h5, ⟨b', h6⟩, h7⟩ := mid_of (m := m) h1 h3
     have h8 : m.mid i < j := h5.trans_lt h2
     refine ⟨h4, h8, ⟨b', mod_between (i := i) (j := j) (by exact h4) (by exact h8.le) hK, h6⟩, fun v h9 h10 => ?_⟩
@@ -196,9 +196,9 @@ theorem tw_arrow {i : Fin t} {τ : Tg t} (h : m.A i τ) :
     rcases τ with ⟨j, _ | _⟩ | j
     · have h0 := mod_pos h.1.2.2.1
       simp only [Tg.owner] at h0
-      have h4 := m.arrow_z i j ⟨j - 1, by omega⟩ h.1 h.2 (by simp; omega)
+      have h4 := m.arrow_z i j ⟨j - 1, by omega⟩ h.1 h.2.1 (by simp; omega)
       simp [tw, sg, tslot, sw, Tg.pk, h4]
-    · have h4 := m.arrow_y i j h.1 h.2
+    · have h4 := m.arrow_y i j h.1 h.2.1
       simp [tw, sg, tslot, sw, Tg.pk, h4]
     · simp [tw, sg, tslot, sx, Tg.pk]
   rw [arrow, Sym2.map_mk, h1, h2]
@@ -211,7 +211,7 @@ theorem twL_F {ι : Type} (o : Long.Ops (m.line X) ι) (ho : ∀ a, (∃ i, a �
     have h1 := (tg_iff.1 h).1
     refine ⟨(i, 0), kept_zero.2 (.inl (by rw [show m.tg X i = _ from h]; simp)), fun j hj => ?_, ?_⟩
     · obtain ⟨b, hb⟩ : m.Gl i := by simpa [Cut] using (ho _).1 ⟨j, hj⟩
-      exact h1.2 b hb
+      exact h1.2.1 b hb
     · rw [tw_arrow h1, Long.Line.lk, Long.Line.nx_eq (d := m.line X) (b := τ.pk) h1.1.2.2.2]
   · rintro ⟨⟨i, k⟩, h, hx, rfl⟩
     have hx : ¬ m.Cut (i, k) := fun h => by obtain ⟨j, hj⟩ := (ho _).2 h; exact hx j hj
@@ -252,7 +252,7 @@ theorem twL_E (hch : ∀ i, (m.target X).tg i = none → ch i = (m.target X).ch�
 /-! ### Counting -/
 
 theorem card_arrows (hK : 0 < K) (X : Finset (Fin t)) :
-    {i | ¬ m.Kept X (i, 0)}.ncard ≤ 9 * (t / K + 1) + 2 * X.card := by
+    {i | ¬ m.Kept X (i, 0)}.ncard ≤ 13 * (t / K + 1) + 2 * X.card := by
   have h1 := card_V (t := t) hK
   have h2 : {i | Wall K pos (i, 0)}.ncard ≤ 4 * (t / K + 1) :=
     (card_rel (Set.toFinite _) (fun i (a : Lt t) => a = (i, 0)) (fun i h => ⟨_, h, rfl⟩)
@@ -261,29 +261,32 @@ theorem card_arrows (hK : 0 < K) (X : Finset (Fin t)) :
     (card_rel (Set.toFinite _) (fun i (b : Lt t) => (pos b : ℕ) = pos (i, 0) + 1)
       (fun i h => h.elim fun b h => ⟨b, h.2, h.1⟩) fun a b i _ _ h h' => congrArg Prod.fst
         (pos.injective (Fin.ext (by omega : (pos (a, 0) : ℕ) = pos (b, 0))))).trans (card_shut hK)
+  have h4 := card_broken (pos := pos) hK
   have h5 : (X : Set (Fin t)).ncard = X.card := Set.ncard_coe_finset X
   have h6 : {i | ∃ j ∈ X, m.Fc i j}.ncard ≤ (X : Set (Fin t)).ncard :=
     card_rel (Set.toFinite _) (fun i j => m.Fc i j) (fun i ⟨j, h, h'⟩ => ⟨j, h, h'⟩)
       fun a b j _ _ h h' => by simpa using h.2.2.2.symm.trans h'.2.2.2
   have hs : {i | ¬ m.Kept X (i, 0)} ⊆ {i : Fin t | K ∣ (i : ℕ)} ∪ ({i | Wall K pos (i, 0)} ∪
-      ({i : Fin t | ∃ b, (pos b : ℕ) = pos (i, 0) + 1 ∧ Shut K b} ∪
-      ((X : Set (Fin t)) ∪ {i | ∃ j ∈ X, m.Fc i j}))) := by
+      ({i : Fin t | ∃ b, (pos b : ℕ) = pos (i, 0) + 1 ∧ Shut K b} ∪ ({i | Broken K pos i} ∪
+      ((X : Set (Fin t)) ∪ {i | ∃ j ∈ X, m.Fc i j})))) := by
     intro i hi
     by_contra hc
     simp only [Set.mem_union, not_or, Set.mem_ofPred_eq, not_exists, not_and] at hc hi
-    obtain ⟨c1, c2, c3, c5, c6⟩ := hc
+    obtain ⟨c1, c2, c3, c4, c5, c6⟩ := hc
     rw [kept_zero, not_or, not_not] at hi
     obtain ⟨d1, d2⟩ := hi
     obtain ⟨b, hb⟩ := exists_next fun h => c2 (Or.inl h)
     obtain ⟨τ, hτ⟩ := exists_Q c1 c2 hb (c3 b hb)
-    have : m.tg X i = some τ := tg_iff.2 ⟨⟨hτ, fun b hb => d2 ⟨b, hb⟩⟩, c5, c6⟩
+    have : m.tg X i = some τ := tg_iff.2 ⟨⟨hτ, fun b hb => d2 ⟨b, hb⟩, fun h => c4 h.2⟩, c5, c6⟩
     rw [d1] at this; simp at this
   refine (Set.ncard_le_ncard hs (Set.toFinite _)).trans ?_
   have u1 := Set.ncard_union_le (X : Set (Fin t)) {i | ∃ j ∈ X, m.Fc i j}
+  have u2 := Set.ncard_union_le {i | Broken K pos i} ((X : Set (Fin t)) ∪ {i | ∃ j ∈ X, m.Fc i j})
   have u3 := Set.ncard_union_le {i : Fin t | ∃ b, (pos b : ℕ) = pos (i, 0) + 1 ∧ Shut K b}
-    ((X : Set (Fin t)) ∪ {i | ∃ j ∈ X, m.Fc i j})
+    ({i | Broken K pos i} ∪ ((X : Set (Fin t)) ∪ {i | ∃ j ∈ X, m.Fc i j}))
   have u4 := Set.ncard_union_le {i | Wall K pos (i, 0)}
-    ({i : Fin t | ∃ b, (pos b : ℕ) = pos (i, 0) + 1 ∧ Shut K b} ∪ ((X : Set (Fin t)) ∪ {i | ∃ j ∈ X, m.Fc i j}))
+    ({i : Fin t | ∃ b, (pos b : ℕ) = pos (i, 0) + 1 ∧ Shut K b} ∪
+    ({i | Broken K pos i} ∪ ((X : Set (Fin t)) ∪ {i | ∃ j ∈ X, m.Fc i j})))
   refine (Set.ncard_union_le _ _).trans ?_
   omega
 
@@ -347,7 +350,7 @@ theorem line_links : (m.line X).G ⊆ links (lineStack pos fun _ => false) := by
   exact (mem_links_lineStack _ _ _).2 ⟨a, (m.line X).nx a, (m.line X).pos_nx ha, rfl⟩
 
 theorem line_loss (hK : 0 < K) :
-    (links (lineStack pos fun _ => false) \ (m.line X).G).ncard ≤ 17 * (t / K + 1) + 2 * X.card := by
+    (links (lineStack pos fun _ => false) \ (m.line X).G).ncard ≤ 21 * (t / K + 1) + 2 * X.card := by
   have h1 : (links (lineStack pos fun _ => false) \ (m.line X).G).ncard ≤ {a | ¬ m.Kept X a}.ncard := by
     refine card_rel (Set.toFinite _) (fun l a => ∃ b, (pos b : ℕ) = pos a + 1 ∧
       l = s((a, true), (b, false))) ?_ ?_
@@ -451,16 +454,16 @@ theorem ar_inj {i i' : Fin t} {τ : Tg t} (h : m.ar i = some τ) (h' : m.ar i' =
 
 theorem fc_mid {i j : Fin t} (h : m.Fc i j) : i < m.mid i ∧ ∀ v, i < v → v < m.mid i → ∀ b, (v, b) ∈ m.g := by
   have h1 := ar_iff.1 h.2.2.1; have h2 := ar_iff.1 h.2.2.2
-  obtain ⟨u, b, h3, h4, h5⟩ := m.facing i j h.1 h.2.1 h1.2 h2.2 h1.1 h2.1
+  obtain ⟨u, b, h3, h4, h5⟩ := m.facing i j h.1 h.2.1 h1.2.1 h2.2.1 h1.2.2 h1.1 h2.1
   obtain ⟨h6, -, -, h7⟩ := mid_of (m := m) h3 h5
   exact ⟨h6, h7⟩
 
 theorem mid_inj {i j i' j' : Fin t} (h : m.Fc i j) (h' : m.Fc i' j') (e : m.mid i = m.mid i') : i = i' := by
   obtain ⟨h1, h2⟩ := fc_mid h; obtain ⟨h3, h4⟩ := fc_mid h'
   rcases lt_trichotomy i i' with h5 | h5 | h5
-  · exact absurd (h2 i' h5 (e ▸ h3) true) ((ar_iff.1 h'.2.2.1).2 true)
+  · exact absurd (h2 i' h5 (e ▸ h3) true) ((ar_iff.1 h'.2.2.1).2.1 true)
   · exact h5
-  · exact absurd (h4 i h5 (e ▸ h1) true) ((ar_iff.1 h.2.2.1).2 true)
+  · exact absurd (h4 i h5 (e ▸ h1) true) ((ar_iff.1 h.2.2.1).2.1 true)
 
 theorem nxt_deg (v : Fin t) : (Finset.univ.filter fun u => m.nxt u = some v).card ≤ 4 := by
   have key : ∀ k : Fin 4, {u : Fin t | (k = 0 ∧ (∃ j, m.Fc u j) ∧ m.mid u = v) ∨ (k = 1 ∧ m.ar u = some (.x v)) ∨
@@ -530,10 +533,10 @@ theorem mix_bound (h : Joining) : ∃ c' : ℚ, 0 ≤ c' ∧ ∀ (B : ℕ) (ε :
   obtain ⟨c, h⟩ := h
   set c₁ := max c 0
   have hc : 0 ≤ c₁ := le_max_right _ _
-  refine ⟨18 * (1 + c₁), by positivity, fun B ε hε => ?_⟩
-  obtain ⟨K₀, hK₀⟩ := exists_nat_gt (21 * (1 + c₁) / (ε / 2))
+  refine ⟨22 * (1 + c₁), by positivity, fun B ε hε => ?_⟩
+  obtain ⟨K₀, hK₀⟩ := exists_nat_gt (25 * (1 + c₁) / (ε / 2))
   refine ⟨K₀, fun K hKK hKn => ?_⟩
-  have hK : 21 * (1 + c₁) / (ε / 2) < K := hK₀.trans_le (by exact_mod_cast hKK)
+  have hK : 25 * (1 + c₁) / (ε / 2) < K := hK₀.trans_le (by exact_mod_cast hKK)
   have hK0 : (0 : ℚ) < K := by exact_mod_cast hKn
   obtain ⟨D₂, hD₂⟩ := target_plan K ((4 + 1) * K + 1) hKn
   obtain ⟨n₀, hn⟩ := h (max B (2 * ((4 + 1) * K + 1))) (max (B * K * B * K) D₂) (ε / 6) (by positivity)
@@ -560,7 +563,7 @@ theorem mix_bound (h : Joining) : ∃ c' : ℚ, 0 ≤ c' ∧ ∀ (B : ℕ) (ε :
     rintro l ⟨i, r, hr, hl⟩ ⟨a, ha, -, rfl⟩
     exact o.new i r hr _ hl ⟨a, ha, rfl⟩
   obtain ⟨N, hm, hb⟩ := hn (Lt t) (by rw [card]; exact ht) (lineStack pos fun _ => false)
-    (lineStack (goal t) (m.sg ch)) _ _ _ _ _ _ (17 * (t / K + 1) + 2 * X.card)
+    (lineStack (goal t) (m.sg ch)) _ _ _ _ _ _ (21 * (t / K + 1) + 2 * X.card)
     (lineStack_full _ _) (lineStack_full _ _) line_links Mix.target_links l1 (l2.trans (by omega))
     hdis p1 q1 (p2.mono (le_max_left _ _) (le_max_left _ _))
     ((q2.tw _).mono (le_max_right _ _) (le_max_right _ _))
@@ -571,10 +574,10 @@ theorem mix_bound (h : Joining) : ∃ c' : ℚ, 0 ≤ c' ∧ ∀ (B : ℕ) (ε :
   have e3 := card_broken (pos := pos) hKn
   have e4 := card_F o o2
   rw [← o3] at e1
-  have e5 : 2 * t + m.g.ncard ≤ o.E.ncard + o.F.ncard + {i | m.Gl i}.ncard + (13 * (t / K + 1) + 2 * X.card) := by
+  have e5 : 2 * t + m.g.ncard ≤ o.E.ncard + o.F.ncard + {i | m.Gl i}.ncard + (17 * (t / K + 1) + 2 * X.card) := by
     omega
   have e5 : (2 * t + m.g.ncard : ℚ) ≤ o.E.ncard + o.F.ncard + {i | m.Gl i}.ncard +
-    (13 * ((t / K : ℕ) + 1) + 2 * X.card) := by exact_mod_cast e5
+    (17 * ((t / K : ℕ) + 1) + 2 * X.card) := by exact_mod_cast e5
   rw [card]
   push_cast
   have f1 : ((t / K : ℕ) : ℚ) ≤ t / K := Nat.cast_div_le
@@ -583,7 +586,7 @@ theorem mix_bound (h : Joining) : ∃ c' : ℚ, 0 ≤ c' ∧ ∀ (B : ℕ) (ε :
     have h2 : (X₀.card : ℚ) ≤ 2 * (t / K) := by rw [← mul_div_assoc, le_div_iff₀ hK0]; linarith
     have h3 : (X.card : ℚ) ≤ X₀.card + W.card := by exact_mod_cast hXc
     linarith
-  have f3 : (21 * (1 + c₁)) * (t / K : ℚ) ≤ ε / 2 * t := by
+  have f3 : (25 * (1 + c₁)) * (t / K : ℚ) ≤ ε / 2 * t := by
     rw [div_lt_iff₀ (by positivity)] at hK
     rw [← mul_div_assoc, div_le_iff₀ hK0]
     have : (0 : ℚ) ≤ t := t.cast_nonneg
@@ -595,11 +598,11 @@ theorem mix_bound (h : Joining) : ∃ c' : ℚ, 0 ≤ c' ∧ ∀ (B : ℕ) (ε :
   have hx : 0 ≤ x := by positivity
   have hw : 0 ≤ w := by positivity
   have hq : 0 ≤ q := by positivity
-  have g1 : c * (17 * (q + 1) + 2 * x + 1) ≤ c₁ * (17 * (q + 1) + 2 * x + 1) :=
+  have g1 : c * (21 * (q + 1) + 2 * x + 1) ≤ c₁ * (21 * (q + 1) + 2 * x + 1) :=
     mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
-  have g2 : (1 + c₁) * (17 * (q + 1) + 2 * x + 1) ≤ (1 + c₁) * (21 * r + 18 + 2 * w) :=
+  have g2 : (1 + c₁) * (21 * (q + 1) + 2 * x + 1) ≤ (1 + c₁) * (25 * r + 22 + 2 * w) :=
     mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-  have g3 : (1 + c₁) * (2 * w) ≤ (1 + c₁) * (18 * w) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  have g3 : (1 + c₁) * (2 * w) ≤ (1 + c₁) * (22 * w) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   nlinarith
 end Pos
 end Pancake.FT
