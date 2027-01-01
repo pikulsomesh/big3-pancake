@@ -422,7 +422,7 @@ For (ab)³ = 1 let m₁ = |ac|, m₂ = |bc|, m₃ = |abac|. These are the orders
 
 In general the following is open.
 
-- Points that share several hexagons. If D ∩ aDa contains at least three powers of abac, they form a normal subgroup of G, and the natural way is to lift a cycle from the quotient. [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md) does this for an overlap of 2, 4, 8, … powers of abac.
+- Points that share several hexagons. If D ∩ aDa contains at least three powers of abac, they form a normal subgroup of G, and the natural way is to lift a cycle from the quotient. [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md) does this for every overlap that consists of powers of abac, except for |abac| = 3|D ∩ aDa|. An overlap with other elements is open.
 - Odd n below 27 in Theorems 1 and 2. The bound comes from the count in Lemma 3.
 - n = 2 and n = 4 for an even number of points, except in Theorem 1, where [STRAIGHT_FOUR.md](STRAIGHT_FOUR.md) settles them.
 - Two generators whose orders are 6 and a larger even number, if there is no subgroup K as in Theorem 4, or if there is one and its conditions fail. For the orders 4 and a larger even number see [TWO_GENERATORS.md](TWO_GENERATORS.md).

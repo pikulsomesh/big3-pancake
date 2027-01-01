@@ -945,6 +945,30 @@ The checks listed at the top were run for these files too.
 | `StraightOdd/Main.lean` | Lemma 3, and the Hamilton cycle for every \|abac\| ≥ 4 |
 | `StraightOdd/Sides.lean` | three sides without overlap, no exception |
 
+## The straight walk with an overlap of powers of abac
+
+`StraightOverlap/` proves Theorem 1 of [`../STRAIGHT_OVERLAP.md`](../STRAIGHT_OVERLAP.md): (ab)³ = 1, D = ⟨aba, c⟩, and D ∩ aDa consists of 2ⁱ powers of abac. `StraightRot/` proves Theorem 2 there: D ∩ aDa consists of any number k of powers of abac, and |abac| ≠ 3k (`Straight.hamilton_cycle_overlap`). `OddLift/` has the lifting step for an overlap of odd order. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| File | Content | Section |
+|---|---|---|
+| `StraightOverlap/Quot.lean`, `Cover.lean` | the quotient by the overlap, and the map to it | 1 |
+| `StraightOverlap/Two.lean`, `Lift.lean` | lifting one circle through a group of order 2ⁱ | 2 |
+| `StraightOverlap/Main.lean` | Theorem 1 | 2 |
+| `OddLift/Weights.lean` | functions with values in a field of characteristic 2, weights of hexagons | 3 |
+| `OddLift/Generic.lean` | Lemma 1, weights for finitely many conditions | 3 |
+| `OddLift/Descend.lean` | Lemma 2, from weights to states | 3 |
+| `OddLift/Main.lean` | lifting one circle through an odd order, with states for every eigenvalue | 3 |
+| `StraightRot/Weights.lean` | the same with weights (the Proposition), and from a power of a symmetry to the symmetry | 3 |
+| `StraightRot/Geo.lean`, `Hexagon.lean` | points, hexagons and positions next to D | 3 |
+| `StraightRot/Fn.lean` | functions that are multiplied by κ under the overlap | 3 |
+| `StraightRot/Ring.lean` | Lemma 3, no rings of three hexagons | 4 |
+| `StraightRot/Rainbow.lean` | Lemma 4, disjoint pairs | 4 |
+| `StraightRot/CaseTwo.lean`, `EvalTwo.lean` | separate hexagons, and why only zero is left | 4 |
+| `StraightRot/CaseOne.lean`, `EvalOne.lean` | a ring, and why only zero is left | 5 |
+| `StraightRot/Lift.lean` | one circle over an overlap of odd order | 6 |
+| `StraightRot/Two.lean` | \|abac\| = 2k and \|abac\| = k | 7 |
+| `StraightRot/Main.lean` | Theorem 2 | 6, 7 |
+
 ## Joining points in any way
 
 `AnyBags/` proves the theorems of [`../ANY_BAGS.md`](../ANY_BAGS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.

@@ -20,8 +20,8 @@ K₀ is the group of the powers of bc in K, m′ = |bc|/|K₀|, and d = 2|bc|/|K
 
 **What is open needs an overlap.** Suppose X has no Hamilton cycle. Then one of these holds:
 
-- K″ ≠ 1, or
-- |abac| = 3, K″ = 1, and K ≠ 1 or K′ ≠ 1.
+- K″ contains a reflection, that is an element that is not a power of abac, or
+- |abac| = 3|K″|, K″ contains only powers of abac, and if K″ = 1, then K ≠ 1 or K′ ≠ 1.
 
 ## 2. What else holds in an open case
 
@@ -52,8 +52,7 @@ If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}
 | K″ | what is left |
 |---|---|
 | K″ = 1 | \|abac\| = 3, K ≠ 1 or K′ ≠ 1, and d < 12 if \|ac\| is odd ([SHORT_ABAC.md](short_abac/SHORT_ABAC.md), Theorem 1) |
-| only powers of abac, \|K″\| = 2, 4, 8, … | \|abac\|/\|K″\| is 2, 4, or odd and at most 25 ([STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md)) |
-| only powers of abac, \|K″\| not a power of 2 | open |
+| K″ ≠ 1, only powers of abac | \|abac\| = 3\|K″\| ([STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md), Theorem 2) |
 | {1, r} with a reflection r, \|abac\| odd | \|abac\| < 18,126 (THREE_ORDERS.md, Theorem 6) |
 | other K″ with a reflection | open |
 
@@ -61,7 +60,7 @@ If K″ ≠ 1, sections 2 and 3 still apply, so there is no open group in which 
 
 ## 4. Where to look next
 
-- |K″| odd, K″ a group of powers of abac. K″ is then normal in G if |K″| ≥ 3. A cycle of G/K″ has to be lifted, and a lift can fall apart.
+- |abac| = 3|K″|, K″ a group of powers of abac. Then K″ is normal in G, and abac has order 3 in G/K″. STRAIGHT_OVERLAP.md lifts a cycle of G/K″ if it comes from one circle with one point left out. For |abac| = 3 this circle is missing.
 - Overlaps K″ with a reflection and small |abac|.
 - Skew K with m′ even and a power of bc that commutes, modulo K₀, with its conjugate by a.
 
