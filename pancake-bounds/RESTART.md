@@ -1,6 +1,8 @@
 # Restart: one statement that would give a constant below 4/3 (open)
 
-**No bound below 4n/3 that holds for all stacks is proved here.** (Special stacks, such as those with many common links, do get less: `glue_common`.) One statement that would be enough, `SiteLayout`, is open and may be false. [`ATTACH.md`](ATTACH.md) has another one.
+*The bound below 4n/3 for all stacks is proved elsewhere, by another route: see [`BELOW.md`](BELOW.md). This file describes an earlier attempt that is not used there.*
+
+**No bound below 4n/3 that holds for all stacks is proved in this part.** (Special stacks, such as those with many common links, do get less: `glue_common`.) One statement that would be enough, `SiteLayout`, is open and may be false. [`ATTACH.md`](ATTACH.md) has another one.
 
 Proved in Lean:
 - **Layout theorem** (`layout_bound`): an upper bound for two stacks in which some pancakes have a fixed sign.
