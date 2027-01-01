@@ -158,7 +158,7 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/SQUARE_NORMAL.md`](lovasz/SQUARE_NORMAL.md) treats three involutions a, b, c with |ab| of any size when the powers of (ab)² form a normal subgroup. There is a Hamilton cycle if |ab| is a power of 2, and also whenever c commutes with (ab)², with no condition on any order. There is one too if c inverts (ab)² and the genus of a map behind the group is large enough for the number of odd primes in |ab|; for one odd prime "not a sphere" is enough. All of this is proved in Lean with nothing assumed ([`lovasz/lean/SquareNormal`](lovasz/lean/SquareNormal)).
 
-[`lovasz/PARALLEL.md`](lovasz/PARALLEL.md) treats three involutions a, b, c with |ab| = 4 when some power (bc)^e commutes with ab. There is a Hamilton cycle if the order of (bc)^e is more than 48e, with no condition on the quotient by this power. It is proved in Lean with nothing assumed ([`lovasz/lean/Parallel`](lovasz/lean/Parallel)).
+[`lovasz/PARALLEL.md`](lovasz/PARALLEL.md) treats three involutions a, b, c with |ab| = 4 when some power (bc)^e commutes with ab. There is a Hamilton cycle if the order of (bc)^e is at least 735, or more than 48e, with no condition on the quotient by this power. It is proved in Lean with nothing assumed ([`lovasz/lean/Parallel`](lovasz/lean/Parallel)).
 
 [`lovasz/OBSTRUCTIONS.md`](lovasz/OBSTRUCTIONS.md) looks for a counterexample to the Lovász conjecture. None was found. It proves (also in Lean) that cut, toughness and comb conditions can never be the reason for one, and reports a computer check of all vertex-transitive graphs with at most 47 vertices.
 
