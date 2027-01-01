@@ -103,8 +103,7 @@ lemma bab' (x : G) : x * b * a * b = x * (c * b) ^ (-n) * a * (c * b) ^ (-n) := 
 end
 
 section
-variable {F : Type*} [Field F] {k : F} {f : G → F} {st : G → Fin 3} {n : ℤ}
-  (S : Fk a b c D ((c * b) ^ (2 * n)) st k f) (k0 : k ≠ 0) (H : Pts a b c D)
+variable {F : Type*} [Field F] {k : F} {f : G → F} {st : G → Fin 3} {ν : G} (S : Fk a b c D ν st k f) (H : Pts a b c D)
 include S H
 
 lemma Fk.sb (x : G) (j : ℤ) : f (x * (c * b) ^ j * b) = f (x * (c * b) ^ (j - 1)) := by
@@ -123,6 +122,13 @@ lemma Fk.strand {x : G} {p q : ℤ} (hpq : p ≤ q) (h : ∀ i, p < i → i ≤ 
     rw [← S.pl H (h (p + ((N + 1 : ℕ) : ℤ)) (by push_cast; omega) le_rfl), S.sb H,
       show p + ((N + 1 : ℕ) : ℤ) - 1 = p + N by push_cast; ring]
     exact ih fun i h1 h2 => h i h1 (by push_cast; omega)
+
+end
+
+section
+variable {F : Type*} [Field F] {k : F} {f : G → F} {st : G → Fin 3} {n : ℤ}
+  (S : Fk a b c D ((c * b) ^ (2 * n)) st k f) (k0 : k ≠ 0) (H : Pts a b c D)
+include S H
 
 include k0 in
 lemma Fk.nz (l : ℤ) (x : G) : f ((c * b) ^ (2 * n * l) * x) = k ^ l * f x := by
