@@ -58,6 +58,24 @@ def call(step, method, url, data=None, ctype="application/json"):
         stop(f"{step}: the answer was not JSON (Zenodo may be down)")
 
 
+def health():
+    """Report whether Zenodo itself is up: status codes of public pages, sent
+    without the token, and of the plainest request with it."""
+    auth = {"Authorization": "Bearer " + os.environ["ZENODO_TOKEN"].strip()}
+    out = []
+    for name, path, extra in (("home page", "/", {}), ("public search", "/api/records?size=1", {}),
+                              ("plain list of drafts", "/api/deposit/depositions", auth)):
+        req = urllib.request.Request(BASE + path, headers={"User-Agent": "zenodo-draft-script/1.0", **extra})
+        try:
+            with OPENER.open(req, timeout=20) as r:
+                out.append(f"{name}: {r.status}")
+        except urllib.error.HTTPError as e:
+            out.append(f"{name}: {e.code}")
+        except OSError as e:
+            out.append(f"{name}: {type(e).__name__}")
+    note("Health of Zenodo | " + " | ".join(out))
+
+
 def text(s):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
 
@@ -74,6 +92,8 @@ def main():
     want = json.loads((DIR / "zenodo.json").read_text(encoding="utf-8"))
     local = {f: (DIR / f).read_bytes() for f in FILES}
     md5 = {f: hashlib.md5(b).hexdigest() for f, b in local.items()}
+
+    health()
 
     # One draft only: reuse the one with this title, and stop if it is unclear.
     same, page = [], 1
