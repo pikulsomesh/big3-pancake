@@ -799,21 +799,22 @@ The checks listed at the top were run for these files too.
 `Parallel/` proves Theorems 1 and 2 of [`../PARALLEL.md`](../PARALLEL.md). Nothing published is assumed.
 
 ```lean
-theorem Parallel.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
+theorem Parallel.hamilton_min {G : Type u} [Group G] [Fintype G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
     (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hab : orderOf (a * b) = 4)
-    {e : ℕ} (he : 0 < e) (hcom : Commute ((b * c) ^ e) (a * b)) (hM : 48 * e < orderOf ((b * c) ^ e)) :
+    {e : ℕ} (he : 0 < e) (hcom : Commute ((b * c) ^ e) (a * b))
+    (hM : 48 * e < orderOf ((b * c) ^ e) ∨ 735 ≤ orderOf ((b * c) ^ e)) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 
-theorem Parallel.directed {C : Type*} [Group C] [Finite C] (x r : C)
+theorem Parallel.directed_min {C : Type*} [Group C] [Finite C] (x r : C)
     (hg : Subgroup.closure ({x, r} : Set C) = ⊤) (x4 : x ^ 4 = 1)
     (hn : x ^ 2 * r * x ^ 2 ∉ Subgroup.zpowers r) {e : ℕ} (hd : e ∣ orderOf r)
-    (hc : Commute (r ^ e) x) (hM : 48 * e ^ 2 < orderOf r) :
+    (hc : Commute (r ^ e) x) (hM : 48 * e ^ 2 < orderOf r ∨ 735 * e ≤ orderOf r) :
     ∃ (S : Set C) (f : Perm C), (∀ g, g * x ∈ S ↔ g ∈ S) ∧ (∀ g, g ∉ S → f g = g * r) ∧
       (∀ g ∈ S, f g = g * x * r) ∧ ∀ u v, f.SameCycle u v
 ```
 
-Nothing in the statements is defined in this folder. `Parallel.hamilton'` is the first theorem with `a * c` in place of `b * c`, and `Parallel.hamilton_of_order` has the condition `48 * e ^ 2 < orderOf (b * c)`. `Parallel.hamilton_core` is the part in which (ab)² does not map ⟨b, c⟩ to itself; the rest comes from `PairLine/`.
+Nothing in the statements is defined in this folder. `Parallel.hamilton_min'` is the first theorem with `a * c` in place of `b * c`. `Parallel.hamilton_const` has only the condition with 735, `Parallel.hamilton` only the one with 48e, and `Parallel.hamilton_of_order` has the condition `48 * e ^ 2 < orderOf (b * c)`. `Parallel.hamilton_core` is the part in which (ab)² does not map ⟨b, c⟩ to itself; the rest comes from `PairLine/`.
 
 | file | content | section of `PARALLEL.md` |
 |---|---|---|
@@ -823,6 +824,15 @@ Nothing in the statements is defined in this folder. `Parallel.hamilton'` is the
 | `Parallel/Lines.lean` | the four lines of an octagon, step A | 3 |
 | `Parallel/Double.lean` | the seven lines of two octagons, step B | 3 |
 | `Parallel/Grow.lean` | U can be enlarged, one cycle at the end | 3 |
+| `Parallel/Haxell.lean` | Lemma 1, a matroid version of Haxell's theorem (`haxell`) | 4 |
+| `Parallel/Density.lean` | Lemma 2 (`exists_apart_base`) | 4 |
+| `Parallel/Connect.lean` | the linear matroid of the edges, the sparse set T (`exists_connecting`) | 4 |
+| `Parallel/Window.lean` | a permutation that runs along strands in parallel, and what a change inside the window does | 4 |
+| `Parallel/Switch.lean` | switching in a free window (`One.step`) | 4 |
+| `Parallel/Patterns.lean` | the finite checks: 11 choices of copies for the 98 cases | 4 |
+| `Parallel/Steps.lean` | the times of the copies, the seven strands | 4 |
+| `Parallel/Moves.lean` | the steps with one and with two octagons | 4 |
+| `Parallel/Const.lean` | how many windows meet, growth along T, one cycle at the end (`one_cycle'`) | 4 |
 | `Parallel/Directed.lean` | Theorem 2 | 1 |
 | `Parallel/Main.lean` | from the rotations to G | 2 |
 | `Parallel/Full.lean` | Theorem 1 | 1 |
