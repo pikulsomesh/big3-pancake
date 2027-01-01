@@ -131,7 +131,7 @@ lemma cut_all {B S O : Finset N.P} (hSO : S ∪ O = B) :
 lemma rr_two {B : Finset N.P} {Z : N.P} (h : sz N Z = 2) :
     (rr N B Z / u + cT N B Z / u + cQ N Z / u : ℚ) ≤ 4 * n - 4 ∧ (cQ N Z / u : ℚ) ≤ 4 := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (12 : ℚ) ≤ n := by exact_mod_cast (show 12 ≤ n by have := H.hn; omega)
+  have hn : (8 : ℚ) ≤ n := by exact_mod_cast H.hn
   obtain ⟨-, h5, h9⟩ := part_X H N Z
   have h6 : rr N B Z + cT N B Z + cQ N Z ≤ ∑ t, ct N Z t := by
     rw [rr, cT, cQ, ← sum_add_distrib, ← sum_add_distrib]
@@ -338,7 +338,7 @@ lemma payS (h14 : 14 ≤ n) {B : Finset N.P} (hB : B ∈ big N) (x : N.P → ℚ
     rw [← hSO, mem_union] at h
     exact h.resolve_right fun h => by have := hO _ h; omega
   by_cases hbig : 3 * ∑ x ∈ A, w x < 2 * n
-  · exact pay_small H N hB3 hSO hdis hS (fun Y hY => by have := hO Y hY; omega) hj x
+  · exact pay_small H N (by omega) hB3 hSO hdis hS (fun Y hY => by have := hO Y hY; omega) hj x
       (fun Y hY => (hx Y (hSB hY)).one (hS Y hY)) hO6 (fun Y hY h => by
         have := (hx Y (hOB hY)).three h
         have := mul_nonneg t1.le (hT0 Y)
