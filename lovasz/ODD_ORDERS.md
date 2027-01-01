@@ -48,6 +48,6 @@ The result is a 2-factor. Its cycles are: one long cycle C₀ through all points
 
 For very large |bc| see now [NO_CHAIN_LARGE.md](NO_CHAIN_LARGE.md), which removes the condition on v, and, if |bc| is also very large against the overlap, [ODD_DEGREE.md](ODD_DEGREE.md).
 
-- Relations with at most 4 letters a, for example |ac| = 3, |abac| = 4, and all groups with v below about 4m². There the pairs at different points of the curve can overlap, and two points can have many common neighbours. For even |bc| ≥ 8 and D ∩ aDa = 1 this is no obstacle, by [EXPLODE_SHARP.md](EXPLODE_SHARP.md). [SHORT_CHAINS.md](SHORT_CHAINS.md) settles many of these groups for |bc| odd, and [DENSE.md](DENSE.md) all of them with D ∩ aDa = 1 and |bc| ≥ 10⁸³⁶.
+- Relations with at most 4 letters a, for example |ac| = 3, |abac| = 4, and all groups with v below about 4m². There the pairs at different points of the curve can overlap, and two points can have many common neighbours. For even |bc| and D ∩ aDa = 1 this is no obstacle, by [EXPLODE_SHARP.md](EXPLODE_SHARP.md). [SHORT_CHAINS.md](SHORT_CHAINS.md) settles many of these groups for |bc| odd, and [DENSE.md](DENSE.md) all of them with D ∩ aDa = 1 and |bc| ≥ 10⁸³⁶.
 - D ∩ aDa ≠ 1.
 - |bc| below the bound.

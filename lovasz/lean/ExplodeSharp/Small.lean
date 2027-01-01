@@ -131,7 +131,7 @@ lemma cut_all {B S O : Finset N.P} (hSO : S ∪ O = B) :
 lemma rr_two {B : Finset N.P} {Z : N.P} (h : sz N Z = 2) :
     (rr N B Z / u + cT N B Z / u + cQ N Z / u : ℚ) ≤ 4 * n - 4 ∧ (cQ N Z / u : ℚ) ≤ 4 := by
   have hu : (0 : ℚ) < u := by exact_mod_cast H.upos
-  have hn : (8 : ℚ) ≤ n := by exact_mod_cast H.hn
+  have hn : (6 : ℚ) ≤ n := by exact_mod_cast H.hn
   obtain ⟨-, h5, h9⟩ := part_X H N Z
   have h6 : rr N B Z + cT N B Z + cQ N Z ≤ ∑ t, ct N Z t := by
     rw [rr, cT, cQ, ← sum_add_distrib, ← sum_add_distrib]

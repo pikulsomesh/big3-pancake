@@ -1,7 +1,7 @@
 import ExplodeSharp.Eight
 import Explode.Tree
 
-/-! The tree of hexagons away from the exploded point, for degree `2n ≥ 16`
+/-! The tree of hexagons away from the exploded point, for degree `2n ≥ 12`
 (`EXPLODE_SHARP.md`). -/
 
 namespace ExplodeSharp
@@ -24,7 +24,7 @@ local notation "un" => FaceSmall.unit a D
 
 include hd in
 /-- The cut bound. -/
-lemma cr_ninth (hn : 8 ≤ n) (B : Finset (G ⧸ D)) (h1 : 2 * n ≤ 3 * B.card)
+lemma cr_ninth (hn : 6 ≤ n) (B : Finset (G ⧸ D)) (h1 : 2 * n ≤ 3 * B.card)
     (h2 : 2 * n ≤ 3 * Bᶜ.card) : 4 * (n * (n * un)) ≤ 9 * cr a b D B := by
   have h5 := H.cut_ninth (by omega) B (by omega) (le_trans (by omega : _ ≤ 3 * Bᶜ.card) (le_of_eq (by congr!)))
   rw [hd, deg_un H hd] at h5
@@ -63,7 +63,7 @@ lemma cut_V (A : Finset (VV a b D)) : cr a b D (A.biUnion VV.pts) ≤ n * un +
 
 include hd in
 /-- The conditions of the abstract theorem. -/
-lemma toSysS (hn : 8 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := by
+lemma toSysS (hn : 6 ≤ n) : SysS (tv (a := a) (b := b) (D := D)) ww n un := by
   have hu : 0 < un := by
     have h1 := deg_un H hd
     have : 0 < Nat.card D := Nat.card_pos
@@ -240,12 +240,13 @@ lemma compl_V' (A : Finset (VV a b D)) : ∑ x ∈ Aᶜ, ww x + 1 ≤ (A.biUnion
     exact mem_compl.1 hx (V_eq H hK hpx hpy ▸ hy)
 
 include hd in
-/-- The exact minimum of the cuts for degree 16 and 20. -/
-lemma cr_eight {k C : ℕ} (hn : n = 8 ∧ k = 6 ∧ C = 33 ∨ n = 10 ∧ k = 7 ∧ C = 49)
+/-- The exact minimum of the cuts for degree 12, 16 and 20. -/
+lemma cr_eight {k C : ℕ}
+    (hn : n = 8 ∧ k = 6 ∧ C = 33 ∨ n = 10 ∧ k = 7 ∧ C = 49 ∨ n = 6 ∧ k = 5 ∧ C = 20)
     (A : Finset (G ⧸ D)) (h1 : k ≤ A.card) (h2 : k ≤ Aᶜ.card) : C * un ≤ cr a b D A := by
   have hu := FaceSmall.unit_mul (a := a) (D := D)
   have hge := fun A => H.cr_ge (A := A)
-  rcases hn with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> rw [hd] at hu hge
+  rcases hn with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> rw [hd] at hu hge
   · refine H.cut_general (k := 6) (by omega) (by omega) (fun B hB _ hB2 => ?_) A h1
       (h2.trans (le_of_eq (by congr!)))
     have h4 := hge B
@@ -262,10 +263,19 @@ lemma cr_eight {k C : ℕ} (hn : n = 8 ∧ k = 6 ∧ C = 33 ∨ n = 10 ∧ k = 7
     have h3 : 7 ≤ i ∧ i ≤ 12 := by omega
     obtain ⟨h5, h6⟩ := h3
     interval_cases i <;> omega
+  · refine H.cut_general (k := 5) (by omega) (by omega) (fun B hB _ hB2 => ?_) A h1
+      (h2.trans (le_of_eq (by congr!)))
+    have h4 := hge B
+    generalize cr a b D B = C at *
+    generalize B.card = i at *
+    have h3 : 5 ≤ i ∧ i ≤ 8 := by omega
+    obtain ⟨h5, h6⟩ := h3
+    interval_cases i <;> omega
 
 include hd in
-/-- The conditions of the abstract theorem for degree 16 and 20. -/
-lemma toSys8 {k C : ℕ} (hn : n = 8 ∧ k = 6 ∧ C = 33 ∨ n = 10 ∧ k = 7 ∧ C = 49) :
+/-- The conditions of the abstract theorem for degree 12, 16 and 20. -/
+lemma toSys8 {k C : ℕ}
+    (hn : n = 8 ∧ k = 6 ∧ C = 33 ∨ n = 10 ∧ k = 7 ∧ C = 49 ∨ n = 6 ∧ k = 5 ∧ C = 20) :
     Sys8 (tv (a := a) (b := b) (D := D)) ww n k C un := by
   refine ⟨toSysS H hK hd (by omega), hn, ?_, fun A h1 h2 => ?_⟩
   · have := sum_two H hK hd
@@ -276,19 +286,20 @@ lemma toSys8 {k C : ℕ} (hn : n = 8 ∧ k = 6 ∧ C = 33 ∨ n = 10 ∧ k = 7 �
 
 include hd in
 /-- **The tree**, for the points `D` and `D ∩ aDa` normalised by `b`. The neighbours of `D` are `2n`
-points. If the number `v` of points and `n` are even and `n ≥ 8`, then hexagons that do not meet
+points. If the number `v` of points and `n` are even and `n ≥ 6`, then hexagons that do not meet
 `D` form a tree on the `v - 1 - n` vertices. -/
-theorem exists_treeS (hn : 8 ≤ n) (hne : Even n) (hv : Even (Nat.card (G ⧸ D))) :
+theorem exists_treeS (hn : 6 ≤ n) (hne : Even n) (hv : Even (Nat.card (G ⧸ D))) :
     ∃ S : Finset (TT a b D), IsForest tv S ∧ 2 * S.card + 1 = Fintype.card (VV a b D) := by
   have hodd : Odd (Fintype.card (VV a b D)) := by
     have := card_V H hK hd
     obtain ⟨i, hi⟩ := hne
     obtain ⟨j, hj⟩ := hv
     exact ⟨j - i - 1, by omega⟩
-  rcases (by obtain ⟨i, hi⟩ := hne; omega : n = 8 ∨ n = 10 ∨ n = 12 ∨ 14 ≤ n) with
-    h | h | h | h
+  rcases (by obtain ⟨i, hi⟩ := hne; omega : n = 6 ∨ n = 8 ∨ n = 10 ∨ n = 12 ∨ 14 ≤ n) with
+    h | h | h | h | h
+  · exact (toSys8 H hK hd (Or.inr (Or.inr ⟨h, rfl, rfl⟩))).exists_forest hodd
   · exact (toSys8 H hK hd (Or.inl ⟨h, rfl, rfl⟩)).exists_forest hodd
-  · exact (toSys8 H hK hd (Or.inr ⟨h, rfl, rfl⟩)).exists_forest hodd
+  · exact (toSys8 H hK hd (Or.inr (Or.inl ⟨h, rfl, rfl⟩))).exists_forest hodd
   · exact (toSys12 H hK hd h hv).exists_forest hodd
   · exact SysS.exists_forest_all (toSysS H hK hd (by omega)) h hodd
 
