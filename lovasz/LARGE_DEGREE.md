@@ -251,7 +251,7 @@ For other k every closed walk of this kind can be long, so g ≥ 8 with k not ±
 - Groups in which |bc|/|K₀| and the same number for |ac| are both below the bounds in section 1. For many of them better bounds are known: see CHAINS.md and [small_m/SMALL_M.md](small_m/SMALL_M.md).
 - [STRAIGHT.md](STRAIGHT.md) settles many of them without a condition on |ac| and |bc|: it needs |abac| ≥ 27, or even and at least 6, and ⟨aba, c⟩ ∩ a⟨aba, c⟩a = 1.
 - [THREE_ORDERS.md](THREE_ORDERS.md) uses this for |ac| odd: if ⟨aba, c⟩ ∩ a⟨aba, c⟩a = 1, 100 neighbours per point are enough. For |bc| odd the same holds if a coset of ⟨a, c⟩ has at least 100 neighbours.
-- THREE_ORDERS.md, Theorem 6, moves Theorem 11 to ⟨aba, c⟩: if ⟨aba, c⟩ ∩ a⟨aba, c⟩a = {1, r} with a reflection r, and |abac| is odd and at least 18,126, there is a Hamilton cycle, with no condition on |ac| and |bc|.
+- THREE_ORDERS.md, Theorem 7, moves Theorem 16 to ⟨aba, c⟩: if ⟨aba, c⟩ ∩ a⟨aba, c⟩a contains a reflection and exactly k powers of abac, and |abac|/k is odd and at least 47, there is a Hamilton cycle, with no condition on |ac| and |bc|. With [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md) the same holds without the reflection (Theorem 8 there).
 - The 4,292,470 comes from chains of three hexagons that are all pure (CHAINS.md, Theorem 7). The 19,708 comes from m′ even, with 52 · 379 in step 4 of Theorem 20.
 - Reflections r with (rb)² ∉ K₀: m′ odd and one of the numbers after Theorem 19; m′ even without commuting powers and at most 44, or 48, 60, 84, or in case 3 divides |K₀| some more values up to 420; and m′ even below 19,708 with commuting powers, unless one of Theorems 13, 15, 18, 20 and 21 applies.
 

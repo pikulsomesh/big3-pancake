@@ -1,6 +1,6 @@
 # The three orders |ac|, |bc|, |abac|
 
-**Status.** Theorems 1 to 6 are proved in Lean with nothing assumed ([lean/ThreeOrders](lean/ThreeOrders), [lean/ThreeRefl](lean/ThreeRefl)). Written by an AI session on 1 January 2027. Theorems 1 to 4 join two earlier results, [FACE_ALL.md](FACE_ALL.md) and [STRAIGHT.md](STRAIGHT.md), and the new part is short. A second AI session compiled the Lean for them, compared the statements with this page, derived sections 1 and 2 again (taking FACE_ALL.md and ONE_CYCLE.md as given) and tested the walk of section 1 in 8,613 groups with its own program; it found no gap. Theorems 5 and 6 (section 6) were added later the same day. The second session checked them in the same way, taking the tree of LARGE_DEGREE.md as given, and found no gap. Its program built and walked 52 Hamilton cycles for Theorem 6, with |abac| from 7 to 23. No human has reviewed any of this. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see section 4.
+**Status.** Theorems 1 to 8 are proved in Lean with nothing assumed ([lean/ThreeOrders](lean/ThreeOrders), [lean/ThreeRefl](lean/ThreeRefl), [lean/ThreeLift](lean/ThreeLift)). Written by an AI session on 1 January 2027. Theorems 1 to 4 join two earlier results, [FACE_ALL.md](FACE_ALL.md) and [STRAIGHT.md](STRAIGHT.md), and the new part is short. A second AI session compiled the Lean for them, compared the statements with this page, derived sections 1 and 2 again (taking FACE_ALL.md and ONE_CYCLE.md as given) and tested the walk of section 1 in 8,613 groups with its own program; it found no gap. Theorems 5 and 6 (section 6) were added later the same day. The second session checked them in the same way, taking the tree of LARGE_DEGREE.md as given, and found no gap. Its program built and walked 52 Hamilton cycles for Theorem 6, with |abac| from 7 to 23. At that time the bounds in Theorem 6 were 18,126 and 72,504. The smaller bounds and Theorems 7 and 8 (section 7) came later. The second session checked these too. It compiled the Lean, compared the statements, and derived section 7 again, taking Lemmas 1 and 2 of [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md) and the tree of LARGE_DEGREE.md as given. It found no gap. Its program walked 91 Hamilton cycles for Theorem 7, with m from 5 to 11 and |K₀| up to 18. So the range m ≥ 41 of the theorem itself was not tested by computer. No human has reviewed any of this. We have not searched the literature, so do not call it new. The case (ab)³ = 1 remains open in general, see section 4.
 
 ## Setting
 
@@ -42,11 +42,23 @@ The orders and the overlaps may be anything. For D and D′ the same is in [PROO
 
 > **Theorem 6 (one reflection).** Let D″ ∩ aD″a = {1, r}, where r is not a power of abac, and let |abac| be odd.
 >
-> (a) If |abac| ≥ 18,126, then X has a Hamilton cycle. If |abac| has ω different prime factors, |abac| ≥ 800 and |abac| ≥ 11 · 4^ω + 206 · 2^ω + 270 are enough.
+> (a) If |abac| ≥ 47, or if |abac| ≥ 41 and |abac| is a power of a prime, then X has a Hamilton cycle.
 >
-> (b) If |ac| is odd and d ≥ 72,504, then X has a Hamilton cycle.
+> (b) If |ac| is odd and d ≥ 180, then X has a Hamilton cycle.
 
-Part (a) has no condition on |ac|, |bc| or the overlaps of D and D′. For ω = 1, 2, 3, 4 it needs |abac| ≥ 800, 1270, 2622, 6382.
+Part (a) has no condition on |ac|, |bc| or the overlaps of D and D′. The next theorem allows more reflections, and powers of abac, in the overlap.
+
+> **Theorem 7 (a reflection and any number of rotations).** Let K = D″ ∩ aD″a contain an element r that is not a power of abac. Let K₀ be the group of all powers of abac in K, and m = |abac|/|K₀|.
+>
+> (a) If m is odd and m ≥ 47, or if m is a power of an odd prime and m ≥ 41, then X has a Hamilton cycle.
+>
+> (b) Let (r · aba)² ∉ K₀, and let any two cosets of D″ that meet a common hexagon have at most L common neighbours. If L ≤ 2 and m ≥ 41, or L ≤ 4 and m ≥ 51, or L ≤ 8 and m ≥ 105, or m is at least 85, 18L + 21 and L² + 8L + 32, then X has a Hamilton cycle.
+>
+> (c) Let (r · aba)² ∉ K₀, and let no power x of abac outside K₀ commute with axa modulo K₀. If m ≥ 51 and m is not 60 or 84, or if m ≥ 41 and m is a power of 2, a power of an odd prime or twice such a power, then X has a Hamilton cycle.
+
+Here two cosets of D″ are neighbours if they meet a common hexagon, that is a coset of ⟨a, b⟩. In (b) and (c) m may be even. There is no condition on |K₀|, |ac|, |bc| or the overlaps of D and D′. For m odd, (r · aba)² is never in K₀, unless G = D″.
+
+> **Theorem 8 (every overlap of D″).** Let K₀ be the group of all powers of abac in D″ ∩ aD″a, and m = |abac|/|K₀|. If m is odd and m ≥ 47, or if m is a power of an odd prime and m ≥ 41, then X has a Hamilton cycle. There is no other condition.
 
 ## 1. The short loop
 
@@ -88,7 +100,7 @@ For Theorem 4, an even |ac| or |bc| gives a Hamilton cycle by EXPLODE_SHARP.md. 
 
 ## 4. What is open
 
-- **D″ overlaps.** If D″ ∩ aD″a ≠ 1, Theorem 1 still covers 4|abac| ≤ h·d, and Theorem 6 covers one reflection if |abac| is odd and large. In the other cases we only have the large bounds of [LARGE_DEGREE.md](LARGE_DEGREE.md).
+- **D″ overlaps.** Let K, K₀ and m be as in Theorem 7. If K contains only powers of abac, then nothing is left ([STRAIGHT_THREE.md](STRAIGHT_THREE.md)). If K contains a reflection, what is left is m odd and at most 45, but not 41 or 43, and m even, unless Theorem 7 (b) or (c) applies. Theorem 1 still covers 4|abac| ≤ h·d for |ac| odd.
 - **Small orders, no overlap.** The exceptions in Theorem 4. Some are settled: |ac| or |bc| = 3 ([ORDER3_ALL.md](ORDER3_ALL.md)), |abac| = 2 or 4 ([STRAIGHT_FOUR.md](STRAIGHT_FOUR.md)), and {|ac|, |bc|} = {5, 5} or {5, 7} ([ORDER5.md](order5/ORDER5.md), [ORDER57.md](order57/ORDER57.md)).
 - **Small orders, D″ without overlap, but D or D′ with overlap.** Only |abac| = 3 is left ([SHORT_ABAC.md](short_abac/SHORT_ABAC.md) settles every |abac| ≥ 4, and [STRAIGHT_FOUR.md](STRAIGHT_FOUR.md) settles 2). For |ac| odd also h·d < 12, by Theorem 1. For |bc| odd it is the same with a and b exchanged.
 - **No overlap at all.** Nothing is left: the exceptions in Theorem 4 are settled in [SHORT_ABAC.md](short_abac/SHORT_ABAC.md).
@@ -106,10 +118,14 @@ The constants are not the best possible. The number 27 comes from the count in S
 | Theorem 3 | `ThreeOrders.hamilton_cycle_of_two_sides` in `Main.lean` |
 | Theorem 4 | `ThreeOrders.hamilton_cycle_of_three_sides` in `Main.lean` |
 | Theorem 5 | `ThreeRefl.hamilton_cycle_of_odd_index` in `ThreeRefl/Degree.lean` |
-| Theorem 6 (a), with 18,126 and with ω | `ThreeRefl.hamilton_cycle_of_third_reflection`, `ThreeRefl.hamilton_cycle_of_third_reflection_primes` in `ThreeRefl/Final.lean` |
+| Theorem 6 (a) | `ThreeRefl.hamilton_cycle_of_third_reflection`, `ThreeRefl.hamilton_cycle_of_third_reflection_primes` in `ThreeRefl/Final.lean` |
 | Theorem 6 (b) | `ThreeRefl.hamilton_cycle_of_third_reflection_degree` in `ThreeRefl/Degree.lean` |
+| Theorem 7 (a) | `ThreeRefl.hamilton_cycle_of_third_overlap`, `ThreeRefl.hamilton_cycle_of_third_overlap_primes` in `ThreeLift/Final.lean` |
+| Theorem 7 (b), (c) | `ThreeRefl.hamilton_cycle_of_third_overlap_few`, `ThreeRefl.hamilton_cycle_of_third_overlap_no_commuting` in `ThreeLift/Final.lean` |
+| Theorem 8 | `ThreeRefl.hamilton_cycle_of_third_index` in `ThreeLift/All.lean` |
+| the Proposition of section 7 | `Straight.Sys.any_lift` in `ThreeLift/AnyLift.lean` |
 
-The Lean statements use only notions of mathlib, except the set `HardCase.loopPoints` of points on the walk in Theorem 1 (b).
+The Lean statements use only notions of mathlib, except the set `HardCase.loopPoints` of points on the walk in Theorem 1 (b), and in Theorem 7 the predicates `Dense.ColCommon` (the bound L), `ReflTiny.Nice` (the list of conditions on L and m in (b)) and the number `kinds m` of odd primes dividing m, plus 1 if 4 divides m, in (c).
 
 ## 6. One reflection on the third side
 
@@ -117,7 +133,7 @@ The Lean statements use only notions of mathlib, except the set `HardCase.loopPo
 
 **Theorem 5.** Section 4 of STRAIGHT.md gives a Hamilton cycle if v is odd and the three points of every hexagon are different, that is if a ∉ D″. Points may have several common hexagons there. If a ∈ D″, then b = ata is in D″ as well, and G = D″ is dihedral. Then aba inverts c(ab)c, and [SHORT_RELATIONS.md](SHORT_RELATIONS.md) has a Hamilton cycle. ∎
 
-**Theorem 6 (a).** If X is not bipartite, use [NONBIPARTITE.md](NONBIPARTITE.md), and for v odd use Theorem 5. So let X be bipartite and v even. Put K = D″ ∩ aD″a = {1, r}. As aKa = K, the element r commutes with a. Two neighbouring points lie on exactly two common hexagons. Since n is odd, r = c(tc)ˢ⁻¹ for exactly one s with 1 ≤ s ≤ n.
+**Theorem 6 (a).** If X is not bipartite, use [NONBIPARTITE.md](NONBIPARTITE.md), and for v odd use Theorem 5. So let X be bipartite and v even. Put K = D″ ∩ aD″a = {1, r}. As aKa = K, the element r commutes with a. Two neighbouring points lie on exactly two common hexagons. Since r is a reflection of D″, r = c(tc)ˢ⁻¹ for exactly one s with 1 ≤ s ≤ n. Then (rt)² = (ct)²ˢ. For n odd this is 1 only if s = n. But then r = t, so b = ata = t = aba, which is false. In section 7 we use the same construction for n even. There (rt)² ≠ 1 is a condition of the theorem. In both cases 2s ≠ n and s ≠ n.
 
 *The smaller turn.* The elements 1, ab, ba permute the three points D″, aD″, bD″ of the hexagon ⟨a, b⟩ cyclically. So r′ = (ab)r(ba) fixes D″ and bD″, and D″ ∩ bD″b = {1, r′}. If we exchange a and b, then D″ stays, r becomes r′, and s becomes n − s. So we may assume 2s < n.
 
@@ -135,11 +151,11 @@ The other hexagons are *free*. First we give them their three diagonals. They ar
 
 Now compare this with the graph Y = Cay(G; a, t, c). Since at = ba, also (at)³ = 1, and ⟨a, t⟩ = ⟨a, b⟩. So Y has the same hexagons, links and points, and there the points are the cycles made of the edges of t and c. [LARGE_DEGREE.md](LARGE_DEGREE.md), section 10, uses the same curve in Y, with t in the place of b. It leaves out the same links, and joins the same bands. The only difference is which end of R is joined to which end of S. No band has both of its points in other bands. So the bands form a forest on the points, and for both ways of joining the circles are the components of this forest. In particular a circle of X and the corresponding cycle of Y cover the same points. Their number is N = v − 1 − 2(s − 1), which is odd.
 
-*The tree.* For n as in (a), section 10 of LARGE_DEGREE.md gives (N − 1)/2 free hexagons that form a spanning tree: each has its points on three different circles, and together they connect all circles. The proof uses only which points a hexagon has and which points are on a common circle. So the tree works for X too.
+*The tree.* Let two neighbouring points have at most L common neighbours, and let L and n satisfy the conditions of Theorem 7 (b), with n in place of m. Then section 13 of LARGE_DEGREE.md gives (N − 1)/2 free hexagons that form a spanning tree: each has its points on three different circles, and together they connect all circles. If n is odd and has ω prime factors, then L ≤ 2^ω (section 11 there), and the conditions hold for n as in (a). The proof uses only which points a hexagon has and which points are on a common circle. So the tree works for X too.
 
 *One circle.* Replace the diagonals of the hexagons in the tree by their edges of a. Each time three circles become one, so one circle is left. By Lemma 2 of STRAIGHT.md we can replace the diagonals of the other free hexagons, one hexagon at a time, by its edges of a or by its edges of b so that there is still one circle. At the end no diagonal is left, and the circle is a Hamilton cycle of X. ∎
 
-**Theorem 6 (b).** If |abac| ≥ 18,126, use (a). Otherwise 4|abac| ≤ 72,500 ≤ d, and Theorem 1 (a) applies. ∎
+**Theorem 6 (b).** If |abac| ≥ 47, use (a). Otherwise 4|abac| ≤ 180 ≤ d, and Theorem 1 (a) applies. ∎
 
 *Computed.* [`check_three_refl.py`](check_three_refl.py) carries out all steps in groups PGL(2, p). There n is far below the bound, so the tree is found by a random search. In each case the circles of X and the cycles of Y cover the same points, and the Hamilton cycle is walked.
 
@@ -150,4 +166,117 @@ Now compare this with the graph Y = Cay(G; a, t, c). Since at = ba, also (at)³ 
 | PGL(2, 23) | 12,144 | 11 | 552 | 1 | 551 |
 | PGL(2, 29) | 24,360 | 15 | 812 | 4 | 805 |
 
-It also checks the hypotheses of (a) for a triple in PGL(2, 811) with |abac| = 811 and one in PGL(2, 18131) with |abac| = 18,131.
+It also checks the hypotheses of (a) for a triple in PGL(2, 43) with |abac| = 43 and one in PGL(2, 47) with |abac| = 47.
+
+## 7. A reflection and rotations on the third side
+
+**Theorem 8.** If K contains an element that is not a power of abac, use Theorem 7 (a). Otherwise use Theorem 2 of [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md). It needs |abac| ≠ 3|K₀|, that is m ≠ 3. ∎
+
+**Theorem 7.** We keep t = aba, so tc = abac, and the points are the cosets of D″. As in section 6 we may assume that X is bipartite and that the number v of points is even. Let 1 have colour 0. Then a, b, c and t have colour 1. So the elements of D″ with colour 0 are the powers of tc, and K₀ consists of the elements of K with colour 0.
+
+*Dividing by K₀.* Since aKa = K, also aK₀a = K₀. So a, b and c invert every element of K₀, as in section 1 of STRAIGHT_OVERLAP.md. It follows that K₀ and all its subgroups are normal in G. An element of K₀ commutes with every element of colour 0. For w ∈ K₀ and x of colour 1 we have xwx⁻¹ = w⁻¹.
+
+Put Ḡ = G/K₀. We show that Ḡ satisfies the conditions of section 6, with m in place of n.
+
+- *The images of a, b, c are distinct involutions.* If a or b were in D″, then both would be, since b = ata and a = btb, and G = D″ would have v = 1. So a, b, ac and bc are not in D″. Neither is ab, since a = (ab)⁻¹t. Finally c has colour 1. So none of a, b, c, ab, ac, bc is in K₀.
+- *The overlap.* K₀ is contained in D″ and in aD″a, so the overlap in Ḡ is K/K₀. If x ∈ K has colour 1, then xr ∈ K has colour 0. So K/K₀ has the two elements 1 and r̄.
+- *The order of abac in Ḡ* is m.
+- *(r̄t̄)² ≠ 1.* In (b) and (c) this is assumed. In (a) m is odd. The element rt is a power of tc, and K₀ consists of the powers of (tc)ᵐ. If (rt)² ∈ K₀, then rt ∈ K₀, so t ∈ K and b = ata ∈ D″, which is false.
+
+G and Ḡ have the same points and the same neighbours, so the number L is the same too. In (a) we have L ≤ 2^ω, where ω is the number of primes dividing m. In (c) we have L ≤ 2^q, where q is the number of odd primes dividing m, plus 1 if 4 divides m ([LARGE_DEGREE.md](LARGE_DEGREE.md), sections 11 to 13). So m and L satisfy the conditions in (b), and it is enough to prove (b).
+
+*One copy of the curve.* If we exchange a and b, then K₀ stays, since (ab)K₀(ba) = K₀. So, as in section 6, we may assume that r̄ is the image of r₀ = c(tc)ˢ⁻¹ with 2s < m. Then r₀ ∈ rK₀, so r₀ ∈ K. The closed curve of section 6 in Ḡ uses the letters of r₀, then a, then again the letters of r₀, then a. In G these letters lead from 1 to u = (r₀a)², and u ∈ K₀. Let U be the group of the powers of u, let e = |U| and M = G/U. G is mapped onto M, and M onto Ḡ. M has the same points too.
+
+In M the same letters lead from 1 back to 1. So in M we have a closed copy of the curve. Let Q be the set of its 4s vertices in M. We leave out the 2s links between them, and no others. If U ≠ K₀, then M has more vertices over the curve of Ḡ. They keep their links. As in section 6 this fixes the pairs on the hexagons of M that have vertices in Q:
+
+- for an end x ∈ {1, r₀} the pairs {xb, xab} and {xt, xat}, where the first one stands for the path xb, x, xa, xab,
+- for the other hexagons, with two vertices y, yt in Q, the pairs {ya, yb} and {yta, ytb}, which stand for the paths ya, y, yb and yta, yt, ytb.
+
+The other hexagons of M are free and get their diagonals first.
+
+*The circles of M.* In M every point is still one circle of links and diagonals, with |K₀|/e times as many vertices as in Ḡ. The circles of D″ and aD″ lose one arc of 2s vertices each, and the pairs {xt, xat} join the two arcs that are left to one circle. Over every band of Ḡ there is exactly one hexagon of M with two vertices in Q, and there the circles of the two points of the band are cut and joined crosswise. So, as in section 6, the circles are the components of the same forest. They have the same points as the circles of Ḡ, and their number N is odd.
+
+*One circle in M.* For each hexagon of the tree in section 6 choose one hexagon of M over it. It is free, and its points lie on the same three circles. So the proof in section 6 works in M: for every free hexagon of M there is a choice of a or b such that one circle is left, and it contains all vertices of M outside Q. If u = 1, then M = G, and this is a Hamilton cycle of X. So let e > 1.
+
+*Lifting.* Let Q′ be the set of the vertices of G over Q. In G we leave out the links between vertices of Q′. A hexagon of G is free if its image in M is free, and on the other hexagons we fix the pairs as in M. Let m₁ be the order of tc in M, and z = (tc)^m₁. Then z generates U. We use functions from G to an algebraically closed field F of characteristic 2, and the states A, B, O and the weights of section 3 of STRAIGHT_OVERLAP.md. From now on all functions on G are zero on Q′ and constant on links and on fixed pairs.
+
+> **Proposition (lifting through any cyclic group).** Suppose that the following holds.
+>
+> 1. There is a choice of A or B for every free hexagon of M that leaves one circle.
+> 2. For every κ in F with κᵉ = 1 and κ ≠ 1 there are states A, B or O of the free hexagons of M such that f = 0 is the only function that fits them and satisfies f(zx) = κf(x).
+> 3. No function g with the sum 0 on every free hexagon satisfies g(zx) = g(x) + 1 for all x outside Q′.
+>
+> Then there is a choice of A or B for every free hexagon of G that leaves one circle.
+
+*Proof.* As for the Proposition in section 3 of STRAIGHT_OVERLAP.md, Lemma 1 there gives weights of the free hexagons of M that serve for all κ at the same time: only functions that are constant outside Q′ fit them and satisfy f(zx) = f(x), and only f = 0 fits them and satisfies f(zx) = κf(x), if κᵉ = 1 and κ ≠ 1. Let V be the space of all functions that fit these weights. The map T with (Tf)(x) = f(zx) maps V to itself, and Tᵉ = 1. Suppose that T ≠ 1. Then T maps (T − 1)V ≠ 0 to itself, so it has an eigenvector f = Tg − g with g in V. Its eigenvalue κ satisfies κᵉ = 1. So κ = 1, and f is constant outside Q′ with a value y ≠ 0. Then g/y contradicts 3. So T = 1, and V consists of the functions that are constant outside Q′. Now use Lemma 2 of STRAIGHT_OVERLAP.md. ∎
+
+We have shown 1. If e is odd, then 3 is clear, because using the equation e times gives g(x) = g(x) + e. Now we show 2, and then 3 for e even.
+
+*One turn.* Let y be a vertex of G on a point p other than D″ and aD″. Go from yt along a link to ytc = y(tc), then along a diagonal, then along a link, and so on. After m₁ links we reach y(tc)^m₁ = yz. This is zy if y has colour 0, and z⁻¹y if y has colour 1. In between we use the diagonals of all hexagons of M on p except that of y. So we have:
+
+(1) *Let f(zx) = κf(x), and let f be constant on all diagonals at p except perhaps those over the hexagon H of M. Let y be a vertex over H on p. Then f(yt) = κ_y f(y), where κ_y = κ if y has colour 0 and κ_y = κ⁻¹ if y has colour 1.*
+
+*Condition 2.* Let κᵉ = 1 and κ ≠ 1. Since F has characteristic 2, also κ² ≠ 1. In this part all functions satisfy f(zx) = κf(x). Let states be given, and let T be a set of circles of M such that every hexagon with the state A or B has its three points on circles in T. We call T *good* for these states if every function that is constant on all pairs over the circles in T is zero over these circles. Here the pairs are the fixed pairs and the pairs of the states. We look for states for which the set of all circles is good. A single circle is called good if it is good for the state O on all hexagons, and otherwise *bad*. Over a bad circle there is a function f₀ that is constant on all pairs and has no zero, because one can follow the circle.
+
+(2) *A circle with only one point is good.* This point is in no band, and all pairs on it are diagonals. So f(yt) = f(y), and f(yt) = κ_y f(y) by (1). So f(y) = 0.
+
+(3) *A circle with a point p in two bands is good.* Let p₁ and p₂ be the other points of these bands. They are in no other band, so the circle has the points p, p₁ and p₂. Let y be a vertex on p with ya ∈ Q′, on the band of p and p₁. The fixed pairs there are {y, y₁} and {yt, y₁t} with y₁ = yab, a vertex on p₁ with the same colour as y. Since p₁ is in no other band, (1) gives f(y₁t) = κ_y f(y₁), so f(yt) = κ_y f(y). In the same way f(y′t) = κ_y′ f(y′) at the band of p and p₂. Now make one turn at p as in (1), from yt to yz. Every step keeps the value of f, except at the second band. There we come from a vertex with the colour of y, so f is multiplied by κ_y. So f(yz) = κ_y f(yt). But f(yz) = κ_y f(y). So f(yt) = f(y). Together with f(yt) = κ_y f(y) this gives f(y) = 0. ∎
+
+So a bad circle is the circle C₀ of D″ and aD″, or it has exactly two points, and these form a band.
+
+(4) *Let C be bad, and let f be constant on all pairs over C except perhaps on the diagonal {y, yt} of one hexagon. Then f(yt) = f(y).* The quotient f/f₀ does not change under z, so it is a function on M. It is constant along the arc of C from y to yt, and f₀(yt) = f₀(y).
+
+*The start.* If C₀ is good, we start with T₀ = {C₀}. Otherwise consider the point p = bD″ in Ḡ. It is a neighbour of D″ and of aD″. Number the hexagons on D″ as H_i = (ct)ⁱ⟨a, b⟩, with i modulo m. The curve meets H₀, …, H_s. The points of H_i other than D″ are R_i = (ct)ⁱaD″ and (ct)ⁱbD″, and r̄₀ā = ār̄₀ gives (ct)ⁱ⁺ˢbD″ = R_i. So R_i lies on H_i and H_{i+s}, and p = R_{−s} lies on H₀ and H_{−s}. Since 2s < m, H_{−s} is free and its third point R_{−2s} is not aD″. Also p is not one of R₁, …, R_{s−1}, which are the points of bands at D″ together with their partners R_{1−s}, …, R_{−1}. Left multiplication by a maps the curve to itself and fixes p. So p is in no band. Left multiplication by r̄₀ maps the curve to itself too. So the third point r̄₀p of H_s is in no band either.
+
+There are m hexagons on p. Two neighbouring points have two common hexagons and at most L common neighbours. So at most 4L hexagons on p have another point that is a neighbour of D″ or of aD″. In all cases of (b) 4L < m. So there is a hexagon H′ on p whose two other points p′ and p″ are neighbours neither of D″ nor of aD″. Then p′ and p″ are in no band, because all points of bands are neighbours of D″ or aD″. H′ is free, because every hexagon that meets the curve contains D″ or aD″.
+
+Choose a hexagon of M over H_{−s} and give it the state A. Then C₀, the circle of p and the circle of the third point become one circle. Let T₁ be the set of these three circles. Choose a hexagon of M over H′. *Then T₀ = T₁ ∪ {p′, p″} is good if this hexagon has the state O, or it is good if this hexagon has the state A.*
+
+Proof. By (2) the circles of p′ and p″ are good. So if T₁ is good, the state O will do. Let T₁ be not good, with a function f₁ ≠ 0 that is constant on the pairs over T₁. Since T₁ is one circle in M, f₁ has no zero there. Now give the hexagon over H′ the state A, and let f be constant on the pairs over T₀. Let w be a vertex of this hexagon on p. Then wa and wat are on one of the points p′, p″, and wb and wbt on the other. As in (4) f(wt) = f(w). By (1) f(wat) = μf(wa) and f(wbt) = μf(wb), where μ = κ or κ⁻¹, since wa and wb have the same colour. The pairs of A are {w, wa}, {wb, wat} and {wt, wbt}. So
+
+f(w) = f(wt) = f(wbt) = μf(wb) = μf(wat) = μ²f(wa) = μ²f(w).
+
+Since κ² ≠ 1, f(w) = 0. So f is zero on this hexagon. Then f is also constant on the pairs over T₁ of the state before, and it has a zero on this one circle. So f is zero over T₁, and over p′ and p″ since they are good. ∎
+
+*Growing.* Let T ⊇ T₀ be good for some states. We add circles until T contains all circles. A good circle outside T can be added with the state O. So let all circles outside T be bad. Then each of them has two points, which form a band.
+
+*There is a free hexagon with one point on a circle in T and two points on circles outside T.* Let p₁ and p₂ be the points of a circle outside T. Work in Ḡ. Let y be a vertex on p₁ with ya on the curve, where yaD″ is D″ or aD″, and yab is on p₂. Put w_i = y(r̄t)ⁱ. Since rt ∈ D″, w_i is on p₁. Since r commutes with a modulo K₀, w_{i+1}taD″ = w_i r̄aD″ = w_i aD″. So the three points of the hexagon of w_{i+1} are p₁, w_{i+1}aD″ and w_i aD″. For i = 0 the point w₀aD″ is on C₀, which is in T. If i + 1 is the order of r̄t, then w_i aD″ = ytr̄aD″ = ytaD″ = yabD″ = p₂, which is not on a circle in T. So there is an i with 0 ≤ i, such that i + 1 is less than this order, w_i aD″ is on a circle in T and w_{i+1}aD″ is not. The hexagon of w_{i+1} has the points p₁, w_{i+1}aD″ and w_i aD″. It is not the hexagon of y, and p₁ is in only one band. The hexagons H₀ and H_s at the ends do not contain p₁, since their third points are in no band. So the hexagon of w_{i+1} is free.
+
+Take such a hexagon, and a hexagon of M over it. Let w be a vertex of it on the point in T, so that wa, wat and wb, wbt are on the two other points.
+
+- *The two other points are on different circles C and C′.* Give the hexagon the state A, and let f be constant on all pairs over T ∪ {C, C′}. By (4) f(wat) = f(wa) and f(wbt) = f(wb). So f(w) = f(wa) = f(wat) = f(wb) = f(wbt) = f(wt). So f is constant on the pairs over T of the state before, and it is zero there. So f is zero on the hexagon, and therefore over C and C′. So T ∪ {C, C′} is good.
+- *They are on the same circle C.* Then one of them is p₁ and the other one is p₂. Without the diagonals {wa, wat} and {wb, wbt} the circle C consists of two arcs, which begin and end with links. Let σ(x) be the colour of x for x on p₁, and the other colour for x on p₂. Then σ changes along every link and along every pair of C, also along the fixed pairs of the band, which join vertices of the same colour. So the two ends of an arc have different σ. Since wa and wb have the same colour, σ(wa) ≠ σ(wb) and σ(wa) = σ(wbt). So the arc from wa does not end in wbt. It does not end in wat either, because C is one circle. So one arc joins wa and wb, and the other one joins wat and wbt. Put ρ = f₀(wb)/f₀(wa), with f₀ for the bad circle C. As in (4) we get f(wb) = ρf(wa) and f(wbt) = ρf(wat), if f is constant on the pairs over C except at this hexagon.
+  With the state A this gives f(wt) = f(wbt) = ρf(wat) = ρf(wb) = ρ²f(wa) = ρ²f(w).
+  The pairs of B are {w, wb}, {wa, wbt} and {wat, wt}. So with the state B we get f(w) = f(wb) = ρf(wa) = ρf(wbt) = ρ²f(wat) = ρ²f(wt).
+  Suppose that T ∪ {C} is not good for A and not good for B. Then there are functions f_A ≠ 0 and f_B ≠ 0 that are constant on the pairs. If f_A(w) = 0, then f_A(wt) = 0 too, so f_A is constant on the pairs over T of the state before and is zero there, and then it is zero on the hexagon and over C. So f_A(w) ≠ 0, and in the same way f_B(w) ≠ 0. Now g = f_B(w)f_A + ρ²f_A(w)f_B satisfies g(w) = (1 + ρ²)f_A(w)f_B(w) = g(wt). So g is constant on the pairs over T of the state before, and g(w) = 0. Then ρ² = 1, so f_A(wt) = f_A(w), and f_A(w) = 0 as well. This is a contradiction. So T ∪ {C} is good for A or for B.
+
+So at the end the set of all circles is good. This is condition 2.
+
+*Condition 3.* Let e be even, and suppose that g is a function with g(zx) = g(x) + 1 for all x outside Q′ and with the sum 0 on every free hexagon. If x and xt are not in Q′, then g(x) + g(xt) does not change if we replace x by zx. So it depends only on the diagonal of M under {x, xt}. Let Σ be the sum of these values over all diagonals of M without a vertex in Q. We compute Σ in two ways.
+
+*By hexagons.* The three diagonals of a free hexagon contribute the sum of g over the hexagon, which is 0. On the hexagon of an end x the only diagonal without a vertex in Q is {xb, xab}. This is a fixed pair, so it contributes 0. On another hexagon with two vertices y, yt in Q the two other diagonals {ya, ytb} and {yb, yta} contain the fixed pairs {ya, yb} and {yta, ytb}, so their sum is 0. So Σ = 0.
+
+*By points.* For a point other than D″ and aD″ make one turn from yt to yz, where y has colour 0. The links keep the value of g, so the diagonals of this point, including {y, yt}, contribute g(y) + g(yz) = g(y) + g(zy) = 1. There are v − 2 such points, and v is even. So together they contribute 0.
+
+In D″ the vertices of Q are 1, c, ct, …, r₀. The diagonals that count are those between t and r₀t on the other side. Starting from t along the link to tc, we reach (tc)^(m₁ − s) = r₀tz after m₁ − s links. So D″ contributes g(t) + g(r₀tz) = g(t) + g(r₀t) + 1. Left multiplication by a maps the curve in M to itself, so in the same way aD″ contributes g(at) + g(ar₀t) + 1.
+
+The fixed pairs at the ends 1 and r₀ give g(t) = g(at) and g(r₀t) = g(r₀at). Since (r₀a)² = u, we have r₀at = u · ar₀t. Let u = zʲ. Then g(r₀at) = g(ar₀t) + j. So
+
+Σ = (v − 2) + g(t) + g(r₀t) + 1 + g(at) + g(ar₀t) + 1 = j.
+
+So j is even. But both u and z generate U, which has even order e, so j is odd. This is a contradiction. ∎
+
+So the Proposition gives one circle in G through all vertices outside Q′. We replace the fixed pairs by the paths through Q′. The result is a Hamilton cycle of X. This proves Theorem 7. ∎
+
+*Computed.* [`check_three_lift.py`](check_three_lift.py) carries out the steps in 17 groups of order 672 to 17,472, with m from 7 to 11 and |K₀| from 2 to 8. They are subgroups of PGL(2, p) × D_q, where D_q is the dihedral group of order 2q, and groups of 2 × 2 matrices. In each of them the circles of M and of Ḡ had the same points, and the Hamilton cycle was walked. Since m is far below the bounds, the tree is found by a random search. In the 12 groups where e is a power of 2, the lift of one circle from M to G gave one circle, as it must by condition 3, because then κᵉ = 1 only for κ = 1. In the other five groups, with e = 3 or 5, the lift gave one circle four times and three circles once. Then a random search for single hexagons to change made one circle of these three.
+
+| group | order | m | \|K₀\| | e | v | s |
+|---|---|---|---|---|---|---|
+| PGL(2, 7) and D_3 | 1,008 | 7 | 3 | 3 | 24 | 2 |
+| PGL(2, 7) and D_5 | 1,680 | 7 | 5 | 5 | 24 | 2 |
+| PGL(2, 7) and D_6 | 2,016 | 7 | 6 | 3 | 24 | 2 |
+| matrices of determinant ±1 modulo 7 | 672 | 7 | 2 | 2 | 24 | 2 |
+| PGL(2, 11) and D_4 | 5,280 | 11 | 4 | 2 | 60 | 1 |
+| PGL(2, 13) and D_8 | 17,472 | 7 | 8 | 4 | 156 | 1 |
+| PGL(2, 17) and D_3 | 14,688 | 8 | 3 | 1 | 306 | 3 |
+| matrices of determinant ±1 modulo 19 | 13,680 | 9 | 2 | 2 | 380 | 3 |
