@@ -1,4 +1,5 @@
 import Straight.Points
+import PathTheorem.Main
 
 /-! Points that are cosets of a subgroup: three facts used for every family (`STRAIGHT.md`). -/
 
@@ -65,6 +66,36 @@ lemma card_coset [Fintype G] (q : G ⧸ D) :
   · exact Subtype.ext (mul_left_cancel h)
   · have := QuotientGroup.eq.1 (mem_filter.1 hg).2.symm
     exact ⟨⟨_, this⟩, mem_univ _, by group⟩
+
+/-- The order of a dihedral group, given by two involutions that may be equal. -/
+lemma card_two [Finite G] {b c : G} (b2 : b * b = 1) (c2 : c * c = 1) (b1 : b ≠ 1) (c1 : c ≠ 1) :
+    Nat.card (Subgroup.closure {b, c}) = 2 * orderOf (b * c) := by
+  have ib : b⁻¹ = b := inv_eq_of_mul_eq_one_left b2
+  have ic : c⁻¹ = c := inv_eq_of_mul_eq_one_left c2
+  by_cases hbc : b = c
+  · subst hbc
+    rw [Set.pair_eq_singleton, ← Subgroup.zpowers_eq_closure, Nat.card_zpowers, b2, orderOf_one,
+      orderOf_eq_prime (by rw [pow_two, b2]) b1]
+  · by_cases hcm : b * c = c * b
+    · refine PathTheorem.card_dihedral (a := b * c) ⟨?_, b2, c2, fun h => hbc ?_, b1, c1, fun h => c1 ?_,
+        fun h => b1 ?_, hbc⟩
+      · calc b * c * (b * c) = b * (c * b) * c := by simp only [mul_assoc]
+          _ = b * b * (c * c) := by rw [← hcm]; simp only [mul_assoc]
+          _ = 1 := by rw [b2, c2, mul_one]
+      · rw [← ic]; exact eq_inv_of_mul_eq_one_left h
+      · simpa using h
+      · simpa using h
+    · refine PathTheorem.card_dihedral (a := b * c * b) ⟨?_, b2, c2, fun h => c1 ?_, b1, c1,
+        fun h => hbc ?_, fun h => hcm ?_, hbc⟩
+      · calc b * c * b * (b * c * b) = b * (c * (b * b) * c) * b := by simp only [mul_assoc]
+          _ = 1 := by rw [b2, mul_one, c2, mul_one, b2]
+      · calc c = b * (b * c * b) * b := by
+              rw [← mul_assoc, ← mul_assoc, b2, one_mul, mul_assoc, b2, mul_one]
+          _ = 1 := by rw [h, mul_one, b2]
+      · have h1 : b * c = 1 := by simpa using h
+        rw [← ic]; exact eq_inv_of_mul_eq_one_left h1
+      · calc b * c = b * c * b * b := by rw [mul_assoc (b * c), b2, mul_one]
+          _ = c * b := by rw [h]
 
 /-- Connectedness for points from connectedness for vertices. -/
 lemma con_of {E Q : Type*} {Z : Hexes E} {pt : E → Q} (pτ : ∀ x, pt (Z.τ x) = pt x)

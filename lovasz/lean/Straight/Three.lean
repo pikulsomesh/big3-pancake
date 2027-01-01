@@ -42,12 +42,12 @@ def hexes3 (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a * b) : Hexes G wher
 
 section
 variable (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a * b) {D : Subgroup G}
-  (hD : D = Subgroup.closure {a * b * a, c}) (hne : a * b * a ≠ c)
+  (hD : D = Subgroup.closure {a * b * a, c})
 
 lemma hexes3_o (x : G) : (hexes3 I h3).o x = x * (a * b * a) := by
   simp only [Hexes.o, hexes3, mul_assoc]
 
-include I h3 hD hne
+include I h3 hD
 
 /-- The points of `a, b, c`, if `D ∩ aDa = 1`. -/
 lemma ps3 [Fintype G] (hgen : Subgroup.closure {a, b, c} = ⊤)
@@ -69,12 +69,9 @@ lemma ps3 [Fintype G] (hgen : Subgroup.closure {a, b, c} = ⊤)
   have hoo : a * b * a * (a * b * a) = 1 := by
     calc _ = a * (b * (a * a) * b) * a := by simp only [mul_assoc]
       _ = 1 := by rw [I.a2, mul_one, I.b2, mul_one, I.a2]
-  have I' : TheoremD.Invs a (a * b * a) c := by
-    refine ⟨I.a2, hoo, I.c2, I.a1, fun h => ?_, I.c1, fun h => ?_, I.ac, hne⟩
-    · exact (hexes3 I h3).o_ne 1 (by simpa [hexes3] using h)
-    · exact ha (h ▸ ho)
   have hcard : Nat.card D = 2 * orderOf (a * b * a * c) := by
-    rw [hD]; exact PathTheorem.card_dihedral I'
+    rw [hD]
+    exact card_two hoo I.c2 (fun h => (hexes3 I h3).o_ne 1 (by simpa [hexes3] using h)) I.c1
   refine ⟨fun x => ?_, fun x => ?_, fun x h => ?_, fun x h => ?_, fun x h => ?_, fun x y h h' => ?_,
     fun q => ?_, fun f q h1 h2 x y hx hy => ?_, fun R hR p q hp => ?_⟩
   · exact QuotientGroup.mk_mul_of_mem x hc
@@ -108,7 +105,7 @@ lemma ps3 [Fintype G] (hgen : Subgroup.closure {a, b, c} = ⊤)
       exacts [r2 x, r3 x, r1 x]
     exact conn_of_gen hgen R hs (fun x y hy => by rw [hi y hy]; exact hs x y hy) x y
 
-omit I h3 hD hne in
+omit I h3 hD in
 /-- Left multiplication. -/
 lemma symm3 [Fintype G] (I : TheoremD.Invs a b c) (h3 : a * b * a = b * a * b) (D : Subgroup G) (n : ℕ) :
     Symm (hexes3 I h3) (fun x => (x : G ⧸ D)) (fun _ => True) n G where
@@ -134,7 +131,7 @@ has odd index, then the Cayley graph has a Hamilton cycle. There is no condition
 and `bc`. -/
 theorem hamilton_cycle_three [Fintype G] [DecidableEq G] (a b c : G)
     (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
-    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hne : a * b * a ≠ c)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (hgen : Subgroup.closure {a, b, c} = ⊤) (h3 : (a * b) ^ 3 = 1)
     (hfree : ∀ x ∈ Subgroup.closure {a * b * a, c}, a * x * a ∈ Subgroup.closure {a * b * a, c} →
       x = 1)
@@ -143,7 +140,7 @@ theorem hamilton_cycle_three [Fintype G] [DecidableEq G] (a b c : G)
     ∃ g, ∃ w : (mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   have I := PathTheorem.invs_of_order ha hb hc hab hac hbc
   have braid := PathTheorem.braid_of_pow I h3
-  have H := ps3 I braid rfl hne hgen hfree
+  have H := ps3 I braid rfl hgen hfree
   have hadj : ∀ x, ∀ y ∈ ({a, b, c} : Set G), (mulCayley ({a, b, c} : Set G)).Adj x (x * y) := by
     intro x y hy
     refine (mulCayley_adj' _ _ _).2 ⟨fun h => ?_, y, hy, Or.inl rfl⟩
