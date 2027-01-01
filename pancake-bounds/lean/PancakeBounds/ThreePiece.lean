@@ -117,6 +117,7 @@ theorem grp_piece {n H : ℤ} {p : Equiv.Perm ℤ} {top : ℤ} {φ : ℤ → ZMo
     · rintro m rfl
       refine h2.congr fun z _ => ?_
       unfold rr loc pic
+      dsimp only
       split_ifs <;> omega
     · rintro m rfl m' rfl _ _ _ _ _; rfl
     · rintro m rfl _ m' rfl _ _ _; rfl
@@ -149,7 +150,7 @@ theorem grp_piece {n H : ℤ} {p : Equiv.Perm ℤ} {top : ℤ} {φ : ℤ → ZMo
     · intro m _ hs; exact absurd rfl hs
 
 /-- **A place is a piece.** -/
-theorem place_piece {n H : ℤ} {p : Equiv.Perm ℤ} {top : ℤ} {φ : ℤ → ZMod 3} {R a : ℤ} (hH : 0 < H) (hR : 0 < R) (h : Place H p (Gd n H p top) (Gd₂ n H p top) (Dp n H p top) φ R a) :
+theorem place_piece {n H : ℤ} {p : Equiv.Perm ℤ} {top : ℤ} {φ : ℤ → ZMod 3} {R a : ℤ} (hH : 0 < H) (h : Place H p (Gd n H p top) (Gd₂ n H p top) (Dp n H p top) φ R a) :
     ∃ (k : ℤ) (σ τ : ℤ) (C : Set ℤ) (c : ℤ → ℤ) (S : ℤ → Shape) (g : ℤ → ℕ → ℤ) (dir : ℤ → ℕ → Bool), Pc n H p top φ (a / H) a (a + R) σ τ ((φ (a / H)).val : ℤ) (3 * k) C c S g dir ∧
       a < σ ∧ σ ≤ τ ∧ τ < a + R ∧ τ + 9 < n ∧
       (k = 1 ∨ k = 0 ∧ ∃ m ∈ C, Two (loc H φ (a / H) ((φ (a / H)).val : ℤ) c) (S m) (g m) (dir m)) := by
