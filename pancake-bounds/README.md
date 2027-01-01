@@ -134,6 +134,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 | `PieceMean`, `SparseRing`, `SparseOwn`, `SparseRows`, `Sparse` | ordinary and burnt pancakes: two stacks are at most (1 + eps) n + C u + C flips apart, where u is the number of pancakes near short cycles (`sparse`), see [`AVERAGE.md`](AVERAGE.md) |
 | `SparseCycle`, `SparseCount`, `Average` | a random stack has few short cycles (`unc_sum`); the average is n + o(n) (`average`, `average_burnt`); almost all stacks need at most (1 + eps) n flips (`almost_all`) |
 | `CopyRate` | the flip rate of repeated stacks and its supremum L* (`copy_rate`), the rate of Shapko's block is 13 (`shapko_rate`), when P(n)/n converges to L* (`P_tendsto_iff`), see [`COPY-RATE.md`](COPY-RATE.md) |
+| `ShortBlocks`, `ShortBlocksData*`, `ShortBlocksRate` | repeating stacks with short blocks: `k` copies of any block of `n ≤ 7` pancakes are sorted in at most `(5/4) k n + 27` flips, for every `k` (`short_cost`, `short_rate`, `short_best`). One good sorting of a few copies settles a block for every number of copies (`good_cost`, by stacking copies, `cost_atop`); the 5,913 flip lists are found by [`gen_short_blocks.py`](gen_short_blocks.py) and checked by the kernel. Nothing here is about stacks that do not repeat |
 | `JoinSide`, `Joining`, `JoiningProof` | one side of the argument, `batching_joining`, and `joining` |
 
 ## Checks
