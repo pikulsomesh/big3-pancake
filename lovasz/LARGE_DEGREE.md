@@ -94,7 +94,7 @@ Proof (outline). As in section 4 it is enough to find a suitable 2-factor in G/K
 
 > **Theorem 7.** Let |bc| be even, let K contain only powers of bc, and let a point have d ≥ 44 neighbours. Then X has a Hamilton cycle. For |K| odd d ≥ 12 is enough.
 
-> **Theorem 8.** Let K contain an element r outside ⟨bc⟩ with (rb)² ∈ K₀, and let m′ ≥ 44. Then X has a Hamilton cycle. |bc| and |K₀| may be even or odd.
+> **Theorem 8.** Let K contain an element r outside ⟨bc⟩ with (rb)² ∈ K₀, and let m′ ≥ 44. Then X has a Hamilton cycle. (|bc| is then even; |K₀| may be even or odd.)
 
 For |K| odd Theorem 7 is the theorem of [EXPLODE_SHARP.md](EXPLODE_SHARP.md). Before, 168,000 and 177,031 were needed. A sharper count lowers 44 to 12 in both theorems, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
 
