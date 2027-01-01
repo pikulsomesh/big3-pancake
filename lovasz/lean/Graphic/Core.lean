@@ -10,17 +10,21 @@ set_option linter.unusedSectionVars false
 namespace Graphic
 
 universe u
-variable {V : Type u} [Fintype V] [DecidableEq V] {C : Type*} [DecidableEq C]
+variable {𝕜 : Type*} [Field 𝕜] {V : Type u} [Fintype V] [DecidableEq V] {C : Type*} [DecidableEq C]
+
+local notation "ed" => edF 𝕜
+local notation "Z" => ZF 𝕜
+local notation "res" => resF 𝕜
 
 /-- At most one class of `r` has more than one point. -/
 def OneClass (r : Setoid V) : Prop := ∀ x y v w, x ≠ y → r x y → v ≠ w → r v w → r x v
 
 /-- Every class of `r` that carries a vector of `M` carries at least three points of `M`. -/
-def Wide (r : Setoid V) (M : Submodule ℚ (V → ℚ)) : Prop :=
+def Wide (r : Setoid V) (M : Submodule 𝕜 (V → 𝕜)) : Prop :=
   ∀ v, (∃ m ∈ M, m v ≠ 0) → ∃ y z, y ≠ v ∧ z ≠ v ∧ y ≠ z ∧ r v y ∧ r v z ∧
     (∃ m ∈ M, m y ≠ 0) ∧ ∃ m ∈ M, m z ≠ 0
 
-lemma res_one {r : Setoid V} (h : OneClass r) {x y : V} (hxy : x ≠ y) (hr : r x y) {m : V → ℚ}
+lemma res_one {r : Setoid V} (h : OneClass r) {x y : V} (hxy : x ≠ y) (hr : r x y) {m : V → 𝕜}
     (hm : m ∈ Z r) : res r x m = m := by
   have h1 : Z r ≤ LinearMap.eqLocus (res r x) LinearMap.id := le_ofSub.1 (by
     intro v w hvw
@@ -34,7 +38,7 @@ lemma res_one {r : Setoid V} (h : OneClass r) {x y : V} (hxy : x ≠ y) (hr : r 
 variable (σ : C → Setoid V)
 
 /-- The relation space is closed under restriction to classes of the join. -/
-lemma nn_res (T : Finset C) (z : V) {m : V → ℚ} (hm : m ∈ nn (fun c => Z (σ c)) T T) :
+lemma nn_res (T : Finset C) (z : V) {m : V → 𝕜} (hm : m ∈ nn (fun c => Z (σ c)) T T) :
     res (T.sup σ) z m ∈ nn (fun c => Z (σ c)) T T := by
   have : nn (fun c => Z (σ c)) T T ≤ (nn (fun c => Z (σ c)) T T).comap (res (T.sup σ) z) := by
     refine Finset.sup_le fun a ha m hm => ?_
@@ -46,24 +50,24 @@ lemma nn_res (T : Finset C) (z : V) {m : V → ℚ} (hm : m ∈ nn (fun c => Z (
   exact this hm
 
 /-- The last step: one colour `c` against a connected family `T`. -/
-lemma last_step {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y ∉ K) {c : C} {T : Finset C}
+lemma last_step {K : Submodule 𝕜 (V → 𝕜)} (hK : ∀ x y, x ≠ y → ed x y ∉ K) {c : C} {T : Finset C}
     (hM : Z (σ c) ⊓ Z (T.sup σ) ≤ K) (hN : nn (fun c => Z (σ c)) T T ≤ K)
     (h0 : Z (σ c) ⊓ Z (T.sup σ) ≠ ⊥) (hw : Wide (σ c) (Z (σ c) ⊓ Z (T.sup σ)))
-    {N : Submodule ℚ (V → ℚ)} (h1 : nn (fun c => Z (σ c)) T T ≤ N)
+    {N : Submodule 𝕜 (V → 𝕜)} (h1 : nn (fun c => Z (σ c)) T T ≤ N)
     (h2 : Z (σ c) ⊓ Z (T.sup σ) ≤ N) :
-    finrank ℚ (nn (fun c => Z (σ c)) T T) + 2 ≤ finrank ℚ N := by
+    finrank 𝕜 (nn (fun c => Z (σ c)) T T) + 2 ≤ finrank 𝕜 N := by
   classical
   by_contra hlt
   obtain ⟨m, hm, x, y, hxy, hs, he⟩ := cycle' h0
   have hmN : m ∉ nn (fun c => Z (σ c)) T T := fun h => hK x y hxy (hN (he ▸ nn_res σ T x h))
   -- `N` is spanned by the relations and `m`
-  have h3 : nn (fun c => Z (σ c)) T T ⊔ Submodule.span ℚ {m} = N := by
+  have h3 : nn (fun c => Z (σ c)) T T ⊔ Submodule.span 𝕜 {m} = N := by
     refine Submodule.eq_of_le_of_finrank_le (_root_.sup_le h1 ?_) ?_
     · rw [Submodule.span_singleton_le_iff_mem]; exact h2 hm
-    · have h4 : finrank ℚ (nn (fun c => Z (σ c)) T T) <
-          finrank ℚ ↥(nn (fun c => Z (σ c)) T T ⊔ Submodule.span ℚ {m}) := by
+    · have h4 : finrank 𝕜 (nn (fun c => Z (σ c)) T T) <
+          finrank 𝕜 ↥(nn (fun c => Z (σ c)) T T ⊔ Submodule.span 𝕜 {m}) := by
         refine Submodule.finrank_lt_finrank_of_lt ⟨le_sup_left, fun h => hmN (h ?_)⟩
-        exact (le_sup_right : Submodule.span ℚ {m} ≤ _) (Submodule.mem_span_singleton_self m)
+        exact (le_sup_right : Submodule.span 𝕜 {m} ≤ _) (Submodule.mem_span_singleton_self m)
       omega
   have h5 : ∀ n ∈ Z (σ c) ⊓ Z (T.sup σ), (∀ v, T.sup σ x v → n v = 0) →
       n ∈ nn (fun c => Z (σ c)) T T := by
@@ -108,7 +112,7 @@ lemma last_step {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x 
     obtain ⟨v, hv⟩ := this
     obtain ⟨w, hw, -⟩ := hp v ⟨m, hm, hv⟩
     exact ⟨w, hw⟩
-  obtain ⟨n, hn, hnX, a, -, b, -, hab, -, hr⟩ := cycle (σ c) (T.sup σ) hXne
+  obtain ⟨n, hn, hnX, a, -, b, -, hab, -, hr⟩ := cycle (𝕜 := 𝕜) (σ c) (T.sup σ) hXne
     (fun v hv => hp v ((hX v).1 hv).1) (fun v hv => by
       obtain ⟨⟨n, hn, hnv⟩, hxv⟩ := (hX v).1 hv
       obtain ⟨w, hwv, hs, hnw⟩ := partner hn.2 hnv
@@ -118,11 +122,11 @@ lemma last_step {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x 
   exact hK a b hab (hN (hr ▸ nn_res σ T a h10))
 
 /-- The counting bound. -/
-theorem core {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y ∉ K) :
+theorem core {K : Submodule 𝕜 (V → 𝕜)} (hK : ∀ x y, x ≠ y → ed x y ∉ K) :
     ∀ S : Finset C, (∀ c ∈ S, K ⊓ Z (σ c) ≠ ⊥) →
-    (∀ c ∈ S, OneClass (σ c) ∨ (2 ≤ finrank ℚ ↥(K ⊓ Z (σ c)) ∧ Wide (σ c) (K ⊓ Z (σ c)))) →
-    S.card + finrank ℚ (Z (S.sup σ)) + ∑ c ∈ S, finrank ℚ ↥(K ⊓ Z (σ c)) ≤
-      2 * finrank ℚ ↥(S.sup fun c => K ⊓ Z (σ c)) + ∑ c ∈ S, finrank ℚ (Z (σ c)) := by
+    (∀ c ∈ S, OneClass (σ c) ∨ (2 ≤ finrank 𝕜 ↥(K ⊓ Z (σ c)) ∧ Wide (σ c) (K ⊓ Z (σ c)))) →
+    S.card + finrank 𝕜 (Z (S.sup σ)) + ∑ c ∈ S, finrank 𝕜 ↥(K ⊓ Z (σ c)) ≤
+      2 * finrank 𝕜 ↥(S.sup fun c => K ⊓ Z (σ c)) + ∑ c ∈ S, finrank 𝕜 (Z (σ c)) := by
   classical
   intro S
   induction S using Finset.strongInduction with
@@ -133,28 +137,28 @@ theorem core {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y �
     rw [Finset.nonempty_iff_ne_empty]; rintro rfl
     refine hf ?_
     rw [Finset.sup_empty, Z_bot]; simp
-  set W : C → Submodule ℚ (V → ℚ) := fun c => Z (σ c) with hW
-  have IH : ∀ T, T ⊂ S → T.card + finrank ℚ (Z (T.sup σ)) + ∑ c ∈ T, finrank ℚ ↥(K ⊓ Z (σ c)) ≤
-      2 * finrank ℚ ↥(T.sup fun c => K ⊓ Z (σ c)) + ∑ c ∈ T, finrank ℚ (Z (σ c)) :=
+  set W : C → Submodule 𝕜 (V → 𝕜) := fun c => Z (σ c) with hW
+  have IH : ∀ T, T ⊂ S → T.card + finrank 𝕜 (Z (T.sup σ)) + ∑ c ∈ T, finrank 𝕜 ↥(K ⊓ Z (σ c)) ≤
+      2 * finrank 𝕜 ↥(T.sup fun c => K ⊓ Z (σ c)) + ∑ c ∈ T, finrank 𝕜 (Z (σ c)) :=
     fun T hT => ih T hT (fun c hc => h1 c (hT.1 hc)) fun c hc => h2 c (hT.1 hc)
   have zs : ∀ T : Finset C, Z (T.sup σ) = T.sup W := fun T => Z_finsup T σ
   rw [zs] at hf
   have IH := fun T hT => (zs T ▸ IH T hT)
   have hLU : ∀ T : Finset C, (T.sup fun c => K ⊓ Z (σ c)) ≤ T.sup W :=
     fun T => Finset.sup_mono_fun fun c _ => inf_le_right
-  have hWc : ∀ c, finrank ℚ (W c) = finrank ℚ (Z (σ c)) := fun _ => rfl
+  have hWc : ∀ c, finrank 𝕜 (W c) = finrank 𝕜 (Z (σ c)) := fun _ => rfl
   -- each colour of a smallest counterexample
   have step : ∀ c ∈ S, K ⊓ Z (σ c) = W c ⊓ (S.erase c).sup W ∧
-      S.card + finrank ℚ ↥(S.sup W) + ∑ c ∈ S, finrank ℚ ↥(K ⊓ Z (σ c)) =
-      2 * finrank ℚ ↥(S.sup fun c => K ⊓ Z (σ c)) + ∑ c ∈ S, finrank ℚ (Z (σ c)) + 1 := by
+      S.card + finrank 𝕜 ↥(S.sup W) + ∑ c ∈ S, finrank 𝕜 ↥(K ⊓ Z (σ c)) =
+      2 * finrank 𝕜 ↥(S.sup fun c => K ⊓ Z (σ c)) + ∑ c ∈ S, finrank 𝕜 (Z (σ c)) + 1 := by
     intro c hc
     have i1 := IH _ (Finset.erase_ssubset hc)
     have e1 := dim_sup (W c) ((S.erase c).sup W)
     have e2 := dim_sup (K ⊓ Z (σ c)) ((S.erase c).sup fun c => K ⊓ Z (σ c))
     rw [← Finset.sup_insert, Finset.insert_erase hc] at e1
     rw [← Finset.sup_insert (f := fun c => K ⊓ Z (σ c)), Finset.insert_erase hc] at e2
-    have e3 := Finset.sum_erase_add S (fun c => finrank ℚ ↥(K ⊓ Z (σ c))) hc
-    have e4 := Finset.sum_erase_add S (fun c => finrank ℚ ↥(Z (σ c))) hc
+    have e3 := Finset.sum_erase_add S (fun c => finrank 𝕜 ↥(K ⊓ Z (σ c))) hc
+    have e4 := Finset.sum_erase_add S (fun c => finrank 𝕜 ↥(Z (σ c))) hc
     have e5 := Finset.card_erase_add_one hc
     have l1 : (K ⊓ Z (σ c)) ⊓ ((S.erase c).sup fun c => K ⊓ Z (σ c)) ≤ K ⊓ Z (σ c) := inf_le_left
     have l2 : (K ⊓ Z (σ c)) ⊓ ((S.erase c).sup fun c => K ⊓ Z (σ c)) ≤
@@ -172,16 +176,16 @@ theorem core {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y �
   have hNK : ∀ T ⊆ S, nn W T T ≤ K := fun T hT => (nn_mono hT hT).trans
     (hKS ▸ Finset.sup_le fun c _ => inf_le_left)
   have hdim := dim_nn (W := W) (Finset.Subset.refl S)
-  have hs1 : ∑ c ∈ S, finrank ℚ ↥(K ⊓ Z (σ c)) =
-      ∑ c ∈ S, finrank ℚ ↥(W c ⊓ (S.erase c).sup W) :=
+  have hs1 : ∑ c ∈ S, finrank 𝕜 ↥(K ⊓ Z (σ c)) =
+      ∑ c ∈ S, finrank 𝕜 ↥(W c ⊓ (S.erase c).sup W) :=
     Finset.sum_congr rfl fun c hc => by rw [(step c hc).1]
   rw [← hKS, ← hs1] at hdim
-  have hl : S.card = finrank ℚ ↥(S.sup fun c => K ⊓ Z (σ c)) + 1 := by
-    have a1 : ∑ c ∈ S, finrank ℚ (W c) = ∑ c ∈ S, finrank ℚ (Z (σ c)) := rfl
+  have hl : S.card = finrank 𝕜 ↥(S.sup fun c => K ⊓ Z (σ c)) + 1 := by
+    have a1 : ∑ c ∈ S, finrank 𝕜 (W c) = ∑ c ∈ S, finrank 𝕜 (Z (σ c)) := rfl
     omega
   rw [hKS] at hl
   -- no colour has only one class
-  have h3 : ∀ c ∈ S, 2 ≤ finrank ℚ ↥(K ⊓ Z (σ c)) ∧ Wide (σ c) (K ⊓ Z (σ c)) := by
+  have h3 : ∀ c ∈ S, 2 ≤ finrank 𝕜 ↥(K ⊓ Z (σ c)) ∧ Wide (σ c) (K ⊓ Z (σ c)) := by
     intro c hc
     refine (h2 c hc).resolve_left fun h => ?_
     have e := (step c hc).1
@@ -209,8 +213,8 @@ theorem core {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y �
     have e6 : (P.sup fun c => K ⊓ Z (σ c)) ⊓ ((S \ P).sup fun c => K ⊓ Z (σ c)) = ⊥ :=
       le_bot_iff.1 (h0 ▸ inf_le_inf (hLU P) (hLU (S \ P)))
     rw [e6, finrank_bot] at e2
-    have e3 := Finset.sum_sdiff (f := fun c => finrank ℚ ↥(K ⊓ Z (σ c))) hP
-    have e4 := Finset.sum_sdiff (f := fun c => finrank ℚ ↥(Z (σ c))) hP
+    have e3 := Finset.sum_sdiff (f := fun c => finrank 𝕜 ↥(K ⊓ Z (σ c))) hP
+    have e4 := Finset.sum_sdiff (f := fun c => finrank 𝕜 ↥(Z (σ c))) hP
     have e5 := Finset.card_sdiff_add_card_eq_card hP
     omega
   have hS2 : 2 ≤ S.card := by
@@ -223,11 +227,11 @@ theorem core {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y �
   have hR : (S \ T₁).Nonempty := by
     rw [Finset.sdiff_nonempty]; exact fun h => hnT (Finset.Subset.antisymm hs h)
   have c1 := dim_conn hq T₁ hs hc
-  have c3 : finrank ℚ (nn W T₁ T₁) < finrank ℚ (nn W T₁ S) :=
+  have c3 : finrank 𝕜 (nn W T₁ T₁) < finrank 𝕜 (nn W T₁ S) :=
     Submodule.finrank_lt_finrank_of_lt ⟨nn_mono Finset.Subset.rfl hs, fun h =>
       hq T₁ hs (S \ T₁) Finset.sdiff_subset hi ((inf_le_nn hs).trans h)⟩
   obtain ⟨c4, c4'⟩ := count hs hR h0
-  have c5 : 1 ≤ finrank ℚ ↥(T₁.sup W ⊓ (S \ T₁).sup W) := Submodule.one_le_finrank_iff.2 hi
+  have c5 : 1 ≤ finrank 𝕜 ↥(T₁.sup W ⊓ (S \ T₁).sup W) := Submodule.one_le_finrank_iff.2 hi
   have c6 := Finset.card_sdiff_add_card_eq_card hs
   have c7 := Finset.card_pos.2 hR
   by_cases h1R : (S \ T₁).card = 1
@@ -240,7 +244,7 @@ theorem core {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y �
     have h5 := h3 c hcS
     have h6 := h1 c hcS
     rw [e] at h5 h6
-    have h7 : finrank ℚ (nn W T₁ T₁) + 2 ≤ finrank ℚ (nn W T₁ S) := last_step σ hK (N := nn W T₁ S) (e ▸ inf_le_left) (hNK T₁ hs) h6 h5.2
+    have h7 : finrank 𝕜 (nn W T₁ T₁) + 2 ≤ finrank 𝕜 (nn W T₁ S) := last_step σ hK (N := nn W T₁ S) (e ▸ inf_le_left) (hNK T₁ hs) h6 h5.2
       (nn_mono Finset.Subset.rfl hs) (by
         have := inf_le_nn (W := W) hs
         rw [hcR, Finset.sup_singleton, ← zs, inf_comm] at this
@@ -256,12 +260,12 @@ theorem core {K : Submodule ℚ (V → ℚ)} (hK : ∀ x y, x ≠ y → ed x y �
         Finset.le_sup (f := fun a => W a ⊓ ((S \ T₁).erase a).sup W) hd)
       rw [h10, finrank_bot, ← (step d hdS).1] at h9
       have h11 := (h3 d hdS).1
-      obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le (show 2 ≤ finrank ℚ ↥(T₁.sup W ⊓ (S \ T₁).sup W) by omega)
+      obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le (show 2 ≤ finrank 𝕜 ↥(T₁.sup W ⊓ (S \ T₁).sup W) by omega)
       rw [hk, hj] at c4
       have : (2 + k) * (2 + j) = 4 + 2 * k + 2 * j + k * j := by ring
       rw [this] at c4
       omega
-    · have h9 : 1 ≤ finrank ℚ (nn W (S \ T₁) (S \ T₁)) := Submodule.one_le_finrank_iff.2 h8
+    · have h9 : 1 ≤ finrank 𝕜 (nn W (S \ T₁) (S \ T₁)) := Submodule.one_le_finrank_iff.2 h8
       obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le c5
       rw [hk, hj] at c4
       have : (2 + k) * (1 + j) = 2 + k + 2 * j + k * j := by ring
