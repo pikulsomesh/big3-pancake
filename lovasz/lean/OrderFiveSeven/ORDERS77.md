@@ -70,4 +70,4 @@ Outside programs find the certificates. Lean checks each one in its kernel (`dec
 
 ## Checks
 
-Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. Compiled by calling `lean` directly with `-DmaxSynthPendingDepth=3`, not through `lake`.
+Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. All 542 files that depend on a changed file were compiled again on top of the main branch of 1 January 2027. `leanchecker` accepts `Final77.lean` and the general files; of the large files in `Checked` only a few were run through it. A second Claude session compared the statements with this page, looked for hidden assumptions and found no gap; it did not re-derive every step. Compiled by calling `lean` directly with `-DmaxSynthPendingDepth=3`, not through `lake`.
