@@ -118,6 +118,6 @@ Lean: `MixedTop.hamilton_cycle_of_free`.
 - m ≥ 4,210,850: nothing, by Theorem 15.
 - Smaller m, except what the theorems above cover. Without closed chains of three or four hexagons [sparse/SPARSE.md](sparse/SPARSE.md) settles m ≥ 21.
 
-*With overlap.* See [LARGE_DEGREE.md](LARGE_DEGREE.md): m′ ≥ 4,292,470 is enough for every K, and 19,708 if K contains a reflection.
+*With overlap.* See [LARGE_DEGREE.md](LARGE_DEGREE.md): m′ ≥ 4,292,470 is enough for every K, and 14,482, with five exceptions, if K contains a reflection.
 
 No group of this size was tested by computer. The two counts under Theorem 9 were tested on 193,069 random sets each in 784 small groups (repetitions possible), without a violation. The bounds in step 3 of Theorem 13 were tested on about 190,000 random triples in small groups without a violation; this says little, as no triple had more than two mixed values.
