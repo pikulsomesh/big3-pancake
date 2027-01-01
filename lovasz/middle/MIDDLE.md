@@ -40,7 +40,7 @@ By type of chain, for m prime:
 
 1. [ST] `sources/SMALL_TURNS.md`, sections 2, 3: Lemmas A to D and the Choice (checked by a second session, says SMALL_M.md).
 2. [SC] `sources/SHORT_CHAINS.md`, Lemmas 1 to 4, Proposition 2.
-3. [CH] `chains/CHAINS_WRITTEN.md` in this folder (my earlier text; second check passed): section 3 (2-factor, bags, vertices, lines for z₁ and z₂), the scheme of sections 4 and 5. [CL] = `lovasz/CHAINS.md` in the repository, Theorem 3 (Lean): *X bipartite, 450·err(Z) ≤ m² ⇒ there is F: points → {−1,0,1} with sum 1 on every line, and F ≠ 1_Z at no more than (231/76)·err(Z)/m points.* err(Z) = Σ_lines(|line ∩ Z| − 1)². Also its section 1, step 5.
+3. [CH] `sources/CHAINS.md` (my earlier text; second check passed): section 3 (2-factor, bags, vertices, lines for z₁ and z₂), the scheme of sections 4 and 5. [CL] = `lovasz/CHAINS.md` in the repository, Theorem 3 (Lean): *X bipartite, 450·err(Z) ≤ m² ⇒ there is F: points → {−1,0,1} with sum 1 on every line, and F ≠ 1_Z at no more than (231/76)·err(Z)/m points.* err(Z) = Σ_lines(|line ∩ Z| − 1)². Also its section 1, step 5.
 4. The code bound (DENSE_SHARP.md, Lean): at most 3649 unit vectors in R^14 with all inner products ≤ 0.502.
 5. The min-max formula, PROOF.md section 5. Lemma 1″ of EVEN.md: if a set and its complement have ≥ 2m/3 points each, lines of total weight ≥ 4m/9 meet both (a line has weight 1/m).
 6. X not bipartite, or v odd: Hamilton cycle (NONBIPARTITE.md, PROOF.md). |ac| = 3 and m odd: ORDER3.
