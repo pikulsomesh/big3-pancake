@@ -728,7 +728,7 @@ In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closu
 
 ## The powers of (ab)² form a normal subgroup
 
-`SquareNormal/` proves Theorems 1, 2 and 3 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
+`SquareNormal/` proves Theorems 1 to 4 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
 
 ```lean
 theorem SquareNormal.hamilton_power_of_two {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -751,6 +751,11 @@ theorem SquareNormal.hamilton_invert {G : Type u} [Group G] [Fintype G] (a b c :
       (Subgroup.closure ({b, c, (a * b) ^ 2} : Set G)).index +
       2 * 2 ^ ((orderOf (a * b)).primeFactors.erase 2).card ≤ (Subgroup.closure ({a, b} : Set G)).index + 4) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem SquareNormal.hamilton_commute {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hcomm : Commute c ((a * b) ^ 2)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
 
 Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`. In the third theorem the indices are the numbers n′, n and m of the page, so `hE` says 2ʳ ≤ γ + 1.
@@ -772,5 +777,15 @@ Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the
 | `SquareNormal/More.lean` | two more switched ab-cycles, n − 1 + 2j of them for every j up to γ | 7 |
 | `SquareNormal/Avoid.lean` | among 2ʳ numbers q + 2j one is prime to r given odd primes | 7 |
 | `SquareNormal/Invert.lean` | Theorem 3 | 7 |
+| `SquareNormal/Signed.lean` | graphs with signs at the ends of the edges: z(T), Lemma 4, the mirror image, z = 0 for all trees | 8 |
+| `SquareNormal/Balance.lean` | the signs on the lines, a tree with z(T) = ±1 or ±2 | 8 |
+| `SquareNormal/Central.lean` | such a tree gives a Hamilton cycle | 8 |
+| `SquareNormal/Single.lean` | one line; every group outside the family | 8 |
+| `SquareNormal/Family.lean` | the family, Lemma 5 | 9 |
+| `SquareNormal/Seg.lean` | words in pieces, each with its power of t | 9 |
+| `SquareNormal/Words.lean` | the identities behind the table of section 9 | 9 |
+| `SquareNormal/Pattern.lean` | at least five lines: the word, and that it meets every coset | 9 |
+| `SquareNormal/Tiny.lean` | A = n = 3: the two words with 36 letters | 9 |
+| `SquareNormal/Full.lean` | Theorem 4 | 9 |
 
 The checks listed at the top were run for these files too.
