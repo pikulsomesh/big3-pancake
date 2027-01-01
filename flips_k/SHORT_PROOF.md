@@ -1,6 +1,6 @@
 # A shorter proof for the flips n, n − 1 and k, with a better bound
 
-**Status.** Fully checked in Lean, with nothing assumed: [`lean`](lean/README.md). Written by an AI session, 26 December 2026. This text explains the Lean proof; no human mathematician has reviewed it yet.
+**Status.** Fully checked in Lean, with nothing assumed: [`lean`](lean/README.md). Written by an AI session, 26 December 2026. This text explains the Lean proof. The author of this repository has reviewed it; no independent expert or referee has.
 
 > **Theorem.** Let k ≥ 2, let c be any rearrangement of the first k places with c² = 1, not the identity, and let n ≥ 110 k log₂ k. Then every connected component of the graph on the n! stacks with the moves rₙ, rₙ₋₁ and c has a Hamilton cycle.
 >

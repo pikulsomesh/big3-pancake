@@ -1,6 +1,6 @@
 # Sorting burnt pancakes with the three longest flips: bounds and a fast method
 
-**Status.** This does not settle the conjecture. It proves that the least number of flips can be computed in polynomial time up to an error of O(n log² n), while the number itself can be of order n². The exact value stays open. The proof was written by an AI (Claude) and has had no human review. A second AI session re-derived sections 1 to 5, tested them with its own checker and found no gap. The code `near_optimal_sort.py` checks the statements as described in section 6.
+**Status.** This does not settle the conjecture. It proves that the least number of flips can be computed in polynomial time up to an error of O(n log² n), while the number itself can be of order n². The exact value stays open. The proof was written by an AI (Claude). The author of this repository has reviewed it; no independent expert or referee has. A second AI session re-derived sections 1 to 5, tested them with its own checker and found no gap. The code `near_optimal_sort.py` checks the statements as described in section 6.
 
 **Lean.** The bounds in (b), and that S\* comes out of a fixed number of minimum cuts, are machine-checked in [`lean/`](lean/README.md). The running times are not part of the Lean proof.
 

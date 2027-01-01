@@ -24,4 +24,4 @@ A place is three groups of consecutive classes, one after another in one window,
 
 ## Checks
 Each file was compiled, and `leanchecker` passes on each module. `#print axioms many_places` lists only `propext`, `Classical.choice` and `Quot.sound`.
-There is no `sorry` and no `native_decide`. A full `lake build` was not run, and no person has reviewed the proof.
+There is no `sorry` and no `native_decide`. A full `lake build` was not run. The author of this repository has reviewed the proof; no independent expert or referee has.
