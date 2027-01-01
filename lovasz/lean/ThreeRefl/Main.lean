@@ -163,14 +163,12 @@ theorem state_of_tree {S : Finset (TU (trh a b D) (bagC a b c D g i neg))}
       (Quotient.mk _ (bagC a b c D g i neg (y : G ⧸ D))))) x y hx' hy' rfl rfl
 
 omit I' h' in
-/-- **The curve and one circle, smaller turn.** -/
-theorem state_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
+/-- **The curve and the tree of hexagons, smaller turn.** -/
+theorem tree_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
     (hD : Nat.card D = 2 * orderOf (c * b)) (hN : ReflTiny.Nice (orderOf (c * b)) L) (hv : Even (Nat.card (G ⧸ D))) :
-    ∃ (g : ZMod 2 → G) (i : ZMod 2 → ℕ) (neg : ZMod 2 → Prop) (R : Ring a b c D χ g i neg) (hn : ∀ k, ¬ neg k),
-      ∀ (I' : Invs a (a * b * a) c) (h' : a * (a * b * a) * a = a * b * a * a * (a * b * a)),
-      ∃ st : G → Fin 3, (pat H xb xc E R hn I' h').sys.Inv st ∧
-        (pat H xb xc E R hn I' h').sys.OC (InC b c g i) st ∧
-        ∀ x, Free (hexes3 I' h') (InC b c g i) x → st x ≠ 2 := by
+    ∃ (g : ZMod 2 → G) (i : ZMod 2 → ℕ) (neg : ZMod 2 → Prop), Ring a b c D χ g i neg ∧ (∀ k, ¬ neg k) ∧
+      (∀ k, i k + 1 = n) ∧ ∃ (_ : Fintype (Cyl a b c g i neg)) (S : Finset (TU (trh a b D) (bagC a b c D g i neg))),
+        IsForest (ta (trh a b D) (bagC a b c D g i neg)) S ∧ 2 * S.card + 1 = Fintype.card (Cyl a b c g i neg) := by
   obtain ⟨g, i, neg, R, hi⟩ := ReflMap.exists_ring' H xa xb xc E
   have w := R.wide 0
   have hi0 : i 0 + 1 = n := by omega
@@ -183,14 +181,16 @@ theorem state_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a 
     omega
   have : Fintype (Cyl a b c g i neg) := Fintype.ofFinite _
   obtain ⟨S, hS, hc⟩ := ReflTiny.exists_tree' H I xa xb xc E R hL hD hN hv
-  exact ⟨g, i, neg, R, hn, fun I' h' => state_of_tree H I xa xb xc E R hn I' h' hS (by convert hc)⟩
+  refine ⟨g, i, neg, R, hn, fun k => ?_, this, S, hS, by convert hc⟩
+  rcases t2 0 k with rfl | rfl
+  exacts [hi0, by rw [R.si]; exact hi0]
 
 /-- **One reflection, letters `a`, `aba`, `c`, smaller turn.** The order of `bc` may be odd or even. -/
 theorem cycle_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
     (hD : Nat.card D = 2 * orderOf (c * b)) (hN : ReflTiny.Nice (orderOf (c * b)) L) (hv : Even (Nat.card (G ⧸ D))) (v : G) :
     ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
-  obtain ⟨g, i, neg, R, hn, h⟩ := state_of_fl H I xa xb xc E h2n hL hD hN hv
-  obtain ⟨st, h3, h4, h5⟩ := h I' h'
+  obtain ⟨g, i, neg, R, hn, -, _, S, hS, hc⟩ := tree_of_fl H I xa xb xc E h2n hL hD hN hv
+  obtain ⟨st, h3, h4, h5⟩ := state_of_tree H I xa xb xc E R hn I' h' hS hc
   exact (pat H xb xc E R hn I' h').ham h3 h5 h4 _ (fun x => adj3 I' x c (by simp)) (fun x => adj3 I' x a (by simp))
     (fun x => adj3 I' x (a * b * a) (by simp)) v
 
