@@ -1,6 +1,6 @@
 # The straight walk: |abac| large, and a generator of order 6
 
-**Status.** Theorems 1 to 8 are proved in Lean with nothing assumed ([lean/Straight](lean/Straight)). Written by AI sessions on 31 December 2026 and 1 January 2027. For Theorems 1 to 3 a second AI session re-derived sections 1 to 5, compared the statements with Lean, compiled the files, and built about 550 cycles with its own program. It found no gap. It did not search the literature or check again the older pages used here. Theorems 4 to 8 were added on 1 January 2027 (section 6), and nobody else has checked them yet. No human has reviewed any of this. We have not searched the literature, so do not call it new. The cases (ab)³ = 1, a² = x⁶ = 1 and two generators with one of order 6 remain open in general, see section 8.
+**Status.** Theorems 1 to 8 are proved in Lean with nothing assumed ([lean/Straight](lean/Straight)). Written by AI sessions on 31 December 2026 and 1 January 2027. For Theorems 1 to 3 a second AI session re-derived sections 1 to 5, compared the statements with Lean, compiled the files, and built about 550 cycles with its own program. It found no gap. It did not search the literature or check again the older pages used here. Theorems 4 to 8 were added on 1 January 2027 (section 6). The second session checked them in the same way and found no gap. Its program walked 126 cycles for Theorems 4 and 5. It did not test part (c) of Theorem 4 or the paths. No human has reviewed any of this. We have not searched the literature, so do not call it new. The cases (ab)³ = 1, a² = x⁶ = 1 and two generators with one of order 6 remain open in general, see section 8.
 
 ## Results
 
@@ -129,11 +129,11 @@ So X has a Hamilton cycle as soon as there is an independent connecting set 𝓕
 
 **Symmetry.** G acts on X and maps points to points. We use:
 
-**(H2)** G is transitive on the vertices of the hexagons of each kind. There is one kind of hexagons, or there are two and each point lies on equally many of both.
+**(H2)** G is transitive on the pairs of a hexagon and a point on it, for the hexagons of each kind. There is one kind of hexagons, or there are two and each point lies on equally many of both.
 
-There is one kind in Theorems 1 and 2, and there are two in Theorem 3. In particular G is transitive on points.
+There is one kind in Theorems 1 and 2, and there are two in Theorem 3. In these theorems G is even transitive on the vertices of the hexagons of each kind. From (H2) it follows that G is transitive on points, and that for every hexagon some element of G maps it to itself and permutes its three points cyclically.
 
-**Cuts.** Let a set of points and its complement both have at least 2n/3 elements. Then at least 4n²/9 hexagons are *cut*, that is, have points in both. This is Lemma 1″ of [EVEN.md](EVEN.md) with d = 2n. For a set with fewer than about 4n/3 points one counts pairs of points. For larger sets, take a set A with the fewest cut hexagons, and among these one with the fewest points. Then every translate of A is equal to A or disjoint from it. With one kind of hexagons this means that no hexagon has exactly two points in A, and by connectedness none has three. So all hexagons on A are cut. With two kinds it can also happen that A contains every hexagon of one kind that it meets, while a hexagon of the other kind has at most one point in A. Then A contains the n neighbours of each of its points along the n/2 hexagons of the first kind. So A has at least n + 1 points, and for each of them n/2 hexagons of the second kind are cut, which is enough.
+**Cuts.** Let a set of points and its complement both have at least 2n/3 elements. Then at least 4n²/9 hexagons are *cut*, that is, have points in both. This is Lemma 1″ of [EVEN.md](EVEN.md) with d = 2n. For a set with fewer than about 4n/3 points one counts pairs of points. For larger sets, take a set A with the fewest cut hexagons, and among these one with the fewest points. Then every translate of A is equal to A or disjoint from it. With one kind of hexagons this means that no hexagon has exactly two points in A, because we can permute its points cyclically, and by connectedness none has three. So all hexagons on A are cut. With two kinds it can also happen that A contains every hexagon of one kind that it meets, while a hexagon of the other kind has at most one point in A. Then A contains the n neighbours of each of its points along the n/2 hexagons of the first kind. So A has at least n + 1 points, and for each of them n/2 hexagons of the second kind are cut, which is enough.
 
 **The system.** So the free triples on V satisfy: a vertex of weight 1 is on n triples, a vertex of weight 2 on 2n − 2; two vertices x and y are on at most w(x)w(y) common triples; there are n vertices of weight 2, and the total weight is at least 2n; and a set of vertices with weight at least 2n/3 inside and outside is cut by at least 4n²/9 − n triples. These are the properties used in [EXPLODE_SHARP.md](EXPLODE_SHARP.md), sections 2 to 8 (for n ≤ 12 with the exact minimum of the cuts, 20, 33, 49 and 68 for n = 6, 8, 10 and 12, in place of 4n²/9; in the case with two kinds above at least n(n + 1)/2 hexagons are cut, that is 21, 36, 55 and 78). They give:
 
@@ -237,7 +237,7 @@ With section 2 this completes the proof of Theorems 1 and 2 (a). ∎
 
 Now sections 2 to 5 apply to X′, with K in place of G, and give a Hamilton cycle of X′ under (a) or (b). Three remarks:
 
-- (H2) is used only in this form: the group is transitive on the pairs of a hexagon and a point on it, for the hexagons of each kind. This holds in (i), although K has two orbits of vertices.
+- (H2) holds in (i), as we saw, although K has two orbits of vertices there.
 - In (ii) all hexagons on the point P get the state E. In the proof of Theorem 3 the second kind got another state, because there the links were contracted at the end.
 - X′ is bipartite in (i). So section 5 covers all odd n ≥ 27. In (ii) n is even. In section 4 the three points of a hexagon have to be different. In (i) this says that a² is not in D, and in (ii) it is always true.
 
