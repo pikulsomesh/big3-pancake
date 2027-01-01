@@ -25,7 +25,7 @@ K₀ is the group of the powers of bc in K, m′ = |bc|/|K₀|, and d = 2|bc|/|K
 Suppose X has no Hamilton cycle. Then K″ contains a reflection r, with (r · aba)² ∉ K″₀, m″ is even, and all of the following hold.
 
 1. X is bipartite ([NONBIPARTITE.md](NONBIPARTITE.md)), and each of D, D′, D″ has even index in G ([PROOF.md](PROOF.md), [THREE_ORDERS.md](THREE_ORDERS.md), Theorem 5).
-2. |ac| ≥ 5 and |bc| ≥ 5 ([ORDER3_ALL.md](ORDER3_ALL.md), [ORDER4.md](ORDER4.md), [GIRTH_OTHER.md](GIRTH_OTHER.md)), and m″ ≥ 6, so |abac| ≥ 6 (for m″ = 4 use [THIRD_EVEN.md](THIRD_EVEN.md), Theorem 1 (a)).
+2. |ac| ≥ 5 and |bc| ≥ 5 ([ORDER3_ALL.md](ORDER3_ALL.md), [ORDER4.md](ORDER4.md), [GIRTH_OTHER.md](GIRTH_OTHER.md)), and m″ ≥ 8, so |abac| ≥ 8 (for m″ = 4 and 6 use [THIRD_EVEN.md](THIRD_EVEN.md), Theorem 1 (a) and (d)).
 3. |bc|/|K₀| < 4,292,470, and the same for |ac| ([LARGE_DEGREE.md](LARGE_DEGREE.md), Theorem 1). If |bc| is even, then |bc|/|K₀| < 14,482 or it is one of 14,760, 15,120, 15,480, 15,840, 16,200, and the same for |ac| (Theorem 24 there).
 4. |bc| is odd and K contains only powers of bc, or |bc| is even and K is skew with m′ even ([EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md), Theorems 8 and 9; LARGE_DEGREE.md, Theorem 27). The same holds for |ac| and K′.
 5. If |ac| is odd, then 4|abac| > h·d, where h is the number of powers of abac in D. If |bc| is odd, the same holds with a and b exchanged ([THREE_ORDERS.md](THREE_ORDERS.md), Theorem 1).
@@ -50,7 +50,7 @@ If K = K′ = 1, then |ac| and |bc| are both odd, and {|ac|, |bc|} is not {5, 5}
 |---|---|
 | only powers of abac, or K″ = 1 | nothing ([STRAIGHT_THREE.md](STRAIGHT_THREE.md), [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md), [SHORT_ABAC.md](short_abac/SHORT_ABAC.md)) |
 | K″ has a reflection, m″ odd | nothing ([THIRD_ODD.md](THIRD_ODD.md)) |
-| K″ has a reflection r with (r · aba)² ∉ K″₀, m″ even | Write r = (c · aba)ᵏ · aba modulo K″₀, with \|k\| ≤ m″/2. Call g a period if g divides m″ and x = (c · aba)ᵍ has [x, axa] ∈ K″₀ and (x · ab)³ ∈ K″₀. If m″ is the only period: k is not prime to m″, and m″ is 6, 8, 10 or 12, or m″ is 24, 30, 36, 40, 42 or 48 and some two points (cosets of D″) on a common hexagon have more than 2 common neighbours. If there is a period below m″: k ≠ ±1, and 10\|k\| > m″ + 5 if m″ ≥ 100; and if m″ ≥ 12,896, some period is below 384 or is 420 or 660 ([THIRD_EVEN.md](THIRD_EVEN.md)). Less in many cases (THREE_ORDERS.md, Theorem 7 (b)) |
+| K″ has a reflection r with (r · aba)² ∉ K″₀, m″ even | Write r = (c · aba)ᵏ · aba modulo K″₀, with \|k\| ≤ m″/2. Call g a period if g divides m″ and x = (c · aba)ᵍ has [x, axa] ∈ K″₀ and (x · ab)³ ∈ K″₀. If m″ is the only period: m″ = 8 and k = ±2, or k is not prime to m″, m″ is 24, 30, 36, 40, 42 or 48 and some two points (cosets of D″) on a common hexagon have more than 2 common neighbours. If there is a period below m″: m″ ≥ 8 and k ≠ ±1, and 10\|k\| > m″ + 5 if m″ ≥ 100; and if m″ ≥ 12,896, some period is below 384 or is 420 or 660 ([THIRD_EVEN.md](THIRD_EVEN.md)). Less in many cases (THREE_ORDERS.md, Theorem 7 (b)) |
 | K″ has a reflection r with (r · aba)² ∈ K″₀ | nothing ([THIRD_SQUARE.md](THIRD_SQUARE.md)) |
 
 Section 2 and the first table still apply, so there is no open group in which |bc|/|K₀| or |ac|/|K′₀| is large.

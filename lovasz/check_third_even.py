@@ -74,9 +74,11 @@ def cases(m, k, periods, L):
         out.append('1 (a)')
     if m >= 100 and 10 * k <= m + 5:
         out.append('1 (b)')
-    if L <= 2 and (gcd(k, m) == 1 or m >= 13):
+    if L <= 2 and (gcd(k, m) == 1 or m != 8):
         out.append('1 (c)')
-    if periods == [m] and (gcd(k, m) == 1 or m >= 13 and m not in (24, 30, 36, 40, 42, 48)):
+    if m == 6 or m == 10 and k % 2 == 0 or m == 12 and k % 4 == 0:
+        out.append('1 (d)')
+    if periods == [m] and (gcd(k, m) == 1 or m not in (8, 24, 30, 36, 40, 42, 48)):
         out.append('2 (a)')
     return out
 
