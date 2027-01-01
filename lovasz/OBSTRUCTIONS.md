@@ -1,6 +1,6 @@
 # Looking for a counterexample to the Lovász conjecture
 
-**Status, 26 December 2026.** No counterexample found. This note says which reasons for having no Hamilton cycle are impossible in a vertex-transitive graph, why the way the known exceptions arise cannot be repeated with more than three neighbours per vertex, and what was searched. Sections 2 and 3 are proved, with Lean proofs in [`lean/Obstructions`](lean/Obstructions). Section 4 is computed. Section 5 is a heuristic. A second AI session re-derived sections 2 to 4 and found no gap; it did not rerun the searches or compile the Lean files. No human has reviewed any of it.
+**Status, 26 December 2026.** No counterexample found. This note says which reasons for having no Hamilton cycle are impossible in a vertex-transitive graph, why the way the known exceptions arise cannot be repeated with more than three neighbours per vertex, and what was searched. Sections 2 and 3 are proved, with Lean proofs in [`lean/Obstructions`](lean/Obstructions). Section 4 is computed. Section 5 is a heuristic. A second AI session re-derived sections 2 to 4 and found no gap; it did not rerun the searches or compile the Lean files. No independent expert has reviewed any of it.
 
 All graphs are finite, simple and connected. d is the valency, n the number of vertices, and δ(S) the set of edges leaving the vertex set S.
 

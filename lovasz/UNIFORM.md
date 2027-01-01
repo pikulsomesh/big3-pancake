@@ -1,6 +1,6 @@
 # The hard case without the overlap condition
 
-**Status.** Written proofs with computer checks (section 6), by an AI session. A second AI session re-derived sections 2 to 4 and found no gap. No human has reviewed it yet. It uses [PROOF.md](PROOF.md), [HARD_CASE.md](HARD_CASE.md) and [RANDOM_WALKS.md](RANDOM_WALKS.md), and their notation. Credits are in [PRIOR_WORK.md](PRIOR_WORK.md). The full Lovász conjecture remains open.
+**Status.** Written proofs with computer checks (section 6), by an AI session. A second AI session re-derived sections 2 to 4 and found no gap. No independent expert has reviewed it yet. It uses [PROOF.md](PROOF.md), [HARD_CASE.md](HARD_CASE.md) and [RANDOM_WALKS.md](RANDOM_WALKS.md), and their notation. Credits are in [PRIOR_WORK.md](PRIOR_WORK.md). The full Lovász conjecture remains open.
 
 ## 1. Results
 

@@ -1,6 +1,6 @@
 # A case of the Lovász conjecture: three involutions, two with product of order 3
 
-**Status.** A written proof with computer checks of its steps (section 8). Written by an AI session. A second AI session re-derived sections 2 to 7 by hand and found no gap, taking the cited theorems as given. No human has reviewed it yet. The theorem also has a Lean proof, by a shorter argument: [SYMMETRY.md](SYMMETRY.md), [lean/PathTheorem](lean/PathTheorem). The full Lovász conjecture remains open, and this does not settle it.
+**Status.** A written proof with computer checks of its steps (section 8). Written by an AI session. A second AI session re-derived sections 2 to 7 by hand and found no gap, taking the cited theorems as given. No independent expert has reviewed it yet. The theorem also has a Lean proof, by a shorter argument: [SYMMETRY.md](SYMMETRY.md), [lean/PathTheorem](lean/PathTheorem). The full Lovász conjecture remains open, and this does not settle it.
 
 ## 1. Result
 

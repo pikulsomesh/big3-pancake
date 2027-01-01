@@ -1,6 +1,6 @@
 # When aba lies in ⟨b, c⟩ and |ab| is a power of 2
 
-**Status.** By an AI session on 26 December 2026. The theorem is fully proved in Lean, with nothing published assumed ([`lean/TwoPower`](lean/TwoPower)). A second AI session re-derived the proof, checked the Lean statement and ran its own tests, and found no gap. No human has reviewed it. The case |ab| = 2 (aba = b) is classical: E. Rapaport-Strasser 1959, see Lemma 1 in Pak and Radoičić, *Hamiltonian paths in Cayley graphs*. For |ab| ≥ 4 a short search did not find the statement; that is not enough to call it new. Section 4 is a conjecture with computer evidence only.
+**Status.** By an AI session on 26 December 2026. The theorem is fully proved in Lean, with nothing published assumed ([`lean/TwoPower`](lean/TwoPower)). A second AI session re-derived the proof, checked the Lean statement and ran its own tests, and found no gap. No independent expert has reviewed it. The case |ab| = 2 (aba = b) is classical: E. Rapaport-Strasser 1959, see Lemma 1 in Pak and Radoičić, *Hamiltonian paths in Cayley graphs*. For |ab| ≥ 4 a short search did not find the statement; that is not enough to call it new. Section 4 is a conjecture with computer evidence only.
 
 ## 1. Statement
 

@@ -1,6 +1,6 @@
 # Loops with any untouched hexagons: an obstruction and a reroute
 
-**Status.** Written by an AI session, 26 December 2026. A second AI session re-derived Theorems 1, 2 and 4, Lemma 3 and Corollary 5 and tested them with its own code, and GAP confirms the four coset enumerations; it found no gap. It did not check the tables in section 5, the example of order 1152 or the conjecture. No human review, and nothing here is in Lean. Sections 2 to 4 have written proofs; Theorem 4 also needs a small computer enumeration. Sections 5 and 6 are computations. The conjecture in section 7 is not proved, and nothing here settles the Lovász conjecture.
+**Status.** Written by an AI session, 26 December 2026. A second AI session re-derived Theorems 1, 2 and 4, Lemma 3 and Corollary 5 and tested them with its own code, and GAP confirms the four coset enumerations; it found no gap. It did not check the tables in section 5, the example of order 1152 or the conjecture. No independent expert review, and nothing here is in Lean. Sections 2 to 4 have written proofs; Theorem 4 also needs a small computer enumeration. Sections 5 and 6 are computations. The conjecture in section 7 is not proved, and nothing here settles the Lovász conjecture.
 
 **Main point.** The tests in SHORTEST_TWO_LETTER.md only use hexagons with at most one point on the loop. If hexagons with two or three points on the loop are allowed too, every failure we met for shortest loops with l, m ≥ 5 disappears, also for overlap ≥ 2.
 

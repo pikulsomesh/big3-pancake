@@ -1,6 +1,6 @@
 # Three involutions with (ab)³ = 1 and small orders of ac and bc, in Lean
 
-This is Theorem A of [`order6/ORDER6.md`](../../order6/ORDER6.md). Nothing published is assumed, and no result of a program is trusted: every relation that the written proof excludes by computer is excluded here by a certificate that the kernel of Lean checks. A second AI session compiled the files, compared the statement with the written theorem and found no gap; it read `Large.lean`, `Lemma5.lean` and `Cliques.lean` only through their use in the theorem. No human has reviewed the statement or the proof.
+This is Theorem A of [`order6/ORDER6.md`](../../order6/ORDER6.md). Nothing published is assumed, and no result of a program is trusted: every relation that the written proof excludes by computer is excluded here by a certificate that the kernel of Lean checks. A second AI session compiled the files, compared the statement with the written theorem and found no gap; it read `Large.lean`, `Lemma5.lean` and `Cliques.lean` only through their use in the theorem. No independent expert has reviewed the statement or the proof.
 
 ## The statement
 

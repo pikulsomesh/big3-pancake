@@ -1,6 +1,6 @@
 # Hamilton cycles when the connection set is closed under conjugation
 
-**Status.** Theorem 1 and Corollaries 2 to 4 are proved below and in Lean, with nothing assumed ([`lean/NormalCayley`](lean/NormalCayley)). A second AI session compiled the Lean files, re-derived sections 2 to 4 and found no gap. No human has reviewed them. Section 5 has a consequence of cited theorems that is *not* in Lean. The full Lovász conjecture remains open.
+**Status.** Theorem 1 and Corollaries 2 to 4 are proved below and in Lean, with nothing assumed ([`lean/NormalCayley`](lean/NormalCayley)). A second AI session compiled the Lean files, re-derived sections 2 to 4 and found no gap. No independent expert has reviewed them. Section 5 has a consequence of cited theorems that is *not* in Lean. The full Lovász conjecture remains open.
 
 **Update.** [CONJUGATION.md](CONJUGATION.md) proves Corollary 2 for *every* finite group, by a shorter argument. So sets closed under conjugation are settled for undirected graphs, and section 5 below is superseded. Theorem 1 and Corollaries 3 and 4 still say more about digraphs and about sets that are only invariant under a subgroup.
 

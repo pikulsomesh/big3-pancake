@@ -2,7 +2,7 @@
 
 This folder has the count behind Theorem A of [`FACE_ALL.md`](../../FACE_ALL.md) for every degree d ≥ 12, and Theorem 2 of [`FACE_SMALL.md`](../../FACE_SMALL.md) (d ≥ 40) with its Hamilton cycle. The latter contains Theorem 1 and Corollaries 2 and 3 of [`FACE_ANY.md`](../../FACE_ANY.md) and Theorem M⁺ of [`FACE_DENSE.md`](../../FACE_DENSE.md). Nothing published is assumed. The Hamilton cycles for all degrees are in [`FaceAll`](../FaceAll/README.md).
 
-A second AI session rebuilt an earlier version, for d ≥ 40 only, checked its statements and found no gap. The statements for d ≥ 40 are unchanged. The count has since been replaced by the one below, which no second reader has checked. No human has reviewed the statements or the proof.
+A second AI session rebuilt an earlier version, for d ≥ 40 only, checked its statements and found no gap. The statements for d ≥ 40 are unchanged. The count has since been replaced by the one below, which no second reader has checked. No independent expert has reviewed the statements or the proof.
 
 Theorem 1 of `FACE_SMALL.md` (d ≥ 8 with a condition) and Corollary 4 of `FACE_ANY.md` (a face that visits points several times) are in [`FaceSmall`](../FaceSmall/README.md).
 

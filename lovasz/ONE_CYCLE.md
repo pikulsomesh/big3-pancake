@@ -1,6 +1,6 @@
 # The symmetric loop leaves one cycle
 
-**Status.** Written proof with a computer check (section 5), by an AI session. A second AI session re-derived it, ran its own code and found no gap. No human has reviewed it yet. This is *half* of what the symmetric loop needs. The other half, a forest of triples (section 4), is open in general, and so is the bipartite case of (ab)³ = 1.
+**Status.** Written proof with a computer check (section 5), by an AI session. A second AI session re-derived it, ran its own code and found no gap. No independent expert has reviewed it yet. This is *half* of what the symmetric loop needs. The other half, a forest of triples (section 4), is open in general, and so is the bipartite case of (ab)³ = 1.
 
 ## 1. Statement
 

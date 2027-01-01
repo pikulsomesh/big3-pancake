@@ -1,6 +1,6 @@
 # The loop (abac)^k and limits of groups
 
-**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived all proofs by hand and found no gap, taking the cited project results as given. It tested Lemma 2 with its own program, but did not rerun the test table. No human review, and nothing here is in Lean. The proofs are written out in full, but they use published theorems (quoted from memory) and results of this project, listed in section 2. We did not search the literature for these statements, so do not call them new. This does **not** prove the target of FINITELY_MANY.md; section 8 says exactly what is missing.
+**Status.** Written by an AI session, 27 December 2026. A second AI session re-derived all proofs by hand and found no gap, taking the cited project results as given. It tested Lemma 2 with its own program, but did not rerun the test table. No independent expert review, and nothing here is in Lean. The proofs are written out in full, but they use published theorems (quoted from memory) and results of this project, listed in section 2. We did not search the literature for these statements, so do not call them new. This does **not** prove the target of FINITELY_MANY.md; section 8 says exactly what is missing.
 
 **Main points.**
 

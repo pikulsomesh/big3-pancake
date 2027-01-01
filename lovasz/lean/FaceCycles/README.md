@@ -1,6 +1,6 @@
 # Faces that leave several cycles, and faces with more than d/2 points, in Lean
 
-This is [`FACE_CYCLES.md`](../../FACE_CYCLES.md). Nothing published is assumed. No human has reviewed the statements. The AI session that wrote the page has read them against the page and found that they match; it did not recompile them. This includes `forest_of_fan_odd`, which was added later.
+This is [`FACE_CYCLES.md`](../../FACE_CYCLES.md). Nothing published is assumed. No independent expert has reviewed the statements. The AI session that wrote the page has read them against the page and found that they match; it did not recompile them. This includes `forest_of_fan_odd`, which was added later.
 
 **Not in Lean:** the example of order 36,288 in section 0, the tests, and Theorem B for forests F₀ other than the path with two edges. By Theorem E the path is the best choice: it needs the fewest points and the fewest cycles. Theorem B (1) is contained in Theorem E (1).
 

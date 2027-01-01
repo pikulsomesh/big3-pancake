@@ -1,6 +1,6 @@
 # One face when ⟨b, c⟩ and a⟨b, c⟩a overlap, in Lean
 
-This is [`FACE_OVERLAP.md`](../../FACE_OVERLAP.md): Theorems 1, 1', 3, 4, 5, 7 and 8, Corollary 2, Lemma 6, facts 1.1 to 1.7 and 5.1 to 5.3. Nothing published is assumed. A second AI session compared the statements of PRs 143 and 145 with the page. The differences it found are repaired since; it has not read the repaired statements. No human has reviewed them.
+This is [`FACE_OVERLAP.md`](../../FACE_OVERLAP.md): Theorems 1, 1', 3, 4, 5, 7 and 8, Corollary 2, Lemma 6, facts 1.1 to 1.7 and 5.1 to 5.3. Nothing published is assumed. A second AI session compared the statements of PRs 143 and 145 with the page. The differences it found are repaired since; it has not read the repaired statements. No independent expert has reviewed them.
 
 ## The setting
 

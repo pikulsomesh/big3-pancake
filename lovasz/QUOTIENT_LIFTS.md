@@ -1,6 +1,6 @@
 # Lifting Hamilton cycles from quotients
 
-**Status.** Written proofs by an AI session, with computer checks (section 5). A second AI session re-derived them and found no gap, taking the cited theorems as given. No human has reviewed them. The full Lovász conjecture remains open. These are reductions: they say that some graphs are hamiltonian if smaller ones are.
+**Status.** Written proofs by an AI session, with computer checks (section 5). A second AI session re-derived them and found no gap, taking the cited theorems as given. No independent expert has reviewed them. The full Lovász conjecture remains open. These are reductions: they say that some graphs are hamiltonian if smaller ones are.
 
 X is a finite connected graph with at least 3 vertices, G a group of automorphisms transitive on the vertices, and G_v the stabiliser of v. For N normal in G, X_N is the quotient graph on the N-orbits. All orbits of N have the same size. [w, g] means wgw⁻¹g⁻¹.
 

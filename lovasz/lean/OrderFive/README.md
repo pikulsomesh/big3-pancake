@@ -1,6 +1,6 @@
 # Lean proof of Theorem F (|ac| = |bc| = 5) and Theorem R″ (no short relations)
 
-This folder proves both theorems of [`../../order5/ORDER5.md`](../../order5/ORDER5.md) in Lean. No published theorem is assumed. No human has reviewed the written argument, and we have not checked whether it is new.
+This folder proves both theorems of [`../../order5/ORDER5.md`](../../order5/ORDER5.md) in Lean. No published theorem is assumed. No independent expert has reviewed the written argument, and we have not checked whether it is new.
 
 ## Theorem F
 

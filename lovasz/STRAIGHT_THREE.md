@@ -1,6 +1,6 @@
 # Every overlap of rotations: the last case |abac| = 3|K|
 
-**Status.** The theorem is proved in Lean with nothing assumed ([lean/StraightThree](lean/StraightThree)). Written by an AI session on 1 January 2027. A second Claude checked commit 89764ab and found no gap. It took the Cut Lemma, section 5 of STRAIGHT.md and the three theorems of EVEN_OVERLAP_SMALL.md as given. Its own program found a Hamilton cycle in 92 of 92 groups. No human has reviewed it. We have not searched the literature, so do not call it new.
+**Status.** The theorem is proved in Lean with nothing assumed ([lean/StraightThree](lean/StraightThree)). Written by an AI session on 1 January 2027. A second Claude checked commit 89764ab and found no gap. It took the Cut Lemma, section 5 of STRAIGHT.md and the three theorems of EVEN_OVERLAP_SMALL.md as given. Its own program found a Hamilton cycle in 92 of 92 groups. No independent expert has reviewed it. We have not searched the literature, so do not call it new.
 
 ## 1. Result
 

@@ -1,6 +1,6 @@
 # Beyond Cayley graphs: Weyl groups and 3-transpositions
 
-**Status.** This continues section 5 of [SHIFTS.md](SHIFTS.md) and [SHIFTS_GROUPS.md](SHIFTS_GROUPS.md). Everything called a theorem or a lemma below is proved in Lean with nothing assumed ([`lean/Shifts`](lean/Shifts), section 9). A second AI session re-derived sections 2 to 7 (1 January 2027), compared the statements with Lean, compiled the files again and tested the steps on small groups with its own program. It found one missing reason in the text, in the proof of Lemma 5, which is now there, and no other gap. No human has reviewed this file. The general conjecture of SHIFTS.md is still open, and so is the full Lovász conjecture.
+**Status.** This continues section 5 of [SHIFTS.md](SHIFTS.md) and [SHIFTS_GROUPS.md](SHIFTS_GROUPS.md). Everything called a theorem or a lemma below is proved in Lean with nothing assumed ([`lean/Shifts`](lean/Shifts), section 9). A second AI session re-derived sections 2 to 7 (1 January 2027), compared the statements with Lean, compiled the files again and tested the steps on small groups with its own program. It found one missing reason in the text, in the proof of Lemma 5, which is now there, and no other gap. No independent expert has reviewed this file. The general conjecture of SHIFTS.md is still open, and so is the full Lovász conjecture.
 
 ## 1. The question and the result
 

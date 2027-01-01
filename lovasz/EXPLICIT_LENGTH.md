@@ -1,6 +1,6 @@
 # Groups without short extra relations: an explicit length
 
-**Status.** Theorem R′ is proved in Lean with no published theorem assumed, by a variant of this argument: [lean/Explicit](lean/Explicit/README.md). The example groups below are not covered by Lean. This text is a written proof with computer checks, by an AI session. A second AI session re-derived sections 2 to 4 and found no gap. No human has reviewed it. It makes Theorem R of [NO_SHORT_RELATIONS.md](NO_SHORT_RELATIONS.md) explicit and uses Lemmas 14 and 16 from there, the Proposition and Theorem L⁺ of [LOOP.md](LOOP.md), section 4, [PROOF.md](PROOF.md) and [NONBIPARTITE.md](NONBIPARTITE.md). The full Lovász conjecture remains open.
+**Status.** Theorem R′ is proved in Lean with no published theorem assumed, by a variant of this argument: [lean/Explicit](lean/Explicit/README.md). The example groups below are not covered by Lean. This text is a written proof with computer checks, by an AI session. A second AI session re-derived sections 2 to 4 and found no gap. No independent expert has reviewed it. It makes Theorem R of [NO_SHORT_RELATIONS.md](NO_SHORT_RELATIONS.md) explicit and uses Lemmas 14 and 16 from there, the Proposition and Theorem L⁺ of [LOOP.md](LOOP.md), section 4, [PROOF.md](PROOF.md) and [NONBIPARTITE.md](NONBIPARTITE.md). The full Lovász conjecture remains open.
 
 ## 1. Result
 

@@ -1,6 +1,6 @@
 # Switching along loops, in Lean
 
-Machine-checked versions of the results in [`lovasz/LOOP_SURFACE.md`](../../LOOP_SURFACE.md). Nothing published is assumed. No human has reviewed the statements.
+Machine-checked versions of the results in [`lovasz/LOOP_SURFACE.md`](../../LOOP_SURFACE.md). Nothing published is assumed. No independent expert has reviewed the statements.
 
 | result | Lean | file |
 |---|---|---|

@@ -1,6 +1,6 @@
 # When does switching along loops leave a single cycle?
 
-**Status.** Written proof with a computer check, by an AI session. A second AI session re-derived it, tested it in real groups with its own code and found no gap. Theorem P, the five cases and the Corollary are checked in Lean, in [`lean/LoopSurface`](lean/LoopSurface/README.md), by linear algebra instead of topology. No human has reviewed it yet. It settles the count of cycles for *any* loops, with no symmetry. It does not settle which loops exist, or the forest, so the bipartite case of (ab)³ = 1 stays open.
+**Status.** Written proof with a computer check, by an AI session. A second AI session re-derived it, tested it in real groups with its own code and found no gap. Theorem P, the five cases and the Corollary are checked in Lean, in [`lean/LoopSurface`](lean/LoopSurface/README.md), by linear algebra instead of topology. No independent expert has reviewed it yet. It settles the count of cycles for *any* loops, with no symmetry. It does not settle which loops exist, or the forest, so the bipartite case of (ab)³ = 1 stays open.
 
 ## 1. Setting
 

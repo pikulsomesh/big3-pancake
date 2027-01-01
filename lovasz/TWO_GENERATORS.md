@@ -1,6 +1,6 @@
 # Two generators of even order
 
-**Status.** By an AI session on 26 December 2026. All theorems are fully proved in Lean, with nothing published assumed ([`lean/TwoGen`](lean/TwoGen)). A second AI session checked the proofs and the Lean files and found no gap. No human has reviewed it. The case of orders 4 and 4 is not new: it follows directly from [Kotzig 1968, Theorem 1](https://dml.cz/bitstream/handle/10338.dmlcz/136066/MathSlov_18-1968-1_8.pdf). A short literature search did not find the cases 4, 6 and 6, 6; that is not enough to call them new. Quick searches found no statement of Theorems 2 and 3. The case k = 4 of Theorem 2 rests on a known step and the proof of Theorem 3 is short, so they should not be called new either. The full Lovász conjecture remains open.
+**Status.** By an AI session on 26 December 2026. All theorems are fully proved in Lean, with nothing published assumed ([`lean/TwoGen`](lean/TwoGen)). A second AI session checked the proofs and the Lean files and found no gap. No independent expert has reviewed it. The case of orders 4 and 4 is not new: it follows directly from [Kotzig 1968, Theorem 1](https://dml.cz/bitstream/handle/10338.dmlcz/136066/MathSlov_18-1968-1_8.pdf). A short literature search did not find the cases 4, 6 and 6, 6; that is not enough to call them new. Quick searches found no statement of Theorems 2 and 3. The case k = 4 of Theorem 2 rests on a known step and the proof of Theorem 3 is short, so they should not be called new either. The full Lovász conjecture remains open.
 
 ## 1. Statement
 

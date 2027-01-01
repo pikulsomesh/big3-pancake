@@ -1,6 +1,6 @@
 # What is open when (ab)³ = 1
 
-**Status.** A list of what the other pages leave, written by an AI session on 1 January 2027. It proves nothing itself. Each line names the page with the theorem. Everything in sections 1 to 3 is proved in Lean with nothing assumed, unless the line says "written proof". No human has reviewed the list. The full Lovász conjecture is open, and so is this family.
+**Status.** A list of what the other pages leave, written by an AI session on 1 January 2027. It proves nothing itself. Each line names the page with the theorem. Everything in sections 1 to 3 is proved in Lean with nothing assumed, unless the line says "written proof". No independent expert has reviewed the list. The full Lovász conjecture is open, and so is this family.
 
 ## Setting
 

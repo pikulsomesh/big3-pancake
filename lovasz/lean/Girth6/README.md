@@ -101,4 +101,4 @@ The proof that one block forces X to be bipartite follows Lemma 6 (`Quad.lean`).
 
 ## Checks
 
-Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts all files. They were compiled by calling `lean` directly; `lake build` was not run, because the download of prebuilt mathlib is blocked in our environment. No human has reviewed the statements.
+Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. `leanchecker` accepts all files. They were compiled by calling `lean` directly; `lake build` was not run, because the download of prebuilt mathlib is blocked in our environment. No independent expert has reviewed the statements.

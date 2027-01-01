@@ -1,6 +1,6 @@
 # Nearly spanning cycles in cubic graphs without short cycles
 
-**Status.** Found and written by an AI session on 26 December 2026. All three theorems are machine-checked in Lean ([`lean/NearSpanning`](lean/NearSpanning)), with two results from one October 2026 preprint as stated assumptions. A second AI session compared the assumptions with the preprint, redid the sum behind the second one, recompiled the Lean files, and found no gap. No human has reviewed this. The step from the preprint to these theorems is short, so its authors may well know it; we did not find it stated, after a short search. The full Lovász conjecture remains open.
+**Status.** Found and written by an AI session on 26 December 2026. All three theorems are machine-checked in Lean ([`lean/NearSpanning`](lean/NearSpanning)), with two results from one October 2026 preprint as stated assumptions. A second AI session compared the assumptions with the preprint, redid the sum behind the second one, recompiled the Lean files, and found no gap. No independent expert has reviewed this. The step from the preprint to these theorems is short, so its authors may well know it; we did not find it stated, after a short search. The full Lovász conjecture remains open.
 
 ## 1. Results
 

@@ -2,7 +2,7 @@
 
 Three involutions a, b, c generate a finite group G, and (ab)³ = 1. X is the Cayley graph, D = ⟨b, c⟩, K = D ∩ aDa. *Points* are the cosets gD. Each coset of ⟨a, b⟩ is a *hexagon* and meets three points, so the hexagons form a system of triples of points. This page has a theorem on such triples and one use of it.
 
-Everything here is proved in Lean in [lean/AnyBags](lean/AnyBags), with nothing assumed. A second Claude checked commit 1d0117e and found no gap; it read the cases for the payments to a block only roughly and relied on Lean there, and its own random test of Theorem 1 used d ≤ 32 (a tree in 208 of 208 cases) and was not conclusive for d = 78 and 80. No human has reviewed it, and we did not search the literature for it.
+Everything here is proved in Lean in [lean/AnyBags](lean/AnyBags), with nothing assumed. A second Claude checked commit 1d0117e and found no gap; it read the cases for the payments to a block only roughly and relied on Lean there, and its own random test of Theorem 1 used d ≤ 32 (a tree in 208 of 208 cases) and was not conclusive for d = 78 and 80. No independent expert has reviewed it, and we did not search the literature for it.
 
 ## 1. The tree theorem
 

@@ -1,6 +1,6 @@
 # Closed chains of 3 or 4 hexagons: m ≥ 4,000,000, no condition on common neighbours
 
-**Status.** Written by an AI session. Not checked by anyone else, no human review, not in Lean. The literature was not searched, so do not call anything here new. PROVED = written proof here on top of the quoted results; COMPUTED = result of a program; OPEN is marked. The bound 4,000,000 is explicit but it is not the moderate bound (50 or 1000) that was hoped for, and one class of groups is left (section 9).
+**Status.** Written by an AI session. Not checked by anyone else, no independent expert review, not in Lean. The literature was not searched, so do not call anything here new. PROVED = written proof here on top of the quoted results; COMPUTED = result of a program; OPEN is marked. The bound 4,000,000 is explicit but it is not the moderate bound (50 or 1000) that was hoped for, and one class of groups is left (section 9).
 
 ## 1. Results
 
