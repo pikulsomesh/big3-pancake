@@ -1,4 +1,5 @@
-# Puts the Lovász paper on Zenodo as a DRAFT. Publishing is done by hand on Zenodo.
+# Puts the Lovász paper on Zenodo as a DRAFT, and publishes it in the mode "publish",
+# which works only from 2 January 2027, 11:41 Chicago time, and only if every check agrees.
 # Runs only when started by hand, and only from main. The fields come as an input,
 # because the paper is not public yet; the script does not print them.
 name: Zenodo draft of the Lovász paper
@@ -7,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check only reads; write creates or updates the draft"
+        description: "check only reads; write creates or updates the draft; publish is permanent"
         type: choice
-        options: [check, write]
+        options: [check, write, publish]
         default: check
       data:
         description: "JSON with metadata (the Zenodo fields) and md5 (file name to MD5)"

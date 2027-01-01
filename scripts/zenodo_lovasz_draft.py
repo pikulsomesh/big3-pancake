@@ -1,16 +1,21 @@
 """Create, update or check the Zenodo DRAFT of the Lovász paper, with a reserved
-DOI. It never publishes, and it refuses to touch the two published records. The
+DOI. It refuses to touch the two published records. Mode "publish", asked for by
+Somesh, publishes this one draft, only if every check agrees and not before
+11:41 Chicago time on 2 January 2027. The
 token comes from ZENODO_TOKEN; neither the token, nor the fields, nor a full API
 response is printed (the logs are public). Files are uploaded only if they are in
 lovasz/paper/; otherwise they are added on Zenodo by hand and only compared.
 Run by .github/workflows/zenodo-lovasz-draft.yml."""
-import hashlib, html, json, os, pathlib, re, sys
+import datetime, hashlib, html, json, os, pathlib, re, sys
 import urllib.error, urllib.parse, urllib.request
 
 BASE = os.environ.get("ZENODO_BASE", "https://zenodo.org")
 API = BASE + "/api/deposit/depositions"
 DIR = pathlib.Path(__file__).resolve().parent.parent / "lovasz" / "paper"
 PUBLISHED = {25875757, 25805758}  # pancake paper, Big-3 paper
+DRAFT = 25877157  # the only draft that may be published
+NOT_BEFORE = datetime.datetime(2027, 1, 2, 17, 41, tzinfo=datetime.timezone.utc)
+PUBLISH_URL = f"{API}/{DRAFT}/actions/publish"
 
 
 def stop(msg):
@@ -28,17 +33,18 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 OPENER = urllib.request.build_opener(NoRedirect)
-WRITE = False
+WRITE = PUBLISH = False
 
 
 def call(step, method, url, data=None, ctype="application/json", missing_ok=False,
          accept="application/json"):
-    if not url.startswith(BASE + "/api/") or "publish" in url or "/actions" in url:
+    if not url.startswith(BASE + "/api/") or (
+            ("publish" in url or "/actions" in url) and not (PUBLISH and method == "POST" and url == PUBLISH_URL)):
         stop(f"{step}: address not allowed")
     if any(str(i) in url for i in PUBLISHED):
         stop(f"{step}: that is a published record")
-    if method != "GET" and not WRITE:
-        stop(f"{step}: not allowed in check mode")
+    if method != "GET" and not WRITE and url != PUBLISH_URL:
+        stop(f"{step}: not allowed in this mode")
     if data is not None and not isinstance(data, bytes):
         data = json.dumps(data).encode()
     req = urllib.request.Request(url, data=data, method=method, headers={
@@ -86,11 +92,13 @@ def reserved(did):
 
 
 def main():
-    global WRITE
+    global WRITE, PUBLISH
     if not os.environ.get("ZENODO_TOKEN", "").strip():
         stop("the secret ZENODO_TOKEN is empty or missing")
     inputs = json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))["inputs"]
-    WRITE = inputs["mode"] == "write"
+    WRITE, PUBLISH = inputs["mode"] == "write", inputs["mode"] == "publish"
+    if PUBLISH and datetime.datetime.now(datetime.timezone.utc) < NOT_BEFORE:
+        stop("too early to publish; nothing was changed")
     data = json.loads(inputs["data"])
     want, md5 = data["metadata"], data["md5"]
     local = {f: (DIR / f).read_bytes() for f in md5 if (DIR / f).is_file()}
@@ -149,7 +157,7 @@ def main():
     checks["still a draft"] = draft.get("submitted") is False
     doi = reserved(did)
     checks["DOI reserved"] = bool(doi)
-    if have:
+    if have or PUBLISH:
         checks["files and checksums"] = have == md5
     bad = [k for k, ok in checks.items() if not ok]
     for k, ok in checks.items():
@@ -160,6 +168,13 @@ def main():
     if bad:
         stop("the draft differs in: " + ", ".join(bad))
     note(f"All {len(checks)} checks agree: " + ", ".join(checks))
+    if PUBLISH:
+        if did != DRAFT:
+            stop("this is not the draft that was approved; nothing was published")
+        done = call("Publish", "POST", PUBLISH_URL)
+        if done.get("submitted") is not True:
+            stop("Zenodo did not confirm the publication; look at the record before trying again")
+        note(f"PUBLISHED {BASE}/records/{did} | DOI {done.get('doi')}")
 
 
 main()
