@@ -7,8 +7,10 @@ point are left out, the hexagons on this point get their fixed state, and the ot
 switched until one circle is left. The circle is then walked as a closed walk in the Cayley graph, and
 it is checked that it visits every element exactly once.
 
-For the groups of order 148,824 only the hypotheses are checked. The examples of Theorem 4 (c) use the
-older method: no links are left out.
+For the groups PGL(2,53) and PSL(2,53) only the hypotheses are checked. In the examples of Theorem 4 (c),
+Theorem 9 (b) and Theorem 10 (b) no links are left out. The graphs for Theorem 9 are given by a group and generators t, y
+as at the end of section 6. For them the script also counts the 6-cycles on a vertex, and it gives an
+upper bound for the number of automorphisms that fix a vertex.
 
 usage: python3 check_straight.py            the examples of section 7 (about four minutes)
        python3 check_straight.py 4 5        only those of Theorems 4 and 5; 0 is the last group
@@ -82,12 +84,40 @@ class System:
     def __init__(self, kind, tab):
         N = len(tab[0])
         self.kind, self.size, self.tab = kind, N, tab
+
+        def around(x):
+            """The hexagon through x."""
+            c, z, h = x // N, x % N, []
+            for k in range(6):
+                h.append(z + c * N)
+                z = step[c][k % 2][z]
+            assert z == x % N
+            return h
         if kind == 'three':                       # a, b, c; hexagons alternate a and b, links are c
             a, b, c = tab
             step, self.link, self.el = [[a, b]], list(c), list(range(N))
         elif kind == 'six':                       # a, x; hexagons are cosets of <x>, links are a
             a, x = tab
             step, self.link, self.el = [[x, x]], list(a), list(range(N))
+        elif kind == 'coset':
+            # t of order 4, y an involution, s = t^2, and x = sy has order 6. The vertices are the cosets
+            # g<s>. The link of g<s> goes to gt<s>, the hexagon is g<s>, gx<s>, gx^2<s>, ...
+            t, y = tab
+            num, first = [None] * N, []
+            for g in range(N):
+                if num[g] is None:
+                    num[g] = num[t[t[g]]] = len(first)
+                    first.append(g)
+            self.size = len(first)
+            self.link, self.el = [num[t[g]] for g in first], list(range(len(first)))
+
+            def around(x):
+                z, h = first[x], []
+                for k in range(6):
+                    h.append(num[z])
+                    z = y[t[t[z]]]
+                assert z == first[x]
+                return h
         elif kind in ('even', 'evenin', 'braid'):
             # a, b and a subgroup K of index two without b; links go from x in K to xb.
             # even: |a| = 6, a not in K. evenin: |a| = 6, a in K. braid: (ab)^3 = 1, a not in K;
@@ -100,6 +130,18 @@ class System:
                 back[b[x]] = x
             self.link = [back[x] if self.out[x] else b[x] for x in range(N)]
             self.el = list(range(N))
+        elif kind == 'product':
+            # a, b with (ab)^3 = 1; the hexagons are x, xa, xab, ... Two copies of every element: the
+            # first is on the hexagon with xa and xb^-1, the second on the one with xa^-1 and xb
+            def around(x):
+                z, h = x, []
+                for k in range(6):
+                    h.append(z + k % 2 * N)
+                    z = tab[k % 2][z]
+                assert z == x
+                return h
+            self.link = [i + N for i in range(N)] + list(range(N))
+            self.el = list(range(N)) * 2
         else:                                     # a, b of order 6; two copies, links join them
             a, b = tab
             step = [[a, a], [b, b]]
@@ -107,17 +149,13 @@ class System:
             self.el = list(range(N)) * 2
         V = len(self.link)
         self.hex, self.at = [], [None] * V
-        for s, st in enumerate(step):
-            for x in range(N):
-                if self.at[x + s * N] is None and not (kind == 'braid' and self.out[x]):
-                    h, y = [], x
-                    for k in range(6):
-                        h.append(y + s * N)
-                        y = st[k % 2][y]
-                    assert y == x and len(set(h)) == 6
-                    for k, z in enumerate(h):
-                        self.at[z] = (len(self.hex), k)
-                    self.hex.append(h)
+        for x in range(V):
+            if self.at[x] is None and not (kind == 'braid' and self.out[x]):
+                h = around(x)
+                assert len(set(h)) == 6
+                for k, z in enumerate(h):
+                    self.at[z] = (len(self.hex), k)
+                self.hex.append(h)
         # points: circles of links and diagonals
         self.point, self.n = [None] * V, None
         k = 0
@@ -141,21 +179,59 @@ class System:
                     todo.append(y)
         self.connected = len(seen) == V
 
+    def neighbours(self):
+        """The neighbours of every vertex in the graph with the hexagons and the links."""
+        nb = [[y] for y in self.link]
+        for h in self.hex:
+            for i in range(6):
+                nb[h[i]] += [h[i - 1], h[(i + 1) % 6]]
+        return nb
+
+    def stabiliser_bound(self):
+        """An upper bound for the number of automorphisms of this graph that fix a vertex. Fix vertices
+        one after another, until colour refinement separates all vertices. Each of them has at most as
+        many images as there are vertices of its colour."""
+        nb = self.neighbours()
+        col, bound = [0] * len(nb), 1
+        col[0] = 1
+        while True:
+            k = 0
+            while len(set(col)) > k:
+                k = len(set(col))
+                key = [(col[x], *sorted(col[y] for y in nb[x])) for x in range(len(nb))]
+                names = {c: i for i, c in enumerate(sorted(set(key)))}
+                col = [names[c] for c in key]
+            if k == len(nb):
+                return bound
+            cells = {}
+            for x, c in enumerate(col):
+                cells.setdefault(c, []).append(x)
+            c = min((c for c in cells.values() if len(c) > 1), key=len)
+            bound *= len(c)
+            col[c[0]] = k
+
+    def six_cycles(self):
+        """The number of 6-cycles through the first vertex."""
+        nb, walks = self.neighbours(), [[0]]
+        for k in range(5):
+            walks = [w + [y] for w in walks for y in nb[w[-1]] if y not in w]
+        return sum(w[-1] in nb[0] for w in walks) // 2
+
     def opp(self, y):
         h, i = self.at[y]
         return self.hex[h][(i + 3) % 6]
 
     def bipartite(self):
         col, todo = {0: 0}, [0]
+        nb = self.neighbours() if self.kind == 'coset' else list(zip(*self.tab))
         while todo:
             x = todo.pop()
-            for t in self.tab:
-                for y in (t[x],):
-                    if y not in col:
-                        col[y] = 1 - col[x]
-                        todo.append(y)
-                    elif col[y] == col[x]:
-                        return False
+            for y in nb[x]:
+                if y not in col:
+                    col[y] = 1 - col[x]
+                    todo.append(y)
+                elif col[y] == col[x]:
+                    return False
         return True
 
     def no_sign(self):
@@ -164,16 +240,16 @@ class System:
         c = [self.link[a[b[x]]] if not self.out[x] else None for x in range(self.size)]
         return parity([a, c], (1, 1)) is None
 
-    def h1(self):
-        """Three different points on every hexagon, and no two points on two common hexagons.
-        Returns the number n of hexagons on a point, or None."""
+    def h1(self, share=False):
+        """Three different points on every hexagon, and no two points on two common hexagons, unless
+        share is true. Returns the number n of hexagons on a point, or None."""
         seen, cnt = set(), {}
         for h in self.hex:
             P = sorted(self.point[h[i]] for i in range(3))
             if len(set(P)) < 3:
                 return None
             for e in ((P[0], P[1]), (P[0], P[2]), (P[1], P[2])):
-                if e in seen:
+                if e in seen and not share:
                     return None
                 seen.add(e)
             for x in P:
@@ -190,12 +266,17 @@ class System:
         if explode:
             for x in range(V):
                 out[x] = self.point[x] == self.point[0]
+            second, y, s = set(), 0, 0            # every other hexagon around the point
+            while self.kind in ('sixsix', 'product') and (y or not s):
+                if s % 2:
+                    second.add(self.at[y][0])
+                y, s = self.link[self.opp(y)], s + 1
             for h, e in enumerate(self.hex):
                 i = next((i for i in range(6) if out[e[i]]), None)
                 if i is None:
                     continue
                 e = e[i:] + e[:i]
-                two = self.kind == 'sixsix' and e[0] >= self.size
+                two = h in second
                 state[h] = 'F' if two else 'E'
                 for x, y in ((1, 2), (4, 5)) if two else ((1, 5), (2, 4)):
                     mate[e[x]], mate[e[y]] = e[y], e[x]
@@ -289,12 +370,12 @@ class System:
             x = self.link[y]
             if x == first:
                 break
-        if self.kind == 'sixsix':                 # contract the links
+        if self.kind in ('sixsix', 'product'):    # contract the links
             w = [g for i, g in enumerate(w) if g != w[i - 1]]
         return w
 
     def is_hamilton(self, w):
-        nb = [set(t[x] for t in self.tab) for x in range(self.size)]
+        nb = [set(y) for y in (self.neighbours() if self.kind == 'coset' else zip(*self.tab))]
         ok = all(w[i] in nb[w[i - 1]] or w[i - 1] in nb[w[i]] for i in range(len(w)))
         return ok and len(w) == self.size and len(set(w)) == self.size
 
@@ -314,16 +395,23 @@ def describe(kind, tab):
         return '|ax| = %d, |ax^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 1, 1, 1)))
     if kind in ('even', 'evenin'):
         return '|a| = %d, |b| = %d, |ab| = %d, a %s K' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 1)), 'not in' if kind == 'even' else 'in')
+    if kind == 'coset':
+        return '|t| = %d, |y| = %d, |t^2y| = %d, |ty| = %d' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 0, 1)), order(word(tab, 0, 1)))
     if kind == 'braid':
         return '|a| = %d, |b| = %d, |ab| = %d' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 1)))
+    if kind == 'product':
+        return '|a| = %d, |b| = %d, |aba| = %d' % (order(tab[0]), order(tab[1]), order(word(tab, 0, 1, 0)))
     return '|ab| = %d, |a^3b^3| = %d' % (order(word(tab, 0, 1)), order(word(tab, 0, 0, 0, 1, 1, 1)))
 
 
-def run(name, kind, gens, mul, one, build=True, small=False, older=False):
+def run(name, kind, gens, mul, one, build=True, small=False, older=False, odd=False):
     """small: a group in which n is odd and below 27. The theorem says nothing about it.
-    older: an example of Theorem 4 (c), with a condition on K only."""
+    older: an example of Theorem 4 (c), with a condition on K only.
+    odd: an example of Theorem 9 (b) or 10 (b), with an odd number of points and any n."""
     tab = group(gens, mul, one)
     S = System(kind, tab)
+    if kind == 'coset':
+        name += ', order %d; graph' % len(tab[0])
     if older:
         ok = S.connected and S.no_sign()
         line = '%s, order %d: %s; %s' % (name, S.size, describe(kind, tab), 'hypothesis of (c) holds' if ok else 'HYPOTHESIS FAILS')
@@ -333,12 +421,16 @@ def run(name, kind, gens, mul, one, build=True, small=False, older=False):
             line += '; cycle %s' % ('found and walked' if ok else 'NOT FOUND')
         print(line, flush=True)
         return ok
-    n, bip = S.h1(), S.bipartite()
+    n, bip = S.h1(odd), S.bipartite()
     line = '%s, order %d: %s; n = %s, %d points, %sbipartite' % (name, S.size, describe(kind, tab), n, S.points, '' if bip else 'not ')
-    ok = S.connected and n is not None and S.points % 2 == 0 and ((n >= 6 and n % 2 == 0) or n >= 27 or small)
+    ok = S.connected and n is not None and (S.points % 2 == 1 if odd else S.points % 2 == 0 and ((n >= 6 and n % 2 == 0) or (n >= 27 and kind != 'product') or small))
+    if kind == 'coset':
+        c = S.six_cycles()
+        ok &= c == 1
+        line += '; 6-cycles on a vertex: %d; at most %d automorphisms fix a vertex' % (c, S.stabiliser_bound())
     line += '; n is too small for the theorem' if small else '; hypotheses hold' if ok else '; HYPOTHESES FAIL'
     if build and ok:
-        w = S.cycle(random.Random(1))
+        w = S.cycle(random.Random(1), not odd)
         good = w is not None and S.is_hamilton(w)
         line += '; cycle %s (%d components after the first pass, %d steps)' % ('found and walked' if good else 'NOT FOUND', *S.info)
         ok = good
@@ -369,6 +461,12 @@ def perm_order(x):
 def random_gens(rng, kind):
     while True:
         m = rng.randrange(6, 12)
+        if kind == 'product':                     # a has any order, and ab has order 3
+            a = rand_cycles(rng, m, list(range(1, 9)))
+            b = perm_mul(tuple(sorted(range(m), key=lambda i: a[i])), rand_cycles(rng, m, [1, 3]))
+            if perm_order(perm_mul(a, b)) == 3 and perm_order(a) > 2 and perm_order(b) > 2:
+                return a, b
+            continue
         if kind in ('even', 'evenin', 'braid'):
             a, b = rand_cycles(rng, m, [1, 2, 3, 6] if kind != 'braid' else list(range(1, 9))), rand_cycles(rng, m, list(range(1, 9)))
             if kind == 'braid':                   # make ab an element of order 3
@@ -388,7 +486,7 @@ def random_gens(rng, kind):
 
 def random_main(count):
     rng, good = random.Random(2), True
-    for kind in ('three', 'six', 'sixsix', 'even', 'evenin', 'braid'):
+    for kind in ('three', 'six', 'sixsix', 'even', 'evenin', 'braid', 'product'):
         seen = done = 0
         while done < count:
             gens = random_gens(rng, kind)
@@ -401,7 +499,7 @@ def random_main(count):
                 continue
             n = S.h1()
             seen += 1
-            if not S.connected or n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or n >= 27):
+            if not S.connected or n is None or S.points % 2 or not ((n >= 6 and n % 2 == 0) or (n >= 27 and kind != 'product')):
                 continue
             done += 1
             w = S.cycle(rng)
@@ -423,9 +521,9 @@ def perm(m, cycles):
 
 
 def examples(which):
-    def pgl(p, kind, gens, build=True, small=False):
+    def pgl(p, kind, gens, build=True, small=False, name='PGL(2,%d)'):
         mul, norm = mat_mul(p)
-        return run('PGL(2,%d)' % p, kind, [norm(x) for x in gens], mul, (1, 0, 0, 1), build, small)
+        return run(name % p, kind, [norm(x) for x in gens], mul, (1, 0, 0, 1), build, small)
 
     def sym(m, kind, *gens, name='S_%d', older=False):
         m = m + 2 if 'Z' in name else m
@@ -466,6 +564,19 @@ def examples(which):
         ok &= sym(7, 'braid', '06 14235', '04316 25')
         ok &= sym(7, 'braid', '045126', '0163 254')
         ok &= pgl(53, 'braid', [(1, 32, 48, 33), (1, 35, 12, 47)], False)
+    if 9 in which:
+        print('Theorem 9 (a), (b): t, y. In (b) t and y are (0 1 2 3) and (0 4) on five symbols, and z -> -z and z -> 1 - z modulo 25')
+        ok &= sym(7, 'coset', '0213 56 78', '06 13 24 78', name='S_%d x Z/2')
+        t, y = ([5 + (c - z) % 25 for z in range(25)] for c in (0, 1))
+        ok &= run('S_5 and D_25 with the same sign', 'coset', [(1, 2, 3, 0, 4, *t), (4, 1, 2, 3, 0, *y)], perm_mul, tuple(range(30)), odd=True)
+    if 10 in which:
+        print('Theorem 10 (a), (b): a, b. In (b) a and b are z -> 2z + 1 and z -> 13z modulo 37')
+        ok &= sym(7, 'product', '05 1463', '05324', name='A_%d')
+        ok &= sym(7, 'product', '0514263', '0341562', name='A_%d')
+        ok &= run('M_11', 'product', [(3, 2, 9, 10, 0, 4, 6, 1, 7, 8, 5), (3, 7, 4, 6, 10, 8, 2, 5, 9, 0, 1)], perm_mul, tuple(range(11)))
+        ok &= pgl(19, 'product', [(1, 2, 15, 17), (1, 11, 14, 13)], name='PSL(2,%d)')
+        ok &= pgl(53, 'product', [(1, 46, 30, 9), (1, 3, 6, 42)], False, name='PSL(2,%d)')
+        ok &= run('AGL(1,37)', 'product', [tuple((2 * z + 1) % 37 for z in range(37)), tuple(13 * z % 37 for z in range(37))], perm_mul, tuple(range(37)), odd=True)
     if 0 in which:
         print('Outside the theorems: n odd and small')
         ok &= pgl(13, 'three', [(1, 5, 8, 12), (0, 1, 5, 0), (1, 9, 5, 12)], small=True)
@@ -476,4 +587,4 @@ def examples(which):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['random']:
         sys.exit(0 if random_main(int(sys.argv[2])) else 1)
-    sys.exit(0 if examples([int(k) for k in sys.argv[1:]] or [1, 2, 3, 4, 5, 0]) else 1)
+    sys.exit(0 if examples([int(k) for k in sys.argv[1:]] or [1, 2, 3, 4, 5, 9, 10, 0]) else 1)

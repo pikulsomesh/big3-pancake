@@ -672,6 +672,10 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `EvenFour/` proves Theorem 7 of the same page: |bc| even, D ∩ aDa a group of rotations, and a number of neighbours other than 6 (`EvenFour.hamilton_cycle_of_ne_six`; `EvenFour.hamilton_cycle_of_four` is the part with at most 4 neighbours). Nothing is assumed. `Cut.lean` has cuts of cubic arc-transitive graphs and `Count.lean` the count for systems of triples in which every vertex is in at most two triples; both can be used elsewhere.
 
+`EvenSix/` proves Theorem 8 of the same page: |bc| even and D ∩ aDa a group of rotations, with no other condition (`EvenSix.hamilton_cycle_of_rotations`). Nothing is assumed. `Count.lean` has the count for systems of triples of degree three with one wrong triple, `Cuts.lean` the cuts, `Tree.lean` the labels and the tree, and `Walk.lean` a criterion for a closed walk modulo a cyclic normal subgroup. `Data.lean` holds coset tables written by [`../make_six_certs.py`](../make_six_certs.py), and the kernel checks them. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules.
+
+`ReflSmall/` proves Theorem 9 of the same page: D ∩ aDa contains an element r that is no power of bc, and (rb)², with no other condition (`ReflSmall.hamilton_cycle_of_sq_mem`). Nothing is assumed. `Data.lean` is written by [`../make_eight_certs.py`](../make_eight_certs.py), and the kernel checks it. Compiled and checked in the same way.
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
@@ -758,7 +762,7 @@ In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closu
 
 ## The powers of (ab)² form a normal subgroup
 
-`SquareNormal/` proves Theorems 1, 2 and 3 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
+`SquareNormal/` proves Theorems 1 to 4 of [`../SQUARE_NORMAL.md`](../SQUARE_NORMAL.md). Nothing published is assumed.
 
 ```lean
 theorem SquareNormal.hamilton_power_of_two {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -781,6 +785,11 @@ theorem SquareNormal.hamilton_invert {G : Type u} [Group G] [Fintype G] (a b c :
       (Subgroup.closure ({b, c, (a * b) ^ 2} : Set G)).index +
       2 * 2 ^ ((orderOf (a * b)).primeFactors.erase 2).card ≤ (Subgroup.closure ({a, b} : Set G)).index + 4) :
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem SquareNormal.hamilton_commute {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2) (hab : a ≠ b) (hac : a ≠ c)
+    (hgen : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hcomm : Commute c ((a * b) ^ 2)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
 ```
 
 Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the case |ab| odd; it does not need `hbip`. In the third theorem the indices are the numbers n′, n and m of the page, so `hE` says 2ʳ ≤ γ + 1.
@@ -802,5 +811,64 @@ Nothing in the statements is defined in this folder. `ham_of_commute_odd` is the
 | `SquareNormal/More.lean` | two more switched ab-cycles, n − 1 + 2j of them for every j up to γ | 7 |
 | `SquareNormal/Avoid.lean` | among 2ʳ numbers q + 2j one is prime to r given odd primes | 7 |
 | `SquareNormal/Invert.lean` | Theorem 3 | 7 |
+| `SquareNormal/Signed.lean` | graphs with signs at the ends of the edges: z(T), Lemma 4, the mirror image, z = 0 for all trees | 8 |
+| `SquareNormal/Balance.lean` | the signs on the lines, a tree with z(T) = ±1 or ±2 | 8 |
+| `SquareNormal/Central.lean` | such a tree gives a Hamilton cycle | 8 |
+| `SquareNormal/Single.lean` | one line; every group outside the family | 8 |
+| `SquareNormal/Family.lean` | the family, Lemma 5 | 9 |
+| `SquareNormal/Seg.lean` | words in pieces, each with its power of t | 9 |
+| `SquareNormal/Words.lean` | the identities behind the table of section 9 | 9 |
+| `SquareNormal/Pattern.lean` | at least five lines: the word, and that it meets every coset | 9 |
+| `SquareNormal/Tiny.lean` | A = n = 3: the two words with 36 letters | 9 |
+| `SquareNormal/Full.lean` | Theorem 4 | 9 |
 
 The checks listed at the top were run for these files too.
+
+## (ab)⁴ = 1 with a power of bc of large order that commutes with ab
+
+`Parallel/` proves Theorems 1 and 2 of [`../PARALLEL.md`](../PARALLEL.md). Nothing published is assumed.
+
+```lean
+theorem Parallel.hamilton {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤) (hab : orderOf (a * b) = 4)
+    {e : ℕ} (he : 0 < e) (hcom : Commute ((b * c) ^ e) (a * b)) (hM : 48 * e < orderOf ((b * c) ^ e)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+
+theorem Parallel.directed {C : Type*} [Group C] [Finite C] (x r : C)
+    (hg : Subgroup.closure ({x, r} : Set C) = ⊤) (x4 : x ^ 4 = 1)
+    (hn : x ^ 2 * r * x ^ 2 ∉ Subgroup.zpowers r) {e : ℕ} (hd : e ∣ orderOf r)
+    (hc : Commute (r ^ e) x) (hM : 48 * e ^ 2 < orderOf r) :
+    ∃ (S : Set C) (f : Perm C), (∀ g, g * x ∈ S ↔ g ∈ S) ∧ (∀ g, g ∉ S → f g = g * r) ∧
+      (∀ g ∈ S, f g = g * x * r) ∧ ∀ u v, f.SameCycle u v
+```
+
+Nothing in the statements is defined in this folder. `Parallel.hamilton'` is the first theorem with `a * c` in place of `b * c`, and `Parallel.hamilton_of_order` has the condition `48 * e ^ 2 < orderOf (b * c)`. `Parallel.hamilton_core` is the part in which (ab)² does not map ⟨b, c⟩ to itself; the rest comes from `PairLine/`.
+
+| file | content | section of `PARALLEL.md` |
+|---|---|---|
+| `Parallel/Return.lean` | first return of a permutation to marked points, and what changes at these points do | 3 |
+| `Parallel/Core.lean` | the permutation F_S (`sw`), the state (S, U) (`Good`), the general step, the free window | 2, 3 |
+| `Parallel/Table.lean` | the finite checks behind the two tables | 3 |
+| `Parallel/Lines.lean` | the four lines of an octagon, step A | 3 |
+| `Parallel/Double.lean` | the seven lines of two octagons, step B | 3 |
+| `Parallel/Grow.lean` | U can be enlarged, one cycle at the end | 3 |
+| `Parallel/Directed.lean` | Theorem 2 | 1 |
+| `Parallel/Main.lean` | from the rotations to G | 2 |
+| `Parallel/Full.lean` | Theorem 1 | 1 |
+
+The checks listed at the top were run for these files too.
+
+## The three orders |ac|, |bc|, |abac|
+
+`ThreeOrders/` and `ThreeRefl/` prove the theorems of [`../THREE_ORDERS.md`](../THREE_ORDERS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| file | content | section |
+|---|---|---|
+| `ThreeOrders/Loop.lean` | Theorem 1, the short loop | 1 |
+| `ThreeOrders/Main.lean` | Theorems 2 to 4 | 2 |
+| `ThreeRefl/Pat.lean` | leaving out the links of a closed curve that uses two kinds of hexagons, and the Hamilton cycle from one circle | 6 |
+| `ThreeRefl/Curve.lean` | the curve through D″ and aD″; its circles cover the same points as in Cay(G; a, aba, c) | 6 |
+| `ThreeRefl/Main.lean` | the cycle from a tree of free hexagons, and from the conditions of `ReflMap/` | 6 |
+| `ThreeRefl/Final.lean` | the smaller turn, Theorem 6 (a) | 6 |
+| `ThreeRefl/Degree.lean` | Theorem 5, Theorem 6 (b) | 6 |
