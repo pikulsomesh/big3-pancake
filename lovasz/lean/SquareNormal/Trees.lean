@@ -135,25 +135,28 @@ lemma exists_tree [Fintype G] : ∃ (I : Finset ℕ) (g : ℕ → G), Tree a b c
     exact ⟨g, h1, h2, trivial⟩
   exact ⟨_, g, h⟩
 
-/-- A function modulo 2 that is constant along the 2-factor of a tree and does not change under `t` is
-constant. -/
-lemma tree_const [Fintype G] {I : Finset ℕ} {g : ℕ → G} (T : Tree a b c I g) (f : G → ZMod 2)
-    (hf : Good a b c I g f) (ft : ∀ u, f (u * t) = f u) : ∀ u v, f u = f v := by
+/-- The jumps modulo 2: they are the same along each side and on both sides of a switched `ab`-cycle. -/
+lemma jumps {I : Finset ℕ} {g : ℕ → G} [Finite G] (S : Simple a b I g) (f : G → ZMod 2)
+    (hf : Good a b c I g f) (ft : ∀ u, f (u * t) = f u) :
+    (∀ u, Tog a b I g u → f (u * a * b) - f (u * a) = f (u * b) - f u) ∧
+    (∀ x ∈ E a b, ∀ u, f (u * x * b) - f (u * x) = f (u * b) - f u) ∧
+    ∀ y : G, ∑ i ∈ I, ((if (g i : Line a b c) = (y : Line a b c) then f (g i * b) - f (g i) else 0) +
+      if ((g i * a : G) : Line a b c) = (y : Line a b c) then f (g i * a * b) - f (g i * a) else 0) = 0 := by
   have n1 : (1 : ZMod 2) = -1 := by decide
   have ho : Orient a b c I g (fun _ => (1 : ZMod 2)) :=
     ⟨fun _ => n1, fun _ => n1, fun _ => rfl, fun _ _ => n1⟩
   obtain ⟨s, s0, hs⟩ := H.exists_s
   obtain ⟨i₀, hi₀⟩ := H.ρs_form hs
   obtain ⟨h1, h2, h3⟩ := H.line_sum (e := fun _ => (1 : ZMod 2)) (ω := 0) hf ho (fun _ _ => by simp)
-    n1 n1 (fun y => by rw [ft]; simp) T.simple s0 hs hi₀
+    n1 n1 (fun y => by rw [ft]; simp) S s0 hs hi₀
   simp only [one_mul, mul_zero, sub_zero, CharTwo.neg_eq] at h1 h2 h3
-  have J0 : ∀ i ∈ I, f (g i * b) - f (g i) = 0 := by
-    refine T.acyclic (fun i => f (g i * b) - f (g i)) fun p => ?_
-    have := h3 p.out
-    rw [QuotientGroup.out_eq'] at this
-    refine Eq.trans ?_ this
-    refine sum_congr rfl fun i hi => ?_
-    rw [h1 _ (H.tog_g hi)]
+  exact ⟨h1, h2, h3⟩
+
+/-- If there are no jumps, the function is constant on lines. -/
+lemma const_line {I : Finset ℕ} {g : ℕ → G} [Finite G] (S : Simple a b I g) (f : G → ZMod 2)
+    (hf : Good a b c I g f) (ft : ∀ u, f (u * t) = f u) (J0 : ∀ i ∈ I, f (g i * b) - f (g i) = 0) :
+    ∀ d ∈ D a b c, ∀ u, f (u * d) = f u := by
+  obtain ⟨h1, h2, -⟩ := H.jumps S f hf ft
   have fb : ∀ u, f (u * b) = f u := by
     intro u
     by_cases hu : Tog a b I g u
@@ -165,18 +168,31 @@ lemma tree_const [Fintype G] {I : Finset ℕ} {g : ℕ → G} (T : Tree a b c I 
         rw [mul_inv_cancel_left, h1 _ (H.tog_g hi), J0 i hi] at this
         exact sub_eq_zero.1 this
     · exact hf.kb u hu
-  have fD : ∀ d ∈ D a b c, ∀ u, f (u * d) = f u := by
-    intro d hd
-    induction hd using Subgroup.closure_induction with
-    | mem d hd =>
-      intro u
-      rcases hd with h | h | h <;> rw [h]
-      · exact fb u
-      · exact hf.kc u
-      · rw [← fb, ← ft u]; simp only [mul_assoc]
-    | one => intro u; rw [mul_one]
-    | mul d d' _ _ h1 h2 => intro u; rw [← mul_assoc, h2, h1]
-    | inv d _ h1 => intro u; rw [← h1, inv_mul_cancel_right]
+  intro d hd
+  induction hd using Subgroup.closure_induction with
+  | mem d hd =>
+    intro u
+    rcases hd with h | h | h <;> rw [h]
+    · exact fb u
+    · exact hf.kc u
+    · rw [← fb, ← ft u]; simp only [mul_assoc]
+  | one => intro u; rw [mul_one]
+  | mul d d' _ _ h1 h2 => intro u; rw [← mul_assoc, h2, h1]
+  | inv d _ h1 => intro u; rw [← h1, inv_mul_cancel_right]
+
+/-- A function modulo 2 that is constant along the 2-factor of a tree and does not change under `t` is
+constant. -/
+lemma tree_const [Fintype G] {I : Finset ℕ} {g : ℕ → G} (T : Tree a b c I g) (f : G → ZMod 2)
+    (hf : Good a b c I g f) (ft : ∀ u, f (u * t) = f u) : ∀ u v, f u = f v := by
+  obtain ⟨h1, h2, h3⟩ := H.jumps T.simple f hf ft
+  have J0 : ∀ i ∈ I, f (g i * b) - f (g i) = 0 := by
+    refine T.acyclic (fun i => f (g i * b) - f (g i)) fun p => ?_
+    have := h3 p.out
+    rw [QuotientGroup.out_eq'] at this
+    refine Eq.trans ?_ this
+    refine sum_congr rfl fun i hi => ?_
+    rw [h1 _ (H.tog_g hi)]
+  have fD := H.const_line T.simple f hf ft J0
   have fo : ∀ u : G, f (u : Line a b c).out = f u := by
     intro u
     have := fD _ (QuotientGroup.eq.1 (QuotientGroup.out_eq' (u : Line a b c))) (u : Line a b c).out
@@ -188,8 +204,10 @@ lemma tree_const [Fintype G] {I : Finset ℕ} {g : ℕ → G} (T : Tree a b c I 
   have := this u v
   rwa [fo, fo] at this
 
-/-- The prime 2 never stands in the way of a tree. -/
-lemma tree_two [Fintype G] {I : Finset ℕ} {g : ℕ → G} (T : Tree a b c I g) (ho : 2 ∣ orderOf t)
+/-- The prime 2 does not stand in the way if the number of switched `ab`-cycles has the other parity than
+the number of lines. -/
+lemma tree_two [Fintype G] {I : Finset ℕ} {g : ℕ → G} (S : Simple a b I g)
+    (hcard : ((I.card : ℕ) : ZMod 2) + 1 = (Fintype.card (Line a b c) : ℕ)) (ho : 2 ∣ orderOf t)
     (f : G → ZMod 2) (hf : Good a b c I g f) (ft : ∀ u, f (t * u) = f u + 1) : False := by
   have n1 : (1 : ZMod 2) = -1 := by decide
   have h2 : (2 : ZMod 2) = 0 := by decide
@@ -222,23 +240,17 @@ lemma tree_two [Fintype G] {I : Finset ℕ} {g : ℕ → G} (T : Tree a b c I g)
     have : ((k : ℤ) : ZMod 2) = 1 := by rw [hq]; push_cast; rw [h2]; ring
     rw [Int.cast_natCast] at this; rw [this, mul_one]
   have key := H.total (e := fun _ => (1 : ZMod 2)) (ω := 1) hf hor (fun _ _ => by simp) n1 n1 ft'
-    T.simple s0 hs hi₀
+    S s0 hs hi₀
   simp only [mul_one, sum_const, card_univ, nsmul_eq_mul] at key
-  have hcard := T.card
   rcases Nat.even_or_odd (Fintype.card (Line a b c)) with ⟨q, hq⟩ | hodd
-  · have e1 : ((I.card : ℕ) : ZMod 2) + 1 = 0 := by
-      have : ((I.card + 1 : ℕ) : ZMod 2) = ((q + q : ℕ) : ZMod 2) := by rw [hcard, hq]
-      push_cast at this; rw [this, ← two_mul, h2, zero_mul]
-    rw [hq] at key; push_cast at key
-    have : (1 : ZMod 2) = 0 := by linear_combination e1 - key + (i₀ : ZMod 2) * q * h2
+  · rw [hq] at key hcard; push_cast at key hcard
+    have : (1 : ZMod 2) = 0 := by linear_combination hcard - key + (i₀ : ZMod 2) * q * h2 + q * h2
     exact absurd this (by decide)
   · obtain ⟨m, hm⟩ := H.odd_i₀ hs hi₀ (even_iff_two_dvd.2 ho) hodd
     obtain ⟨q, hq⟩ := hodd
-    have e1 : ((I.card : ℕ) : ZMod 2) = 0 := by
-      have : ((I.card : ℕ) : ZMod 2) = ((2 * q : ℕ) : ZMod 2) := by congr 1; omega
-      rw [this]; push_cast; rw [h2, zero_mul]
-    rw [hq, e1, hm] at key; push_cast at key
-    have : (1 : ZMod 2) = 0 := by linear_combination key - (2 * m * q + m + q) * h2
+    rw [hq] at hcard
+    rw [hq, hm] at key; push_cast at key hcard
+    have : (1 : ZMod 2) = 0 := by linear_combination key - hcard - (2 * m * q + m + 2 * q) * h2
     exact absurd this (by decide)
 
 end Setup

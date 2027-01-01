@@ -19,7 +19,7 @@ lemma Setup.ham_of_tree [Fintype G] {a b c : G} (H : Setup a b c) {I : Finset �
       (∀ u, f (a * b * a * b * u) = f u + 1) → False) : Ham a b c := by
   refine H.ham_of_conn I g (H.conn (H.tree_const T) fun p hp hpo f hf ft => ?_)
   by_cases h : p = 2
-  · subst h; exact H.tree_two T hpo f hf ft
+  · subst h; exact H.tree_two T.simple (by exact_mod_cast congrArg (Nat.cast : ℕ → ZMod 2) T.card) hpo f hf ft
   · exact h2 p hp h hpo f hf ft
 
 /-- If `c` lies in `⟨a, b⟩`, the `ab`-cycle is a Hamilton cycle. -/
