@@ -1,6 +1,6 @@
 # The straight walk: |abac| large, and a generator of order 6
 
-**Status.** Theorems 1 to 8 are proved in Lean with nothing assumed ([lean/Straight](lean/Straight)). Written by AI sessions on 31 December 2026 and 1 January 2027. For Theorems 1 to 3 a second AI session re-derived sections 1 to 5, compared the statements with Lean, compiled the files, and built about 550 cycles with its own program. It found no gap. It did not search the literature or check again the older pages used here. Theorems 4 to 8 were added on 1 January 2027 (section 6). The second session checked them in the same way and found no gap. Its program walked 126 cycles for Theorems 4 and 5. It did not test part (c) of Theorem 4 or the paths. No human has reviewed any of this. We have not searched the literature, so do not call it new. The cases (ab)³ = 1, a² = x⁶ = 1 and two generators with one of order 6 remain open in general, see section 8.
+**Status.** Theorems 1 to 9 are proved in Lean with nothing assumed ([lean/Straight](lean/Straight)). Written by AI sessions on 31 December 2026 and 1 January 2027. For Theorems 1 to 3 a second AI session re-derived sections 1 to 5, compared the statements with Lean, compiled the files, and built about 550 cycles with its own program. It found no gap. It did not search the literature or check again the older pages used here. Theorems 4 to 8 were added on 1 January 2027 (section 6). The second session checked them in the same way and found no gap. Its program walked 126 cycles for Theorems 4 and 5. It did not test part (c) of Theorem 4 or the paths. Theorem 9 was added later on 1 January 2027. The second session checked it in the same way and found no gap. Its program walked cycles for part (a) in 5 graphs, 2 of them not Cayley graphs, and for part (b) in 39 graphs. It tried no odd n ≥ 27 on a graph that is not a Cayley graph. No human has reviewed any of this. We have not searched the literature, so do not call it new. The cases (ab)³ = 1, a² = x⁶ = 1 and two generators with one of order 6 remain open in general, see section 8.
 
 ## Results
 
@@ -50,7 +50,17 @@ In both cases b is not in K, so the order of b is even. It can be any even numbe
 >
 > If a ≠ b and b² ≠ 1, then Cay(G; a, b) always has a Hamilton path.
 
-Both follow from statements about cubic graphs with a group that has two orbits of vertices, see section 6.
+Theorems 4 and 5 follow from statements about cubic graphs with a group that has two orbits of vertices. These are Theorems 6 to 8 in section 6.
+
+The last theorem is about graphs that need not be Cayley graphs.
+
+> **Theorem 9.** Let X be a finite connected cubic graph that is vertex-transitive, and let every vertex be on exactly one 6-cycle. Call two vertices *linked* if they are joined by an edge that is on no 6-cycle, or if they are opposite vertices of a 6-cycle. Two vertices are on the same *point* if a chain of linked vertices leads from one to the other. Suppose that neighbours on a 6-cycle are always on different points. Each of the following gives a Hamilton cycle in X.
+>
+> (a) Every point has 2n vertices, where n ≥ 27, or n is even and at least 6; and two points never have two common 6-cycles.
+>
+> (b) The number of points is odd.
+
+If such a graph is not bipartite, it has a Hamilton cycle without these conditions, by Theorem 2 of [GIRTH6.md](GIRTH6.md). So the theorem is of interest for bipartite graphs. For them, (b) also follows from the remark on parity there, because the number of points has the same parity as the number of cycles.
 
 The parts (b) allow any overlap of D with its conjugates. Part (c) of Theorem 4 and the paths come from the older method described below, see section 6. Part (c) of Theorem 2 is the non-bipartite case of Theorem 2 in [GIRTH6.md](GIRTH6.md). It is stated here without the condition that every vertex lies on only one 6-cycle, which that proof does not use.
 
@@ -70,6 +80,7 @@ If every hexagon has the state O, the links and the diagonals form circles. They
 | Theorem 1 | cosets of ⟨a, b⟩ | edges of c | cosets of D = ⟨aba, c⟩ | n = \|abac\| |
 | Theorem 2 | cosets of ⟨x⟩ | edges of a | cosets of D = ⟨a, x³⟩ | n = \|ax³\| |
 | Theorem 3 | cosets of ⟨a⟩ and of ⟨b⟩ | see below | cosets of D = ⟨a³, b³⟩ | n = 2\|a³b³\| |
+| Theorem 9 | all 6-cycles | edges on no 6-cycle | as in the theorem | n |
 
 For Theorem 3 write every g ∈ G twice, as g′ and g″, and join g′ and g″ by a link. Put the cosets of ⟨a⟩ on the copies g′ and the cosets of ⟨b⟩ on the copies g″. Each point meets |a³b³| hexagons of each kind.
 
@@ -227,7 +238,7 @@ If two blocks get less than 2n, both have weight less than 2n/3 outside. So thei
 
 With section 2 this completes the proof of Theorems 1 and 2 (a). ∎
 
-## 6. A subgroup of index two
+## 6. A subgroup of index two, and vertex-transitive graphs
 
 **Theorem 4.** Let K be as in the theorem, and X = Cay(G; a, b). Every edge {x, xb} has exactly one end in K. So has every edge of a in (i), and no edge of a in (ii). Let X′ be the spanning subgraph of X with all edges of a and with the edges {x, xb} for x in K. Every vertex is on exactly one of these edges of b: a vertex x in K is joined to xb, and a vertex y outside K is joined to yb⁻¹. So X′ is cubic. Its hexagons are the cosets of ⟨a⟩, and its links are the chosen edges of b. K acts on X′ by left multiplication.
 
@@ -265,9 +276,19 @@ These are bipartite graphs on which K has two orbits, often called Haar graphs o
 
 Theorem 4 (i) is the case p = a, q = a⁻¹, s = b, and Theorem 5 is the case p = a, q = b⁻¹, s = b. If all three generators in Theorem 1 are outside a subgroup of index 2, that is, if X is bipartite, Theorem 1 is the case p = a, q = b, s = c.
 
+**Theorem 9.** *Proof.* The 6-cycle on a vertex uses two of its three edges. So the 6-cycles are disjoint hexagons that cover X, and the edges on no 6-cycle are links. An automorphism of X maps 6-cycles to 6-cycles. So it maps links to links, opposite vertices to opposite vertices, and points to points. Let the group Γ of all automorphisms of X take the place of G in sections 2 to 5. These sections use only the hexagons, the links, (H1) and (H2).
+
+Let 0, …, 5 be the vertices of a hexagon. The neighbours 0, 1 are on different points, and so are 1, 2. The vertex 0 is on the point of 3, a neighbour of 2. So the three points of a hexagon are different, and a point with 2n vertices lies on n hexagons. The number n is the same for all points, because Γ is transitive on the vertices. (H2) holds too, since a pair of a hexagon and a point on it is given by a vertex. The rest of (H1) is assumed in (a).
+
+So for an odd number of points use section 4. For n even use section 3. For n odd use section 5 if X is bipartite, and otherwise Theorem 2 of [GIRTH6.md](GIRTH6.md). ∎
+
+**Graphs that are not Cayley graphs.** Let a group G be generated by an element t of order 4 and an involution y. Put s = t² and x = sy, and let x have order 6. Let X have the cosets g⟨s⟩ as vertices, and join g⟨s⟩ to gt⟨s⟩, gx⟨s⟩ and gx⁻¹⟨s⟩. This does not depend on the choice of g, because st = ts and sx = x⁻¹s. X is cubic, because ⟨s, y⟩ is a dihedral group of order 12 and has no element of order 4. G acts transitively on the vertices by left multiplication, and only the identity acts trivially, since s does not commute with y. The cosets of ⟨s, y⟩ give 6-cycles. If there are no others, the cosets of ⟨t, x³⟩ give the points.
+
+Suppose that at most two automorphisms of X fix a given vertex. Then X has at most |G| automorphisms, so all of them come from G. If X were a Cayley graph, there would be a subgroup R of G that is regular on the vertices. It would have index 2, so it would contain all squares in G, and among them t² = s. But s fixes the vertex ⟨s⟩. So X is not a Cayley graph. Section 7 has an example with 5,040 vertices to which (a) applies.
+
 ## 7. Examples
 
-[check_straight.py](check_straight.py) builds the groups below, checks the conditions on D by looking at all elements, carries out the construction of sections 1 and 2, and walks the cycle. In all of them but the two for part (c) the graph is bipartite and D has even index, so choosing one matching in every hexagon never gives a single cycle. In the two for part (c) some points share several hexagons, which (a) does not allow, and the cycle comes from the older method.
+[check_straight.py](check_straight.py) builds the groups below, checks the conditions on D by looking at all elements, carries out the construction of sections 1 and 2, and walks the cycle. In all of them but the two for part (c) and the one for Theorem 9 (b) the graph is bipartite and the number of points is even, so choosing one matching in every hexagon never gives a single cycle. In the two for part (c) some points share several hexagons, which (a) does not allow, and the cycle comes from the older method.
 
 | theorem | group | order of G | orders of products | n | cycle |
 |---|---|---|---|---|---|
@@ -293,6 +314,13 @@ Theorem 4 (i) is the case p = a, q = a⁻¹, s = b, and Theorem 5 is the case p 
 | 5 (a) | S₇ | 5,040 | \|a\| = 10, \|b\| = 10, \|ab\| = 3 | 6 | walked |
 | 5 (a) | S₇ | 5,040 | \|a\| = 6, \|b\| = 12, \|ab\| = 3 | 6 | walked |
 | 5 (a) | PGL(2, 53) | 148,824 | \|a\| = 52, \|b\| = 54, \|ab\| = 3 | 27 | from the theorem |
+| 9 (a) | S₇ × Z/2 | 10,080 | \|t\| = 4, \|t²y\| = 6, \|ty\| = 6 | 6 | walked |
+| 9 (b) | part of S₅ × D₂₅ | 3,000 | \|t\| = 4, \|t²y\| = 6, \|ty\| = 25 | 50 | walked |
+
+The two graphs for Theorem 9 are of the kind described at the end of section 6, so they have half as many vertices as the group has elements. In both the script counts the 6-cycles on a vertex, and there is one.
+
+- The first graph has 5,040 vertices and 420 points. The script shows that at most two automorphisms fix a vertex. So it is not a Cayley graph.
+- For the second let D_m be the dihedral group of the maps z ↦ ±z + c modulo an odd number m. G consists of the pairs (g, f) in S₅ × D_m in which g is even exactly if f is z ↦ z + c for some c. Take t = ((0 1 2 3), z ↦ −z) and y = ((0 4), z ↦ 1 − z). The graph has 60m vertices and 15 points, and two points with a common hexagon have m of them. For m = 25 the script shows that at most four automorphisms fix a vertex. So a regular group R of automorphisms would meet G in a subgroup of index at most 4. The pairs (g, 1) with g even form a group A₅ in G. Since A₅ is simple, it lies in every subgroup of index at most 4. But s = ((0 2)(1 3), 1) is in A₅ and fixes a vertex. So this graph is not a Cayley graph either.
 
 The generators are in the script. It also finds cycles for random permutation groups (`check_straight.py random 20`), and for two groups with n = 7 and n = 9, about which the theorems say nothing.
 
@@ -310,6 +338,7 @@ In general the following is open.
 - Odd n below 27 in Theorems 1 and 2. The bound comes from the count in Lemma 3.
 - n = 2 and n = 4 for an even number of points.
 - Two generators whose orders are 6 and a larger even number, if there is no subgroup K as in Theorem 4, or if there is one and its conditions fail. For the orders 4 and a larger even number see [TWO_GENERATORS.md](TWO_GENERATORS.md).
+- Bipartite graphs as in Theorem 9 with an even number of points, if (a) fails. They always have a Hamilton path ([GIRTH6.md](GIRTH6.md)).
 
 ## 9. Lean
 
@@ -325,12 +354,15 @@ In general the following is open.
 | Theorem 6: (a), (b), path | `Straight.hamilton_cycle_haar`, `Straight.hamilton_cycle_haar_odd` in `Haar.lean`, `Straight.hamilton_path_haar` in `Path.lean` |
 | Theorem 7: by D, path and homomorphism | `Straight.hamilton_cycle_copies` in `Copies.lean`, `Straight.hamilton_path_copies` in `Path.lean` |
 | Theorem 8: (a), (b), path | `Straight.hamilton_cycle_half`, `Straight.hamilton_cycle_half_odd`, `Straight.hamilton_path_half` in `Half.lean` |
+| Theorem 9 (a), (b) | `Straight.hamilton_cycle_transitive`, `Straight.hamilton_cycle_transitive_odd` in `Transitive.lean` |
 | sections 1 and 2 | `Hex.lean`, `Explode.lean`, `State.lean` |
 | section 3 | `Points.lean`, `Cut.lean`, `Vertex.lean`, `Join.lean` |
 | section 4, and n even | `Main.lean` |
 | Lemmas 3 and 4 | `Straight.normal_two`, `Straight.colour_one` in `CountTwo.lean`; (3) is `Straight.hsym` in `Sym.lean` |
 | Lemmas 5 and 6 | `SignedGraphic.lean` |
 | Lemmas 7 and 8, and n odd | `Odd.lean`, `Signed.lean` |
+
+In Theorem 9 the condition that every vertex is on exactly one 6-cycle is `Girth6.OneHexagon`, and the set of vertices on the point of x is `Straight.point X x`.
 
 `CountParts.lean` is mostly a copy. It repeats the counts of `ExplodeSharp/Count.lean` and of the files that one builds on, with a constant e where these have 3.
 
