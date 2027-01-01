@@ -1,4 +1,4 @@
-# Fewer than 4n/3 flips for every stack
+# Fewer than 4n/3 flips for every large stack
 
 ## Statement
 `lean/PancakeBounds/BelowFourThirds.lean`:
@@ -20,6 +20,12 @@ The proof was found and written by Claude. **No person has reviewed it**, and we
 4. If few letters lie next to a neighbour already, a fixed share of all letters starts a place where three such groups fit, for suitable phases. A group may be replaced by a *double group*, two groups of the same class with a shifted pair between them. In one special position a single larger shape, a *direct place*, saves the flip by itself.
 5. Places that are far enough from each other do not disturb each other, so a fixed share of them is used at the same time.
 6. If many letters already lie next to a neighbour, these pairs are glued, and the older bound for glued pairs is below 4n/3 by itself.
+
+## The proof in words
+- [`BELOW-COUNT.md`](BELOW-COUNT.md): layouts, the small lists, and why there are enough places (steps 1 to 6).
+- [`BELOW-PLAN.md`](BELOW-PLAN.md): the plan theorem, that is, why a layout can be carried out when some rows are chosen late.
+
+Both texts were written before the Lean proof, and each says at the top who checked it. Lean arranges some steps differently, and where the texts and Lean differ, Lean counts.
 
 ## Where it is in Lean
 | part | files | main theorem |
