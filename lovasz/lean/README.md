@@ -572,7 +572,18 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 ## (ab)⁴ = 1 with (ab)² normalizing ⟨b, c⟩
 
-`PairLine/` proves Theorems 1 to 8 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed.
+`PairLine/` proves Theorems 1 to 9 of [`../PAIR_LINES.md`](../PAIR_LINES.md). Nothing published is assumed. The main result is Theorem 9:
+
+```lean
+theorem PairLine.hamilton_normal {G : Type u} [Group G] [Fintype G] (a b c : G)
+    (ha : orderOf a = 2) (hb : orderOf b = 2) (hc : orderOf c = 2)
+    (hg : Subgroup.closure ({a, b, c} : Set G) = ⊤)
+    (hab : orderOf (a * b) = 4) (hbc : 3 ≤ orderOf (b * c))
+    (hn : (a * b) ^ 2 * c * (a * b) ^ 2 ∈ Subgroup.closure ({b, c} : Set G)) :
+    ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle
+```
+
+The other theorems are special cases that came first. Theorem 1:
 
 ```lean
 theorem PairLine.hamilton_even {G : Type u} [Group G] [Fintype G] (a b c : G)
@@ -625,4 +636,12 @@ In Theorem 8, `PairLine.hamilton_three`, the last hypothesis is `(Subgroup.closu
 | `PairLine/Loop.lean` | the extra 16-cycle |
 | `PairLine/Inv.lean` | the choice of the matching, Theorem 6 |
 | `PairLine/Ring.lean` | an odd ring of blocks, Theorem 7 |
-| `PairLine/Double.lean` | two parallel octagons, Theorem 8 (three blocks) |
+| `PairLine/Double.lean` | two parallel octagons, the case a(bc)²a ∈ E, Theorem 8 (three blocks) |
+| `PairLine/Cut.lean` | edge cuts, a matching that misses a block and two of its neighbours |
+| `PairLine/Number.lean` | three positions that come in opposite orders on the two lines |
+| `PairLine/Sign.lean` | the sign of a permutation that maps a matching to itself |
+| `PairLine/Pick.lean` | least matchings, an even ring with the right orientation |
+| `PairLine/Hang.lean` | an even ring with one more block gives a Hamilton cycle |
+| `PairLine/Free.lean` | least matchings that miss different blocks, odd rings |
+| `PairLine/Odd.lean` | an odd ring with the parity condition for this ring only |
+| `PairLine/Total.lean` | Theorem 9 |
