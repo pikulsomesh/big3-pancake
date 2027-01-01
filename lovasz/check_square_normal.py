@@ -2,7 +2,7 @@
 
 python3 check_square_normal.py groups_4_1.txt groups_3_1.txt ... torus:3:3 torus:5:4
 
-torus:m:k is the group (Z_m^2 x Z_k) : D_8 of section 5 of the page, which has m^2 lines and |ab| = 2k.
+torus:m:k is the group (Z_m^2 x Z_k) : D_8 of section 7 of the page, which has m^2 lines and |ab| = 2k.
 
 Theorem 1 (|ab| a power of 2): random spanning trees of the lines, switched, must give one cycle.
 Theorem 2 (c commutes with (ab)^2, bipartite, at least two lines): the number of cycles must be one whenever
