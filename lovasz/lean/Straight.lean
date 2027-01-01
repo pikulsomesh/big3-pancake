@@ -25,3 +25,4 @@ import Straight.Copies
 import Straight.Path
 import Straight.Half
 import Straight.Even
+import Straight.Transitive
