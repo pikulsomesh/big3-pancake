@@ -63,12 +63,12 @@ lemma fix_ref (H : Pts a b c D) (I : Invs a b c) {n : ℤ} (R : Ref a b c D n) {
     · left; exact ⟨j, by rw [h1, hj]; ring⟩
     · right; exact ⟨-(j + 1), by rw [h1, hj]; ring⟩
 
-/-- **There is not exactly one other point that is no neighbour.** -/
-lemma far_ne_two [Finite G] (H : Pts a b c D) (I : Invs a b c) {n : ℤ} (R : Ref a b c D n) :
-    Nat.card (G ⧸ D) ≠ (nbrs a D).ncard + 2 := by
-  intro hv
+/-- If exactly one other point `q` is no neighbour of `D`, then `D` fixes `q`, and `aq` is a neighbour. -/
+lemma two_far [Finite G] (H : Pts a b c D) (hv : Nat.card (G ⧸ D) = (nbrs a D).ncard + 2) :
+    ∃ q : G ⧸ D, q ≠ ((1 : G) : G ⧸ D) ∧ q ∉ nbrs a D ∧ (∀ x ∈ D, x • q = q) ∧ a • q ∈ nbrs a D ∧
+      ∀ p : G ⧸ D, p ∈ nbrs a D ∨ p = ((1 : G) : G ⧸ D) ∨ p = q := by
   have : Finite (G ⧸ D) := inferInstance
-  have ha2 := I.a2
+  have ha2 := H.a2
   have ia : a⁻¹ = a := inv_eq_of_mul_eq_one_left ha2
   have hF : ((nbrs a D)ᶜ).ncard = 2 := by
     have := Set.ncard_add_ncard_compl (nbrs a D)
@@ -124,6 +124,21 @@ lemma far_ne_two [Finite G] (H : Pts a b c D) (I : Invs a b c) {n : ℤ} (R : Re
       have h4 : g⁻¹ • (g : G ⧸ D) = g := h3
       change (g : G ⧸ D) = _
       rw [← h4, smul_mk, inv_mul_cancel]
+  refine ⟨q, hq1, hqn, hfix, haq, fun p => ?_⟩
+  by_cases h : p ∈ nbrs a D
+  · exact Or.inl h
+  · have h1 : p ∈ (nbrs a D)ᶜ := h
+    rw [hqF] at h1
+    exact Or.inr h1
+
+/-- **There is not exactly one other point that is no neighbour.** -/
+lemma far_ne_two [Finite G] (H : Pts a b c D) (I : Invs a b c) {n : ℤ} (R : Ref a b c D n) :
+    Nat.card (G ⧸ D) ≠ (nbrs a D).ncard + 2 := by
+  intro hv
+  have ha2 := I.a2
+  have ia : a⁻¹ = a := inv_eq_of_mul_eq_one_left ha2
+  have haa : ∀ p : G ⧸ D, a • a • p = p := fun p => by rw [smul_smul, ha2, one_smul]
+  obtain ⟨q, hq1, hqn, hfix, haq, -⟩ := two_far H hv
   obtain ⟨x, hx, hxq⟩ := haq
   have hr : (c * b) ^ n * b ∈ D :=
     D.mul_mem (D.zpow_mem (D.mul_mem H.c_mem H.b_mem) _) H.b_mem

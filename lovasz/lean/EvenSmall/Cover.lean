@@ -2,7 +2,7 @@ import ExplodeSharp.Eight
 import EvenAll.Sheet
 import EvenSmall.Facts
 
-/-! Cuts on the double cover of a system of triples, for degree `2n ≥ 12`. -/
+/-! Cuts on the double cover of a system of triples, for degree `2n ≥ 10`. -/
 
 namespace EvenSmall
 
@@ -16,10 +16,22 @@ set_option linter.unusedSectionVars false
 /-- number of vertices of weight one -/
 noncomputable def ow {V : Type u} (w : V → ℕ) (A : Finset V) : ℕ := (A.filter fun x => w x = 1).card
 
-/-- The conditions: there are `n` vertices of weight two and three others, and large cuts are bounded
+/-- A system of triples whose vertices stand for one or two points of a system of degree `2n`, in
+which two points have at most `u` common triples. -/
+structure SysC {V T : Type u} [Fintype V] [Fintype T] (σ : T → Finset V) (w : V → ℕ) (n u : ℕ) :
+    Prop where
+  card3 : ∀ t, (σ t).card = 3
+  upos : 0 < u
+  hn : 5 ≤ n
+  w12 : ∀ x, w x = 1 ∨ w x = 2
+  deg : ∀ x, (univ.filter fun t => x ∈ σ t).card + 2 * u * (w x - 1) = u * (n * w x)
+  cod : ∀ x y, x ≠ y → (univ.filter fun t => x ∈ σ t ∧ y ∈ σ t).card ≤ u * (w x * w y)
+  two : (univ.filter fun x => w x = 2).card ≤ n
+
+/-- There are `n` vertices of weight two and three others, and large cuts are bounded
 with only those triples at the exploded point taken off that cross. -/
 structure SysD {V T : Type u} [Fintype V] [Fintype T] (σ : T → Finset V) (w : V → ℕ) (n u : ℕ) :
-    Prop extends SysS σ w n u where
+    Prop extends SysC σ w n u where
   two' : n ≤ pw w univ
   one : 3 ≤ ow w univ
   cut' : ∀ A : Finset V, 2 * n + 1 ≤ 3 * ∑ x ∈ A, w x → 2 * n + 1 ≤ 3 * (∑ x ∈ Aᶜ, w x + 1) →
@@ -36,13 +48,13 @@ lemma cutc_compl {X : Type u} [Fintype X] (ρ : T → Finset X) (A : Finset X) :
   simp only [mem_filter, mem_univ, true_and, mem_compl, not_not]
   exact and_comm
 
-lemma wt_eq (S : SysS σ w n u) (X : Finset V) : ∑ x ∈ X, w x = 2 * pw w X + ow w X := by
+lemma wt_eq (S : SysC σ w n u) (X : Finset V) : ∑ x ∈ X, w x = 2 * pw w X + ow w X := by
   rw [pw, ow, card_filter, card_filter, mul_sum, ← sum_add_distrib]
   refine sum_congr rfl fun x _ => ?_
   rcases S.w12 x with h | h <;> simp [h]
 
 /-- Cuts by counting pairs. -/
-lemma cut_pairs (S : SysS σ w n u) (X : Finset V) :
+lemma cut_pairs (S : SysC σ w n u) (X : Finset V) :
     u * (2 * n * ∑ x ∈ X, w x + ow w X) ≤ 2 * cutc σ X + u * ((∑ x ∈ X, w x) * ∑ x ∈ X, w x) := by
   -- the triples, by the number of their vertices in `X`
   have h1 : 2 * ∑ x ∈ X, (univ.filter fun t => x ∈ σ t).card ≤
@@ -135,9 +147,9 @@ lemma ow_compl (X : Finset V) : ow w X + ow w Xᶜ = ow w univ := by
 lemma cut_half (S : SysD σ w n u) (X : Finset V) (h : 2 * pw w X ≤ n) :
     u * G n (pw w X) (ow w X) ≤ cutc σ X := by
   have hn := S.hn
-  have h1 := cut_pairs S.toSysS X
-  have h2 := wt_eq S.toSysS X
-  have h3 := wt_eq S.toSysS Xᶜ
+  have h1 := cut_pairs S.toSysC X
+  have h2 := wt_eq S.toSysC X
+  have h3 := wt_eq S.toSysC Xᶜ
   have h4 := pw_compl S X
   have h5 := S.cut' X
   change _ → _ → _ ≤ cutc σ X + _ at h5

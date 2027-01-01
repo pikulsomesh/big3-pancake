@@ -6,3 +6,4 @@ import EvenSmall.Main
 import EvenSmall.Refl
 import EvenSmall.Share
 import EvenSmall.Tree
+import EvenSmall.Twelve
