@@ -45,7 +45,7 @@ points outside the loop are connected by the steps `S1`, `S2` and the paths `Ls`
 theorem side (O : OkS a b c l m) (L : Loop a b c χ) (hgen : Subgroup.closure {a, b, c} = ⊤)
     (hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite)
     {P : List (List ℕ)} {tg : ℕ → Bool → Bool → List ℕ} (hP : TagsOk l m P tg)
-    {T : Tab} {V E : ℕ} (hT : TabOk l m T V E) (hV : Bd m V E) (ho : ∃ cs, runL l m [] ordW cs = true)
+    {T : Tab} {V E : ℕ} (hT : TabH a b c m T V E) (hV : Bd m V E) (ho : ∃ cs, runL l m [] ordW cs = true)
     (hlt : TagsLt P.length tg) {Hs : List ℕ} (hH : ∀ r < P.length, Holds P a b c r → r ∈ Hs) (hx : noHex tg Hs = true)
     (hc : Hs = [] ∨ ∃ Q : List (List ℕ), (∀ w ∈ Q, ev a b c w ∈ Subgroup.zpowers (turn a b c)) ∧
       Conn l m tg Hs Q) : HC a b c := by
@@ -59,8 +59,8 @@ theorem side (O : OkS a b c l m) (L : Loop a b c χ) (hgen : Subgroup.closure {a
   have ha := two I.a2 I.a1
   have hb := two I.b2 I.b1
   have hc' := two I.c2 I.c1
-  have hl : 4 ≤ l := by rcases O.nm with h | h <;> omega
-  have hm : 5 ≤ m := by rcases O.nm with h | h <;> omega
+  have hl : 4 ≤ l := by rcases O.l57 with h | h <;> omega
+  have hm : 5 ≤ m := by rcases O.h57 with h | h <;> omega
   let cs := (triM l m hl hm).toCoxeterSystem
   obtain ⟨π, hπ⟩ := exists_map hl hm cs I.a2 I.b2 I.c2 O.h3
     (by rw [← O.hm]; exact pow_orderOf_eq_one _) (by rw [← O.hl]; exact pow_orderOf_eq_one _)
@@ -75,7 +75,7 @@ theorem side (O : OkS a b c l m) (L : Loop a b c χ) (hgen : Subgroup.closure {a
   refine hne ?_
   rcases hc with rfl | ⟨Q, hQ, Ls, hL, line, S1, S2, hS⟩
   · refine loop_sides_hamiltonian a b c ha hb hc' I.ab I.ac I.bc hgen O.h3 hbip L.even hd S.hk
-      (by rw [O.hm]; rcases O.nm with h | h <;> rw [h.2] <;> decide) S.h2k S.hring (S.loopF_of ?_) Z hZ hcut
+      (by rw [O.hm]; rcases O.h57 with h | h <;> rw [h] <;> decide) S.h2k S.hring (S.loopF_of ?_) Z hZ hcut
     exact fun u u' d d' x n h1 h2 h3 h4 h5 h6 => pwF hP hπ O X (fun r h i u v ht => absurd (hH r ⟨i, u, v, ht⟩ h) (by simp)) h1 h2 h3 h4 h5 h6
   · have HX := L.loopX rfl S.h2k S.hring hZ
     exact loop_connected_hamiltonian a b c ha hb hc' I.ab I.ac I.bc hgen O.h3 hbip L.even hd S.h2k S.hring Z hZ

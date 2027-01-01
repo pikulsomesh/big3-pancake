@@ -1,0 +1,10 @@
+ex(2;C4)=1: reached 1, exceeded 0
+ex(3;C4)=3: reached 1, exceeded 0
+ex(4;C4)=4: reached 1, exceeded 0
+ex(5;C4)=6: reached 1, exceeded 0
+ex(6;C4)=7: reached 1, exceeded 0
+ex(7;C4)=9: reached 1, exceeded 0
+ex(8;C4)=11: reached 1, exceeded 0
+ex(9;C4)=13: reached 1, exceeded 0
+ex(10;C4)=16: reached 1, exceeded 0
+ex(11;C4)=18: reached 1, exceeded 0

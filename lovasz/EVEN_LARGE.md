@@ -63,4 +63,4 @@ Random bipartite groups with K inside ⟨bc⟩ and |K| even, d ≤ 12: in all 15
 
 ## 6. What is left
 
-The first two cases that were listed here are settled in [EVEN_CASES.md](EVEN_CASES.md): K inside ⟨bc⟩ with m′ odd and v ≤ d + 210, and a reflection r ≡ c modulo K₀. For the third, other reflections, a bound m′ ≥ 32·10¹² (J + 1) is enough now. For m′ ≥ 2.7 · 10⁶ nothing is left, see [LARGE_DEGREE.md](LARGE_DEGREE.md).
+The first two cases that were listed here are settled in [EVEN_CASES.md](EVEN_CASES.md): K inside ⟨bc⟩ with m′ odd and v ≤ d + 210, and a reflection r ≡ c modulo K₀. For the third, other reflections, a bound m′ ≥ 32·10¹² (J + 1) is enough now. For m′ ≥ 14,482 nothing is left, with five exceptions, see [LARGE_DEGREE.md](LARGE_DEGREE.md).

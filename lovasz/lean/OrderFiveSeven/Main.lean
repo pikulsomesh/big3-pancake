@@ -93,12 +93,12 @@ theorem one57 (O : OkS a b c 5 7) (L : Loop a b c χ) (hgen : Subgroup.closure {
       · exact h3.symm
       · refine (pairs_spec O pairs57_ok (i := r') (j := r) ?_ h2 h1).elim
         clear h1 h2 h; interval_cases r <;> interval_cases r' <;> first | omega | decide
-    refine side O L hgen hbip tags57_ok tab57_ok hV ord57_ok tags57_lt hH ?_ (Or.inr ⟨_, holds_mem h1, ?_⟩)
+    refine side O L hgen hbip tags57_ok (tab57_ok.toH O.toOk) hV ord57_ok tags57_lt hH ?_ (Or.inr ⟨_, holds_mem h1, ?_⟩)
     · clear h1 hH h; interval_cases r <;> decide +kernel
     · clear h1 hH h; interval_cases r
       exacts [conn57_7, conn57_8, conn57_9, conn57_10, conn57_11]
   · push Not at h'
-    exact side O L hgen hbip tags57_ok tab57_ok hV ord57_ok tags57_lt (Hs := []) (fun r hr h1 => (h' r hr h1).elim) (by decide +kernel) (Or.inl rfl)
+    exact side O L hgen hbip tags57_ok (tab57_ok.toH O.toOk) hV ord57_ok tags57_lt (Hs := []) (fun r hr h1 => (h' r hr h1).elim) (by decide +kernel) (Or.inl rfl)
 
 /-- |ac| = 7, |bc| = 5: a Hamilton cycle, or a bad word holds, or two words -/
 theorem one75 (O : OkS a b c 7 5) (L : Loop a b c χ) (hgen : Subgroup.closure {a, b, c} = ⊤)
@@ -138,12 +138,12 @@ theorem one75 (O : OkS a b c 7 5) (L : Loop a b c χ) (hgen : Subgroup.closure {
       · exact (key r r' h3 r8 hr' h1 h2).elim
       · exact h3.symm
       · exact (key r' r h3 r8' hr h2 h1).elim
-    refine side O L hgen hbip tags75_ok tab75_ok hV ord75_ok tags75_lt hH ?_ (Or.inr ⟨_, holds_mem h1, ?_⟩)
+    refine side O L hgen hbip tags75_ok (tab75_ok.toH O.toOk) hV ord75_ok tags75_lt hH ?_ (Or.inr ⟨_, holds_mem h1, ?_⟩)
     · clear h1 hH; interval_cases r <;> decide +kernel
     · clear h1 hH; interval_cases r
       exacts [conn75_8, conn75_9, conn75_10]
   · push Not at h'
-    exact side O L hgen hbip tags75_ok tab75_ok hV ord75_ok tags75_lt (Hs := []) (fun r hr h1 => (h' r hr h1).elim) (by decide +kernel) (Or.inl rfl)
+    exact side O L hgen hbip tags75_ok (tab75_ok.toH O.toOk) hV ord75_ok tags75_lt (Hs := []) (fun r hr h1 => (h' r hr h1).elim) (by decide +kernel) (Or.inl rfl)
 
 /-- A bad word holds for `a, b, c` and a bad word holds for `b, a, c`. -/
 theorem both (O : OkS a b c 5 7) (L : Loop a b c χ) (hgen : Subgroup.closure {a, b, c} = ⊤)
@@ -160,7 +160,7 @@ theorem both (O : OkS a b c 5 7) (L : Loop a b c χ) (hgen : Subgroup.closure {a
       noHex tags57 [i] = true → Conn 5 7 tags57 [i] (allW [i] [k']) → HC a b c := by
     intro k' e hc hx hcon
     rw [e] at h'
-    refine side O L hgen hbip tags57_ok tab57_ok (Or.inl ⟨rfl, rfl, rfl⟩) ord57_ok tags57_lt (Hs := [i]) (fun r hr h2 => ?_) hx
+    refine side O L hgen hbip tags57_ok (tab57_ok.toH O.toOk) (Or.inl ⟨rfl, rfl, rfl⟩) ord57_ok tags57_lt (Hs := [i]) (fun r hr h2 => ?_) hx
       (Or.inr ⟨_, allW_spec O h1 h', hcon⟩)
     rw [List.mem_singleton]
     by_contra hne
@@ -228,7 +228,7 @@ lemma loop_swap {l m : ℕ} (O : OkS a b c l m) (O' : OkS b a c m l) (L : Loop a
   obtain ⟨y, hy⟩ := L.even
   rw [hy] at h1
   rw [Nat.even_iff]
-  rcases O.nm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> omega
+  rcases O.nm with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> omega
 
 omit [Fintype G] [DecidableEq G] in
 lemma hc_swap [Fintype G] [DecidableEq G] (h : HC b a c) : HC a b c := by
@@ -247,7 +247,7 @@ theorem hamilton_cycle_of_orders_5_7 {G : Type u} [Group G] [Fintype G] [Decidab
     ∃ g, ∃ w : (SimpleGraph.mulCayley ({a, b, c} : Set G)).Walk g g, w.IsHamiltonianCycle := by
   classical
   have I := invs_of_order ha hb hc hab hac hbc
-  have O : OkS a b c (orderOf (a * c)) (orderOf (b * c)) := ⟨⟨I, h3, rfl, rfl, hfree⟩, hlm⟩
+  have O : OkS a b c (orderOf (a * c)) (orderOf (b * c)) := ⟨⟨I, h3, rfl, rfl, hfree⟩, hlm.imp_right Or.inl⟩
   by_cases hbip : (SimpleGraph.mulCayley ({a, b, c} : Set G)).IsBipartite
   swap
   · exact hamilton_cycle_of_not_bipartite a b c ha hb hc hab hac hbc hgen h3 hbip

@@ -1,10 +1,10 @@
 import ThreeRefl.Curve
-import ReflMap.Main
+import ReflTiny.Nice
 import Graphic.Main
 import Straight.Join
 
 /-! Hamilton cycles if `D ∩ aDa = {1, r}` for `D = ⟨aba, c⟩` and a reflection `r` (`THREE_ORDERS.md`,
-section 6). The tree of hexagons is the one that `ReflMap` finds for the letters `a`, `aba`, `c`. -/
+section 6). The tree of hexagons is the one that `ReflTiny` finds for the letters `a`, `aba`, `c`. -/
 
 namespace ThreeRefl
 
@@ -34,12 +34,13 @@ variable (H : Pts a b c D) (I : Invs a b c) (xa : χ a = -1) (xb : χ b = -1) (x
 include H I xa xb xc E I' h'
 
 include R hn in
-/-- **From a tree of hexagons to a Hamilton cycle** for the letters `a`, `aba`, `c`. -/
-theorem cycle_of_tree {S : Finset (TU (trh a b D) (bagC a b c D g i neg))}
+/-- **From a tree of hexagons to one circle** for the letters `a`, `aba`, `c`. -/
+theorem state_of_tree {S : Finset (TU (trh a b D) (bagC a b c D g i neg))}
     [Fintype (Cyl a b c g i neg)]
     (hS : IsForest (ta (trh a b D) (bagC a b c D g i neg)) S)
-    (hcard : 2 * S.card + 1 = Fintype.card (Cyl a b c g i neg)) (v : G) :
-    ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
+    (hcard : 2 * S.card + 1 = Fintype.card (Cyl a b c g i neg)) :
+    ∃ st : G → Fin 3, (pat H xb xc E R hn I' h').sys.Inv st ∧ (pat H xb xc E R hn I' h').sys.OC (InC b c g i) st ∧
+      ∀ x, Free (hexes3 I' h') (InC b c g i) x → st x ≠ 2 := by
   have W := pat H xb xc E R hn I' h'
   let fl : TU (trh a b D) (bagC a b c D g i neg) → G := fun t => t.1.out
   have hrep : ∀ t, hx a b (fl t) = t.1 := fun t => QuotientGroup.out_eq' t.1
@@ -98,10 +99,8 @@ theorem cycle_of_tree {S : Finset (TU (trh a b D) (bagC a b c D g i neg))}
       (S : Set (TU (trh a b D) (bagC a b c D g i neg)))) = 1 := by
     rw [IsForest, Nat.card_eq_fintype_card] at hS; omega
   have hone := Straight.Sys.oc_on hTF hT3 hind (P := InC b c g i) fun f hτ hb hf x y hx' hy' => ?_
-  · obtain ⟨st, h3, h4, h5⟩ := Straight.Sys.exists_state (Y := W.sys)
+  · exact Straight.Sys.exists_state (Y := W.sys)
       (fun x (h : Free (hexes3 I' h') (InC b c g i) x) => h.1) (Straight.Sys.inv_on hTF) hone
-    exact W.ham h3 h5 h4 _ (fun x => adj3 I' x c (by simp)) (fun x => adj3 I' x a (by simp))
-      (fun x => adj3 I' x (a * b * a) (by simp)) v
   · have hsubs := (Nat.card_eq_one_iff_unique.1 hcl).1
     have hbag : ∀ x y, ¬ InC b c g i x → ¬ InC b c g i y →
         bagC a b c D g i neg (x : G ⧸ D) = bagC a b c D g i neg (y : G ⧸ D) → f x = f y :=
@@ -163,13 +162,13 @@ theorem cycle_of_tree {S : Finset (TU (trh a b D) (bagC a b c D g i neg))}
       (Quotient.mk _ (bagC a b c D g i neg (x : G ⧸ D)))
       (Quotient.mk _ (bagC a b c D g i neg (y : G ⧸ D))))) x y hx' hy' rfl rfl
 
-/-- **One reflection, letters `a`, `aba`, `c`, smaller turn.** -/
-theorem cycle_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
-    (hD : Nat.card D = 2 * orderOf (c * b)) (h8 : 800 ≤ orderOf (c * b))
-    (hm : 8 * (L * L) + 192 * L + 352 ≤ orderOf (c * b)) (hv : Even (Nat.card (G ⧸ D)))
-    (h : 4 * n + 8 * L + 47 ≤ 2 * orderOf (c * b) ∨
-      Odd (orderOf (c * b)) ∧ 11 * (L * L) + 206 * L + 270 ≤ orderOf (c * b)) (v : G) :
-    ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
+omit I' h' in
+/-- **The curve and the tree of hexagons, smaller turn.** -/
+theorem tree_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
+    (hD : Nat.card D = 2 * orderOf (c * b)) (hN : ReflTiny.Nice (orderOf (c * b)) L) (hv : Even (Nat.card (G ⧸ D))) :
+    ∃ (g : ZMod 2 → G) (i : ZMod 2 → ℕ) (neg : ZMod 2 → Prop), Ring a b c D χ g i neg ∧ (∀ k, ¬ neg k) ∧
+      (∀ k, i k + 1 = n) ∧ ∃ (_ : Fintype (Cyl a b c g i neg)) (S : Finset (TU (trh a b D) (bagC a b c D g i neg))),
+        IsForest (ta (trh a b D) (bagC a b c D g i neg)) S ∧ 2 * S.card + 1 = Fintype.card (Cyl a b c g i neg) := by
   obtain ⟨g, i, neg, R, hi⟩ := ReflMap.exists_ring' H xa xb xc E
   have w := R.wide 0
   have hi0 : i 0 + 1 = n := by omega
@@ -180,19 +179,20 @@ theorem cycle_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a 
     have h1 := (next_n H R hk).trans (prev_n H R hk).1.symm
     have := E.flip H xb xc (by omega) (by omega) h1
     omega
-  have HS := ReflMap.toSys H I xa xb xc E R hL hD h8 hm
   have : Fintype (Cyl a b c g i neg) := Fintype.ofFinite _
-  have hodd := odd_cycles H I xa xb xc E R hv
-  rw [Nat.card_eq_fintype_card] at hodd
-  obtain ⟨S, hS, hc⟩ := ReflMap.exists_forest HS (by convert hodd) (by
-    rcases h with h | ⟨h1, h2⟩
-    · left
-      rw [ReflMap.card_Mf H xa xb xc E R, ReflMap.card_Mf H xa xb xc E R]
-      have := R.si 0
-      rw [zero_add] at this
-      omega
-    · exact Or.inr ⟨fun A p _ => ReflMap.odd_par H xb xc E h1 A p, h2⟩)
-  exact cycle_of_tree H I xa xb xc E R hn I' h' hS (by convert hc) v
+  obtain ⟨S, hS, hc⟩ := ReflTiny.exists_tree' H I xa xb xc E R hL hD hN hv
+  refine ⟨g, i, neg, R, hn, fun k => ?_, this, S, hS, by convert hc⟩
+  rcases t2 0 k with rfl | rfl
+  exacts [hi0, by rw [R.si]; exact hi0]
+
+/-- **One reflection, letters `a`, `aba`, `c`, smaller turn.** The order of `bc` may be odd or even. -/
+theorem cycle_of_fl (h2n : 2 * n < orderOf (c * b)) {L : ℕ} (hL : ColCommon a D L)
+    (hD : Nat.card D = 2 * orderOf (c * b)) (hN : ReflTiny.Nice (orderOf (c * b)) L) (hv : Even (Nat.card (G ⧸ D))) (v : G) :
+    ∃ p : (SimpleGraph.mulCayley ({a, a * b * a, c} : Set G)).Walk v v, p.IsHamiltonianCycle := by
+  obtain ⟨g, i, neg, R, hn, -, _, S, hS, hc⟩ := tree_of_fl H I xa xb xc E h2n hL hD hN hv
+  obtain ⟨st, h3, h4, h5⟩ := state_of_tree H I xa xb xc E R hn I' h' hS hc
+  exact (pat H xb xc E R hn I' h').ham h3 h5 h4 _ (fun x => adj3 I' x c (by simp)) (fun x => adj3 I' x a (by simp))
+    (fun x => adj3 I' x (a * b * a) (by simp)) v
 
 end
 

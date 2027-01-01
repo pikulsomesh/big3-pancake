@@ -452,7 +452,7 @@ lemma step_spec {S : Stp} (h : S.ok l m tg Hs Ls = true) (hL : ∀ i, S ≠ .L i
     have e : D[2 * j + 2] = D[2 * j + 1] * c := by
       simp only [ev_dw, show (2 * j + 1) / 2 = j by omega, show (2 * j + 1) % 2 = 1 by omega, show (2 * j + 2) / 2 = j + 1 by omega,
         show (2 * j + 2) % 2 = 0 by omega, pow_succ, pow_zero, one_mul, mul_one, mul_assoc]
-    rcases O.nm with ⟨hl, -⟩ | ⟨hl, -⟩
+    rcases O.l57 with hl | hl
     · refine halves H O (n := (s, 2 * j + 1)) (n' := (s, 2 * j + 2)) (x := 2) (x' := 2) (by simp) (by simp) o1 o2 (fun y h h' => ?_) (fun y h h' => ?_) (one_mem _) ?_
       · obtain rfl : y = 2 := by omega
         exact om l1 (by norm_num) (by omega) (by simp [Stp.mids, hl])
@@ -471,7 +471,7 @@ lemma step_spec {S : Stp} (h : S.ok l m tg Hs Ls = true) (hL : ∀ i, S ≠ .L i
     have et' : ∀ y, (turn a b c)⁻¹ * (a * (b * (c * y))) = c * (a * (c * y)) := fun y => by
       have := congrArg (· * y) et
       simpa only [mul_assoc] using this
-    rcases O.nm with ⟨hl, -⟩ | ⟨hl, -⟩
+    rcases O.l57 with hl | hl
     · refine halves H O (n := (true, 2 * m - 1)) (n' := (true, 2)) (x := 1) (x' := 1) (by simp) (by simp) o1 o2 (fun y h h' => by omega) (fun y h h' => by omega)
         (inv_mem (Subgroup.mem_zpowers _)) ?_
       simp only [ev_midW O, e4, e2, mid, ev_cons, ev_nil, let0, let2, mul_one, _root_.cond_true, mul_assoc, rel5 hl, et']
@@ -490,7 +490,7 @@ lemma step_spec {S : Stp} (h : S.ok l m tg Hs Ls = true) (hL : ∀ i, S ≠ .L i
         rw [← mul_assoc, ← mul_assoc, br, mul_assoc, I.b2, mul_one]
       calc _ = turn a b c * (c * b) * y := by simp only [mul_assoc]
         _ = _ := by rw [this, mul_assoc]
-    rcases O.nm with ⟨hl, -⟩ | ⟨hl, -⟩
+    rcases O.l57 with hl | hl
     · refine halves H O (n := (false, 2)) (n' := (false, 2 * m - 3)) (x := 2) (x' := 1) (by simp) (by simp) o1 o2 (fun y h h' => ?_) (fun y h h' => by omega)
         (Subgroup.mem_zpowers _) ?_
       · obtain rfl : y = 2 := by omega
