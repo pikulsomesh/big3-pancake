@@ -21,6 +21,12 @@ variable {V T : Type u} [Fintype V] [Fintype T] {τ : T → Finset V} {s : V} {m
 noncomputable def twoZ (τ : T → Finset V) (Z : Finset V) : Finset T :=
   univ.filter fun t => 2 ≤ ((τ t).filter fun x => x ∈ Z).card
 
+/-- the triples with exactly two points in `Z` -/
+noncomputable def exZ (τ : T → Finset V) (Z : Finset V) : Finset T :=
+  univ.filter fun t => ((τ t).filter fun x => x ∈ Z).card = 2
+
+lemma exZ_sub : exZ τ Z ⊆ twoZ τ Z := fun t ht => mem_filter.2 ⟨mem_univ _, (mem_filter.1 ht).2.ge⟩
+
 /-- A system of triples with a special set `Z` that contains `s`; `c` gives the components of the other points. -/
 structure SysT (τ : T → Finset V) (s : V) (m d : ℕ) (Z : Finset V) (c : V → V) : Prop extends SysC τ s m d Z where
   mem : s ∈ Z
@@ -28,7 +34,7 @@ structure SysT (τ : T → Finset V) (s : V) (m d : ℕ) (Z : Finset V) (c : V �
   cut' : ∀ A : Finset V, (∀ z ∈ Z, z ∉ A) → (∃ x ∈ A, ∃ y ∉ A, y ∉ Z ∧ c x = c y) →
     m ≤ (univ.filter fun t => (∃ x ∈ τ t, x ∈ A) ∧ ((∃ x ∈ τ t, x ∉ A ∧ x ∉ Z) ∨ t ∈ twoZ τ Z)).card
   comp_even : ∀ i, Even (univ.filter fun x => x ∉ Z ∧ c x = i).card
-  few : d * (twoZ τ Z).card + 2 * m * ((univ.filter fun x => x ∉ Z).image c).card < 2 * m * d
+  few : d * (exZ τ Z).card + 2 * m * ((univ.filter fun x => x ∉ Z).image c).card < 2 * m * d
 
 section
 variable (h3 : ∀ t, (τ t).card = 3) (N : Normal τ e o) (hZ : ∀ z ∈ Z, N.π z = N.π s)
@@ -135,7 +141,7 @@ lemma cutTY {B S : Finset N.P} {Y : N.P} (hYs : Y ≠ N.π s) (hS : N.π s ∉ S
 include h3 hZ in
 /-- The special part. -/
 lemma starT : cQ N (N.π s) + ∑ B ∈ big N, cJ N s Z B ≤
-    ∑ x ∈ (univ.filter fun x => N.π x = N.π s) \ Z, (univ.filter fun t => x ∈ τ t).card + (twoZ τ Z).card := by
+    ∑ x ∈ (univ.filter fun x => N.π x = N.π s) \ Z, (univ.filter fun t => x ∈ τ t).card + (exZ τ Z).card := by
   have h1 : ∑ B ∈ big N, cJ N s Z B = ∑ t, ∑ B ∈ big N,
       if In3 N B t ∧ ∃ x ∈ τ t, N.π x = N.π s ∧ x ∉ Z then 1 else 0 := sum_comm
   have h2 : ∑ x ∈ (univ.filter fun x => N.π x = N.π s) \ Z,
@@ -146,7 +152,7 @@ lemma starT : cQ N (N.π s) + ∑ B ∈ big N, cJ N s Z B ≤
     refine sum_congr rfl fun t _ => ?_
     rw [← card_filter, ← card_filter]
     congr 1; ext x; simp only [mem_filter, mem_sdiff, mem_univ, true_and]; tauto
-  rw [h1, h2, cQ, twoZ, card_filter, ← sum_add_distrib, ← sum_add_distrib]
+  rw [h1, h2, cQ, exZ, card_filter, ← sum_add_distrib, ← sum_add_distrib]
   refine sum_le_sum fun t _ => ?_
   by_cases h : ∃ B ∈ big N, In3 N B t ∧ ∃ x ∈ τ t, N.π x = N.π s ∧ x ∉ Z
   · obtain ⟨B, hB, h4, x, hx, h5, h6⟩ := h
@@ -183,8 +189,10 @@ lemma starT : cQ N (N.π s) + ∑ B ∈ big N, cJ N s Z B ≤
         have : x ∈ (τ t).filter fun x => N.π x = N.π s ∧ x ∉ Z := mem_filter.2 ⟨hx, hxs, hxZ⟩
         rw [card_eq_zero.1 h11] at this
         exact notMem_empty _ this
-      have := card_le_card h12
-      change ct N (N.π s) t ≤ _ at this
+      have h13 := card_le_card h12
+      have h14 : ((τ t).filter fun x => x ∈ Z).card ≤ ct N (N.π s) t :=
+        card_le_card fun x hx => mem_filter.2 ⟨(mem_filter.1 hx).1, hZ x (mem_filter.1 hx).2⟩
+      change ct N (N.π s) t ≤ _ at h13
       omega
     · exact Nat.zero_le _
     · exact Nat.zero_le _
@@ -366,13 +374,13 @@ lemma SysT.no_normal (hcount : Fintype.card V + 4 + ∑ B ∈ N.𝓑, wt B.card 
       sum_le_sum_of_subset (filter_subset _ _)
     exact_mod_cast (by omega : Fintype.card V + 4 + ∑ B ∈ big N, wt B.card ≤ 2 * Fintype.card N.P + Z.card)
   -- the special part
-  have h3 : (m : ℚ) * (Z.card - 2) - (twoZ τ Z).card + ∑ B ∈ big N, (cJ N s Z B : ℚ) ≤ fY N m (N.π s) := by
+  have h3 : (m : ℚ) * (Z.card - 2) - (exZ τ Z).card + ∑ B ∈ big N, (cJ N s Z B : ℚ) ≤ fY N m (N.π s) := by
     have e1 := starT H.card3 N hZ
     have hsub : Z ⊆ univ.filter fun x => N.π x = N.π s := fun z hz => mem_filter.2 ⟨mem_univ _, hZ z hz⟩
     rw [sum_congr rfl (g := fun _ => m) (fun x _ => H.deg' x), sum_const, smul_eq_mul, card_sdiff_of_subset hsub] at e1
     have e2 : (((univ.filter fun x => N.π x = N.π s).card - Z.card : ℕ) : ℚ) = sz N (N.π s) - Z.card := by
       rw [Nat.cast_sub (card_le_card hsub)]; rfl
-    have e3 : (cQ N (N.π s) : ℚ) + ∑ B ∈ big N, (cJ N s Z B : ℚ) ≤ (sz N (N.π s) - Z.card) * m + (twoZ τ Z).card := by
+    have e3 : (cQ N (N.π s) : ℚ) + ∑ B ∈ big N, (cJ N s Z B : ℚ) ≤ (sz N (N.π s) - Z.card) * m + (exZ τ Z).card := by
       rw [← e2]; exact_mod_cast e1
     have := p0 (cL N (N.π s))
     rw [fY]; linarith
@@ -434,11 +442,11 @@ lemma SysT.no_normal (hcount : Fintype.card V + 4 + ∑ B ∈ N.𝓑, wt B.card 
         mem_inter.2 ⟨(mem_filter.1 hB).2.1, (mem_filter.1 hC).2.1⟩, N.π (p C),
         mem_inter.2 ⟨mem_of_mem_erase h3, mem_of_mem_erase h1⟩, (ne_of_mem_erase h1).symm⟩
       omega
-  have h9 : ((twoZ τ Z).card : ℚ) + E.card * (2 * m / d) < 2 * m := by
-    have hf : (d : ℚ) * (twoZ τ Z).card + 2 * m * ((univ.filter fun x => x ∉ Z).image c).card < 2 * m * d := by
+  have h9 : ((exZ τ Z).card : ℚ) + E.card * (2 * m / d) < 2 * m := by
+    have hf : (d : ℚ) * (exZ τ Z).card + 2 * m * ((univ.filter fun x => x ∉ Z).image c).card < 2 * m * d := by
       exact_mod_cast H.few
     have : (E.card : ℚ) ≤ ((univ.filter fun x => x ∉ Z).image c).card := by exact_mod_cast h8
-    have h12 : (twoZ τ Z).card + (E.card : ℚ) * (2 * m / d) = (d * (twoZ τ Z).card + E.card * (2 * m)) / d := by field_simp
+    have h12 : (exZ τ Z).card + (E.card : ℚ) * (2 * m / d) = (d * (exZ τ Z).card + E.card * (2 * m)) / d := by field_simp
     rw [h12, div_lt_iff₀ hd]
     nlinarith
   have h10 := add_sum_erase univ (fun Y => fY N m Y) (mem_univ (N.π s))
@@ -450,10 +458,10 @@ omit H hZ
 set_option maxHeartbeats 800000 in
 /-- **A forest around a loop with a few triples that have two points in it.** `Z` is an even set of points. For every set `B`
 of points outside `Z`, not empty and not everything, at least `m = |bc|` triples meet `B` and either have another point outside
-`B` and `Z` or have two points in `Z`. (A triple is counted six times.) -/
+`B` and `Z` or have two points in `Z`. At most 12 triples (for `m = 14`) have exactly two points in `Z`. (A triple is counted six times.) -/
 theorem forest_of_cuts {G : Type u} [Group G] [Fintype G] {a b c : G} {D : Subgroup G} (H : Pts a b c D)
     (hd : 6 ≤ (nbrs a D).ncard) (hv : Even (Nat.card (G ⧸ D))) {Z : Finset (G ⧸ D)} (hZe : Even Z.card) (hZ3 : 3 ≤ Z.card)
-    (hfew : (nbrs a D).ncard * (twoZ (tri a b D) Z).card + 2 * (3 * Nat.card D) < 2 * (3 * Nat.card D) * (nbrs a D).ncard)
+    (hfew : (nbrs a D).ncard * (exZ (tri a b D) Z).card + 2 * (3 * Nat.card D) < 2 * (3 * Nat.card D) * (nbrs a D).ncard)
     (h2 : ∀ B : Finset (G ⧸ D), (∀ z ∈ Z, z ∉ B) → B.Nonempty → (∃ p, p ∉ B ∧ p ∉ Z) →
       3 * Nat.card D ≤ (univ.filter fun g => (∃ p ∈ tri a b D g, p ∈ B) ∧
         ((∃ p ∈ tri a b D g, p ∉ B ∧ p ∉ Z) ∨ g ∈ twoZ (tri a b D) Z)).card) :

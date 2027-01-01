@@ -145,9 +145,9 @@ theorem six_forest (I : TheoremD.Invs a b c) (X : Odd3 χ a b c) (hgen : Subgrou
         rw [mul_inv_rev, inv_eq_of_mul_eq_one_left I.a2] at h1
         exact inv_mul_eq_one.1 (hfree _ (mul_mem (inv_mem hd) hd') (by simpa only [mul_assoc] using h1))
     refine ⟨hZ.card, ?_⟩
-    have hfew : (nbrs a 𝔻).ncard * (twoZ (tri a b 𝔻) (sixPts a b c)).card + 2 * (3 * Nat.card 𝔻) < 2 * (3 * Nat.card 𝔻) * (nbrs a 𝔻).ncard := by
+    have hfew : (nbrs a 𝔻).ncard * (exZ (tri a b 𝔻) (sixPts a b c)).card + 2 * (3 * Nat.card 𝔻) < 2 * (3 * Nat.card 𝔻) * (nbrs a 𝔻).ncard := by
       rw [hd, hN]
-      have := two_card O X hw sixC H
+      have := (card_le_card exZ_sub).trans (two_card O X hw sixC H)
       omega
     obtain ⟨T, hT, hT'⟩ := forest_of_cuts H (by rw [hd]; norm_num) hv (Z := sixPts a b c) (by rw [hZ.card]; decide) (by rw [hZ.card]; norm_num)
       hfew fun B hB1 hB2 hB3 => six_cut S O (tab77_ok O hno) (Or.inl ⟨rfl, rfl, rfl⟩) X H hZ B hB1 hB2 hB3
