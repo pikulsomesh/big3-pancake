@@ -1,0 +1,39 @@
+# Puts the Lovász paper on Zenodo as a DRAFT. Publishing is done by hand on Zenodo.
+# Runs only when started by hand, and only from main. The fields come as an input,
+# because the paper is not public yet; the script does not print them.
+name: Zenodo draft of the Lovász paper
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check only reads; write creates or updates the draft"
+        type: choice
+        options: [check, write]
+        default: check
+      data:
+        description: "JSON with metadata (the Zenodo fields) and md5 (file name to MD5)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zenodo-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get this commit
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Create, update or check the draft
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: python3 scripts/zenodo_lovasz_draft.py
