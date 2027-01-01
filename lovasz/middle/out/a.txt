@@ -1,0 +1,245 @@
+  not found: m=15 l=15 v=1344 case 0 turns 1 1 1 missing 1
+  not found: m=15 l=4 v=1344 case 0 turns 8 8 8 missing 1
+  not found: m=7 l=6 v=2880 case 2 turns 1 6 1 6 missing 14
+  big: m=7 l=5 v=360 lambda=2 case 0 turns 4 4 4
+  not found: m=7 l=15 v=2880 case 2 turns 5 2 5 2 missing 11
+  big: m=7 l=6 v=360 lambda=2 case 0 turns 2 2 2
+  big: m=7 l=7 v=360 lambda=2 case 0 turns 3 3 3
+  not found: m=15 l=6 v=1344 case 0 turns 2 2 2 missing 2
+  big: m=5 l=5 v=72 lambda=2 case 0 turns 3 3 3
+  big: m=5 l=15 v=36 lambda=2 case 0 turns 1 1 1
+  not found: m=7 l=7 v=2880 case 2 turns 1 6 1 6 missing 11
+  not found: m=15 l=7 v=1344 case 0 turns 4 4 4 missing 2
+  not found: m=7 l=4 v=2880 case 2 turns 3 4 3 4 missing 11
+  not found: m=15 l=5 v=1344 case 0 turns 9 9 9 missing 1
+  big: m=5 l=6 v=36 lambda=2 case 0 turns 3 3 3
+  big: m=5 l=4 v=72 lambda=2 case 0 turns 2 2 2
+3-colourable groups: 42
+groups L4: 4
+groups P: 12
+lambda >= m/5: 7
+no split: 10
+no usable 4-chain: 1214
+ok? 3-colourable => no mixed chain: 42
+ok? Hamilton cycle: 7
+ok? Lemma A pure: 4718
+ok? V' odd: 16
+ok? V' size: 16
+ok? band graph forest: 130
+ok? closed: 16
+ok? component size: 16
+ok? cycles = components + C0: 16
+ok? exploded once: 130
+ok? exploded: one P, no U: 130
+ok? no line with two points of a component: 16
+ok? number exploded: 16
+ok? v>=(m^2-1)/4: 23
+prime m, v even: 23
+split: 6
+tree found: 7
+tree not found: 9
+violations 0
+  not found: m=15 l=4 v=1344 case 0 turns 12 12 12 missing 1
+  big: m=7 l=7 v=360 lambda=2 case 0 turns 3 3 3
+  not found: m=7 l=4 v=2880 case 2 turns 4 3 4 3 missing 10
+  not found: m=15 l=15 v=1344 case 0 turns 1 1 1 missing 1
+  not found: m=15 l=6 v=1344 case 0 turns 2 2 2 missing 2
+  big: m=5 l=6 v=36 lambda=2 case 0 turns 3 3 3
+  big: m=5 l=15 v=36 lambda=2 case 0 turns 2 2 2
+  big: m=5 l=12 v=216 lambda=2 case 0 turns 1 1 1
+  big: m=7 l=5 v=360 lambda=2 case 0 turns 2 2 2
+  not found: m=15 l=7 v=1344 case 0 turns 11 11 11 missing 2
+  big: m=7 l=6 v=360 lambda=2 case 0 turns 2 2 2
+  big: m=5 l=5 v=72 lambda=2 case 0 turns 3 3 3
+  not found: m=7 l=6 v=2880 case 2 turns 1 6 1 6 missing 13
+  big: m=5 l=15 v=216 lambda=2 case 0 turns 3 3 3
+  not found: m=7 l=7 v=2880 case 2 turns 1 6 1 6 missing 10
+  big: m=5 l=4 v=72 lambda=2 case 0 turns 1 1 1
+  not found: m=7 l=15 v=2880 case 2 turns 3 4 3 4 missing 11
+  big: m=5 l=6 v=504 lambda=2 case 0 turns 2 2 2
+  big: m=5 l=4 v=504 lambda=2 case 0 turns 3 3 3
+3-colourable groups: 51
+groups L4: 4
+groups P: 15
+lambda >= m/5: 11
+no split: 13
+no usable 4-chain: 195
+ok? 3-colourable => no mixed chain: 51
+ok? Hamilton cycle: 11
+ok? Lemma A pure: 940
+ok? V' odd: 19
+ok? V' size: 19
+ok? band graph forest: 148
+ok? closed: 19
+ok? component size: 19
+ok? cycles = components + C0: 19
+ok? exploded once: 148
+ok? exploded: one P, no U: 148
+ok? no line with two points of a component: 19
+ok? number exploded: 19
+ok? v>=(m^2-1)/4: 28
+prime m, v even: 28
+split: 6
+tree found: 11
+tree not found: 8
+violations 0
+  big: m=5 l=12 v=216 lambda=2 case 0 turns 1 1 1
+  big: m=5 l=4 v=72 lambda=2 case 0 turns 1 1 1
+  big: m=7 l=7 v=360 lambda=2 case 0 turns 1 1 1
+  not found: m=15 l=15 v=1344 case 0 turns 1 1 1 missing 1
+  big: m=5 l=6 v=36 lambda=2 case 0 turns 3 3 3
+  not found: m=15 l=4 v=1344 case 0 turns 8 8 8 missing 1
+  big: m=15 l=15 v=288 lambda=4 case 0 turns 3 3 3
+  big: m=15 l=12 v=288 lambda=4 case 0 turns 2 2 2
+  not found: m=15 l=6 v=1344 case 0 turns 2 2 2 missing 1
+  big: m=15 l=10 v=288 lambda=4 case 0 turns 3 3 3
+  not found: m=7 l=6 v=2880 case 2 turns 5 2 5 2 missing 8
+  not found: m=15 l=7 v=1344 case 0 turns 8 8 8 missing 1
+  not found: m=7 l=4 v=2880 case 2 turns 4 3 4 3 missing 12
+  not found: m=7 l=21 v=1080 case 0 turns 5 5 5 missing 1
+  big: m=7 l=5 v=360 lambda=2 case 0 turns 4 4 4
+  not found: m=7 l=15 v=2880 case 2 turns 5 2 5 2 missing 10
+  big: m=15 l=6 v=288 lambda=4 case 0 turns 4 4 4
+  big: m=5 l=5 v=72 lambda=2 case 0 turns 3 3 3
+  not found: m=7 l=15 v=1080 case 0 turns 4 4 4 missing 2
+  big: m=5 l=6 v=504 lambda=2 case 0 turns 2 2 2
+  big: m=7 l=6 v=360 lambda=2 case 0 turns 4 4 4
+  not found: m=7 l=6 v=1080 case 0 turns 4 4 4 missing 1
+  big: m=5 l=15 v=216 lambda=2 case 0 turns 3 3 3
+  big: m=15 l=4 v=288 lambda=4 case 0 turns 7 7 7
+  not found: m=15 l=5 v=1344 case 0 turns 9 9 9 missing 1
+  big: m=5 l=15 v=36 lambda=2 case 0 turns 1 1 1
+  not found: m=7 l=7 v=2880 case 2 turns 1 6 1 6 missing 12
+  not found: m=5 l=6 v=1512 case 0 turns 1 1 1 missing 4
+  not found: m=5 l=12 v=1512 case 0 turns 3 3 3 missing 3
+3-colourable groups: 53
+groups L4: 7
+groups P: 25
+lambda >= m/5: 15
+no split: 22
+no usable 4-chain: 93
+ok? 3-colourable => no mixed chain: 53
+ok? Hamilton cycle: 18
+ok? Lemma A pure: 454
+ok? V' odd: 32
+ok? V' size: 32
+ok? band graph forest: 244
+ok? closed: 32
+ok? component size: 32
+ok? cycles = components + C0: 32
+ok? exploded once: 244
+ok? exploded: one P, no U: 244
+ok? no line with two points of a component: 32
+ok? number exploded: 32
+ok? v>=(m^2-1)/4: 44
+prime m, v even: 44
+split: 10
+tree found: 18
+tree not found: 14
+violations 0
+  not found: m=15 l=6 v=1344 case 0 turns 2 2 2 missing 2
+  not found: m=7 l=6 v=2880 case 2 turns 5 2 5 2 missing 11
+  not found: m=7 l=15 v=1080 case 0 turns 4 4 4 missing 1
+  big: m=15 l=10 v=288 lambda=4 case 0 turns 3 3 3
+  big: m=5 l=12 v=216 lambda=2 case 0 turns 1 1 1
+  big: m=15 l=15 v=288 lambda=4 case 0 turns 3 3 3
+  not found: m=15 l=15 v=1344 case 0 turns 9 9 9 missing 2
+  big: m=5 l=4 v=72 lambda=2 case 0 turns 2 2 2
+  big: m=15 l=12 v=288 lambda=4 case 0 turns 2 2 2
+  big: m=7 l=7 v=360 lambda=2 case 0 turns 1 1 1
+  not found: m=7 l=21 v=1080 case 0 turns 1 1 1 missing 1
+  not found: m=15 l=4 v=1344 case 0 turns 8 8 8 missing 2
+  big: m=5 l=15 v=216 lambda=2 case 0 turns 3 3 3
+  big: m=5 l=6 v=36 lambda=2 case 0 turns 3 3 3
+  not found: m=7 l=15 v=2880 case 2 turns 5 2 5 2 missing 14
+  big: m=5 l=15 v=36 lambda=2 case 0 turns 2 2 2
+  not found: m=5 l=12 v=1512 case 0 turns 3 3 3 missing 4
+  not found: m=15 l=5 v=1344 case 0 turns 9 9 9 missing 2
+  big: m=15 l=4 v=288 lambda=4 case 0 turns 1 1 1
+  not found: m=5 l=6 v=1512 case 0 turns 1 1 1 missing 3
+  big: m=15 l=6 v=288 lambda=4 case 0 turns 4 4 4
+  not found: m=7 l=7 v=2880 case 2 turns 6 1 6 1 missing 13
+  not found: m=15 l=7 v=1344 case 0 turns 3 3 3 missing 2
+  big: m=7 l=6 v=360 lambda=2 case 0 turns 2 2 2
+  big: m=5 l=6 v=504 lambda=2 case 0 turns 2 2 2
+3-colourable groups: 27
+groups L4: 9
+groups P: 22
+lambda >= m/5: 13
+no split: 22
+no usable 4-chain: 33
+ok? 3-colourable => no mixed chain: 27
+ok? Hamilton cycle: 19
+ok? Lemma A pure: 232
+ok? V' odd: 31
+ok? V' size: 31
+ok? band graph forest: 207
+ok? closed: 31
+ok? component size: 31
+ok? cycles = components + C0: 31
+ok? exploded once: 207
+ok? exploded: one P, no U: 207
+ok? no line with two points of a component: 31
+ok? number exploded: 31
+ok? v>=(m^2-1)/4: 41
+prime m, v even: 41
+split: 9
+tree found: 19
+tree not found: 12
+violations 0
+  not found: m=15 l=6 v=1344 case 0 turns 2 2 2 missing 2
+  big: m=15 l=10 v=288 lambda=4 case 0 turns 3 3 3
+  big: m=15 l=4 v=288 lambda=4 case 0 turns 1 1 1
+  big: m=15 l=6 v=288 lambda=4 case 0 turns 4 4 4
+  big: m=9 l=4 v=216 lambda=3 case 0 turns 3 3 3
+  big: m=5 l=15 v=216 lambda=2 case 0 turns 3 3 3
+  big: m=5 l=6 v=504 lambda=2 case 0 turns 1 1 1
+  not found: m=7 l=4 v=2880 case 2 turns 4 3 4 3 missing 8
+  not found: m=7 l=15 v=1080 case 0 turns 4 4 4 missing 1
+  big: m=9 l=9 v=576 lambda=3 case 0 turns 3 3 3
+  not found: m=15 l=7 v=1344 case 0 turns 4 4 4 missing 2
+  big: m=15 l=15 v=288 lambda=4 case 0 turns 3 3 3
+  not found: m=15 l=5 v=1344 case 0 turns 9 9 9 missing 2
+  big: m=9 l=6 v=108 lambda=2 case 0 turns 1 1 1
+  big: m=15 l=12 v=288 lambda=4 case 0 turns 2 2 2
+  big: m=15 l=6 v=144 lambda=4 case 0 turns 3 3 3
+  not found: m=15 l=15 v=1344 case 0 turns 1 1 1 missing 2
+  big: m=5 l=15 v=36 lambda=2 case 0 turns 1 1 1
+  not found: m=7 l=21 v=1080 case 0 turns 5 5 5 missing 1
+  big: m=15 l=15 v=144 lambda=4 case 0 turns 2 2 2
+  not found: m=5 l=6 v=1512 case 0 turns 1 1 1 missing 2
+  big: m=9 l=9 v=576 lambda=2 case 0 turns 3 3 3
+  big: m=5 l=12 v=216 lambda=2 case 0 turns 2 2 2
+  not found: m=7 l=15 v=2880 case 2 turns 4 3 4 3 missing 9
+  big: m=7 l=7 v=360 lambda=2 case 0 turns 5 5 5
+  not found: m=7 l=6 v=1080 case 0 turns 2 2 2 missing 1
+  big: m=9 l=6 v=576 lambda=3 case 0 turns 3 3 3
+  big: m=9 l=7 v=168 lambda=2 case 0 turns 5 5 5
+  big: m=9 l=9 v=108 lambda=2 case 0 turns 2 2 2
+  big: m=5 l=6 v=36 lambda=2 case 0 turns 3 3 3
+  not found: m=7 l=6 v=2880 case 2 turns 6 1 6 1 missing 11
+3-colourable groups: 27
+groups L4: 6
+groups P: 28
+lambda >= m/5: 20
+no split: 25
+no usable 4-chain: 11
+ok? 3-colourable => no mixed chain: 27
+ok? Hamilton cycle: 23
+ok? Lemma A pure: 228
+ok? V' odd: 34
+ok? V' size: 34
+ok? band graph forest: 201
+ok? closed: 34
+ok? component size: 34
+ok? cycles = components + C0: 34
+ok? exploded once: 201
+ok? exploded: one P, no U: 201
+ok? no line with two points of a component: 34
+ok? number exploded: 34
+ok? v>=(m^2-1)/4: 37
+prime m, v even: 37
+split: 9
+tree found: 23
+tree not found: 11
+violations 0
