@@ -1,5 +1,7 @@
 # Fewer than 4n/3 flips for every large stack
 
+**Paper:** Somesh Mohapatra, "Pancake sorting with fewer than 4n/3 flips", preprint (2027, not refereed), [doi.org/10.5281/zenodo.25875757](https://doi.org/10.5281/zenodo.25875757).
+
 ## Statement
 `lean/PancakeBounds/BelowFourThirds.lean`:
 

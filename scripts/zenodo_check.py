@@ -1,48 +1,58 @@
-"""Read-only look at one Zenodo upload: draft, published or gone, and its files.
-Sends GET requests only. Prints selected fields, never the token or a full answer.
+"""Compare the public Zenodo record of the pancake paper with the files here.
+Public GET requests only: no token is used and nothing on Zenodo can change.
 Run by .github/workflows/zenodo-check.yml."""
-import hashlib, json, os, pathlib, urllib.error, urllib.request
+import hashlib, html, json, pathlib, re, sys, urllib.error, urllib.request
 
-ID = int(os.environ["DEPOSIT_ID"])
-BASE = "https://zenodo.org"
+ID = 25875757
 DIR = pathlib.Path(__file__).resolve().parent.parent / "pancake-bounds" / "paper"
+FILES = ("pancake_bounds.pdf", "pancake_bounds.tex", "pancake_bounds_lean.zip")
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a):
-        return None  # never send the token to another address
+def note(m, kind="notice"):
+    print(f"::{kind} title=Zenodo check::{m}")
 
 
-OPENER = urllib.request.build_opener(NoRedirect)
+def text(s):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
 
 
-def get(path, auth):
-    h = {"Accept": "application/json", "User-Agent": "zenodo-draft-script/1.0"}
-    if auth:
-        h["Authorization"] = "Bearer " + os.environ["ZENODO_TOKEN"].strip()
-    try:
-        with OPENER.open(urllib.request.Request(BASE + path, headers=h), timeout=20) as r:
-            return r.status, json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        return e.code, {}
-    except (OSError, ValueError) as e:
-        return type(e).__name__, {}
+def links(m):
+    return sorted((re.sub("^arxiv:", "", r["identifier"].lower()), r["relation"].lower())
+                  for r in m.get("related_identifiers", []))
 
 
-def note(m):
-    print("::notice title=Zenodo check::" + m)
+req = urllib.request.Request(f"https://zenodo.org/api/records/{ID}",
+                             headers={"Accept": "application/json", "User-Agent": "zenodo-check/1.0"})
+try:
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rec = json.loads(r.read())
+except (OSError, ValueError) as e:
+    note(f"no answer: {getattr(e, 'code', type(e).__name__)}", "error")
+    sys.exit(1)
 
-
-code, d = get(f"/api/deposit/depositions/{ID}", True)
-note(f"With the token: {code} | state: {d.get('state')} | submitted: {d.get('submitted')} | "
-     f"title: {d.get('title')} | modified: {d.get('modified')}")
-have = {f["filename"]: f["checksum"].removeprefix("md5:") for f in d.get("files", [])}
-for p in ("pancake_bounds.pdf", "pancake_bounds.tex", "pancake_bounds_lean.zip"):
-    same = have.pop(p, None) == hashlib.md5((DIR / p).read_bytes()).hexdigest()
-    note(f"{p}: {'there, same checksum' if same else 'MISSING OR DIFFERENT'}")
-if have:
-    note("Other files: " + ", ".join(have))
-code, r = get(f"/api/records/{ID}", False)
-note(f"Public record without the token: {code} | DOI: {r.get('doi')} | published: {r.get('created')}")
-code, _ = get("/api/records?size=1", False)
-note(f"Zenodo public search: {code}")
+want, got = json.loads((DIR / "zenodo.json").read_text(encoding="utf-8")), rec["metadata"]
+people = lambda m: [(c["name"], c.get("affiliation"), c.get("orcid")) for c in m["creators"]]
+rt = got.get("resource_type", {})
+pairs = {
+    "title": (got.get("title"), want["title"]),
+    "creators": (people(got), people(want)),
+    "description": (text(got.get("description")), text(want["description"])),
+    "license": ((got.get("license") or {}).get("id"), want["license"]),
+    "type": ((rt.get("type"), rt.get("subtype")), (want["upload_type"], want["publication_type"])),
+    "date": (got.get("publication_date"), want["publication_date"]),
+    "access": (got.get("access_right"), want["access_right"]),
+    "language": (got.get("language"), want["language"]),
+    "version": (got.get("version"), want["version"]),
+    "keywords": (sorted(got.get("keywords", [])), sorted(want["keywords"])),
+    "related works": (links(got), links(want)),
+    "files and checksums": ({f["key"]: f["checksum"].removeprefix("md5:") for f in rec.get("files", [])},
+                            {f: hashlib.md5((DIR / f).read_bytes()).hexdigest() for f in FILES}),
+}
+bad = [k for k, (a, b) in pairs.items() if a != b]
+note(f"DOI {rec.get('doi')} | all versions: {rec.get('conceptdoi')} | published {rec.get('created')}")
+note("Same: " + ", ".join(k for k in pairs if k not in bad))
+for k in bad:
+    print("DIFFERENT", k, "| Zenodo:", str(pairs[k][0])[:600], "| here:", str(pairs[k][1])[:600])
+if bad:
+    note("Different: " + ", ".join(bad), "error")
+    sys.exit(1)

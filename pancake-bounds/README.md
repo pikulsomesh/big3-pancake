@@ -4,6 +4,8 @@
 
 Except for the burnt pancake bound, the average, the rate of repeated stacks, the cost of piles of stacks, and the files `Game*`, `Restart*`, `Layout*`, `Scatter*`, `Attach*`, `RowLinks*`, `RowLoss*`, `RowSplit`, `Shape*`, `Adapt*`, `Transfer*`, `Three*` and `BelowFourThirds`, which are our own and build on Qin, Sun and Wang, the results below belong to the people named; this folder contains machine-checked proofs of them. We have not established that our own results are new. Two of them are known in a stronger form from a preprint of Y. Li of 28 December 2026: the average, and the burnt pancake bound (see the table).
 
+**Paper:** Somesh Mohapatra, "Pancake sorting with fewer than 4n/3 flips", preprint (2027, not refereed), [doi.org/10.5281/zenodo.25875757](https://doi.org/10.5281/zenodo.25875757). Files: [`paper`](paper/README.md).
+
 ## What is proved
 
 | Lean theorem | Statement | Source |

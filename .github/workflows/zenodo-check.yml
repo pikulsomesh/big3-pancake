@@ -1,12 +1,8 @@
-# Read-only: says whether a Zenodo upload is a draft, published or gone.
+# Compares the public Zenodo record of the pancake paper with the files here. Uses no token.
 name: Zenodo check (read only)
 
 on:
   workflow_dispatch:
-    inputs:
-      id:
-        description: Number of the Zenodo upload
-        default: "25875757"
 
 permissions:
   contents: read
@@ -22,8 +18,5 @@ jobs:
           git init -q .
           git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-      - name: Look at the upload
-        env:
-          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
-          DEPOSIT_ID: ${{ inputs.id }}
+      - name: Compare the record
         run: python3 scripts/zenodo_check.py

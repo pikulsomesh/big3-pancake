@@ -2,6 +2,8 @@
 
 This repository is a computational attack on the Big-3 conjecture of Sawada and Williams.
 
+**Paper on sorting with all flips:** Somesh Mohapatra, "Pancake sorting with fewer than 4n/3 flips", preprint (2027, not refereed), [doi.org/10.5281/zenodo.25875757](https://doi.org/10.5281/zenodo.25875757). Its files and Lean proofs are in [`pancake-bounds`](pancake-bounds/README.md).
+
 ## The problem
 
 Take a stack of n pancakes, all of different sizes. A *prefix reversal* (a "flip") of length k reverses the top k pancakes. The **Big-3 flips** are the three longest flips: lengths n, n−1 and n−2.
