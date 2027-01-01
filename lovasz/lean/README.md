@@ -607,6 +607,8 @@ theorem HexWords.hamilton_of_square [Fintype G] [DecidableEq G] (a b c : G)
 
 `EvenEight/` proves Theorems 4 to 6 of the same page: 8 neighbours are enough if |bc| is even and D ∩ aDa is a group of rotations (`EvenEight.hamilton_cycle_of_rotations`; `EvenEight.hamilton_cycle_of_even_inter` is the part of even order) or contains a reflection r with (rb)² in it (`EvenEight.hamilton_cycle_of_sq_mem`, `EvenEight.hamilton_cycle_of_central_reflection`). Nothing is assumed. `CertData.lean` and `TurnData.lean` hold coset tables written by [`../make_eight_certs.py`](../make_eight_certs.py), and the kernel checks them.
 
+`EvenFour/` proves Theorem 7 of the same page: |bc| even, D ∩ aDa a group of rotations, and a number of neighbours other than 6 (`EvenFour.hamilton_cycle_of_ne_six`; `EvenFour.hamilton_cycle_of_four` is the part with at most 4 neighbours). Nothing is assumed. `Cut.lean` has cuts of cubic arc-transitive graphs and `Count.lean` the count for systems of triples in which every vertex is in at most two triples; both can be used elsewhere.
+
 ## A face that is the set of all neighbours of a point
 
 `VertexLink/` proves Theorems A, B, C and D of [`../VERTEX_LINK.md`](../VERTEX_LINK.md): (bc)ʲc commutes with a, 3j ≡ 2 mod |bc|, and two points never have too many common neighbours (`VertexLink.theoremA`, `VertexLink.theoremB`), also when the points come in pairs with the same neighbours (`VertexLink.theoremD`), and for every group G with a normal subgroup N inside ⟨bc⟩ such that G/N is one of these (`VertexLink.theoremC`). Nothing published is assumed. See [its page](VertexLink/README.md).
