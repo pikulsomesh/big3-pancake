@@ -146,6 +146,7 @@ The theorem `copies` and the file `Plans` are not used in it; they belong to a v
 
 - Lean 4.35.0, mathlib commit `56a005855`. No `sorry`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
 - Lean's separate `leanchecker` accepts all compiled files, run one module at a time.
+- `PancakeBounds.lean` imports all files together and compiles. Compile it again after adding a file: it fails if two files define the same name.
 - The files were compiled by calling `lean` directly. The `lake` commands below were not run here, because the download of prebuilt mathlib is blocked in our environment. The four `LowerCheck` files take about a minute together on four cores.
 
 ```

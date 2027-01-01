@@ -144,6 +144,10 @@ Code and computations were developed by Somesh Mohapatra with the help of Claude
 
 [`lovasz/STRAIGHT_FOUR.md`](lovasz/STRAIGHT_FOUR.md) adds |abac| = 2 and 4 to the straight walk. So if (ab)³ = 1 and none of the three dihedral groups overlaps, there is a Hamilton cycle, unless |ac|, |bc| and |abac| are all odd, |ac| and |bc| are less than 2|abac|, and |abac| ≤ 25. It also lists what is left when |bc| is even: each of the three dihedral groups must be exceptional at the same time. In Lean, nothing assumed. No human has reviewed it.
 
+[`lovasz/short_abac/SHORT_ABAC.md`](lovasz/short_abac/SHORT_ABAC.md) lowers the bound 27 for odd |abac| to 5. So if (ab)³ = 1 and none of the three dihedral groups overlaps, there is always a Hamilton cycle. Both are proved in Lean with nothing assumed. No human has reviewed it. Groups with overlaps remain open.
+
+[`lovasz/OPEN_CASES.md`](lovasz/OPEN_CASES.md) lists what is still open for (ab)³ = 1. Every open group has an overlap.
+
 [`lovasz/ANY_BAGS.md`](lovasz/ANY_BAGS.md) has a tree theorem for triples of points that are joined in any way, with no condition on common neighbours. So if (ab)³ = 1, |bc| ≥ 100 and ⟨b, c⟩ shares with its conjugate by a exactly 1 and a reflection r = (cb)ᵏb, (rb)² ≠ 1 and 10|k| ≤ |bc| + 5, there is a Hamilton cycle. In Lean, nothing assumed.
 
 [`lovasz/FACE_OVERLAP.md`](lovasz/FACE_OVERLAP.md) has partial results when ⟨b, c⟩ and a⟨b, c⟩a overlap, or when the face visits points several times, and lists which groups are left. Everything it marks as proved is proved in Lean with nothing assumed ([`lovasz/lean/FaceOverlap`](lovasz/lean/FaceOverlap/README.md)).

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The places of the loop (Place.lean): the words u d x e v, their tags, and the reasons.
-Usage: python3 place.py BIN OUT, where BIN has the program `gen`, and OUT is the folder OrderFiveSeven. Needs numpy.
+Usage: python3 place.py BIN OUT [SIDE], where BIN has the program `gen`, and OUT is the folder OrderFiveSeven, and
+SIDE is 57, 75 or 77 (without it all three). Needs numpy.
 The words that are equal in the triangle group are found with real matrices; Lean checks the result."""
 import sys
 from math import cos, pi
@@ -15,8 +16,21 @@ O57 = ['bcbacacabcbc', 'bcbacabcbc', 'abcbcacbca', 'abcbcbabcbca', 'abcbcbcacbcb
 G57 = ['bcbcbacabcbcbc', 'bcbcbcbacacbcbcb', 'abcbacabca', 'abcbcbacabcbca', 'abcbcbacacabcbca']
 O75 = ['abcbcacbca', 'abcbcbabcbca', 'bcbacacabcbc', 'bcbacacacabcbc', 'bcbcacabcbcb', 'bcbacabcbc', 'abcbacacabca', 'abcbacacacabca']
 G75 = ['abcbacabca', 'abcbcbacabcbca', 'abcbcbacacabcbca']
+# |ac| = |bc| = 7: in each list first the words for which no coset table closed, then those that leave a finite group
+O77 = [
+    'abcbabca', 'abcbabcb', 'bcbabcbc', 'abcbcacbca', 'abcbcbabcbca', 'abcbcbabcbcb', 'abcbcbcacbcbca',
+    'bcbcbcbcabcbca', 'bcbcbcbcbcabca', 'abcbcbcbabcbcbca', 'abcbcacb', 'bcbcacbcbc', 'abcbcbcacbcb',
+    'bcbcbcbacbcbcb', 'abcbcbcbcbacbcbc', 'abcbcbcbcbcbacbc']
+G77 = [
+    'abcbacabca', 'bcbacabcbc', 'abcbacacabca', 'bcbacacabcbc', 'bcbcacacbcbc', 'abcbacacacabca',
+    'abcbcbacabcbca', 'bcbacacacabcbc', 'bcbcbacabcbcbc', 'bcbcbcacacabca', 'abcbacacabcbcbcb',
+    'abcbcbacacabcbca', 'abcbcbcacacbcbca', 'bcbcbacacabcbcbc', 'bcbcbacacacbcbca', 'bcbcbcacabcbcbcb',
+    'abcbcbacacacabcbca', 'abcbcbcacacabcbcbc', 'abcbcbcbacabcbcbca', 'bcbcbacacacabcbcbc',
+    'abcbcbcbacacabcbcbca', 'abcbcacabc', 'abcbcacacbca', 'abcbcbcacacb', 'bcbcacacabca', 'abcbacacacbcbc',
+    'abcbcacacbcbcb', 'abcbcbcacacabc', 'bcacacabcbcbca', 'bcbcacabcbcbca', 'bcbcbcbacacbca',
+    'abcbcbcbacacacbc', 'abcbcbcbacacbcbc', 'abcbcbcbcbacacbc', 'bcbcacacabcbcbca', 'abcbcbcbacacacbcbc']
 def find(l, m, rs):                   # small tables first
-    for lim in (3000, 30000, 200000):
+    for lim in (3000, 30000, 200000, 1000000):
         try: return gen(l, m, rs, None, 'd', lim)
         except AssertionError: pass
     raise SystemExit(f'not found {l} {m} {rs}')
@@ -74,7 +88,8 @@ def edw(l,m,w):
     A,_,_,_=parts(gen(l,m,[],'aa','e',20000)); return f'⟨{A}, 0, 0⟩'
 def ed(line): A,n,S,_=parts(line); return f'⟨{A}, {n}, {S}⟩'
 B=lambda b:'true' if b else 'false'
-for l,m,P,Q in((7,5,O75,G75),(5,7,O57,G57)):
+for l,m,P,Q in((7,5,O75,G75),(5,7,O57,G57),(7,7,O77,G77)):
+    if sys.argv[3:] and f'{l}{m}' not in sys.argv[3:]: continue
     s=f'''import OrderFiveSeven.Place
 
 /-! The words that can be powers of `abac` for |ac| = {l}, |bc| = {m}: numbers 0 to {len(P)-1} are the bad ones, and the tags

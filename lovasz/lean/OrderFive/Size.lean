@@ -68,8 +68,9 @@ variable {G : Type u} [Group G] [Fintype G] {a b c : G} {χ : G →* ℤˣ} {π 
 set_option quotPrecheck false in
 local notation "𝔻" => (Subgroup.closure {b, c} : Subgroup G)
 
-namespace Ps
-variable (S : Ps cs a b c χ π)
+namespace Qu
+open Ps
+variable (S : Qu cs a b c π)
 include S
 
 /-- Averaging over the `2|B|` points nearest to `D`. -/
@@ -180,7 +181,7 @@ lemma ball_far2 (H : Pts a b c 𝔻) (j : ℕ) (h : Ball cs b c π (2 + j) ≠ u
         _ ≤ _ := by omega
 
 /-- `D` and its neighbours -/
-lemma ball_one (H : Pts a b c 𝔻) : Nat.card 𝔻 + 1 ≤ (Ball cs b c π 1).card := by
+lemma ball_one (H : Pts a b c 𝔻) (nb : ∀ {d d' : G}, d ∈ 𝔻 → d' ∈ 𝔻 → ((d * a : G) : G ⧸ 𝔻) = (d' * a : G) → d = d') : Nat.card 𝔻 + 1 ≤ (Ball cs b c π 1).card := by
   set DD : Finset G := univ.filter fun g => g ∈ 𝔻 with hDD
   have cD' : DD.card = Nat.card 𝔻 := by rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   let g : G → G ⧸ 𝔻 := fun x => ((x * a : G) : G ⧸ 𝔻)
@@ -191,7 +192,7 @@ lemma ball_one (H : Pts a b c 𝔻) : Nat.card 𝔻 + 1 ≤ (Ball cs b c π 1).c
     rw [inv_one, one_mul] at h3
     exact H.a_notMem ((Subgroup.mul_mem_cancel_left _ (mem_filter.1 hx).2).1 h3)
   have h2 : Set.InjOn g DD := fun x hx y hy h =>
-    S.nb_inj (mem_filter.1 (mem_coe.1 hx)).2 (mem_filter.1 (mem_coe.1 hy)).2 h
+    nb (mem_filter.1 (mem_coe.1 hx)).2 (mem_filter.1 (mem_coe.1 hy)).2 h
   rw [← cD', ← card_image_of_injOn h2, ← card_insert_of_notMem h1]
   refine card_le_card fun p hp => ?_
   rcases mem_insert.1 hp with rfl | hp
@@ -201,7 +202,7 @@ lemma ball_one (H : Pts a b c 𝔻) : Nat.card 𝔻 + 1 ≤ (Ball cs b c π 1).c
     exact S.mem_ball.2 ⟨x * cs.simple 0, ((Few.ofD hxD).mul Few.s0').mono (by omega), by simp [S.πa]⟩
 
 /-- **Inequality (5)**, if the ball of radius 2 is large. -/
-theorem few_points2 (H : Pts a b c 𝔻) (b2 : 21 * (m - 1) ^ 2 < m * (Ball cs b c π 2).card)
+theorem few_points2 (H : Pts a b c 𝔻) (nb : ∀ {d d' : G}, d ∈ 𝔻 → d' ∈ 𝔻 → ((d * a : G) : G ⧸ 𝔻) = (d' * a : G) → d = d') (b2 : 21 * (m - 1) ^ 2 < m * (Ball cs b c π 2).card)
     (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
     (hB : 2 * B.card ≤ Fintype.card (G ⧸ 𝔻)) (hX : esc 𝔻 B a ≤ 4 * (m - 1) ^ 2) :
     B.card ≤ m ∨ (m * B.card ^ 2 : ℤ) ≤ 4 * (m - 1) ^ 2 * (2 * B.card - m - 1) := by
@@ -226,7 +227,7 @@ theorem few_points2 (H : Pts a b c 𝔻) (b2 : 21 * (m - 1) ^ 2 < m * (Ball cs b
   have h3 := S.average_near hN B h1 h2
   set T : ℤ := ∑ j ∈ range r, (2 * B.card - (Ball cs b c π j).card : ℤ) with hT
   have T0 : 0 ≤ T := sum_nonneg fun j hj => by have := h2 j (mem_range.1 hj); omega
-  have b1 := S.ball_one H
+  have b1 := S.ball_one H nb
   have b0 : 1 ≤ (Ball cs b c π 0).card := card_pos.2 ⟨_, S.one_ball 0⟩
   rw [hN] at b1
   obtain ⟨x, rfl⟩ : ∃ x, m = x + 1 := ⟨m - 1, by omega⟩
@@ -261,6 +262,13 @@ theorem few_points2 (H : Pts a b c 𝔻) (b2 : 21 * (m - 1) ^ 2 < m * (Ball cs b
     have h8 : (21 * x ^ 2 : ℤ) < (x + 1) * β := by exact_mod_cast b2
     exact size_arith hx h7 h8 h4 h5 h6
 
-end Ps
+end Qu
+
+/-- **Inequality (5)** in the setting of the loop `(abac)ᵏ`. -/
+theorem Ps.few_points2 (S : Ps cs a b c χ π) (H : Pts a b c 𝔻) (b2 : 21 * (m - 1) ^ 2 < m * (Ball cs b c π 2).card)
+    (hN : Nat.card 𝔻 = 2 * m) (B : Finset (G ⧸ 𝔻))
+    (hB : 2 * B.card ≤ Fintype.card (G ⧸ 𝔻)) (hX : esc 𝔻 B a ≤ 4 * (m - 1) ^ 2) :
+    B.card ≤ m ∨ (m * B.card ^ 2 : ℤ) ≤ 4 * (m - 1) ^ 2 * (2 * B.card - m - 1) :=
+  Qu.few_points2 S.toQu H S.nb_inj b2 hN B hB hX
 
 end Tiling

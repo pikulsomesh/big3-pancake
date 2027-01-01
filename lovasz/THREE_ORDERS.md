@@ -90,7 +90,8 @@ For Theorem 4, an even |ac| or |bc| gives a Hamilton cycle by EXPLODE_SHARP.md. 
 
 - **D″ overlaps.** If D″ ∩ aD″a ≠ 1, Theorem 1 still covers 4|abac| ≤ h·d, and Theorem 6 covers one reflection if |abac| is odd and large. In the other cases we only have the large bounds of [LARGE_DEGREE.md](LARGE_DEGREE.md).
 - **Small orders, no overlap.** The exceptions in Theorem 4. Some are settled: |ac| or |bc| = 3 ([ORDER3_ALL.md](ORDER3_ALL.md)), |abac| = 2 or 4 ([STRAIGHT_FOUR.md](STRAIGHT_FOUR.md)), and {|ac|, |bc|} = {5, 5} or {5, 7} ([ORDER5.md](order5/ORDER5.md), [ORDER57.md](order57/ORDER57.md)).
-- **Small orders, D″ without overlap, but D or D′ with overlap.** For |ac| odd this leaves d < 100, 4|abac| > h·d, and |abac| odd and at most 25 ([STRAIGHT_FOUR.md](STRAIGHT_FOUR.md) settles 2 and 4). For |bc| odd it is the same with a and b exchanged.
+- **Small orders, D″ without overlap, but D or D′ with overlap.** Only |abac| = 3 is left ([SHORT_ABAC.md](short_abac/SHORT_ABAC.md) settles every |abac| ≥ 4, and [STRAIGHT_FOUR.md](STRAIGHT_FOUR.md) settles 2). For |ac| odd also h·d < 12, by Theorem 1. For |bc| odd it is the same with a and b exchanged.
+- **No overlap at all.** Nothing is left: the exceptions in Theorem 4 are settled in [SHORT_ABAC.md](short_abac/SHORT_ABAC.md).
 - **|ac| and |bc| both even** with overlaps of D and D′. Theorem 2 needs one of them odd.
 
 The constants are not the best possible. The number 27 comes from the count in STRAIGHT.md, and the condition |Z| ≤ d/2 in FACE_ALL.md holds for every set Z, not only for the points of a walk.

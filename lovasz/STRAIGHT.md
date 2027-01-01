@@ -418,6 +418,8 @@ For (ab)³ = 1 let m₁ = |ac|, m₂ = |bc|, m₃ = |abac|. These are the orders
 
 - m₁, m₂ and m₃ odd, and m₃ at most 25. The cases m₃ = 2 and 4 are in [STRAIGHT_FOUR.md](STRAIGHT_FOUR.md). Here X is bipartite ([NONBIPARTITE.md](NONBIPARTITE.md)), the number of points is even (section 4), m₁ and m₂ are less than 2m₃ ([THREE_ORDERS.md](THREE_ORDERS.md)), and the small orders and special relations of the other pages are excluded.
 
+**Update.** These cases are settled in [SHORT_ABAC.md](short_abac/SHORT_ABAC.md): the 27 in Theorem 1 can be 4. So nothing is left without overlap.
+
 In general the following is open.
 
 - Points that share several hexagons. If D ∩ aDa contains at least three powers of abac, they form a normal subgroup of G, and the natural way is to lift a cycle from the quotient. [STRAIGHT_OVERLAP.md](STRAIGHT_OVERLAP.md) does this for an overlap of 2, 4, 8, … powers of abac.

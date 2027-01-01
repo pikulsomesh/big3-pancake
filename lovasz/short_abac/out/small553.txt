@@ -1,0 +1,12 @@
+P order 60 bipartite False |ab|,|ac|,|bc|,|abac| = [3, 5, 5, 3] Hamilton cycle walked: 60
+   order of the quotient by the normal closure of one element: 1  number of such elements: 59
+Q order 120 bipartite True |ab|,|ac|,|bc|,|abac| = [3, 5, 5, 3] Hamilton cycle walked: 120
+   order of the quotient by the normal closure of one element: 1  number of such elements: 59
+   order of the quotient by the normal closure of one element: 2  number of such elements: 59
+   order of the quotient by the normal closure of one element: 60  number of such elements: 1
+     quotient of Q order 60 bipartite False |ab|,|ac|,|bc|,|abac| = [3, 5, 5, 3] Hamilton cycle walked: 60
+R order 120 bipartite True |ab|,|ac|,|bc|,|abac| = [3, 5, 5, 3] Hamilton cycle walked: 120
+   order of the quotient by the normal closure of one element: 1  number of such elements: 59
+   order of the quotient by the normal closure of one element: 2  number of such elements: 59
+   order of the quotient by the normal closure of one element: 60  number of such elements: 1
+     quotient of R order 60 bipartite False |ab|,|ac|,|bc|,|abac| = [3, 5, 5, 3] Hamilton cycle walked: 60

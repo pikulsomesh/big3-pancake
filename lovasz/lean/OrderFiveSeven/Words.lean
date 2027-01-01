@@ -52,15 +52,19 @@ def small : ℕ → List ℕ → List ℕ → List ℕ
 /-- the smallest rotation of the word or its inverse -/
 def canon (m : ℕ) (l : List ℕ) : List ℕ := small l.length (l.reverse.map (invD m)) (small l.length l l)
 
-/-- The groups that are considered here: `|ac|` and `|bc|` are 5 and 7. -/
+/-- The groups that are considered here: `|ac|` and `|bc|` are 5 and 7, in some order, or both 7. -/
 structure OkS {G : Type u} [Group G] (a b c : G) (n m : ℕ) : Prop extends Ok a b c n m where
-  nm : n = 5 ∧ m = 7 ∨ n = 7 ∧ m = 5
+  nm : n = 5 ∧ m = 7 ∨ n = 7 ∧ m = 5 ∨ n = 7 ∧ m = 7
 
 section group
 variable {G : Type u} [Group G] {a b c : G} {n m : ℕ} (O : OkS a b c n m)
 include O
 
-lemma OkS.h57 : m = 5 ∨ m = 7 := by rcases O.nm with h | h <;> simp [h.2]
+lemma OkS.h57 : m = 5 ∨ m = 7 := by rcases O.nm with h | h | h <;> simp [h.2]
+lemma OkS.l57 : n = 5 ∨ n = 7 := by rcases O.nm with h | h | h <;> simp [h.1]
+omit O in
+lemma nm_swap (h : n = 5 ∧ m = 7 ∨ n = 7 ∧ m = 5 ∨ n = 7 ∧ m = 7) : m = 5 ∧ n = 7 ∨ m = 7 ∧ n = 5 ∨ m = 7 ∧ n = 7 := by
+  rcases h with h | h | h <;> simp [h.1, h.2]
 lemma OkS.pos : 0 < m := by rcases O.h57 with h | h <;> omega
 
 lemma rc : (b * c) ^ m = 1 := by rw [← O.hm]; exact pow_orderOf_eq_one _

@@ -57,12 +57,12 @@ Cert best(vector<W> rels,size_t lim,long until){ Cert B;
     if(c<20||P.up.size()>next){ if(P.up.size()>next)next=next*3/2; if(chk()){done=true;}} if(ov)break; }
   if(!done)chk(); }
  return B;}
-string hexof(vector<int>&f,int b){ // little endian fields
- vector<char> bits; for(int x:f)for(int i=0;i<b;i++)bits.push_back(x>>i&1); while(bits.size()%4)bits.push_back(0); string r;for(int i=bits.size()/4-1;i>=0;i--){int d=bits[4*i]+2*bits[4*i+1]+4*bits[4*i+2]+8*bits[4*i+3];if(r.empty()&&!d)continue;r+="0123456789abcdef"[d];} return r.empty()?"0":"0x"+r;}
+template<class I>string hexof(vector<I>&f,int b){ // little endian fields
+ vector<char> bits; for(auto x:f)for(int i=0;i<b;i++)bits.push_back(x>>i&1); while(bits.size()%4)bits.push_back(0); string r;for(int i=bits.size()/4-1;i>=0;i--){int d=bits[4*i]+2*bits[4*i+1]+4*bits[4*i+2]+8*bits[4*i+3];if(r.empty()&&!d)continue;r+="0123456789abcdef"[d];} return r.empty()?"0":"0x"+r;}
 int nb(int x){int b=1;while(x>>b)b++;return b;}
-string emit(Cert&C,int nr){ int r=nb(C.nd); vector<int> T; vector<int> S; vector<int> bitsT;
+string emit(Cert&C,int nr){ int r=nb(C.nd); vector<long long> T; vector<int> S;
  string t; // T fields of 2r+2 bits: x<<(r+2)|y<<2|g
- vector<int> one; for(auto&f:C.F){int v=(f.x<<(r+2))|(f.y<<2)|f.g;T.push_back(v);}
+ vector<int> one; for(auto&f:C.F){long long v=((long long)f.x<<(r+2))|(f.y<<2)|f.g;T.push_back(v);}
  int ns=0; for(auto&f:C.F)if(f.kind){ns++;S.push_back(f.rel<0?-1-f.rel:3+f.rel);S.push_back(f.c);S.push_back(f.p1.size());S.push_back(f.p2.size());for(int c:f.p1)S.push_back(c);for(int c:f.p2)S.push_back(c);}
  S.push_back(C.fin.size());for(int c:C.fin)S.push_back(c); int b=1;for(int x:S)b=max(b,nb(x));
  return "⟨"+to_string(r)+","+to_string(b)+","+to_string(C.nd)+","+to_string(ns)+","+hexof(T,2*r+2)+","+hexof(S,b)+","+to_string(C.code)+"⟩";}
@@ -80,11 +80,11 @@ int main(int n,char**v){
  vector<char> dummy; Cert C=trim(P,fin,{});
  // recover the new numbers of the rows from the paths
  vector<int> rho(N,-1); size_t k=0; for(int i=0;i<N;i++)for(int g=0;g<3;g++){int c=C.fin[k];const Fact&f=C.F[c/2];rho[i]=(c&1)?f.y:f.x;k+=cnt[3*i+g];}
- int r=nb(C.nd); vector<int> T,S;for(auto&f:C.F)T.push_back((f.x<<(r+2))|(f.y<<2)|f.g); int ns=0;
+ int r=nb(C.nd); vector<long long> T; vector<int> S;for(auto&f:C.F)T.push_back(((long long)f.x<<(r+2))|(f.y<<2)|f.g); int ns=0;
  for(auto&f:C.F)if(f.kind){ns++;S.push_back(f.rel<0?-1-f.rel:3+f.rel);S.push_back(f.c);S.push_back(f.p1.size());S.push_back(f.p2.size());for(int c:f.p1)S.push_back(c);for(int c:f.p2)S.push_back(c);}
  k=0;for(int i=0;i<3*N;i++){S.push_back(cnt[i]);for(int j=0;j<cnt[i];j++)S.push_back(C.fin[k++]);}
  int b=1;for(int x:S)b=max(b,nb(x)); int q=nb(N);
  // T needs more than 31 bits for a field
- auto hexl=[&](vector<int>&f,int b2){return hexof(f,b2);};
+ auto hexl=[&](auto&f,int b2){return hexof(f,b2);};
  printf("%d\n%d\n%d %d %d %d\n%s\n%s\n%s\n%s\n",N,q,r,b,C.nd,ns,hexl(T,2*r+2).c_str(),hexl(S,b).c_str(),hexl(rho,r).c_str(),hexl(tab,q).c_str());
  for(int t:tab)printf("%d ",t);puts("");}

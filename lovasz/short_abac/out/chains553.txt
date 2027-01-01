@@ -1,0 +1,4 @@
+(3, 10) 15 [(('c', 'c', 'c'), 'acacac'), (('c', 'c', 'cd'), 'abcacac'), (('c', 'c', 'dcd'), 'abcacbac')]
+(3, 60) 1 [(('cd', 'cd', 'cd'), 'abcabcabc')]
+(4, 10) 41 [(('c', 'c', 'c', 'c'), 'acacacac'), (('c', 'c', 'c', 'cd'), 'abcacacac'), (('c', 'c', 'c', 'dcd'), 'abcacacbac')]
+(4, 120) 2 [(('c', 'dcd', 'c', 'dcd'), 'abcbacabcbac'), (('cd', 'dc', 'cd', 'dc'), 'ababacacababacac')]

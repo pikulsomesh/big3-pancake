@@ -218,7 +218,7 @@ lemma line5 {d k : ℤ} (h0 : 0 ≤ d) (h3 : d * k ≤ d * (d - 1 + 2)) (h4 : d 
 /-- the bounds `V`, `E` that belong to `m` -/
 def Bd (m V E : ℕ) : Prop := m = 7 ∧ V = 10 ∧ E = 2 ∨ m = 5 ∧ V = 4 ∧ E = 2
 
-variable {T : Tab} {V E : ℕ} (hT : TabOk l m T V E) (hV : Bd m V E) {χ : G →* ℤˣ} (X : Odd3 χ a b c)
+variable {T : Tab} {V E : ℕ} (hT : TabH a b c m T V E) (hV : Bd m V E) {χ : G →* ℤˣ} (X : Odd3 χ a b c)
 include hT X
 
 /-- the count at one point: `2 + 2d + 2 (pairs that stay in C) ≤ 2 |C| + d min(d - 1 + E, V)` -/
@@ -259,14 +259,16 @@ lemma at_point (C : Finset (G ⧸ 𝔻)) {p : G ⧸ 𝔻} (hp : p ∈ C) :
   omega
 
 include hV
-/-- the count over all points of a small set -/
-theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card) (h22 : C.card ≤ if m = 7 then 36 else 22)
-    (he : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C).card ≤ 4 * (m - 1) ^ 2)
-    (hz : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C ∧ ((g * b * a : G) : G ⧸ 𝔻) ∉ C).card ≤ 2 * (m - 1)) :
-    False := by
+/-- the count over all points of a set: `Ds` is the number of elements that stay in `C` -/
+theorem count_sums (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) {E' L' : ℕ}
+    (he : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C).card ≤ E')
+    (hz : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C ∧ ((g * b * a : G) : G ⧸ 𝔻) ∉ C).card ≤ L') :
+    ∃ Ds Ls : ℤ, (C.card : ℤ) * (2 * m) - Ds ≤ E' ∧ Ls ≤ L' ∧ (C.card : ℤ) * (2 * m) ≤ Ls + 2 * Ds ∧ Ds + C.card ≤ (C.card : ℤ) * C.card ∧
+      (m = 7 ∧ 8 * Ds - C.card * 12 ≤ 2 * (C.card : ℤ) ^ 2 + 2 * Ls ∧ 10 * Ds - C.card * 26 ≤ 2 * (C.card : ℤ) ^ 2 + 2 * Ls ∨
+       m = 5 ∧ 6 * Ds - C.card * 2 ≤ 2 * (C.card : ℤ) ^ 2 + 2 * Ls ∧ 10 * Ds - C.card * 18 ≤ 2 * (C.card : ℤ) ^ 2 + 2 * Ls) := by
   have p5 := O.pos
   -- the sum of the elements that leave `C`
-  have he' : ∑ p ∈ C, ((2 * m : ℕ) - (exits m a b c C p.out).card : ℤ) ≤ (4 * (m - 1) ^ 2 : ℕ) := by
+  have he' : ∑ p ∈ C, ((2 * m : ℕ) - (exits m a b c C p.out).card : ℤ) ≤ (E' : ℤ) := by
     rw [← flags O C fun g => ((g * a : G) : G ⧸ 𝔻) ∉ C] at he
     have h : ∀ p ∈ C, ((2 * m : ℕ) - (exits m a b c C p.out).card : ℤ) = ((range (2 * m)).filter fun x => ((p.out * D[x] * a : G) : G ⧸ 𝔻) ∉ C).card := by
       intro p _
@@ -275,7 +277,7 @@ theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
       have h := congrArg (Nat.cast (R := ℤ)) this
       rw [exits]; push_cast at h ⊢; linarith
     rw [sum_congr rfl h]; exact_mod_cast he
-  have hz' : ∑ p ∈ C, ((lone m a b c C p.out).card : ℤ) ≤ (2 * (m - 1) : ℕ) := by
+  have hz' : ∑ p ∈ C, ((lone m a b c C p.out).card : ℤ) ≤ (L' : ℤ) := by
     rw [← flags O C fun g => ((g * a : G) : G ⧸ 𝔻) ∉ C ∧ ((g * b * a : G) : G ⧸ 𝔻) ∉ C] at hz
     have h : ∀ p ∈ C, (lone m a b c C p.out).card = ((range (2 * m)).filter fun x => ((p.out * D[x] * a : G) : G ⧸ 𝔻) ∉ C ∧
         ((p.out * D[x] * b * a : G) : G ⧸ 𝔻) ∉ C).card := by
@@ -348,34 +350,38 @@ theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card)
   simp only [sum_add_distrib, sum_sub_distrib, sum_const, nsmul_eq_mul, ← mul_sum] at hlone' hsmall' he'
   change (C.card : ℤ) * (2 * m : ℕ) - ∑ p ∈ C, d p ≤ _ at he'
   change ∑ p ∈ C, lo p ≤ _ at hz'
-  generalize hD : ∑ p ∈ C, d p = Ds at hlone' hsmall' he'
-  generalize hL : ∑ p ∈ C, lo p = Ls at hlone' hz' hmain
+  refine ⟨∑ p ∈ C, d p, ∑ p ∈ C, lo p, by push_cast at he' ⊢; linarith, hz', hlone', by linarith, ?_⟩
   rcases hV with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
-  · have l1 := sum_le_sum fun p (_ : p ∈ C) => (line7 (d0 p) (k2 p) (k1' p)).1
+  · refine Or.inl ⟨rfl, ?_⟩
+    have l1 := sum_le_sum fun p (_ : p ∈ C) => (line7 (d0 p) (k2 p) (k1' p)).1
     have l2 := sum_le_sum fun p (_ : p ∈ C) => (line7 (d0 p) (k2 p) (k1' p)).2
-    simp only [sum_sub_distrib, sum_const, nsmul_eq_mul, ← mul_sum, hD] at l1 l2
+    simp only [sum_sub_distrib, sum_const, nsmul_eq_mul, ← mul_sum] at l1 l2
     rw [sum_sub_distrib] at hmain
     norm_num at hmain
-    replace l1 := l1.trans (sub_le_iff_le_add.2 hmain)
-    replace l2 := l2.trans (sub_le_iff_le_add.2 hmain)
-    clear hmain hsum
-    rw [if_pos rfl] at h22
-    generalize C.card = n at l1 l2 h2 h22 he' hlone'
-    push_cast at he' hlone' hz' l1 l2
-    clear * - l1 l2 h2 h22 he' hlone' hz'
-    interval_cases n <;> norm_num at * <;> linarith
-  · have l1 := sum_le_sum fun p (_ : p ∈ C) => (line5 (d0 p) (k2 p) (k1' p)).1
+    exact ⟨l1.trans (sub_le_iff_le_add.2 hmain |> fun h => by linarith), l2.trans (by linarith)⟩
+  · refine Or.inr ⟨rfl, ?_⟩
+    have l1 := sum_le_sum fun p (_ : p ∈ C) => (line5 (d0 p) (k2 p) (k1' p)).1
     have l2 := sum_le_sum fun p (_ : p ∈ C) => (line5 (d0 p) (k2 p) (k1' p)).2
-    simp only [sum_sub_distrib, sum_const, nsmul_eq_mul, ← mul_sum, hD] at l1 l2
+    simp only [sum_sub_distrib, sum_const, nsmul_eq_mul, ← mul_sum] at l1 l2
     rw [sum_sub_distrib] at hmain
     norm_num at hmain
-    replace l1 := l1.trans (sub_le_iff_le_add.2 hmain)
-    replace l2 := l2.trans (sub_le_iff_le_add.2 hmain)
-    clear hmain hsum
-    rw [if_neg (by norm_num)] at h22
-    generalize C.card = n at l1 l2 h2 h22 he' hlone'
-    push_cast at he' hlone' hz' l1 l2
-    clear * - l1 l2 h2 h22 he' hlone' hz'
+    exact ⟨l1.trans (by linarith), l2.trans (by linarith)⟩
+
+/-- the count over all points of a small set -/
+theorem count (H : Pts a b c 𝔻) (C : Finset (G ⧸ 𝔻)) (h2 : 2 ≤ C.card) (h22 : C.card ≤ if m = 7 then 36 else 22)
+    (he : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C).card ≤ 4 * (m - 1) ^ 2)
+    (hz : (univ.filter fun g : G => (g : G ⧸ 𝔻) ∈ C ∧ ((g * a : G) : G ⧸ 𝔻) ∉ C ∧ ((g * b * a : G) : G ⧸ 𝔻) ∉ C).card ≤ if m = 7 then 16 else 8) :
+    False := by
+  obtain ⟨Ds, Ls, h3, h4, h5, h6, ⟨rfl, h7, h8⟩ | ⟨rfl, h7, h8⟩⟩ := count_sums O hT hV X H C he hz
+  · rw [if_pos rfl] at h22 h4
+    generalize C.card = n at *
+    clear * - h3 h4 h5 h6 h7 h8 h2 h22
+    push_cast at *
+    interval_cases n <;> norm_num at * <;> linarith
+  · rw [if_neg (by norm_num)] at h22 h4
+    generalize C.card = n at *
+    clear * - h3 h4 h5 h6 h7 h8 h2 h22
+    push_cast at *
     interval_cases n <;> norm_num at * <;> linarith
 
 /-- the number of points at distance at most 2 -/
@@ -400,12 +406,16 @@ open Tits Tiling
 variable {hl : 4 ≤ l} {hm : 5 ≤ m} {W : Type} [Group W] {cs : CoxeterSystem (triM l m hl hm) W}
 variable [Fintype G] {χ : G →* ℤˣ} {π : W →* G} {T : Tab} {V E : ℕ}
 
-/-- Condition (Z2) -/
-theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabOk l m T V E) (hV : Bd m V E) (X : Odd3 χ a b c)
-    {Z : Finset (G ⧸ 𝔻)} (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c 𝔻) (H : Pts a b c 𝔻) (B : Finset (G ⧸ 𝔻))
-    (h : ∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧ (outGraph a b 𝔻 Z).Reachable x y) : Z2 a b 𝔻 Z B := by
+/-- a set of at most half of the points that few elements leave is small -/
+theorem small57 (S : Qu cs a b c π) (O : OkS a b c l m) (hT : TabH a b c m T V E) (hV : Bd m V E) (X : Odd3 χ a b c) (H : Pts a b c 𝔻)
+    (C : Finset (G ⧸ 𝔻)) (h3 : 2 * C.card ≤ Fintype.card (G ⧸ 𝔻)) (he : esc 𝔻 C a ≤ 4 * (m - 1) ^ 2) :
+    C.card ≤ if m = 7 then 36 else 22 := by
   have hN : Nat.card 𝔻 = 2 * m := by rw [← O.hm]; exact PathTheorem.card_dihedral O.I
-  refine S.cut_of hZ H hN (fun C h2 h3 he hC hf => ?_) B h
+  have nb : ∀ {d d' : G}, d ∈ 𝔻 → d' ∈ 𝔻 → ((d * a : G) : G ⧸ 𝔻) = (d' * a : G) → d = d' := by
+    intro d d' hd hd' h
+    have h1 := QuotientGroup.eq.1 h
+    rw [mul_inv_rev, inv_eq_of_mul_eq_one_left O.I.a2] at h1
+    exact inv_mul_eq_one.1 (O.free _ (mul_mem (inv_mem hd) hd') (by simpa only [mul_assoc] using h1))
   have h71 : 21 * (m - 1) ^ 2 < m * (Ps.Ball cs b c π 2).card := by
     have fD : ∀ x, ∃ d ∈ D cs, π d = ev a b c (dw x) := fun x => S.liftD (dw_mem x)
     refine ball_ge O hT hV X _ (S.one_ball 2) fun x hx hx' => ?_
@@ -418,26 +428,33 @@ theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabOk l m T V E)
       rw [← e, ← e2]
       exact S.mem_ball.2 ⟨d * cs.simple 0 * f * cs.simple 0,
         ((((Few.ofD k).mul Few.s0').mul (Few.ofD k')).mul Few.s0').mono (by omega), by simp [S.πa]⟩
-  have h22 : C.card ≤ if m = 7 then 36 else 22 := by
-    have h4 := S.few_points2 H h71 hN C h3 he
-    rcases O.h57 with rfl | rfl
-    · rw [if_neg (by norm_num)]
-      rcases h4 with h4 | h4
-      · omega
-      · by_contra h5
-        have h6 : (23 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
-        norm_num at h4
-        nlinarith
-    · rw [if_pos rfl]
-      rcases h4 with h4 | h4
-      · omega
-      · by_contra h5
-        have h6 : (37 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
-        norm_num at h4
-        nlinarith
+  have h4 := S.few_points2 H nb h71 hN C h3 he
+  rcases O.h57 with rfl | rfl
+  · rw [if_neg (by norm_num)]
+    rcases h4 with h4 | h4
+    · omega
+    · by_contra h5
+      have h6 : (23 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
+      norm_num at h4
+      nlinarith
+  · rw [if_pos rfl]
+    rcases h4 with h4 | h4
+    · omega
+    · by_contra h5
+      have h6 : (37 : ℤ) ≤ C.card := by exact_mod_cast not_le.1 h5
+      norm_num at h4
+      nlinarith
+
+/-- Condition (Z2) -/
+theorem cut57 (S : Ps cs a b c χ π) (O : OkS a b c l m) (hT : TabH a b c m T V E) (hV : Bd m V E) (X : Odd3 χ a b c)
+    {Z : Finset (G ⧸ 𝔻)} (hZ : ∀ p, p ∈ Z ↔ p ∈ loopPoints a b c 𝔻) (H : Pts a b c 𝔻) (B : Finset (G ⧸ 𝔻))
+    (h : ∃ x y : {p // p ∉ Z}, x.1 ∈ B ∧ y.1 ∉ B ∧ (outGraph a b 𝔻 Z).Reachable x y) : Z2 a b 𝔻 Z B := by
+  have hN : Nat.card 𝔻 = 2 * m := by rw [← O.hm]; exact PathTheorem.card_dihedral O.I
+  refine S.cut_of hZ H hN (fun C h2 h3 he hC hf => ?_) B h
+  have h22 := small57 S.toQu O hT hV X H C h3 he
   refine count O hT hV X H C h2 h22 (by simpa [esc] using he) ?_
   have h8 := S.lonely hZ H hC
-  omega
+  rcases O.h57 with rfl | rfl <;> norm_num <;> omega
 end
 
 end OrderFiveSeven

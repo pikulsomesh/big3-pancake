@@ -190,7 +190,39 @@ lemma cyc_parity {χ : G →* ℤˣ} (X : Odd3 χ a b c) {l : List ℕ} (h : ev 
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hg; omega
     · simp at hg; omega
 
-variable (O : OkS a b c l m) {T : Tab} {V E : ℕ} (hT : TabOk l m T V E)
+/-- What the count uses: the relations with bits in `T.ex` do not hold, the table covers all pairs of paths, and the relations that
+hold are in one set `M` with few pairs. -/
+structure TabH (a b c : G) (m : ℕ) (T : Tab) (V E : ℕ) : Prop where
+  ex : ∀ n, bit T.ex n = true → ev a b c (cyc (dig n)) ≠ 1
+  tab : ∀ z < 2 * m, tabOk m T z = true
+  clique : ∃ M, (∀ i, Hol T a b c i → bit M i = true) ∧ cliqueOk m T V E M = true
+
+/-- one of the sets contains all relations that hold -/
+theorem clique (O : Ok a b c l m) {T : Tab} {V E : ℕ} (hT : TabOk l m T V E) : ∃ M ∈ T.cliques, ∀ i, Hol T a b c i → bit M i = true := by
+  refine cov_spec (H := Hol T a b c) (fun i j hi hj => ?_) _ (fun i hi => ?_) hT.cov
+  · by_contra h
+    rw [Bool.not_eq_false, bit_eq, List.getD_eq_getElem?_getD, List.getElem?_map] at h
+    have h1 : i ∈ T.no.getD j [] := by
+      rw [List.getD_eq_getElem?_getD]
+      cases h2 : T.no[j]? with
+      | none => rw [h2] at h; simp at h
+      | some L => rw [h2] at h; simpa using testBit_bits.1 h
+    obtain ⟨C, hC⟩ := hT.no j i h1
+    exact excluded O hC (by simpa using ⟨hi.2, hj.2⟩)
+  · rw [bit_eq]
+    change Nat.testBit (1 <<< T.opens.length - 1) i = true
+    rw [Nat.one_shiftLeft, Nat.testBit_two_pow_sub_one]; simpa using hi.1
+
+lemma TabOk.toH (O : Ok a b c l m) {T : Tab} {V E : ℕ} (hT : TabOk l m T V E) : TabH a b c m T V E where
+  ex n h h1 := by
+    obtain ⟨C, hC⟩ := hT.ex n h
+    exact excluded O hC (by simpa using h1)
+  tab := hT.tab
+  clique := by
+    obtain ⟨M, hM, h⟩ := clique O hT
+    exact ⟨M, h, hT.cl M hM⟩
+
+variable (O : OkS a b c l m) {T : Tab} {V E : ℕ} (hT : TabH a b c m T V E)
 include O hT
 
 lemma tup_spec {t : ℕ} {w : List ℕ} (hl : ∀ y ∈ w, y < 2 * m) (h : ev a b c (cyc w) = 1) (ht : tup m T t (red m 12 w) = true) :
@@ -218,8 +250,7 @@ lemma tup_spec {t : ℕ} {w : List ℕ} (hl : ∀ y ∈ w, y < 2 * m) (h : ev a 
       obtain ⟨h1, h2⟩ := h1
       have h3 : ev a b c (cyc (dig (enc k))) = 1 := by rw [eqL_spec h1, hk]; exact canon_spec O hr hv
       rcases h2 with h2 | h2
-      · obtain ⟨C, hC⟩ := hT.ex _ h2
-        exact (excluded O.toOk hC (by simpa using h3)).elim
+      · exact (hT.ex _ h2 h3).elim
       · obtain ⟨o, ho, h4⟩ := List.any_eq_true.1 h2
         rw [Bool.and_eq_true] at h4
         obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem ho
@@ -277,24 +308,6 @@ lemma reason {χ : G →* ℤˣ} (X : Odd3 χ a b c) {z e f y : ℕ} (hz : z < 2
         rw [hw]; exact k1 f hf h5
     · exact hy
 
-/-- one of the sets contains all relations that hold -/
-theorem clique : ∃ M ∈ T.cliques, ∀ i, Hol T a b c i → bit M i = true := by
-  refine cov_spec (H := Hol T a b c) (fun i j hi hj => ?_) _ (fun i hi => ?_) hT.cov
-  · by_contra h
-    rw [Bool.not_eq_false, bit_eq, List.getD_eq_getElem?_getD, List.getElem?_map] at h
-    have h1 : i ∈ T.no.getD j [] := by
-      rw [List.getD_eq_getElem?_getD]
-      cases h2 : T.no[j]? with
-      | none => rw [h2] at h; simp at h
-      | some L => rw [h2] at h; simpa using testBit_bits.1 h
-    obtain ⟨C, hC⟩ := hT.no j i h1
-    refine excluded O.toOk hC fun w hw => ?_
-    rcases List.mem_cons.1 hw with rfl | hw
-    · exact hi.2
-    · rw [List.mem_singleton.1 hw]; exact hj.2
-  · rw [bit_eq]
-    change Nat.testBit (1 <<< T.opens.length - 1) i = true
-    rw [Nat.one_shiftLeft, Nat.testBit_two_pow_sub_one]; simpa using hi.1
 end
 
 end OrderFiveSeven
