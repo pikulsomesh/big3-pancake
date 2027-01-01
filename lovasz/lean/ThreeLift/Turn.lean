@@ -171,6 +171,40 @@ lemma kap_neg (k0 : k ≠ 0) (s : ℤˣ) : kap k (-s) * kap k s = 1 := by
 
 end
 
+/-! ### The letters `a`, `aba`, `c` -/
+
+/-- The letters `a`, `aba`, `c` are distinct involutions. -/
+lemma invs_aba {G : Type u} [Group G] {a b c : G} {D : Subgroup G} (H : Pts a b c D) (I : Invs a b c) :
+    Invs a (a * b * a) c where
+  a2 := I.a2
+  b2 := by
+    calc a * b * a * (a * b * a) = a * b * (a * a) * b * a := by simp only [mul_assoc]
+      _ = 1 := by rw [I.a2, mul_one, mul_assoc a b b, I.b2, mul_one, I.a2]
+  c2 := I.c2
+  a1 := I.a1
+  b1 h := I.b1 (by
+    have h1 : a * (a * b * a) * a = b := by
+      rw [show a * (a * b * a) * a = a * a * b * (a * a) by simp only [mul_assoc], I.a2, one_mul, mul_one]
+    rw [← h1, h, mul_one, I.a2])
+  c1 := I.c1
+  ab h := I.ab (by
+    have h1 : a * (a * b * a) * a = b := by
+      rw [show a * (a * b * a) * a = a * a * b * (a * a) by simp only [mul_assoc], I.a2, one_mul, mul_one]
+    rw [← h1, ← h, I.a2, one_mul])
+  ac := I.ac
+  bc h := H.a_notMem (by
+    have h1 : b * (b * a * b) * b = a := by
+      rw [show b * (b * a * b) * b = b * b * a * (b * b) by simp only [mul_assoc], I.b2, one_mul, mul_one]
+    rw [← h1, ← H.braid, h]
+    exact D.mul_mem (D.mul_mem H.b_mem H.c_mem) H.b_mem)
+
+/-- The relation between the letters `a` and `aba`. -/
+lemma braid_aba {G : Type u} [Group G] {a b c : G} {D : Subgroup G} (H : Pts a b c D) :
+    a * (a * b * a) * a = a * b * a * a * (a * b * a) := by
+  rw [show a * (a * b * a) * a = a * a * b * (a * a) by simp only [mul_assoc], H.a2, one_mul, mul_one,
+    show a * b * a * a * (a * b * a) = a * b * (a * a) * (a * b * a) by simp only [mul_assoc], H.a2, mul_one,
+    H.braid, show a * b * (b * a * b) = a * (b * b) * a * b by simp only [mul_assoc], H.b2, mul_one, H.a2, one_mul]
+
 /-! ### The group over the quotient -/
 
 /-- `π` divides out a normal subgroup of `⟨bc⟩`. -/

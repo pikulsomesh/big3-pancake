@@ -205,6 +205,7 @@ theorem pair_hex {x₁ : G} (h : Inner b c g i (x₁ * a)) (hC : ¬ Cm a b c D g
         (∀ x : G, bagC a b c D g i neg (x : G ⧸ D) =
             bagC a b c D g i neg (((pat H xb xc E R hn I' h').sys.α t : G) : G ⧸ D) →
           σ ((pat H xb xc E R hn I' h').sys.τ x) = - σ x ∧ σ ((pat H xb xc E R hn I' h').sys.b x) = - σ x) ∧
+        (∀ x, σ (x * b) = - σ x) ∧
         σ ((pat H xb xc E R hn I' h').sys.α t) = 1 ∧ σ ((pat H xb xc E R hn I' h').sys.β t) = -1) := by
   have hbd : Bd a b c D g i (x₁ : G ⧸ D) ((x₁ * a * b * a : G) : G ⧸ D) := by
     have := bd_inner H xb xc E R hn h
@@ -292,7 +293,7 @@ theorem pair_hex {x₁ : G} (h : Inner b c g i (x₁ * a)) (hC : ¬ Cm a b c D g
   have sb : ∀ x, s (x * b) = - s x := fun x => by simp [s, xb]
   have sc : ∀ x, s (x * c) = - s x := fun x => by simp [s, xc]
   have sa : ∀ x, s (x * a) = - s x := fun x => by simp [s, xa]
-  refine ⟨fun x => if (x : G ⧸ D) = x₁ then -(s z * s x) else s z * s x, fun x hx => ?_, ?_, ?_⟩
+  refine ⟨fun x => if (x : G ⧸ D) = x₁ then -(s z * s x) else s z * s x, fun x hx => ?_, fun x => ?_, ?_, ?_⟩
   · have hx' : (x : G ⧸ D) = x₁ ∨ (x : G ⧸ D) = ((x₁ * a * b * a : G) : G ⧸ D) :=
       bag_pair H I xa xb xc E R hn hbd hC hC' (hx.trans (hab.symm.trans (by rw [hzp])))
     have hxo : ¬ OnC a b c D g i neg (x : G ⧸ D) := by
@@ -336,6 +337,7 @@ theorem pair_hex {x₁ : G} (h : Inner b c g i (x₁ * a)) (hC : ¬ Cm a b c D g
         rw [h1]; exact h3
       · change s (base (hexes3 I' h') (InC b c g i) (Ends b c g i) x) = s x
         rw [h1]; simp only [sa, sb, neg_neg]
+  · simp only [H.pb, sb]; split_ifs <;> ring
   · simp only [hpq, hne, ite_false, sa, sb, neg_neg, ss]
   · simp only [hzp, ite_true, ss]
 
