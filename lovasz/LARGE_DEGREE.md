@@ -12,7 +12,7 @@ In particular |bc| ≥ 4,292,470 |K| is enough. For |bc| even m′ ≥ 2.7 · 10
 
 | case | bound for m′ | where |
 |---|---|---|
-| K inside ⟨bc⟩, \|bc\| even | 5 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
+| K inside ⟨bc⟩, \|bc\| even | 5 (4 for \|K\| even) | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K inside ⟨bc⟩, \|bc\| odd | 4,292,470 | Theorem 6 |
 | K contains a reflection r, (rb)² ∈ K₀ | 10 | [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md) |
 | K contains a reflection r, (rb)² ∉ K₀ | 2.7 · 10⁶ (10⁶ for m′ odd) | Theorem 10 |
@@ -97,7 +97,7 @@ Proof (outline). As in section 4 it is enough to find a suitable 2-factor in G/K
 
 > **Theorem 8.** Let K contain an element r outside ⟨bc⟩ with (rb)² ∈ K₀, and let m′ ≥ 44. Then X has a Hamilton cycle. (|bc| is then even; |K₀| may be even or odd.)
 
-For |K| odd Theorem 7 is the theorem of [EXPLODE_SHARP.md](EXPLODE_SHARP.md). Before, 168,000 and 177,031 were needed. A sharper count lowers 44 to 10 in both theorems, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
+For |K| odd Theorem 7 is the theorem of [EXPLODE_SHARP.md](EXPLODE_SHARP.md). Before, 168,000 and 177,031 were needed. A sharper count lowers 44 to 10 in both theorems, and to 8 in Theorem 7 for |K| even, see [EVEN_OVERLAP_SMALL.md](EVEN_OVERLAP_SMALL.md).
 
 Proof (outline). Explode the point P = D, and let d = 2n. For |K| even, and also for Theorem 8 when r commutes with ab, the 2-factor has v − 1 cycles, an odd number: one over each point that is not a neighbour of P, and two over each of n pairs of neighbours. We need a tree of hexagons away from P on these cycles.
 1. Count the hexagons in units, as in EXPLODE_SHARP.md. A cycle of the first kind has degree n, the others n − 1, and two cycles share at most 2 units. The automorphism that exchanges the two cycles over a pair gives this, and it gives lower bounds for the number of units between a set of cycles and its complement.
