@@ -32,6 +32,8 @@ Here |bc| may be even or odd, but for |bc| even the condition on D″ is not nee
 
 > **Theorem 4.** Let all three groups overlap trivially: D ∩ aDa = D′ ∩ bD′b = D″ ∩ aD″a = 1. Then X has a Hamilton cycle, unless |ac| and |bc| are odd and less than 2|abac|, and |abac| is odd and at most 25, or less than 6.
 
+The exceptions with |abac| = 2 or 4 are settled in [STRAIGHT_FOUR.md](STRAIGHT_FOUR.md), so |abac| is odd as well.
+
 So without any overlap only finitely many triples of orders (|ac|, |bc|, |abac|) are left. For each of them there can still be infinitely many groups.
 
 > **Theorem 5.** Let D″ have odd index in G. Then X has a Hamilton cycle.
@@ -87,8 +89,8 @@ For Theorem 4, an even |ac| or |bc| gives a Hamilton cycle by EXPLODE_SHARP.md. 
 ## 4. What is open
 
 - **D″ overlaps.** If D″ ∩ aD″a ≠ 1, Theorem 1 still covers 4|abac| ≤ h·d, and Theorem 6 covers one reflection if |abac| is odd and large. In the other cases we only have the large bounds of [LARGE_DEGREE.md](LARGE_DEGREE.md).
-- **Small orders, no overlap.** The exceptions in Theorem 4. Some are settled: |ac| or |bc| = 3 ([ORDER3_ALL.md](ORDER3_ALL.md)), |abac| = 2 ([HARD_CASE.md](HARD_CASE.md)), and {|ac|, |bc|} = {5, 5} or {5, 7} ([ORDER5.md](order5/ORDER5.md), [ORDER57.md](order57/ORDER57.md)).
-- **Small orders, D″ without overlap, but D or D′ with overlap.** For |ac| odd this leaves d < 100, 4|abac| > h·d, and |abac| odd and at most 25, or 4. For |bc| odd it is the same with a and b exchanged.
+- **Small orders, no overlap.** The exceptions in Theorem 4. Some are settled: |ac| or |bc| = 3 ([ORDER3_ALL.md](ORDER3_ALL.md)), |abac| = 2 or 4 ([STRAIGHT_FOUR.md](STRAIGHT_FOUR.md)), and {|ac|, |bc|} = {5, 5} or {5, 7} ([ORDER5.md](order5/ORDER5.md), [ORDER57.md](order57/ORDER57.md)).
+- **Small orders, D″ without overlap, but D or D′ with overlap.** For |ac| odd this leaves d < 100, 4|abac| > h·d, and |abac| odd and at most 25 ([STRAIGHT_FOUR.md](STRAIGHT_FOUR.md) settles 2 and 4). For |bc| odd it is the same with a and b exchanged.
 - **|ac| and |bc| both even** with overlaps of D and D′. Theorem 2 needs one of them odd.
 
 The constants are not the best possible. The number 27 comes from the count in STRAIGHT.md, and the condition |Z| ≤ d/2 in FACE_ALL.md holds for every set Z, not only for the points of a walk.
