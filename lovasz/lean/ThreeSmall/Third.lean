@@ -80,7 +80,7 @@ private theorem third_of_turn {G : Type u} [Group G] [Fintype G] [DecidableEq G]
       rcases Nat.lt_or_ge j 3 with h | h
       · have : n = 1 ∨ j = 2 ∧ n = 2 := by omega
         rcases this with rfl | ⟨rfl, rfl⟩
-        exacts [Or.inr (Or.inl rfl), Or.inr (Or.inr ⟨rfl, rfl, rfl⟩)]
+        exacts [Or.inr (Or.inl rfl), Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))]
       · exact Or.inl (by omega)
     intro Q _ _ a' b' c' D' χ' r' n H I xa xb xc E hm h2n hD hL hv hkn
     rw [hm] at hkn

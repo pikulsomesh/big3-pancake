@@ -36,7 +36,7 @@ lemma room_two {m n : ℕ} (n0 : 0 < n) (h : 2 * n < m) : Room m n 2 := by
   rcases Nat.lt_or_ge m 6 with h6 | h6
   · have : n = 1 ∨ m = 5 ∧ n = 2 := by omega
     rcases this with h1 | ⟨h1, h2⟩
-    exacts [Or.inr (Or.inl h1), Or.inr (Or.inr ⟨h1, h2, rfl⟩)]
+    exacts [Or.inr (Or.inl h1), Or.inr (Or.inr (Or.inl ⟨h1, h2, rfl⟩))]
   · exact Or.inl (by omega)
 
 /-- A turn that is `±k` modulo `m` is prime to `m` if `k` is. -/
