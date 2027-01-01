@@ -87,11 +87,11 @@ theorem children (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) {m : ℤ} 
   obtain ⟨e, he, h⟩ := h
   have he' : -e = 1 ∨ -e = -1 := by omega
   obtain ⟨h1, h2⟩ := step4 hC hH hm he h
-  have hr : Nb p V 10 (p m + e) := (hm.go (stepP p m)).go (Ball.near _ he)
+  have hr : Nb p V 10 (p m + e) := (hm.go (stepP p m)).go (Ball.nr _ he)
   have hq' : Nb p V 9 (p (p m + e)) := hr.go (stepP p _)
-  have hr' : Nb p V 8 (p (p m + e) + e) := hq'.go (Ball.near _ he)
+  have hr' : Nb p V 8 (p (p m + e) + e) := hq'.go (Ball.nr _ he)
   have hf' : Nb p V 7 (p (p m + e) + 2 * e) := by
-    have := hr'.go (Ball.near _ he); rwa [add_assoc, ← two_mul] at this
+    have := hr'.go (Ball.nr _ he); rwa [add_assoc, ← two_mul] at this
   have n1 : ¬ Nr H p (p m + e) e := fun h3 => by
     have := Nr.uniq he he' h3 h1.1; omega
   refine ⟨⟨_, hr.self, ⟨-e, he', h1⟩, ?_⟩, ?_⟩

@@ -29,12 +29,12 @@ theorem step5a (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
   obtain ⟨h1, h2⟩ := h
   have hd9 : -9 ≤ d ∧ d ≤ 9 := by omega
   have hq : Nb p V 6 (p m) := hm.go (stepP p m)
-  have hr : Nb p V 5 (p m + d) := hq.go (Ball.near _ hd)
+  have hr : Nb p V 5 (p m + d) := hq.go (Ball.nr _ hd)
   have ht : Nb p V 4 (p (p m + d)) := hr.go (stepP p _)
   have hJm := hC.far m hm.self
   set q := p m with hqd
   have ri : (q + d) / H = J m := (hC.nb hH hq.self hd9.1 hd9.2).trans h1
-  have sr : Sees H J Φ q (q + d) := hC.sees hq.self hr.self ((Ball.one (Ball.near _ hd)).le (by omega)) (ri.trans h1.symm)
+  have sr : Sees H J Φ q (q + d) := hC.sees hq.self hr.self ((Ball.one (Ball.nr _ hd)).le (by omega)) (ri.trans h1.symm)
   have m1 : (m - 1) / H = m / H := hC.nb hH hm.self (d := -1) (by omega) (by omega)
   have m2 : (m + 1) / H = m / H := hC.nb hH hm.self (by omega) (by omega)
   have m3 : (m - 2) / H = m / H := hC.nb hH hm.self (d := -2) (by omega) (by omega)
@@ -89,8 +89,8 @@ theorem four (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x e,
   have key : ∀ d : ℤ, (d = 1 ∨ d = -1) → Φ (p m) ((p m : ℤ) + (d : ℤ) : ℤ) ≠ m := by
     intro d hd h3
     obtain ⟨-, ⟨-, b2⟩, -, e, he, b3⟩ := step5a hC hH hI hm h hd
-    have hr : Nb p V 5 (p m + d) := hq.go (Ball.near _ hd)
-    have sr := hC.sees hq.self hr.self ((Ball.one (Ball.near _ hd)).le (by omega)) (hC.nb hH hq.self (by omega) (by omega))
+    have hr : Nb p V 5 (p m + d) := hq.go (Ball.nr _ hd)
+    have sr := hC.sees hq.self hr.self ((Ball.one (Ball.nr _ hd)).le (by omega)) (hC.nb hH hq.self (by omega) (by omega))
     rw [sr.Φ, h3, cast_eq] at b2
     rcases he with rfl | rfl <;> omega
   refine zm3' _ (hC.inj _ hq.self) _ _ ?_ ?_
@@ -103,7 +103,7 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
     ¬ Fr p H J Φ m := by
   intro h
   have hq : Nb p V 13 (p m) := hm.go (stepP p m)
-  have hr : Nb p V 12 (p m + 1) := hq.go (Ball.near _ (Or.inl rfl))
+  have hr : Nb p V 12 (p m + 1) := hq.go (Ball.nr _ (Or.inl rfl))
   have ht : Nb p V 11 (p (p m + 1)) := hr.go (stepP p _)
   obtain ⟨g1, g2, g3, e, he, g4⟩ := step5a hC hH hI (hm.le (by omega)) h (Or.inl rfl : (1 : ℤ) = 1 ∨ _)
   have g5 := four hC hH hI (hm.le (by omega)) h
@@ -112,7 +112,7 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
   have he' : -e = 1 ∨ -e = -1 := by omega
   have he9 : -9 ≤ e ∧ e ≤ 9 := by omega
   have bq : Ball p 1 m (p m) := .one (stepP p m)
-  have br : Ball p 2 m (p m + 1) := bq.tr (.one (Ball.near _ (Or.inl rfl)))
+  have br : Ball p 2 m (p m + 1) := bq.tr (.one (Ball.nr _ (Or.inl rfl)))
   have bt : Ball p 3 m (p (p m + 1)) := br.tr (.one (stepP p _))
   obtain ⟨h1, h2⟩ := id h
   have hJm := hC.far m hm.self
@@ -121,7 +121,7 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
   set q := p m with hqd
   have ri : (q + 1) / H = J m := (hC.nb hH hq.self (by omega) (by omega)).trans h1
   have fi : (q + 2) / H = J m := (hC.nb hH hq.self (by omega) (by omega)).trans h1
-  have sr : Sees H J Φ q (q + 1) := hC.sees hq.self hr.self ((Ball.one (Ball.near _ (Or.inl rfl))).le (by omega)) (ri.trans h1.symm)
+  have sr : Sees H J Φ q (q + 1) := hC.sees hq.self hr.self ((Ball.one (Ball.nr _ (Or.inl rfl))).le (by omega)) (ri.trans h1.symm)
   have sam : ∀ {d : ℤ}, -9 ≤ d → d ≤ 9 → (m + d) / H = m / H := fun h1 h2 => hC.nb hH hm.self h1 h2
   have qi : q / H ≠ m / H := by rw [h1]; exact hJm
   have riN : (q + 1) / H ≠ m / H := by rw [ri]; exact hJm
@@ -147,10 +147,10 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
   have er1 : ∀ φ l, φ (J m) = Φ m m → Ex p (Rl (Kp H φ m) l) (q + 1) q := fun φ l hφ => ex_up (npq φ hφ).1 lq.1
   rcases g4 with g4 | ⟨g4, g4'⟩
   · -- the letter above `q + 1` stands beside `m`
-    have hy : Nb p V 13 (m + -e) := hm.go (Ball.near _ he')
-    have hz : Nb p V 13 (m + e) := hm.go (Ball.near _ he)
-    have sy : Sees H J Φ m (m + -e) := hC.sees hm.self hy.self ((Ball.one (Ball.near _ he')).le (by omega)) (sam (by omega) (by omega))
-    have sz : Sees H J Φ m (m + e) := hC.sees hm.self hz.self ((Ball.one (Ball.near _ he)).le (by omega)) (sam (by omega) (by omega))
+    have hy : Nb p V 13 (m + -e) := hm.go (Ball.nr _ he')
+    have hz : Nb p V 13 (m + e) := hm.go (Ball.nr _ he)
+    have sy : Sees H J Φ m (m + -e) := hC.sees hm.self hy.self ((Ball.one (Ball.nr _ he')).le (by omega)) (sam (by omega) (by omega))
+    have sz : Sees H J Φ m (m + e) := hC.sees hm.self hz.self ((Ball.one (Ball.nr _ he)).le (by omega)) (sam (by omega) (by omega))
     have npy := two hC hH hm.self (hy.le (by omega)) sy he' (by omega) (by rcases he with rfl | rfl <;> omega) hφ₀
     have npz := two hC hH hm.self (hz.le (by omega)) sz he (by omega) (by rcases he with rfl | rfl <;> omega) hφ₀
     have lz := hC.links hz.self
@@ -173,8 +173,8 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
       · exact lz.1 (by rw [h]; ring)
   -- it is kept
   set q₂ := p (q + 1) with hq2d
-  have hr2 : Nb p V 10 (q₂ + e) := ht.go (Ball.near _ he)
-  have br2 : Ball p 4 m (q₂ + e) := bt.tr (.one (Ball.near _ he))
+  have hr2 : Nb p V 10 (q₂ + e) := ht.go (Ball.nr _ he)
+  have br2 : Ball p 4 m (q₂ + e) := bt.tr (.one (Ball.nr _ he))
   have r2i : (q₂ + e) / H = m / H := (hC.nb hH ht.self he9.1 he9.2).trans g3
   have s2 : Sees H J Φ m q₂ := hC.sees hm.self ht.self (bt.le (by omega)) g3
   have sr2 : Sees H J Φ m (q₂ + e) := hC.sees hm.self hr2.self (br2.le (by omega)) r2i
@@ -224,7 +224,7 @@ theorem no_far (hC : Ctx n H p top Gd Gd₂ Dp V J Φ) (hH : 0 < H) (hI : ∀ x 
     · rcases he with rfl | rfl
       · exact l2.1
       · exact l2.2
-  have hf2 : Nb p V 9 (q₂ + e + e) := hr2.go (Ball.near _ he)
+  have hf2 : Nb p V 9 (q₂ + e + e) := hr2.go (Ball.nr _ he)
   have e1 : q₂ + e + e = q₂ + 2 * e := by ring
   rw [e1] at hf2
   have lf := hC.links hf2.self

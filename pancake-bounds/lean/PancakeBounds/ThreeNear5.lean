@@ -22,16 +22,16 @@ theorem w5 (hZ : Zn n H p top Gd Gd₂ Dp V c A) (hH : 0 < H) (hU : AllU H p V c
   obtain ⟨g1, g2⟩ := w3 hZ hH hU (hm.le (by omega)) hc hx he h he' h'
   have hq := hm.go (stepP p m) h.1
   have hri := hZ.nb hH hq.self (d := e) (by omega) (by omega)
-  have hr := hq.go (Ball.near _ he) hri
+  have hr := hq.go (Ball.nr _ he) hri
   have hq2 := hr.go (stepP p _) (h'.1.trans (hri.trans h.1).symm)
   have hr2i := hZ.nb hH hq2.self (d := e') (by omega) (by omega)
-  have hr2 := hq2.go (Ball.near _ he') hr2i
+  have hr2 := hq2.go (Ball.nr _ he') hr2i
   have c0 := hZ.clean m hm.self
   obtain ⟨φ₀, hφ₀⟩ := hZ.ne
   have lq := hZ.links hq.self
   have lr2 : p (p (p m + e) + 2 * e') ≠ p (p m + e) + e' := by
     have := hZ.nb hH hr2.self (d := e') (by omega) (by omega)
-    have := hZ.links (hr2.go (Ball.near _ he') this).self
+    have := hZ.links (hr2.go (Ball.nr _ he') this).self
     rw [show p (p m + e) + e' + e' = p (p m + e) + 2 * e' by ring] at this
     rcases he' with rfl | rfl
     · intro h; exact this.2 (by rw [h]; ring)
