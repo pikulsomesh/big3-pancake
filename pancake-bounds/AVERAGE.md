@@ -6,7 +6,7 @@
 
 Both rest on a statement about single pairs of stacks.
 
-**Theorem** (`sparse` in [`Sparse.lean`](lean/PancakeBounds/Sparse.lean)). For every eps > 0 there are R and C such that any two burnt stacks P, Q of the same n pancakes are at most (1 + eps) n + C u + C flips apart. Here u is the number of pancakes on a closed walk of at most R steps, without a step back, in the graph that joins neighbours in P and neighbours in Q (`Clear` is the opposite). The sides of Q are respected.
+**Theorem** (`sparse` in [`Sparse.lean`](lean/PancakeBounds/Sparse.lean)). For every eps > 0 there are R and C such that any two burnt stacks P, Q of the same n pancakes are at most (1 + eps) n + C u + C flips apart. Here u is the number of pancakes at which a closed walk of at most R steps starts and ends, in the graph that joins neighbours in P and neighbours in Q (`Clear` is the opposite). No step of the walk may undo the step just before it. The last step is not compared with the first one, so the walk may go out along a tail and come back along the same tail. Forbidding that too would give a smaller u; that version is not proved here. The sides of Q are respected.
 
 **What was known.** J. Cibulka, *On average and highest number of flips in pancake sorting* (Theoretical Computer Science 2011, [arXiv 0901.3119](https://arxiv.org/abs/0901.3119)), has n - O(1) and 17n/12 + O(1) as bounds for the average, and n + Omega(n/log n) and 7n/4 + O(1) for burnt pancakes; he conjectures n + Theta(n/log n) for burnt pancakes. A short web search on 2026-12-31 found no proof of n + o(n). That does not show that the theorem is new.
 
