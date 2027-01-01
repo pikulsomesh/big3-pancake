@@ -914,3 +914,16 @@ The checks listed at the top were run for these files too.
 | `StraightFour/Main.lean` | one circle when one point is left out; Theorem 1 |
 | `StraightFour/Sides.lean` | Theorem 2, the three orders without overlaps |
 | `StraightFour/Even.lean` | Theorem 3, what is left when \|bc\| is even |
+
+## Joining points in any way
+
+`AnyBags/` proves the theorems of [`../ANY_BAGS.md`](../ANY_BAGS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
+
+| File | Content |
+|---|---|
+| `AnyBags/Basic.lean`, `AnyBags/Parts.lean` | triples of points, and how they meet the parts of a partition |
+| `AnyBags/Pay.lean`, `AnyBags/Many.lean` | what the parts pay to a block; many joined points |
+| `AnyBags/Few.lean` | few joined points |
+| `AnyBags/Tree.lean` | Theorem 1, a spanning tree after joining points in any way |
+| `AnyBags/Group.lean` | the hexagons satisfy the conditions of Theorem 1 |
+| `AnyBags/Curve.lean` | Theorem 2, a reflection near `b` |
