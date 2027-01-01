@@ -4,7 +4,7 @@ import PancakeBounds.BurntPick
 /-!
 # Choosing places far from each other
 
-`pick`: from a finite set of numbers a fixed share can be chosen such that the windows of radius `R + 20` around two chosen numbers are more than `50` steps apart.
+`pick_far`: from a finite set of numbers a fixed share can be chosen such that the windows of radius `R + 20` around two chosen numbers are more than `50` steps apart.
 -/
 
 namespace Pancake.Three
@@ -63,7 +63,7 @@ end Pick
 open Finset
 
 /-- **A fixed share of the places is far apart.** -/
-theorem pick (R : ℤ) (_ : 0 < R) : ∃ D : ℕ, 0 < D ∧ ∀ (p : Equiv.Perm ℤ) (A : Finset ℤ), ∃ B ⊆ A, A.card ≤ D * B.card ∧
+theorem pick_far (R : ℤ) (_ : 0 < R) : ∃ D : ℕ, 0 < D ∧ ∀ (p : Equiv.Perm ℤ) (A : Finset ℤ), ∃ B ⊆ A, A.card ≤ D * B.card ∧
     ∀ a ∈ B, ∀ a' ∈ B, a ≠ a' → ∀ u u', |u - a| ≤ R + 20 → |u' - a'| ≤ R + 20 → ¬ Ball p 50 u u' := by
   classical
   refine ⟨(2 * (R + 20) + 1).toNat * 5 ^ 50 * (2 * (R + 20) + 1).toNat + 1, Nat.succ_pos _, fun p A => ?_⟩
