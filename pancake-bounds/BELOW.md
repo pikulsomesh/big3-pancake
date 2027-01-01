@@ -1,4 +1,4 @@
-# Fewer than 4n/3 flips for every stack
+# Fewer than 4n/3 flips for every large stack
 
 ## Statement
 `lean/PancakeBounds/BelowFourThirds.lean`:

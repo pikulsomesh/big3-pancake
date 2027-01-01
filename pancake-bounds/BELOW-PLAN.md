@@ -1,4 +1,4 @@
-# Fewer than 4n/3 flips for every stack: the proof in words, part 2, the plan theorem
+# Fewer than 4n/3 flips for every large stack: the proof in words, part 2, the plan theorem
 Companion of [`BELOW.md`](BELOW.md) and [`BELOW-COUNT.md`](BELOW-COUNT.md). In Lean: `joining_windows` (`JoiningW.lean`) is section 3, and `plan_theorem` (`AdaptBound.lean`) is the whole theorem. Lean names refer to `lean/PancakeBounds`.
 
 ## 0. Statement

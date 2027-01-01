@@ -1,4 +1,4 @@
-# Fewer than 4n/3 flips for every stack: the proof in words, part 1
+# Fewer than 4n/3 flips for every large stack: the proof in words, part 1
 Companion of [`BELOW.md`](BELOW.md). This is the written proof on which the Lean proof is based: layouts, shapes, and the count. Part 2, the plan theorem, is [`BELOW-PLAN.md`](BELOW-PLAN.md).
 Lean proves the same statements with some steps arranged differently (for example, the letters there are 0, .., n - 1, and the largest pancake is put at the bottom first). Where the text and Lean differ, Lean counts.
 
