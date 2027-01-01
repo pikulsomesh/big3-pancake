@@ -933,6 +933,18 @@ The checks listed at the top were run for these files too.
 | `StraightFour/Sides.lean` | Theorem 2, the three orders without overlaps |
 | `StraightFour/Even.lean` | Theorem 3, what is left when \|bc\| is even |
 
+`StraightOdd/` proves Theorems 1 and 3 of [`../short_abac/SHORT_ABAC.md`](../short_abac/SHORT_ABAC.md): with (ab)³ = 1 and no overlap of ⟨aba, c⟩ the order |abac| only has to be at least 4, and with no overlap of any of the three dihedral groups there is always a Hamilton cycle. Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three. `Small.lean` needs several GB of memory.
+
+| File | Content |
+|---|---|
+| `StraightOdd/System.lean` | the system of triples with exact cuts, for odd n ≥ 5 |
+| `StraightOdd/Pay.lean`, `Block.lean`, `Zero.lean` | payments of parts, inequalities for blocks |
+| `StraightOdd/Colour.lean` | Lemma 4 for odd n ≥ 5 |
+| `StraightOdd/Nine.lean` | the inequalities for all n ≥ 9 |
+| `StraightOdd/Table.lean`, `Loop.lean`, `Fast.lean`, `Small.lean` | n = 5 and 7 by lists of multipliers that the kernel checks |
+| `StraightOdd/Main.lean` | Lemma 3, and the Hamilton cycle for every \|abac\| ≥ 4 |
+| `StraightOdd/Sides.lean` | three sides without overlap, no exception |
+
 ## Joining points in any way
 
 `AnyBags/` proves the theorems of [`../ANY_BAGS.md`](../ANY_BAGS.md). Nothing is assumed. Compiled by calling `lean` directly, not through `lake`; `leanchecker` accepts all modules, and `#print axioms` lists only the standard three.
